@@ -194,7 +194,7 @@ tag: t180225282494
 | [SR-74]<!--r671060399648--> 누구의 편집인가 | `020_SDD_rule_monitoring` | **[§3.12](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r249948547057-->** | `hook H10` — **거르지 않고 표시**(`DD-RM-24`) |
 | [SR-44]<!--r587004512699--> 검토는 그 작업 안에서 | `020_SDD_rule_monitoring` | **[§3.12](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r249948547057-->** | `hook H10` — 조정자 AI 세션의 «본 줄» 을 남기지 않는다 |
 | [SR-73]<!--r198006157012--> 회귀가 «언제» 도나 | `020_SDD_rule_monitoring` | **[§2.5](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r933993586605-->** | `check_all` **13단계** — 조건부 |
-| [SR-72]<!--r126777639369--> 실효 설정을 드러낸다 | `020_SDD_rule_monitoring` | **[§5.3](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r882477268766-->** | `check_docs.py --print-config` — [Phase 177](Implementation/rule_monitoring/doc_checker/feature_task/phase_177.md)<!--r506826483713--> |
+| [SR-72]<!--r126777639369--> 실효 설정을 드러낸다 | `020_SDD_rule_monitoring` | **[§5.3](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r882477268766-->** | `check_docs.py --print-config` |
 | [SR-34]<!--r548586679669--> 관련 파일 짚기 | `020_SDD_rule_monitoring` | **[§4.2](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r317732756789-->** | 신선도 검사 — **1단** · `check_all` 2단계 · **루트 전수** |
 | [SR-37]<!--r955597073367--> 세션 «시작» | `020_SDD_rule_monitoring` | **[§3.6](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r882574952911-->** | `hook H1` |
 | [SR-38]<!--r901241810152--> 세션 «종료» | `020_SDD_rule_monitoring` | **[§3.5](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r205802159187-->** | `hook H4` |
@@ -242,7 +242,7 @@ tag: t180225282494
 | [SR-12]<!--r581489737230--> 이른 실패 | `010_SDD_deploy` | **[§13.2](SDD/010_SDD_deploy/130_applicator.md)<!--r592819346003-->** | 사전 점검 — PowerShell 7 명시 |
 | [SR-50]<!--r685513327852--> 문서 작성규칙 | `040_SDD_documentation_system` | **[§1](SDD/040_SDD_documentation_system.md)<!--r378441645391-->**·**[§2](SDD/040_SDD_documentation_system.md)<!--r478395455035-->** | `documents/documentation_system/` — 규칙 문서 |
 | [SR-52]<!--r565875248294--> 추적 가능성 | `040_SDD_documentation_system` | **[§3](SDD/040_SDD_documentation_system/030_traceability.md)<!--r615028356440-->** | [체계 §5.9]<!--r333758366061--> 링크 규격 · `검사 L2` |
-| [SR-53]<!--r500305489772--> 이름 사전의 배치 | `040_SDD_documentation_system` | **[§3.1](SDD/040_SDD_documentation_system/030_traceability.md)<!--r422655843319-->** | `Tag.md` — 발견되는 모든 자리 · `gen_tags.py` |
+| [SR-53]<!--r500305489772--> 이름 사전의 배치 | `040_SDD_documentation_system` | **[§3.1](SDD/040_SDD_documentation_system/030_traceability.md)<!--r422655843319-->** | `Tag.md` — 발견되는 모든 자리 · Tag 사전 생성기 |
 | [SR-55]<!--r788271081410--> 표기 2종 | `040_SDD_documentation_system` | **[§3.4](SDD/040_SDD_documentation_system/030_traceability.md)<!--r882914496327-->** | 접두를 표기에서 뗀다 · 문서명은 사전이 준다 |
 | [SR-56]<!--r890533981700--> 사전의 사람 입력 | `040_SDD_documentation_system` | **[§3.5](SDD/040_SDD_documentation_system/030_traceability.md)<!--r178746036291-->** | 문서명·auto 열 · 왕복 보존 · 중복 검출 |
 | [SR-57]<!--r863405538484--> 갱신은 별명만 | `040_SDD_documentation_system` | **[§3.6](SDD/040_SDD_documentation_system/030_traceability.md)<!--r240012270076-->** | 별명이 「문서명 + 절」을 담는다 |
@@ -254,11 +254,11 @@ tag: t180225282494
 | [SR-36]<!--r819939602229--> 절차를 skill 로 | `030_SDD_skills` | **[§1](SDD/030_SDD_skills.md)<!--r990198339806-->** 층의 `boundary`·구성 · **[§2](SDD/030_SDD_skills.md)<!--r794295322084-->** 묶음 | 스킬 층 규격 · 스킬 묶음 |
 | [SR-01]<!--r510676956053-->·[SR-02]<!--r606710443839--> 원본 하나 · CLI 별 배포 | `030_SDD_skills` | **[§3](SDD/030_SDD_skills.md)<!--r849380673696-->** — 상세는 [SDD_deploy](SDD/010_SDD_deploy.md)<!--r993724034032--> 이 갖는다 | 배포 `boundary` |
 | [SR-32]<!--r561898453301--> 규격 이탈 검출 | `030_SDD_skills` | **[§4](SDD/030_SDD_skills.md)<!--r224911059522-->** — `skills/` 축은 `documents/` 밖이다 | `skills/` 축 검사 |
-| [SR-67]<!--r367911559419--> seed 를 심는다 · [SR-71]<!--r203299897369--> 본보기 사본 금지 | `040_SDD_documentation_system` | **[§3.10](SDD/040_SDD_documentation_system/031_seed.md)<!--r612952399365-->** | `seed_docs.py` — **미구현** |
+| [SR-67]<!--r367911559419--> seed 를 심는다 · [SR-71]<!--r203299897369--> 본보기 사본 금지 | `040_SDD_documentation_system` | **[§3.10](SDD/040_SDD_documentation_system/031_seed.md)<!--r612952399365-->** | seed 두 층 · 뽑아 심기 |
 | [SR-68]<!--r932290108020--> 건너뜀에 이유 | `040_SDD_documentation_system` | **[§3.11](SDD/040_SDD_documentation_system/031_seed.md)<!--r190707131827-->** | `check_all` — 건너뜀 줄의 이유 |
-| [SR-69]<!--r422909862839--> 골격에 트리거 | `040_SDD_documentation_system` | **[§3.12](SDD/040_SDD_documentation_system/031_seed.md)<!--r120433489555-->** | `seed_docs.py` — **미구현** |
-| [SR-78]<!--r562298125501--> 흡수된 module 의 자족 | `040_SDD_documentation_system` | **[§3.13](SDD/040_SDD_documentation_system/033_absorb.md)<!--r466318796714-->** | `gen_module_task.py` · `module_task/` 규격 · `check_all` **9단계** |
-| [SR-79]<!--r922773592341--> 걸침의 양방향 | `040_SDD_documentation_system` | **[§3.14](SDD/040_SDD_documentation_system/033_absorb.md)<!--r538504341036-->** | 조율형 `Works` — 조율표와 「경위」. **기계는 아직 안 본다** |
+| [SR-69]<!--r422909862839--> 골격에 트리거 | `040_SDD_documentation_system` | **[§3.12](SDD/040_SDD_documentation_system/031_seed.md)<!--r120433489555-->** | 골격의 채울 시점 등록 |
+| [SR-78]<!--r562298125501--> 흡수된 module 의 자족 | `040_SDD_documentation_system` | **[§3.13](SDD/040_SDD_documentation_system/033_absorb.md)<!--r466318796714-->** | module 발췌 생성기 · `module_task/` 규격 · module 발췌 대조 |
+| [SR-79]<!--r922773592341--> 걸침의 양방향 | `040_SDD_documentation_system` | **[§3.14](SDD/040_SDD_documentation_system/033_absorb.md)<!--r538504341036-->** | 조율표와 «경위» |
 | [SR-36]<!--r819939602229--> 되풀이 절차의 skill 화 | `030_SDD_skills` | **[§5.1](SDD/030_SDD_skills.md)<!--r394192543430-->** · **[§5.2](SDD/030_SDD_skills.md)<!--r230790445721-->** · **[§5.3](SDD/030_SDD_skills.md)<!--r130866439225-->** · **[§5.4](SDD/030_SDD_skills.md)<!--r273417193971-->** · **[§5.5](SDD/030_SDD_skills.md)<!--r451867470462-->** | `doc-migrate` · `doc-seed` · `doc-edition` · `doc-split` · `doc-coordinate` |
 | [SR-170]<!--r218002004600--> 조정 기록이 받은 저장소에 | `030_SDD_skills` | **[§5.5.3](SDD/030_SDD_skills.md)<!--r425165600321-->** · **[§5.5.7](SDD/030_SDD_skills.md)<!--r908112173309-->** | 조정 기록 칸 · 교대 |
 | [SR-179]<!--r245688593470--> 작업 문서가 없으면 결과 커밋 메시지에 | `030_SDD_skills` | **[§5.5.3](SDD/030_SDD_skills.md)<!--r425165600321-->** | 조정 기록 칸 — 커밋 메시지 끝의 꼴 |
@@ -285,8 +285,8 @@ tag: t180225282494
 | [SR-121]<!--r609022699875--> 보낸 뒤 기준점 | `040_SDD_documentation_system` | **[§3.23](SDD/040_SDD_documentation_system/033_absorb.md)<!--r417703353842-->** | 보내기 성공 뒤 split 결과 잇기 |
 | [SR-126]<!--r884240184051--> 왕복은 `split` 이 죽어도 완주한다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system/033_absorb.md)<!--r960626236787-->** | 죽은 것을 종료코드로 가린다 · 같은 결과를 지어 **트리로 대조** · rejoin 을 손수 · 둘 이상 품으면 split 을 부르지 않는다 |
 | [SR-180]<!--r885529886844--> 왕복 상태 조회는 양쪽을 센다 | `040_SDD_documentation_system` | **[§3.24](SDD/040_SDD_documentation_system/033_absorb.md)<!--r960626236787-->** | 상태 조회도 S' 를 지어 센다 · 참조에 붙이지 않는다 |
-| [SR-185]<!--r807655830860--> 박제 지도의 낡음 목록 | `040_SDD_documentation_system` | **[§3.30](SDD/040_SDD_documentation_system/036_code_map_undecided.md)<!--r441646677868-->** | `scripts/gen_code_map_index.py` |
-| [SR-186]<!--r223299247868--> «미정» 목록 | `040_SDD_documentation_system` | **[§3.31](SDD/040_SDD_documentation_system/036_code_map_undecided.md)<!--r852962784319-->** | `gen_common.undecided_section` · `scripts/gen_undecided.py` |
+| [SR-185]<!--r807655830860--> 박제 지도의 낡음 목록 | `040_SDD_documentation_system` | **[§3.30](SDD/040_SDD_documentation_system/036_code_map_undecided.md)<!--r441646677868-->** | 박제 지도 색인 생성기 |
+| [SR-186]<!--r223299247868--> «미정» 목록 | `040_SDD_documentation_system` | **[§3.31](SDD/040_SDD_documentation_system/036_code_map_undecided.md)<!--r852962784319-->** | «미정» 목록 생성기 |
 | [SR-127]<!--r798796758984--> 생성물의 갱신일 | `040_SDD_documentation_system` | **[§3.25](SDD/040_SDD_documentation_system/034_generated.md)<!--r148718067014-->** | 공통 갱신일 쓰기 — 대상은 생성기 전부 |
 | [SR-130]<!--r676400006624--> 생성물의 머리 | `040_SDD_documentation_system` | **[§3.26](SDD/040_SDD_documentation_system/034_generated.md)<!--r149924754519-->** | 머리 이어받기 공용 함수 · 공용 저장소 찾기 |
 | [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `050_SDD_tag_tool` | **[§11.5](SDD/050_SDD_tag_tool/110_external.md)<!--r877519856652-->** | 해소 흐름의 형제 루트 층 |
@@ -410,7 +410,9 @@ tag: t180225282494
 
 ## 변경이력
 
-- **2026-11-14 (7차)** — **§4.2 의 `030_SDD_skills` 행을 맞췄다(셋 시범 `Q-439` 둘째 걸음)** — [SR-212]<!--r254033739609--> 에 `030_SDD_skills` §5.5.4 행(그 설계의 `DD-SK-05` 제목이 이미 병기했고 020 행의 이행물이 «조정 규범은 030 §5.5.4» 라 적었다) · [SR-36]<!--r819939602229--> 행의 절에 §5.2 · §5.3 · §5.5 · 비어 있던 이행물 세 칸을 채우고 그 빈칸을 알리던 노트를 걷었다. 조정 쪽 결정 · 사람 위임(사람의 말이 아니다) «셋 시범 — 상한 4 · 사슬 층 승인 위임 …» · 경위: [분석 보고서](Works/sdd_conformance_q439_030_000/analysis_report.md)(Claude Opus 5.5).
+- **2026-11-14 (8차)** — **§4.2 이행물 칸을 규격에 맞췄다 — 짝 묶음의 안(셋 시범 `Q-439` 들이기)** — 040: [SR-67]<!--r367911559419--> · [SR-71]<!--r203299897369--> 행과 [SR-69]<!--r422909862839--> 행의 «`seed_docs.py` — 미구현» 을 «seed 두 층 · 뽑아 심기» · «골격의 채울 시점 등록» 으로 · [SR-79]<!--r922773592341--> 행의 «기계는 아직 안 본다» 를 걷어 «조율표와 «경위»» 로 · 040 설계 행 이행물의 스크립트 경로 다섯을 이름으로. 020: [SR-72]<!--r126777639369--> 행 이행물의 Phase 링크를 걷었다(«구현 파일 경로 · 시험 ID 를 적지 않는다»). 050+010 의 안(`SR-10` «절» 칸)은 절을 옮기지 않아 해당 없음. 조정 쪽 결정 · 사람 위임(사람의 말이 아니다) «셋 시범 — 상한 4 · 사슬 층 승인 위임 …» (Claude Opus 5.5).
+
+- **2026-11-14 (7차)** — **§4.2 의 `030_SDD_skills` 행을 맞췄다(셋 시범 `Q-439` 둘째 걸음)** — [SR-212]<!--r254033739609--> 에 `030_SDD_skills` §5.5.4 행(그 설계의 `DD-SK-05` 제목이 이미 병기했고 020 행의 이행물이 «조정 규범은 030 §5.5.4» 라 적었다) · [SR-36]<!--r819939602229--> 행의 절에 §5.2 · §5.3 · §5.5 · 비어 있던 이행물 세 칸을 채우고 그 빈칸을 알리던 노트를 걷었다. 조정 쪽 결정 · 사람 위임(사람의 말이 아니다) «셋 시범 — 상한 4 · 사슬 층 승인 위임 …» · 경위: [분석 보고서](Works/sdd_conformance_q439_030_000/analysis_report.md)<!--r622306292880-->(Claude Opus 5.5).
 
 - **2026-11-14 (6차)** — **§4.2 에 세 행 — [SR-212]<!--r254033739609--> → 감시 설계 §25.7([DD-RM-81]<!--r429800395921-->) · [SR-213]<!--r459211321895--> → §25.8([DD-RM-82]<!--r185256378122-->) · [SR-214]<!--r217327201802--> → skill 설계 §5.5.4([DD-SK-05]<!--r682768128807-->)**. 경위: [W21 계획서](Works/parallel_scheduling_w21/work_plan.md)<!--r549450785206-->(Claude Opus 5.5).
 

@@ -12,7 +12,7 @@ tag: t892578476637
 |------|------|
 | **구간** | [691~720차](../completed_691_720.md)<!--r262125054962--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | 없다 — 사람의 지시로 이 묶음이 열고 닫았다 |
-| **새 칸** | [Q-439]<!--r852617197828--> — 셋 시범(SDD Unit 별 규정 부합 검토) · [Q-440]<!--r357579126622--> — `DD-RM-72` 의 `implements` |
+| **새 칸** | [Q-439](../completed_721_750/entry_2026-11-14_q439_030_000_sdd_conformance.md)<!--r852617197828--> — 셋 시범(SDD Unit 별 규정 부합 검토) · [Q-440]<!--r357579126622--> — `DD-RM-72` 의 `implements` |
 | **경위** | [계획서](../../Works/parallel_scheduling_w21/work_plan.md)<!--r549450785206--> · [진척](../../Works/parallel_scheduling_w21/work_task.md)<!--r545324859375--> · [결과 보고](../../Works/parallel_scheduling_w21/walkthrough.md)<!--r108288449855--> · [doc_checker Phase 287](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_287.md)<!--r496895251348--> · [doc_procedure Phase 255](../../Implementation/skills/doc_procedure/feature_task/phase_255.md)<!--r804725362381--> · 재료 [시범 박제](../../Analysis/parallel_pilot_scheduling_2026-11-14.md)<!--r523112591714--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
@@ -36,7 +36,7 @@ tag: t892578476637
 
 | 넘긴 것 | 어디로 |
 |---|---|
-| 셋 시범 — SDD Unit 별 규정 부합 검토 | [Q-439]<!--r852617197828--> |
+| 셋 시범 — SDD Unit 별 규정 부합 검토 | [Q-439](../completed_721_750/entry_2026-11-14_q439_030_000_sdd_conformance.md)<!--r852617197828--> |
 | `DD-RM-72` 를 받을 계획서 | [Q-440]<!--r357579126622--> |
 
 ## 용어 요약표

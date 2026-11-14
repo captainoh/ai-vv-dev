@@ -498,6 +498,7 @@ tag: t489237488650
 | `sdd_changelog_backfill` | [절반은 «빠진 것» 이 아니라 다른 층에 적혀 있었다](sdd_changelog_backfill/walkthrough.md)<!--r440571186883--> | 2026-08-30 |
 | `sdd_code_derived_cells` | [SDD 의 «코드에서 뽑은 칸» 은 코드에 대조해 쓰고, 대조할 수 있는 계약은 시험으로 옮긴다](sdd_code_derived_cells/walkthrough.md)<!--r702547732644--> | 2026-10-14 |
 | `sdd_conformance_q439_020` | [감시 층 설계(unit 020) SDD 규정 부합(대기열 `Q-439`)](sdd_conformance_q439_020/walkthrough.md)<!--r166875593661--> | 2026-11-14 |
+| `sdd_conformance_q439_030_000` | [스킬 층 설계(unit 030)와 설계 진입 파일(000)을 SDD 규정에 맞게 고쳤다 — `Q-439` 를 닫은 마지막 묶음](sdd_conformance_q439_030_000/walkthrough.md)<!--r110066486756--> | 2026-11-14 |
 | `sdd_conformance_q439_040` | [문서 체계 설계(unit 040)의 SDD 규정 부합(`Q-439` 셋째 시범)](sdd_conformance_q439_040/walkthrough.md)<!--r816817590133--> | 2026-11-14 |
 | `sdd_conformance_q439_050_010` | [Tag 도구 · 배포 설계(unit 050 · 010)의 SDD 규정 부합(`Q-439` 셋째 시범)](sdd_conformance_q439_050_010/walkthrough.md)<!--r980311864617--> | 2026-11-14 |
 | `sdd_decomposition` | [SDD 분해](sdd_decomposition/walkthrough.md)<!--r554423333453--> | 2026-07-30 |

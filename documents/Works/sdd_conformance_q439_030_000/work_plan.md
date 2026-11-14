@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-14
-status: draft
+status: closed
+tag: t430745024636
 ---
 
 # 셋 시범 `Q-439` — unit 030 skills · 000 진입 파일의 SDD 규정 부합 — 계획
@@ -9,14 +10,14 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-439` — 셋 시범 · SDD unit 별 규정 부합 검토 · 분석 먼저 두 걸음 |
+| **대기열** | `Q-439` — 셋 시범 · SDD unit 별 규정 부합 검토 · 분석 먼저 두 걸음 · 넷째(마지막) 묶음으로 닫았다 — 완료 722차 |
 | **범위** | `documents/SDD/030_SDD_skills.md` · 진입 파일 `documents/SDD/000_SDD_ai_agent_skills.md` |
 | **짝** | 같은 때 다른 작업자 AI 세션 셋 — 020 rule_monitoring · 040 documentation_system · 050 tag_tool + 010 deploy |
 | **변경 대상** | `documents/SDD/030_SDD_skills.md` · `documents/SDD/000_SDD_ai_agent_skills.md` · `documents/Traceability.md`(§4.2 의 `030_SDD_skills` 행과 그 아래 노트 한 줄만 — 짝 묶음과 같은 파일이다 · 분석 보고서 §4) · `documents/glossary.md`(«묶음» 한 행 — 작업 단계에서 더함 · 조정자 허락) · **들이기 차례에서 `main` 을 합친 뒤 반영할 짝 묶음의 안**(조정자 AI 세션이 모아 보낸다): `documents/Traceability.md` 197행 `SR-72` 행(020) · 040 의 T1 ~ T3 · 050+010 의 `D10` · `000` 접점 · `documents/Works/sdd_conformance_q439_030_000/work_plan.md` · `documents/Works/sdd_conformance_q439_030_000/work_task.md` · `documents/Works/sdd_conformance_q439_030_000/analysis_report.md` · `documents/Works/sdd_conformance_q439_030_000/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Works/README.md`(생성물) · `documents/Tag.md`(새 문서의 닻) · `documents/Project_Task.md` · 완료 이력과 새 완료 항목 · `documents/.doc_provenance.json`(신선도 기준선) · **대기열에 새 칸 `Q-441`**(장부 발급 · 조정자 AI 세션) — «규정 회차 — 셋 시범(`Q-439`) 규정 의견 모음 + 문서 체계에 묶음 병렬 처리의 문서 규칙 다섯 자리» · 담을 것: (1) 넷의 분석 보고서 규정 의견(020 14 · 040 7 · 050+010 9 · 030+000 6 — 겹치는 것은 묶어서) 링크 (2) 체계 다섯 자리 — (가) «묶음» 정의를 `980_glossary` 에 (나) 계획서 «변경 대상» 칸의 꼴(경로를 빠짐없이 · «고칠 안만» 은 다른 행 — 셋 시범의 거짓 겹침이 근거) `050_format` (다) 병렬일 때 대기열 등록 · 칸 닫기 · 완료 차수는 들이기 단계에서 `042_non_chain` (라) 같은 날 변경이력 차수가 겹치면 들이는 쪽이 다시 매김(둘 다 남김) (마) `052_reference` 의 번호 장부 줄을 다섯 갈래(Q · SR · OC · DD · Phase)로 · 적지 않는 것 — 세 단계 정의 · 스케줄 · 상한 · 충돌 등급 · 걸음은 `SR-208` · `DD-SK-05` · `DD-RM-79` ~ `82` · skill 을 링크만 (3) 최종 평가 목록(위임 아래 쓴 설계의 지위 · `status` 를 낮출지 · 규범꼴로 바뀐 자리)과의 관계 — 사람의 최종 평가 답을 받은 뒤 연다 · 트리거 «Q-439 최종 평가 뒤» · 사람의 원문 «체계 반영 — 규정 회차에 함께 · 다섯 자리 권고대로» |
 | **필요한 번호** | 갈래와 개수만 적는다 — 번호는 조정자 AI 세션이 장부로 준다. 요구 · 시나리오 · 설계 항목 0 · Phase 0 · 대기열 1 — `Q-441`(장부 발급 2026-11-14) · 완료 차수 1(들이기에서) |
 | **성격** | `Works` — 설계 두 파일의 규정 부합 검토와 손질이라 Feature 가 없다. 자리 판정(`doc-place` · 2026-11-14): 앞선 규범 확인 회차 [`spec_repo_sdd_normative`](../spec_repo_sdd_normative/work_plan.md)<!--r356886782143--> 와 같은 꼴 — 되풀이되는 시험이 아니라 한 번의 일이다 |
-| **진척** | [work_task.md](work_task.md) · 분석은 [analysis_report.md](analysis_report.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r945973902543--> · 분석은 [analysis_report.md](analysis_report.md)<!--r622306292880--> · 결과는 [walkthrough](walkthrough.md)<!--r110066486756--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261114-4` |
 
 ---
@@ -46,7 +47,7 @@ status: draft
 - `doc-sdd` skill 본문 — 세 갈래 판정 · 골격 · 설계 항목 ID · 쓰지 않는 것 열하나 · 사람만 잡는 자리
 - `doc-sdd` 곁 문서 `references/normative_round.md` — 규범 확인 회차의 차례와 맞대기
 - 규격 [체계 §4.4]<!--r426141148480--> · [체계 §4.4.0]<!--r606469517216--> · [체계 §4.4.1]<!--r750361799249--> · [체계 §4.4.2]<!--r399211200371--> · [SDD본문]<!--r210782629101--> · [SDD칸갈래]<!--r215725026362--> · [SDD미정]<!--r601549541654-->
-- 표기 [색원상태]<!--r136815639996--> · 작성예시 `templates.md` 의 «SDD_Top» · «SDD_sub»
+- 표기 [체계 §1.2.1]<!--r136815639996--> · 작성예시 `templates.md` 의 «SDD_Top» · «SDD_sub»
 
 **닫은 회차는 뒤집지 않는다** — `030` 은 2026-11-06(`Q-358` 묶음 2), `000` 은 2026-11-11(`Q-381` 묶음 10)에 사람이 표를 받았다.
 그 회차에서 사람이 받은 판정(정한 것 · 미정)은 그대로 두고, 이번에 손댈 줄만 지금 기준을 따른다([SDD칸갈래]<!--r215725026362--> «닫은 회차» 문단).

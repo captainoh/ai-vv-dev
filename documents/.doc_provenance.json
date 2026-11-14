@@ -35,7 +35,7 @@
   },
   "documents/Guide/invocation_map.md": {
     "documents/OCD/000_OCD_ai_agent_skills.md": "61033c17c036029f122a8da0e5ab01c866ec12efb94d6d933513f70af94902fe",
-    "documents/Traceability.md": "49badcb01a8480c80e034771b40f9ba854e4cba8a0f0fce6a30e598543affb64",
+    "documents/Traceability.md": "9ae422086c71f22234c2da592863bd101e9809619bb5ab25929d53695e5e04e5",
     "hooks/hooks.json": "7f2a2e9fee2b2a88407c955d0c922ec8b7abad1503420a5e8596e60824ff54d3",
     "scripts/check_all.py": "4b17cade805ef7a0ef2b76638130f7baa9a13e44151534de03e3749496afe4eb",
     "scripts/edition_step.py": "cce0a340018c6896bbd515dbd97bcffa6fd4a984e5fd5a39de077287845b7e44",
@@ -146,7 +146,7 @@
     "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": "9728be24fa8cacece8c32215799721a054f3d626564c5f96549878e29d540405"
   },
   "documents/Implementation/skills/doc_procedure/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "cc3f98e425358de28d6faab8aef78afa5643206e7ff664b8292e03b897c70b63",
+    "documents/SDD/030_SDD_skills.md": "301eb12102c53892fbcb20ee470ec455bfeac0472fafbc9dd177cf38a3968c32",
     "skills/doc-work/SKILL.md": "5a388e76f69ca293cdc4f85db365a8546d42d03181c107b0240c0883e7ebb307",
     "skills/doc-verify/SKILL.md": "156dd271e6a6ec159ec0e1f48f914574d4799ca8a97a873791690f0f4d1fb992",
     "skills/doc-place/SKILL.md": "01e7edd82aead05723816ba48ae0bf905126b43051c7cb20a88e933804c6bc58",
@@ -176,11 +176,11 @@
     "skills/doc-sdd/references/normative_round.md": "c2d05a6ea472652cd373b6c7e54cb142204b803e3b2c6fded7858f2dce83f299"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "cc3f98e425358de28d6faab8aef78afa5643206e7ff664b8292e03b897c70b63",
+    "documents/SDD/030_SDD_skills.md": "301eb12102c53892fbcb20ee470ec455bfeac0472fafbc9dd177cf38a3968c32",
     "skills/pandoc-slide-optimizer/SKILL.md": "9a46604790f5bfaaeede7eaba2393cf7e72f718976dc523adb28a05a54fdff63"
   },
   "documents/Implementation/skills/repo_ops/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "cc3f98e425358de28d6faab8aef78afa5643206e7ff664b8292e03b897c70b63",
+    "documents/SDD/030_SDD_skills.md": "301eb12102c53892fbcb20ee470ec455bfeac0472fafbc9dd177cf38a3968c32",
     "skills/subtree-absorb/SKILL.md": "85f7b2280a482d8db764c587132960c5a695f0225e8d396c0874256fc83a1fcf",
     "skills/wiki-compile/SKILL.md": "c2af3a15a0d8e222e4e8df655d0e9d4d2c36c83c6b8e1b7acb7636a4dfd34be1",
     "skills/wiki-consult/SKILL.md": "03cdb2b38b056bef361576b6e24937c7b570e6fa89cfe01674bcac1e680d430b"
@@ -472,7 +472,7 @@
     "scripts/spec_worktree.py": "4ef7e31426e49da18ce87fc247fd00f32a3a07358ad38a1d15bfc08bbc358c7d"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "d394728925a3c89673c95c8d82df4cbb231aecd81a32e899ed5002280c12267c"
+    "documents/SDD/": "0c70f6820a8b5ab0ee3e326c83248bb67a67aaae5d1a1d845ba1cec40bb91a20"
   },
   "documents/SDD/040_SDD_documentation_system/036_code_map_undecided.md": {
     "scripts/gen_code_map_index.py": "59080094d3d92bb23839bd324a002c384c082c29c2fb56adbd78559b6677da49",

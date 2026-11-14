@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-11
+updated: 2026-11-14
 status: reviewed
 tag: t590367564796
 source: [tests/]
@@ -28,7 +28,7 @@ source: [tests/]
 
 | 무엇 | 값 |
 |---|---|
-| 자리 | `tests/` — **도구의 바깥 의존은 PyYAML 하나** · 시험은 `pytest` 를 더 쓴다 |
+| 자리 | `tests/` — **도구의 바깥 의존은 PyYAML 하나** · 시험은 `pytest` 를 더 쓴다(2026-11-10) |
 | 실행 | `python -m pytest tests` — **정본**([SR-17]<!--r752303719889--> 검증 칸) |
 | **언제** | **`check_all` 13단계** — 언제 도는지는 [DD-RM-21]<!--r933993586605-->([SR-73]<!--r198006157012-->)이 정본이다 |
 | 🔴 안 되는 것 | `unittest discover` — **맨 함수를 수집하지 않아** 조용히 빠진다(2026-08-25) |

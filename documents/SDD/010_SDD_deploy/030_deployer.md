@@ -99,9 +99,6 @@ source:
 > **이것이 타입형 manifest 의 검증 기준이다.** 새 CLI 를 붙일 때
 > **manifest 스키마를 고치지 않아도 되는가** — [ADR-0003](../../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933--> 이 기각한 평면 경로표는 매번 고쳐야 했다.
 
----
-
-
 ### 5.5 원문과 배포본 — 누가 고치나
 
 **배포된 자리는 «읽는 자리» 다 — 고치지 않는다.** 고쳐도 다음 배포가 덮는다(overwrite).
@@ -124,14 +121,14 @@ source:
 옛 문장은 «semver Git 태그 + `CHANGELOG.md`» · «repo 태그 push 시 `plugin.json.version` 도 함께 올린다(단일 버전 정책)» 이고 사람의 말을 못 찾았다.
 갈림: 의도라면 태그 규칙과 절차를 세운다 / 아니면 문장을 걷고 판 이름은 규격 판 번호로 둔다.
 
-**이식성** — 스크립트에 절대경로를 적지 않는다 — 데이터 경로는 `--input` · `--output` 인자로만 받는다.
-과거 `SKILL_v8` 의 이중 하드코딩이 동기화의 가장 큰 걸림돌이었다.
+**이식성** — 스크립트에 절대경로를 적지 않는다 — 데이터 경로는 `--input` · `--output` 인자로만 받는다 — 어기면 다른 장치에서 같은 스크립트가 없는 경로를 찾는다(추정).
+그 결손의 실측은 [이식성 분석](../../Analysis/skill_path_portability.md)<!--r582158215024--> 이 갖는다.
 
 ---
 
 ## 8. 전역 폴더 분리
 
-**Antigravity 자산은 CLI 가 관리하는 폴더와 분리된 `plugins/local-skills` 에 놓는다** — 업데이터가 덮지 않게(추정).
+**Antigravity 자산은 CLI 가 관리하는 폴더와 분리된 `plugins/local-skills` 에 놓는다** — 업데이터가 덮지 않게(추정) — 어기면 CLI 를 갱신할 때 놓은 skill 이 사라진다(추정).
 
 ## 9. 범위 밖 (Non-Goals) — `SyRS` 가 정본이다 [범위밖]<!--t957727272078-->
 
@@ -154,9 +151,7 @@ source:
 
 ### 11.1 배포 모드 `copy`
 
-| mode | 동작 | 용도 |
-|---|---|---|
-| `copy` | per-item 복사 + (옵션)`skill_fm.strip` 으로 `SKILL.md` frontmatter 키 제거 | junction 미지원 / frontmatter 엄격 CLI용 **fallback** |
+**`copy` 는 외부 검토가 더한 fallback 이다** — junction 을 못 따라가거나 frontmatter 가 엄격한 CLI 용이다. 동작은 [DD-TM-03]<!--r471504244070--> 의 배포 모드 표가 갖는다.
 
 ### 11.2 transform 산출물의 버전관리 정책
 

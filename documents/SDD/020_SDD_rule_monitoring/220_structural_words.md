@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-08
+updated: 2026-11-14
 status: reviewed
 tag: t380692935483
 source: [scripts/check_docs.py, scripts/gen_completed_index.py, scripts/struct_words.py]
@@ -38,12 +38,10 @@ source: [scripts/check_docs.py, scripts/gen_completed_index.py, scripts/struct_w
 
 ### 22.1 공용 함수 — `strip_gloss` [SDD_RM §22.1]<!--t371928992937-->
 
-**코드 자리**: 새 모듈 `scripts/struct_words.py` — 표준 라이브러리만 쓴다. `check_docs.py` 와 생성기들이 가져다 쓴다.
+확인할 자리: `scripts/struct_words.py` — `check_docs.py` 와 생성기들이 가져다 쓴다 · 표준 라이브러리만 쓴다.
 `gen_common` 에 두지 않는다 — 그쪽은 생성기 전용이고 `check_docs.py` 는 그것을 가져오지 않는다(2026-10-26 코드).
 
 `strip_gloss` 는 끝의 괄호 한 묶음을 **한 번** 뗀다 — 떼고 남은 것이 비면 원문 그대로다.
-제목 정규식(`heading_re`)은 번호와 병기를 모두 받는다.
-병기 조각(`GLOSS`)도 공용 모듈이 낸다 — `$` 로 끝나지 않는 자리(굵은 글씨 «안» · 이미 있는 상수)에 끼워 넣는다.
 
 | 들어온 값 | 돌려주는 값 |
 |---|---|
@@ -66,8 +64,6 @@ source: [scripts/check_docs.py, scripts/gen_completed_index.py, scripts/struct_w
 
 **시험 하나가 이 절의 계약을 지킨다** — `tests/test_structural_gloss.py`.
 구조 낱말마다 `(English)` 를 덧붙여도 **지적이 기준선과 같고, 생성기가 쓰기를 거부하지 않아야** 통과다 — 낱말 목록은 시험 안에 둔다.
-
-- 이 시험은 «고치기 전에는 실패» 해야 한다 — 2026-10-24 실험이 그 실패 꼴(지적 넷 · 완료 색인 거부)을 이미 보였다.
 
 ### 22.4 본문 언어와 무관하다 — [SR-140]<!--r155033329635--> 이행 (DD-RM-60) [DD-RM-60]<!--t590342272312-->
 

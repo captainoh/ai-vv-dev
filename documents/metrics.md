@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 62건 · 가장 오래된 것 154일** (기준일 2026-11-14)
+**미정 63건 · 가장 오래된 것 154일** (기준일 2026-11-14)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -74,7 +74,6 @@ source:
 | [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.4 검사 코드 배정 | 2026-09-08 | 67 |
 | [140_path_integrity.md](SDD/020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> · 14.6 열어 둔 갈래 — `SYNC_DIRS` 확장 | 2026-09-08 | 67 |
 | [110_eol.md](SDD/020_SDD_rule_monitoring/110_eol.md)<!--r684830691607--> · 축이 «언어» 를 못 건넜다 (2026-09-09 · `Q-233`) | 2026-09-09 | 66 |
-| [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 판 올림 환기를 여기 얹는다 () | 2026-09-10 | 65 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 도달 — `hook H2` 의 «마감 환기» 가 나른다(2026-11-08 코드 · 미정 · `SDD` §3.7.1) | 2026-09-10 | 65 |
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-44 | 2026-09-11 | 64 |
 | [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md)<!--r848721078554--> · 19.8 여기서 정하지 않는 것 | 2026-09-13 | 62 |
@@ -85,10 +84,12 @@ source:
 | [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · 21.5 여기서 정하지 않는 것 | 2026-09-17 | 58 |
 | [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397--> · DD-RM-57 | 2026-09-17 | 58 |
 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 판정 단위는 «바뀐 파일» 이다 | 2026-10-15 | 30 |
+| [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · 10.10 선언 «절» 칸의 보이는 번호가 열쇠와 갈리면 그 자리에서 잡는다 — `검사 D56` (2026-10-23) | 2026-10-23 | 22 |
 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r380692935483--> · DD-RM-60 | 2026-10-26 | 19 |
 | [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md)<!--r438441711682--> · 다른 harness | 2026-11-12 | 2 |
 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 등급 — 늘었을 때만 `exit 1` | 2026-11-12 | 2 |
 | [030_SDD_skills.md](SDD/030_SDD_skills.md)<!--r455557823047--> · 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( · · DD-SK-12) | 2026-11-12 | 2 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · `검사 D65` — 저장소에 세션이 저절로 읽는 파일이 없거나 그 안의 길이 끊겼다 ( · DD-RM-76) | 2026-11-13 | 1 |
 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 호출 형태 — 넷을 정해 둔다 | 2026-11-13 | 1 |
 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821--> · 25.5 알리기 — 새 AI 세션 무리가 사람 없이 알아차린다 | 2026-11-14 | 0 |
 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821--> · DD-RM-81 | 2026-11-14 | 0 |

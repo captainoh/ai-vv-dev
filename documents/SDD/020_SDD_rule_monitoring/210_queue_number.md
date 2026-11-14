@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-08
+updated: 2026-11-14
 status: reviewed
 tag: t380052670397
 source: [scripts/gen_tags.py, scripts/check_docs.py, hooks/doc_check_notice.py]
@@ -187,6 +187,7 @@ source: [scripts/gen_tags.py, scripts/check_docs.py, hooks/doc_check_notice.py]
 - 조회 모드의 인자 이름은 구현이 정했다 — `gen_tags.py --next-queue`
 - 저장소를 넘는 인용을 어떻게 적나는 규격 [항목닻]<!--r403408924054--> 이 정했다 — 저장소 이름 + 의 + `Q-n`
 - **미정**(2026-09-17) — 옛 번호에 닻을 **소급해 심을지** · 지금 동작(2026-11-08): 보류다 — [발급판정]<!--r223647057958--> 의 «보류» 에 사람 표지가 없다.
+  갈림: 의도라면 «옛 번호에 닻을 소급해 심지 않는다» 가 규범이 되고, 아니면 소급해 심을 일이다.
 
 ---
 

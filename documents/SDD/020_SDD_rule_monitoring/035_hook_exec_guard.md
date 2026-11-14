@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-12
+updated: 2026-11-14
 status: draft
 tag: t438441711682
 source:
@@ -24,7 +24,7 @@ source:
 
 ### 3.16 hook `H12` — 표준 입력으로 python 에 코드를 넘기는 셸 명령을 돌기 전에 막는다 ([SR-196]<!--r448373063024--> · DD-RM-70) [DD-RM-70]<!--t883654895328-->
 
-이 hook 은 규칙 감시가 아니라 **실행 안전 장치**다 — 이 저장소의 hook 가운데 도구 호출을 막는 것은 이것 하나다.
+이 hook 은 규칙 감시가 아니라 **실행 안전 장치**다 — 이 저장소의 hook 가운데 도구 호출을 막는 것은 이것 하나다(2026-11-12).
 감시가 막지 않는다는 경계와의 가름은 [SR-27]<!--r239583953602--> 이 갖는다.
 
 #### 언제 · 무엇을 보나
@@ -92,7 +92,8 @@ source:
 
 #### 다른 harness
 
-- Codex · Antigravity 에서 이 hook 을 세울지 — **미정**(2026-11-12) — 지금 동작: Claude 에서만 막힌다 — Codex 변환(`adapters/claude_hooks_to_codex`)은 이 항목을 옮기지만 매처 `Bash|PowerShell` 이 그 harness 의 셸 도구 이름과 맞지 않아 걸리지 않고, Antigravity 변환(`adapters/claude_hooks_to_antigravity`)은 `PreToolUse` 를 모르는 이벤트로 버린다 · 갈림: 두 harness 의 셸 도구 이름과 «돌기 전에 막기» 꼴을 재지 않았다 — 막을 수 있으면 세우고, 자리가 없으면 [SyRS §4 미작성]<!--r467753448781--> 의 «못 하는 것» 에 적는다.
+**미정**(2026-11-12) — Codex · Antigravity 에서 이 hook 을 세울지. 지금 동작: Claude 에서만 막힌다 — Codex 변환(`adapters/claude_hooks_to_codex`)은 이 항목을 옮기지만 매처 `Bash|PowerShell` 이 그 harness 의 셸 도구 이름과 맞지 않아 걸리지 않고, Antigravity 변환(`adapters/claude_hooks_to_antigravity`)은 `PreToolUse` 를 모르는 이벤트로 버린다.
+갈림: 의도라면(두 harness 에서도 막는다) 그 harness 의 셸 도구 이름과 «돌기 전에 막기» 꼴에 맞춰 세운다 / 아니면(막을 자리가 없다) [SyRS §4 미작성]<!--r467753448781--> 의 «못 하는 것» 에 적는다 — 두 harness 의 그 꼴은 재지 않았다(2026-11-12).
 
 #### 이름 대응
 

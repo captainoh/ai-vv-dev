@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-08
+updated: 2026-11-14
 status: reviewed
 tag: t242861919969
 source: [scripts/check_docs.py, scripts/surface_candidates.py]
@@ -11,9 +11,8 @@ source: [scripts/check_docs.py, scripts/surface_candidates.py]
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **진입점** | [감시 층 설계](../020_SDD_rule_monitoring.md)<!--r141733652089--> — 어느 절이 어디 있는지는 그쪽이 갖는다 |
-| **상위** | [`SyRS`](../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> [SR-111]<!--r581879800610--> |
-| **ID 접두** | **`RM`** — 이 설계의 항목은 `DD-RM-NN` |
+| **진입점** | [감시 층 설계](../020_SDD_rule_monitoring.md)<!--r141733652089--> — 어느 절이 어느 파일인지 |
+| **이 파일** | `SDD §17` — **이행 요구는 각 절이 밝힌다** |
 | **용어** | [용어 요약표](980_glossary.md)<!--r161695956710--> 가 정본이다 |
 | **변경이력** | [`CHANGELOG.md`](CHANGELOG.md)<!--r720285140289--> — 이 파일은 갖지 않는다 |
 
@@ -25,7 +24,7 @@ source: [scripts/check_docs.py, scripts/surface_candidates.py]
 
 정본은 규격 [체계 §5.6]<!--r111260224460--> 이 갖는다 — `검사 D49` 는 새 판정 로직을 두지 않고 규칙을 재던 판정기를 그대로 부른다.
 
-**판정기 모듈(`surface_candidates`)이 없으면 조용히 건너뛴다** — 그 축이 없는 저장소가 있다([SR-97]<!--r469274701523--> 과 같은 자).
+**판정기 모듈(`surface_candidates`)이 없으면 조용히 건너뛴다** — 그 축이 없는 저장소가 있다(2026-09-10)([SR-97]<!--r469274701523--> 과 같은 자).
 
 ## 17.2 무엇을 떼어 먹이나
 
@@ -54,8 +53,4 @@ source: [scripts/check_docs.py, scripts/surface_candidates.py]
 
 ## 용어 요약표
 
-| 용어 | 쉬운 설명 |
-|------|-----------|
-| 자기 예시 검사 | 규격이 든 **예시**를 그 규격의 **판정기**에 통과시키는 것 |
-| 두 벌 | 같은 판정이 **두 곳**에 있는 것. 반드시 갈라진다 |
-| 빌린다 | 판정 로직을 **새로 두지 않고** 정본을 부르는 것 |
+**정본은 [980_glossary](980_glossary.md)<!--r161695956710--> 다** — 이 절의 낱말도 거기 모았다(2026-11-14).

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-11-14
 status: draft
+tag: t460047190069
 ---
 
 # 결과 보고 — 사슬 안 번호의 발급 장부(묶음 `W20`)
@@ -10,7 +11,7 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | 무엇을 했나 | 마감 때 채운다 |
-| 결과 | 마감 때 채운다 — 계획은 [work_plan.md](work_plan.md) |
+| 결과 | 마감 때 채운다 — 계획은 [work_plan.md](work_plan.md)<!--r273612796532--> |
 
 ## 1. 계획대로 되지 않은 것
 

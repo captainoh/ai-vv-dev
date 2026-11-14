@@ -15,7 +15,7 @@ tag: t120207964480
 | **발원** | 조정자 AI 세션의 측정(2026-11-14) — 실행 차례를 기다린 시간이 작업 창의 39% |
 | **변경 대상(예정)** | 물음의 답에 따라 — 운용 [OC-0041]<!--r300445387112--> · 요구 [SR-207]<!--r404760033039--> · 설계 [DD-SK-05]<!--r682768128807--> · skill `doc-coordinate` |
 | **성격** | 조율형 `Works` — 몫이 사슬 셋과 skill 로 갈린다. 자리 판정(`doc-place` · 2026-11-14): 앞선 묶음 `W17` 의 [`coordination_ops_w17`](../coordination_ops_w17/work_plan.md)<!--r447471055732--> 와 같은 꼴 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r410157103498--> · 결과는 [walkthrough](walkthrough.md)<!--r156112405095--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261113-6`(계획 단계) |
 
 ---

@@ -310,6 +310,7 @@ tag: t489237488650
 | `coordination_env_cases` | [조정 규약을 Desktop 앱 하나에서 VSCode 까지 넓힌다](coordination_env_cases/walkthrough.md)<!--r244608036321--> | 2026-10-30 |
 | `coordination_log_commit_message` | [작업 문서가 없는 조정 지시의 기록](coordination_log_commit_message/walkthrough.md)<!--r733965454448--> | 2026-10-29 |
 | `coordination_log_tool_commit` | [도구가 지은 마지막 커밋의 조정 기록](coordination_log_tool_commit/walkthrough.md)<!--r257068304995--> | 2026-10-30 |
+| `coordination_ops_w17` | [조정 운영 정비 · 일상 기본 가지 · 작업공간 지침 적재 여유(묶음 `W17`)](coordination_ops_w17/walkthrough.md)<!--r875204187065--> | 2026-11-14 |
 | `crlf_write_fix` | [치환 도구의 `write_text()` 걷어내기](crlf_write_fix/walkthrough.md)<!--r439103977117--> | 2026-08-09 |
 | `cross_cutting_work_spec` | [「걸치는 작업」 규격](cross_cutting_work_spec/walkthrough.md)<!--r401879944824--> | 2026-08-14 |
 | `cross_repo_queue_ref` | [다른 저장소의 대기열 번호를 가리켜도 `검사 D6` 이 울지 않게 한다](cross_repo_queue_ref/walkthrough.md)<!--r719596096939--> | 2026-09-25 |

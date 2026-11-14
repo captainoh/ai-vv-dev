@@ -11,7 +11,7 @@ tag: t405576242251
 | 항목 | 내용 |
 |------|------|
 | 무엇을 했나 | 흡수한 module 루트가 품은 저장소의 장치 설정을 물려받게 하고(두 벌이 다르면 `검사 D66`), 회귀 시험이 저장소가 적은 실행 환경으로 돌게 했다(`test_python`) |
-| 결과 | `Q-425` · `Q-427` 닫음 · 새 칸 `Q-431` · 판 `v8.297` — 완료 [706차](../../Project_Task/completed_691_720/entry_2026-11-14_w15_repo_env_config.md) · 구현은 [doc_checker Phase 283](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_283.md) |
+| 결과 | `Q-425` · `Q-427` 닫음 · 새 칸 `Q-431` · 판 `v8.297` — 완료 [706차](../../Project_Task/completed_691_720/entry_2026-11-14_w15_repo_env_config.md)<!--r741545896573--> · 구현은 [doc_checker Phase 283](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_283.md)<!--r838440161251--> |
 
 ## 1. 계획대로 되지 않은 것
 

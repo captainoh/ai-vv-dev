@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-12
+updated: 2026-11-14
 status: draft
 entrypoint: directory
 tag: t766860068899
@@ -62,6 +62,7 @@ tag: t766860068899
 | 232 | [신선도 검사가 생성물의 STALE 을 «다시 지어라» 로 따로 알린다 · 판 v8.276 ✅ (2026-10-31)](feature_task/phase_232.md)<!--r512120773332--> | 🟢 |
 | 233 | [신선도 기준선의 줄끝 거짓 STALE 과 고아 키를 함께 푼다 · 판 v8.285 ✅ (2026-11-07)](feature_task/phase_233.md)<!--r500569820113--> | 🟢 |
 | 234 | [신선도 `--source` 는 어느 모드든 `--file` 과 함께다 (2026-11-12)](feature_task/phase_234.md)<!--r336724388657--> | 🟢 |
+| 235 | [신선도 «근거 하나로 모아 찍기» — `--source <근거> --all-users` (2026-11-14)](feature_task/phase_235.md)<!--r344495083498--> | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

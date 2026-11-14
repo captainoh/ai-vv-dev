@@ -1268,5 +1268,104 @@ class SiblingFolderSource(unittest.TestCase):
             self.assertIn("documents/split/ (짝 폴더 — documents/split.md 이 선언)", buf.getvalue())
 
 
+class AllUsersStamp(unittest.TestCase):
+    """Q-365 — 근거 하나로 모아 찍기 (`--source X --all-users` · 감시 설계 §4.2 · Phase 235).
+
+    🔴 지키는 것 셋 — 미리보기는 아무것도 안 찍는다 · 그 근거 «하나» 의 쌍만 찍는다(SR-34 의
+       «안 고친 것은 안 뜨는가») · 그 근거를 안 둔 문서는 건드리지 않는다.
+    """
+
+    def _repo(self, r: "Repo") -> tuple[Path, Path]:
+        """근거 engine.py 를 둔 문서 셋 — 그중 하나는 second.py 도 둔다 · 남의 문서 하나."""
+        for name in ("a.md", "b.md"):
+            (r.root / "documents" / name).write_bytes(_doc_with("scripts/engine.py"))
+        two = r.root / "documents" / "two.md"
+        two.write_bytes(_doc_with("scripts/engine.py", "scripts/second.py"))
+        second = r.root / "scripts" / "second.py"
+        second.write_bytes(b"z = 1\n")
+        (r.root / "documents" / "other.md").write_bytes(DOC2.encode("utf-8"))
+        (r.root / "scripts" / "other.py").write_bytes(b"o = 1\n")
+        return two, second
+
+    def _call(self, r: "Repo", *extra: str) -> tuple[int, str]:
+        p = subprocess.run([sys.executable, str(Path(S.__file__)), "--root", str(r.root),
+                            "--source", "scripts/engine.py", "--all-users", *extra],
+                           capture_output=True, text=True, encoding="utf-8")
+        return p.returncode, p.stdout
+
+    def test_preview_stamps_nothing(self):
+        with Repo() as r:
+            self._repo(r)
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            before = r.baseline.read_bytes()
+            rc, out = self._call(r)
+            self.assertEqual(0, rc)
+            self.assertIn("미리보기", out)
+            self.assertIn("쌍 4개", out)                   # design · a · b · two
+            self.assertEqual(before, r.baseline.read_bytes(), "🔴 미리보기는 찍지 않는다")
+            self.assertEqual(_quiet_check(r), 1)
+
+    def test_preview_names_other_changed_sources(self):
+        with Repo() as r:
+            _, second = self._repo(r)
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")
+            second.write_bytes(b"z = 2\n")
+            _, out = self._call(r)
+            self.assertIn("documents/two.md ← scripts/engine.py   · 다른 근거도 바뀜(찍지 않는다): scripts/second.py", out)
+
+    def test_update_stamps_only_that_source_for_every_user(self):
+        with Repo() as r:
+            two, second = self._repo(r)
+            r.snapshot()
+            r.src.write_bytes(b"x = 2\n")               # 근거 하나가 문서 넷을 STALE 로
+            second.write_bytes(b"z = 2\n")              # two.md 는 다른 근거도 바뀐다
+            (r.root / "scripts" / "other.py").write_bytes(b"o = 2\n")
+            rc, out = self._call(r, "--update")
+            self.assertEqual(0, rc, out)
+            self.assertIn("모아 찍기: 쌍 4개", out)
+            base = json.loads(r.baseline.read_text(encoding="utf-8"))
+            for d in ("documents/design.md", "documents/a.md", "documents/b.md", "documents/two.md"):
+                self.assertEqual(base[d]["scripts/engine.py"], S.sha256_of(r.src), d)
+            self.assertNotEqual(base["documents/two.md"]["scripts/second.py"], S.sha256_of(second),
+                                "🔴 안 읽은 근거가 함께 찍히면 «거짓 신선» 이다")
+            self.assertNotEqual(base["documents/other.md"]["scripts/other.py"],
+                                S.sha256_of(r.root / "scripts" / "other.py"), "남의 문서는 그대로")
+            self.assertEqual(_quiet_check(r), 1, "남은 근거는 여전히 STALE")
+
+    def test_unknown_source_is_refused(self):
+        with Repo() as r:
+            self._repo(r)
+            r.snapshot()
+            before = r.baseline.read_bytes()
+            p = subprocess.run([sys.executable, str(Path(S.__file__)), "--root", str(r.root),
+                                "--source", "scripts/nowhere.py", "--all-users", "--update"],
+                               capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(2, p.returncode)
+            self.assertEqual(before, r.baseline.read_bytes())
+
+    def test_all_users_mixes_are_refused(self):
+        with Repo() as r:
+            r.snapshot()
+            before = r.baseline.read_bytes()
+            for argv in (["--all-users", "--update"],
+                         ["--source", "scripts/engine.py", "--all-users", "--file", "documents/design.md"],
+                         ["--source", "scripts/engine.py", "--all-users", "--all-roots", "--update"]):
+                p = subprocess.run([sys.executable, str(Path(S.__file__)), "--root", str(r.root), *argv],
+                                   capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(2, p.returncode, argv)
+            self.assertEqual(before, r.baseline.read_bytes())
+
+    def test_source_alone_still_refused_and_points_to_all_users(self):
+        with Repo() as r:
+            r.snapshot()
+            p = subprocess.run([sys.executable, str(Path(S.__file__)), "--root", str(r.root),
+                                "--source", "scripts/engine.py", "--update"],
+                               capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(2, p.returncode)
+            self.assertIn("--all-users", p.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

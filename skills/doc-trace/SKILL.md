@@ -132,6 +132,10 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --all-roots --root . --u
 # 근거 하나만 읽었으면 그 하나만 찍는다 — 남의 것과 섞였을 때도 같다
 python <ai_agent_skills>/scripts/check_doc_staleness.py --root . \
        --file <내 문서> --source <읽은 근거> --update
+
+# 근거 하나가 문서 여럿을 짚었고 그 diff 를 읽었으면 — 미리보기 뒤 그 근거의 쌍만 모아 찍는다(Q-365)
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root . --source <읽은 근거> --all-users
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root . --source <읽은 근거> --all-users --update
 ```
 
 > **문서를 «실제로 고친 뒤에만» 돌린다.** 읽지 않고 갱신하면 **거짓 신선**이 된다 —

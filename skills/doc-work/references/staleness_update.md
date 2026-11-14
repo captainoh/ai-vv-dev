@@ -60,13 +60,14 @@ python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> \
 
 ```bash
 git diff <근거>                    # 1) 근거의 diff 를 «한 번» 읽는다 — 주석 · 닻 한 줄뿐인가
-python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --who-uses <근거>   # 2) 그 근거를 둔 문서
-#  3) 목록의 문서마다 «그 근거만» 찍는다 — 같은 문서의 다른 근거는 그대로 남는다
-python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --file <문서> --source <근거> --update
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --source <근거> --all-users            # 2) 미리보기 — 찍을 쌍 · 다른 근거도 바뀐 문서
+python <ai_agent_skills>/scripts/check_doc_staleness.py --root <루트> --source <근거> --all-users --update   # 3) 그 근거의 쌍만 모아 찍는다
 ```
 
+**미리보기에 «다른 근거도 바뀜» 이 붙은 문서는 그 근거가 아직 STALE 로 남는다** — 그 근거는 따로 읽고 찍는다.
 **diff 가 주석 한 줄을 넘으면 이 길을 쓰지 않는다** — 문서마다 열어 대조한다(위 1번 그대로).
-도구에 «근거 하나로 모아 찍기» 를 둘지는 대기열 `Q-365` 가 갖는다.
+쌍마다 찍는 길(`--who-uses <근거>` → 문서마다 `--file <문서> --source <근거> --update`)도 그대로 돈다 — 목록 일부만 찍을 때 쓴다.
+규범은 감시 설계 [DD-RM-06]<!--r317732756789--> 의 `--source` 표가 갖는다(2026-11-14 · `Q-365`).
 
 **«읽은 것만 찍는다»** — 전량 `--update` 는 남의 문서에도 검토 도장을 찍는다.
 **`--file` 만으로는 반쪽이다** — 읽은 것은 **문서**인데 찍히는 것은 **근거**다.

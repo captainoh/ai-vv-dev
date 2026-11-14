@@ -14,7 +14,7 @@ tag: t741545896573
 | **닫은 칸** | `Q-425`(이 파일의 닻) |
 | **닫은 칸** | [Q-427]<!--t590449371864--> |
 | **새 칸** | [Q-431]<!--r418931283626--> — 흡수한 module 이 짝 저장소로도 쓰일 때 그 루트의 자동 로드 파일 |
-| **경위** | [repo_env_config_w15 계획서](../../Works/repo_env_config_w15/work_plan.md) · [진척](../../Works/repo_env_config_w15/work_task.md) · [결과 보고](../../Works/repo_env_config_w15/walkthrough.md) · [doc_checker Phase 283](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_283.md) |
+| **경위** | [repo_env_config_w15 계획서](../../Works/repo_env_config_w15/work_plan.md)<!--r767846227329--> · [진척](../../Works/repo_env_config_w15/work_task.md)<!--r800116501284--> · [결과 보고](../../Works/repo_env_config_w15/walkthrough.md)<!--r405576242251--> · [doc_checker Phase 283](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_283.md)<!--r838440161251--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---

@@ -31,7 +31,7 @@ tag: t800116501284
 - [x] `SyRS` 층 커밋 `5dddee9b`
 - [x] `SDD` 층 — [DD-RM-77]<!--r170893669089-->(050 `§5.5` · 장치 설정 물려받기 · `검사 D66`) · [DD-RM-78]<!--r116480448600-->(020 `§2.5` · `test_python`) 신설 · 050 `§5.1` 열쇠 행 · 031 설정 행 곁 한 줄 · 진입 `implements` · `Traceability` §4.2 두 행 · 변경이력 · Tag · 사슬 집계 재생성 · 신선도 하나 판정(`invocation_map`) · 구현 계획서 다섯은 구현 층까지 STALE · 표면 검토 020 · 050 «물음 2 · 지적 0» · 031 «물음 2 · 지적 1»(`C2` L599 — 이번에 쓴 줄이 아닌 옛 줄 «지금처럼») — **멈춤**(미커밋)
 - [x] `SDD` 층 커밋 `dec931e8`(L599 «지금처럼» → «hook 과 같이» 포함)
-- [x] 구현 — [doc_checker Phase 283](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_283.md) · 실제 conda 환경으로 13단계 42 통과(`numpy` · `fastapi` 포함)
+- [x] 구현 — [doc_checker Phase 283](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_283.md)<!--r838440161251--> · 실제 conda 환경으로 13단계 42 통과(`numpy` · `fastapi` 포함)
 - [x] 규격 · 판 `v8.297` — 검사 목록 `D66` 행 · `D35` 행 한 줄 · 변경로그 · 설정 열쇠 · 이행표 칸(마지막)
 - [x] 마감 — `walkthrough` · 완료 706차 · `Q-425` · `Q-427` 닫음(닻 승계) · 조율표
 - [x] 검사 — `check_all` 1 ~ 18 통과 · 신선도 쌍 쉰다섯 판정(서술이 바뀐 곳은 `Guide/system_internals.md` 둘 · 용어집 «장치 설정» 한 행) · 회귀 한 건(배포 사본 대조 — `doc-verify` 를 고쳐 Antigravity copy 가 뒤처졌다)은 원래 작업 폴더로 들인 뒤 그 폴더의 `install/sync_all.ps1` 로 맞춘다

@@ -14,7 +14,7 @@ tag: t767846227329
 | **변경 대상(예정)** | 권고안이면 요구 둘 신설(`SyRS`) · 감시 설계(`031` 설정 행 · `050` [설정파일]<!--r284756006030--> · [DD-RM-26]<!--r806728040674--> · `020` [DD-RM-21]<!--r933993586605-->) · `hooks/surface_check_notice.py` · `scripts/check_surface.py` · `scripts/check_docs.py`(`검사 D35` · 열쇠 목록) · `scripts/check_all.py`(13단계) · 시험 · 규격 이행표 · 판 |
 | **성격** | **조율형** — 이 `Works` 와 감시 층 `doc_checker` Feature 의 Phase 283. 조율표는 «설계 판단» 절 끝([체계 §4.8.8]<!--r135776853986-->) |
 | **진척** | [work_task.md](work_task.md)<!--r800116501284--> · 결과는 [walkthrough](walkthrough.md)<!--r405576242251--> |
-| **상태** | 닫혔다(2026-11-14) — 결과는 [walkthrough](walkthrough.md) · 완료 706차 · 판 `v8.297` — 물음 1 (가) · 2 (가) · 3 권고 · 4 올림 · 5 권고(조정 쪽 결정 · 사람 위임 «(3) aas 위임.») |
+| **상태** | 닫혔다(2026-11-14) — 결과는 [walkthrough](walkthrough.md)<!--r405576242251--> · 완료 706차 · 판 `v8.297` — 물음 1 (가) · 2 (가) · 3 권고 · 4 올림 · 5 권고(조정 쪽 결정 · 사람 위임 «(3) aas 위임.») |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261113_7` |
 
 ---
@@ -164,7 +164,7 @@ tag: t767846227329
 | Phase | 무엇 | 자리 |
 |-------|------|------|
 | A | 요구 · 설계 층 — [SR-204]<!--r909450208459--> · [SR-205]<!--r102336904891--> · [DD-RM-77]<!--r170893669089--> · [DD-RM-78]<!--r116480448600--> | 여기(이 폴더) |
-| B | 구현 — `device_config` · hook · 표면 검사기 · `검사 D35` · `D66` · 13단계 · 시험 | [doc_checker Phase 283](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_283.md) |
+| B | 구현 — `device_config` · hook · 표면 검사기 · `검사 D35` · `D66` · 13단계 · 시험 | [doc_checker Phase 283](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_283.md)<!--r838440161251--> |
 | C | 규격 · 판 `v8.297` · 이행표 · 마감 | 여기(이 폴더) |
 
 ## 5. 영향 범위
@@ -194,7 +194,7 @@ tag: t767846227329
 
 계획 물음은 다 권고대로였다(조정 쪽 결정 · 사람 위임). 계획과 달라진 것 둘 —
 물음 2 의 «잴 것» 이 동시 `conda run` 을 깨뜨려(한 조각만 산다) 설계가 «실행 파일을 한 번 풀어 조각에 쓴다» 로 섰고,
-«두 벌이 다르면 알린다» 가 새 `검사 D66` 이 되었다. 계획대로 되지 않은 것은 [walkthrough](walkthrough.md) 가 갖는다.
+«두 벌이 다르면 알린다» 가 새 `검사 D66` 이 되었다. 계획대로 되지 않은 것은 [walkthrough](walkthrough.md)<!--r405576242251--> 가 갖는다.
 
 ## 변경이력
 

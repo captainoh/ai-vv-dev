@@ -71,7 +71,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from struct_words import GLOSS, strip_gloss  # noqa: E402 — 구조 낱말의 병기를 떼고 견준다(DD-RM-59)
 # 문서 루트를 훑는 자리는 비밀 등급 폴더를 빼고 훑는다(DD-RM-61) — 자리마다 거르지 않는다
-from doc_scope import is_secret, iter_docs, read_policy, secret_link_target  # noqa: E402
+from doc_scope import is_secret, read_policy, secret_link_target  # noqa: E402
+from doc_scope import iter_docs as _walk_docs  # noqa: E402 — 이 모듈은 아래 `iter_docs` 로 감싸 쓴다(한 실행 캐시)
 import device_config  # noqa: E402 — 장치 설정을 찾는 함수 «하나»(DD-RM-77)
 
 # ── [체계 §5.2.1]<!--r497268568364--> status 전체 목록 ───────────────────────────────
@@ -570,9 +571,43 @@ class Doc:
 #   🔴 `load` 는 «사본» 을 돌려준다 — `run_one` 이 `is_new` 를, 배포 자리 검사가 `rel` 을 고쳐 쓴다.
 #      줄 · 마스크 · frontmatter 는 나눠 쓴다 — 고쳐 쓰는 검사가 없다(2026-11-13 grep).
 #   실측(2026-11-13 프로파일): `load` 56,477회 · `section_node_dirs` 6,477회 — 둘이 시간의 약 58% 였다.
+#   🔴 경로 풀기 · 문서 훑기도 같은 수명이다(2026-11-14 · `Q-417`) — 전제는 «한 실행 안에서 검사기는
+#      파일을 쓰지 않는다» 이다. 실측(2026-11-14 프로파일): `Path.resolve` 55,439회(서로 다른 경로 11,277개)
+#      · 같은 루트 훑기 44회 — 합쳐 약 36% 였다.
 _LOAD_CACHE: dict = {}
 _SECTION_NODE_CACHE: dict = {}
+_RESOLVE_CACHE: dict = {}
+_WALK_CACHE: dict = {}
 _CACHE_ON = False
+
+
+def resolved(p) -> Path:
+    """`Path(p).resolve()` — 한 실행 안에서는 경로 글자마다 한 번만 푼다([SDD_RM §2.3]<!--r132571989905-->).
+
+    🔴 검사 함수는 맨 `.resolve()` 를 쓰지 않고 이것을 부른다 — 시험이 지킨다(`test_check_docs_path_cache`).
+       실행 밖(생성기 · hook)에서는 매번 푼다. 값은 바뀌지 않는 `Path` 라 나눠 줘도 된다.
+    """
+    if not _CACHE_ON:
+        return Path(p).resolve()
+    k = str(p)
+    v = _RESOLVE_CACHE.get(k)
+    if v is None:
+        v = _RESOLVE_CACHE[k] = Path(p).resolve()
+    return v
+
+
+def iter_docs(docs_root: Path, pattern: str = "*.md") -> list[Path]:
+    """`doc_scope.iter_docs` — 한 실행 안에서는 (루트, 무늬)마다 한 번만 훑고 «사본» 을 준다.
+
+    🔴 받은 쪽이 목록을 고쳐도 다음 훑기에 번지지 않게 사본이다. 실행 밖에서는 매번 훑는다.
+    """
+    if not _CACHE_ON:
+        return _walk_docs(docs_root, pattern)
+    k = (str(docs_root), pattern)
+    v = _WALK_CACHE.get(k)
+    if v is None:
+        v = _WALK_CACHE[k] = _walk_docs(docs_root, pattern)
+    return list(v)
 
 
 def _reset_run_caches(on: bool) -> None:
@@ -580,6 +615,8 @@ def _reset_run_caches(on: bool) -> None:
     _LOAD_CACHE.clear()
     _ENTRY_CACHE.clear()
     _SECTION_NODE_CACHE.clear()
+    _RESOLVE_CACHE.clear()
+    _WALK_CACHE.clear()
     # 🔴 이 모듈의 `lru_cache` 도 함께 비운다 — 그 기억도 문서 내용에서 나온다(`_node_folders` 는
     #    `section_node_dirs` 의 결과를 다시 기억한다). 셋만 비우면 다음 실행이 여전히 낡은 판정을 받는다.
     for v in list(globals().values()):
@@ -834,13 +871,13 @@ def check_links(doc: Doc, root: Path) -> list[Finding]:
                                    "`](파일.md) §N` 으로 적는다"))
             if not t:
                 continue                   # 같은 파일 안 앵커 — 위에서 이미 알렸다
-            resolved = (doc.path.parent / t).resolve()
-            if resolved.exists():
+            dest = resolved(doc.path.parent / t)
+            if dest.exists():
                 continue
             if _secret_dest(doc, t, root):
                 continue                   # 비밀 참조 — 대상이 없는 것은 «의도된 부재» 다(DD-RM-62)
             try:
-                resolved.relative_to(root.resolve())
+                dest.relative_to(resolved(root))
                 note = ""
             except ValueError:
                 # 🔴 종전 단서(«sub repo 단독이면 정상»)를 걷었다 (2026-08-25 · 예정 117).
@@ -864,7 +901,7 @@ def _depth_hint(root: Path, target: str) -> str:
         tail = tail[3:]
     if not tail:
         return ""
-    parent = root.resolve().parent
+    parent = resolved(root).parent
     for base in (parent, *(d for d in parent.iterdir() if d.is_dir())):
         try:
             if (base / tail).exists():
@@ -1956,7 +1993,7 @@ def _worktree_layout(root_s: str) -> tuple[Path, frozenset]:
     같은 저장소의 worktree(원래 폴더 포함)는 형제가 아니다 — 같은 사전이 한 벌 더 잡힌다.
     git 이 답하지 못하면 종전 그대로(루트의 부모 · 자기만).
     """
-    here = Path(root_s).resolve()
+    here = resolved(Path(root_s))
     same = {here}
     try:
         r = subprocess.run(["git", "-C", str(here), "rev-parse", "--git-dir", "--git-common-dir"],
@@ -1969,9 +2006,9 @@ def _worktree_layout(root_s: str) -> tuple[Path, frozenset]:
         return here.parent, frozenset(same)
     for line in w.stdout.splitlines():
         if line.startswith("worktree "):
-            same.add(Path(line[len("worktree "):].strip()).resolve())
+            same.add(resolved(Path(line[len("worktree "):].strip())))
     git_dir, common = (here / p for p in r.stdout.split(chr(10))[:2])
-    git_dir, common = git_dir.resolve(), common.resolve()
+    git_dir, common = resolved(git_dir), resolved(common)
     if git_dir != common and common.name == ".git":      # 딸린 worktree — 원래 폴더는 공통 `.git` 의 부모
         return common.parent.parent, frozenset(same)
     return here.parent, frozenset(same)
@@ -1997,7 +2034,7 @@ def _sibling_repo_names(root: Path) -> set[str]:
     mine = same_repo_trees(root)
     try:
         return {d.name for d in workspace_of(root).iterdir()
-                if d.is_dir() and d.resolve() not in mine and (d / DOCS_HOME).is_dir()}
+                if d.is_dir() and resolved(d) not in mine and (d / DOCS_HOME).is_dir()}
     except OSError:
         return set()
 
@@ -2067,7 +2104,7 @@ def _link_target(path: Path, root: Path, target: str) -> str | None:
     if not t or "://" in t:
         return None
     try:
-        return str((path.parent / t).resolve().relative_to(root.resolve())).replace("\\", "/")
+        return str(resolved(path.parent / t).relative_to(resolved(root))).replace("\\", "/")
     except (ValueError, OSError):
         return None
 
@@ -4450,7 +4487,7 @@ def check_tags(root: Path, docs_dir: Path,
     #       여기 리터럴로 두면 축을 열고 닫을 때 두 벌이 갈라진다.
     #    🔴 파일 칸도 폴더 칸과 같이 맡는다 (2026-09-15 · Q-261 · [SDD_RM §13.3.1]<!--r196456795896-->).
     judged = [docs_dir]
-    is_main = docs_dir.resolve() == home.resolve() or not home.is_dir()
+    is_main = resolved(docs_dir) == resolved(home) or not home.is_dir()
     if is_main:
         judged += [d for d in extra_anchor_dirs
                    if anchor_spot_files(d) and d.name not in axis_dirs]
@@ -4466,21 +4503,21 @@ def check_tags(root: Path, docs_dir: Path,
         #    폴더 비교로는 모자라다. 한 자리는 «한 번만» 센다(2026-08-21 선례).
         picked: set = set()
         for f in [x for d in where for x in anchor_spot_files(d)]:
-            if f.resolve() in picked:
+            if resolved(f) in picked:
                 continue
-            picked.add(f.resolve())
+            picked.add(resolved(f))
             d = load(f, root)
             m = FM_ANCHOR.match(str(d.frontmatter.get("tag", "")).strip())
             if m:
                 anchors.setdefault(m.group(1), []).append(f"{d.rel}:1")
-                anchored.add(f.resolve())
+                anchored.add(resolved(f))
 
     _fm_anchors(judged + [home] + extra_anchor_dirs)
 
     for f in [x for d in judged for x in anchor_spot_files(d)]:
-        if f.name == "Tag.md" or f.resolve() in seen:
+        if f.name == "Tag.md" or resolved(f) in seen:
             continue
-        seen.add(f.resolve())
+        seen.add(resolved(f))
         doc = load(f, root)
         for i, line in enumerate(doc.lines, 1):
             if doc.in_fence[i - 1]:
@@ -4540,7 +4577,7 @@ def check_tags(root: Path, docs_dir: Path,
                 #    🔴 닻이 «없는» 목적지는 대상이 아니다 — 그것이 규격상 «바닥» 이다
                 #       (폴더 · 비-`.md` · 저장소 밖 · 배포 자산).
                 for m in PLAIN_MD_LINK.finditer(bare):
-                    tgt = (doc.path.parent / m.group(1).split("#")[0]).resolve()
+                    tgt = resolved(doc.path.parent / m.group(1).split("#")[0])
                     if tgt in anchored:
                         out.append(Finding("D15", doc.rel, i,
                                            "목적지가 `.md` 인데 열쇠가 없다",
@@ -4588,9 +4625,9 @@ def check_tags(root: Path, docs_dir: Path,
     #    빠져나갔다 — 미해소 판정만 이 뒤에 있어 그것 하나만 축을 넘고 있었다.
     for base in [d for d in (*extra_anchor_dirs, home) if d.is_dir()]:
         for f in iter_docs(base):
-            if f.name == "Tag.md" or f.resolve() in seen:
+            if f.name == "Tag.md" or resolved(f) in seen:
                 continue                       # 판정 축에서 이미 봤다 — 두 번 세지 않는다
-            seen.add(f.resolve())
+            seen.add(resolved(f))
             doc = load(f, root)
             for i, line in enumerate(doc.lines, 1):
                 if doc.in_fence[i - 1]:
@@ -6416,7 +6453,7 @@ def _ref_targets(root_str: str, docs: str) -> dict:
             url = LINK_URL.search(cells[-1])
             if not url:
                 continue
-            tgt = str((entry.parent / url.group(1)).resolve())
+            tgt = str(resolved(entry.parent / url.group(1)))
             if SEC_ONLY.match(cells[0]):
                 for num in re.findall(r"§([\d.]+)", cells[0]):
                     sysmap.setdefault(num, tgt)     # 「`§3 짝`」 은 위 정규식에서 걸러진다
@@ -7044,13 +7081,13 @@ def _node_folders(root_str: str, docs: str) -> dict:
     out: dict = {}
     for d in nodes:
         e = entries.get(d)
-        out[str(Path(d).resolve())] = str((root / e.rel).resolve()) if e is not None else None
+        out[str(resolved(Path(d)))] = str(resolved(root / e.rel)) if e is not None else None
     return out
 
 
 def _space_of_path(root: Path, docs: str, here: Path) -> tuple:
     """그 파일의 번호 공간 — 한 파일, 또는 «절 노드» 폴더의 진입점과 조각 전부 ([SDD_RM §19.2]<!--r923014578080-->)."""
-    here = Path(here).resolve()
+    here = resolved(Path(here))
     nodes = _node_folders(str(root), docs)
     folder = None
     if str(here.parent) in nodes:
@@ -7061,7 +7098,7 @@ def _space_of_path(root: Path, docs: str, here: Path) -> tuple:
             folder = pair
     if folder is None:
         return (str(here),)
-    files = {str(x.resolve()) for x in folder.glob("*.md")}
+    files = {str(resolved(x)) for x in folder.glob("*.md")}
     if nodes.get(str(folder)):
         files.add(nodes[str(folder)])
     return tuple(sorted(files))
@@ -7129,7 +7166,7 @@ def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
     tgts = _ref_targets(rs, docs)
     label_tail = _label_tail(rs)
     names = _name_index(rs)
-    root_res = root.resolve()
+    root_res = resolved(root)
     source = space_fn is None
     space: tuple | None = None
 
@@ -7144,7 +7181,7 @@ def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
     def entry_space(key: str) -> tuple:
         # 🔴 진입점을 가리키면 «그 설계» 다 — 조각은 그 파일만 본다(링크가 틀린 조각이면 알린다)
         nodes = _node_folders(rs, docs)
-        return _space_of_path(root, docs, Path(key)) if str(Path(key).resolve()) in nodes.values() else (key,)
+        return _space_of_path(root, docs, Path(key)) if str(resolved(Path(key))) in nodes.values() else (key,)
 
     def resolve(kind: str, key: str, num: str) -> tuple | None:
         if kind == "self":
@@ -7220,7 +7257,7 @@ def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
                 kind, key, lab, form, und = "label", lm.group(1), lm.group(1), "표지", False
             elif (km := _LINK_TAIL.search(pre)):
                 und = False
-                f = (here.parent / km.group(1)).resolve()
+                f = resolved(here.parent / km.group(1))
                 form = "링크"
                 kind, key, lab = ("file", str(f), km.group(1).rsplit("/", 1)[-1]) \
                     if f.is_file() and f.is_relative_to(root_res) else ("silent", "", km.group(1))
@@ -7233,12 +7270,12 @@ def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
                 tok = nm.group(1)
                 cand = None
                 if "/" in tok:
-                    p = (here.parent / (tok if tok.endswith(".md") else tok + ".md")).resolve()
+                    p = resolved(here.parent / (tok if tok.endswith(".md") else tok + ".md"))
                     cand = (str(p),) if p.is_file() else names.get(tok.rsplit("/", 1)[-1])
                 else:
                     cand = names.get(tok)
-                ok1 = bool(cand) and len(cand) == 1 and Path(cand[0]).resolve().is_relative_to(root_res)
-                kind, key, lab = (("file", str(Path(cand[0]).resolve()), tok) if ok1
+                ok1 = bool(cand) and len(cand) == 1 and resolved(Path(cand[0])).is_relative_to(root_res)
+                kind, key, lab = (("file", str(resolved(Path(cand[0]))), tok) if ok1
                                   else ("silent", "", tok))
                 lab = lab.rsplit("/", 1)[-1]      # 알림에는 파일 이름만 — 긴 경로가 번호를 잘라 먹는다
                 # 🔴 «하나로 풀렸는데 루트 밖» 은 판정할 수 없는 것이지 모르는 것이 아니다 — 조용하다
@@ -7311,7 +7348,7 @@ def _anchor_files(root_str: str) -> dict:
     pat = re.compile("<!--t(" + chr(92) + "d{12,})-->")
     out: dict = {}
     home, extra = anchor_dirs(root)
-    for f in {x.resolve() for name in (home, *extra) for x in anchor_spot_files(root / name)}:
+    for f in {resolved(x) for name in (home, *extra) for x in anchor_spot_files(root / name)}:
         for num in pat.findall(f.read_text(encoding="utf-8", errors="replace")):
             out.setdefault(num, set()).add(str(f))
     return {k: tuple(sorted(v)) for k, v in out.items()}
@@ -7329,7 +7366,7 @@ def _local_anchor_numbers(root_str: str) -> frozenset | None:
     if not [s for s in spots if s.is_dir() or anchor_spot_files(s)]:
         return None
     nums = set(_anchor_files(root_str))
-    for f in {x.resolve() for s in spots for x in anchor_spot_files(s)}:
+    for f in {resolved(x) for s in spots for x in anchor_spot_files(s)}:
         head = f.read_text(encoding="utf-8", errors="replace").replace(chr(13), "")
         if head.startswith("---" + chr(10)):
             end = head.find(chr(10) + "---", 3)
@@ -7344,7 +7381,7 @@ _RUN_ROOTS: tuple[str, ...] = ()
 def set_run_roots(roots) -> None:
     """형제 루트 층의 범위를 정한다 — `gen_tags` 의 `main()` 이 루트 목록을 넘기는 것과 같은 자다."""
     global _RUN_ROOTS
-    _RUN_ROOTS = tuple(str(Path(r).resolve()) for r in roots)
+    _RUN_ROOTS = tuple(str(resolved(Path(r))) for r in roots)
     _sibling_numbers.cache_clear()
     _code_map_targets.cache_clear()
 
@@ -7356,8 +7393,8 @@ def _sibling_numbers(root_str: str) -> frozenset:
     🔴 형제 둘 이상에 있는 번호는 뺀다 — 어느 쪽인지 정할 수 없다.
     🔴 `--root <module>` 로 부르면 형제가 없다 — 단독 저장소는 캐시가 맡는다(전과 같다).
     """
-    here = str(Path(root_str).resolve())
-    roots = _RUN_ROOTS or tuple(str(p.resolve()) for p in doc_roots_or_self(Path(root_str)))
+    here = str(resolved(Path(root_str)))
+    roots = _RUN_ROOTS or tuple(str(resolved(p)) for p in doc_roots_or_self(Path(root_str)))
     count: dict[str, int] = {}
     for q in roots:
         if q == here:
@@ -7406,7 +7443,7 @@ def _code_map_targets(root_str: str) -> dict:
     for q in roots:
         for num, files in _anchor_files(q).items():
             owners.setdefault(num, set()).update(files)
-    map_dirs = [Path(q).joinpath(*CODE_MAP_PARTS).resolve() for q in roots]
+    map_dirs = [resolved(Path(q).joinpath(*CODE_MAP_PARTS)) for q in roots]
     out: dict = {}
     for num, files in owners.items():
         owner = _one_owner(files)
@@ -7420,8 +7457,8 @@ def _code_map_targets(root_str: str) -> dict:
 
 def _map_roots(root_str: str) -> tuple:
     """과녁을 찾는 루트 — 그 루트와 그 실행의 루트 목록(형제 루트 풀이와 같은 자)."""
-    here = str(Path(root_str).resolve())
-    roots = _RUN_ROOTS or tuple(str(p.resolve()) for p in doc_roots_or_self(Path(root_str)))
+    here = str(resolved(Path(root_str)))
+    roots = _RUN_ROOTS or tuple(str(resolved(p)) for p in doc_roots_or_self(Path(root_str)))
     return roots if here in roots else (here, *roots)
 
 
@@ -7484,7 +7521,7 @@ def check_map_section_refs(doc, root: Path, docs: str, targets: dict) -> list[Fi
     if not targets or not _map_ref_source(doc):
         return []
     if doc.frontmatter.get("type") == "sdd" and not _round_done(
-            str(_design_entry(doc.path.resolve(), (root / docs).resolve()))):
+            str(_design_entry(resolved(doc.path), resolved(root / docs)))):
         return []
     out: list[Finding] = []
     for i, line in enumerate(doc.lines):
@@ -7492,7 +7529,7 @@ def check_map_section_refs(doc, root: Path, docs: str, targets: dict) -> list[Fi
             continue
         for m in MAP_REF.finditer(line):
             t = targets.get(m.group(1))
-            if t and Path(t) != doc.path.resolve():
+            if t and Path(t) != resolved(doc.path):
                 out.append(Finding("D60", doc.rel, i + 1,
                                    f"박제 지도의 절을 닻으로 가리킨다 — {_map_shown(root, t)}", MAP_REF_FIX))
     return out
@@ -8214,7 +8251,7 @@ def check_root_instruction(root: Path, docs: str = "documents") -> list[Finding]
             t = target.partition("#")[0].strip()
             if not t or re.match(r"^(https?|mailto|file):", t):
                 continue                # 같은 파일 안 · 바깥 주소 — 이 검사 밖이다
-            if not (path.parent / t).resolve().exists():
+            if not resolved(path.parent / t).exists():
                 out.append(Finding("D65", doc.rel, i, f"가리키는 파일이 없다: {t}",
                                    "새 세션이 끊긴 길을 믿는다 ([SR-203])"))
         for m in re.finditer(r"<!--r(\d{12,})-->", bare):
@@ -8381,9 +8418,9 @@ def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
     # 🔴 시험 폴더는 «주석 · 문서 문자열» 만 읽는다 (2026-09-15 · Q-262 · [SDD_RM §20.4.1]<!--r408728618760--> · SR-60).
     #    종전에는 폴더를 통째로 뺐다 — 요구가 빼는 것은 시험 «자산» 이고 주석은 자산이 아니다.
     #    소스 폴더 목록에 이미 든 파일은 소스로 한 번만 읽는다.
-    seen = {x.resolve() for x in src}
+    seen = {resolved(x) for x in src}
     for f in source_files(root, testing_dirs(root)):
-        if f.resolve() not in seen:
+        if resolved(f) not in seen:
             out += source_file_refs(root, f, docs, notes_only=True)
     return out
 
@@ -8844,7 +8881,7 @@ def _run(root: Path, docs: str, th: Thresholds | None = None,
     th = th or Thresholds()
     findings: list[Finding] = []
     anchors = _anchor_numbers(root)          # D17 — 마커의 번호가 닻에 있나
-    map_targets = _code_map_targets(str(root.resolve()))   # D60 — 지도 절 닻(형제 루트까지)
+    map_targets = _code_map_targets(str(resolved(root)))   # D60 — 지도 절 닻(형제 루트까지)
     for path in iter_docs(docs_dir):
         if HANDOFF_DIR in path.parts and CLOSED_HANDOFF_DIR in path.parts:
             continue                        # 🔴 닫힌 재개 문서는 보지 않는다 — 아래 근거

@@ -1205,7 +1205,7 @@ python scripts/check_docs.py --root <루트> --print-config
 
 ## 변경이력
 
-- **2026-11-14 (3차)** — §4.9 호출 순서 앞에 «`--source <근거> --all-users` 는 `stamp_all_users()` 로 간다» 한 줄(`Q-365`). 경위: [Q-365 계획서](../Works/staleness_bulk_stamp_q365/work_plan.md)
+- **2026-11-14 (3차)** — §4.9 호출 순서 앞에 «`--source <근거> --all-users` 는 `stamp_all_users()` 로 간다» 한 줄(`Q-365`). 경위: [Q-365 계획서](../Works/staleness_bulk_stamp_q365/work_plan.md)<!--r168187820341-->
 
 - **2026-11-14 (2차)** — 검사 묶음 표에 20 단계 «장부 대조»(병렬 가지만 · 판 `v8.299`) · `H1` 흐름 그림에 장부 알림 한 줄. 경위: [W20 계획서](../Works/number_ledger_w20/work_plan.md)<!--r273612796532-->
 

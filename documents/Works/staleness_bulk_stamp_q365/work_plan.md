@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-14
-status: draft
+status: closed
+tag: t168187820341
 ---
 
 # 신선도 도구에 «근거 하나로 모아 찍기» 를 둔다(대기열 `Q-365` · 첫 병렬 시범) — 계획
@@ -9,12 +10,12 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-365]<!--r661011227838--> — 사람이 첫 병렬 시범으로 열었다(트리거는 차지 않았다) |
+| **대기열** | [Q-365](../../Project_Task/completed_691_720/entry_2026-11-14_q365_bulk_stamp.md)<!--r661011227838--> — 사람이 첫 병렬 시범으로 열었다(트리거는 차지 않았다) |
 | **변경 대상** | `scripts/check_doc_staleness.py` · `tests/test_doc_staleness.py` · `documents/SDD/020_SDD_rule_monitoring/040_relation.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `skills/doc-work/references/staleness_update.md` · `skills/doc-trace/SKILL.md` · `documents/Guide/system_internals.md` · `documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md` · `documents/Implementation/rule_monitoring/relation_checkers/feature_task/` 의 새 Phase 파일 하나 · `documents/Works/staleness_bulk_stamp_q365/work_plan.md` · `documents/Works/staleness_bulk_stamp_q365/work_task.md` · `documents/Works/staleness_bulk_stamp_q365/walkthrough.md` |
 | **들이기 때만**(공유 파일 · 작업 단계에서 안 고친다) | `documents/Project_Task.md`(`Q-365` 칸) · `documents/Project_Task/completed_691_720.md` 와 새 완료 항목 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Implementation/rule_monitoring/relation_checkers/feature_task.md`(생성물) · `documents/Works/README.md`(생성물) · 신선도 · 경고 기준선 |
 | **성격** | 단일 Feature 작업 — `relation_checkers`(신선도 검사기의 Feature) 한 Phase. 자리 판정(`doc-place` · 2026-11-14): 앞선 `W18` 과 같은 꼴(Works 계획 + Feature Phase) |
 | **짝** | 같은 때 `aas-worker-20261113-6` 이 `Q-434`(문서 검사 흩기)를 계획한다 — 첫 병렬 시범 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r774394499731--> · 결과는 [walkthrough](walkthrough.md)<!--r519453327932--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261113-7`(계획 단계) |
 
 ---

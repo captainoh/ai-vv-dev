@@ -1,7 +1,8 @@
 ---
 type: phase
 updated: 2026-11-14
-status: draft
+status: closed
+tag: t344495083498
 ---
 
 ## Phase 235 — 신선도 «근거 하나로 모아 찍기» — `--source <근거> --all-users` (2026-11-14)
@@ -9,16 +10,16 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md) · 앞 Phase [234](phase_234.md) · [Q-365 계획서](../../../../Works/staleness_bulk_stamp_q365/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r391690730822--> · 앞 Phase [234](phase_234.md)<!--r336724388657--> · [Q-365 계획서](../../../../Works/staleness_bulk_stamp_q365/work_plan.md)<!--r168187820341--> |
 | **대기열** | `Q-365` — 사람이 첫 병렬 시범으로 열었다 · 이 Phase 번호는 조정자의 번호 장부가 발급했다(`Phase-rule_monitoring.relation_checkers-235`) |
 | **이행** | 감시 설계 [DD-RM-06]<!--r317732756789--> 의 `--source` 표 — 모아 찍기 행과 규범 다섯 |
 | **변경 대상** | `scripts/check_doc_staleness.py`(`stamp_all_users` · `_stale_pair` · `--all-users`) · `tests/test_doc_staleness.py`(`AllUsersStamp` 6건) · `skills/doc-work/references/staleness_update.md` · `skills/doc-trace/SKILL.md` · `documents/Guide/system_internals.md` |
-| **상태** | 작업 단계 — 들이기 대기 |
+| **상태** | 닫았다(2026-11-14) — 완료 714차 · 판 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261113-7` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/staleness_bulk_stamp_q365/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/staleness_bulk_stamp_q365/work_task.md)<!--r774394499731--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -32,4 +33,5 @@ status: draft
 
 ## 변경이력
 
+- **2026-11-14 (닫음)** — 닫았다 — 들이기(첫 병렬 시범의 첫째) · 판 그대로 · 완료 714차.
 - **2026-11-14** — 열었다 — 작업 단계(첫 병렬 시범).

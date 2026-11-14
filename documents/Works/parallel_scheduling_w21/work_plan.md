@@ -11,9 +11,9 @@ status: draft
 |------|------|
 | **대기열** | 없다 — 사람의 지시로 연다 |
 | **발원** | 첫 병렬 시범 — [완료 714차](../../Project_Task/completed_691_720/entry_2026-11-14_q365_bulk_stamp.md)<!--r661011227838--> · [715차](../../Project_Task/completed_691_720/entry_2026-11-14_q434_check_scatter.md)<!--r685311469308--> · 716차(`Q-436` 닫음) |
-| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills.md` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md` · `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/030_SDD_skills.md` · `documents/glossary.md` · `scripts/number_ledger.py` · `tests/test_number_ledger.py` · `skills/doc-coordinate/SKILL.md` · `skills/doc-coordinate/references/handover.md` · `skills/doc-work/SKILL.md` · `skills/doc-work/references/worker_side.md` · `skills/doc-verify/SKILL.md` · `hooks/session_handoff_notice.py` · `documents/Guide/system_internals.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_NNN.md`(새 · 장부) · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 · 장부) · `documents/Works/parallel_scheduling_w21/work_plan.md` · `documents/Works/parallel_scheduling_w21/work_task.md` · `documents/Works/parallel_scheduling_w21/walkthrough.md` |
+| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills.md` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md` · `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/030_SDD_skills.md` · `documents/glossary.md` · `scripts/number_ledger.py` · `tests/test_number_ledger.py` · `skills/doc-coordinate/SKILL.md` · `skills/doc-coordinate/references/handover.md` · `skills/doc-work/SKILL.md` · `skills/doc-work/references/worker_side.md` · `skills/doc-verify/SKILL.md` · `hooks/session_handoff_notice.py` · `documents/Guide/system_internals.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_287.md`(새 · 장부 발급) · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_255.md`(새 · 장부 발급) · `documents/Works/parallel_scheduling_w21/work_plan.md` · `documents/Works/parallel_scheduling_w21/work_task.md` · `documents/Works/parallel_scheduling_w21/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md` · `documents/Project_Task/completed_691_720.md` · 새 완료 항목 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` · 두 Feature 의 `feature_task.md`(생성물) — 판을 올리면 판 걸음의 파일(판 변경로그 · 설정 · 이행표)도 이 단계다(물음 C7) |
-| **필요한 번호** | 요구 `SR` 둘 또는 셋(물음 H2) · 감시 설계 `DD-RM` 둘(물음 C2) · `OC` 없음(기존 `OC-0041` 에 case · 어긋날 때를 더한다) · Phase 둘(`doc_checker` · `doc_procedure`) · 새 `Q` 는 «풀 것과 대안» 의 미룬 몫만큼 0 ~ 3 · 완료 차수 하나(들이기에서) |
+| **필요한 번호** | 장부 발급(2026-11-14 · 조정자 AI 세션 · 손으로 고르지 않는다) — `SR-212` · `SR-213` · `SR-214` · `DD-RM-81` · `DD-RM-82` · Phase `doc_checker` 287 · Phase `doc_procedure` 255. `OC` 없음(기존 `OC-0041` 에 case · 어긋날 때를 더한다) · 새 `Q` 는 «풀 것과 대안» 의 미룬 몫만큼 0 ~ 3(그때 청한다) · 완료 차수 하나(들이기에서) |
 | **성격** | 조율형 `Works` — 고침이 `rule_monitoring` 의 `doc_checker`(장부 스크립트)와 `skills` 의 `doc_procedure`(skill 둘)에 Phase 로 선다. 자리 판정(`doc-place` · 2026-11-14): 앞선 [`W19`](../parallel_bundles_w19/work_plan.md)<!--r120207964480--> · [`W20`](../number_ledger_w20/work_plan.md)<!--r273612796532--> 와 같은 꼴 |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261113-6`(계획 단계) |
@@ -80,7 +80,7 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 | # | 풀 것 | 대안 | 권고 |
 |:-:|---|---|---|
 | R1 | 스케줄을 어디까지 기계가 짜나 | (가) 파일 · 사슬 · 판 · 제공/필요는 기계, 자원은 상한 하나 · (나) 자원도 «검사 무게» 로 어림해 물결을 가른다 · (다) 기계는 그래프만, 물결은 조정자가 손으로 | (가) — 자원은 재지 않았다(확신도 낮음) |
-| R2 | 동시 수 상한 값 | (가) 3 고정 · (나) 설정 열쇠(기본 3) · (다) 상한 없음 — 사람이 정함 | (나) — 장치마다 코어 · 할당량이 다르다 |
+| R2 | 동시 수 상한 값 | **사람의 답으로 고쳤다(2026-11-14)** — 상한은 사람이 장치마다 정하고, AI 가 추천값을 내며, 정한 값은 저장되어 다음 회차에 그대로 쓰인다 · 정한 값이 없으면 추천값을 보이고 묻는다 | 5.2 절 |
 | R3 | 계획 밖 감시의 세기 | (가) 들이기 검사 warning · (나) 오류(사유 없이 못 들임) · (다) 알리기만(작업 중 조정자 호출) | (가) + 작업 중 조정자 호출 — 계획 밖이 늘 잘못은 아니다(시범 둘 다 옳은 고침이었다) |
 | R4 | «변경 대상» 의 꼴 | (가) 지금처럼 머리글 한 칸(경로 백틱) · (나) 계획서 끝 «대상 파일» 목록 절 · (다) frontmatter 필드(규격이 바뀐다 — 감시 설계 `DD-RM-80` 의 «미정» 이 말한 길) | (가) — 시범의 빠짐은 꼴이 아니라 «찾지 않은 것» 이었다. (다)는 판이 크게 오른다 |
 | R5 | 부딪힘 기록을 기계가 확인하나 | (가) 진척 «부딪힘 풀이» 표만(사람 · 조정자가 본다) · (나) 들이기 검사가 합친 커밋에 부딪힘이 있었는지 다시 재고(`git merge-tree`) 표가 비면 warning · (다) 기계 확인 없음 | (가) 먼저 — (나)는 대기열로(첫 L2 가 나면 연다) |
@@ -116,6 +116,19 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 
 **확신도: 중** — 알리기의 효과는 재지 않았다. 막기 셋이 열기 · 발급 자리를 지켜 알리기가 새도 스케줄 없이 열린 가지는 사유를 남긴다.
 
+### 5.2 동시 수 상한 — 사람이 정하고 AI 가 추천한다(사람의 답 · 2026-11-14)
+
+사람의 원문(조정자 AI 세션 전달): «W21 H — 전부 권고 수용. 단 동시 수 상한 값은 사용자가 설정할 수 있게 한다. AI가 장치마다 적절한 값을 추천하고 사람이 결정하면, 그 결정 내용이 다음 회차에 반영 될 수 있게 한다.»
+
+| 무엇 | 안 |
+|---|---|
+| 정하는 이 | 사람 — 조정자 AI 세션이 사람의 답을 받아 `number_ledger.py limit --set N --by <원문>` 으로 적는다. 원문 · 날짜 · 추천값이 함께 남는다 |
+| 저장 자리 | **장치 설정 `.surface_check.json` 의 새 열쇠**(git 밖 · 장치마다 · 찾는 함수는 [DD-RM-77]<!--r170893669089--> 의 하나) — 상한은 코어 · 메모리 · 할당량이 장치마다 달라 저장소에 커밋하면 다른 장치를 틀리게 막는다(물음 C10) |
+| 추천식 | `max(1, min(코어 수 ÷ 8, 메모리 GB ÷ 16))` — 한 묶음의 `check_all` 과 회귀(조각 8개)가 코어 8개쯤을 쓴다는 어림. 이 장치(코어 32 · 64 GB)는 4. 표면 검토 할당량은 기계가 모르므로 추천 문구에 «할당량이 빠듯하면 줄인다» 를 붙인다(확신도 낮음 — 다툼을 재지 않았다) |
+| 지난 회차 | `close-branch` 가 그 가지의 작업 · 들이기 시각과 그때의 상한을 장부 커밋본에 남긴다 — `limit` 이 «지난 회차: 상한 N 에서 들이기 대기 M 분» 을 추천과 함께 보인다. 추천값을 고치는 것은 사람이다 |
+| 값이 없으면 | `open-branch` 가 거부하고 추천값 · 근거 · 정하는 명령을 찍는다 — 조정자 AI 세션은 사람에게 묻고 멈춘다(물음 H4) |
+| 다음 무리가 알아차림 | 세션 시작 hook 의 장부 알림 · `schedule` 첫 줄 · `doc-coordinate` 교대 점검표에 «상한 N(사람이 정함 · 날짜)» — 5.1 절 알리기와 같은 자리 |
+
 ## 6. 사슬 층 판정 — 사람이 층마다 검토한다
 
 | 층 | 무엇 | 판정 |
@@ -144,7 +157,10 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 |:-:|---|---|---|
 | H1 | 5 절 «풀 것과 대안» 의 권고 열하나 | **(가) 권고대로** | 칸마다 고른다 |
 | H2 | 요구 신설 수 | **(가) 셋** — 스케줄 · 계획 밖 알림 · 부딪힘 등급과 기록. 하나씩 판정이 서고 시험이 붙는다 | (나) 둘 — 부딪힘 등급은 설계 규범으로만(요구가 아니라 수단) |
-| H3 | 동시 수 상한의 처음 값 | **(가) 3** | (나) 2 — 시범과 같다 · (다) 4 |
+| H3 | 동시 수 상한의 처음 값 | ~~(가) 3~~ — **답으로 고쳤다**: 사람이 장치마다 정하고 AI 가 추천한다(5.2 절) | — |
+| H4 | 정한 상한이 없는 장치에서 묶음을 열 때 | **(가) 추천값을 보이고 묻는다 — 답 전에는 열지 않는다** | (나) 추천값으로 열고 알린다 — 사람의 «사용자가 설정» 에 어긋난다 |
+
+**답(2026-11-14)** — 사람: «W21 H — 전부 권고 수용. 단 동시 수 상한 값은 사용자가 설정할 수 있게 한다. AI가 장치마다 적절한 값을 추천하고 사람이 결정하면, 그 결정 내용이 다음 회차에 반영 될 수 있게 한다.» — H1 · H2 (가) · H3 은 5.2 절로 · H4 는 새로 생긴 사람 몫(답 전 — 권고 (가)는 사람의 «사용자가 설정» 의 글자에서 나온다).
 
 **조정자 몫**(위임 «이외의 ai_agent_skills 에 관련된 작업에 대한 기존 결정권한 위임은 유효함.»)
 
@@ -158,7 +174,12 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 | C6 | 시범 박제(`Analysis/`)와의 관계 | **(가) 박제는 짝이 들이고, 이 계획은 링크만** — 들어간 뒤 계획서에 열쇠 링크를 단다 | — |
 | C8 | 5.1 절의 판정(막기 셋 · 알리기 다섯 · 오류 문구 · `WP-33` 은 더하지 않음) | **(가) ★ 대로** | (나) `WP-33` 한 줄도 — 적재 상한 여유를 다시 잰 뒤 |
 | C9 | 스케줄을 건너뛴 `open-branch` 를 막나 | **(가) 막는다 — 사유로만 넘긴다** | (나) 알리기만 — 사람이 스케줄 없이 하나만 열 때도 사유가 든다 |
+| C10 | 상한의 저장 자리 | **(가) 장치 설정 `.surface_check.json` 의 새 열쇠** — git 밖 · 장치마다 · 찾는 함수 하나 | (나) `.ledger/` 아래 git 밖 파일 — 무시 규칙을 넓혀야 한다 · (다) `.doccheck.json` — 커밋되어 장치마다 다른 값을 못 담는다 |
+| C11 | 추천식 | **(가) 5.2 절 식**(코어 ÷ 8 · 메모리 GB ÷ 16 중 작은 것) | (나) 코어만 |
 | C7 | 판 | **(가) 올린다(예측) · 하나** — `check_all` 20단계가 새 warning 을 내고 장부 명령이 는다 · 따르는 저장소는 장부가 없으면 «건너뜀» 이라 할 일이 없다(이행 «없음» 예측). 마감에서 `doc-edition` §A 로 다시 판다 | (나) 안 올린다 — 20단계의 새 warning 이 장부 있는 저장소에만 난다는 이유 |
+
+**답(2026-11-14)** — 조정 쪽 결정 · 사람 위임(사람의 말이 아니다): «C1 ~ C9 모두 (가)». 근거 원문 «이외의 ai_agent_skills 에 관련된 작업에 대한 기존 결정권한 위임은 유효함.».
+C10 · C11 은 사람의 답(5.2 절)에서 새로 생긴 물음이다 — 답 전이다. 층 A1 운용 · A2 요구는 이 둘에 기대지 않는다(상한은 «사람이 정한다» 만 요구에 들고, 저장 자리와 식은 설계 몫).
 
 ## 9. 되돌리기
 
@@ -167,6 +188,8 @@ c4 (가) 의 뜻: 설계 [DD-SK-05]<!--r682768128807--> 의 «첫 병렬 시범 
 c4 한정을 걷은 줄은 들이기 커밋에 있어 그 줄만 되살리면 다시 «시범 하나로 한정» 이다.
 
 ## 변경이력
+
+- **2026-11-14 (3차)** — 사람의 답(H1 · H2 권고 · 상한은 사람이 정하고 AI 가 추천 · 다음 회차에 반영) → R2 · H3 고침 · 5.2 절 · 새 사람 몫 H4 · 새 조정자 몫 C10 · C11 · 조정자 답 C1 ~ C9 (가) · 장부 발급 번호 일곱(Claude Opus 5.5 · `aas-worker-20261113-6` · 작업 단계 0).
 
 - **2026-11-14 (2차)** — 사람 요구 «자동 인지 · 준수» → 장치 D13 · 대안 R11 · 5.1 절(막기 셋 · 알리기 다섯 · 오류 문구) · 관찰 7(들인 번호를 «안 쓰인 번호» 로 안내) → 장치 D12 · 대안 R10 · 조정자 몫 물음 C8 · C9 · 변경 대상에 hook `H1` 과 skill 참조 둘 · `main` 받음(`fd4cb4d7`)(Claude Opus 5.5 · `aas-worker-20261113-6` · 계획 단계).
 

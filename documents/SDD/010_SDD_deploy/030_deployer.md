@@ -1,12 +1,13 @@
 ---
 type: sdd
-updated: 2026-11-06
+updated: 2026-11-14
 status: reviewed
 tag: t872807045730
 source:
   - install/install.ps1
   - manifest.yaml
   - adapters/
+  - directives/
 ---
 
 # §3 ~ §12 — 배포기 — 배포의 규칙 · manifest · Workflow · 버전 · 배포 매트릭스
@@ -31,6 +32,18 @@ source:
 - **Claude 플러그인** — Claude 는 저장소 루트를 플러그인 루트로 삼는다 · 그 자산에 전역 링크를 함께 두지 않는다 — 어기면 두 번 실린다(ADR-0003 결정 4 · ADR-0004 2.1).
 - **백업** — 링크 자리에 실폴더가 있으면 시각을 붙여 옮긴다 — 재실행이 앞선 백업을 덮지(overwrite) 않게 — 어기면 사용자 내용을 잃는다(ADR-0004 2.3).
 - **장치 값** — 장치마다 다른 값은 `local.config.yaml`(git 밖)에 둔다 — `manifest.yaml` 은 장치 중립이어야 커밋할 수 있다(ADR-0004 2.6).
+
+### 3.1 Claude 가 아닌 CLI 의 저장소 길 — 전역 지침 조각에 한 줄 ([SR-206]<!--r840698201847--> · DD-TM-13) [DD-TM-13]<!--t820958177023-->
+
+**Claude 가 아닌 CLI 의 전역 지침 조각은 «세션을 열면 그 저장소 루트의 `CLAUDE.md` 를 먼저 연다» 한 줄을 가져야 한다** — 체계의 저장소 자동 로드 파일([자동로드파일]<!--r680992916665-->)은 Claude 만 저절로 읽고, 다른 CLI 의 세션은 지시를 받아야 그 파일로 간다.
+어기면 그 CLI 의 세션은 저장소의 절차와 함정의 자리를 모르고 시작한다.
+
+| 무엇 | 설계 |
+|---|---|
+| 자리 | `directives/gemini.partial.md` · `directives/codex.partial.md` — `directives` 의 merge-block 배포가 장치의 그 CLI 전역 지침에 놓는다 |
+| 두지 않는 자리 | 작업 원칙 템플릿 — Antigravity 가 작업공간 `GEMINI.md` 를 앞 24,000 바이트까지만 싣는데 2026-11-06 에 23,990 바이트였다. 저장소 `AGENTS.md` — git 밖이라 clone 마다 다르고, 추적 중인 `AGENTS.md` 에는 적용기가 쓰지 않는다([DD-TM-06]<!--r216361529123-->) |
+| 한 번 | 저장소마다가 아니라 장치에 한 번 — 저장소가 늘어도 손볼 곳이 늘지 않는다 |
+| 한계 | 지시다 — 세션이 따르는지는 배포가 보장하지 않는다. 그 CLI 가 장치 설정(`local.config.yaml`)에서 꺼져 있으면 조각도 놓이지 않는다 |
 
 ---
 

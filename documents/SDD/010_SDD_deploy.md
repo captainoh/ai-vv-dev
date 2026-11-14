@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-13
+updated: 2026-11-14
 status: reviewed
 entrypoint: directory
 tag: t993724034032
@@ -10,7 +10,7 @@ implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
              SR-132, SR-133, SR-134, SR-135, SR-136, SR-137, SR-138, SR-139,
              SR-148, SR-149, SR-150, SR-151, SR-152,
              SR-164, SR-165, SR-166, SR-167, SR-168, SR-169, SR-184,
-             SR-192, SR-193, SR-197, SR-199]
+             SR-192, SR-193, SR-197, SR-199, SR-206]
 source:
   - install/install.ps1
   - install/bootstrap_profile.ps1

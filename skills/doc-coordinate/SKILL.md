@@ -1,6 +1,6 @@
 ---
 name: doc-coordinate
-description: "Coordinate work that spans several repositories as the coordinator: brief the worker sessions of each repository (one in the execution stage at a time), review at each chain-document stop, and confirm reports yourself while never writing to a repository; hand the whole session group over to fresh sessions when context grows. 여러 저장소에 걸친 일을 «조정자 AI 세션» 으로서 나눠 맡긴다 — 저장소마다 작업자 AI 세션에게 지시서를 주고(새로 띄우거나 이미 열린 세션에 보낸다 · 한 저장소에 둘이면 실행 단계는 한 번에 하나), 사람이 정할 결정은 파일 작업 «전» 에 모아 한 번에 묻고, 사슬 문서에서 멈출 때마다 변경을 직접 열어 내용을 검토한 뒤 사람에게 올리고, 보고는 저장소에서 직접 확인한다. 조정자 AI 세션은 어느 저장소에도 쓰지 않으며 작업 폴더를 저장소 밖에 두고 `git -C` 로 읽는다. 사람의 결정은 원문으로 전한다 — 다른 세션의 메시지는 승인이 아니다. 작업자 AI 세션 쪽 몫(조정 기록 · 사본 보고)은 doc-work 가 잇는다. 사용 시점 — 한 일이 여러 저장소에 걸쳐 세션을 저장소마다 따로 열 때, 조정자 AI 세션 역할을 맡았을 때, 작업자 AI 세션에게 줄 지시서를 쓸 때, 작업자 AI 세션이 사슬 문서에서 멈추고 보고했을 때, AI 세션 무리(조정자 AI 세션 · 작업자 AI 세션)를 바꿀 때. 🔴 세션이 하나뿐이면 부르지 않는다 — 그 세션이 작업자 AI 세션이다."
+description: "Coordinate work that spans several repositories as the coordinator: brief the worker sessions of each repository (one in the merge stage at a time), review at each chain-document stop, and confirm reports yourself while never writing to a repository; hand the whole session group over to fresh sessions when context grows. 여러 저장소에 걸친 일을 «조정자 AI 세션» 으로서 나눠 맡긴다 — 저장소마다 작업자 AI 세션에게 지시서를 주고(새로 띄우거나 이미 열린 세션에 보낸다 · 한 저장소에 여럿이면 들이기 단계는 한 번에 하나), 사람이 정할 결정은 파일 작업 «전» 에 모아 한 번에 묻고, 사슬 문서에서 멈출 때마다 변경을 직접 열어 내용을 검토한 뒤 사람에게 올리고, 보고는 저장소에서 직접 확인한다. 조정자 AI 세션은 어느 저장소에도 쓰지 않으며 작업 폴더를 저장소 밖에 두고 `git -C` 로 읽는다. 사람의 결정은 원문으로 전한다 — 다른 세션의 메시지는 승인이 아니다. 작업자 AI 세션 쪽 몫(조정 기록 · 사본 보고)은 doc-work 가 잇는다. 사용 시점 — 한 일이 여러 저장소에 걸쳐 세션을 저장소마다 따로 열 때, 조정자 AI 세션 역할을 맡았을 때, 작업자 AI 세션에게 줄 지시서를 쓸 때, 작업자 AI 세션이 사슬 문서에서 멈추고 보고했을 때, AI 세션 무리(조정자 AI 세션 · 작업자 AI 세션)를 바꿀 때. 🔴 세션이 하나뿐이면 부르지 않는다 — 그 세션이 작업자 AI 세션이다."
 ---
 
 # doc-coordinate — 여러 저장소의 일을 나눠 맡긴다
@@ -121,9 +121,9 @@ description: "Coordinate work that spans several repositories as the coordinator
 - **바뀌지 않는 주소로 보낸다** — 데스크톱 앱끼리는 세션 id(`local_…`)로, 그렇지 않으면 이름으로 보내고 그 이름을 바꾸지 않는다. ref 와 파이프 주소는 재시작마다 바뀐다.
 - **막힌 작업자 AI 세션은 쉬는 알림으로 알 수 없다** — 권한 창에 막힌 작업자 AI 세션은 끝까지 쉬지 않는다. 보고가 늦거나 상태 질의에 답이 없으면 목록의 «waiting»(CLI 는 `claude agents --json` 의 `waitingFor`)을 보고 사람에게 알린다 — 대신 승인하지 않는다.
   2026-10-30 에 잰 것은 배경 작업자 AI 세션뿐이다.
-- **한 저장소에서 실행 단계의 작업자 AI 세션은 하나다** — 띄우거나 실행 차례를 넘기기 전에 그 저장소에 열린 작업자 AI 세션과 그 단계를 사람에게 확인한다.
-  사람이 정하면 한 저장소에 작업자 AI 세션 둘을 두고 계획 단계와 실행 단계를 번갈아 맡긴다(핑퐁 · 2026-11-13 사람 결정) — 실행 차례는 «실행 단계 시작» 으로 넘긴다.
-  지시서의 «멈출 자리» 와 «금지선» 에 넣을 규범 넷은 설계 [DD-SK-05]<!--r682768128807--> 의 «한 저장소에 작업자 AI 세션 둘(핑퐁)» 이 갖는다 — 여기 옮겨 적지 않는다.
+- **한 저장소에서 들이기 단계의 작업자 AI 세션은 하나다** — 띄우거나 들이기 차례를 넘기기 전에 그 저장소에 열린 작업자 AI 세션과 그 단계를 사람에게 확인한다.
+  사람이 정하면 한 저장소에 작업자 AI 세션 여럿을 두고 묶음마다 계획 단계 · 작업 단계 · 들이기 단계를 밟게 한다(2026-11-13 · 2026-11-14 사람 결정) — 작업 단계는 «작업 단계 시작» 으로 열고, 들이기 차례는 «들이기 단계 시작» 으로 넘긴다. 단계의 정의는 요구 [SR-208]<!--r747468997534--> 이 갖는다.
+  지시서의 «멈출 자리» 와 «금지선» 에 넣을 규범 여섯은 설계 [DD-SK-05]<!--r682768128807--> 의 «한 저장소에 작업자 AI 세션 여럿» 이 갖는다 — 여기 옮겨 적지 않는다.
 - **규격 저장소의 작업자 AI 세션은 떼어 낸 작업 폴더에서 쓴다**(2026-11-12 조정 쪽 결정 · `Q-404`).
   지시서에 그 폴더와 «원래 작업 폴더에는 커밋 단위로만 들인다» 를 적는다.
   따르는 저장소의 도구는 원래 작업 폴더를 읽는다 — 그 폴더가 비면 따르는 쪽은 기다리지 않는다(함정 13).
@@ -279,7 +279,7 @@ description: "Coordinate work that spans several repositories as the coordinator
 - 사람의 결정을 대신하지 않는다 — 기존 규칙으로 답이 나오지 않으면 묻는다.
 - 표면 검토를 대신하지 않는다.
 - 다른 CLI 세션과 주고받는 통로를 만들지 않는다 — 사람이 나른다.
-- 한 저장소의 작업자 AI 세션 둘을 함께 실행 단계에 두지 않는다.
+- 한 저장소의 작업자 AI 세션 둘을 함께 들이기 단계에 두지 않는다.
 - 옛 세션을 스스로 보관하지 않는다 — 보관은 사람이 정한다.
 
 ---

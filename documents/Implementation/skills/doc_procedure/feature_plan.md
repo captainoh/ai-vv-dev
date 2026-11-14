@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-12
+updated: 2026-11-14
 status: draft
 tag: t682138365086
 source:
@@ -165,6 +165,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-14 (`W17` 닫음)** — [Phase 252](feature_task/phase_252.md)<!--r866860916043--> 을 열고 닫았다(완료 709차) — `doc-coordinate` 가 한 저장소의 작업자 둘(핑퐁)을 받는다(`Q-433`) · 이 줄은 W17 마감 때 빠져 W18 뒤에 더했다(Claude Opus 5.5).
 
 - **2026-11-12 (`W4-0` 닫음)** — [Phase 251](feature_task/phase_251.md)<!--r194745164885--> 을 닫았다 — `sync_all` 뒤 사본 대조 통과 · 판은 안 올림 · 완료 692차.
 

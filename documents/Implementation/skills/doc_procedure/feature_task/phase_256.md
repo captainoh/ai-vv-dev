@@ -11,8 +11,8 @@ status: draft
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [255](phase_255.md)<!--r804725362381--> · 경위: 조율형 [`rule_round_q441` 계획서](../../../../Works/rule_round_q441/work_plan.md) «조율표» 절의 skill 몫 |
 | **대기열** | `Q-441` |
-| **변경 대상** | `skills/doc-work/SKILL.md` · `skills/doc-sdd/references/normative_round.md` — 걸음 B 에서 `skills/doc-sdd/SKILL.md` · `skills/doc-sdd/references/normative_cases.md` |
-| **상태** | 걸음 A 끝 — 미커밋으로 멈춰 조정자 AI 세션의 내용 검토와 사람 승인을 기다린다 · 배포(`sync_all`)는 들이기에서 |
+| **변경 대상** | `skills/doc-work/SKILL.md` · `skills/doc-sdd/references/normative_round.md` · `skills/doc-sdd/SKILL.md` · `skills/doc-sdd/references/normative_cases.md` |
+| **상태** | 걸음 A 커밋 `f88efcd9` · 걸음 B 끝 — 미커밋으로 멈춰 조정자 AI 세션의 내용 검토와 사람 승인을 기다린다 · 배포(`sync_all`)는 들이기에서 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261115` |
 
 ### 조정 기록
@@ -24,9 +24,14 @@ status: draft
 - `doc-work` [doc-work §1.5]<!--r402430726297--> 묶음 계획서 문단 — «변경 대상» 의 꼴을 다시 적지 않고 체계 [체계 §5.9]<!--r333758366061--> 의 «묶음을 함께 열 계획서» 문단을 가리킨다(두 벌을 두지 않는다).
 - `doc-sdd` 규범 확인 회차(`normative_round.md`) — «꼴만 고친다» 로 맡긴 회차는 체계 «꼴 고침의 범위» 를 넘지 않는다는 한 줄.
 
-### 2. 걸음 B — 남은 것
+### 2. 걸음 B — 무엇을 했나
 
-계획서 갈래 표의 `G05` · `G10` · `G14` 와 `G04` · `G06` 의 링크 · 판정 사례집 줄.
+- `doc-sdd` [doc-sdd §3.1]<!--r481644724535--> — `entrypoint: directory` 한 행 · `DD-` 본보기 줄을 실물에 맞춤 — 정책 설계를 따라 만든 도구 설계는 하위 설계가 아니다(`tag_tool`)(`G14` · 물음 3-나).
+- `doc-sdd` «머리글 표» 절 — «하위» 행: Feature 가 여럿인데 Unit 진입 문서가 없으면 두지 않는다(`G15`).
+- `doc-sdd` «말미 두 구역» 절 — 조각의 용어 요약표는 진입 파일 표를 가리키는 한 줄로(`G06` 링크).
+- `doc-sdd` [doc-sdd §7]<!--r148222681586--> — 1번에 대안 표 조건 링크(`G04`) · 4번 아래 출처 꼬리표(`G05`) · 9번에 닫히는 계획서 링크 · 10번 표에 진척 · 실측과 «박제 지도로 옮겼다» 두 행(`G10`).
+- `doc-sdd` «끝내기 전 — 자기검사» 절의 «사람만 잡는 자리» — «빠짐없음 수» 한 항목(`G14`) · 표시는 `행위` 갈래라 표면 검토 물음에 들지 않는다.
+- 판정 사례집(`normative_cases.md`) 1.6절 — 여섯 행.
 
 ## 용어 요약표
 

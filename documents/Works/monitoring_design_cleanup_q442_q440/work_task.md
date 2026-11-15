@@ -9,8 +9,8 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 작업 단계 2 — 계획서 `implements` |
-| **다음 작업** | 2 커밋 → 3 작업 문서 마감 |
+| **현재 단계** | 작업 단계 2 끝 — 계획서 `implements` 셋 · `검사 D25` 0 |
+| **다음 작업** | 3 작업 문서 마감 → «들이기 단계 시작» 기다림 |
 | **차단 요소** | 없다 |
 | **계획** | [work_plan.md](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
 
@@ -35,7 +35,7 @@ status: draft
 
 - [x] 장부 `open-branch` 확인 · 물음 1 ~ 5 의 답을 조정 기록에
 - [x] 1 — `SDD` 층(`031` · `020` `CHANGELOG.md` · `000`) → 표면 검토(지적 0) → 멈춤 · 보고 → 조정자 승인 → 커밋
-- [ ] 2 — `Implementation`(계획서 `implements`) → `검사 D25` 0 확인
+- [x] 2 — `Implementation`(계획서 `implements`) → `검사 D25` 0 확인 — `hooks` · `surface_checker` · `answer_checker` 셋 · `check_docs` «D25 1 → 0» · 변경 계약 `feature-plan-to-phase` 는 Phase 를 안 연다로 판정(이행은 닫힌 Phase 168 · 231 · 83 이 했다 · 이번은 빠진 이음만 · 코드 안 고침)
 - [ ] 3 — 작업 문서 마감 · 커밋 · 보고
 
 ## 변경이력

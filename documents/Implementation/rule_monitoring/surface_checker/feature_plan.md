@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-11-14
+updated: 2026-11-15
 status: draft
 tag: t914266666500
-implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51]
+implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51, DD-RM-72]
 source:
   - documents/SDD/020_SDD_rule_monitoring/010_categories.md
   - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
@@ -49,6 +49,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-15** — `implements` 에 [DD-RM-72]<!--r405974970011--> 를 이었다 — [Phase 231](feature_task/phase_231.md)<!--r907822755941--> 이 이행했는데 빠져 있어 `검사 D25` 에 남았다(`Q-440` · 짝 `hooks` · `answer_checker` 계획서도 같이)(Claude Opus 5.5).
 
 - **2026-11-14 (`W18` 닫음)** — [Phase 236](feature_task/phase_236.md)<!--r159516442991--> 을 열고 닫았다(완료 711차) — 여러 문서를 흩어 검토한다(`--file` 여럿 · hook) · 검토자 360초 · hook 문서별 390초 · 상태는 잠금 아래에서 다시 읽어 합쳐 쓴다 · 깨진 상태는 빈 상태가 아니다(`Q-435`)(Claude Opus 5.5).
 

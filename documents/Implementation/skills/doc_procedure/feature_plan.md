@@ -166,7 +166,7 @@ skills/
 
 ## 변경이력
 
-- **2026-11-15 (`Q-441` 닫음)** — [Phase 256](feature_task/phase_256.md) 을 열고 닫았다 — skill `doc-sdd` · `doc-work` 가 규정 회차의 새 자리를 가리킨다 · 판 `v8.300` · 설계 항목을 이행하지 않는다 — `implements` 그대로(Claude Opus 5.5).
+- **2026-11-15 (`Q-441` 닫음)** — [Phase 256](feature_task/phase_256.md)<!--r748089936445--> 을 열고 닫았다 — skill `doc-sdd` · `doc-work` 가 규정 회차의 새 자리를 가리킨다 · 판 `v8.300` · 설계 항목을 이행하지 않는다 — `implements` 그대로(Claude Opus 5.5).
 
 - **2026-11-14 (`W21` 닫음)** — [Phase 255](feature_task/phase_255.md)<!--r804725362381--> 을 열고 닫았다(완료 718차 · 판 안 올림) — `doc-coordinate` 장부 단락의 차례(`schedule` · `limit` · `close-branch` · `check`) · 교대 점검 · `doc-work` 의 병렬 계획서 머리글 행과 계획 점검 물음 둘 · 작업자 쪽 작업 중 · 들이기 걸음(부딪힘 등급은 설계 [DD-SK-05]<!--r682768128807--> 가 정본).(Claude Opus 5.5).
 

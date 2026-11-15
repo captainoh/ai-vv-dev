@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-14
+updated: 2026-11-15
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -140,6 +140,7 @@ tag: t662879854391
 | 253 | [`doc-coordinate` 가 작업 단계 · 들이기 단계를 받는다 (2026-11-14)](feature_task/phase_253.md)<!--r841606963457--> | 🟢 |
 | 254 | [조정 절차가 번호 장부를 안다 — 지시서 번호 칸 · 장부 스크립트 줄 · 교대 점검 · 작업자 쪽 들이기 · 작업 원칙 한 줄 (2026-11-14)](feature_task/phase_254.md)<!--r617859748803--> | 🟢 |
 | 255 | [Phase 255 ✅ — skill 이 스케줄 · 계획 밖 멈춤 · 부딪힘 등급을 잇는다 (2026-11-14)](feature_task/phase_255.md)<!--r804725362381--> | 🟢 |
+| 256 | [Phase 256 ✅ — 규정 회차 `Q-441` — skill 이 체계의 새 자리를 가리킨다 (2026-11-15)](feature_task/phase_256.md)<!--r748089936445--> | 🟢 |
 
 ## 관찰 기록
 

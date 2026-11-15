@@ -56,7 +56,7 @@ status: draft
 
 ## 변경이력
 
-- **2026-11-15** — «꼴 고침의 범위» 를 가리키는 한 줄을 더했다(Claude Opus 5.5). 경위: [doc_procedure Phase 256](../../../documents/Implementation/skills/doc_procedure/feature_task/phase_256.md).
+- **2026-11-15** — «꼴 고침의 범위» 를 가리키는 한 줄을 더했다(Claude Opus 5.5). 경위: [doc_procedure Phase 256](../../../documents/Implementation/skills/doc_procedure/feature_task/phase_256.md)<!--r748089936445-->.
 
 - **2026-11-07** — `SKILL.md` 에서 옮겼다 — 분량 상한 때문이다 · 문장은 그대로이고 표기만 맞췄다(Claude Opus 5.5). 경위: [doc_procedure Phase 244](../../../documents/Implementation/skills/doc_procedure/feature_task/phase_244.md)<!--r266770940690-->.
 

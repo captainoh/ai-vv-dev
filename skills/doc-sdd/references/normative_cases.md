@@ -146,7 +146,7 @@ status: draft
 
 ### 1.6 셋 시범의 규정 의견 (2026-11-14 · 판정 2026-11-15)
 
-`ai_agent_skills` 의 `SDD` 를 unit 넷으로 나눠 함께 고친 셋 시범(`Q-439`)이 올린 규정 의견의 판정이다 — 갈래와 원문은 [규정 회차 계획서](../../../documents/Works/rule_round_q441/work_plan.md) 가 갖는다. 사람의 답 «Q-441 의 물음 여덟은 모두 권고안으로 한다.»
+`ai_agent_skills` 의 `SDD` 를 unit 넷으로 나눠 함께 고친 셋 시범(`Q-439`)이 올린 규정 의견의 판정이다 — 갈래와 원문은 [규정 회차 계획서](../../../documents/Works/rule_round_q441/work_plan.md)<!--r602270839827--> 가 갖는다. 사람의 답 «Q-441 의 물음 여덟은 모두 권고안으로 한다.»
 
 | 문장(요지) | 거친 길 | 자리 | 사례 |
 |---|---|---|---|
@@ -183,7 +183,7 @@ status: draft
 
 ## 변경이력
 
-- **2026-11-15** — 1.6절 — 셋 시범의 규정 의견 판정 여섯 행(규정 회차 `Q-441` · Claude Opus 5.5). 경위: [doc_procedure Phase 256](../../../documents/Implementation/skills/doc_procedure/feature_task/phase_256.md).
+- **2026-11-15** — 1.6절 — 셋 시범의 규정 의견 판정 여섯 행(규정 회차 `Q-441` · Claude Opus 5.5). 경위: [doc_procedure Phase 256](../../../documents/Implementation/skills/doc_procedure/feature_task/phase_256.md)<!--r748089936445-->.
 
 - **2026-11-13** — 1.5절 — `md_to_video` 적합 회차의 물음 둘(주제 설계의 칸 · 다시 연 회차의 어긋남 줄)을 판 `v8.295` 판정으로 더했다(Claude Opus 5.5). 경위: [W11 계획](../../../documents/Works/sdd_spec_questions_w11/work_plan.md)<!--r991593496697-->.
 

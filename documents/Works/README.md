@@ -486,6 +486,7 @@ tag: t489237488650
 | `rule_monitoring_introduction` | [규칙 준수를 기계가 감시하게 한다](rule_monitoring_introduction/walkthrough.md)<!--r958695121968--> | 2026-08-18 |
 | `rule_monitoring_plan_narrowing` | [Unit 계획서 좁히기](rule_monitoring_plan_narrowing/walkthrough.md)<!--r261522482137--> | 2026-08-06 |
 | `rule_monitoring_unit_dissolution` | [Unit 층을 해체한다](rule_monitoring_unit_dissolution/walkthrough.md)<!--r543739508493--> | 2026-08-18 |
+| `rule_round_q441` | [규정 회차 `Q-441`](rule_round_q441/walkthrough.md)<!--r685983754719--> | 2026-11-15 |
 | `rules_first_and_ref_sync` | [규칙을 먼저 본다 + 프로필 층 절 참조 동기화](rules_first_and_ref_sync/walkthrough.md)<!--r460399746412--> | 2026-08-19 |
 | `running_section_link_target` | [`Project_Task` §1 행이 «무엇을» 링크하나](running_section_link_target/walkthrough.md)<!--r851344896750--> | 2026-08-16 |
 | `running_section_scope` | [`Project_Task` §1 진행 중의 범위](running_section_scope/walkthrough.md)<!--r172848867245--> | 2026-08-16 |

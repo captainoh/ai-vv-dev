@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-15
 status: closed
+tag: t748089936445
 ---
 
 ## Phase 256 ✅ — 규정 회차 `Q-441` — skill 이 체계의 새 자리를 가리킨다 (2026-11-15)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [255](phase_255.md)<!--r804725362381--> · 경위: 조율형 [`rule_round_q441` 계획서](../../../../Works/rule_round_q441/work_plan.md) «조율표» 절의 skill 몫 |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [255](phase_255.md)<!--r804725362381--> · 경위: 조율형 [`rule_round_q441` 계획서](../../../../Works/rule_round_q441/work_plan.md)<!--r602270839827--> «조율표» 절의 skill 몫 |
 | **대기열** | `Q-441` |
 | **변경 대상** | `skills/doc-work/SKILL.md` · `skills/doc-sdd/references/normative_round.md` · `skills/doc-sdd/SKILL.md` · `skills/doc-sdd/references/normative_cases.md` |
 | **상태** | 닫았다(2026-11-15) — 걸음 A `f88efcd9` · 걸음 B `c6c28063` · 판 `v8.300` · 배포(`sync_all`)는 들이기 단계 |
@@ -17,7 +18,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/rule_round_q441/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/rule_round_q441/work_task.md)<!--r932281260890--> 이 갖는다.
 
 ### 1. 걸음 A — 무엇을 했나
 

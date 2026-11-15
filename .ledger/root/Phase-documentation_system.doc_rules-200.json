@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-documentation_system.doc_rules-200",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261115",
+  "issued_at": "2026-11-15T08:57:06",
+  "by": "local_962979b1-fb34-4403-b1dc-3283cc5058b9",
+  "purpose": "Q-441 체계 규칙 다섯 파일"
+}

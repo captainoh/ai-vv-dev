@@ -1,0 +1,9 @@
+{
+  "alias": "Q-448",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261115",
+  "issued_at": "2026-11-15T09:48:06",
+  "by": "local_962979b1-fb34-4403-b1dc-3283cc5058b9",
+  "purpose": "SDD 040 머리글 «하위» 행이 Feature 셋 가운데 doc_rules 계획서 하나만 가리킨다(G15 규칙에 걸림)"
+}

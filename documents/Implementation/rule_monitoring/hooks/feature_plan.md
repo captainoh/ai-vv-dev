@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-11-12
+updated: 2026-11-15
 status: draft
 tag: t281039382772
-implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55, DD-RM-68, DD-RM-70]
+implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55, DD-RM-68, DD-RM-70, DD-RM-72]
 source:
   - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
   - documents/SDD/020_SDD_rule_monitoring/033_hook_code.md
@@ -245,6 +245,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-15** — `implements` 에 [DD-RM-72]<!--r405974970011--> 를 이었다 — [Phase 168](feature_task/phase_168.md)<!--r622058660467--> 이 이행했는데 빠져 있어 `검사 D25` 에 남았다(`Q-440` · 짝 `surface_checker` · `answer_checker` 계획서도 같이)(Claude Opus 5.5).
 
 - **2026-11-12 (W2 닫음)** — [Phase 168](feature_task/phase_168.md)<!--r622058660467--> 을 닫았다 — 묶음 W2 마감 · 판은 안 올림 · 완료 690차.
 

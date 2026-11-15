@@ -1,6 +1,6 @@
 ---
 type: traceability
-updated: 2026-11-14
+updated: 2026-11-15
 status: reviewed
 tag: t180225282494
 ---
@@ -28,7 +28,7 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 46 | 46 | 0 |
 | SyRS | 206 | 206 | 0 |
-| SDD | 152 | 151 | 1 |
+| SDD | 152 | 152 | 0 |
 | Impl | 19 | 11 | 8 |
 | Test | 43 | — | — |
 
@@ -36,7 +36,6 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `DD-RM-72` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |

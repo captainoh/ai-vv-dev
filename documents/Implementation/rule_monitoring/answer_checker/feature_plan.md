@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-11-13
+updated: 2026-11-15
 status: draft
 tag: t768323328709
-implements: [DD-RM-03]
+implements: [DD-RM-03, DD-RM-72]
 source:
   - documents/SDD/020_SDD_rule_monitoring/032_hook_answer.md
 ---
@@ -43,6 +43,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-15** — `implements` 에 [DD-RM-72]<!--r405974970011--> 를 이었다 — [Phase 83](feature_task/phase_83.md)<!--r791215390264--> 이 이행했는데 빠져 있어 `검사 D25` 에 남았다(`Q-440` · 짝 `hooks` · `surface_checker` 계획서도 같이)(Claude Opus 5.5).
 
 - **2026-11-13 (`W7` 닫음)** — [Phase 85](feature_task/phase_85.md)<!--r895393496382--> 를 닫았다 — 판 그대로 · 완료 694차.
 

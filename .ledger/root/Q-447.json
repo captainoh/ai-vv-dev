@@ -1,0 +1,9 @@
+{
+  "alias": "Q-447",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261115-2",
+  "issued_at": "2026-11-15T09:02:06",
+  "by": "local_962979b1-fb34-4403-b1dc-3283cc5058b9",
+  "purpose": "number_ledger schedule 이 열린 가지의 계획서를 받으면 IndexError(590행)"
+}

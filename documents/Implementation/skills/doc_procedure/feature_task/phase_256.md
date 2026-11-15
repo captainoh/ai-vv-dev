@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-15
-status: draft
+status: closed
 ---
 
-## Phase 256 — 규정 회차 `Q-441` — skill 이 체계의 새 자리를 가리킨다 (2026-11-15 ~)
+## Phase 256 ✅ — 규정 회차 `Q-441` — skill 이 체계의 새 자리를 가리킨다 (2026-11-15)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -12,7 +12,7 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [255](phase_255.md)<!--r804725362381--> · 경위: 조율형 [`rule_round_q441` 계획서](../../../../Works/rule_round_q441/work_plan.md) «조율표» 절의 skill 몫 |
 | **대기열** | `Q-441` |
 | **변경 대상** | `skills/doc-work/SKILL.md` · `skills/doc-sdd/references/normative_round.md` · `skills/doc-sdd/SKILL.md` · `skills/doc-sdd/references/normative_cases.md` |
-| **상태** | 걸음 A 커밋 `f88efcd9` · 걸음 B 끝 — 미커밋으로 멈춰 조정자 AI 세션의 내용 검토와 사람 승인을 기다린다 · 배포(`sync_all`)는 들이기에서 |
+| **상태** | 닫았다(2026-11-15) — 걸음 A `f88efcd9` · 걸음 B `c6c28063` · 판 `v8.300` · 배포(`sync_all`)는 들이기 단계 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261115` |
 
 ### 조정 기록

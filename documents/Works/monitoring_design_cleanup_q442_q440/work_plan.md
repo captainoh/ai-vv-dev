@@ -184,7 +184,16 @@ status: draft
 
 ## 8. 결과
 
-(마감 때 채운다)
+**작업 단계를 마쳤다(2026-11-15) — 들이기는 아직이다.**
+
+| 걸음 | 결과 | 커밋 |
+|---|---|---|
+| 1 `SDD` 층 | `031` «왜» 줄 (가) · `020` `CHANGELOG.md` 새 항목 · `000` `§3` 행 6 «Tag 도구 ↔ 감시» · 표면 검토 지적 0 · 조정자 승인 | `e6228f1e` |
+| 2 `Implementation` | `hooks` · `surface_checker` · `answer_checker` 계획서 `implements` 에 `DD-RM-72` · `검사 D25` 1 → 0 | `e1375698` |
+| 3 마감 | `walkthrough` · 이 절 · 진척 | 이 절을 담은 커밋 |
+
+계획과 달라진 것은 [walkthrough](walkthrough.md) 의 «계획대로 되지 않은 것» 절이 갖는다.
+`status: closed` 로의 전환은 들이기 때 대기열을 닫으며 함께 한다.
 
 ---
 

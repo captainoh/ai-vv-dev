@@ -9,8 +9,8 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 작업 단계 2 끝 — 계획서 `implements` 셋 · `검사 D25` 0 |
-| **다음 작업** | 3 작업 문서 마감 → «들이기 단계 시작» 기다림 |
+| **현재 단계** | 작업 단계 끝 — 걸음 1 · 2 · 3 커밋 |
+| **다음 작업** | 조정자의 «들이기 단계 시작» 기다림 |
 | **차단 요소** | 없다 |
 | **계획** | [work_plan.md](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
 
@@ -36,7 +36,8 @@ status: draft
 - [x] 장부 `open-branch` 확인 · 물음 1 ~ 5 의 답을 조정 기록에
 - [x] 1 — `SDD` 층(`031` · `020` `CHANGELOG.md` · `000`) → 표면 검토(지적 0) → 멈춤 · 보고 → 조정자 승인 → 커밋
 - [x] 2 — `Implementation`(계획서 `implements`) → `검사 D25` 0 확인 — `hooks` · `surface_checker` · `answer_checker` 셋 · `check_docs` «D25 1 → 0» · 변경 계약 `feature-plan-to-phase` 는 Phase 를 안 연다로 판정(이행은 닫힌 Phase 168 · 231 · 83 이 했다 · 이번은 빠진 이음만 · 코드 안 고침)
-- [ ] 3 — 작업 문서 마감 · 커밋 · 보고
+- [x] 3 — 작업 문서 마감(`walkthrough` · 계획서 «결과») · 커밋 · 보고 — `status: closed` 는 들이기 때
+- [ ] 들이기 — 조정자의 «들이기 단계 시작» 뒤(`main` 합치기 · `number_ledger.py land` · 공유 파일 · `Q-447` 등록 · 생성기 · 기준선 · `check_all` · 앞으로 감기 · push)
 
 ## 변경이력
 

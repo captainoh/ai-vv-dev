@@ -13,7 +13,7 @@ status: draft
 | **이 가지** | `aas-worker-20261115-2` · 바탕 `main` `3089ce6e` · 판 `v8.299` |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md`(`§3.11` «상태를 읽지 못하면» 단락의 «왜» 한 줄 · frontmatter `updated`) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(새 항목 하나 — 031 의 이력은 여기가 갖는다) · `documents/SDD/000_SDD_ai_agent_skills.md`(`§3` 접점 표에 행 하나 · frontmatter `updated` · 변경이력 한 항목) · `documents/Implementation/rule_monitoring/hooks/feature_plan.md`(frontmatter `implements` · `updated` · 변경이력 한 항목) · `documents/Implementation/rule_monitoring/surface_checker/feature_plan.md`(같음) · `documents/Implementation/rule_monitoring/answer_checker/feature_plan.md`(같음 — 물음 5 의 답이 (나) 면 이 행과 위 `hooks` 행은 빠진다) · `documents/Works/monitoring_design_cleanup_q442_q440/work_plan.md` · `documents/Works/monitoring_design_cleanup_q442_q440/work_task.md` · `documents/Works/monitoring_design_cleanup_q442_q440/walkthrough.md` |
 | **고칠 안만 — 이 묶음이 고치지 않는다** | `documents/SDD/050_SDD_tag_tool.md`(«전체 구조» 의 의존 두 줄 — 사실과 맞는다 · 고칠 것이 없다) · `documents/SDD/000_SDD_ai_agent_skills.md` `§3` 의 «1 ~ 4 는 기계가 짚는다» 미정 줄(새 행 6 은 그 셈에 들지 않는다 — 물음 4) |
-| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-442` · `Q-440` 닫기) · 완료 이력과 새 완료 항목 · `documents/Works/README.md`(생성물) · `documents/Tag.md` · 사슬 집계(`gen_traceability.py` 생성물 — `implements` 가 바뀐다) · `documents/.doc_provenance.json`(신선도 기준선) · 경고 기준선(`검사 D25` 가 1 → 0) · `install/sync_all.ps1` 배포 |
+| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-442` · `Q-440` 닫기) · 완료 이력과 새 완료 항목 · `documents/Works/README.md`(생성물) · `documents/Tag.md` · 사슬 집계(`gen_traceability.py` 생성물 — `implements` 가 바뀐다) · `documents/.doc_provenance.json`(신선도 기준선) · 경고 기준선(`검사 D25` 가 1 → 0) · `install/sync_all.ps1` 배포 · 대기열 새 칸 `Q-447`(장부 발급 · «`number_ledger.py schedule` 이 이미 열린 가지의 계획서를 함께 받으면 `:590` `waves[w]` 에서 IndexError» · 2026-11-15 조정자 실측 · 트리거 «다음에 `number_ledger` 를 손댈 때» — 코드는 이 묶음에서 안 고친다) |
 | **제공 · 필요** | 제공 — 없다(새 명령 · 함수 · 낱말이 없다) · 필요 — 없다(링크만 — [SDD_tag_tool §7.9]<!--r443104507769--> · [SDD_tag_tool §11.9]<!--r518605194313--> · [DD-RM-79]<!--r220421373998-->) |
 | **사슬 항목** | 고침 — [DD-RM-17]<!--r286005509756-->(031 `§3.11` 의 «왜» 한 줄 · 규범은 그대로) · 진입 설계 `SDD_Top §3`(설계 항목이 없는 지도 표) · 이행 잇기만 — [DD-RM-72]<!--r405974970011-->(설계 본문은 고치지 않는다) |
 | **판 올림 예측** | 안 올림 — 규격(`documents/documentation_system/`) · 검사기 · hook · skill 을 고치지 않는다. 고치는 것은 이 저장소의 설계 두 문서와 계획서 셋의 `implements` 다(아래 «판 올림 예측» 절) |
@@ -179,6 +179,9 @@ status: draft
 | 4. 행 6 을 «무엇이 짚나» 문장에 넣나 | 넣지 않는다 — 짚는 장치를 확인하려면 시험을 따로 열어 봐야 하고 그것은 `Q-442` 의 범위 밖이다 | 행 5 처럼 «시험이 짚는다» 한 줄 — 넣으려면 먼저 사실 확인(`gen_tags` 시험이 `check_docs` 이름 바뀜에서 깨나) |
 | 5. `DD-RM-72` 를 받는 계획서 | (가) 셋 다 | (나) `surface_checker` 하나 |
 
+**답**(2026-11-15 · 조정 쪽 결정 · 사람 위임 — 사람의 말이 아니다): 1 (가) · 2 (가) «행 1 ~ 4 의 «↔» 꼴과 같다» · 3 해당 없음 · 4 넣지 않는다 · 5 (가) 셋 다. 원문은 [진척](work_task.md)의 조정 기록이 갖는다.
+대기열 «필요한 번호» 는 0 이었으나 조정자가 장부로 `Q-447` 하나를 발급했다 — 이 묶음의 일이 아니라 장부 실측에서 나온 칸을 들이기 때 등록하기 위해서다.
+
 ## 8. 결과
 
 (마감 때 채운다)
@@ -186,6 +189,8 @@ status: draft
 ---
 
 ## 변경이력
+
+- **2026-11-15 (2차)** — 작업 단계 시작 — §7 에 조정자의 답 · 공유 파일 행에 `Q-447` 등록을 더했다(Claude Opus 5.5).
 
 - **2026-11-15** — 계획(계획 단계) — 사실 확인 셋 · 고칠 안 · 차례 · 판 예측 · 번호 · 물음 다섯(Claude Opus 5.5).
 

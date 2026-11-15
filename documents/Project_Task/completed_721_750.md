@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-11-14
+updated: 2026-11-15
 status: reviewed
 tag: t543676638923
 entrypoint: directory
@@ -18,5 +18,6 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 723 | 2026-11-15 | [감시 설계에 남은 고친 버그의 현재형 줄을 걷고, 진입 설계에 Tag 도구와 감시의 접점 행을 더하고, `DD-RM-72` 를 계획서 셋에 이었다 · 판 그대로](completed_721_750/entry_2026-11-15_q442_q440_monitoring_design_cleanup.md)<!--r129595206081--> | — |
 | 722 | 2026-11-14 | [스킬 층 설계(unit 030)와 설계 진입 파일(000)을 SDD 규정에 맞게 고치고 셋 시범 `Q-439` 를 닫았다 · 판 그대로](completed_721_750/entry_2026-11-14_q439_030_000_sdd_conformance.md)<!--r852617197828--> | — |
 | 721 | 2026-11-14 | [감시 층 설계(unit 020)를 SDD 규정에 맞게 고쳤다(`Q-439` 셋째 시범의 한 묶음) · 판 그대로](completed_721_750/entry_2026-11-14_q439_020_sdd_conformance.md)<!--r764045918042--> | — |

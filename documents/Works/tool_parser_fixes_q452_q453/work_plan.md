@@ -11,7 +11,7 @@ status: draft
 |------|------|
 | **대기열** | `Q-452` · `Q-453` — 둘 다 전체를 다룬다 |
 | **이 가지** | `aas-worker-20261116-2` · 바탕 `main` `a8599605` · 판 `v8.300` |
-| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md`(`DD-RM-80` · `DD-RM-81` 규범 줄) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md`(`DD-TT-04` 규범 줄) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `scripts/number_ledger.py` · `tests/test_number_ledger.py` · `scripts/gen_tags.py` · `tests/test_gen_tags.py` · `documents/Guide/system_internals.md`(`gen_tags` 모드 표 한 행) · `documents/Guide/invocation_map.md`(모드 표 한 행) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_<장부>.md`(새 Phase) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(변경이력 한 줄 · `updated`) · `documents/Implementation/tag_tool/gen_tags/feature_task/phase_<장부>.md`(새 Phase) · `documents/Implementation/tag_tool/gen_tags/feature_plan.md`(변경이력 한 줄 · `updated`) · `documents/Works/tool_parser_fixes_q452_q453/work_plan.md` · `documents/Works/tool_parser_fixes_q452_q453/work_task.md` · `documents/Works/tool_parser_fixes_q452_q453/walkthrough.md` |
+| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md`(`DD-RM-80` · `DD-RM-81` 규범 줄) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md`(`DD-TT-04` 규범 줄) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `scripts/number_ledger.py` · `tests/test_number_ledger.py` · `scripts/gen_tags.py` · `tests/test_gen_tags.py` · `documents/Guide/system_internals.md`(`gen_tags` 모드 표 한 행) · `documents/Guide/invocation_map.md`(모드 표 한 행) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_289.md`(새 Phase) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(변경이력 한 줄 · `updated`) · `documents/Implementation/tag_tool/gen_tags/feature_task/phase_57.md`(새 Phase) · `documents/Implementation/tag_tool/gen_tags/feature_plan.md`(변경이력 한 줄 · `updated`) · `documents/Works/tool_parser_fixes_q452_q453/work_plan.md` · `documents/Works/tool_parser_fixes_q452_q453/work_task.md` · `documents/Works/tool_parser_fixes_q452_q453/walkthrough.md` |
 | **고칠 안만 — 이 묶음이 고치지 않는다** | `skills/doc-work/references/worker_side.md`(«병렬 가지에서 일한다» 행에 «표기만 맞출 때 `--sync-refs --refs-only`» — 물음 3 의 다른 안일 때만) — 그 skill 의 Phase 는 `doc_procedure` Feature 라 그 계획서가 같은 물결의 묶음과 겹친다(아래 «고칠 안만» 절) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-452` · `Q-453` 닫기) · 완료 이력과 새 완료 항목 · 구간 색인 · `documents/Works/README.md` · 두 Feature 의 `feature_task.md`(Phase 색인 — 생성물) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · 사슬 집계(생성물) · `documents/.doc_provenance.json`(신선도 기준선) · 경고 기준선 |
 | **제공 · 필요** | 제공 — `--refs-only`(gen_tags 의 새 인자) · 필요 — 없다 |
@@ -19,7 +19,8 @@ status: draft
 | **사슬 층 차례와 멈출 자리** | 걸음 1 설계 둘 → 멈춤 1(조정자 내용 검토 · 위임 아래 승인) → 걸음 2 코드 · 시험 · 안내서 · Phase 둘 → 멈춤 2(들이기 전 보고) → 들이기 |
 | **판 올림 예측** | 안 올림 — 근거는 아래 «판 올림 예측» 절 |
 | **검사 무게** | `scripts/` · `tests/` 를 고친다 — `check_all` 13단계(회귀 시험 전체)가 돈다 · 표면 검토는 사슬 문서 둘(`250` · `030_scope_modes`) |
-| **필요한 번호** | 계열과 수만 — 번호는 조정자 AI 세션이 장부로 준다. Phase 2(`rule_monitoring/doc_checker` 1 · `tag_tool/gen_tags` 1) · 요구 · 시나리오 · 설계 항목 0 · 대기열 0(물음 4 가 «따로» 면 1) · 완료 차수 1(들이기) |
+| **필요한 번호** | 계열과 수만 — 번호는 조정자 AI 세션이 장부로 준다. Phase 2(`rule_monitoring/doc_checker` 1 · `tag_tool/gen_tags` 1) · 요구 · 시나리오 · 설계 항목 0 · 대기열 0(물음 4 가 «따로» 면 1) · 완료 차수 1(들이기). **받음**(2026-11-16 · 작업 단계 시작): Phase `rule_monitoring/doc_checker` 289 · `tag_tool/gen_tags` 57 |
+| **결정**(2026-11-16) | 사람의 원문 — «Q-452+Q-453 묶음도 진행해줘.». 조정 쪽 결정 · 사람 위임(«ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «포함 · Q-441은 사람») — 물음 1 ~ 5 모두 권고대로(5 절 1 ~ 6 의 (가) · `--plan` 두 번은 이 묶음에 · 판 안 올림 — 들이기 때 `doc-edition` 으로 한 번 더) · «고칠 안만» 의 `worker_side.md` 는 안 고친다. 장부 스케줄: 열린 `Q-450` + `Q-451` 과 함께 물결 1 · 겹침 · 기능 의존 없음 |
 | **자리 판정**(`doc-place` · `doc-impl` · 2026-11-16) | 조율형 `Works` — 고친 것이 계속 사는 Feature 둘(장부 `doc_checker` · Tag 도구 `gen_tags`)에 갈려 Phase 를 하나씩 연다 · 이 폴더는 재현 · 물음 · 조율표를 갖는다 |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261116-2`(계획 단계) |
@@ -210,6 +211,8 @@ status: draft
 (마감 때 채운다)
 
 ## 변경이력
+
+- **2026-11-16 (2차)** — 작업 단계 시작 — 머리글 «결정» 행 · Phase 경로를 장부 번호 289 · 57 로(Claude Opus 5.5).
 
 - **2026-11-16** — 착수(계획 단계) — 임시 복제본에서 결함 다섯을 재현하고(넷 + `--plan` 두 번) 원인 · 고칠 안 · 사슬 층 · 물음 다섯을 적었다(Claude Opus 5.5).
 

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-16
-status: draft
+status: closed
 ---
 
 # 규칙 손질 `Q-450` + `Q-451` — 병렬 묶음 계획서의 자리 · 설계 «하위» 행의 Unit 폴더 링크 — 계획
@@ -178,7 +178,16 @@ skill `doc-sdd` 의 «규범 확인 회차»(`references/normative_round.md`)는
 
 체계 · skill 의 문장은 커밋 단위로 되돌린다(`git revert`). 판을 올린 뒤라면 되돌림도 판 하나다(`doc-edition`).
 
+## 11. 결과
+
+멈춤 1 «Q-450 체계 고침» `af7cf4ba` · 멈춤 2 «Q-450·Q-451 skill 고침» `48967894` — 둘 다 사람 승인(«Q-450 체계 고침 승인» · «skill 고침 승인»).
+Phase [doc_rules 201](../../Implementation/documentation_system/doc_rules/feature_task/phase_201.md) · [doc_procedure 258](../../Implementation/skills/doc_procedure/feature_task/phase_258.md) 을 닫았다.
+계획과 달라진 것은 [walkthrough](walkthrough.md) 가 갖는다.
+남은 것은 들이기 단계 몫이다 — 머리글 «들이기 단계에서 고칠 공유 파일» 행과 판 올림(`v8.301` 예상 · 이행 없음 예상).
+
 ## 변경이력
+
+- **2026-11-16 (3차)** — 작업 문서 마감 — «결과» 절 · `status: closed`. Claude (Opus 5.5).
 
 - **2026-11-16 (2차)** — 작업 단계 — 사람의 답 «1 (가) · 2 (가) · 3 권고» 를 «결정» 행에 · 장부가 준 Phase 201 · 258 을 «변경 대상» · «필요한 번호» · 조율표에. Claude (Opus 5.5).
 

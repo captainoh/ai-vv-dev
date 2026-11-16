@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-16
-status: draft
+status: closed
 ---
 
-## Phase 258 — 병렬 묶음 계획서의 자리 · 설계 «하위» 행의 Unit 폴더 링크 `Q-450` · `Q-451` (2026-11-16)
+## Phase 258 ✅ — 병렬 묶음 계획서의 자리 · 설계 «하위» 행의 Unit 폴더 링크 `Q-450` · `Q-451` (2026-11-16)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -12,7 +12,7 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [257](phase_257.md)<!--r423424333929--> · 경위: 조율형 [`rule_touchup_q450_q451` 계획서](../../../../Works/rule_touchup_q450_q451/work_plan.md) «조율표» 의 skill 몫 |
 | **대기열** | `Q-450` · `Q-451` |
 | **변경 대상** | `skills/doc-place/SKILL.md` · `skills/doc-sdd/SKILL.md` |
-| **상태** | 멈춤 «Q-450·Q-451 skill 고침» — 사람 승인 대기 · 미커밋 |
+| **상태** | 닫았다(2026-11-16) — 멈춤 2 «Q-450·Q-451 skill 고침» 사람 승인 · `48967894` · 판 · 배포는 들이기 단계 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261116-3` |
 
 ### 조정 기록

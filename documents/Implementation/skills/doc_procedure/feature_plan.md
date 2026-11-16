@@ -166,7 +166,7 @@ skills/
 
 ## 변경이력
 
-- **2026-11-16 (`Q-450` · `Q-451`)** — [Phase 258](feature_task/phase_258.md) 을 열었다 — `doc-place` 가 병렬 묶음 계획서의 자리를 체계 묶음병렬로 가리키고, `doc-sdd` «하위» 행이 Unit 폴더 링크를 허용한다. 경위: 조율형 `rule_touchup_q450_q451`.
+- **2026-11-16 (`Q-450` · `Q-451`)** — [Phase 258](feature_task/phase_258.md) 을 열고 닫았다 — `doc-place` 가 병렬 묶음 계획서의 자리를 체계 묶음병렬로 가리키고, `doc-sdd` «하위» 행이 Unit 폴더 링크를 허용한다. 경위: 조율형 `rule_touchup_q450_q451`.
 
 - **2026-11-16 (`Q-446`)** — [Phase 257](feature_task/phase_257.md)<!--r423424333929--> 을 열고 닫았다 — `doc-coordinate` 가 설계 `DD-SK-05` 의 들이기 차례 규범(준비된 묶음부터 · 앞서 들어갈 묶음은 지킴 · 스케줄 순서는 동률 가르기)을 가리킨다 · 판 안 올림 · `implements` 그대로(`DD-SK-05` 가 이미 들었다)(Claude Opus 5.5).
 

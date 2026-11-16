@@ -1,0 +1,9 @@
+{
+  "alias": "Q-454",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261116-3",
+  "issued_at": "2026-11-16T18:36:19",
+  "by": "local_962979b1-fb34-4403-b1dc-3283cc5058b9",
+  "purpose": "deploy adapters do not carry hook timeout (Codex drops, Antigravity forces 60)"
+}

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-16
 status: closed
+tag: t113204312948
 ---
 
 ## Phase 258 ✅ — 병렬 묶음 계획서의 자리 · 설계 «하위» 행의 Unit 폴더 링크 `Q-450` · `Q-451` (2026-11-16)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [257](phase_257.md)<!--r423424333929--> · 경위: 조율형 [`rule_touchup_q450_q451` 계획서](../../../../Works/rule_touchup_q450_q451/work_plan.md) «조율표» 의 skill 몫 |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [257](phase_257.md)<!--r423424333929--> · 경위: 조율형 [`rule_touchup_q450_q451` 계획서](../../../../Works/rule_touchup_q450_q451/work_plan.md)<!--r249775287317--> «조율표» 의 skill 몫 |
 | **대기열** | `Q-450` · `Q-451` |
 | **변경 대상** | `skills/doc-place/SKILL.md` · `skills/doc-sdd/SKILL.md` |
 | **상태** | 닫았다(2026-11-16) — 멈춤 2 «Q-450·Q-451 skill 고침» 사람 승인 · `48967894` · 판 · 배포는 들이기 단계 |
@@ -17,13 +18,13 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/rule_touchup_q450_q451/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/rule_touchup_q450_q451/work_task.md)<!--r342893992993--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
 사람의 답 «1 (가) · 2 (가) · 3 권고»(2026-11-16 · 멈춤 «Q-450·Q-451 물음») 와 멈춤 1 승인 «Q-450 체계 고침 승인» 뒤다.
 
-- `doc-place` [doc-place §1]<!--r314726478685--> 1-b 단계 «자리가 둘 이상» 인용 끝에 한 줄 — 병렬 묶음의 계획 단계는 계획서를 `Works/<issue>/` 에 둔다. 규범은 옮겨 적지 않고 체계 [묶음병렬]<!--r397045887537--> 을 가리킨다(물음 1 (가) · 체계 몫은 [doc_rules Phase 201](../../../documentation_system/doc_rules/feature_task/phase_201.md)).
+- `doc-place` [doc-place §1]<!--r314726478685--> 1-b 단계 «자리가 둘 이상» 인용 끝에 한 줄 — 병렬 묶음의 계획 단계는 계획서를 `Works/<issue>/` 에 둔다. 규범은 옮겨 적지 않고 체계 [묶음병렬]<!--r397045887537--> 을 가리킨다(물음 1 (가) · 체계 몫은 [doc_rules Phase 201](../../../documentation_system/doc_rules/feature_task/phase_201.md)<!--r928536448961-->).
 - `doc-sdd` «머리글 표 — 계열마다 필수 행이 다르다» 절 `하위` 행 끝에 한 구절 — Unit 폴더(`Implementation/<Unit>/`)를 가리키는 것은 된다(하나를 고르지 않는다)(물음 2 (가)). 설계 `010` · `030` · `050` 은 그대로 맞고, `040` 에는 행을 되돌리지 않는다(물음 3 권고).
 - 배포(`sync_all`)는 들이기 단계 · 판 걸음도 들이기 단계.
 

@@ -244,7 +244,7 @@ tag: t299259570106
 | ADR-DS-0031_sdd_normative_only | `119036294950` |  |  | 수동 | [ADR-DS-0031_sdd_normative_only.md](documentation_system/Decisions/ADR-DS-0031_sdd_normative_only.md) | (파일) | 22 |
 | CHANGELOG | `553425725805` |  |  | 수동 | [CHANGELOG.md](SyRS/CHANGELOG.md) | (파일) | 36 |
 | CHANGELOG | `556267168023` |  |  | 수동 | [CHANGELOG.md](SDD/040_SDD_documentation_system/CHANGELOG.md) | (파일) | 20 |
-| CHANGELOG | `562333878984` |  |  | 수동 | [CHANGELOG.md](documentation_system/CHANGELOG.md) | (파일) | 381 |
+| CHANGELOG | `562333878984` |  |  | 수동 | [CHANGELOG.md](documentation_system/CHANGELOG.md) | (파일) | 382 |
 | CHANGELOG | `652601066923` |  |  | 수동 | [CHANGELOG.md](SDD/010_SDD_deploy/CHANGELOG.md) | (파일) | 8 |
 | CHANGELOG | `720285140289` |  |  | 수동 | [CHANGELOG.md](SDD/020_SDD_rule_monitoring/CHANGELOG.md) | (파일) | 60 |
 | CHANGELOG | `768947096275` |  |  | 수동 | [CHANGELOG.md](Project_Task/CHANGELOG.md) | (파일) | 2 |
@@ -365,7 +365,7 @@ tag: t299259570106
 | DD-RM-78 | `116480448600` | DD-RM-78 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | 회귀 시험의 실행 환경 — 저장소가 적은 환경으로 돈다 ( … | 11 |
 | DD-RM-79 | `220421373998` | DD-RM-79 |  | 수동 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md) | 25. 사슬 안 번호는 장부로 발급하고 들이기에서 장부 밖 … | 44 |
 | DD-RM-80 | `507461917199` | DD-RM-80 |  | 수동 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md) | 25.6 병렬 후보를 확신도와 함께 알리고 겹치는 가지는 사… | 18 |
-| DD-RM-81 | `429800395921` | DD-RM-81 |  | 수동 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md) | 25.7 묶음 여럿은 의존으로 물결을 짜고, 함께 열 수는 … | 29 |
+| DD-RM-81 | `429800395921` | DD-RM-81 |  | 수동 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md) | 25.7 묶음 여럿은 의존으로 물결을 짜고, 함께 열 수는 … | 30 |
 | DD-RM-82 | `185256378122` | DD-RM-82 |  | 수동 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md) | 25.8 들이는 가지의 계획 밖 파일을 알린다 — 이행 (D… | 17 |
 | DD-SK-01 | `359949656133` | DD-SK-01 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.4.1 나눈 뒤 확인 도구 ( · · · DD-SK-01) | 15 |
 | DD-SK-02 | `519361379610` | DD-SK-02 |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.5.1 메시지 꼴 넷 ( · · · DD-SK-02) | 11 |
@@ -727,17 +727,17 @@ tag: t299259570106
 | Q-438 | `945800743632` | Q-438 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | Q-439 | `852617197828` | Q-439 |  | 수동 | [entry_2026-11-14_q439_030_000_sdd_conformance.md](Project_Task/completed_721_750/entry_2026-11-14_q439_030_000_sdd_conformance.md) | (파일) | 12 |
 | Q-440 | `357579126622` | Q-440 |  | 수동 | [entry_2026-11-15_q442_q440_monitoring_design_cleanup.md](Project_Task/completed_721_750/entry_2026-11-15_q442_q440_monitoring_design_cleanup.md) | 723차 · 2026-11-15 — 감시 설계에 남은 고친 … | 3 |
-| Q-441 | `528402755106` | Q-441 |  | 수동 | [entry_2026-11-15_q441_rule_round.md](Project_Task/completed_721_750/entry_2026-11-15_q441_rule_round.md) | (파일) | 13 |
+| Q-441 | `528402755106` | Q-441 |  | 수동 | [entry_2026-11-15_q441_rule_round.md](Project_Task/completed_721_750/entry_2026-11-15_q441_rule_round.md) | (파일) | 12 |
 | Q-442 | `129595206081` | Q-442 |  | 수동 | [entry_2026-11-15_q442_q440_monitoring_design_cleanup.md](Project_Task/completed_721_750/entry_2026-11-15_q442_q440_monitoring_design_cleanup.md) | (파일) | 5 |
 | Q-443 | `330612372042` | Q-443 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-444 | `685656206558` | Q-444 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-445 | `272052081231` | Q-445 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
-| Q-446 | `126603090663` | Q-446 |  | 수동 | [entry_2026-11-16_q446_merge_order.md](Project_Task/completed_721_750/entry_2026-11-16_q446_merge_order.md) | (파일) | 5 |
-| Q-447 | `975053990082` | Q-447 |  | 수동 | [entry_2026-11-16_q447_q449_ledger_schedule_d55.md](Project_Task/completed_721_750/entry_2026-11-16_q447_q449_ledger_schedule_d55.md) | (파일) | 6 |
+| Q-446 | `126603090663` | Q-446 |  | 수동 | [entry_2026-11-16_q446_merge_order.md](Project_Task/completed_721_750/entry_2026-11-16_q446_merge_order.md) | (파일) | 4 |
+| Q-447 | `975053990082` | Q-447 |  | 수동 | [entry_2026-11-16_q447_q449_ledger_schedule_d55.md](Project_Task/completed_721_750/entry_2026-11-16_q447_q449_ledger_schedule_d55.md) | (파일) | 5 |
 | Q-448 | `263142830599` | Q-448 |  | 수동 | [entry_2026-11-16_q448_sdd040_down_row.md](Project_Task/completed_721_750/entry_2026-11-16_q448_sdd040_down_row.md) | (파일) | 6 |
 | Q-449 | `702806178519` | Q-449 |  | 수동 | [entry_2026-11-16_q447_q449_ledger_schedule_d55.md](Project_Task/completed_721_750/entry_2026-11-16_q447_q449_ledger_schedule_d55.md) | 727차 · 2026-11-16 — 장부 `schedule`… | 2 |
-| Q-450 | `663337257738` | Q-450 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-451 | `199494819949` | Q-451 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-450 | `663337257738` | Q-450 |  | 수동 | [entry_2026-11-16_q450_q451_rule_touchup.md](Project_Task/completed_721_750/entry_2026-11-16_q450_q451_rule_touchup.md) | (파일) | 2 |
+| Q-451 | `199494819949` | Q-451 |  | 수동 | [entry_2026-11-16_q450_q451_rule_touchup.md](Project_Task/completed_721_750/entry_2026-11-16_q450_q451_rule_touchup.md) | 728차 · 2026-11-16 — 병렬 묶음 계획서의 자리… | 0 |
 | Q-452 | `398932518709` | Q-452 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-453 | `909472265499` | Q-453 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 50 |
@@ -1079,7 +1079,7 @@ tag: t299259570106
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 36 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 882 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 883 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1103,7 +1103,7 @@ tag: t299259570106
 | WP-31 | `820985017936` | WP-31 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 136 |
 | WP-32 | `681156734430` | WP-32 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 39 |
 | WP-33 | `185317467834` | WP-33 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 16 |
-| WP-34 | `605497362601` | WP-34 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 19 |
+| WP-34 | `605497362601` | WP-34 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 20 |
 | Works색인 | `837563644203` | Works색인 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 9 |
 | absence_declaration_census | `611926000753` |  |  | 수동 | [absence_declaration_census.md](Analysis/absence_declaration_census.md) | (파일) | 4 |
 | adopt_in_new_workspace | `915970382932` |  |  | 수동 | [adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md) | (파일) | 19 |
@@ -1473,6 +1473,7 @@ tag: t299259570106
 | change_log_2026-11-14_v8.298_repo_session_entry_rest | `980717088524` |  |  | 수동 | [change_log_2026-11-14_v8.298_repo_session_entry_rest.md](documentation_system/Changelog/change_log_2026-11-14_v8.298_repo_session_entry_rest.md) | (파일) | 1 |
 | change_log_2026-11-14_v8.299_number_ledger | `545592255889` |  |  | 수동 | [change_log_2026-11-14_v8.299_number_ledger.md](documentation_system/Changelog/change_log_2026-11-14_v8.299_number_ledger.md) | (파일) | 1 |
 | change_log_2026-11-15_v8.300_rule_round | `359129135633` |  |  | 수동 | [change_log_2026-11-15_v8.300_rule_round.md](documentation_system/Changelog/change_log_2026-11-15_v8.300_rule_round.md) | (파일) | 1 |
+| change_log_2026-11-16_v8.301_bundle_plan_place_unit_folder_link | `886574305547` |  |  | 수동 | [change_log_2026-11-16_v8.301_bundle_plan_place_unit_folder_link.md](documentation_system/Changelog/change_log_2026-11-16_v8.301_bundle_plan_place_unit_folder_link.md) | (파일) | 1 |
 | check_docs_repeat_cost | `411637033967` |  |  | 수동 | [check_docs_repeat_cost.md](Analysis/check_docs_repeat_cost.md) | (파일) | 4 |
 | checks_2026-11-08 | `676488795941` |  |  | 수동 | [checks_2026-11-08.md](Analysis/code_map/020_rule_monitoring/checks_2026-11-08.md) | (파일) | 4 |
 | claude_memory_system | `827585985672` |  |  | 수동 | [claude_memory_system.md](Reference/claude_memory_system.md) | (파일) | 8 |
@@ -1522,7 +1523,7 @@ tag: t299259570106
 | completed_631_660 | `877124757733` |  |  | 수동 | [completed_631_660.md](Project_Task/completed_631_660.md) | (파일) | 31 |
 | completed_661_690 | `897714356569` |  |  | 수동 | [completed_661_690.md](Project_Task/completed_661_690.md) | (파일) | 31 |
 | completed_691_720 | `262125054962` |  |  | 수동 | [completed_691_720.md](Project_Task/completed_691_720.md) | (파일) | 31 |
-| completed_721_750 | `543676638923` |  |  | 수동 | [completed_721_750.md](Project_Task/completed_721_750.md) | (파일) | 8 |
+| completed_721_750 | `543676638923` |  |  | 수동 | [completed_721_750.md](Project_Task/completed_721_750.md) | (파일) | 9 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dd_ds_05_id_home_retired_2026-11-06 | `901208069476` |  |  | 수동 | [dd_ds_05_id_home_retired_2026-11-06.md](Analysis/dd_ds_05_id_home_retired_2026-11-06.md) | (파일) | 2 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
@@ -1573,7 +1574,7 @@ tag: t299259570106
 | doc-ocd §7 | `868229546067` | doc-ocd |  | 자동 | [SKILL.md](../skills/doc-ocd/SKILL.md) | 7. 쓰지 않는 것 — 여덟 | 0 |
 | doc-ocd §8 | `359804971088` | doc-ocd |  | 자동 | [SKILL.md](../skills/doc-ocd/SKILL.md) | 8. 고칠 때 — 갱신형의 규율 | 2 |
 | doc-place §0.1 | `455845196919` | doc-place |  | 자동 | [SKILL.md](../skills/doc-place/SKILL.md) | 0.1 먼저 — 이 프로젝트에 **어떤 폴더가 있나** | 2 |
-| doc-place §1 | `314726478685` | doc-place |  | 자동 | [SKILL.md](../skills/doc-place/SKILL.md) | 1. 판정 순서 | 10 |
+| doc-place §1 | `314726478685` | doc-place |  | 자동 | [SKILL.md](../skills/doc-place/SKILL.md) | 1. 판정 순서 | 11 |
 | doc-place §2 | `480897751596` | doc-place |  | 자동 | [SKILL.md](../skills/doc-place/SKILL.md) | 2. 🔴 골격을 만들기 전에 — 원천을 먼저 찾는다 | 2 |
 | doc-sdd §0 | `164541692029` | doc-sdd |  | 자동 | [SKILL.md](../skills/doc-sdd/SKILL.md) | 0. 언제 부르나 | 2 |
 | doc-sdd §1 | `287494336375` | doc-sdd |  | 자동 | [SKILL.md](../skills/doc-sdd/SKILL.md) | 1. 쓰기 전에 — 세 갈래 판정 | 6 |
@@ -1602,10 +1603,10 @@ tag: t299259570106
 | doc-work §1 | `244269739066` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1. 시작 모드 | 1 |
 | doc-work §1.0 | `689075837980` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.0 내가 «안 만든 것» 을 만났을 때 — 먼저 무엇이 … | 1 |
 | doc-work §1.1 | `750537206792` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.1 판정하지 않는다 — 3종을 다 만든다 (체계 v7.2… | 8 |
-| doc-work §1.2 | `459597609410` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.2 위치 판정 | 7 |
+| doc-work §1.2 | `459597609410` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.2 위치 판정 | 9 |
 | doc-work §1.3 | `194771593753` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.3 사슬 문서를 여나 — 열면 «위층부터» | 43 |
 | doc-work §1.4 | `450158098393` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.4 골격 생성 | 2 |
-| doc-work §1.5 | `402430726297` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.5 상위 링크 판정 | 11 |
+| doc-work §1.5 | `402430726297` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.5 상위 링크 판정 | 12 |
 | doc-work §1.6 | `960668980829` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.6 `Project_Task.md` 등록 | 4 |
 | doc-work §1.7 | `155400701074` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.7 Tag 를 손댈 때 — 먼저 본다 | 46 |
 | doc-work §1.8 | `408603174538` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.8 조정자 AI 세션에게 지시를 받았을 때 — 작업자 A… | 29 |
@@ -2034,10 +2035,10 @@ tag: t299259570106
 | feature_plan | `532428285252` |  |  | 수동 | [feature_plan.md](Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 22 |
 | feature_plan | `549921881512` |  |  | 수동 | [feature_plan.md](Implementation/documentation_system/edition_migration/feature_plan.md) | (파일) | 6 |
 | feature_plan | `580529733832` |  |  | 수동 | [feature_plan.md](Implementation/deploy/profile_bootstrap/feature_plan.md) | (파일) | 14 |
-| feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 73 |
+| feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 74 |
 | feature_plan | `709545326309` |  |  | 수동 | [feature_plan.md](Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 9 |
 | feature_plan | `768323328709` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 5 |
-| feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 44 |
+| feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 45 |
 | feature_plan | `842516628623` |  |  | 수동 | [feature_plan.md](Implementation/deploy/public_export/feature_plan.md) | (파일) | 19 |
 | feature_plan | `914266666500` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 22 |
 | feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 97 |
@@ -2503,9 +2504,10 @@ tag: t299259570106
 | phase_20 | `980470566635` |  |  | 수동 | [phase_20.md](Implementation/tag_tool/gen_tags/feature_task/phase_20.md) | (파일) | 3 |
 | phase_200 | `546423717934` |  |  | 수동 | [phase_200.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_200.md) | (파일) | 2 |
 | phase_200 | `556972020324` |  |  | 수동 | [phase_200.md](Implementation/skills/doc_procedure/feature_task/phase_200.md) | (파일) | 5 |
-| phase_200 | `962075044239` |  |  | 수동 | [phase_200.md](Implementation/documentation_system/doc_rules/feature_task/phase_200.md) | (파일) | 4 |
+| phase_200 | `962075044239` |  |  | 수동 | [phase_200.md](Implementation/documentation_system/doc_rules/feature_task/phase_200.md) | (파일) | 5 |
 | phase_201 | `466794248731` |  |  | 수동 | [phase_201.md](Implementation/skills/doc_procedure/feature_task/phase_201.md) | (파일) | 5 |
 | phase_201 | `861589165881` |  |  | 수동 | [phase_201.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_201.md) | (파일) | 4 |
+| phase_201 | `928536448961` |  |  | 수동 | [phase_201.md](Implementation/documentation_system/doc_rules/feature_task/phase_201.md) | (파일) | 6 |
 | phase_202 | `439101802648` |  |  | 수동 | [phase_202.md](Implementation/skills/doc_procedure/feature_task/phase_202.md) | (파일) | 6 |
 | phase_202 | `842383365325` |  |  | 수동 | [phase_202.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_202.md) | (파일) | 4 |
 | phase_203 | `381661722373` |  |  | 수동 | [phase_203.md](Implementation/skills/doc_procedure/feature_task/phase_203.md) | (파일) | 5 |
@@ -2661,7 +2663,8 @@ tag: t299259570106
 | phase_256 | `748089936445` |  |  | 수동 | [phase_256.md](Implementation/skills/doc_procedure/feature_task/phase_256.md) | (파일) | 8 |
 | phase_256 | `921545933575` |  |  | 수동 | [phase_256.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_256.md) | (파일) | 7 |
 | phase_257 | `408826938290` |  |  | 수동 | [phase_257.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_257.md) | (파일) | 6 |
-| phase_257 | `423424333929` |  |  | 수동 | [phase_257.md](Implementation/skills/doc_procedure/feature_task/phase_257.md) | (파일) | 4 |
+| phase_257 | `423424333929` |  |  | 수동 | [phase_257.md](Implementation/skills/doc_procedure/feature_task/phase_257.md) | (파일) | 5 |
+| phase_258 | `113204312948` |  |  | 수동 | [phase_258.md](Implementation/skills/doc_procedure/feature_task/phase_258.md) | (파일) | 5 |
 | phase_258 | `253584296774` |  |  | 수동 | [phase_258.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_258.md) | (파일) | 5 |
 | phase_259 | `484349260259` |  |  | 수동 | [phase_259.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_259.md) | (파일) | 6 |
 | phase_26 | `241850707336` |  |  | 수동 | [phase_26.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_26.md) | (파일) | 2 |
@@ -3320,6 +3323,7 @@ tag: t299259570106
 | walkthrough | `893056375369` |  |  | 수동 | [walkthrough.md](Works/spec_committed_read/walkthrough.md) | (파일) | 5 |
 | walkthrough | `895949552665` |  |  | 수동 | [walkthrough.md](Works/queue_tag_anchor/walkthrough.md) | (파일) | 7 |
 | walkthrough | `899041879730` |  |  | 수동 | [walkthrough.md](Works/tag_id_index/walkthrough.md) | (파일) | 6 |
+| walkthrough | `902216622927` |  |  | 수동 | [walkthrough.md](Works/rule_touchup_q450_q451/walkthrough.md) | (파일) | 5 |
 | walkthrough | `903452242635` |  |  | 수동 | [walkthrough.md](Works/foldered_doc_spec_relocate/walkthrough.md) | (파일) | 4 |
 | walkthrough | `905003033854` |  |  | 수동 | [walkthrough.md](Works/task_staleness_check/walkthrough.md) | (파일) | 4 |
 | walkthrough | `906416054643` |  |  | 수동 | [walkthrough.md](Works/tag_alias_model/walkthrough.md) | (파일) | 4 |
@@ -3451,6 +3455,7 @@ tag: t299259570106
 | work_plan | `238873886194` |  |  | 수동 | [work_plan.md](Works/chain_surface_check/work_plan.md) | (파일) | 8 |
 | work_plan | `241788233187` |  |  | 수동 | [work_plan.md](Works/tag_skip_marking/work_plan.md) | (파일) | 3 |
 | work_plan | `248961704632` |  |  | 수동 | [work_plan.md](Works/syrs_trigger_ssot/work_plan.md) | (파일) | 2 |
+| work_plan | `249775287317` |  |  | 수동 | [work_plan.md](Works/rule_touchup_q450_q451/work_plan.md) | (파일) | 5 |
 | work_plan | `253039412243` |  |  | 수동 | [work_plan.md](Works/monitoring_category_d/work_plan.md) | (파일) | 4 |
 | work_plan | `253332678824` |  |  | 수동 | [work_plan.md](Works/generated_index_head_region/work_plan.md) | (파일) | 3 |
 | work_plan | `254612347802` |  |  | 수동 | [work_plan.md](Works/record_table_column/work_plan.md) | (파일) | 0 |
@@ -3611,7 +3616,7 @@ tag: t299259570106
 | work_plan | `597015872490` |  |  | 수동 | [work_plan.md](Works/chain_skill_for_implementation/work_plan.md) | (파일) | 2 |
 | work_plan | `598669239247` |  |  | 수동 | [work_plan.md](Works/rule_monitoring_introduction/work_plan.md) | (파일) | 7 |
 | work_plan | `599674560721` |  |  | 수동 | [work_plan.md](Works/sdd_normative_restructure/work_plan.md) | (파일) | 21 |
-| work_plan | `602270839827` |  |  | 수동 | [work_plan.md](Works/rule_round_q441/work_plan.md) | (파일) | 8 |
+| work_plan | `602270839827` |  |  | 수동 | [work_plan.md](Works/rule_round_q441/work_plan.md) | (파일) | 9 |
 | work_plan | `602299773472` |  |  | 수동 | [work_plan.md](Works/check_code_layer_map/work_plan.md) | (파일) | 6 |
 | work_plan | `602957998460` |  |  | 수동 | [work_plan.md](Works/tag_alias_bulk/work_plan.md) | (파일) | 4 |
 | work_plan | `603044293875` |  |  | 수동 | [work_plan.md](Works/chain_document_grammar/work_plan.md) | (파일) | 2 |
@@ -3686,8 +3691,8 @@ tag: t299259570106
 | work_plan | `767846227329` |  |  | 수동 | [work_plan.md](Works/repo_env_config_w15/work_plan.md) | (파일) | 6 |
 | work_plan | `777313138238` |  |  | 수동 | [work_plan.md](Works/sdd_decomposition/work_plan.md) | (파일) | 3 |
 | work_plan | `777938675844` |  |  | 수동 | [work_plan.md](Works/gen_tags_multi_root/work_plan.md) | (파일) | 1 |
-| work_plan | `778522664291` |  |  | 수동 | [work_plan.md](Works/sdd040_down_row_q448/work_plan.md) | (파일) | 4 |
-| work_plan | `786736357585` |  |  | 수동 | [work_plan.md](Works/merge_order_q446/work_plan.md) | (파일) | 7 |
+| work_plan | `778522664291` |  |  | 수동 | [work_plan.md](Works/sdd040_down_row_q448/work_plan.md) | (파일) | 3 |
+| work_plan | `786736357585` |  |  | 수동 | [work_plan.md](Works/merge_order_q446/work_plan.md) | (파일) | 5 |
 | work_plan | `792756285873` |  |  | 수동 | [work_plan.md](Works/module_field_spec/work_plan.md) | (파일) | 3 |
 | work_plan | `795704121347` |  |  | 수동 | [work_plan.md](Works/absence_declaration_spec/work_plan.md) | (파일) | 1 |
 | work_plan | `796295916258` |  |  | 수동 | [work_plan.md](Works/chain_entry_rename/work_plan.md) | (파일) | 7 |
@@ -3900,6 +3905,7 @@ tag: t299259570106
 | work_task | `335190491511` |  |  | 수동 | [work_task.md](Works/walkthrough_type_integrity/work_task.md) | (파일) | 0 |
 | work_task | `336746018349` |  |  | 수동 | [work_task.md](Works/head_table_region/work_task.md) | (파일) | 1 |
 | work_task | `338543106891` |  |  | 수동 | [work_task.md](Works/edition_table_backfill/work_task.md) | (파일) | 2 |
+| work_task | `342893992993` |  |  | 수동 | [work_task.md](Works/rule_touchup_q450_q451/work_task.md) | (파일) | 4 |
 | work_task | `344021250954` |  |  | 수동 | [work_task.md](Works/doc_code_consistency_sweep/work_task.md) | (파일) | 1 |
 | work_task | `346970421264` |  |  | 수동 | [work_task.md](Works/sdd_deploy_split/work_task.md) | (파일) | 2 |
 | work_task | `347101751798` |  |  | 수동 | [work_task.md](Works/regression_test_requirement/work_task.md) | (파일) | 1 |
@@ -4259,7 +4265,7 @@ tag: t299259570106
 | 머리글표선언 | `352123207082` | 머리글표선언 |  | 수동 | [050_format.md](documentation_system/050_format.md) | 선언 — 어느 표가 머리글 표인지 «밝힌다» (이 문서 v8… | 4 |
 | 목적칸 | `429007638165` | 목적칸 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 둘째 칸은 «목적» 이다 — 이름이 아니다 (2026-08-… | 1 |
 | 무시규칙손으로 | `261749328486` | 무시규칙손으로 |  | 수동 | [035_secret_grades.md](SDD/040_SDD_documentation_system/035_secret_grades.md) | 무시 규칙을 정책에서 짓지 않는다 | 0 |
-| 묶음병렬 | `397045887537` | 묶음병렬 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.11 묶음을 함께 열 때 — 공유 파일은 들이기 단계… | 11 |
+| 묶음병렬 | `397045887537` | 묶음병렬 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.11 묶음을 함께 열 때 — 공유 파일은 들이기 단계… | 23 |
 | 미정목록 | `708907531025` | 미정목록 |  | 수동 | [050_format.md](documentation_system/050_format.md) | 5.5.6 «미정» 목록 — `metrics.md` 의 한 … | 12 |
 | 박제지도 | `519830492315` | 박제지도 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.11.1 박제 지도 — `code_map/` (이 문서 … | 80 |
 | 밖참조 | `339827672678` | 밖참조 |  | 수동 | [052_reference.md](documentation_system/052_reference.md) | 저장소 «밖» 참조 — 2층으로 푼다 (2026-09-04 … | 4 |
@@ -4387,7 +4393,7 @@ tag: t299259570106
 | 체계 §4.8.3 | `478213905566` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.3 작업 문서 3종 — 판정하지 않는다 (v7.23) | 89 |
 | 체계 §4.8.4 | `790833472978` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.4 `Works/work_plan.md` 예시 | 2 |
 | 체계 §4.8.7 | `336404081098` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.7 작업의 «마감 시점» (이 문서 v8.41) | 25 |
-| 체계 §4.8.8 | `135776853986` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 333 |
+| 체계 §4.8.8 | `135776853986` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.8 산출물이 **둘 이상의 자리**에 걸칠 때 (이 … | 341 |
 | 체계 §4.9 | `467818249513` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.9 Reference / Guide | 8 |
 | 체계 §5 | `492945728626` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5. 공통 형식 | 28 |
 | 체계 §5.0 | `724535839762` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.0 제3자가 읽고 파악할 수 있게 쓴다 (이 문서 v8.… | 28 |
@@ -4447,7 +4453,7 @@ tag: t299259570106
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 13 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [030_SDD_skills.md](SDD/030_SDD_skills.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 1 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.6 누가 판정하나 | 0 |
-| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.2 언제 올리나 | 249 |
+| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.2 언제 올리나 | 251 |
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 4 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 9 |

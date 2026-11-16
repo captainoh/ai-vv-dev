@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-16
 status: closed
+tag: t249775287317
 ---
 
 # 규칙 손질 `Q-450` + `Q-451` — 병렬 묶음 계획서의 자리 · 설계 «하위» 행의 Unit 폴더 링크 — 계획
@@ -21,7 +22,7 @@ status: closed
 | **필요한 번호** | Phase 둘 — 장부 발급(2026-11-16 · 조정자 AI 세션) `Phase-documentation_system.doc_rules-201` · `Phase-skills.doc_procedure-258` · 대기열 · 요구 · 시나리오 · 설계 항목 0 · 완료 차수 1 은 들이기 단계(장부 계열이 아니다) |
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 고친 것이 계속 사는 Feature 둘(체계 규칙 `doc_rules` · skill `doc_procedure`)에 갈려 Phase 를 하나씩 열고, 이 폴더는 조율표 · 물음 · 판을 갖는다. 선례 [`rule_round_q441`](../rule_round_q441/work_plan.md)<!--r602270839827--> · 이 묶음 자신이 `Q-450` 이 다루는 꼴이다(아래 «자리» 절) |
 | **결정** | 사람 «1 (가) · 2 (가) · 3 권고»(2026-11-16 · 멈춤 «Q-450·Q-451 물음» 의 답) — 물음 1 (가) 묶음병렬 표에 «계획서의 자리» 한 행 · 물음 2 (가) Unit 폴더 링크는 된다 · 물음 3 설계 `040` 에 행을 되돌리지 않는다. 조정자가 정할 것 A · B · C 는 권고대로(조정 쪽 결정 · 사람 위임) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r342893992993--> · 결과는 [walkthrough](walkthrough.md)<!--r902216622927--> |
 | **작성** | 2026-11-16 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261116-3` · 떼어 낸 작업 폴더 · 바탕 `bd33a4f3`) |
 
 ---
@@ -148,8 +149,8 @@ skill `doc-sdd` 의 «규범 확인 회차»(`references/normative_round.md`)는
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| 201 | `Q-450` 체계 두 자리 · 용어집 — 멈춤 «Q-450 체계 고침» | [doc_rules Phase 201](../../Implementation/documentation_system/doc_rules/feature_task/phase_201.md) |
-| 258 | `Q-450` `doc-place` 한 줄 · `Q-451` `doc-sdd` «하위» 행 — 멈춤 «Q-450·Q-451 skill 고침» | [doc_procedure Phase 258](../../Implementation/skills/doc_procedure/feature_task/phase_258.md) |
+| 201 | `Q-450` 체계 두 자리 · 용어집 — 멈춤 «Q-450 체계 고침» | [doc_rules Phase 201](../../Implementation/documentation_system/doc_rules/feature_task/phase_201.md)<!--r928536448961--> |
+| 258 | `Q-450` `doc-place` 한 줄 · `Q-451` `doc-sdd` «하위» 행 — 멈춤 «Q-450·Q-451 skill 고침» | [doc_procedure Phase 258](../../Implementation/skills/doc_procedure/feature_task/phase_258.md)<!--r113204312948--> |
 | — | 계획 · 물음 · 판 · 조정 기록 | 여기(이 폴더) |
 
 번호를 받으면 «자리» 칸을 Phase 파일 링크로 바꾸고 각 Phase 에 «경위: 조율형» 을 되건다([체계 §4.8.8]<!--r135776853986--> (2)).
@@ -181,9 +182,9 @@ skill `doc-sdd` 의 «규범 확인 회차»(`references/normative_round.md`)는
 ## 11. 결과
 
 멈춤 1 «Q-450 체계 고침» `af7cf4ba` · 멈춤 2 «Q-450·Q-451 skill 고침» `48967894` — 둘 다 사람 승인(«Q-450 체계 고침 승인» · «skill 고침 승인»).
-Phase [doc_rules 201](../../Implementation/documentation_system/doc_rules/feature_task/phase_201.md) · [doc_procedure 258](../../Implementation/skills/doc_procedure/feature_task/phase_258.md) 을 닫았다.
-계획과 달라진 것은 [walkthrough](walkthrough.md) 가 갖는다.
-남은 것은 들이기 단계 몫이다 — 머리글 «들이기 단계에서 고칠 공유 파일» 행과 판 올림(`v8.301` 예상 · 이행 없음 예상).
+Phase [doc_rules 201](../../Implementation/documentation_system/doc_rules/feature_task/phase_201.md)<!--r928536448961--> · [doc_procedure 258](../../Implementation/skills/doc_procedure/feature_task/phase_258.md)<!--r113204312948--> 을 닫았다.
+계획과 달라진 것은 [walkthrough](walkthrough.md)<!--r902216622927--> 가 갖는다.
+들이기 단계에서 대기열 `Q-450` · `Q-451` 을 [완료 728차](../../Project_Task/completed_721_750/entry_2026-11-16_q450_q451_rule_touchup.md)<!--r663337257738--> 로 닫고 판을 `v8.301`(이행 없음)로 올렸다.
 
 ## 변경이력
 

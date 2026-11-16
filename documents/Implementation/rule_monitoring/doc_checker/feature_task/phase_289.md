@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-16
 status: closed
+tag: t946924778171
 ---
 
 ## Phase 289 ✅ — 장부의 계획서 파서 — 행 이름 · 판 칸의 첫 마디 · 정규화한 경로 · `--plan` 여러 번(`Q-452`) (2026-11-16)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md) · 앞 Phase [288](phase_288.md) · 경위: 조율형 [`tool_parser_fixes_q452_q453` 계획서](../../../../Works/tool_parser_fixes_q452_q453/work_plan.md) «조율표» 의 걸음 2 — 장부 |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [288](phase_288.md)<!--r577504975695--> · 경위: 조율형 [`tool_parser_fixes_q452_q453` 계획서](../../../../Works/tool_parser_fixes_q452_q453/work_plan.md)<!--r347225696975--> «조율표» 의 걸음 2 — 장부 |
 | **대기열** | `Q-452` |
 | **이행** | 감시 설계 [DD-RM-80]<!--r507461917199--> · [DD-RM-81]<!--r429800395921--> — 요구 [SR-211]<!--r268627642010--> · [SR-212]<!--r254033739609--> |
 | **변경 대상** | `scripts/number_ledger.py` · `tests/test_number_ledger.py` |
@@ -18,7 +19,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 묶음의 [진척](../../../../Works/tool_parser_fixes_q452_q453/work_task.md) 이 갖는다.
+조정 기록은 묶음의 [진척](../../../../Works/tool_parser_fixes_q452_q453/work_task.md)<!--r366409441911--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

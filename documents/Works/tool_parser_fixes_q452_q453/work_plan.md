@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-16
-status: draft
+status: closed
+tag: t347225696975
 ---
 
 # 도구 결함 묶음 — 장부의 계획서 파서 · `--sync-refs` 의 물음과 쓰기 자리(대기열 `Q-452` · `Q-453`) — 계획
@@ -22,7 +23,7 @@ status: draft
 | **필요한 번호** | 계열과 수만 — 번호는 조정자 AI 세션이 장부로 준다. Phase 2(`rule_monitoring/doc_checker` 1 · `tag_tool/gen_tags` 1) · 요구 · 시나리오 · 설계 항목 0 · 대기열 0(물음 4 가 «따로» 면 1) · 완료 차수 1(들이기). **받음**(2026-11-16 · 작업 단계 시작): Phase `rule_monitoring/doc_checker` 289 · `tag_tool/gen_tags` 57 |
 | **결정**(2026-11-16) | 사람의 원문 — «Q-452+Q-453 묶음도 진행해줘.». 조정 쪽 결정 · 사람 위임(«ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «포함 · Q-441은 사람») — 물음 1 ~ 5 모두 권고대로(5 절 1 ~ 6 의 (가) · `--plan` 두 번은 이 묶음에 · 판 안 올림 — 들이기 때 `doc-edition` 으로 한 번 더) · «고칠 안만» 의 `worker_side.md` 는 안 고친다. 장부 스케줄: 열린 `Q-450` + `Q-451` 과 함께 물결 1 · 겹침 · 기능 의존 없음 |
 | **자리 판정**(`doc-place` · `doc-impl` · 2026-11-16) | 조율형 `Works` — 고친 것이 계속 사는 Feature 둘(장부 `doc_checker` · Tag 도구 `gen_tags`)에 갈려 Phase 를 하나씩 연다 · 이 폴더는 재현 · 물음 · 조율표를 갖는다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r366409441911--> · 결과는 [walkthrough](walkthrough.md)<!--r583493771503--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261116-2`(계획 단계) |
 
 ---
@@ -143,8 +144,8 @@ status: draft
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | 걸음 1 · 물음 · 재현 | 설계 셋 · 재현 기록 | 여기(이 폴더) |
-| 걸음 2 — 장부 | 파서 넷 · 시험 | [`doc_checker` Phase 289](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_289.md) — 그 Phase 는 «경위» 로 이 계획서를 되건다 |
-| 걸음 2 — Tag 도구 | `--check` 출력 · `--refs-only` · 시험 | [`gen_tags` Phase 57](../../Implementation/tag_tool/gen_tags/feature_task/phase_57.md) — 그 Phase 는 «경위» 로 이 계획서를 되건다 |
+| 걸음 2 — 장부 | 파서 넷 · 시험 | [`doc_checker` Phase 289](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_289.md)<!--r946924778171--> — 그 Phase 는 «경위» 로 이 계획서를 되건다 |
+| 걸음 2 — Tag 도구 | `--check` 출력 · `--refs-only` · 시험 | [`gen_tags` Phase 57](../../Implementation/tag_tool/gen_tags/feature_task/phase_57.md)<!--r563654152579--> — 그 Phase 는 «경위» 로 이 계획서를 되건다 |
 
 ## 7. 변경 대상 — 파일마다 무엇을
 
@@ -208,9 +209,13 @@ status: draft
 
 ## 12. 결과
 
-(마감 때 채운다)
+- 걸음 1 커밋 `2044b3ee`(설계 셋 · 표면 검토 두 문서 물음 2 · 지적 0) · 걸음 2 커밋 `0e1b7e7b`(코드 둘 · 시험 열하나 · 안내서 둘 · Phase 289 · 57) — 둘 다 조정자 AI 세션의 내용 검토 뒤 위임 아래 승인됐다.
+- 물음 다섯은 모두 권고대로(조정 쪽 결정 · 사람 위임) · 판 안 올림(들이기에서 다시 판정 — 앞 묶음이 `v8.301` 로 올린 뒤).
+- 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r583493771503--> 가 갖는다 — 시험 인자 묶음 · 안내서 자리 · 재현 스크립트 되돌림 · 추정의 재현 · `candidates` 의 `--plan` · 표면 기록의 때.
 
 ## 변경이력
+
+- **2026-11-16 (4차)** — 들이기 단계 — 결과 절 · 닫음(Claude Opus 5.5).
 
 - **2026-11-16 (3차)** — 걸음 2 — 조율표 «자리» 칸을 Phase 289 · 57 링크로(Claude Opus 5.5).
 

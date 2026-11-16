@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-16
 status: closed
+tag: t563654152579
 ---
 
 ## Phase 57 ✅ — `--sync-refs` 의 물음 출력과 참조만 맞추기(`Q-453`) (2026-11-16)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md) · 앞 Phase [56](phase_56.md) · 경위: 조율형 [`tool_parser_fixes_q452_q453` 계획서](../../../../Works/tool_parser_fixes_q452_q453/work_plan.md) «조율표» 의 걸음 2 — Tag 도구 |
+| **상위** | [계획서](../feature_plan.md)<!--r532428285252--> · 앞 Phase [56](phase_56.md)<!--r864253463762--> · 경위: 조율형 [`tool_parser_fixes_q452_q453` 계획서](../../../../Works/tool_parser_fixes_q452_q453/work_plan.md)<!--r347225696975--> «조율표» 의 걸음 2 — Tag 도구 |
 | **대기열** | `Q-453` |
 | **이행** | Tag 도구 설계 [DD-TT-04]<!--r525482671308--> — 요구는 그 설계 항목이 갖는다 |
 | **변경 대상** | `scripts/gen_tags.py` · `tests/test_gen_tags.py` · `documents/Guide/system_internals.md` · `documents/Guide/invocation_map.md` |
@@ -18,7 +19,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 묶음의 [진척](../../../../Works/tool_parser_fixes_q452_q453/work_task.md) 이 갖는다.
+조정 기록은 묶음의 [진척](../../../../Works/tool_parser_fixes_q452_q453/work_task.md)<!--r366409441911--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

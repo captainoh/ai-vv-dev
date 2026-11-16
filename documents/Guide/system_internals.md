@@ -1212,7 +1212,7 @@ python scripts/check_docs.py --root <루트> --print-config
 
 ## 변경이력
 
-- **2026-11-16** — `§3.5` «넷째만 쓰기가 둘이다» 인용문에 `--sync-refs --refs-only`(참조만 · 사전은 안 씀) · `--check` 의 줄 출력 두 줄. 경위: [`Q-452` · `Q-453` 계획서](../Works/tool_parser_fixes_q452_q453/work_plan.md)(Claude Opus 5.5).
+- **2026-11-16** — `§3.5` «넷째만 쓰기가 둘이다» 인용문에 `--sync-refs --refs-only`(참조만 · 사전은 안 씀) · `--check` 의 줄 출력 두 줄. 경위: [`Q-452` · `Q-453` 계획서](../Works/tool_parser_fixes_q452_q453/work_plan.md)<!--r347225696975-->(Claude Opus 5.5).
 
 - **2026-11-14 (5차)** — 검사 묶음 표 20 단계에 «계획 밖 파일 warning»(감시 설계 `DD-RM-82`). 경위: [W21 계획서](../Works/parallel_scheduling_w21/work_plan.md)<!--r549450785206-->(Claude Opus 5.5).
 

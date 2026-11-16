@@ -633,6 +633,7 @@ tag: t489237488650
 | `tg_chain_entry_rename` | [`triangle_game` 사슬 진입점 개명](tg_chain_entry_rename/walkthrough.md)<!--r498327510185--> | 2026-09-07 |
 | `third_party_readability` | [「제3자가 읽고 파악하게」를 문서 일반 규칙으로 — 경위](third_party_readability/walkthrough.md)<!--r279014996370--> | 2026-09-05 |
 | `time_wording_scope` | [시점 낱말을 어디까지 고치나](time_wording_scope/walkthrough.md)<!--r302558217588--> | 2026-09-02 |
+| `tool_parser_fixes_q452_q453` | [도구 결함 묶음(대기열 `Q-452` · `Q-453`)](tool_parser_fixes_q452_q453/walkthrough.md)<!--r583493771503--> | 2026-11-16 |
 | `toolchain_portability` | [다른 장치·새 작업공간에서 도구와 skill 을 그대로 쓴다](toolchain_portability/walkthrough.md)<!--r801604968102--> | 2026-08-29 |
 | `toolform_chain_top` | [사슬 꼭대기를 «채택 범위» 가 정하게 했다](toolform_chain_top/walkthrough.md)<!--r751456658772--> | 2026-08-23 |
 | `trace_id_anchor_alias` | [추적 ID 별명과 항목 닻 규격화](trace_id_anchor_alias/walkthrough.md)<!--r395519899682--> | 2026-09-11 |

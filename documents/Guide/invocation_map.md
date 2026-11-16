@@ -543,7 +543,7 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 
 ## 변경이력
 
-- **2026-11-16** — `gen_tags` 갈래 표에 «참조만 맞추기»(`--sync-refs --refs-only`) 행 · «물음» 행에 `--sync-refs --check` 의 줄 출력. 경위: [`Q-452` · `Q-453` 계획서](../Works/tool_parser_fixes_q452_q453/work_plan.md)(Claude Opus 5.5).
+- **2026-11-16** — `gen_tags` 갈래 표에 «참조만 맞추기»(`--sync-refs --refs-only`) 행 · «물음» 행에 `--sync-refs --check` 의 줄 출력. 경위: [`Q-452` · `Q-453` 계획서](../Works/tool_parser_fixes_q452_q453/work_plan.md)<!--r347225696975-->(Claude Opus 5.5).
 
 - **2026-11-14** — 검사 묶음 차례에 20) `number_ledger check`(병렬 가지만) · `OC-0041` 칸에 `number_ledger.py`. 경위: [W20 계획서](../Works/number_ledger_w20/work_plan.md)<!--r273612796532-->
 

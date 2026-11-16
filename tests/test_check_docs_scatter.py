@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
-"""검사기 한 실행을 프로세스 둘로 흩는다 (감시 설계 `§2.3` «한 실행을 프로세스 둘로 흩는다» · `Q-434`).
+"""검사기 한 실행을 프로세스 여럿으로 흩는다 (감시 설계 `§2.3` «한 실행을 프로세스 여럿으로 흩는다» · `Q-434` · `Q-438`).
 
-무엇을 지키나 — 셋이다.
+무엇을 지키나 — 넷이다.
   · **흩어도 결과가 한 덩이와 같다** — 지적의 차례까지. 흩지 않은 `run` 이 기준이다.
-  · **한 덩이는 «문서 고리» 다음 «저장소 전체 검사» 의 차례다** — 부모가 그 차례로 이어 붙인다.
-  · **자식이 실패하면 부모가 그 몫을 스스로 돌린다** — 결과는 같고, 표준 오류에 한 줄을 남긴다.
+  · **한 덩이는 «문서 고리» → «앞 조각» → «뒷 조각» 의 차례다** — 부모가 그 차례로 이어 붙인다.
+  · **저장소 전체 검사의 조각은 고정 목록 둘이다** — 둘을 이으면 한 덩이의 저장소 전체 검사와 같다.
+  · **자식이 실패하면 부모가 «그 조각만» 스스로 돌린다** — 결과는 같고, 표준 오류에 한 줄을 남긴다.
 
 모듈로 부르는 `run` · `run_one` 은 흩지 않는다 — 시험과 hook 이 그것을 수십 번 부른다.
 
-경위: documents/Works/check_scatter_q434/
+경위: documents/Works/check_scatter_q434/ · documents/Works/check_docs_q438_q346/
 """
 from __future__ import annotations
 
@@ -58,6 +59,17 @@ class PiecesKeepOrder(_Repo):
         self.assertEqual(_rows(whole), _rows(a) + _rows(b))
         self.assertTrue(a and b, "두 조각 모두 지적을 내야 차례를 견줄 수 있다")
 
+    def test_repo_is_front_then_back(self):
+        with C.run_scope():
+            b, _ = self.quiet(C._run_repo, self.r.root, "documents", C.Thresholds())
+        parts = []
+        for piece in C._REPO_PIECES:
+            with C.run_scope():
+                got, _ = self.quiet(piece, self.r.root, "documents", C.Thresholds())
+            parts += got
+        self.assertEqual(len(C._REPO_PIECES), 2, "조각은 고정 목록 둘이다")
+        self.assertEqual(_rows(b), _rows(parts))
+
 
 class ScatteredEqualsWhole(_Repo):
     """흩은 결과가 흩지 않은 `run` 과 같다 — 자식 프로세스를 실제로 띄운다."""
@@ -94,8 +106,34 @@ class _DyingPool:
         pass
 
 
+class _OkFuture:
+    def __init__(self, value):
+        self.value = value
+
+    def result(self):
+        return self.value
+
+
+class _HalfDyingPool:
+    """조각 0 은 제자리에서 돌려주고 조각 1 만 실패하는 풀 — «그 조각만» 다시 도는지 본다."""
+
+    runs: list = []
+
+    def __init__(self, *a, **kw):
+        pass
+
+    def submit(self, fn, k, *a, **kw):
+        if k == 0:
+            _HalfDyingPool.runs.append(k)
+            return _OkFuture(fn(k, *a, **kw))
+        return _FailingFuture()
+
+    def shutdown(self, *a, **kw):
+        pass
+
+
 class FallbackWhenChildFails(_Repo):
-    """자식이 실패하면 부모가 그 몫을 돌린다 — 결과는 같다."""
+    """자식이 실패하면 부모가 «그 조각만» 돌린다 — 결과는 같다."""
 
     def _with_pool(self, pool):
         keep = C.ProcessPoolExecutor
@@ -116,6 +154,23 @@ class FallbackWhenChildFails(_Repo):
         got, err = self._with_pool(_DyingPool)
         self.assertEqual(_rows(whole), _rows(got))
         self.assertIn("흩기", err)
+
+    def test_only_failed_piece_reruns(self):
+        whole, _ = self.quiet(C.run, self.r.root, "documents")
+        _HalfDyingPool.runs = []
+        calls = []
+        keep = C._REPO_PIECES
+        C._REPO_PIECES = tuple(
+            (lambda f, k: (lambda *a, **kw: (calls.append(k), f(*a, **kw))[1]))(f, k)
+            for k, f in enumerate(keep))
+        try:
+            got, err = self._with_pool(_HalfDyingPool)
+        finally:
+            C._REPO_PIECES = keep
+        self.assertEqual(_rows(whole), _rows(got))
+        self.assertIn("조각 2", err, "실패한 조각의 번호를 알린다")
+        self.assertNotIn("조각 1 ", err, "성공한 조각은 다시 돌지 않는다")
+        self.assertEqual(calls, [0, 1], "조각 0 은 풀에서 한 번 · 조각 1 은 부모가 한 번")
 
 
 class ModuleEntryNotScattered(_Repo):

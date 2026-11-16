@@ -7085,7 +7085,14 @@ def check_asset_doc_paths(doc: Doc, root: Path,
 KIND_TYPES = {"SDD": ("sdd",), "OCD": ("ocd",), "MRS": ("mrs",),
               "계획서": ("work_plan", "feature_plan"), "ADR": ("decision",), "명세": ()}
 
-PLAIN_SEC = re.compile(r"§(\d+(?:\.\d+)*)")
+# 🔴 꼬리 붙은 번호(`§7.2-A`)는 «한 토큰» 이다 (2026-11-17 · Q-346 · [DD-RM-49]<!--r960543003900--> «꼬리 붙은 번호» 소절).
+#    그룹 1 = 번호 · 그룹 2 = 꼬리(없으면 빈 글자). 꼬리는 줄표 뒤 «로마자로 시작» 하는 영숫자뿐이다 —
+#    `§3-5` 는 범위로도 읽혀 꼬리로 받지 않는다.
+#    꼬리를 버리고 `§7.2` 로 읽으면 다른 절의 숨은번호를 권했다. 절 번호 문법(`HEADING_NUM`)은 넓히지 않는다.
+#    🔴 미리보기는 «꼬리 안» 에만 둔다 — 번호 뒤에 두면 `§7.2a` 에서 번호가 `§7` 로 물러나고 `§12b` 는 아예 안 읽혔다
+#       (2026-11-17 조정자 AI 세션 검토). 그래서 꼬리 없는 번호의 판독은 옛 정규식과 글자 하나 다르지 않다.
+PLAIN_SEC = re.compile(r"§(\d+(?:\.\d+)*)((?:-[A-Za-z][A-Za-z0-9]*(?![A-Za-z0-9]))?)")
+TAIL_HEADING = re.compile(r"^ {0,3}#{1,6}\s+(\d+(?:\.\d+)*-[A-Za-z][A-Za-z0-9]*)(?:\\?\.)?(?=\s|$)")
 _KEYED_SPAN = re.compile(r"\[[^\[\]\n]*\](?:\([^)\n]*\))?<!--r\d{12,}-->")
 _KEY_AFTER = re.compile(r"`?<!--r\d{12,}-->")
 _KEY_NUM = re.compile(r"<!--r(\d{12,})-->")
@@ -7212,10 +7219,48 @@ def _doc_type(path_str: str) -> str:
     return m.group(1) if m else ""
 
 
+@lru_cache(maxsize=None)
+def _tail_heads(path_str: str) -> dict:
+    """그 파일의 «꼬리 붙은 번호» 제목(`### 7.2-A …`) → 그 제목의 첫 닻 번호(없으면 빈 글자).
+
+    🔴 번호 붙은 제목의 색인(`_section_index`)에 넣지 않는다 — 절 번호 문법은 넓히지 않는다
+       ([DD-RM-49]<!--r960543003900--> «꼬리 붙은 번호» 소절 · 체계 «줄표 번호 절은 이름표 닻으로 가리킨다»).
+    """
+    p = Path(path_str)
+    if not p.is_file():
+        return {}
+    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+    mask = fence_mask(lines)
+    out: dict = {}
+    for i, line in enumerate(lines):
+        if mask[i]:
+            continue
+        m = TAIL_HEADING.match(line)
+        if m and m.group(1) not in out:
+            t = _ANCHOR_T.search(line)
+            out[m.group(1)] = t.group(1) if t else ""
+    return out
+
+
+def _is_tail(num: str) -> bool:
+    return "-" in num
+
+
+def _has_heading(files: tuple, num: str) -> bool:
+    """그 번호의 제목이 있나 — 꼬리 붙은 번호는 꼬리 제목에서 찾는다."""
+    if _is_tail(num):
+        return any(num in _tail_heads(x) for x in files)
+    return any(num in (_section_index(x) or ()) for x in files)
+
+
 def _ref_live(files: tuple, num: str) -> bool | None:
     idx: set = set()
     for f in files:
         idx |= set(_section_index(f) or ())
+    if _is_tail(num):
+        if not idx and not any(_tail_heads(f) for f in files):
+            return None
+        return _has_heading(files, num)
     if not idx:
         return None
     return any(s == num or s.startswith(num + ".") for s in idx)
@@ -7286,7 +7331,7 @@ def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
             if key == "이 문서":
                 return self_space()
             if key == "체계":
-                parts, t, head = num.split("."), None, ""
+                parts, t, head = num.split("-", 1)[0].split("."), None, ""   # 꼬리는 파일 고르기에 안 쓴다(Q-346)
                 for k in range(len(parts), 0, -1):
                     head = ".".join(parts[:k])
                     t = tgts["체계"].get(head)
@@ -7313,7 +7358,7 @@ def _plain_refs_core(rows, root: Path, docs: str, here: Path, dtype: str,
         texts = link_text_spans(line)
         prev: tuple | None = None        # (kind, key, 보이는 표지, 끝 위치, 꼴, 문서 모름)
         for m in PLAIN_SEC.finditer(line):
-            a, num = m.start(), m.group(1)
+            a, num = m.start(), m.group(1) + m.group(2)   # 꼬리까지 한 토큰(Q-346)
             inside = lambda spans: any(s <= a < e for s, e in spans)  # noqa: E731
             if inside(codes) or inside(texts):
                 prev = None
@@ -7400,16 +7445,24 @@ def check_body_section_keys(doc: Doc, root: Path,
     for r in plain_section_refs(doc, root, docs):
         if r.files is None or _ref_live(r.files, r.num) is not True:
             continue
-        if not any(r.num in (_section_index(f) or ()) for f in r.files):
+        if not _has_heading(r.files, r.num):
             continue                      # 그 번호의 제목이 없다 — 붙일 자리가 없다
         if any(_doc_type(f) in GENERATED_INDEX_TYPES for f in r.files):
             continue                      # 생성물의 닻은 다음 생성에 지워진다 — 붙일 수 없다
-        anchored = any(r.num in _anchored_nums(f) for f in r.files)
-        groups.setdefault((r.line, anchored), []).append(r.shown)
+        tail = _is_tail(r.num)
+        anchored = (any(_tail_heads(f).get(r.num) for f in r.files) if tail
+                    else any(r.num in _anchored_nums(f) for f in r.files))
+        groups.setdefault((r.line, anchored, tail), []).append(r.shown)
     out: list[Finding] = []
-    for (i, anchored), shown in sorted(groups.items()):
+    for (i, anchored, tail), shown in sorted(groups.items()):
         what = " · ".join(list(dict.fromkeys(shown))[:4])
-        if anchored:
+        if tail and not anchored:
+            # 🔴 꼬리 붙은 번호는 절 번호가 아니다 — 이름표 닻을 심어 토큰 뒤에 붙인다(Q-346 · [DD-RM-49]<!--r960543003900-->)
+            out.append(Finding(
+                "D22", doc.rel, i, f"본문의 절 참조에 열쇠가 없다 — 그 제목에 닻이 없다(꼬리 붙은 번호): {what}",
+                "그 제목에 이름표 닻을 심고 토큰 뒤에 붙인다 — `§7.2-A<!--r번호-->` 꼴. 번호는 "
+                "`gen_tags.py --mint` 로 받는다. 맞는 제목인지 먼저 읽는다 (체계 §5.3.1)"))
+        elif anchored:
             out.append(Finding(
                 "D22", doc.rel, i, f"본문의 절 참조에 열쇠가 없다: {what}",
                 "맞는 절인지 읽고 `<!--r번호-->` 를 붙인다 — 자기 절이면 `[§N]<!--r번호-->`. "
@@ -8603,7 +8656,7 @@ _ANCHOR_T = re.compile(r"<!--t(\d{12,})-->")
 def _keyed_numbers(line: str):
     """숨은번호가 붙은 절 참조의 «보이는 번호» — `(보이는 글자, 번호, 숨은번호, 열)`. 번호 없는 별명은 건너뛴다."""
     for m in _KEYED_ALIAS.finditer(line):
-        nums = PLAIN_SEC.findall(m.group(1))
+        nums = ["".join(g) for g in PLAIN_SEC.findall(m.group(1))]   # 꼬리까지 한 토큰(Q-346)
         if nums:
             yield f"[{m.group(1)}]", nums[-1], m.group(2), m.start()
     for m in _BARE_KEYED.finditer(line):
@@ -8703,11 +8756,14 @@ def source_file_keys(root: Path, f: Path, docs: str = "documents",
             continue
         if _ref_live(r.files, r.num) is not True:
             continue
-        if not any(r.num in (_section_index(x) or ()) for x in r.files):
+        if not _has_heading(r.files, r.num):
             continue                     # 그 번호의 제목이 없다 — 붙일 자리가 없다
         if any(_doc_type(x) in GENERATED_INDEX_TYPES for x in r.files):
             continue                     # 생성물의 닻은 다음 생성에 지워진다
-        key = next((n for x in r.files for sec, n in _heading_anchors(x) if sec == r.num), None)
+        if _is_tail(r.num):              # 꼬리 붙은 번호 — 그 제목의 이름표 닻(Q-346 · [DD-RM-52]<!--r118656983546-->)
+            key = next((k for x in r.files if (k := _tail_heads(x).get(r.num))), None)
+        else:
+            key = next((n for x in r.files for sec, n in _heading_anchors(x) if sec == r.num), None)
         if key:
             groups.setdefault((r.line, 1), []).append(f"{r.shown} → <!--r{key}-->")
             continue
@@ -8716,7 +8772,7 @@ def source_file_keys(root: Path, f: Path, docs: str = "documents",
         if frozen:
             groups.setdefault((r.line, 4), []).append(f"{r.shown} → [{r.shown}]<!--r{frozen}-->")
         else:
-            groups.setdefault((r.line, 2), []).append(r.shown)
+            groups.setdefault((r.line, 5 if _is_tail(r.num) else 2), []).append(r.shown)
     for (i, kind), shown in sorted(groups.items()):
         what = " · ".join(list(dict.fromkeys(shown))[:4])
         if kind == 1:
@@ -8727,6 +8783,11 @@ def source_file_keys(root: Path, f: Path, docs: str = "documents",
             out.append(Finding(
                 "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다 — 그 절에 닻이 없다: {what}",
                 "그 절 제목에 닻을 심고 붙인다 — 번호는 `gen_tags.py --mint` 로 받는다 (SR-118)"))
+        elif kind == 5:
+            out.append(Finding(
+                "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다 — 그 제목에 닻이 없다(꼬리 붙은 번호): {what}",
+                "그 제목에 이름표 닻을 심고 토큰 뒤에 붙인다 — `§7.2-A<!--r번호-->` 꼴. "
+                "번호는 `gen_tags.py --mint` 로 받는다 (SR-118)"))
         elif kind == 4:
             out.append(Finding(
                 "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다 — 박제 문서의 절이다: {what}",
@@ -8966,52 +9027,55 @@ def run(root: Path, docs: str, th: Thresholds | None = None,
 def run_scattered(root: Path, docs: str, th: Thresholds | None = None,
                   deploy_root: Path | None = None,
                   axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
-    """명령줄 입구 전용 — 부모가 (A) 문서 고리를 도는 동안 자식 하나가 (B) 저장소 전체 검사를 돈다.
+    """명령줄 입구 전용 — 부모가 (A) 문서 고리를 도는 동안 자식 둘이 (B1) · (B2) 저장소 전체 검사의 두 조각을 돈다.
 
-    🔴 결과는 `run` 과 같아야 한다 — 지적의 차례까지([SDD_RM §2.3]<!--r132571989905--> «한 실행을 프로세스 둘로 흩는다»).
-       부모가 (A) 다음 (B) 로 이어 붙이고, 기준선은 부르는 쪽이 합친 목록으로 «한 번» 잰다.
+    🔴 결과는 `run` 과 같아야 한다 — 지적의 차례까지([SDD_RM §2.3]<!--r132571989905--> «한 실행을 프로세스 여럿으로 흩는다»).
+       부모가 (A) → (B1) → (B2) 로 이어 붙이고, 기준선은 부르는 쪽이 합친 목록으로 «한 번» 잰다.
     🔴 모듈로 부르는 `run` · `run_one` 은 흩지 않는다 — 시험과 hook 이 수십 번 부른다.
-    🔴 자식이 실패하면 부모가 그 몫을 돌린다 — 장치 문제를 검사 실패로 보이게 하지 않는다.
-       (B) 의 검사 자체가 예외를 던지면 부모에서도 같은 예외가 나 그대로 드러난다.
+    🔴 자식이 실패하면 부모가 «그 조각만» 돌린다 — 장치 문제를 검사 실패로 보이게 하지 않는다.
+       조각의 검사 자체가 예외를 던지면 부모에서도 같은 예외가 나 그대로 드러난다.
     """
     _docs_dir_or_exit(root, docs)
     th = th or Thresholds()
     args = (str(root), docs, th, str(deploy_root) if deploy_root else None,
             tuple(axis_dirs), _RUN_ROOTS)
-    pool = fut = why = None
+    pool = why = None
+    futs: list = [None] * len(_REPO_PIECES)
     try:
-        pool = ProcessPoolExecutor(max_workers=1)
-        fut = pool.submit(_repo_piece, *args)
+        pool = ProcessPoolExecutor(max_workers=len(_REPO_PIECES))
+        futs = [pool.submit(_repo_piece, k, *args) for k in range(len(_REPO_PIECES))]
     except Exception as e:  # noqa: BLE001 — 띄우지 못한 까닭이 무엇이든 부모가 받는다
         why = e
     with run_scope():
-        a = _run_docs(root, docs, th)
+        out = _run_docs(root, docs, th)
     try:
-        if fut is None:
-            raise RuntimeError(why)
-        b = fut.result()
-    except Exception as e:  # noqa: BLE001
-        print(f"[check_docs] 흩기 실패 — 저장소 전체 검사를 이 프로세스에서 돈다({type(e).__name__}: {e})",
-              file=sys.stderr)
-        with run_scope():
-            b = _run_repo(root, docs, th, deploy_root, axis_dirs)
+        for k, piece in enumerate(_REPO_PIECES):
+            try:
+                if futs[k] is None:
+                    raise RuntimeError(why)
+                out += futs[k].result()
+            except Exception as e:  # noqa: BLE001
+                print(f"[check_docs] 흩기 실패 — 저장소 전체 검사의 조각 {k + 1} 을 이 프로세스에서 돈다"
+                      f"({type(e).__name__}: {e})", file=sys.stderr)
+                with run_scope():
+                    out += piece(root, docs, th, deploy_root, axis_dirs)
     finally:
         if pool is not None:
             pool.shutdown()
-    return a + b
+    return out
 
 
-def _repo_piece(root: str, docs: str, th: Thresholds, deploy_root: str | None,
+def _repo_piece(k: int, root: str, docs: str, th: Thresholds, deploy_root: str | None,
                 axis_dirs: tuple[str, ...], run_roots: tuple[str, ...]) -> list[Finding]:
-    """자식 프로세스의 몫 — 모듈 전역(이 실행의 루트 목록)을 물려받지 않으므로 받아서 세운다.
+    """자식 프로세스의 몫 — 조각 `k` 하나. 모듈 전역(이 실행의 루트 목록)을 물려받지 않으므로 받아서 세운다.
 
     🔴 파일을 쓰지 않는다 — 검사만 돌고 지적을 돌려준다.
     """
     if run_roots:
         set_run_roots(run_roots)
     with run_scope():
-        return _run_repo(Path(root), docs, th,
-                         Path(deploy_root) if deploy_root else None, axis_dirs)
+        return _REPO_PIECES[k](Path(root), docs, th,
+                               Path(deploy_root) if deploy_root else None, axis_dirs)
 
 
 def _docs_dir_or_exit(root: Path, docs: str) -> Path:
@@ -9083,7 +9147,19 @@ def _run_docs(root: Path, docs: str, th: Thresholds) -> list[Finding]:
 def _run_repo(root: Path, docs: str, th: Thresholds,
               deploy_root: Path | None = None,
               axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
-    """(B) 저장소 전체 검사 — 문서 여럿을 함께 봐야 판정된다."""
+    """(B) 저장소 전체 검사 — 문서 여럿을 함께 봐야 판정된다. 앞 조각 «다음» 뒷 조각이다.
+
+    🔴 조각은 «고정 목록» 둘이다([SDD_RM §2.3]<!--r132571989905--> «한 실행을 프로세스 여럿으로 흩는다») —
+       흩은 실행이 조각마다 자식 하나를 띄우고 이 차례로 이어 붙인다. 경계는 잰 시간으로 사람이 옮긴다.
+    """
+    return (_run_repo_front(root, docs, th, deploy_root, axis_dirs)
+            + _run_repo_back(root, docs, th, deploy_root, axis_dirs))
+
+
+def _run_repo_front(root: Path, docs: str, th: Thresholds,
+                    deploy_root: Path | None = None,
+                    axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
+    """(B1) 저장소 전체 검사의 앞 조각 — Tag 검사(`check_tags`) 앞까지(2026-11-17 실측으로 가른 경계 · 계획서 `check_docs_q438_q346`)."""
     docs_dir = root / docs
     findings: list[Finding] = []
     map_targets = _code_map_targets(str(resolved(root)))   # D60 — (A) 와 같은 값(그쪽 실행 캐시는 따로다)
@@ -9111,6 +9187,15 @@ def _run_repo(root: Path, docs: str, th: Thresholds,
     findings += check_entry_maps(root, docs_dir)          # D62 (DD-RM-73)
     findings += check_feature_tables(root, docs_dir)      # D63 (DD-RM-74)
     findings += check_version_entries(root, docs_dir)
+    return findings
+
+
+def _run_repo_back(root: Path, docs: str, th: Thresholds,
+                   deploy_root: Path | None = None,
+                   axis_dirs: tuple[str, ...] = ()) -> list[Finding]:
+    """(B2) 저장소 전체 검사의 뒷 조각 — Tag 검사(`check_tags`)부터 끝까지."""
+    docs_dir = root / docs
+    findings: list[Finding] = []
     findings += check_tags(root, docs_dir, deploy_root, axis_dirs)
     findings += check_secret_policy(root, docs_dir)
     findings += check_multi_anchor(root, docs_dir)
@@ -9132,6 +9217,10 @@ def _run_repo(root: Path, docs: str, th: Thresholds,
     findings += check_section_numbers(root, docs_dir)
     findings += check_spec_examples(root, docs)
     return findings
+
+
+# 흩은 실행의 조각 — 차례가 곧 이어 붙이는 차례다([SDD_RM §2.3]<!--r132571989905-->). 조각을 함수마다 쪼개지 않는다.
+_REPO_PIECES = (_run_repo_front, _run_repo_back)
 
 
 # ── D49 «자기 예시» — 규격이 든 예시를 그 규격의 판정기에 먹인다 ────────────
@@ -9726,7 +9815,7 @@ def main() -> int:
         errors = [f for f in findings if f.is_error]
         return 1 if (errors or (args.strict and findings)) else 0
     else:
-        # 🔴 명령줄만 흩는다 — 결과는 `run` 과 같다([SDD_RM §2.3]<!--r132571989905--> «한 실행을 프로세스 둘로 흩는다»)
+        # 🔴 명령줄만 흩는다 — 결과는 `run` 과 같다([SDD_RM §2.3]<!--r132571989905--> «한 실행을 프로세스 여럿으로 흩는다»)
         findings = run_scattered(root, args.docs, th,
                                  Path(args.deploy_root).resolve() if args.deploy_root else None,
                                  tuple(args.axis_dirs))

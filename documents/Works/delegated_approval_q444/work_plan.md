@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-16
 status: closed
+tag: t222199335838
 ---
 
 # 위임 아래 사슬 층 승인과 최종 평가 목록의 차례 — 요구 · 설계 · skill(대기열 `Q-444`) — 계획
@@ -21,7 +22,7 @@ status: closed
 | **검사 무게** | 문서만 — 코드 · 시험을 고치지 않는다 · `check_all` 기본 · 13단계는 `skills/` 를 고쳐 돈다 · 표면 검토는 사슬 문서 넷(`OCD` · `SyRS` 조각 · 진입 설계 030 · `Traceability.md`) |
 | **성격** | `Works` + Feature `skills/doc_procedure` 의 Phase 하나 — 선례 [`merge_order_q446`](../merge_order_q446/work_plan.md)<!--r786736357585--> 와 같은 꼴(계획 단계에 Phase 번호가 없다 · 자리 문제는 대기열 `Q-450` 이 다룬다) |
 | **승인** | 사슬 층(`OCD` · `SyRS` · `SDD`)과 skill 층은 **사람**이 멈춤 이름으로 승인한다 — 맡긴 범위 없음. 근거: 대기열 `Q-444` 칸 원문 «… 사슬 층은 사람이 승인한다» 가 위임 원문 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» 보다 좁아 그것을 따른다(조정 쪽 판단 · 2026-11-16) · 사람의 «Q-444 물음» 답 «모두 권고대로»(물음 1 (가) · 2 (가) — 이 행이 그 첫 사례다) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r870557773311--> · 결과는 [walkthrough](walkthrough.md)<!--r668634487414--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261116` |
 
 ---
@@ -189,8 +190,8 @@ status: closed
 ## 11. 결과
 
 - 층마다 사람 승인 — `OCD` `3557da01`(«Q-444 OCD 승인») · `SyRS` `7c09dff6`(사람의 원문 «승인 · 원천 표 행 넣음» — 조정자 읽기 «Q-444 SyRS 승인 · 원천 표 행 넣음») · `SDD` `a6780f88`(«Q-444 SDD 승인») · skill `fba4f606`(«Q-444 skill 승인»).
-- 첫 최종 평가 목록 네 행 — [진척](work_task.md) 의 «최종 평가 목록» 절 · 범위 «2026-11-16 aas 병렬 물결».
-- 계획과 다른 것은 [walkthrough](walkthrough.md) 1 절이 갖는다.
+- 첫 최종 평가 목록 네 행 — [진척](work_task.md)<!--r870557773311--> 의 «최종 평가 목록» 절 · 범위 «2026-11-16 aas 병렬 물결».
+- 계획과 다른 것은 [walkthrough](walkthrough.md)<!--r668634487414--> 1 절이 갖는다.
 
 ---
 

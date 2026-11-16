@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-11-16
 status: closed
+tag: t668634487414
 ---
 
 # 결과 보고 — 위임 아래 사슬 층 승인과 최종 평가 목록의 차례(대기열 `Q-444`)
@@ -9,9 +10,9 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| 무엇을 했나 | 운용 `OC-0041` · 새 요구 `SR-215` · 설계 030 `DD-SK-07` · skill `doc-coordinate` · `doc-work` 에 위임 아래 승인과 최종 평가 목록의 차례를 세우고, 첫 목록(오늘 위임 아래 들어간 네 묶음)을 [진척](work_task.md) 에 모았다 — [Phase 259](../../Implementation/skills/doc_procedure/feature_task/phase_259.md) |
+| 무엇을 했나 | 운용 `OC-0041` · 새 요구 `SR-215` · 설계 030 `DD-SK-07` · skill `doc-coordinate` · `doc-work` 에 위임 아래 승인과 최종 평가 목록의 차례를 세우고, 첫 목록(오늘 위임 아래 들어간 네 묶음)을 [진척](work_task.md)<!--r870557773311--> 에 모았다 — [Phase 259](../../Implementation/skills/doc_procedure/feature_task/phase_259.md)<!--r776491907158--> |
 | 결과 | 층 넷을 층마다 사람이 멈춤 이름으로 승인했다 · 판은 안 올린다 · 들이기 전 |
-| 계획 | [work_plan.md](work_plan.md) |
+| 계획 | [work_plan.md](work_plan.md)<!--r222199335838--> |
 
 ## 1. 계획대로 되지 않은 것
 

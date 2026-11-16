@@ -318,6 +318,7 @@ tag: t489237488650
 | `cross_repo_queue_ref` | [다른 저장소의 대기열 번호를 가리켜도 `검사 D6` 이 울지 않게 한다](cross_repo_queue_ref/walkthrough.md)<!--r719596096939--> | 2026-09-25 |
 | `declaration_kind_split` | [「받나」로 갈랐다](declaration_kind_split/walkthrough.md)<!--r950149107789--> | 2026-08-28 |
 | `declaration_still_true` | [낡은 선언 넷을 실물에 맞춘다](declaration_still_true/walkthrough.md)<!--r569333214792--> | 2026-08-24 |
+| `delegated_approval_q444` | [위임 아래 사슬 층 승인과 최종 평가 목록의 차례(대기열 `Q-444`)](delegated_approval_q444/walkthrough.md)<!--r668634487414--> | 2026-11-16 |
 | `deploy_anchor_demotion` | [배포본이 닻을 복제하는 것을 끊는다](deploy_anchor_demotion/walkthrough.md)<!--r510057130570--> | 2026-08-21 |
 | `deploy_chain` | [배포 층 사슬 잇기](deploy_chain/walkthrough.md)<!--r526027968301--> | 2026-08-17 |
 | `deployed_asset_reach` | [배포 자산의 «열쇠 없는» 문서 지목](deployed_asset_reach/walkthrough.md)<!--r957257166187--> | 2026-09-09 |

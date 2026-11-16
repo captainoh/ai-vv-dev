@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-16
 status: closed
+tag: t776491907158
 ---
 
 ## Phase 259 ✅ — 위임 아래 사슬 층 승인 `Q-444` — `doc-coordinate` · `doc-work` 가 맡긴 범위의 멈춤과 최종 평가 목록을 갖는다 (2026-11-16)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase 258(대기열 `Q-450` · `Q-451`) · 경위: [`Q-444` 계획서](../../../../Works/delegated_approval_q444/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase 258(대기열 `Q-450` · `Q-451`) · 경위: [`Q-444` 계획서](../../../../Works/delegated_approval_q444/work_plan.md)<!--r222199335838--> |
 | **대기열** | `Q-444` |
 | **요구** | [SR-215]<!--r392797127041--> (위임 아래 승인한 사슬 문서의 문장은 최종 평가 목록으로 사람에게 되돌아간다) — 이행하는 설계 항목은 [DD-SK-07]<!--r810316584678--> |
 | **변경 대상** | `skills/doc-coordinate/SKILL.md` · `skills/doc-work/references/worker_side.md` |
@@ -18,7 +19,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/delegated_approval_q444/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/delegated_approval_q444/work_task.md)<!--r870557773311--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

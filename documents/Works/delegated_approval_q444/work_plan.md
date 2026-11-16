@@ -11,16 +11,16 @@ status: draft
 |------|------|
 | **대기열** | `Q-444` |
 | **이 가지** | `aas-worker-20261116` · 바탕 `main` `a8599605` · 판 `v8.300` |
-| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills.md`(`OC-0041` 행위자 · 흐름 6 ~ 7 에 위임 갈래 · «어긋날 때» 한 줄 · 변경이력) · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`(새 요구 하나 — `SR-172` 뒤) · `documents/SyRS/CHANGELOG.md`(새 항목) · `documents/Traceability.md`(«요구 → 설계» 이행 선언에 새 요구 한 행) · `documents/SDD/030_SDD_skills.md`(`§5.5.6` 의 동작 · 규범 · frontmatter `implements` · 변경이력) · `skills/doc-coordinate/SKILL.md`(`§6` 위임 갈래 · `§2` 기준 한 줄) · `skills/doc-work/references/worker_side.md`(«최종 평가 목록» 한 행 · 변경이력) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄 · `implements` 에 새 요구) · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 · 장부 발급) · `documents/Works/delegated_approval_q444/work_plan.md` · `documents/Works/delegated_approval_q444/work_task.md` · `documents/Works/delegated_approval_q444/walkthrough.md` |
+| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills.md`(`OC-0041` 행위자 · 흐름 6 ~ 7 에 위임 갈래 · «어긋날 때» 한 줄 · 변경이력) · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`(새 요구 하나 — `SR-172` 뒤) · `documents/SyRS/CHANGELOG.md`(새 항목) · `documents/Traceability.md`(«요구 → 설계» 이행 선언에 새 요구 한 행) · `documents/SDD/030_SDD_skills.md`(`§5.5.6` 의 동작 · 규범 · frontmatter `implements` · 변경이력) · `skills/doc-coordinate/SKILL.md`(`§6` 위임 갈래 · `§2` 기준 한 줄) · `skills/doc-work/references/worker_side.md`(«최종 평가 목록» 한 행 · 변경이력) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄 · `implements` 에 새 요구) · `documents/Implementation/skills/doc_procedure/feature_task/phase_259.md`(새 · 장부 발급 2026-11-16) · `documents/Works/delegated_approval_q444/work_plan.md` · `documents/Works/delegated_approval_q444/work_task.md` · `documents/Works/delegated_approval_q444/walkthrough.md` |
 | **고칠 안만 — 이 묶음이 고치지 않는다** | `documents/documentation_system/041_chain.md`(«위임 아래 쓴 설계» 문단의 «차례는 이 규격이 정하지 않는다» — 이 묶음 뒤에도 참이다 · 그 자리에 skill 을 가리키는 한 구절을 더할지는 물음 7 · 더하면 규격이라 판 판정이 다시 선다) · `documents/documentation_system/980_glossary.md`(«최종 평가 목록» 행 — 지금 뜻으로 맞다 · 열린 묶음 `Q-450` + `Q-451` 이 고치는 파일) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-444` 닫기) · 완료 이력과 새 완료 항목 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(Phase 색인) · 사슬 집계(`gen_traceability.py` 생성 부분) · `documents/.doc_provenance.json` · 경고 기준선 · `install/sync_all.ps1` 배포(skill 을 고친다) · 장부 커밋본(`land`) |
 | **제공 · 필요** | 제공 — 없다(다른 묶음이 쓸 명령 · 함수 · 낱말을 새로 내지 않는다 · «최종 평가 목록» 은 규격에 이미 있는 낱말이다) · 필요 — 없다 |
-| **필요한 번호** | 요구 1(`SR`) · Phase 1(Feature `skills/doc_procedure`) · 시나리오 · 설계 항목 · 대기열 0 · 완료 차수 1(들이기 때) — 아래 7 절 |
+| **필요한 번호** | 장부 발급(2026-11-16 · 조정자) — `SR-215` · `Phase-skills.doc_procedure-259` · 요구 1(`SR`) · Phase 1(Feature `skills/doc_procedure`) · 시나리오 · 설계 항목 · 대기열 0 · 완료 차수 1(들이기 때) — 아래 7 절 |
 | **사슬 항목** | 고침 — [OC-0041]<!--r300445387112-->(흐름 · 어긋날 때) · [DD-SK-07]<!--r810316584678-->(동작 · 규범) · 새 요구 하나(번호는 장부) — 기존 요구는 넓히지 않는다(아래 3.2 절) |
 | **판 올림 예측** | 안 올림 — 규격(`documents/documentation_system/`)과 검사기를 고치지 않는다 · skill 은 절차를 더할 뿐 따르는 저장소에서 새로 우는 검사 · 쓸 수 있는 것 · 규격 밖이 되는 표기 · 읽는 자리가 없다(아래 6 절) |
 | **검사 무게** | 문서만 — 코드 · 시험을 고치지 않는다 · `check_all` 기본 · 13단계는 `skills/` 를 고쳐 돈다 · 표면 검토는 사슬 문서 넷(`OCD` · `SyRS` 조각 · 진입 설계 030 · `Traceability.md`) |
 | **성격** | `Works` + Feature `skills/doc_procedure` 의 Phase 하나 — 선례 [`merge_order_q446`](../merge_order_q446/work_plan.md)<!--r786736357585--> 와 같은 꼴(계획 단계에 Phase 번호가 없다 · 자리 문제는 대기열 `Q-450` 이 다룬다) |
-| **승인** | 사슬 층(`OCD` · `SyRS` · `SDD`)과 skill 층은 **사람**이 멈춤 이름으로 승인한다 — 대기열 `Q-444` 칸 «사슬 층은 사람이 승인한다» 가 위임보다 좁아 그것을 따른다(조정 쪽 판단 · 2026-11-16) |
+| **승인** | 사슬 층(`OCD` · `SyRS` · `SDD`)과 skill 층은 **사람**이 멈춤 이름으로 승인한다 — 맡긴 범위 없음. 근거: 대기열 `Q-444` 칸 원문 «… 사슬 층은 사람이 승인한다» 가 위임 원문 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» 보다 좁아 그것을 따른다(조정 쪽 판단 · 2026-11-16) · 사람의 «Q-444 물음» 답 «모두 권고대로»(물음 1 (가) · 2 (가) — 이 행이 그 첫 사례다) |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261116` |
 
@@ -174,6 +174,8 @@ status: draft
 | 6. `OC-0041` 의 새 흐름 자리 | (가) 흐름 9 안의 한 구절 — 흐름 번호를 바꾸지 않는다 | (나) 흐름 13 뒤에 14 — 번호는 안 밀리나 차례가 교대 뒤로 읽힌다 |
 | 7. 규격 041 «차례는 이 규격이 정하지 않는다» 곁에 skill 을 가리키는 한 구절 | (나) 더하지 않는다 — 그 문장은 그대로 참이고 규격을 고치면 판 판정이 다시 선다 | (가) 더한다 — «차례는 skill `doc-coordinate` 가 갖는다» · 판 판정 다시 |
 
+**결정**(2026-11-16 · 사람) — «모두 권고대로». 조정자가 물을 때 미리 밝힌 읽기대로 «Q-444 물음 — 1 (가) · 2 (가) · 3 (가) · 4 (가) · 5 (가) · 6 (가) · 7 (나)» 로 읽는다. 그래서 규격 041 은 고치지 않는다(7 (나)) · 오늘 위임 아래 들어간 문장을 이 묶음의 진척에 첫 목록으로 모은다(5 (가)).
+
 **조정자가 정할 것**
 
 - 장부 `schedule` · `open-branch` 의 차례 — `Q-450` + `Q-451` 이 들어간 뒤 연다(5 절의 겹침).
@@ -191,6 +193,8 @@ status: draft
 ---
 
 ## 변경이력
+
+- **2026-11-16 (2차)** — 작업 단계 시작 — 9 절에 사람의 답 · 머리글 «승인» 행에 두 원문 · 번호 `SR-215` · Phase 259(Claude Opus 5.5).
 
 - **2026-11-16** — 계획(계획 단계) — 오늘 조정 기록의 승인 갈래 · 목록이 없던 사실 · 층마다 고칠 안 · 멈춤 이름 · 겹침 · 판 «안 올림» · 번호 · 물음 일곱(Claude Opus 5.5).
 

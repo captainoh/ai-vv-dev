@@ -10,17 +10,17 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-450` · `Q-451` — 두 항목 전체를 다룬다 · 들이기 단계에서 닫는다 |
-| **변경 대상** | `documents/documentation_system/042_non_chain.md`(조율형 [조율형]<!--r135776853986--> 표 «자리가 하나» 행에 가리킴 한 구절 · 묶음병렬 [묶음병렬]<!--r397045887537--> 표에 «계획서의 자리» 한 행 · 본문 판 표기) · `documents/documentation_system/980_glossary.md`(«조율형» 행 끝 한 구절) · `skills/doc-place/SKILL.md`(1-b 단계의 «자리가 둘 이상» 인용에 한 줄) · `skills/doc-sdd/SKILL.md`(머리글 표 «하위» 행) · `documents/Implementation/documentation_system/doc_rules/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Works/rule_touchup_q450_q451/work_plan.md` · `documents/Works/rule_touchup_q450_q451/work_task.md` · `documents/Works/rule_touchup_q450_q451/walkthrough.md` |
-| **고칠 안만 — 이 묶음이 고치지 않는다** | 설계 `010` · `030` 의 «하위» 행 — 물음 2 를 (가)로 답하면 고칠 것이 없고, (나)면 사슬 층(설계)이 열려 이 칸이 «변경 대상» 으로 옮긴다(아래 «물을 것» 절) · Phase 파일 둘은 번호를 받은 뒤 «변경 대상» 에 경로를 더한다 |
+| **변경 대상** | `documents/documentation_system/042_non_chain.md`(조율형 [조율형]<!--r135776853986--> 표 «자리가 하나» 행에 가리킴 한 구절 · 묶음병렬 [묶음병렬]<!--r397045887537--> 표에 «계획서의 자리» 한 행 · 본문 판 표기) · `documents/documentation_system/980_glossary.md`(«조율형» 행 끝 한 구절) · `skills/doc-place/SKILL.md`(1-b 단계의 «자리가 둘 이상» 인용에 한 줄) · `skills/doc-sdd/SKILL.md`(머리글 표 «하위» 행) · `documents/Implementation/documentation_system/doc_rules/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_201.md`(새 Phase) · `documents/Implementation/skills/doc_procedure/feature_task/phase_258.md`(새 Phase) · `documents/Works/rule_touchup_q450_q451/work_plan.md` · `documents/Works/rule_touchup_q450_q451/work_task.md` · `documents/Works/rule_touchup_q450_q451/walkthrough.md` |
+| **고칠 안만 — 이 묶음이 고치지 않는다** | 설계 `010` · `030` 의 «하위» 행 — 물음 2 를 (가)로 답하면 고칠 것이 없고, (나)면 사슬 층(설계)이 열려 이 칸이 «변경 대상» 으로 옮긴다(아래 «물을 것» 절) — 사람이 (가)로 답해 고칠 것이 없다 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(대기열 `Q-450` · `Q-451` 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인 두 파일(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선(늘면) · 판 올림(`doc-edition` 여덟 걸음 — 새 변경로그 · 설정 열쇠 · `documents/documentation_system/migration_table.md`) · `install/sync_all.ps1` 배포(skill 둘을 고친다) |
 | **제공 · 필요** | 제공 — 체계 문장 «병렬 묶음 계획서의 자리» · skill 문장 «Unit 폴더 링크» · 필요 — 없음 |
 | **사슬 항목** | 없음 — 체계 · skill 만 고친다 · 요구 · 시나리오 · 설계 항목을 고치지 않는다(물음 2 (나)면 설계 두 문서의 머리글 한 행씩 — 설계 항목은 아니다) |
 | **사슬 층 · 멈출 자리** | 사슬 층 없음(물음 2 (가)일 때) — 멈춤은 넷: «Q-450·Q-451 물음» → «Q-450 체계 고침» → «Q-450·Q-451 skill 고침» → «들이기 전 보고» · 앞 셋은 사람 승인(아래 «차례와 멈춤» 절) |
 | **판 올림 예측** | 한 판 올림 — `v8.300` → `v8.301` 예상(앞서 들어갈 묶음 가는 판을 그대로 둘 것으로 예측했다) · 따르는 저장소는 이행 없음 예상(아래 «판» 절) |
 | **검사 무게** | 가볍다 — 검사기를 고치지 않는다 · `check_all` 기본 · 사슬 문서가 없어 표면 검토 없음(물음 2 (나)면 설계 두 파일 한 회차) |
-| **필요한 번호** | Phase 둘 — Feature `documentation_system/doc_rules` 하나 · Feature `skills/doc_procedure` 하나 · 대기열 · 요구 · 시나리오 · 설계 항목 0 · 완료 차수 1 은 들이기 단계(장부 계열이 아니다) |
+| **필요한 번호** | Phase 둘 — 장부 발급(2026-11-16 · 조정자 AI 세션) `Phase-documentation_system.doc_rules-201` · `Phase-skills.doc_procedure-258` · 대기열 · 요구 · 시나리오 · 설계 항목 0 · 완료 차수 1 은 들이기 단계(장부 계열이 아니다) |
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 고친 것이 계속 사는 Feature 둘(체계 규칙 `doc_rules` · skill `doc_procedure`)에 갈려 Phase 를 하나씩 열고, 이 폴더는 조율표 · 물음 · 판을 갖는다. 선례 [`rule_round_q441`](../rule_round_q441/work_plan.md)<!--r602270839827--> · 이 묶음 자신이 `Q-450` 이 다루는 꼴이다(아래 «자리» 절) |
-| **결정** | 사람의 답을 기다린다 — 아래 «물을 것» 절 물음 1 ~ 3 |
+| **결정** | 사람 «1 (가) · 2 (가) · 3 권고»(2026-11-16 · 멈춤 «Q-450·Q-451 물음» 의 답) — 물음 1 (가) 묶음병렬 표에 «계획서의 자리» 한 행 · 물음 2 (가) Unit 폴더 링크는 된다 · 물음 3 설계 `040` 에 행을 되돌리지 않는다. 조정자가 정할 것 A · B · C 는 권고대로(조정 쪽 결정 · 사람 위임) |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성** | 2026-11-16 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261116-3` · 떼어 낸 작업 폴더 · 바탕 `bd33a4f3`) |
 
@@ -148,8 +148,8 @@ skill `doc-sdd` 의 «규범 확인 회차»(`references/normative_round.md`)는
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| (번호 — 장부) | `Q-450` 체계 두 자리 · 용어집 | `Implementation/documentation_system/doc_rules` |
-| (번호 — 장부) | `Q-450` `doc-place` 한 줄 · `Q-451` `doc-sdd` «하위» 행 | `Implementation/skills/doc_procedure` |
+| 201 | `Q-450` 체계 두 자리 · 용어집 — 멈춤 «Q-450 체계 고침» | [doc_rules Phase 201](../../Implementation/documentation_system/doc_rules/feature_task/phase_201.md) |
+| 258 | `Q-450` `doc-place` 한 줄 · `Q-451` `doc-sdd` «하위» 행 — 멈춤 «Q-450·Q-451 skill 고침» | `Implementation/skills/doc_procedure/feature_task/phase_258.md`(멈춤 2 에서 만든다) |
 | — | 계획 · 물음 · 판 · 조정 기록 | 여기(이 폴더) |
 
 번호를 받으면 «자리» 칸을 Phase 파일 링크로 바꾸고 각 Phase 에 «경위: 조율형» 을 되건다([체계 §4.8.8]<!--r135776853986--> (2)).
@@ -179,6 +179,8 @@ skill `doc-sdd` 의 «규범 확인 회차»(`references/normative_round.md`)는
 체계 · skill 의 문장은 커밋 단위로 되돌린다(`git revert`). 판을 올린 뒤라면 되돌림도 판 하나다(`doc-edition`).
 
 ## 변경이력
+
+- **2026-11-16 (2차)** — 작업 단계 — 사람의 답 «1 (가) · 2 (가) · 3 권고» 를 «결정» 행에 · 장부가 준 Phase 201 · 258 을 «변경 대상» · «필요한 번호» · 조율표에. Claude (Opus 5.5).
 
 - **2026-11-16** — 처음 썼다 — 계획 단계. Claude (Opus 5.5).
 

@@ -733,17 +733,18 @@ tag: t299259570106
 | Q-442 | `129595206081` | Q-442 |  | 수동 | [entry_2026-11-15_q442_q440_monitoring_design_cleanup.md](Project_Task/completed_721_750/entry_2026-11-15_q442_q440_monitoring_design_cleanup.md) | (파일) | 5 |
 | Q-443 | `330612372042` | Q-443 |  | 수동 | [entry_2026-11-16_q443_decl_heading_check.md](Project_Task/completed_721_750/entry_2026-11-16_q443_decl_heading_check.md) | (파일) | 1 |
 | Q-444 | `685656206558` | Q-444 |  | 수동 | [entry_2026-11-16_q444_delegated_approval.md](Project_Task/completed_721_750/entry_2026-11-16_q444_delegated_approval.md) | (파일) | 2 |
-| Q-445 | `272052081231` | Q-445 |  | 수동 | [entry_2026-11-16_q445_surface_budget.md](Project_Task/completed_721_750/entry_2026-11-16_q445_surface_budget.md) | (파일) | 5 |
+| Q-445 | `272052081231` | Q-445 |  | 수동 | [entry_2026-11-16_q445_surface_budget.md](Project_Task/completed_721_750/entry_2026-11-16_q445_surface_budget.md) | (파일) | 6 |
 | Q-446 | `126603090663` | Q-446 |  | 수동 | [entry_2026-11-16_q446_merge_order.md](Project_Task/completed_721_750/entry_2026-11-16_q446_merge_order.md) | (파일) | 3 |
 | Q-447 | `975053990082` | Q-447 |  | 수동 | [entry_2026-11-16_q447_q449_ledger_schedule_d55.md](Project_Task/completed_721_750/entry_2026-11-16_q447_q449_ledger_schedule_d55.md) | (파일) | 2 |
 | Q-448 | `263142830599` | Q-448 |  | 수동 | [entry_2026-11-16_q448_sdd040_down_row.md](Project_Task/completed_721_750/entry_2026-11-16_q448_sdd040_down_row.md) | (파일) | 4 |
 | Q-449 | `702806178519` | Q-449 |  | 수동 | [entry_2026-11-16_q447_q449_ledger_schedule_d55.md](Project_Task/completed_721_750/entry_2026-11-16_q447_q449_ledger_schedule_d55.md) | 727차 · 2026-11-16 — 장부 `schedule`… | 2 |
-| Q-450 | `663337257738` | Q-450 |  | 수동 | [entry_2026-11-16_q450_q451_rule_touchup.md](Project_Task/completed_721_750/entry_2026-11-16_q450_q451_rule_touchup.md) | (파일) | 2 |
+| Q-450 | `663337257738` | Q-450 |  | 수동 | [entry_2026-11-16_q450_q451_rule_touchup.md](Project_Task/completed_721_750/entry_2026-11-16_q450_q451_rule_touchup.md) | (파일) | 3 |
 | Q-451 | `199494819949` | Q-451 |  | 수동 | [entry_2026-11-16_q450_q451_rule_touchup.md](Project_Task/completed_721_750/entry_2026-11-16_q450_q451_rule_touchup.md) | 728차 · 2026-11-16 — 병렬 묶음 계획서의 자리… | 0 |
 | Q-452 | `398932518709` | Q-452 |  | 수동 | [entry_2026-11-16_q452_q453_tool_parser_fixes.md](Project_Task/completed_721_750/entry_2026-11-16_q452_q453_tool_parser_fixes.md) | (파일) | 2 |
 | Q-453 | `909472265499` | Q-453 |  | 수동 | [entry_2026-11-16_q452_q453_tool_parser_fixes.md](Project_Task/completed_721_750/entry_2026-11-16_q452_q453_tool_parser_fixes.md) | 729차 · 2026-11-16 — 장부의 계획서 파서가 행… | 1 |
 | Q-454 | `536796846123` | Q-454 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-455 | `999974714924` | Q-455 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
+| Q-456 | `690167196267` | Q-456 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 50 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |

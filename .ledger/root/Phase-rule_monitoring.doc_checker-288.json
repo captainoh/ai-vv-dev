@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-288",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261116",
+  "issued_at": "2026-11-16T15:36:15",
+  "by": "local_962979b1-fb34-4403-b1dc-3283cc5058b9",
+  "purpose": "Q-447 + Q-449 ledger schedule and D55 ledger numbers"
+}

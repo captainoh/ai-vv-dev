@@ -1,0 +1,9 @@
+{
+  "alias": "Q-452",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261116",
+  "issued_at": "2026-11-16T16:09:39",
+  "by": "local_962979b1-fb34-4403-b1dc-3283cc5058b9",
+  "purpose": "plan_deps reads the first head row holding provide/need; num_paths normalization"
+}

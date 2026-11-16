@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-16
-status: draft
+status: closed
 ---
 
 # 장부 스케줄의 열린 가지 · 검사 D55 의 장부 번호 — 도구 결함 둘(대기열 `Q-447` · `Q-449`) — 계획
@@ -265,7 +265,10 @@ status: draft
 
 ## 11. 결과
 
-(마감 때 채운다)
+- 차례 1(`SDD`) 커밋 `f35aad83` — 조정자 승인 · 표면 검토 물음 2 · 지적 0(250 · 210).
+- 차례 2(코드 · 시험) 커밋 `1ecfcf0a` — 4.1 의 안 가 · 4.2 의 안 가 그대로 · 시험은 4.3 표 그대로(hook 시험 하나는 맞대는 값을 고쳐 세웠다).
+- 차례 3 · 4 — [Phase 288](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_288.md) · Feature 계획서 변경이력 · 작업 문서 마감.
+- 계획과 다른 것은 [walkthrough](walkthrough.md) 1 절이 갖는다.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-17
-status: draft
+status: closed
 ---
 
 # 표면 검토 상태 잠금의 Windows 경합 `Q-456` — 계획
@@ -10,18 +10,18 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-456` — 이 묶음이 항목 전체를 다룬다 · 들이기 단계에서 닫는다 |
-| **변경 대상** | `scripts/check_surface.py`(`update_state` 의 잠금 대기 · 물음 1 이 (나) · (다)면 `save_state` 의 바꿔치기와 `load_state` 의 읽기) · `tests/test_surface_fanout.py`(잠금 · 바꿔치기 · 읽기의 `PermissionError` 맞대기 시험 · 경합 시험이 실패할 때 까닭을 보이게) · `documents/Implementation/rule_monitoring/surface_checker/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Implementation/rule_monitoring/surface_checker/feature_task/phase_<장부 발급>.md`(새 Phase) · `documents/Works/surface_state_lock_q456/work_plan.md` · `documents/Works/surface_state_lock_q456/work_task.md` · `documents/Works/surface_state_lock_q456/walkthrough.md` |
-| **고칠 안만 — 이 묶음이 고치지 않는다** | 없음 — 물음 1 을 (가)로 고르면 쓰기 · 읽기 쪽 결함 둘이 새 대기열 칸이 된다(들이기 때) |
+| **변경 대상** | `scripts/check_surface.py`(`update_state` 의 잠금 대기 · `save_state` 의 바꿔치기 · `load_state` 의 읽기) · `tests/test_surface_fanout.py`(잠금 · 바꿔치기 · 읽기의 `PermissionError` 맞대기 시험 · 경합 시험이 실패할 때 까닭을 보이게) · `documents/Implementation/rule_monitoring/surface_checker/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Implementation/rule_monitoring/surface_checker/feature_task/phase_238.md`(새 Phase) · `documents/Works/surface_state_lock_q456/work_plan.md` · `documents/Works/surface_state_lock_q456/work_task.md` · `documents/Works/surface_state_lock_q456/walkthrough.md` |
+| **고칠 안만 — 이 묶음이 고치지 않는다** | 없음 — 물음 1 이 (다)라 결함 셋을 다 고친다 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(대기열 `Q-456` 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선(`source:` 로 `check_surface.py` 를 거는 문서) · 경고 기준선(늘면) · `install/sync_all.ps1` 배포(`scripts/` 를 고친다) |
 | **제공 · 필요** | 제공 — 없음(새 명령 · 함수 · 낱말 없음 · `update_state` 의 꼴은 그대로) · 필요 — 없음 |
 | **사슬 항목** | 없음 — 감시 설계의 상태 쓰기 규범(아래 «영향 범위» 절)을 고치지 않고 코드를 그 규범에 맞춘다 |
 | **사슬 층 · 멈출 자리** | 사슬 층 없음 → 코드 · 시험 → 멈춤 «Q-456 코드» → 들이기 전 보고(아래 «차례와 멈춤» 절) |
 | **판 올림 예측** | 안 올림 — 검사가 새로 울 일이 없고, 바뀌는 것은 표면 검사기가 Windows 에서 잠금 · 바꿔치기 경합을 견디는 것뿐이라 따르는 저장소의 문서 · 표기가 규격 밖이 되지 않는다(아래 «판» 절) |
 | **검사 무게** | 가벼움 — 검사기(표면 검사기) 한 함수 묶음 · `check_all` 13단계 회귀 · 사슬 문서가 없어 표면 검토 회차 없음 |
-| **필요한 번호** | Phase 하나 — «작업 단계 시작» 때 장부로 받는다 · 대기열 · 요구 · 시나리오 · 설계 항목 0 · 물음 1 을 (가)로 고르면 대기열 하나가 더 든다(들이기 때) · 완료 차수 1 은 들이기 단계(장부 계열이 아니다) |
+| **필요한 번호** | Phase 하나 — 장부 발급(2026-11-17 · 조정자 AI 세션) `Phase-rule_monitoring.surface_checker-238` · 대기열 · 요구 · 시나리오 · 설계 항목 0 · 완료 차수 1 은 들이기 단계(장부 계열이 아니다) |
 | **승인** | 코드 멈춤은 조정자 AI 세션이 내용 검토 뒤 승인한다 — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.»(2026-11-15) · 사슬 문서 승인 포함 여부에 «포함 · Q-441은 사람» — 2026-11-17 이 조정자에게 «위임 다시 줌». 이 묶음을 연 말 «둘 다 열어줘»(2026-11-17 · 조정자의 물음 «Q-454 · Q-456 을 트리거 전이지만 지금 묶음으로 열까요?» 에 대한 답). 커밋 «조정자가 승인한 것은 git 의 commit 및 push 작업을 너가 직접 수행하도록 한다.»(2026-11-15) |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더(체계 묶음병렬 «계획서 · 진척의 자리») · 작업 단계에서 Feature `surface_checker` 에 Phase 하나 |
-| **결정** | 조정 쪽 결정 · 사람 위임(«ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · 2026-11-17 «위임 다시 줌») — 물음 1 (다) A · B · C 셋 다 · 물음 2 예 — 잠금 생성의 `PermissionError` 도 기다리되 `STATE_LOCK_WAIT` 마감은 그대로 · 물음 3 더하지 않음 — 사슬 층 멈춤 없음(2026-11-17) |
+| **결정** | 조정 쪽 결정 · 사람 위임(«ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · 2026-11-17 «위임 다시 줌») — 물음 1 (다) A · B · C 셋 다 · 물음 2 예 — 잠금 생성의 `PermissionError` 도 기다리되 `STATE_LOCK_WAIT` 마감은 그대로 · 물음 3 더하지 않음 — 사슬 층 멈춤 없음(2026-11-17) · 작업 단계를 연 사람의 말 «스케줄대로 열기»(2026-11-17 · 물음 «이 스케줄대로 묶음 다 · 라의 작업 단계를 열까요?» 의 답 — 장부 `schedule` 이 네 묶음을 물결 1 로 짰다) |
 | **상태 쓰기의 뜻** | 바꾸지 않는다 — 잠금 파일의 자리 · 이름 · 마감 · 상태 파일의 꼴과 내용(«본 줄» 캐시)은 그대로이고, Windows 경합에서 기다리거나 까닭을 돌려주는 것만 달라진다. 묶음 나(`Q-455`)가 «직접 회차 뒤 hook 이 건너뛴다» 를 이 상태 코드로 잰다 |
 | **자리 판정** | `doc-place` — 자리가 둘(이 폴더 · Feature `surface_checker` Phase)이라 조율형 · 병렬 묶음의 계획 단계는 `Works/<issue>/`(2026-11-17) |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
@@ -182,7 +182,16 @@ JSON 이 깨진 것 · 꼴이 다른 것은 지금처럼 곧바로 `StateReadErr
 
 코드 변경이 `check_surface.py` 의 세 함수와 시험 한 파일에 갇힌다 — Phase 커밋 하나를 되돌리면 된다.
 
+## 10. 결과
+
+멈춤 «Q-456 코드» 에서 결함 셋을 다 고쳤다 — 사슬 층 멈춤은 없었다.
+Phase [surface_checker 238](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_238.md) 을 닫았다 — 확인 표가 거기 있다.
+계획과 달라진 것은 [walkthrough](walkthrough.md) 가 갖는다.
+판은 그대로다(위 «판» 절). 대기열 `Q-456` 을 닫는 것은 들이기 단계다.
+
 ## 변경이력
+
+- **2026-11-17 (3차)** — 작업 단계와 마감 — 번호 Phase 238 · «변경 대상» 을 결정대로 좁힘 · «결정» 에 사람의 «스케줄대로 열기» · «결과» 절 · `status: closed`. Claude (Opus 5.5).
 
 - **2026-11-17 (2차)** — 조정 쪽 결정 셋을 «결정» 행에 · «상태 쓰기의 뜻» · «자리 판정» 행. Claude (Opus 5.5).
 

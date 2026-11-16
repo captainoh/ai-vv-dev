@@ -294,18 +294,18 @@ tag: t180225282494
 | [SR-131]<!--r504035265959--> 루트를 넘는 번호를 푼다 | `020_SDD_rule_monitoring` | **[§20.3.1](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md)<!--r244029596230-->** | `검사 R3` · `검사 D37` 의 네 층 |
 | [SR-109]<!--r807820605152--> 판 올림 판정 기준 | `040_SDD_documentation_system` | **[§3.20](SDD/040_SDD_documentation_system/032_edition.md)<!--r248439000725-->** | 체계 §13 이 기준을 갖는다 |
 | [SR-110]<!--r775485948922--> 판 올림 환기 | `020_SDD_rule_monitoring` | **[§4.3](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r983605047019-->** | 작업 마감에 변경 계약이 묻는다 |
-| `SR-53`(사전 배치) · `DD-DS-04` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** |  |
-| `SR-55`(표기 2종) · `DD-DS-07` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->** |  |
-| `SR-56`(사람 입력·왕복) · `DD-DS-08` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** |  |
-| `SR-57`(별명만 갱신) · `DD-DS-09` | `050_SDD_tag_tool` | **[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** |  |
+| `SR-53`(사전 배치) · `DD-DS-04` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** | Tag 사전 · 색인 |
+| `SR-55`(표기 2종) · `DD-DS-07` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->** | 닻 · 참조 표기 |
+| `SR-56`(사람 입력·왕복) · `DD-DS-08` | `050_SDD_tag_tool` | **[§1](SDD/050_SDD_tag_tool/010_core.md)<!--r725539448784-->**·**[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** | 사전의 사람 칸 · 다시 짓기 왕복 |
+| `SR-57`(별명만 갱신) · `DD-DS-09` | `050_SDD_tag_tool` | **[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->** | 참조 별명 맞추기 |
 | `SR-107`(파생의 방향) | `050_SDD_tag_tool` | **[§2](SDD/050_SDD_tag_tool/010_core.md)<!--r153229120598-->**·**[§12](SDD/050_SDD_tag_tool/120_rollout.md)<!--r675280059343-->** | 별명 파생 · 이행 |
 | `SR-108`(파생의 범위) | `050_SDD_tag_tool` | **[§6](SDD/050_SDD_tag_tool/060_file_refs.md)<!--r559592855795-->** | 파일 참조의 표시 글자 보존 |
-| `SR-58`(모드 분리) · `DD-DS-10` | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r525482671308-->** |  |
-| `SR-59`(후보·판별) · `DD-DS-11` | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r525482671308-->** |  |
-| `SR-60`(대상 두 갈래) · `DD-DS-06` | `050_SDD_tag_tool` | **[§3](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r660463774686-->** |  |
-| `SR-55`(표기 2종) · [체계 §5.3.1]<!--r813540782699--> 「파일을 가리킬 때」 | `050_SDD_tag_tool` | **[§6](SDD/050_SDD_tag_tool/060_file_refs.md)<!--r559592855795-->** |  |
-| `SR-55`(표기 2종)의 **금지** · [체계 §5.3.1]<!--r813540782699--> 「중첩형」 | `050_SDD_tag_tool` | **[§7](SDD/050_SDD_tag_tool/070_notation.md)<!--r991805385003-->** |  |
-| `SR-55`(표기 2종) · [ADR-DS-0021](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> 「파일 닻」 | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r525482671308-->**·**[§6](SDD/050_SDD_tag_tool/060_file_refs.md)<!--r559592855795-->** |  |
+| `SR-58`(모드 분리) · `DD-DS-10` | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r525482671308-->** | 인자별 모드 |
+| `SR-59`(후보·판별) · `DD-DS-11` | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r525482671308-->** | 후보 출력 |
+| `SR-60`(대상 두 갈래) · `DD-DS-06` | `050_SDD_tag_tool` | **[§3](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r660463774686-->** | 훑는 대상 · 제외 |
+| `SR-55`(표기 2종) · [체계 §5.3.1]<!--r813540782699--> 「파일을 가리킬 때」 | `050_SDD_tag_tool` | **[§6](SDD/050_SDD_tag_tool/060_file_refs.md)<!--r559592855795-->** | 파일 참조 열쇠 |
+| `SR-55`(표기 2종)의 **금지** · [체계 §5.3.1]<!--r813540782699--> 「중첩형」 | `050_SDD_tag_tool` | **[§7](SDD/050_SDD_tag_tool/070_notation.md)<!--r991805385003-->** | 중첩 표기 막기 |
+| `SR-55`(표기 2종) · [ADR-DS-0021](documentation_system/Decisions/ADR-DS-0021_file_anchor_in_frontmatter.md)<!--r754892744491--> 「파일 닻」 | `050_SDD_tag_tool` | **[§4](SDD/050_SDD_tag_tool/030_scope_modes.md)<!--r525482671308-->**·**[§6](SDD/050_SDD_tag_tool/060_file_refs.md)<!--r559592855795-->** | 파일 닻 심기 · 전환 |
 | `SR-81`(닻을 받아들인다) · `SR-82`(갈린 것이 드러난다) · `SR-83`(하나로 되돌린다) | `050_SDD_tag_tool` | **[§10](SDD/050_SDD_tag_tool/100_anchor_alias.md)<!--r756793678699-->** | 다중 닻 규격 · 알림 · 접기 모드 |
 | `SR-84`(규격 저장소 포함) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool/110_external.md)<!--r672172461866-->** | 규격 사전 직접 조회 |
 | `SR-85`(module 사전 존재) | `050_SDD_tag_tool` | **[§11](SDD/050_SDD_tag_tool/110_external.md)<!--r672172461866-->** | 루트마다 심기 |
@@ -411,6 +411,8 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-11-16 (5차)** — **§4.2 Tag 도구 설계(`050_SDD_tag_tool`) 행 열의 «이행물» 칸을 채웠다** — 그 절이 내놓는 것의 이름(받는 절의 제목에서)이다. 새 검사 `D67`(이행 선언 «이행물» 빈칸)이 처음 짚은 열 행이다(대기열 `Q-443`)(Claude Opus 5.5).
 
 - **2026-11-16 (4차)** — **§4.2 에 두 행 — [SR-216]<!--r672191285306--> → `020_SDD_rule_monitoring` §10.12 · §10.13 · [SR-45]<!--r779814695026--> → `010_SDD_deploy` §13.9** — 새 검사 둘의 설계 자리 · 배포 설계 제목이 이미 받는다고 적은 요구를 이었다(대기열 `Q-443`)(Claude Opus 5.5).
 

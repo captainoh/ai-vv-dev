@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-16
+updated: 2026-11-17
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76, DD-RM-77, DD-RM-78, DD-RM-79, DD-RM-80, DD-RM-81, DD-RM-82, DD-RM-83, DD-RM-84]
@@ -639,6 +639,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-11-17 (`Q-346` 닫음)** — [Phase 292](feature_task/phase_292.md)<!--r807891170921--> 을 열고 닫았다(완료 734차 · `v8.303`) — 판독기가 꼬리 붙은 절 번호(`§7.2-A`)를 한 토큰으로 읽되 절 번호로 받지 않는다 · 숨은번호는 토큰 뒤 · `R2` · `R3` · `D22` · `D52` 가 함께 받는다(Claude Opus 5.5).
+
+- **2026-11-17 (`Q-438` 닫음)** — [Phase 291](feature_task/phase_291.md)<!--r278280508767--> 을 열고 닫았다(완료 734차) — 명령줄 입구의 저장소 전체 검사를 고정 목록 두 조각으로 흩는다 · 실패한 조각만 부모가 다시 돈다(Claude Opus 5.5).
 
 - **2026-11-16 (3차 · `Q-443`)** — [Phase 290](feature_task/phase_290.md)<!--r704963395537--> 을 열고 닫았다 — `검사 D67`(이행 선언 «이행물» 빈칸) · `검사 D68`(설계 제목에만 있는 요구) 신설 · `implements` 에 `DD-RM-83` · `DD-RM-84` · 판은 들이기 단계에서 올린다(Claude Opus 5.5).
 

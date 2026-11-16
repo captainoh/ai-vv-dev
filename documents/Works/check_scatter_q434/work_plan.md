@@ -11,7 +11,7 @@ tag: t763404352244
 | 항목 | 내용 |
 |------|------|
 | **대기열** | [Q-434](../../Project_Task/completed_691_720/entry_2026-11-14_q434_check_scatter.md)<!--r685311469308--> — 완료 710차가 넘긴 방안 (3) 흩기 · 완료 715차 |
-| **넘긴 칸** | [Q-438]<!--r945800743632--> — 저장소 전체 검사를 다시 가르기 |
+| **넘긴 칸** | [Q-438](../../Project_Task/completed_721_750/entry_2026-11-17_q438_q346_check_split_tail_refs.md)<!--r945800743632--> — 저장소 전체 검사를 다시 가르기 |
 | **발원** | [완료 710차](../../Project_Task/completed_691_720/entry_2026-11-14_q417_check_resolve.md)<!--r397811570585--> · 그 [계획서](../check_resolve_q417/work_plan.md)<!--r299986484763--> 5 절 · [doc_checker Phase 284](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_284.md)<!--r908029004590--> |
 | **변경 대상** | `scripts/check_docs.py` · `tests/test_check_docs_scatter.py`(새) · `tests/test_edition_filter.py`(작업 단계에서 더함 — 회귀) · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(생성물) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_286.md`(새 · 장부 발급) · `documents/Guide/system_internals.md`(작업 단계에서 더함 — `doc-trace`) · `documents/Works/check_scatter_q434/work_plan.md` · `documents/Works/check_scatter_q434/work_task.md` · `documents/Works/check_scatter_q434/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md` · `documents/Project_Task/completed_691_720.md` · 새 완료 항목 파일 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` — 들이기 단계는 한 번에 하나라 겹침 판정에 넣지 않는다(물음 7) |

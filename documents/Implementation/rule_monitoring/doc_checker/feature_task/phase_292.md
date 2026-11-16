@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-17
-status: draft
+status: closed
 tag: t807891170921
 ---
 
-## Phase 292 — 꼬리 붙은 절 번호를 한 토큰으로 읽는다 (2026-11-17)
+## Phase 292 ✅ — 꼬리 붙은 절 번호를 한 토큰으로 읽는다 (2026-11-17)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -13,8 +13,8 @@ tag: t807891170921
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [291](phase_291.md)<!--r278280508767--> · 경위: 조율형 — [`Q-438` · `Q-346` 계획서](../../../../Works/check_docs_q438_q346/work_plan.md)<!--r234715791029--> |
 | **대기열** | `Q-346` |
 | **이행** | 설계 [DD-RM-49]<!--r960543003900--> «꼬리 붙은 번호» 소절 · [DD-RM-52]<!--r118656983546--> 의 소스 입구 단락 |
-| **변경 대상** | `scripts/check_docs.py`(`PLAIN_SEC` · `TAIL_HEADING` · `_tail_heads` · `_has_heading` · `_ref_live` · `D22` · `D52` 알림 · `_keyed_numbers` · `체계` 표지 풀기) · 시험 `tests/test_check_d52.py` · `tests/test_ref_reader_misreads.py` · 규격 `documents/documentation_system/052_reference.md` · skill `skills/doc-verify/SKILL.md` |
-| **상태** | 코드 멈춤 «Q-438+Q-346 코드» 대기 — 들이기 단계에서 닫는다 |
+| **변경 대상** | `scripts/check_docs.py`(`PLAIN_SEC` · `TAIL_HEADING` · `_tail_heads` · `_has_heading` · `_ref_live` · `D22` · `D52` 알림 · `_keyed_numbers` · `체계` 표지 풀기) · 시험 `tests/test_check_d52.py` · `tests/test_ref_reader_misreads.py` · 규격 `documents/documentation_system/052_reference.md` · 용어 `documents/documentation_system/980_glossary.md` · skill `skills/doc-verify/SKILL.md` |
+| **상태** | 닫았다(2026-11-17) — 완료 734차 · 판 `v8.303` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261117` |
 
 ### 조정 기록
@@ -28,7 +28,7 @@ tag: t807891170921
 - **꼬리 제목 색인** — `_tail_heads` 가 `### 7.2-A …` 꼴 제목과 그 제목의 첫 닻을 모은다. 번호 붙은 제목의 색인(`_section_index`)에는 넣지 않는다 — 절 번호 문법은 그대로다.
 - **네 검사** — `_ref_live` 가 꼬리 번호의 «있음» 을 꼬리 제목에서 본다(`R2` · `R3`). `D22` · `D52` 는 꼬리 제목의 닻이 있으면 그 번호를, 없으면 «이름표 닻을 심고 토큰 뒤에 붙인다» 를 알린다.
 - **곁 두 자리** — 별명 대괄호 안의 보이는 번호(`_keyed_numbers`)도 꼬리까지 읽는다 · `체계` 표지는 꼬리를 떼고 파일을 고른다.
-- **규격 · skill** — 체계 §5.3.1<!--r813540782699--> «줄표 번호 절은 이름표 닻으로 가리킨다» 아래에 «참조는 토큰 뒤에 숨은번호» 단락 · `doc-verify` 의 `D22` · `D52` 행에 한 줄.
+- **규격 · skill** — [체계 §5.3.1]<!--r813540782699--> «줄표 번호 절은 이름표 닻으로 가리킨다» 아래에 «참조는 토큰 뒤에 숨은번호» 단락 · `doc-verify` 의 `D22` · `D52` 행에 한 줄.
 
 ### 2. 시험
 
@@ -48,8 +48,10 @@ tag: t807891170921
 
 ### 4. 판
 
-**올린다(예측 · 들이기 단계에서 걸음을 밟는다)** — 쓸 수 있는 꼴이 늘었고(`§7.2-A<!--r번호-->`) `R2` · `D22` 가 따르는 저장소에서 새로 울거나 문구가 바뀐다.
+**올렸다 — `v8.303`** — 쓸 수 있는 꼴이 늘었고(`§7.2-A<!--r번호-->`) `R2` · `D22` 가 따르는 저장소에서 새로 울거나 문구가 바뀐다.
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — 닫았다(들이기 단계 · 완료 734차 · `v8.303`).
 
 - **2026-11-17** — 최초 작성(작업 단계 · Claude Opus 5.5).

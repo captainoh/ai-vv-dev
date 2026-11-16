@@ -287,6 +287,7 @@ tag: t489237488650
 | `check_code_layer_map` | [검사 코드의 계열 지도](check_code_layer_map/walkthrough.md)<!--r289662971448--> | 2026-08-26 |
 | `check_code_registry_source` | [`검사 D3` 의 정본을 소스로](check_code_registry_source/walkthrough.md)<!--r796292089324--> | 2026-08-27 |
 | `check_desc_from_code` | [검사 설명을 코드에서 다시 쓴다](check_desc_from_code/walkthrough.md)<!--r921902869894--> | 2026-08-21 |
+| `check_docs_q438_q346` | [문서 검사 다시 가르기와 꼬리 붙은 절 번호(`Q-438` · `Q-346`)](check_docs_q438_q346/walkthrough.md)<!--r169854124781--> | 2026-11-17 |
 | `check_parallelism` | [검사 실행을 순차에서 병렬로](check_parallelism/walkthrough.md)<!--r936186881824--> | 2026-09-10 |
 | `check_resolve_q417` | [문서 검사의 경로 풀기 · 문서 훑기(`Q-417`)](check_resolve_q417/walkthrough.md)<!--r733850722466--> | 2026-11-14 |
 | `check_scatter_q434` | [문서 검사를 프로세스 둘로 흩는다(`Q-434`)](check_scatter_q434/walkthrough.md)<!--r217659323012--> | 2026-11-14 |

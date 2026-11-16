@@ -1,0 +1,9 @@
+{
+  "alias": "Q-450",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261116-2",
+  "issued_at": "2026-11-16T15:52:11",
+  "by": "local_962979b1-fb34-4403-b1dc-3283cc5058b9",
+  "purpose": "coordination-type single-place rule vs parallel bundle precedent (Works plan + Feature Phase)"
+}

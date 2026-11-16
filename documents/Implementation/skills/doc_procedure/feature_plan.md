@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-14
+updated: 2026-11-16
 status: draft
 tag: t682138365086
 source:
@@ -165,6 +165,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-16 (`Q-446`)** — [Phase 257](feature_task/phase_257.md)<!--r423424333929--> 을 열고 닫았다 — `doc-coordinate` 가 설계 `DD-SK-05` 의 들이기 차례 규범(준비된 묶음부터 · 앞서 들어갈 묶음은 지킴 · 스케줄 순서는 동률 가르기)을 가리킨다 · 판 안 올림 · `implements` 그대로(`DD-SK-05` 가 이미 들었다)(Claude Opus 5.5).
 
 - **2026-11-15 (`Q-441` 닫음)** — [Phase 256](feature_task/phase_256.md)<!--r748089936445--> 을 열고 닫았다 — skill `doc-sdd` · `doc-work` 가 규정 회차의 새 자리를 가리킨다 · 판 `v8.300` · 설계 항목을 이행하지 않는다 — `implements` 그대로(Claude Opus 5.5).
 

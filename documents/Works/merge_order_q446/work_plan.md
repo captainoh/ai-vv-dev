@@ -11,7 +11,7 @@ status: draft
 |------|------|
 | **대기열** | `Q-446` |
 | **이 가지** | `aas-worker-20261116-2` · 바탕 `main` `b5da2717` · 판 `v8.300` |
-| **변경 대상** | `documents/SDD/030_SDD_skills.md`([DD-SK-05]<!--r682768128807--> «한 저장소에 작업자 AI 세션 여럿» 의 들이기 차례 규범 한 줄 · frontmatter `updated` · 변경이력 한 항목) · `skills/doc-coordinate/SKILL.md`([doc-coordinate §4]<!--r464488048096--> «한 저장소에서 들이기 단계의 작업자 AI 세션은 하나다» 단락의 «들이기 차례» 한 구절) · `documents/Implementation/skills/doc_procedure/feature_task/phase_<장부>.md`(새 Phase) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Works/merge_order_q446/work_plan.md` · `documents/Works/merge_order_q446/work_task.md` · `documents/Works/merge_order_q446/walkthrough.md` |
+| **변경 대상** | `documents/SDD/030_SDD_skills.md`([DD-SK-05]<!--r682768128807--> «한 저장소에 작업자 AI 세션 여럿» 의 들이기 차례 규범 한 줄 · frontmatter `updated` · 변경이력 한 항목) · `skills/doc-coordinate/SKILL.md`([doc-coordinate §4]<!--r464488048096--> «한 저장소에서 들이기 단계의 작업자 AI 세션은 하나다» 단락의 «들이기 차례» 한 구절) · `documents/Implementation/skills/doc_procedure/feature_task/phase_257.md`(새 Phase — 장부 발급) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Works/merge_order_q446/work_plan.md` · `documents/Works/merge_order_q446/work_task.md` · `documents/Works/merge_order_q446/walkthrough.md` |
 | **고칠 안만 — 이 묶음이 고치지 않는다** | `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md`([DD-RM-81]<!--r429800395921--> 의존 표 «판» 행의 판정 칸 — 묶음 가와 겹칠 수 있다) · `scripts/number_ledger.py`(`cmd_schedule` 머리 줄 «들이기는 순서대로 한 번에 하나» — 묶음 가와 겹칠 수 있다) · `documents/documentation_system/050_format.md`([체계 §5.9]<!--r333758366061--> «묶음을 함께 열 계획서» 문단에 들이기 선후를 적는 자리 — 체계라 판이 든다) — 셋 다 아래 «고칠 안만» 절 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-446` 닫기 · «진행 중» 줄) · 완료 이력과 새 완료 항목 · 구간 색인 · `documents/Works/README.md`(생성물) · `documents/Implementation/skills/doc_procedure/feature_task.md`(Phase 색인 — 생성물) · `documents/Tag.md` · 사슬 집계(생성물) · `documents/.doc_provenance.json`(신선도 기준선) · 경고 기준선 · `install/sync_all.ps1` 배포(skill 을 고친다) |
 | **제공 · 필요** | 제공 — 없다(새 명령 · 함수 · 낱말이 없다 · 설계 규범 한 줄과 skill 한 구절) · 필요 — 없다(장부 스크립트와 감시 설계는 링크로만 가리킨다) |
@@ -19,7 +19,8 @@ status: draft
 | **사슬 층 차례와 멈출 자리** | 걸음 1 설계 → 멈춤 1(조정자 내용 검토 · 위임 아래 승인) → 걸음 2 skill · Phase → 멈춤 2(조정자 확인) → 들이기 대기 |
 | **판 올림 예측** | 안 올림 — 규격(`documents/documentation_system/`) · 검사기 · hook 을 고치지 않는다 · skill 한 구절은 조정자 절차라 따르는 저장소에서 달라지는 것이 없다(아래 «판 올림 예측» 절) |
 | **검사 무게** | 검사기를 고치지 않는다 — `check_all` 기본 · `skills/` 의 `.md` 를 고쳐 13단계(회귀 시험)가 돈다 · 표면 검토는 사슬 문서 하나(설계 `030`) |
-| **필요한 번호** | 계열과 수만 — 번호는 조정자 AI 세션이 장부로 준다. Phase 1(`skills/doc_procedure`) · 요구 · 시나리오 · 설계 항목 · 대기열 0 · 완료 차수 1(들이기) |
+| **필요한 번호** | 계열과 수만 — 번호는 조정자 AI 세션이 장부로 준다. Phase 1(`skills/doc_procedure`) · 요구 · 시나리오 · 설계 항목 · 대기열 0 · 완료 차수 1(들이기). **받음**(2026-11-16 · 작업 단계 시작): Phase `skills/doc_procedure` 257 |
+| **결정**(2026-11-16) | 사람의 원문 — «Q-446 물음 1 (가)» · «물결 1 열기»(세 묶음 나 `Q-448` · 가 `Q-447` + `Q-449` · 다 `Q-446` 을 물결 1 로). 조정 쪽 결정 · 사람 위임(«ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «포함 · Q-441은 사람») — 물음 2 · 3 · 4 · 5 · 6 권고대로. 물음 5 의 `cmd_schedule` 머리 줄은 묶음 가가 고친다 · 묶음 가는 감시 설계 `250` 에 «실제 들이기 차례는 설계 `DD-SK-05` 가 정한다» 꼴의 구절을 쓰고, 그 관계의 정본은 `DD-SK-05` 의 새 줄이다. 장부 스케줄: 물결 1 · 들이기 순서 나 → 가 → 다 |
 | **자리 판정**(`doc-place` · `doc-impl` · 2026-11-16) | 조율형 `Works` — 규칙을 정하고 설계를 고치는 몫은 이 묶음으로 끝나 여기, skill 한 구절은 계속 사는 `doc_procedure` 에 Phase(아래 «조율표»). 다만 [조율형]<!--r135776853986--> 은 사슬 문서를 자리로 세지 않아 **엄밀히는 자리가 하나**다 — 계획 단계에는 Phase 번호가 없어 계획을 `Works` 에 두는 것이 병렬 묶음의 선례(`Q-417` · `W18` · `Q-365` · `Q-434` · [`parallel_bundles_w19`](../parallel_bundles_w19/work_plan.md)<!--r120207964480-->)라 그 꼴을 따랐다 · 물음 6 |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261116-2`(계획 단계) |
@@ -166,7 +167,7 @@ status: draft
 |---|---|---|
 | `documents/SDD/030_SDD_skills.md` | [DD-SK-05]<!--r682768128807--> 의 «들이기 차례는 … «들이기 단계 시작» 으로만» 줄 뒤에 4.1 의 규범 한 줄 · frontmatter `updated` · 변경이력 한 항목 | 1 |
 | `skills/doc-coordinate/SKILL.md` | [doc-coordinate §4]<!--r464488048096--> «한 저장소에서 들이기 단계의 작업자 AI 세션은 하나다» 단락의 «들이기 차례는 «들이기 단계 시작» 으로 넘긴다» 뒤에 4.1 의 구절 | 2 |
-| `documents/Implementation/skills/doc_procedure/feature_task/phase_<장부>.md` | 새 Phase — `doc-coordinate` 가 들이기 차례 규칙을 가리킨다 | 2 |
+| `documents/Implementation/skills/doc_procedure/feature_task/phase_257.md` | 새 Phase — `doc-coordinate` 가 들이기 차례 규칙을 가리킨다 | 2 |
 | `documents/Implementation/skills/doc_procedure/feature_plan.md` | 변경이력 한 줄 — Phase 를 닫을 때 | 2 |
 | `documents/Works/merge_order_q446/` 세 파일 | 계획 · 진척 · 결과 보고 | 1 · 2 |
 
@@ -246,6 +247,8 @@ status: draft
 (마감 때 채운다)
 
 ## 변경이력
+
+- **2026-11-16 (2차)** — 작업 단계 시작 — 머리글 «결정» 행(사람의 원문 둘 · 조정 쪽 결정) · Phase 경로를 장부 번호 257 로(Claude Opus 5.5).
 
 - **2026-11-16** — 착수(계획 단계) — 규칙 · 재료 · 코드를 맞대고 권고와 다른 안 · 사슬 층 판정 · 물음 여섯을 적었다(Claude Opus 5.5).
 

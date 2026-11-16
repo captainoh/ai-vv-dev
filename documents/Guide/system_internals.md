@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-14
+updated: 2026-11-16
 status: reviewed
 tag: t471284716543
 source:
@@ -318,6 +318,8 @@ run_scattered(root, docs, ...) ← 명령줄(check_all)이 부른다. run 과 �
 
 > **넷째만 «쓰기» 가 둘이다** — 사전을 만들 뿐 아니라 `--sync-refs` 로
 > **다른 문서 안의 참조를 고친다.** 나머지 셋은 자기 산출물만 건드린다.
+> 두 쓰기를 가르려면 `--sync-refs --refs-only` — 참조만 고치고 사전(공유 파일)은 쓰지 않는다. 병렬 묶음의 작업 단계용이다(2026-11-16 · `Q-453`).
+> 물음 `--sync-refs --check` 는 어긋난 참조마다 «파일:줄 — 지금 표기 → 맞출 표기» 를 찍는다.
 
 ### 3.6 조사 도구 — 회차에만 부른다
 
@@ -1209,6 +1211,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-16** — `§3.5` «넷째만 쓰기가 둘이다» 인용문에 `--sync-refs --refs-only`(참조만 · 사전은 안 씀) · `--check` 의 줄 출력 두 줄. 경위: [`Q-452` · `Q-453` 계획서](../Works/tool_parser_fixes_q452_q453/work_plan.md)(Claude Opus 5.5).
 
 - **2026-11-14 (5차)** — 검사 묶음 표 20 단계에 «계획 밖 파일 warning»(감시 설계 `DD-RM-82`). 경위: [W21 계획서](../Works/parallel_scheduling_w21/work_plan.md)<!--r549450785206-->(Claude Opus 5.5).
 

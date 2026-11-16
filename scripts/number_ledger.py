@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -319,8 +320,12 @@ def plan_rows(plan: Path) -> dict[str, str]:
 
 
 def plan_deps(rows: dict[str, str]) -> tuple[set[str], set[str]]:
-    """«제공 · 필요» 행 — 백틱 낱말. «제공» 뒤 · «필요» 뒤로 가른다."""
-    cell = next((v for k, v in rows.items() if "제공" in k or "필요" in k), "")
+    """«제공 · 필요» 행 — 백틱 낱말. «제공» 뒤 · «필요» 뒤로 가른다.
+
+    🔴 행은 «이름» 으로 찾는다 — 두 낱말이 «함께» 든 행만([SDD_RM §25.7]<!--r429800395921--> · Q-452).
+       낱말 하나로 찾으면 위에 있는 «필요한 번호» 행을 읽어 «제공» 이 오류 없이 사라졌다(2026-11-16 재현).
+    """
+    cell = next((v for k, v in rows.items() if "제공" in k and "필요" in k), "")
     ip, ineed = cell.find("제공"), cell.find("필요")
     prov = cell[ip:(ineed if ineed > ip else None)] if ip >= 0 else ""
     need = cell[ineed:(ip if ip > ineed else None)] if ineed >= 0 else ""
@@ -331,9 +336,21 @@ def plan_chain(rows: dict[str, str]) -> set[str]:
     return set(CHAIN_ID.findall(next((v for k, v in rows.items() if "사슬" in k), "")))
 
 
-def plan_bumps(rows: dict[str, str]) -> bool:
-    cell = next((v for k, v in rows.items() if k.startswith("판")), "")
-    return ("올린다" in cell or "올림" in cell) and "안 올" not in cell
+def plan_bumps(rows: dict[str, str]) -> bool | None:
+    """«판 올림 예측» 칸의 첫 마디(첫 « — » 앞) — 올림이면 True · 안 올림이면 False · 그 밖이면 None(판정 못 함).
+
+    🔴 칸 «어디든» 의 낱말로 읽지 않는다([SDD_RM §25.7]<!--r429800395921--> · Q-452) — 칸에 인용한 남의
+       «안 올림» 예측이 이 묶음의 판 올림을 뒤집었다(2026-11-16 재현 · 같은 날 다른 묶음의 계획 단계).
+    """
+    cell = next((v for k, v in rows.items() if "판 올림" in k), None)
+    if cell is None:
+        return None
+    head = cell.split("—", 1)[0].strip()
+    if head.startswith("안 올"):
+        return False
+    if head.startswith(("올림", "올린다")):
+        return True
+    return None
 
 
 # ── 계획 겹 · 추정 겹 (DD-RM-80) ─────────────────────────────────────────
@@ -370,7 +387,9 @@ def num_paths(repo: Path) -> dict:
     from gen_tags import dict_rows, DOCS, INDEX  # noqa: PLC0415
     out = {}
     for r in dict_rows(repo / DOCS / INDEX):
-        out[r["num"]] = (Path(DOCS) / r["path"]).as_posix()
+        # 🔴 저장소 루트 기준으로 정규화한다([SDD_RM §25.6]<!--r507461917199--> · Q-452) — 사전의 경로는 `documents/`
+        #    기준이라 그 밖(skill · 스크립트)은 `documents/../skills/…` 로 남아 같은 파일이 겹침 · 계획 밖에서 어긋났다.
+        out[r["num"]] = posixpath.normpath((Path(DOCS) / r["path"]).as_posix())
     return out
 
 
@@ -661,6 +680,9 @@ def cmd_schedule(orig: Path, a) -> int:
             print(f"  주의 — 판을 올리는 묶음이 잇달아 있다({x} → {y}) · 판 걸음은 한 번에 하나")
     if bumps:
         print(f"  판을 올리는 묶음: {', '.join(bumps)}")
+    unknown = [p for p in merge if items[p]["bump"] is None]
+    if unknown:
+        print(f"  판 올림 판정 못 함: {', '.join(unknown)} — «판 올림 예측» 칸의 첫 마디를 «올림» · «안 올림» 으로 적는다")
     print("  연다: open-branch <가지> --plan <계획서> — 남은 묶음은 앞 묶음이 들어간 뒤 제 가지에 main 을 합친다")
     return 0
 
@@ -982,7 +1004,8 @@ def main(argv: list[str] | None = None) -> int:
     o.add_argument("--allow-overlap", dest="allow_overlap")
     o.add_argument("--allow-unscheduled", dest="allow_unscheduled")
     sc = sub.add_parser("schedule", parents=[common])
-    sc.add_argument("--plan", nargs="+", required=True)
+    # 🔴 `--plan` 을 여러 번 주어도 모두 받는다([SDD_RM §25.7]<!--r429800395921--> · Q-452) — `nargs` 만이면 뒤가 앞을 덮어 계획서가 오류 없이 빠졌다
+    sc.add_argument("--plan", nargs="+", action="extend", required=True)
     lm = sub.add_parser("limit", parents=[common])
     lm.add_argument("--set", type=int)
     lm.add_argument("--by")
@@ -1002,7 +1025,7 @@ def main(argv: list[str] | None = None) -> int:
     la = sub.add_parser("land", parents=[common])
     la.add_argument("--branch")
     cd = sub.add_parser("candidates", parents=[common])
-    cd.add_argument("--plan", nargs="*")
+    cd.add_argument("--plan", nargs="*", action="extend")
     sub.add_parser("check", parents=[common])
     a = ap.parse_args(argv)
     root = Path(a.root).resolve()

@@ -143,8 +143,8 @@ status: draft
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | 걸음 1 · 물음 · 재현 | 설계 셋 · 재현 기록 | 여기(이 폴더) |
-| 걸음 2 — 장부 | 파서 넷 · 시험 | `documents/Implementation/rule_monitoring/doc_checker/` 의 새 Phase |
-| 걸음 2 — Tag 도구 | `--check` 출력 · `--refs-only` · 시험 | `documents/Implementation/tag_tool/gen_tags/` 의 새 Phase |
+| 걸음 2 — 장부 | 파서 넷 · 시험 | [`doc_checker` Phase 289](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_289.md) — 그 Phase 는 «경위» 로 이 계획서를 되건다 |
+| 걸음 2 — Tag 도구 | `--check` 출력 · `--refs-only` · 시험 | [`gen_tags` Phase 57](../../Implementation/tag_tool/gen_tags/feature_task/phase_57.md) — 그 Phase 는 «경위» 로 이 계획서를 되건다 |
 
 ## 7. 변경 대상 — 파일마다 무엇을
 
@@ -211,6 +211,8 @@ status: draft
 (마감 때 채운다)
 
 ## 변경이력
+
+- **2026-11-16 (3차)** — 걸음 2 — 조율표 «자리» 칸을 Phase 289 · 57 링크로(Claude Opus 5.5).
 
 - **2026-11-16 (2차)** — 작업 단계 시작 — 머리글 «결정» 행 · Phase 경로를 장부 번호 289 · 57 로(Claude Opus 5.5).
 

@@ -1154,3 +1154,65 @@ def test_traceability_alias_is_neither_synced_nor_reported(tmp_path: Path) -> No
     assert _run(root, "--check").returncode == 0
     _run(root, "--sync-refs")
     assert line in _trace(root), _trace(root)
+
+
+# ── `--sync-refs` 의 물음 출력 · 참조만 맞추기 (DD-TT-04 · Q-453) ─────────────────────
+#    2026-11-16 재현(임시 복제본): 틀린 참조 둘에 물음이 파일 이름 한 줄만 찍었고,
+#    작업 단계에서 새 계획서 하나의 표기를 맞추자 공유 파일인 사전 두 벌이 바뀌었다.
+
+def _sync_repo(tmp: Path) -> Path:
+    root = _repo(tmp, {"a.md": f"# 문서{NL}{NL}{SEC}{NL}",
+                       "sub/b.md": f"# 참조{NL}{NL}첫 [틀림하나]<!--r478213905566-->{NL}{NL}"
+                                   f"둘 [틀림둘]<!--r478213905566-->{NL}"})
+    _run(root)
+    return root
+
+
+def test_sync_refs_check_names_line_and_both_spellings(tmp_path: Path) -> None:
+    """물음은 어긋난 참조마다 «파일:줄 — 지금 표기 → 맞출 표기» 를 찍는다."""
+    root = _sync_repo(tmp_path)
+    r = _run(root, "--sync-refs", "--check")
+    out = r.stdout + r.stderr
+    assert r.returncode == 1, out
+    assert "documents/sub/b.md:3 — [틀림하나]<!--r478213905566--> → " in out, out
+    assert "documents/sub/b.md:5 — [틀림둘]<!--r478213905566--> → " in out, out
+    assert "[틀림하나]" in (root / "documents" / "sub" / "b.md").read_text(encoding="utf-8")   # 물음은 안 고친다
+
+
+def test_sync_refs_check_caps_lines_per_file(tmp_path: Path) -> None:
+    """파일마다 앞 다섯 줄과 나머지 수."""
+    body = NL.join(f"줄{i} [틀림{i}]<!--r478213905566-->{NL}" for i in range(7))
+    root = _repo(tmp_path, {"a.md": f"# 문서{NL}{NL}{SEC}{NL}", "sub/b.md": f"# 참조{NL}{NL}{body}"})
+    _run(root)
+    out = _run(root, "--sync-refs", "--check").stdout
+    assert out.count("documents/sub/b.md:") == 5, out
+    assert "나머지 2" in out, out
+
+
+def test_refs_only_fixes_references_and_leaves_dictionaries(tmp_path: Path) -> None:
+    """`--refs-only` 는 참조만 맞추고 사전을 쓰지 않는다 — 없이 돌리면 사전이 바뀐다."""
+    root = _sync_repo(tmp_path)
+    before = _dict_of(root).read_bytes()
+    new = root / "documents" / "c.md"
+    new.write_bytes(f"# 새{NL}{NL}새 [틀림]<!--r478213905566-->{NL}".encode("utf-8"))
+    r = _run(root, "--sync-refs", "--refs-only")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "[틀림]" not in new.read_text(encoding="utf-8")
+    assert _dict_of(root).read_bytes() == before
+    _run(root, "--sync-refs")
+    assert _dict_of(root).read_bytes() != before
+
+
+def test_parallel_branch_without_refs_only_is_told(tmp_path: Path) -> None:
+    """장부에 등록된 병렬 가지에서 사전이 바뀌면 «작업 단계면 --refs-only» 를 알린다(막지 않는다)."""
+    root = _sync_repo(tmp_path)
+    for args in (["init", "-q", "-b", "w1"], ["config", "user.email", "t@t"], ["config", "user.name", "t"],
+                 ["add", "-A"], ["commit", "-qm", "base"]):
+        subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+    reg = root / ".ledger" / "pending" / "branches" / "w1.json"
+    reg.parent.mkdir(parents=True)
+    reg.write_text('{"branch": "w1"}', encoding="utf-8")
+    (root / "documents" / "c.md").write_bytes(f"# 새{NL}{NL}새 [틀림]<!--r478213905566-->{NL}".encode("utf-8"))
+    r = _run(root, "--sync-refs")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "--refs-only" in r.stdout + r.stderr, r.stdout + r.stderr

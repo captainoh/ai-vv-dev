@@ -634,5 +634,83 @@ class RealIssued(unittest.TestCase):
         self.assertGreaterEqual(oc, 41)
 
 
+class PlanParser(W21Base):
+    """계획서 파서 — 행 이름 · 판 칸의 첫 마디 · 정규화한 경로 · `--plan` 여러 번([DD-RM-80] · [DD-RM-81] · Q-452).
+
+    2026-11-16 재현(임시 복제본): «필요한 번호» 행이 위면 «제공» 이 사라지고, 칸에 인용한 «안 올림» 이 판 올림을
+    뒤집고, `documents/../skills/…` 가 `skills/…` 와 겹치지 않아 셋이 오류 없이 빠졌다. `--plan` 두 번은 앞을 버렸다.
+    """
+
+    NUM = "100000000009"
+
+    def raw(self, name: str, rows: str) -> str:
+        rel = f"documents/Works/{name}/work_plan.md"
+        p = self.repo.orig / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("---\ntype: work_plan\n---\n\n# 계획\n\n| 항목 | 내용 |\n|------|------|\n" + rows,
+                     encoding="utf-8")
+        return rel
+
+    def setUp(self):
+        super().setUp()
+        skill = self.repo.orig / "skills" / "x"
+        skill.mkdir(parents=True)
+        (skill / "SKILL.md").write_text("s\n", encoding="utf-8")
+        tag = self.repo.orig / "documents" / "Tag.md"
+        tag.write_text(tag.read_text(encoding="utf-8")
+                       + f"| x §1 | `{self.NUM}` | x §1 |  | 수동 | [SKILL.md](../skills/x/SKILL.md) | x · 시험 | 1 |\n",
+                       encoding="utf-8")
+        self.a = self.raw("a", (
+            f"| **변경 대상** | 스킬 [x §1]<!--r{self.NUM}--> 한 구절 |\n"
+            "| **필요한 번호** | Phase 1(`skills/x`) |\n"
+            "| **제공 · 필요** | 제공 — `newcmd` · 필요 — 없다 |\n"
+            "| **사슬 항목** | 없다 |\n"
+            "| **판 올림 예측** | 올린다 — 한 판 · 같은 물결의 묶음 나는 «안 올림» 예측이다 |\n"))
+        self.b = self.plan("b", "`skills/x/SKILL.md`", deps="제공 — 없다 · 필요 — `newcmd`",
+                           edition="올린다 — 한 판")
+        self.commit_orig()
+        run("--root", self.root(), "claim")
+
+    def test_rows_found_by_name(self):
+        rows = L.plan_rows(self.repo.orig / self.a)
+        self.assertEqual(L.plan_deps(rows), ({"newcmd"}, set()))
+
+    def test_edition_read_from_first_phrase(self):
+        self.assertIs(L.plan_bumps({"판 올림 예측": " 올린다 — 한 판 · 남은 «안 올림» 이다 "}), True)
+        self.assertIs(L.plan_bumps({"판 올림 예측": " 안 올림 — 남의 예측은 «올린다» "}), False)
+        self.assertIsNone(L.plan_bumps({"판 올림 예측": " 모름 — 판정은 들이기에서 "}))
+        self.assertIsNone(L.plan_bumps({"판단": " 올린다 "}))
+
+    def test_tag_path_normalized(self):
+        self.assertEqual(L.num_paths(self.repo.orig)[self.NUM], "skills/x/SKILL.md")
+
+    def test_schedule_keeps_dependency_overlap_and_both_bumps(self):
+        rc, out = run("--root", self.root(), "schedule", "--plan", self.a, self.b)
+        self.assertEqual(rc, 0, out)
+        s = L.read_json(L.pend(self.repo.orig) / L.SCHEDULE)
+        wave = {p: i for i, w in enumerate(s["waves"]) for p in w}
+        self.assertLess(wave[self.a], wave[self.b], out)          # 제공 · 같은 파일 — A 가 앞 물결
+        self.assertIn("판을 올리는 묶음: " + self.a + ", " + self.b, out)
+
+    def test_plan_given_twice_keeps_both(self):
+        rc, out = run("--root", self.root(), "schedule", "--plan", self.a, "--plan", self.b)
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(L.read_json(L.pend(self.repo.orig) / L.SCHEDULE)["plans"], [self.a, self.b])
+
+    def test_undecided_edition_is_said(self):
+        c = self.plan("c", "`c.md`", edition="모름 — 판정은 들이기에서")
+        rc, out = run("--root", self.root(), "schedule", "--plan", c)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("판정 못 함: " + c, out)
+
+    def test_tag_target_is_not_outside_plan(self):
+        wt = self.repo.worktree("w1")
+        run("--root", self.root(), "open-branch", "w1", "--plan", self.a, "--allow-unscheduled", "t")
+        (wt / "skills" / "x" / "SKILL.md").write_text("t\n", encoding="utf-8")
+        rc, out = run("--root", str(wt), "check")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("계획 밖: skills/x/SKILL.md", out)
+
+
 if __name__ == "__main__":
     unittest.main()

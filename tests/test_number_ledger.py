@@ -405,6 +405,90 @@ class Schedule(W21Base):
         self.assertTrue(all(len(w) <= 1 for w in s["waves"]), s_out)
 
 
+class ScheduleOpenBranch(W21Base):
+    """열린 가지 — «물결 1 · 열려 있음» · 물결 1 은 «지금 열 수 있는 무리»([DD-RM-81] · Q-447).
+
+    2026-11-15 조정자 실측: 열린 가지의 계획서를 함께 넘기자 `IndexError` 로 멈췄다.
+    2026-11-16 재현: 열린 가지와 겹치는 계획서가 차례 맨 앞이면 언제나 멈추고(R2),
+    열린 가지 자신의 계획서는 자기와 «겹침» 으로 읽혔다(R4).
+    """
+
+    def setUp(self):
+        super().setUp()
+        run("--root", self.root(), "claim")
+        self.a = self.plan("a", "`documents/a.md`", deps="제공: `newcmd`")
+        self.b = self.plan("b", "`documents/b.md`")
+        self.c = self.plan("c", "`documents/a.md`")
+        self.d = self.plan("d", "`documents/d.md`", deps="필요: `newcmd`")
+        self.e = self.plan("e", "`documents/e.md`")
+        self.commit_orig()
+        rc, out = run("--root", self.root(), "open-branch", "w_open", "--plan", self.a, "--allow-unscheduled", "시험")
+        self.assertEqual(rc, 0, out)
+
+    def sched(self, *plans: str) -> tuple[dict, str]:
+        rc, out = run("--root", self.root(), "schedule", "--plan", *plans)
+        self.assertEqual(rc, 0, out)
+        return L.read_json(L.pend(self.repo.orig) / L.SCHEDULE), out
+
+    def test_overlapping_first_plan_waits_without_crash(self):          # R2
+        s, out = self.sched(self.c)
+        self.assertEqual(s["waves"][0], [self.a])
+        self.assertEqual(s["waves"][1], [self.c])
+        self.assertIn("열려 있음 — w_open", out)
+        self.assertIn("열린 가지와 겹침 w_open", out)
+
+    def test_open_plan_passed_counts_in_place(self):                     # R1 · R4
+        for plans in ((self.a, self.b), (self.b, self.a)):
+            s, out = self.sched(*plans)
+            self.assertEqual(s["waves"], [[self.a, self.b]])
+            self.assertEqual(s["merge_order"][0], self.a)                  # 열린 묶음이 앞
+            self.assertNotIn("열린 가지와 겹침", out)                      # 자기와 겹치지 않는다
+
+    def test_other_spelling_of_open_plan_counts_in_place(self):
+        abs_a = str(self.repo.orig / self.a)
+        s, out = self.sched(abs_a, self.b)
+        self.assertEqual(s["waves"], [[self.a, self.b]])                    # 등록한 글자로 — hook 이 찾는다
+        self.assertIn("열린 가지 w_open 의 것", out)
+
+    def test_open_provides_make_dependents_wait(self):
+        s, _ = self.sched(self.d)
+        self.assertEqual(s["waves"][0], [self.a])
+        self.assertEqual(s["waves"][1], [self.d])
+
+    def test_limit_counts_open_branch_once(self):
+        run("--root", self.root(), "limit", "--set", "2", "--by", "시험")
+        s, _ = self.sched(self.b, self.e)
+        self.assertEqual(s["waves"], [[self.a, self.b], [self.e]])
+
+    def test_hook_finds_open_branch_merge_position(self):
+        import session_handoff_notice as H
+        self.sched(self.b)
+        rc, out = run("--root", self.root(), "open-branch", "main", "--plan", self.b)   # 스케줄의 물결로 연다
+        self.assertEqual(rc, 0, out)
+        self.sched(self.e)                                                  # 열린 가지를 넘기지 않아도
+        text = "\n".join(H.ledger_lines(self.repo.orig))
+        self.assertIn("들이기 순서 2/3", text)                              # a(w_open) → b(main) → e
+
+
+class ScheduleEmptyWaveOne(W21Base):
+    """계획서 없이 연 가지만 있고 새 묶음이 모두 그것을 기다리면 물결 1 은 비었다고 찍는다(c)."""
+
+    def test_empty_wave_one_is_kept(self):
+        wt = self.repo.worktree("w1")
+        (wt / "shared.md").write_text("w1\n", encoding="utf-8")
+        git(wt, "add", "-A")
+        git(wt, "commit", "-qm", "w1")
+        run("--root", self.root(), "claim")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
+        rel = self.plan("p", "`shared.md`")
+        self.commit_orig()
+        rc, out = run("--root", self.root(), "schedule", "--plan", rel)
+        self.assertEqual(rc, 0, out)
+        s = L.read_json(L.pend(self.repo.orig) / L.SCHEDULE)
+        self.assertEqual(s["waves"], [[], [rel]])
+        self.assertIn("물결 1: 새로 열 묶음 없음", out)
+
+
 class FeatureAndClose(W21Base):
     """없는 Feature 거부(E4) · 들인 가지 내리기와 다시 쓰는 가지 이름(E3 · 관찰 7)."""
 

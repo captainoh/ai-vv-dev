@@ -1902,9 +1902,14 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     #    장부가 없는 자리에서는 빈 집합이라 종전 판정 그대로다.
     try:
         from number_ledger import ledger_queue_numbers  # noqa: PLC0415
-        issued_elsewhere = {n for n in ledger_queue_numbers(root) if n > top}
+        ledger = ledger_queue_numbers(root)
     except Exception:                              # noqa: BLE001 — 못 읽으면 종전 판정
-        issued_elsewhere = set()
+        ledger = set()
+    issued_elsewhere = {n for n in ledger if n > top}
+    # 🔴 발급 최대 «이하» 의 장부 번호도 «발급됨» 이다 ([SDD_RM §21.3]<!--r234337271269--> · DD-RM-79).
+    #    앞 번호가 뒤 번호보다 늦게 들어오면 발급 최대 이하로 보인다 — «되돌아갔다» 로 울지 않는다.
+    #    «이 가지 몫» 인지는 보지 않는다 — 다른 가지 몫은 들이기 검사(`number_ledger.py check`)가 오류로 막는다.
+    ledger_low = {n for n in ledger if n <= top and n not in prev}
     ok: set[int] = set()
     nxt = top + 1
     for n in sorted({n for _, n in fresh + closed if n > top} | issued_elsewhere):
@@ -1920,7 +1925,7 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     first: dict[int, tuple[str, int]] = {}     # 번호 → (자리, 줄) — 자리는 "사전" | "줄"
     dup: dict[tuple[str, int], tuple[str, int]] = {}   # 둘째 이후 → 먼저 쓴 곳
     for where, i, n in [("사전", i, n) for i, n in closed] + [("줄", i, n) for i, n in fresh]:
-        if n <= top:
+        if n <= top and n not in ledger_low:      # 장부가 발급한 작은 번호는 중복 셈에 든다
             continue
         if n in first:
             dup[(where, i)] = first[n]
@@ -1938,7 +1943,7 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
             out.append(Finding(
                 "D55", rel, i, f"같은 대기열 번호를 두 번 발급했다 — Q-{n} ({was})", dup_note))
             continue
-        if n in ok:
+        if n in ok or n in ledger_low:
             continue
         how = "건너뛰었다" if n > top else "되돌아갔다"
         out.append(Finding(
@@ -1966,7 +1971,7 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
                 f"(같은 변경에서 닫은 번호 · 먼저 쓴 사전 줄 {dup[('사전', i)][1]})",
                 f"{dup_note}. {fix}"))
             continue
-        if n in ok:
+        if n in ok or n in ledger_low:
             continue
         if n in prev:                              # 승계하지 않고 닻을 새로 뽑아 닫았거나 두 번 발급했다
             out.append(Finding(

@@ -444,3 +444,63 @@ def test_옛_행의_번호를_바꾸면_종전처럼_판정한다(tmp_path):
     _replace(task, "[Q-11]<!--t222222222222-->", "[Q-50]<!--t222222222222-->")
     out = _run(tmp_path)
     assert len(out) == 1 and "Q-50 " in out[0].message and "건너뛰었다" in out[0].message
+
+
+# ── 번호 장부가 발급한 작은 번호 (Q-449 · SDD_RM §21.3 · DD-RM-79) ─────────────────────
+#    병렬 묶음이 발급 차례와 다르게 들어오면 앞 번호가 발급 최대 이하로 보인다(2026-11-15 규정 회차).
+
+def _ledger(root: Path, *nums: int) -> None:
+    """장부의 커밋 전 발급 — `number_ledger.ledger_queue_numbers` 가 읽는 자리(원래 작업 폴더 = 이 저장소)."""
+    d = root / ".ledger" / "pending" / "root"
+    d.mkdir(parents=True, exist_ok=True)
+    for n in nums:
+        (d / f"Q-{n}.json").write_bytes(('{"alias": "Q-%d", "branch": "w1"}' % n).encode("utf-8"))
+
+
+LATE = BASE + LF + _row(15, "555555555555")        # 뒤 번호 Q-15 가 먼저 들어왔다 — 발급 최대 15
+
+
+def test_장부가_발급한_작은_번호는_발급됨이다(tmp_path):
+    """★ Q-449 재현 S2 — 앞 번호 넷이 «되돌아갔다» 로 울었다."""
+    task = _seed(tmp_path, LATE)
+    _ledger(tmp_path, 12, 13, 14, 15)
+    for n, num in ((12, "612121212121"), (13, "613131313131"), (14, "614141414141")):
+        _add(task, _row(n, num))
+    assert _run(tmp_path) == []
+
+
+def test_장부에_없는_작은_번호는_여전히_되돌아갔다(tmp_path):
+    """★ Q-449 재현 S3 — 장부가 받는 것은 장부 번호뿐이다."""
+    task = _seed(tmp_path, LATE)
+    _ledger(tmp_path, 12)
+    _add(task, _row(12, "612121212121"))
+    _add(task, _row(13, "613131313131"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-13 " in out[0].message and "되돌아갔다" in out[0].message
+
+
+def test_장부가_발급한_작은_번호를_두_줄에_쓰면_둘째가_운다(tmp_path):
+    """«발급됨» 으로 받는 대신 중복 셈에 든다 — 둘 다 조용하면 한 번호를 두 항목이 나눠 가진다."""
+    task = _seed(tmp_path, LATE)
+    _ledger(tmp_path, 12)
+    _add(task, _row(12, "612121212121"))
+    _add(task, _row(12, "699999999999"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "Q-12 " in out[0].message and "두 번" in out[0].message
+
+
+def test_같은_변경에서_닫은_장부_번호는_조용하다(tmp_path):
+    """닫은 번호도 판정이 같다 — 사전에만 남은 장부 번호."""
+    _seed(tmp_path, LATE)
+    _ledger(tmp_path, 12)
+    _dict(tmp_path, *BASE_DICT, ("Q-15", "555555555555"), ("Q-12", "612121212121"))
+    assert _run(tmp_path) == []
+
+
+def test_이미_들어간_장부_번호에_새_닻은_그대로_운다(tmp_path):
+    """커밋된 판에 있던 번호는 장부에 있어도 «이미 발급된 번호에 새 닻» 이다."""
+    task = _seed(tmp_path, LATE)
+    _ledger(tmp_path, 11)
+    _add(task, _row(11, "611111111111"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and "새 닻" in out[0].message

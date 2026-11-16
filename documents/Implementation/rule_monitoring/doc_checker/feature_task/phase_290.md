@@ -10,7 +10,7 @@ tag: t704963395537
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [289](phase_289.md)<!--r946924778171--> · 경위: 병렬 묶음 [`decl_heading_check_q443` 계획서](../../../../Works/decl_heading_check_q443/work_plan.md) 의 걸음 3 |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [289](phase_289.md)<!--r946924778171--> · 경위: 병렬 묶음 [`decl_heading_check_q443` 계획서](../../../../Works/decl_heading_check_q443/work_plan.md)<!--r817929417519--> 의 걸음 3 |
 | **대기열** | `Q-443` |
 | **이행** | 감시 설계 [DD-RM-83]<!--r888416594577--> · [DD-RM-84]<!--r573520322140--> — 요구 [SR-216]<!--r672191285306--> |
 | **변경 대상** | `scripts/check_docs.py` · `tests/test_check_d67_d68.py` |
@@ -19,7 +19,7 @@ tag: t704963395537
 
 ### 조정 기록
 
-조정 기록은 묶음의 [진척](../../../../Works/decl_heading_check_q443/work_task.md) 이 갖는다.
+조정 기록은 묶음의 [진척](../../../../Works/decl_heading_check_q443/work_task.md)<!--r317299054619--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

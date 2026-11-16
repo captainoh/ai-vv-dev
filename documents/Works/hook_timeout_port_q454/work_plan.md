@@ -10,11 +10,11 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-454` — 이 묶음이 항목 전체를 다룬다 · 들이기 단계에서 닫는다 |
-| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`([SDD_RM §18.5.2]<!--r109758860175--> — 시간 상한을 옮기는 규범) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(새 항목 한 줄) · `adapters/claude_hooks_to_codex/handler.ps1`(`timeout` 을 옮긴다) · `adapters/claude_hooks_to_codex/README.md`(«무엇을 바꾸나» 표에 한 행) · `adapters/claude_hooks_to_antigravity/handler.ps1`(고정 60 → 원본 값) · `tests/test_antigravity_hooks_transform.py`(시간 상한 시험) · `tests/test_codex_hooks_transform.py`(새 파일 — Codex 변환 산출물 시험) · `documents/Reference/codex_structure.md`(«(8) Hooks» 표에 시간 상한 행) · `documents/Reference/antigravity_structure.md`(«(8) Hooks» 표에 시간 상한 행) · `documents/Implementation/deploy/adapters/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Implementation/deploy/adapters/feature_task/phase_NN.md`(새 Phase — 번호는 장부) · `documents/Works/hook_timeout_port_q454/work_plan.md` · `documents/Works/hook_timeout_port_q454/work_task.md` · `documents/Works/hook_timeout_port_q454/walkthrough.md` |
+| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`([SDD_RM §18.5.2]<!--r109758860175--> — 시간 상한을 옮기는 규범) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(새 항목 한 줄) · `adapters/claude_hooks_to_codex/handler.ps1`(`timeout` 을 옮긴다) · `adapters/claude_hooks_to_codex/README.md`(«무엇을 바꾸나» 표에 한 행) · `adapters/claude_hooks_to_antigravity/handler.ps1`(고정 60 → 원본 값) · `tests/test_antigravity_hooks_transform.py`(시간 상한 시험) · `tests/test_codex_hooks_transform.py`(새 파일 — Codex 변환 산출물 시험) · `documents/Reference/codex_structure.md`(«(8) Hooks» 표에 시간 상한 행) · `documents/Reference/antigravity_structure.md`(«(8) Hooks» 표에 시간 상한 행) · `documents/Implementation/deploy/adapters/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Implementation/deploy/adapters/feature_task/phase_02.md`(새 Phase — 장부 발급 `Phase-deploy.adapters-2`) · `documents/Works/hook_timeout_port_q454/work_plan.md` · `documents/Works/hook_timeout_port_q454/work_task.md` · `documents/Works/hook_timeout_port_q454/walkthrough.md` |
 | **고칠 안만 — 이 묶음이 고치지 않는다** | 없음 — 단 물음 3 이 (나)로 정해지면 표면 검토 hook 이 harness 마다 예산을 고르는 안을 새 대기열 칸으로 넘긴다(아래 «물음» 절) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(대기열 `Q-454` 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선(늘면) · `install/sync_all.ps1` 배포(변환기를 고친다 — 들이기 끝에 원래 작업 폴더에서만) |
 | **제공 · 필요** | 제공 — 없음(변환기 산출물의 칸 하나가 늘 뿐 · 명령 · 함수 이름은 그대로) · 필요 — 없음 |
-| **필요한 번호** | Phase 1 (Feature `deploy/adapters`) · 대기열 0 (물음 3 이 (나)면 1) · 요구 0 · 시나리오 0 · 설계 항목 0 (`DD-RM-44` 의 [SDD_RM §18.5.2]<!--r109758860175--> 에 문장을 더한다 — 새 항목이 아니다) · 완료 차수 1 은 들이기 단계(장부 계열이 아니다) |
+| **필요한 번호** | Phase 1 (Feature `deploy/adapters` — 장부 발급 2026-11-17 `Phase-deploy.adapters-2`) · 대기열 0 (물음 3 이 (나)면 1) · 요구 0 · 시나리오 0 · 설계 항목 0 (`DD-RM-44` 의 [SDD_RM §18.5.2]<!--r109758860175--> 에 문장을 더한다 — 새 항목이 아니다) · 완료 차수 1 은 들이기 단계(장부 계열이 아니다) |
 | **사슬 항목** | `DD-RM-44`(감시 설계 [DD-RM-44]<!--r836101048345--> — 선언 배포) — 요구 · 시나리오는 고치지 않는다(아래 «사슬 판정» 절) |
 | **사슬 층 · 멈출 자리** | `SDD` 한 층(감시 설계 `180`) → 멈춤 «Q-454 설계» → 코드 · 시험 · 참고 문서 → 멈춤 «Q-454 코드» → 들이기 전 보고 |
 | **판 올림 예측** | 안 올림 — 검사기 · 규격 본문을 고치지 않는다 · 바뀌는 것은 배포 변환기의 산출물(전역 hook 선언)의 칸 하나라 따르는 저장소의 문서 · 표기가 규격 밖이 되지 않는다(아래 «판» 절) |
@@ -22,7 +22,7 @@ status: draft
 | **승인** | 사슬 층(설계)과 코드 멈춤은 조정자 AI 세션이 내용 검토 뒤 승인한다 — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.»(2026-11-15) · 사슬 문서 승인 포함 여부에 «포함 · Q-441은 사람» — 2026-11-17 «위임 다시 줌». 승인 메시지가 «최종 평가 목록에 올릴 자리» 를 적으면 진척 «최종 평가 목록» 절에 한 행씩 둔다(설계 `DD-SK-07`) |
 | **커밋** | «조정자가 승인한 것은 git 의 commit 및 push 작업을 너가 직접 수행하도록 한다.»(2026-11-15) — 계획 단계는 제 가지 커밋만 · push 안 함 |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더(체계 묶음병렬 «계획서 · 진척의 자리») · 작업 단계에서 Feature `deploy/adapters` 에 Phase 하나 |
-| **결정** | 조정 쪽 결정(2026-11-17 · 사람 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌»): 물음 1 (가) 원본에 `timeout` 이 없는 hook 은 지금처럼 60 — 이 묶음이 바꾸는 것은 «있는 값을 옮기기» 하나로 한정한다 · 물음 3 생기면 (가) 그 상한까지만 옮기고 멈춰 보고한다 · 물음 2 (가) 살아 있는 회차는 하지 않는다 — 사람 계정을 쓰는 걸음이라 조정자가 사람에게 (나)를 원하면 말해 달라고 알렸다(말이 오면 다시 전한다) |
+| **결정** | 조정 쪽 결정(2026-11-17 · 사람 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌»): 물음 1 (가) 원본에 `timeout` 이 없는 hook 은 지금처럼 60 — 이 묶음이 바꾸는 것은 «있는 값을 옮기기» 하나로 한정한다 · 물음 3 생기면 (가) 그 상한까지만 옮기고 멈춰 보고한다 · 물음 2 (가) 살아 있는 회차는 하지 않는다 — 사람 계정을 쓰는 걸음이라 조정자가 사람에게 (나)를 원하면 말해 달라고 알렸다(말이 오면 다시 전한다) · 작업 단계를 연 말 — 사람 «스케줄대로 열기»(2026-11-17 · 물음 «이 스케줄대로 묶음 다 · 라의 작업 단계를 열까요?» 에 대한 답 · 장부 `schedule` 물결 1) · 물음 2 는 사람이 따로 말하지 않아 (가) 그대로 |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성** | 2026-11-17 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261117-4` · 떼어 낸 작업 폴더 · 바탕 `a5111e62`) |
 
@@ -62,7 +62,19 @@ status: draft
 | Codex `0.154.0` | 받는다 — 핸들러 칸 목록에 `timeout`(그리고 `timeoutSec`)이 있다 | 실행 파일 안의 직렬화 칸 이름 목록에서 `HookHandlerConfig` 의 `command` · `commandWindows` · `timeout` · `async` · `statusMessage` 를 읽었다. 확신도: 중 — 칸 이름은 실물이나 단위(초)와 기본값 · 상한은 읽지 못했다 |
 | Antigravity `agy` | 받는다 — 지금 배포본이 이미 `timeout: 60` 을 갖고 파싱된다(2026-09-11 실측 이후 hook 이 돈다) | 확신도: 중 — 단위가 초라는 것은 60 이라는 값과 변환기 주석으로 짐작한다 · 상한은 모른다 |
 
-**확인할 방법(작업 단계)** — 차례대로, 앞에서 답이 서면 뒤는 하지 않는다.
+**작업 단계 확인(2026-11-17)** — 아래 길 1(공식 문서)로 답이 섰다 · 길 2 · 3 은 하지 않았다.
+
+| harness | 칸 · 단위 | 기본값 | 상한 |
+|---|---|---|---|
+| Codex | `timeout` · 초 | 600초(`SessionEnd` · `Interrupt` 는 1초 · 3초까지) | 그 밖의 hook 은 적지 않는다 |
+| Antigravity | `timeout` · 초(정수) | 30초 | 적지 않는다 |
+
+근거 — Codex hook 문서(`developers.openai.com/codex/hooks` 가 옮겨 준 자리) · Antigravity hook 문서(`antigravity.google/docs/hooks/`).
+확신도: 중 — 문서의 문장이고 회차로 재지 않았다.
+Antigravity 문서는 `timeout` 을 `matcher` 묶음 안의 핸들러에만 적고, 평면 이벤트(`Stop` 등)의 핸들러에도 듣는지는 적지 않는다 — 지금 변환기는 평면 핸들러에도 그 칸을 넣고 파싱된다.
+상한이 1200 보다 작다는 답은 없었다 — 물음 3 은 생기지 않았다.
+
+**확인할 방법(계획 때 적은 차례)** — 차례대로, 앞에서 답이 서면 뒤는 하지 않는다.
 
 1. **공식 문서** — Codex hook 문서와 Antigravity hook 문서에서 칸 이름 · 단위 · 기본값 · 상한을 읽는다(읽기만).
 2. **실행 파일 문자열** — Codex 는 1차로 했다. Antigravity 실행 파일(`agy.exe`)은 1차에서 «hook … timeout» 꼴의 문자열이 나오지 않았다 — 칸 이름으로 좁혀 다시 찾는다(읽기만).

@@ -1,0 +1,9 @@
+{
+  "alias": "SR-215",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261116",
+  "issued_at": "2026-11-16T17:19:28",
+  "by": "local_962979b1-fb34-4403-b1dc-3283cc5058b9",
+  "purpose": "Q-444 delegated chain-layer approval and final evaluation list"
+}

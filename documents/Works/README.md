@@ -497,6 +497,7 @@ tag: t489237488650
 | `scenario_flow_and_sibling_alias` | [「흐름」 라벨과 형제 루트 별명 — 경위](scenario_flow_and_sibling_alias/walkthrough.md)<!--r663322146803--> | 2026-09-05 |
 | `scoring_positive_item` | [아홉 중 여덟을 걸렀다](scoring_positive_item/walkthrough.md)<!--r667456877834--> | 2026-08-28 |
 | `scoring_sheet_rebase` | [채점표를 «시험» 으로 옮겼다](scoring_sheet_rebase/walkthrough.md)<!--r267757369284--> | 2026-08-28 |
+| `sdd040_down_row_q448` | [설계 `040` 머리글 «하위» 행 `Q-448`](sdd040_down_row_q448/walkthrough.md)<!--r865316672425--> | 2026-11-16 |
 | `sdd_alternatives_placement` | [SDD 본문의 「버린 대안」을 옮길까](sdd_alternatives_placement/walkthrough.md)<!--r250938428894--> | 2026-08-26 |
 | `sdd_changelog_backfill` | [절반은 «빠진 것» 이 아니라 다른 층에 적혀 있었다](sdd_changelog_backfill/walkthrough.md)<!--r440571186883--> | 2026-08-30 |
 | `sdd_code_derived_cells` | [SDD 의 «코드에서 뽑은 칸» 은 코드에 대조해 쓰고, 대조할 수 있는 계약은 시험으로 옮긴다](sdd_code_derived_cells/walkthrough.md)<!--r702547732644--> | 2026-10-14 |

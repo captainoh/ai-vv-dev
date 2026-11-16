@@ -11,15 +11,17 @@ status: draft
 |------|------|
 | **대기열** | `Q-443` |
 | **이 가지** | `aas-worker-20261116-2` · 바탕 `main` `0c2aa69b` · 판 `v8.301` |
-| **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`(새 요구 하나 — 물음 2 의 권고) · `documents/SyRS/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/100_chain.md`(새 절 둘 · 설계 항목 둘) · `documents/SDD/020_SDD_rule_monitoring.md`(frontmatter `implements` · 요소 표) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/010_SDD_deploy.md`(frontmatter `implements` 에 `SR-45`) · `documents/SDD/010_SDD_deploy/CHANGELOG.md` · `documents/Traceability.md`(§4.1 새 요구 행 · §4.2 새 요구 행 · `SR-45` → 배포 §13.9 행 · Tag 도구 행 열의 «이행물» 칸) · `documents/documentation_system/051_checks.md`(검사 표에 두 행) · `scripts/check_docs.py` · `tests/test_check_d67_d68.py`(새 시험) · `documents/Guide/system_internals.md`(코드 표 두 행) · `skills/doc-verify/SKILL.md`(검사 표 두 행) · `skills/doc-sdd/SKILL.md`(«재는 코드가 0» 줄에 빈칸은 새 검사가 잰다는 한 구절) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_<장부>.md`(새 Phase) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(`implements` · 변경이력 · `updated`) · `documents/Works/decl_heading_check_q443/work_plan.md` · `documents/Works/decl_heading_check_q443/work_task.md` · `documents/Works/decl_heading_check_q443/walkthrough.md` |
+| **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`(새 요구 하나 — 물음 2 의 권고) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표에 한 행 — 작업 단계 시작 지시에서 더함) · `documents/SyRS/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/100_chain.md`(새 절 둘 · 설계 항목 둘) · `documents/SDD/020_SDD_rule_monitoring.md`(frontmatter `implements` · 요소 표) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/030_SDD_skills.md`(`DD-SK-07` «미정» 한 줄을 규범으로 · 변경이력 한 항목 — 범위 더함) · `documents/SDD/010_SDD_deploy.md`(frontmatter `implements` 에 `SR-45`) · `documents/SDD/010_SDD_deploy/CHANGELOG.md` · `documents/Traceability.md`(§4.1 새 요구 행 · §4.2 새 요구 행 · `SR-45` → 배포 §13.9 행 · Tag 도구 행 열의 «이행물» 칸) · `documents/documentation_system/051_checks.md`(검사 표에 두 행) · `scripts/check_docs.py` · `tests/test_check_d67_d68.py`(새 시험) · `documents/Guide/system_internals.md`(코드 표 두 행) · `skills/doc-verify/SKILL.md`(검사 표 두 행) · `skills/doc-sdd/SKILL.md`(«재는 코드가 0» 줄에 빈칸은 새 검사가 잰다는 한 구절) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_290.md`(새 Phase — 장부 발급) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(`implements` · 변경이력 · `updated`) · `documents/Works/decl_heading_check_q443/work_plan.md` · `documents/Works/decl_heading_check_q443/work_task.md` · `documents/Works/decl_heading_check_q443/walkthrough.md` |
 | **고칠 안만 — 이 묶음이 고치지 않는다** | 없다 — 물음 3 이 (나)(이 저장소의 새 지적을 기준선으로)면 `Traceability.md` 의 Tag 도구 행 열 칸과 배포 설계 `implements` 가 이 칸으로 옮겨 온다 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-443` 닫기) · 완료 이력과 새 완료 항목 · 구간 색인 · `documents/Works/README.md` · `feature_task.md`(Phase 색인 — 생성물) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · 사슬 집계(`Traceability.md` 의 생성 구역) · `documents/.doc_provenance.json` · 경고 기준선 · 판 걸음(`documentation_system/Changelog/` 새 변경로그 · `documentation_system/CHANGELOG.md` 색인 · `.doccheck.json` · `051_checks.md` 본문 판 표기 · `migration_table.md`) · `install/sync_all.ps1` 배포(skill 을 고친다) |
 | **제공 · 필요** | 제공 — `D67` · `D68`(새 검사 코드) · 필요 — 없다 |
-| **사슬 항목** | 고침 — SR-45 · DD-TM-12(배포 설계 그 절 제목이 이미 병기한 요구를 `implements` 와 이행표에 잇는다 · 규범은 그대로) · 새 요구 하나와 새 설계 항목 둘은 장부 번호를 받은 뒤 적는다 |
+| **사슬 항목** | 고침 — DD-SK-07(«미정» 풀기 — 범위 더함 · 사람 승인 층) · SR-45 · DD-TM-12(배포 설계 그 절 제목이 이미 병기한 요구를 `implements` 와 이행표에 잇는다 · 규범은 그대로) · 새 요구 하나와 새 설계 항목 둘은 장부 번호를 받은 뒤 적는다 |
 | **사슬 층 차례와 멈출 자리** | 걸음 1 요구 → 멈춤 1 → 걸음 2 설계(감시 · 배포) · 이행표 → 멈춤 2 → 걸음 3 코드 · 시험 · 체계 표 · skill 둘 · 안내서 · 이 저장소의 지적 고침 → 멈춤 3(들이기 전 보고) → 들이기(판 걸음) |
 | **판 올림 예측** | 올림 — 한 판(`v8.301` 다음) · 근거는 아래 «판 올림 예측» 절 |
 | **검사 무게** | `scripts/` · `tests/` 를 고친다 — `check_all` 13단계(회귀 시험 전체) · 표면 검토는 사슬 문서 넷(요구 011 · 감시 `100_chain` · 감시 진입 · 배포 진입) |
-| **필요한 번호** | 계열과 수만 — 번호는 조정자 AI 세션이 장부로 준다. 요구(`SR`) 1(물음 2 가 (나)면 0) · 설계 항목(`DD-RM`) 2 · Phase 1(`rule_monitoring/doc_checker`) · 시나리오 · 대기열 0 · 완료 차수 1 · 판 1(들이기) |
+| **필요한 번호** | 계열과 수만 — 번호는 조정자 AI 세션이 장부로 준다. 요구(`SR`) 1(물음 2 가 (나)면 0) · 설계 항목(`DD-RM`) 2 · Phase 1(`rule_monitoring/doc_checker`) · 시나리오 · 대기열 0 · 완료 차수 1 · 판 1(들이기). **받음**(2026-11-16 · 작업 단계 시작): `SR-216` · `DD-RM-83`(D67 이행물 빈칸) · `DD-RM-84`(D68 제목의 요구) · Phase `rule_monitoring/doc_checker` 290 |
+| **결정**(2026-11-16) | 사람의 원문 — «Q-443 열기». 조정 쪽 결정 · 사람 위임(«ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «포함 · Q-441은 사람») — 물음 1 ~ 5 모두 권고대로 · 요구 신설 하나 · 판 올림(번호는 들이기 때 그 시점의 다음). 장부: 열린 가지는 이 가지 하나 · 물결 1 · 판을 올리는 묶음 · 같은 때 계획 단계의 `Q-445` 와는 감시 설계 변경이력만 함께 쓴다 |
+| **범위 더함**(2026-11-16 · 조정자 지시) | 첫 최종 평가에 대한 사람의 답 «넷 다 받음 · (가)» 를 이 묶음이 기록한다(진척 조정 기록 · 들이기 때 완료 항목) · 설계 `030` §5.5.6 `DD-SK-07` 의 «미정»(답을 어느 문서에 남기나)을 그 답대로 규범으로 바꾼다 — 그 층은 `Q-444` 에서 사람이 승인한 층이라 위임으로 승인하지 않고 조정자가 사람에게 «Q-443 DD-SK-07 미정 풀기 승인» 으로 올린다(걸음 2 · 따로 보고) · 닫힌 진척(`delegated_approval_q444`)은 고치지 않는다 |
 | **승인** | 사람의 원문(위임) — «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «포함 · Q-441은 사람». 사람이 따로 말하지 않아 이 묶음의 사슬 층은 위임 아래 조정자 AI 세션이 승인한다 — 맡긴 범위의 승인이면 조정자가 승인 메시지에 «최종 평가 목록에 올릴 자리» 를 적고, 진척의 «최종 평가 목록» 절에 한 행씩 적는다(설계 `DD-SK-07` · `Q-444`) |
 | **자리 판정**(`doc-place` · 2026-11-16) | `Works/<issue>/` — 병렬 묶음의 계획 단계는 [묶음병렬]<!--r397045887537--> 이 정한 자리다(체계 v8.301). 작업 단계에서 `doc_checker` Feature 에 Phase 하나를 연다 |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
@@ -138,6 +140,7 @@ status: draft
 | `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md` · `documents/SyRS/CHANGELOG.md` | 새 요구 하나(`SR-198` 곁) · 변경이력 | 1 |
 | `documents/SDD/020_SDD_rule_monitoring/100_chain.md` | 새 절 둘 — 4 절의 문장 꼴 · 설계 항목 둘 | 2 |
 | `documents/SDD/020_SDD_rule_monitoring.md` | `implements` 에 새 요구 · 요소 표의 `100_chain` 행 몫 | 2 |
+| `documents/SDD/030_SDD_skills.md` | `DD-SK-07` 의 «미정»(2026-11-16)을 규범 한 줄로 — «최종 평가에 대한 사람의 답은 다음 작업의 조정 기록과 완료 항목이 원문으로 가져야 한다 — 목록을 가진 진척은 닫힌 채 둔다» · 왜 · 어기면 · 변경이력 한 항목 | 2(따로 보고) |
 | `documents/SDD/010_SDD_deploy.md` | `implements` 에 `SR-45` | 2 |
 | `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/010_SDD_deploy/CHANGELOG.md` | 새 항목 하나씩 | 2 |
 | `documents/Traceability.md` | [Traceability §4.1]<!--r439845527745--> `OC-0004` 행에 새 요구 · [Traceability §4.2]<!--r770347958625--> 새 요구 → 감시 새 절 둘 행 · `SR-45` → 배포 `DD-TM-12` 행(2) · Tag 도구 행 열의 «이행물» 칸(3) | 2 · 3 |
@@ -181,6 +184,10 @@ status: draft
 (마감 때 채운다)
 
 ## 변경이력
+
+- **2026-11-16 (3차)** — 범위 더함 — 첫 최종 평가의 답 기록 · 설계 `030` `DD-SK-07` «미정» 풀기(조정자 지시)(Claude Opus 5.5).
+
+- **2026-11-16 (2차)** — 작업 단계 시작 — 머리글 «결정» 행 · 장부 번호(`SR-216` · `DD-RM-83` · `DD-RM-84` · Phase 290)(Claude Opus 5.5).
 
 - **2026-11-16** — 착수(계획 단계) — 규칙 · 코드를 읽고 후보 검사 둘을 이 저장소와 따르는 일곱 루트에 읽기만으로 셈 · 고칠 안 다섯 · 사슬 층 판정 · 판 올림 예측(Claude Opus 5.5).
 

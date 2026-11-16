@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-11-16
 status: closed
+tag: t210978716927
 ---
 
 # 결과 보고 — 장부 스케줄의 열린 가지 · 검사 D55 의 장부 번호(대기열 `Q-447` · `Q-449`)
@@ -9,9 +10,9 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| 무엇을 했나 | 감시 설계 250 `§25.7` · `§25.4` · 210 `§21.3` 을 고치고(조정자 승인), 장부 `schedule` 과 `검사 D55` 를 그 설계대로 고쳤다 — [Phase 288](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_288.md) |
+| 무엇을 했나 | 감시 설계 250 `§25.7` · `§25.4` · 210 `§21.3` 을 고치고(조정자 승인), 장부 `schedule` 과 `검사 D55` 를 그 설계대로 고쳤다 — [Phase 288](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_288.md)<!--r577504975695--> |
 | 결과 | 두 결함의 재현이 시험이 되어 통과한다 · 회귀 통과 · 판은 안 올린다 · 들이기 전 |
-| 계획 | [work_plan.md](work_plan.md) |
+| 계획 | [work_plan.md](work_plan.md)<!--r712726620617--> |
 
 ## 1. 계획대로 되지 않은 것
 

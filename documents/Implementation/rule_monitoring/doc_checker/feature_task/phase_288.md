@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-16
 status: closed
+tag: t577504975695
 ---
 
 ## Phase 288 — 장부 스케줄의 열린 가지 · 물결 1 · `검사 D55` 의 장부가 발급한 작은 번호 (2026-11-16)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [287](phase_287.md)<!--r496895251348--> · 경위: [`Q-447` · `Q-449` 계획서](../../../../Works/ledger_schedule_d55_q447_q449/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [287](phase_287.md)<!--r496895251348--> · 경위: [`Q-447` · `Q-449` 계획서](../../../../Works/ledger_schedule_d55_q447_q449/work_plan.md)<!--r712726620617--> |
 | **대기열** | `Q-447` · `Q-449` |
 | **이행** | 감시 설계 [DD-RM-81]<!--r429800395921-->(열린 가지 · 물결 1) · [DD-RM-79]<!--r220421373998-->(`검사 D55` 의 장부 번호) · [DD-RM-57]<!--r722696399683-->(`§21.3` 판정) |
 | **변경 대상** | `scripts/number_ledger.py` · `scripts/check_docs.py` · `tests/test_number_ledger.py` · `tests/test_check_d55.py` |
@@ -18,7 +19,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/ledger_schedule_d55_q447_q449/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/ledger_schedule_d55_q447_q449/work_task.md)<!--r653450341986--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

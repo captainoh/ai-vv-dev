@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-16
 status: closed
+tag: t712726620617
 ---
 
 # 장부 스케줄의 열린 가지 · 검사 D55 의 장부 번호 — 도구 결함 둘(대기열 `Q-447` · `Q-449`) — 계획
@@ -20,7 +21,7 @@ status: closed
 | **검사 무게** | 검사기와 장부 스크립트를 고친다 — `check_all` 전체 · 13단계 회귀가 돈다 · 새 시험 사례는 두 시험 파일에만 · 표면 검토는 사슬 문서 둘(250 · 210 — `CHANGELOG.md` 는 검토 제외) |
 | **필요한 번호** | Phase 하나(Feature `rule_monitoring/doc_checker`) — 장부 발급 `Phase-rule_monitoring.doc_checker-288`(2026-11-16 · 조정자) · 요구 · 시나리오 · 설계 항목 · 대기열 0 · 완료 차수 하나(들이기 때) — 아래 7 절 |
 | **성격** | `Works` + Feature `rule_monitoring/doc_checker` 의 Phase 하나. 자리 판정(`doc-place` 1-b · 2026-11-16): 고치는 두 도구는 «계속 산다» — 작업 문서의 자리는 그 Feature 하나다(설계 두 문서는 사슬 문서라 자리로 세지 않는다 · 시험도 그 Feature 의 Phase 가 맡아 왔다 — Phase 287). 그래도 `Works` 를 두는 까닭은 계획 단계에 Phase 번호가 아직 없어(장부 발급) 계획서와 조정 기록을 둘 Phase 파일이 없기 때문이다 — 선례 [`check_speed_w8`](../check_speed_w8/work_plan.md)<!--r613056297340--> · [`parallel_scheduling_w21`](../parallel_scheduling_w21/work_plan.md)<!--r549450785206--> 와 같은 꼴. 엄밀한 «자리 하나» 로 가를지는 물음 5 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r653450341986--> · 결과는 [walkthrough](walkthrough.md)<!--r210978716927--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261116` |
 
 ---
@@ -38,7 +39,7 @@ status: closed
 
 | 대기열 | 무엇 |
 |---|---|
-| [Q-447]<!--r975053990082--> | `number_ledger.py schedule` 이 열린 가지의 계획서를 함께 받으면 `IndexError` 로 멈춘다 |
+| [Q-447](../../Project_Task/completed_721_750/entry_2026-11-16_q447_q449_ledger_schedule_d55.md)<!--r975053990082--> | `number_ledger.py schedule` 이 열린 가지의 계획서를 함께 받으면 `IndexError` 로 멈춘다 |
 | [Q-449]<!--r702806178519--> | 병렬 묶음이 발급 차례와 다르게 들어오면 `검사 D55` 가 장부가 발급한 번호를 «되돌아갔다» 로 운다 |
 
 ## 2. 재현 — 계획 단계에서 임시 저장소로 했다(2026-11-16)
@@ -267,8 +268,8 @@ status: closed
 
 - 차례 1(`SDD`) 커밋 `f35aad83` — 조정자 승인 · 표면 검토 물음 2 · 지적 0(250 · 210).
 - 차례 2(코드 · 시험) 커밋 `1ecfcf0a` — 4.1 의 안 가 · 4.2 의 안 가 그대로 · 시험은 4.3 표 그대로(hook 시험 하나는 맞대는 값을 고쳐 세웠다).
-- 차례 3 · 4 — [Phase 288](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_288.md) · Feature 계획서 변경이력 · 작업 문서 마감.
-- 계획과 다른 것은 [walkthrough](walkthrough.md) 1 절이 갖는다.
+- 차례 3 · 4 — [Phase 288](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_288.md)<!--r577504975695--> · Feature 계획서 변경이력 · 작업 문서 마감.
+- 계획과 다른 것은 [walkthrough](walkthrough.md)<!--r210978716927--> 1 절이 갖는다.
 
 ---
 

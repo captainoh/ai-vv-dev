@@ -57,9 +57,10 @@ LEAVE_REPO = ("[표면] 이 세션은 조정자 AI 세션인데 작업 폴더가
               "저장소 밖으로 나온다 — 읽을 때는 `git -C` · 절대경로 (DD-SK-09)")
 STATE_MARK = "[표면:물었다]"       # `check_surface.STATE_MARK` 와 같아야 한다 — 시험이 잰다
 DOC_MARK = "[표면:문서끝]"         # `check_surface.DOC_MARK` 와 같아야 한다 — 여러 문서 회차의 경계
-# 🔴 도구가 명령 hook 을 끊는 초 (W18 · 2026-11-14 도구 문서 «Defaults: 600 for command») —
-#    `hooks.json` 의 이 hook 줄에 `timeout` 을 두지 않아 도구 기본값을 쓴다. 기본값이 바뀌면 여기를 함께 바꾼다.
-HOOK_LIMIT = 600
+# 🔴 도구가 명령 hook 을 끊는 초 — `hooks.json` 의 이 hook 줄 `timeout` 과 같은 값이어야 한다(시험이 맞댄다).
+#    2026-11-16 `Q-445` · [DD-RM-17]<!--r286005509756--> — 종전에는 `timeout` 을 두지 않아 도구 기본값(600)이었고,
+#    예산이 200초라 첫 물결(동시 6)까지만 들었다. 사람의 결정 «(가) 1200초» 로 예산 800초.
+HOOK_LIMIT = 1200
 HOOK_MARGIN = 10                  # 도구보다 먼저 끝내 «검토 없이 지나갔다» 를 말할 틈
 DOC_LIMIT = 390                   # 문서별 제한 기본값 — 설정 `timeout` 이 이긴다
 DOC_SLACK = 30                    # 검토자 제한 = 문서별 제한 − 이것 (검사기를 띄우고 거두는 몫)

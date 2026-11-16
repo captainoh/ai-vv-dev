@@ -117,6 +117,19 @@ class TestFanOutGates(unittest.TestCase):
         self.assertEqual((rc, calls, kept), (0, 0, len(FILES)))
         self.assertEqual(shown.count("«검토 없이» 지나갔다"), len(FILES))
 
+    def test_budget_skip_says_run_directly_before_commit(self):
+        """🔴 예산 건너뜀 줄은 «커밋 전에 직접 돌린다» 를 문서마다 함께 말한다 (2026-11-16 · [DD-RM-17]).
+
+        커밋하면 hook 이 다시 묻지 않는다 — 그 줄이 없으면 검토가 돌지 못한 편집이 커밋된다.
+        몫 소진은 그 줄을 붙이지 않는다 — 직접 돌려도 같은 몫에 걸린다.
+        """
+        _, _, _, shown = self._run(budget=-1)
+        for rel in FILES:
+            self.assertIn(f"커밋 전에 `check_surface.py --file {rel}` 로 직접 돌린다", shown)
+        with mock.patch.object(S, "quota_until", return_value=time.time() + 600):
+            _, _, _, shown = self._run()
+        self.assertNotIn("커밋 전에", shown)
+
     def test_quota_launches_nothing(self):
         with mock.patch.object(S, "quota_until", return_value=time.time() + 600):
             rc, calls, kept, shown = self._run()
@@ -200,6 +213,19 @@ class TestHookSendsOnce(unittest.TestCase):
         self.assertEqual(H.DOC_LIMIT - H.DOC_SLACK, S.REVIEW_TIMEOUT)
         self.assertEqual(H.budget_for(H.DOC_LIMIT), H.HOOK_LIMIT - H.HOOK_MARGIN - H.DOC_LIMIT)
         self.assertGreaterEqual(H.budget_for(H.DOC_LIMIT), 0)
+
+    def test_hook_limit_matches_hooks_json(self):
+        """🔴 hook 코드의 상한과 `hooks.json` 의 그 hook 줄 `timeout` 이 같다 (2026-11-16 · [DD-RM-17]).
+
+        갈리면 hook 이 도구보다 늦게 멈추려 해 남은 문서가 말없이 사라지거나, 예산이 첫 물결까지로 준다.
+        """
+        spec = json.loads((SCRIPTS.parent / "hooks" / "hooks.json").read_text(encoding="utf-8"))
+        found = [h for groups in spec["hooks"].values() for g in groups for h in g.get("hooks", [])
+                 if "surface_check_notice.py" in h.get("command", "")]
+        self.assertEqual(len(found), 1, "표면 검토 hook 줄은 하나다")
+        self.assertEqual(found[0].get("timeout"), H.HOOK_LIMIT)
+        self.assertEqual(H.HOOK_LIMIT, 1200)                    # 사람의 결정 «(가) 1200초»
+        self.assertEqual(H.budget_for(H.DOC_LIMIT), 800)
 
     def test_budget_leaves_room_for_the_last_wave(self):
         """🔴 예산 안에서 띄운 마지막 물결도 도구의 제한 전에 끝난다."""

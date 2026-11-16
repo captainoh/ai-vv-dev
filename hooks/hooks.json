@@ -144,7 +144,8 @@
           },
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/surface_check_notice.py\""
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/surface_check_notice.py\"",
+            "timeout": 1200
           }
         ]
       }

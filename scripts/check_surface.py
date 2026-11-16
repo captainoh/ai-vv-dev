@@ -996,7 +996,11 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
             why = None
         if why:
             keep_failure(a.log, rel, rel, why, 0, 0, repo_name(root) if a.log else root.name)
-            return rel, 0, f"[표면] {why} — {rel} 이 «검토 없이» 지나갔다", None
+            # 🔴 예산 건너뜀은 «커밋 전에 직접 돌린다» 를 함께 말한다 (2026-11-16 · [DD-RM-17]<!--r286005509756-->) —
+            #    상태를 찍지 않아 미커밋이면 다음 회차가 다시 묻지만, 커밋하면 다시 묻지 않는다.
+            hint = (f" — 커밋 전에 `check_surface.py --file {rel}` 로 직접 돌린다"
+                    if why.startswith("시간 예산") else "")
+            return rel, 0, f"[표면] {why} — {rel} 이 «검토 없이» 지나갔다{hint}", None
         cmd = [*base, "--file", rel]
         part = f"{a.log}.part{i:03d}" if a.log else None
         # 🔴 부모가 기록하지 않으면 자식도 안 한다 — 자식은 `--log` 가 없으면 기본 자리에 바로 쓴다(`Q-397`)

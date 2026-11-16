@@ -10,7 +10,7 @@ tag: t532335865296
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [236](phase_236.md)<!--r159516442991--> · 경위: 조율형 [`surface_budget_q445` 계획서](../../../../Works/surface_budget_q445/work_plan.md) «조율표» |
+| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [236](phase_236.md)<!--r159516442991--> · 경위: 조율형 [`surface_budget_q445` 계획서](../../../../Works/surface_budget_q445/work_plan.md)<!--r805788696882--> «조율표» |
 | **대기열** | `Q-445` |
 | **이행** | 감시 설계 [DD-RM-17]<!--r286005509756--> — 상한은 `hooks.json` 의 그 hook 줄 `timeout` 1200초와 hook 코드의 상한 상수가 같다 · 예산 건너뜀 줄은 «커밋 전에 직접 돌린다» 를 말한다 |
 | **변경 대상** | `hooks/hooks.json` · `hooks/surface_check_notice.py` · `scripts/check_surface.py` · `tests/test_surface_fanout.py` |
@@ -19,7 +19,7 @@ tag: t532335865296
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/surface_budget_q445/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/surface_budget_q445/work_task.md)<!--r109110775961--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

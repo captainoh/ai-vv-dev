@@ -10,18 +10,18 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-445` — 이 묶음이 항목 전체를 다룬다 · 들이기 단계에서 닫는다 |
-| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md`(hook `H10` 절의 시간 예산 규범 · 건너뜀 · 직접 회차) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(새 항목 한 줄) · `hooks/hooks.json`(표면 검토 hook 줄의 `timeout`) · `hooks/surface_check_notice.py`(`HOOK_LIMIT` · 건너뜀 안내 문구) · `scripts/check_surface.py`(예산 건너뜀 줄의 문구) · `tests/test_surface_fanout.py`(예산 · 상한 맞대기) · `documents/Implementation/rule_monitoring/surface_checker/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Works/surface_budget_q445/work_plan.md` · `documents/Works/surface_budget_q445/work_task.md` · `documents/Works/surface_budget_q445/walkthrough.md` |
-| **고칠 안만 — 이 묶음이 고치지 않는다** | 작업자 쪽 «보고는 턴 끝 표면 검토 «뒤»» 한 줄 — `skills/doc-work/references/worker_side.md` 는 묶음 `Q-444` 의 대상이라 고치지 않는다(아래 «관찰 가르기» 절) · Phase 파일은 번호를 받은 뒤 «변경 대상» 에 경로를 더한다 |
+| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md`(hook `H10` 절의 시간 예산 규범 · 건너뜀 · 직접 회차) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(새 항목 한 줄) · `hooks/hooks.json`(표면 검토 hook 줄의 `timeout`) · `hooks/surface_check_notice.py`(`HOOK_LIMIT` · 건너뜀 안내 문구) · `scripts/check_surface.py`(예산 건너뜀 줄의 문구) · `tests/test_surface_fanout.py`(예산 · 상한 맞대기) · `documents/Implementation/rule_monitoring/surface_checker/feature_plan.md`(변경이력 한 줄 — Phase 를 닫을 때) · `documents/Implementation/rule_monitoring/surface_checker/feature_task/phase_237.md`(새 Phase) · `documents/Works/surface_budget_q445/work_plan.md` · `documents/Works/surface_budget_q445/work_task.md` · `documents/Works/surface_budget_q445/walkthrough.md` |
+| **고칠 안만 — 이 묶음이 고치지 않는다** | 작업자 쪽 «보고는 턴 끝 표면 검토 «뒤»» 한 줄 — `skills/doc-work/references/worker_side.md` 는 묶음 `Q-444` 의 대상이라 고치지 않는다(아래 «관찰 가르기» 절) — 결정 3 으로 들이기 때 새 대기열 칸이 된다 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(대기열 `Q-445` 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선(늘면) · `install/sync_all.ps1` 배포(hook 을 고친다) |
 | **제공 · 필요** | 제공 — 없음 · 필요 — 없음 |
 | **사슬 항목** | `DD-RM-17`(감시 설계 · 시간 예산 규범을 고친다) — 요구 · 시나리오는 고치지 않는다(건너뜀을 남기라는 요구는 지금 그대로 충족된다 · 아래 «영향 범위» 절) |
 | **사슬 층 · 멈출 자리** | `SDD` 한 층(감시 설계 `031`) → 멈춤 «Q-445 설계» → 코드 · 시험 → 멈춤 «Q-445 코드» → 들이기 전 보고(아래 «차례와 멈춤» 절) |
 | **판 올림 예측** | 안 올림 — 검사가 새로 울 일이 없고, 바뀌는 것은 hook 의 시간 상한과 안내 문구뿐이라 따르는 저장소의 문서 · 표기가 규격 밖이 되지 않는다(아래 «판» 절 · 물음 1 (나)를 고르면 다시 판정) |
 | **검사 무게** | 중간 — 검사기(hook · 표면 검사기)를 고친다 · `check_all` 13단계 회귀 · 사슬 문서 한 파일이라 표면 검토 한 회차 |
-| **필요한 번호** | Phase 하나 — Feature `rule_monitoring/surface_checker` · 대기열 · 요구 · 시나리오 · 설계 항목 0(`DD-RM-17` 은 있는 항목을 고친다) · 완료 차수 1 은 들이기 단계(장부 계열이 아니다) |
+| **필요한 번호** | Phase 하나 — 장부 발급(2026-11-16 · 조정자 AI 세션) `Phase-rule_monitoring.surface_checker-237` · 대기열 하나 — 결정 3 의 새 칸 · «들이기 단계 시작» 때 장부로 받는다 · 대기열 · 요구 · 시나리오 · 설계 항목 0(`DD-RM-17` 은 있는 항목을 고친다) · 완료 차수 1 은 들이기 단계(장부 계열이 아니다) |
 | **승인** | 사슬 층(설계)과 코드 멈춤은 조정자 AI 세션이 내용 검토 뒤 승인한다 — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «포함 · Q-441은 사람»(이 묶음은 사람이 따로 말하지 않았다). 승인 메시지가 «최종 평가 목록에 올릴 자리» 를 적으면 진척 «최종 평가 목록» 절에 한 행씩 둔다(설계 `DD-SK-07`) |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더(체계 묶음병렬 «계획서 · 진척의 자리») · 작업 단계에서 Feature `surface_checker` 에 Phase 하나 |
-| **결정** | 조정자 · 사람의 답을 기다린다 — 아래 «정할 것» 절 |
+| **결정** | 사람 «(가) 1200초»(2026-11-16 · 물음 1 — 조정자 읽기 «Q-445 물음 — 1 (가)») · 조정 쪽 결정 · 사람 위임: 물음 2 권고(지금 동작을 규범으로 · 건너뜀 줄에 «커밋 전에 직접 돌린다») · 물음 3 «보고는 표면 검토 뒤» 는 이 묶음이 고치지 않고 들이기 때 새 대기열 칸 · 물음 4 물음 1 은 사람에게 물었다 |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성** | 2026-11-16 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261116-3` · 떼어 낸 작업 폴더 · 바탕 `774bc52a`) |
 
@@ -128,7 +128,7 @@ status: draft
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| (번호 — 장부) | 설계 `DD-RM-17` 예산 규범 · hook 상한 · 안내 문구 · 시험 | `Implementation/rule_monitoring/surface_checker` |
+| 237 | 설계 `DD-RM-17` 예산 규범 · hook 상한 · 안내 문구 · 시험 | `Implementation/rule_monitoring/surface_checker` |
 | — | 계획 · 물음 · 판 · 조정 기록 | 여기(이 폴더) |
 
 ## 9. 조정자가 정할 것 · 사람에게 물을 것
@@ -155,6 +155,8 @@ status: draft
 설계 · 코드 커밋을 되돌린다(`git revert`). `hooks.json` 의 `timeout` 을 걷으면 도구 기본값(600초)으로 돌아간다.
 
 ## 변경이력
+
+- **2026-11-16 (2차)** — 작업 단계 — 사람의 답 «(가) 1200초» 와 조정 쪽 결정 셋을 «결정» 행에 · 장부의 Phase 237 · 새 대기열 칸 하나를 «필요한 번호» · «변경 대상» · 조율표에. Claude (Opus 5.5).
 
 - **2026-11-16** — 처음 썼다 — 계획 단계. Claude (Opus 5.5).
 

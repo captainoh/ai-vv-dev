@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-16
 status: closed
+tag: t423424333929
 ---
 
 ## Phase 257 ✅ — 들이기 차례 `Q-446` — `doc-coordinate` 가 설계의 들이기 차례 규범을 가리킨다 (2026-11-16)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [256](phase_256.md)<!--r748089936445--> · 경위: 조율형 [`merge_order_q446` 계획서](../../../../Works/merge_order_q446/work_plan.md) «조율표» 의 걸음 2 |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [256](phase_256.md)<!--r748089936445--> · 경위: 조율형 [`merge_order_q446` 계획서](../../../../Works/merge_order_q446/work_plan.md)<!--r786736357585--> «조율표» 의 걸음 2 |
 | **대기열** | `Q-446` |
 | **요구** | [SR-208]<!--r747468997534--> (들이기 단계는 한 번에 하나) · [SR-212]<!--r254033739609--> (들이기 순서를 사람에게 보인다) — 이행하는 설계 항목은 [DD-SK-05]<!--r682768128807--> |
 | **변경 대상** | `skills/doc-coordinate/SKILL.md` |
@@ -18,7 +19,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/merge_order_q446/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/merge_order_q446/work_task.md)<!--r801880162767--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

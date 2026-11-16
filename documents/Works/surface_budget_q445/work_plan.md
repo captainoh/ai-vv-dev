@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-16
-status: draft
+status: closed
 ---
 
 # 표면 검토 시간 예산 `Q-445` — 계획
@@ -154,7 +154,16 @@ status: draft
 
 설계 · 코드 커밋을 되돌린다(`git revert`). `hooks.json` 의 `timeout` 을 걷으면 도구 기본값(600초)으로 돌아간다.
 
+## 11. 결과
+
+멈춤 1 «Q-445 설계» `b6aef1ca` · 멈춤 2 «Q-445 코드» `01e39be3` — 둘 다 위임 아래 조정자 AI 세션 승인 · 상한 값은 사람의 «(가) 1200초».
+Phase [surface_checker 237](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_237.md) 을 닫았다.
+계획과 달라진 것은 [walkthrough](walkthrough.md) 가 갖는다 — hook 변환기 둘이 새 `timeout` 을 옮기지 않는 것은 계획 밖이라 고치지 않았다.
+남은 것은 들이기 단계 몫이다 — 머리글 «들이기 단계에서 고칠 공유 파일» 행 · 결정 3 의 새 대기열 칸.
+
 ## 변경이력
+
+- **2026-11-16 (3차)** — 작업 문서 마감 — «결과» 절 · `status: closed`. Claude (Opus 5.5).
 
 - **2026-11-16 (2차)** — 작업 단계 — 사람의 답 «(가) 1200초» 와 조정 쪽 결정 셋을 «결정» 행에 · 장부의 Phase 237 · 새 대기열 칸 하나를 «필요한 번호» · «변경 대상» · 조율표에. Claude (Opus 5.5).
 

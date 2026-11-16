@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-16
-status: draft
+status: closed
 ---
 
-## Phase 237 — 표면 검토 hook 의 시간 상한 1200초 · 예산 건너뜀 안내 (2026-11-16)
+## Phase 237 ✅ — 표면 검토 hook 의 시간 상한 1200초 · 예산 건너뜀 안내 (2026-11-16)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -13,7 +13,7 @@ status: draft
 | **대기열** | `Q-445` |
 | **이행** | 감시 설계 [DD-RM-17]<!--r286005509756--> — 상한은 `hooks.json` 의 그 hook 줄 `timeout` 1200초와 hook 코드의 상한 상수가 같다 · 예산 건너뜀 줄은 «커밋 전에 직접 돌린다» 를 말한다 |
 | **변경 대상** | `hooks/hooks.json` · `hooks/surface_check_notice.py` · `scripts/check_surface.py` · `tests/test_surface_fanout.py` |
-| **상태** | 멈춤 «Q-445 코드» — 조정자 AI 세션 승인 대기 · 미커밋 |
+| **상태** | 닫았다(2026-11-16) — 멈춤 2 «Q-445 코드» 조정자 승인(위임) · `01e39be3` · 배포(`sync_all`)는 들이기 단계 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261116-3` |
 
 ### 조정 기록

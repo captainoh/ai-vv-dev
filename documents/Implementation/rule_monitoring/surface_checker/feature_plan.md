@@ -50,7 +50,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-16 (`Q-445`)** — [Phase 237](feature_task/phase_237.md) 을 열었다 — 표면 검토 hook 의 시간 상한을 `hooks.json` 에 1200초로 밝히고 hook 상수를 맞췄다(예산 800초) · 예산 건너뜀 줄이 «커밋 전에 직접 돌린다» 를 말한다. 경위: 조율형 `surface_budget_q445`.
+- **2026-11-16 (`Q-445`)** — [Phase 237](feature_task/phase_237.md) 을 열고 닫았다 — 표면 검토 hook 의 시간 상한을 `hooks.json` 에 1200초로 밝히고 hook 상수를 맞췄다(예산 800초) · 예산 건너뜀 줄이 «커밋 전에 직접 돌린다» 를 말한다. 경위: 조율형 `surface_budget_q445`.
 
 - **2026-11-15** — `implements` 에 [DD-RM-72]<!--r405974970011--> 를 이었다 — [Phase 231](feature_task/phase_231.md)<!--r907822755941--> 이 이행했는데 빠져 있어 `검사 D25` 에 남았다(`Q-440` · 짝 `hooks` · `answer_checker` 계획서도 같이)(Claude Opus 5.5).
 

@@ -1,0 +1,9 @@
+{
+  "alias": "Q-451",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261116-3",
+  "issued_at": "2026-11-16T16:04:25",
+  "by": "local_962979b1-fb34-4403-b1dc-3283cc5058b9",
+  "purpose": "doc-sdd head-table 'lower' rule: how a Unit folder link reads (010 and 030)"
+}

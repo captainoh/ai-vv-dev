@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-11-16
+updated: 2026-11-17
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -571,6 +571,7 @@ tag: t489237488650
 | `staleness_dedup` | [신선도 검사기 공유 전환](staleness_dedup/walkthrough.md)<!--r628951341828--> | 2026-08-03 |
 | `status_impl_retire` | [`status_impl` 회수](status_impl_retire/walkthrough.md)<!--r970917516123--> | 2026-08-28 |
 | `stop_repo_regressions` | [저장소 단위 검사를 Stop 에서도 보게 했다](stop_repo_regressions/walkthrough.md)<!--r506748511373--> | 2026-08-22 |
+| `stop_report_after_surface_q455` | [멈춤 보고는 표면 검토 «뒤» `Q-455`](stop_report_after_surface_q455/walkthrough.md)<!--r129779941883--> | 2026-11-17 |
 | `subtree_anchor_conflict` | [합류에서 갈린 «절 닻» — 경위](subtree_anchor_conflict/walkthrough.md)<!--r999895436484--> | 2026-09-05 |
 | `subtree_split_fallback` | [계획대로 되지 않은 것 — `subtree split` 대체 경로](subtree_split_fallback/walkthrough.md)<!--r611514891188--> | 2026-09-17 |
 | `subtree_split_skip` | [subtree 를 둘 이상 품은 저장소에서 split 을 부르지 않는다](subtree_split_skip/walkthrough.md)<!--r757766502670--> | 2026-10-30 |

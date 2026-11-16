@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-07
+updated: 2026-11-16
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
@@ -69,6 +69,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-16** — [Phase 201](feature_task/phase_201.md) 을 열었다 — `Q-450`: 체계 묶음병렬 표에 «계획서 · 진척(조정 기록)의 자리» 한 행 · 조율형과 용어집은 가리킴. 경위: 조율형 `rule_touchup_q450_q451`.
 
 - **2026-11-15** — [Phase 200](feature_task/phase_200.md)<!--r962075044239--> 을 열고 닫았다 — 규정 회차 `Q-441`: 묶음 병렬 처리의 다섯 자리 · 위임 아래 쓴 설계의 지위 · 꼴 고침의 범위 · 규정 의견 갈래 · 판 `v8.300` · 이행 없음 · 설계 항목을 이행하지 않는다 — `implements` 그대로(Claude Opus 5.5).
 

@@ -149,7 +149,7 @@ skill `doc-sdd` 의 «규범 확인 회차»(`references/normative_round.md`)는
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | 201 | `Q-450` 체계 두 자리 · 용어집 — 멈춤 «Q-450 체계 고침» | [doc_rules Phase 201](../../Implementation/documentation_system/doc_rules/feature_task/phase_201.md) |
-| 258 | `Q-450` `doc-place` 한 줄 · `Q-451` `doc-sdd` «하위» 행 — 멈춤 «Q-450·Q-451 skill 고침» | `Implementation/skills/doc_procedure/feature_task/phase_258.md`(멈춤 2 에서 만든다) |
+| 258 | `Q-450` `doc-place` 한 줄 · `Q-451` `doc-sdd` «하위» 행 — 멈춤 «Q-450·Q-451 skill 고침» | [doc_procedure Phase 258](../../Implementation/skills/doc_procedure/feature_task/phase_258.md) |
 | — | 계획 · 물음 · 판 · 조정 기록 | 여기(이 폴더) |
 
 번호를 받으면 «자리» 칸을 Phase 파일 링크로 바꾸고 각 Phase 에 «경위: 조율형» 을 되건다([체계 §4.8.8]<!--r135776853986--> (2)).

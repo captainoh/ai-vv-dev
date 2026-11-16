@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-14
+updated: 2026-11-16
 status: reviewed
 tag: t888072314972
 source:
@@ -478,8 +478,9 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 | 심기 | `--plant-anchors` | 닻이 없는 문서에 |
 | 전환 | `--convert-links` | 열쇠 없는 링크에 |
 | 접기 | `--fuse-anchors` | 한 줄에 표시가 같은 닻이 여럿일 때 |
-| 물음 | `--check` | 어긋남을 재기만 한다 |
+| 물음 | `--check` | 어긋남을 재기만 한다 · `--sync-refs --check` 는 참조마다 «파일:줄 — 지금 → 맞출» 을 찍는다 |
 | 맞추기 | `--sync-refs`(옛 이름 `--sync-skills`) | 별명·경로를 고친다 · 사전의 사람 칸(꼬리)을 참조에 민다 |
+| 참조만 맞추기 | `--sync-refs --refs-only` | 병렬 묶음의 작업 단계 — 사전(공유 파일)은 쓰지 않는다 |
 | 조회 | `--context r<번호>` | 그 절에 무엇이 적혔나 — 본문과 이웃까지 한 번에(`--lines` · `--neighbors` 로 상한) |
 | 조회(자리만) | `--resolve r<번호>` | 이 번호가 어느 파일·절인가 |
 | 조회(대기열) | `--next-queue` | 새 대기열 항목의 번호 — 발급 최대를 «닻» 으로 센다 |
@@ -541,6 +542,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-11-16** — `gen_tags` 갈래 표에 «참조만 맞추기»(`--sync-refs --refs-only`) 행 · «물음» 행에 `--sync-refs --check` 의 줄 출력. 경위: [`Q-452` · `Q-453` 계획서](../Works/tool_parser_fixes_q452_q453/work_plan.md)<!--r347225696975-->(Claude Opus 5.5).
 
 - **2026-11-14** — 검사 묶음 차례에 20) `number_ledger check`(병렬 가지만) · `OC-0041` 칸에 `number_ledger.py`. 경위: [W20 계획서](../Works/number_ledger_w20/work_plan.md)<!--r273612796532-->
 

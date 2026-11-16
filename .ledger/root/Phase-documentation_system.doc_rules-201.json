@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-documentation_system.doc_rules-201",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261116-3",
+  "issued_at": "2026-11-16T16:30:03",
+  "by": "local_962979b1-fb34-4403-b1dc-3283cc5058b9",
+  "purpose": "Q-450 plan place for parallel bundles in system 042"
+}

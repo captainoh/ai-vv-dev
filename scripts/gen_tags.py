@@ -1144,6 +1144,47 @@ def keep_edit(pos: int, alias_spans: list, link_spans: list) -> bool:
     return not any(a <= pos < b for a, b in link_spans)   # (2) 남의 링크 «안» 이면 버린다
 
 
+REF_TOKEN = re.compile(r"\[[^\]\n]*\](?:\([^)\n]*\))?<!--r\d{12,}-->")
+DIFF_SHOW = 5        # 물음이 파일마다 찍는 줄 수 — 나머지는 수만(DD-TT-04)
+
+
+def ref_changes(raw: str, edits: list) -> list[tuple[str, str]]:
+    """한 줄의 편집을 «참조 토막» 단위의 (지금 표기, 맞출 표기)로 — 물음 출력용(Q-453).
+
+    편집은 별명 · 경로 «구간» 이라 그대로 찍으면 어느 참조인지 안 보인다 — 감싼 참조 토막을 찾아 앞뒤를 낸다.
+    감싼 토막이 없는 편집은 구간 그대로 낸다.
+    """
+    out, used = [], set()
+    for tok in REF_TOKEN.finditer(raw):
+        inner = [e for e in edits if tok.start() <= e[0] and e[1] <= tok.end()]
+        if not inner:
+            continue
+        new = tok.group(0)
+        for a2, b2, rep in sorted(inner, key=lambda e: e[0], reverse=True):
+            new = new[:a2 - tok.start()] + rep + new[b2 - tok.start():]
+        out.append((tok.group(0), new))
+        used.update(id(e) for e in inner)
+    out += [(raw[a2:b2], rep) for e in edits if id(e) not in used for a2, b2, rep in [e]]
+    return out
+
+
+def parallel_branch(root: Path) -> str:
+    """장부에 등록된 병렬 가지면 그 이름 — 아니면 빈 글자([SDD_tag_tool §4]<!--r525482671308--> · Q-453).
+
+    🔴 읽기만 한다 — 장부 함수를 못 부르거나 장부가 없으면 빈 글자다(세션 시작 hook 의 장부 알림과 같은 꼴).
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import number_ledger as L  # noqa: PLC0415
+        orig = L.original_root(root)
+        if orig is None or not (orig / L.LEDGER).is_dir():
+            return ""
+        b = L.current_branch(root)
+        return b if b and (L.pend(orig) / L.BRANCHES / f"{L.safe_branch(b)}.json").is_file() else ""
+    except Exception:                                # noqa: BLE001 — 알림이 도구를 막지 않는다
+        return ""
+
+
 def apply_order(edits: list) -> list:
     """한 줄의 편집을 «적용 차례» 로 — 시작 자리 순 · 겹치면 바깥만 ([SDD_tag_tool §7.7]<!--r232566107945--> (3)).
 
@@ -1179,8 +1220,12 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               by_alias: dict | None = None,   # 번호 → 별명 (제안·부착에 쓴다)
               infer: bool = False,
               cands: list | None = None,
-              by_self: dict | None = None) -> tuple[list[str], list[str]]:
+              by_self: dict | None = None,
+              diffs: list | None = None) -> tuple[list[str], list[str]]:
     """`SYNC_DIRS` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
+
+    `diffs` 를 넘기면 참조마다 (파일, 줄, 지금 표기, 맞출 표기)를 모은다 — 물음이 «어디를 어떻게» 를 찍는다
+    ([SDD_tag_tool §4]<!--r525482671308--> · Q-453). 반환형은 그대로라 부르는 곳이 안 깨진다.
 
     🔴 열쇠는 «숨은 번호» 다 — 절 번호와 이름이 둘 다 파생값이라
        절이 이사하면 `§1.2` → `§1.5` 까지 따라 바뀐다.
@@ -1366,6 +1411,8 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               if edits:
                   lines[i] = line
                   hit = True
+                  if diffs is not None:
+                      diffs.extend((rel, i + 1, old, new) for old, new in ref_changes(raw_line, edits))
           if not hit:
               continue
           if not dry:
@@ -1773,6 +1820,8 @@ def main() -> int:
     ap.add_argument("--sync-refs", "--sync-skills", action="store_true",
                     dest="sync_refs",
                     help="documents/·skills/·profiles/·directives/ 의 절 참조를 사전에 맞춘다")
+    ap.add_argument("--refs-only", action="store_true", dest="refs_only",
+                    help="`--sync-refs` 로 참조만 맞추고 Tag 사전은 쓰지 않는다 — 병렬 묶음의 작업 단계(DD-TT-04)")
     ap.add_argument("--rename", action="store_true",
                     help="회수됨 — `--sync-refs` 로 흡수됐다. 알리고 `--sync-refs` 로 돈다")
     # 🔴 «추론» 은 기본에서 뺀다(`DD-TT-04`) — 조회는 열쇠로 대상이 확정되지만
@@ -1812,6 +1861,8 @@ def main() -> int:
     if a.rename:
         print("[gen_tags] 알림: `--rename` 은 `--sync-refs` 로 흡수됐다 — `--sync-refs` 로 돈다",
               file=sys.stderr)
+        a.sync_refs = True
+    if a.refs_only:                                  # 🔴 참조만 맞추는 것이라 `--sync-refs` 를 함께 뜻한다
         a.sync_refs = True
     root = Path(a.root).resolve()
     # 🔴 루트가 여럿일 수 있다 ([SR-53] · 2026-08-26) — subtree 로 흡수한 module 이
@@ -2035,13 +2086,15 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         if _spec or _sib:
             print(f"[gen_tags] 알림: 갱신 재료 — 규격 저장소 {len(_spec)}개 · "
                   f"형제 루트 {len(_sib)}개 (캐시는 쓰지 않는다)", file=sys.stderr)
+        diffs: list = []
         moved, dead = sync_refs(root, by_sec, by_num,
                                 dry=a.check or a.suggest,
                                 by_file=by_file,
                                 by_attach=by_attach,
                                 by_alias={**_spec, **_sib, **alias_index(anchors)},
                                 infer=a.auto_key, cands=cands,
-                                by_self=self_alias_index(root, anchors))
+                                by_self=self_alias_index(root, anchors),
+                                diffs=diffs)
         if a.suggest:
             # 🔴 기계가 읽을 수 있는 형식이다 — AI 가 골라 되돌릴 수 있어야 한다(`DD-DS-11`).
             for rel, ln, before, after in cands:
@@ -2081,6 +2134,13 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
                 # 🔴 낱말이 판정보다 «좁으면» 사람이 범위를 잘못 읽는다 (v8.147).
                 #    2026-08-26 에 두 세션이 각각 한 번씩 «절 이름만 본다» 로 오독했다.
                 print(f"[gen_tags] 표기가 사전과 다르다 (절 이름 · 경로): {rel}")
+                # 🔴 «어디를 어떻게» 를 찍는다 — 파일마다 앞 다섯과 나머지 수([SDD_tag_tool §4]<!--r525482671308--> · Q-453).
+                #    파일 이름만이면 다시 열어 찾아야 하고, 한 파일에 둘이면 하나만 보고 끝내기 쉽다.
+                mine = [d for d in diffs if d[0] == rel]
+                for _, ln, old, new in mine[:DIFF_SHOW]:
+                    print(f"  {rel}:{ln} — {old} → {new}")
+                if len(mine) > DIFF_SHOW:
+                    print(f"  … 나머지 {len(mine) - DIFF_SHOW}")
             print("  --sync-refs 로 맞출 것")
             return 1
         if moved:
@@ -2090,6 +2150,13 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
             return 1
         if a.sync_refs and not moved:
             print("[gen_tags] 절 이름이 이미 맞다")
+        # 🔴 참조만 맞추고 사전은 쓰지 않는다([SDD_tag_tool §4]<!--r525482671308--> · Q-453) — 사전은 공유 파일이라
+        #    병렬 묶음의 작업 단계가 쓰지 않는다(DD-SK-05). 들이기 단계도 같은 가지라 도구가 단계를 못 가른다.
+        # 🔴 `getattr` 다 — `run_root` 를 바로 부르는 쪽(시험 · 다른 도구)은 인자 묶음을 손으로 만든다.
+        #    새 인자가 없으면 «꺼짐» 으로 읽어야 그쪽이 안 깨진다(2026-11-16 회귀 10건에서 찾음).
+        if getattr(a, "refs_only", False):
+            print("[gen_tags] 사전은 쓰지 않았다(--refs-only) — 들이기 단계에서 맨 실행이 다시 짓는다")
+            return 0
 
     dicts = find_dicts(base)
     # 🔴 Tag 를 아직 안 쓰는 저장소에 사전을 «만들어 주지» 않는다.
@@ -2134,6 +2201,11 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     if wrote:
         for rel in wrote:
             print(f"[gen_tags] 사전 갱신: {rel}")
+        # 🔴 알리기만 한다 — 들이기 단계에서는 이 쓰기가 맞다(DD-TT-04 · Q-453).
+        par = parallel_branch(root) if a.sync_refs else ""
+        if par:
+            print(f"[gen_tags] 알림: 병렬 가지 {par} 다 — 작업 단계면 `--sync-refs --refs-only` 로 돌린다 "
+                  "(사전은 공유 파일 · 들이기 단계에서 다시 짓는다)", file=sys.stderr)
         print(f"  닻 {len(anchors)} · ID {len(ids)} · 참조 {len(refs)} · 사전 {len(dicts)}")
     else:
         print(f"[gen_tags] 이미 최신 (닻 {len(anchors)} · ID {len(ids)} · 참조 {len(refs)} · 사전 {len(dicts)})")

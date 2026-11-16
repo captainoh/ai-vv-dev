@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -190,3 +191,87 @@ def test_html_is_not_read(tmp_path):
 
 def test_other_axis_is_silent(tmp_path):
     assert _run(tmp_path, "# 체계 §4.3.1\n", docs="skills") == []
+
+
+# ── 꼬리 붙은 번호(`§4.3-A`) — 한 토큰으로 읽되 절 번호로 받지 않는다 (Q-346 · 감시 설계 DD-RM-49 · DD-RM-52) ──
+#    🔴 대조군을 함께 둔다 — 꼬리를 버리고 `§4.3` 의 숨은번호를 권하던 옛 판독이 돌아오지 않는지 본다.
+
+TAIL_SPEC = LF.join((
+    "# 체계", "",
+    "## 4.3 SSOT <!--t111111111111-->", "",
+    "### 4.3-A 꼬리 절 [꼬리절]<!--t333333333333-->", "",
+    "### 4.3-B 닻 없는 꼬리 절", "",
+    "#### 4.3.1 Tag <!--t222222222222-->", "",
+))
+
+
+def _run_tail(tmp: Path, src: str, sub: str = "scripts") -> list:
+    sysdir = tmp / "documents" / "documentation_system"
+    sysdir.mkdir(parents=True, exist_ok=True)
+    (sysdir / "04b_reference.md").write_bytes(TAIL_SPEC.encode("utf-8"))
+    (sysdir / "README.md").write_bytes(ENTRY.encode("utf-8"))
+    d = tmp / sub
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "tool.py").write_bytes(src.replace("\n", LF).encode("utf-8"))
+    for fn in (C._ref_targets, C._section_index, C._name_index, C._anchor_files,
+               C._tail_heads, C._heading_anchors, C._anchor_heads):
+        fn.cache_clear()
+    return [f for f in C.check_source_section_keys(tmp) + C.check_source_refs(tmp)
+            if f.code in ("D52", "R3")]
+
+
+def test_tail_ref_shows_the_tail_heading_key(tmp_path):
+    """꼬리 제목의 이름표 닻을 권한다 — `§4.3` 의 닻(111…)을 권하지 않는다."""
+    f = _run_tail(tmp_path, "# 체계 §4.3-A 를 따른다\n")
+    assert [x.code for x in f] == ["D52"]
+    assert "§4.3-A" in f[0].message and "<!--r333333333333-->" in f[0].message
+    assert "111111111111" not in f[0].message
+
+
+def test_tail_heading_without_anchor_asks_for_name_tag(tmp_path):
+    """꼬리 제목에 닻이 없으면 이름표 닻을 심고 토큰 뒤에 붙이라 한다."""
+    f = _run_tail(tmp_path, "# 체계 §4.3-B 를 따른다\n")
+    assert [x.code for x in f] == ["D52"]
+    assert "꼬리 붙은 번호" in f[0].message and "<!--r" not in f[0].message
+
+
+def test_key_after_whole_token_is_quiet(tmp_path):
+    """숨은번호를 토큰 «전체 뒤» 에 붙이면 열쇠 붙은 참조다 — `D52` · `R3` 둘 다 조용하다."""
+    assert _run_tail(tmp_path, "# 체계 §4.3-A<!--r333333333333--> 를 따른다\n") == []
+
+
+def test_alias_bracket_form_is_quiet(tmp_path):
+    """별명 대괄호 꼴도 열쇠 붙은 참조다."""
+    assert _run_tail(tmp_path, "# [체계 §4.3-A]<!--r333333333333--> 를 따른다\n") == []
+
+
+def test_missing_tail_heading_is_dead(tmp_path):
+    """그 꼬리 제목이 없으면 `R3` 가 «없는 절» 로 운다 — 종전에는 `§4.3` 이 살아 있어 지나갔다."""
+    f = _run_tail(tmp_path, "# 체계 §4.3-Z 를 따른다\n")
+    assert [x.code for x in f] == ["R3"]
+    assert "§4.3-Z" in f[0].message
+
+
+def test_plain_number_still_reads_as_before(tmp_path):
+    """대조군 — 꼬리 없는 번호는 종전대로 그 절의 닻을 권한다."""
+    f = _run_tail(tmp_path, "# 체계 §4.3.1 을 따른다\n")
+    assert [x.code for x in f] == ["D52"]
+    assert "<!--r222222222222-->" in f[0].message
+
+
+def test_letter_glued_number_reads_as_before():
+    """대조군 — 줄표 없이 글자가 붙은 번호(`§4.3a` · `§12b`)는 옛 판독과 같다.
+
+    미리보기를 번호 뒤에 두었을 때 `§4.3a` 가 `§4` 로 물러나고 `§12b` 는 안 읽혔다(2026-11-17 검토).
+    """
+    old = re.compile(r"§(\d+(?:\.\d+)*)")
+    for s in ("§4.3a 를", "§12b 참고", "§4.3. 끝", "§3-5 범위", "§4.3-A 꼬리"):
+        got = [m.group(1) for m in C.PLAIN_SEC.finditer(s)]
+        assert got == old.findall(s), s
+    assert ["".join(m.groups()) for m in C.PLAIN_SEC.finditer("§4.3-A의")] == ["4.3-A"]
+
+
+def test_number_range_is_not_a_tail(tmp_path):
+    """대조군 — `§4.3-5` 는 범위로도 읽혀 꼬리로 받지 않는다(숫자 꼬리)."""
+    f = _run_tail(tmp_path, "# 체계 §4.3-5 를 따른다\n")
+    assert all("§4.3-5" not in x.message for x in f)

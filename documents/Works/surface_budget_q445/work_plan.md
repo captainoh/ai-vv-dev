@@ -23,7 +23,7 @@ tag: t805788696882
 | **승인** | 사슬 층(설계)과 코드 멈춤은 조정자 AI 세션이 내용 검토 뒤 승인한다 — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «포함 · Q-441은 사람»(이 묶음은 사람이 따로 말하지 않았다). 승인 메시지가 «최종 평가 목록에 올릴 자리» 를 적으면 진척 «최종 평가 목록» 절에 한 행씩 둔다(설계 `DD-SK-07`) |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더(체계 묶음병렬 «계획서 · 진척의 자리») · 작업 단계에서 Feature `surface_checker` 에 Phase 하나 |
 | **결정** | 사람 «(가) 1200초»(2026-11-16 · 물음 1 — 조정자 읽기 «Q-445 물음 — 1 (가)») · 조정 쪽 결정 · 사람 위임: 물음 2 권고(지금 동작을 규범으로 · 건너뜀 줄에 «커밋 전에 직접 돌린다») · 물음 3 «보고는 표면 검토 뒤» 는 이 묶음이 고치지 않고 들이기 때 새 대기열 칸 · 물음 4 물음 1 은 사람에게 물었다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r109110775961--> · 결과는 [walkthrough](walkthrough.md)<!--r538644127304--> |
 | **작성** | 2026-11-16 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261116-3` · 떼어 낸 작업 폴더 · 바탕 `774bc52a`) |
 
 ---
@@ -158,8 +158,8 @@ tag: t805788696882
 ## 11. 결과
 
 멈춤 1 «Q-445 설계» `b6aef1ca` · 멈춤 2 «Q-445 코드» `01e39be3` — 둘 다 위임 아래 조정자 AI 세션 승인 · 상한 값은 사람의 «(가) 1200초».
-Phase [surface_checker 237](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_237.md) 을 닫았다.
-계획과 달라진 것은 [walkthrough](walkthrough.md) 가 갖는다 — hook 변환기 둘이 새 `timeout` 을 옮기지 않는 것은 계획 밖이라 고치지 않았다.
+Phase [surface_checker 237](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_237.md)<!--r532335865296--> 을 닫았다.
+계획과 달라진 것은 [walkthrough](walkthrough.md)<!--r538644127304--> 가 갖는다 — hook 변환기 둘이 새 `timeout` 을 옮기지 않는 것은 계획 밖이라 고치지 않았다.
 들이기 단계에서 대기열 `Q-445` 를 [완료 732차](../../Project_Task/completed_721_750/entry_2026-11-16_q445_surface_budget.md)<!--r272052081231--> 로 닫고 새 칸 `Q-454`(변환기의 `timeout`) · `Q-455`(보고는 표면 검토 뒤)를 열었다 · 판은 그대로다.
 
 ## 변경이력

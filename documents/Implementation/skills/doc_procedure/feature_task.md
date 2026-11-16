@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-16
+updated: 2026-11-17
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -144,6 +144,7 @@ tag: t662879854391
 | 257 | [Phase 257 ✅ — 들이기 차례 `Q-446` — `doc-coordinate` 가 설계의 들이기 차례 규범을 가리킨다 (2026-11-16)](feature_task/phase_257.md)<!--r423424333929--> | 🟢 |
 | 258 | [Phase 258 ✅ — 병렬 묶음 계획서의 자리 · 설계 «하위» 행의 Unit 폴더 링크 `Q-450` · `Q-451` (2026-11-16)](feature_task/phase_258.md)<!--r113204312948--> | 🟢 |
 | 259 | [Phase 259 ✅ — 위임 아래 사슬 층 승인 `Q-444` — `doc-coordinate` · `doc-work` 가 맡긴 범위의 멈춤과 최종 평가 목록을 갖는다 (2026-11-16)](feature_task/phase_259.md)<!--r776491907158--> | 🟢 |
+| 260 | [Phase 260 ✅ — 멈춤 보고는 표면 검토 «뒤» `Q-455` — `doc-work` · `doc-coordinate` 가 직접 회차를 끝낸 뒤 보고하는 차례를 갖는다 (2026-11-17)](feature_task/phase_260.md)<!--r666590579081--> | 🟢 |
 
 ## 관찰 기록
 

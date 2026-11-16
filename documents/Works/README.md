@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-11-15
+updated: 2026-11-16
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -405,6 +405,7 @@ tag: t489237488650
 | `measured_requirement_declared` | [재는 요구를 «부르게» 했다](measured_requirement_declared/walkthrough.md)<!--r855942440399--> | 2026-08-25 |
 | `memory_rename` | [`memory` → `directives` 개명 이행 — 계획과 결과](memory_rename/walkthrough.md)<!--r150137953638--> | 2026-08-02 |
 | `merge_block_preservation` | [merge-block 이 마커 밖을 바이트 그대로 두게 하고 그것을 시험이 지키게 한다 — 결과](merge_block_preservation/walkthrough.md)<!--r358531957687--> | 2026-09-15 |
+| `merge_order_q446` | [묶음 여럿의 들이기 차례(대기열 `Q-446`)](merge_order_q446/walkthrough.md)<!--r442710504023--> | 2026-11-16 |
 | `mint_in_procedure` | [새 «절 닻» 을 뽑는 길을 절차에 적는다](mint_in_procedure/walkthrough.md)<!--r443198703741--> | 2026-08-26 |
 | `module_chain_gaps` | [품은 module 사슬의 두 결손 — 경위](module_chain_gaps/walkthrough.md)<!--r447517062898--> | 2026-09-05 |
 | `module_field_spec` | [`modules:` frontmatter 규격 등재](module_field_spec/walkthrough.md)<!--r621662618731--> | 2026-09-02 |
@@ -496,6 +497,7 @@ tag: t489237488650
 | `scenario_flow_and_sibling_alias` | [「흐름」 라벨과 형제 루트 별명 — 경위](scenario_flow_and_sibling_alias/walkthrough.md)<!--r663322146803--> | 2026-09-05 |
 | `scoring_positive_item` | [아홉 중 여덟을 걸렀다](scoring_positive_item/walkthrough.md)<!--r667456877834--> | 2026-08-28 |
 | `scoring_sheet_rebase` | [채점표를 «시험» 으로 옮겼다](scoring_sheet_rebase/walkthrough.md)<!--r267757369284--> | 2026-08-28 |
+| `sdd040_down_row_q448` | [설계 `040` 머리글 «하위» 행 `Q-448`](sdd040_down_row_q448/walkthrough.md)<!--r865316672425--> | 2026-11-16 |
 | `sdd_alternatives_placement` | [SDD 본문의 「버린 대안」을 옮길까](sdd_alternatives_placement/walkthrough.md)<!--r250938428894--> | 2026-08-26 |
 | `sdd_changelog_backfill` | [절반은 «빠진 것» 이 아니라 다른 층에 적혀 있었다](sdd_changelog_backfill/walkthrough.md)<!--r440571186883--> | 2026-08-30 |
 | `sdd_code_derived_cells` | [SDD 의 «코드에서 뽑은 칸» 은 코드에 대조해 쓰고, 대조할 수 있는 계약은 시험으로 옮긴다](sdd_code_derived_cells/walkthrough.md)<!--r702547732644--> | 2026-10-14 |

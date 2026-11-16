@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-14
+updated: 2026-11-16
 status: reviewed
 entrypoint: directory
 tag: t808011663892
@@ -22,7 +22,6 @@ source:
 |------|------|
 | **상위** | [SyRS §1.2](../SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md)<!--r546921900298--> — 요구 ID 는 frontmatter `implements` 가 갖는다([체계 §5.2.5]<!--r619387331328-->) |
 | **ID 접두** | **`DS`** — 이 설계의 항목은 `DD-DS-NN` 이다([체계 §5.2.5]<!--r619387331328--> · [ADR-DS-0014](../documentation_system/Decisions/ADR-DS-0014_design_item_ids.md)<!--r712152315717-->) |
-| **하위** | [doc_rules계획](../Implementation/documentation_system/doc_rules/feature_plan.md)<!--r836007015662--> — **경로가 파생값이다**([체계 §5.3.1]<!--r813540782699-->) |
 | **이 파일** | **진입점이다** — `§3` 무리의 본문은 [`040_SDD_documentation_system/`](040_SDD_documentation_system/) 조각들이 갖는다([SDD_DS §6]<!--r835570820475--> 파일 지도) |
 | **서술 지도** | [`Analysis/code_map/040_documentation_system/`](../Analysis/code_map/040_documentation_system/) — 코드가 지금 하는 일을 그때 읽어 적은 것 · 규범은 이 설계가 정본이다 |
 | **진입점** | [`SDD_Top`](000_SDD_ai_agent_skills.md)<!--r480729162539--> — 어느 설계가 어느 Unit 을 받나 |

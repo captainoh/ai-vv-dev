@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-16 | `v8.302` | [이행 선언 «이행물» 빈칸 · 설계 제목에만 있는 요구를 검사가 짚는다](Changelog/change_log_2026-11-16_v8.302_decl_product_heading_reqs.md)<!--r155935536180--> | `scripts/check_docs.py` · `051_checks.md` · skill `doc-verify` · `doc-sdd` |
 | 2026-11-16 | `v8.301` | [병렬 묶음 계획서의 자리 · 설계 «하위» 행의 Unit 폴더 링크](Changelog/change_log_2026-11-16_v8.301_bundle_plan_place_unit_folder_link.md)<!--r886574305547--> | `042_non_chain.md` · `980_glossary.md` · skill `doc-place` · `doc-sdd` |
 | 2026-11-15 | `v8.300` | [규정 회차 — 묶음을 함께 열 때의 문서 규칙 · 위임 아래 쓴 설계의 지위 · 꼴 고침의 범위 · 설계 규정 의견 열여덟 갈래](Changelog/change_log_2026-11-15_v8.300_rule_round.md)<!--r359129135633--> | `041_chain.md` · `042_non_chain.md` · `050_format.md` · `052_reference.md` · `980_glossary.md` · skill `doc-sdd`(본문 · 규범 확인 회차 · 판정 사례집) · `doc-work` |
 | 2026-11-14 | `v8.299` | [번호 장부 — 병렬로 연 작업의 사슬 안 번호는 장부에서 받고 들이기 검사가 장부 밖 번호를 막는다](Changelog/change_log_2026-11-14_v8.299_number_ledger.md)<!--r545592255889--> | `scripts/check_all.py` 의 20단계 «장부 대조» · `scripts/number_ledger.py` · `검사 D55` · 세션 시작 hook — 규범은 감시 설계 [DD-RM-79]<!--r220421373998--> · [DD-RM-80]<!--r507461917199--> |

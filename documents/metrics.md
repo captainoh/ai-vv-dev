@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 64건 · 가장 오래된 것 156일** (기준일 2026-11-16)
+**미정 63건 · 가장 오래된 것 156일** (기준일 2026-11-16)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -93,7 +93,6 @@ source:
 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 호출 형태 — 넷을 정해 둔다 | 2026-11-13 | 3 |
 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821--> · 25.5 알리기 — 새 AI 세션 무리가 사람 없이 알아차린다 | 2026-11-14 | 2 |
 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821--> · DD-RM-81 | 2026-11-14 | 2 |
-| [030_SDD_skills.md](SDD/030_SDD_skills.md)<!--r455557823047--> · 5.5.6 멈춤마다 내용 검토 ( · · DD-SK-07) | 2026-11-16 | 0 |
 
 ## 용어 요약표
 

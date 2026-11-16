@@ -2582,6 +2582,8 @@ def _code_types() -> dict:
         "D33": frozenset({"sdd"}),  # 선언이 있는 자리에 찍는다
         # 🔴 지적은 `Traceability.md` 에 찍히나 그 표의 쓰는 법은 `doc-sdd` 가 갖는다 — `D33` 과 같은 층이다
         "D56": frozenset({"sdd"}),
+        "D67": frozenset({"sdd"}),   # 이행 선언 «이행물» 빈칸 — D56 과 같은 자리(DD-RM-83)
+        "D68": frozenset({"sdd"}),   # 설계 제목에만 있는 요구 — D33 과 같은 대상(DD-RM-84)
         "D34": frozenset({"moc"}),  # 「제외」 행은 문서 지도가 갖는다
         "D27": frozenset(CHAIN_SERIES),
         "L2":  frozenset(UPSTREAM_LINK_TYPES) | frozenset(PLAN_TYPES) | {"phase"},
@@ -4107,6 +4109,82 @@ def check_decl_section_numbers(root: Path, docs: str = "documents") -> list[Find
                                "이행 선언 «절» 칸의 보이는 번호가 낡았다 — " + " · ".join(stale[:MISMATCH_SHOW]),
                                "그 `§N` 을 지금 번호로 고친다 — Tag 도구는 이 칸의 별명을 맞추지 않는다 "
                                "(SDD_RM §10.10)"))
+    return out
+
+
+DECL_BLANK = {"", "—", "-", "–"}          # «이행물» 이 «없다» 로 읽히는 꼴 (D67)
+REQ_WORD = re.compile(r"\bSR-\d+\b")
+STRIKE = re.compile(r"~~.*?~~")
+
+
+def check_decl_blank_products(root: Path, docs: str = "documents") -> list[Finding]:
+    """D67 이행 선언 행의 «이행물» 칸이 비었다 ([SDD_RM §10.12]<!--r888416594577--> · SR-216 · Q-443).
+
+    🔴 선언 자리는 `D56` 과 같은 경계다 — 소제목 번호가 `4.2` 인 구간의 표 행.
+       `_declaration()` 은 «이행물» 칸을 버리고 읽어 사슬 계산에 쓰므로, 그 판독기는 건드리지 않고 행을 따로 읽는다.
+    🔴 «절» 칸이 «미충족» 이면 침묵한다 — 그 행의 «—» 는 규격이 보인 꼴이다.
+    """
+    f = root / docs / DECL_REL
+    if not f.is_file():
+        return []
+    doc = load(f, root)
+    out: list[Finding] = []
+    cur = None
+    for i, line in enumerate(doc.lines):
+        m = HEAD_SEC.match(line)
+        if m:
+            cur = m.group(1)
+            continue
+        if cur != DECL_SR or doc.in_fence[i] or not line.startswith("|") or line.count("|") < 5:
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        reqs = REQ_WORD.findall(cells[0])
+        if len(cells) < 4 or not reqs or "미충족" in cells[2]:
+            continue
+        if cells[3].strip("*` ") in DECL_BLANK:
+            out.append(Finding("D67", doc.rel, i + 1,
+                               f"이행 선언 «이행물» 칸이 비었다 — {' · '.join(reqs[:MISMATCH_SHOW])} · {cells[1]}",
+                               "그 절이 내놓는 것의 이름을 적는다 — 받는 절이 없으면 «절» 칸을 «미충족» 으로 "
+                               "(SDD_RM §10.12)"))
+    return out
+
+
+def check_heading_reqs(root: Path, docs_dir: Path) -> list[Finding]:
+    """D68 설계 항목 제목에 병기한 요구가 `implements` · 이행 선언에 없다 ([SDD_RM §10.13]<!--r573520322140--> · SR-216).
+
+    🔴 `D33` 을 넓히지 않는다 — 새 코드여야 `CODE_SINCE` 로 판을 거른다(따르는 저장소가 판 전에 울지 않는다).
+    🔴 짝 폴더 조각의 제목은 그 진입 파일의 것으로 센다 — 받는 요구의 정본(`implements`)이 진입 파일에 있다.
+    🔴 침묵: 코드 펜스 · 취소선(`~~`) 안 · `boundary` 요구 · [Traceability §4.2]<!--r770347958625--> 에 그 설계 행이 하나도 없으면 이행 선언 쪽(`D33` 과 같은 선).
+    """
+    sdd = docs_dir / "SDD"
+    if not sdd.is_dir():
+        return []
+    boundary = _boundary_reqs(root, docs_dir)
+    out: list[Finding] = []
+    for f in sorted(sdd.rglob("*.md")):
+        doc = load(f, root)
+        if (doc.frontmatter.get("type") or "").strip() != "sdd" or "implements" not in doc.frontmatter:
+            continue
+        files = [f] + (sorted((f.parent / f.stem).rglob("*.md")) if (f.parent / f.stem).is_dir() else [])
+        heads: dict[str, tuple[str, int]] = {}
+        for g in files:
+            d = doc if g == f else load(g, root)
+            for i, line in enumerate(d.lines):
+                if d.in_fence[i] or not line.startswith("#"):
+                    continue
+                for r in REQ_WORD.findall(STRIKE.sub("", line)):
+                    heads.setdefault(r, (d.rel, i + 1))
+        impl = {x for x in fm_list(doc, "implements") if REQ_ID.fullmatch(x)}
+        table = set(mapping_of(doc, root, docs_dir.name))
+        for r in sorted(heads, key=lambda x: int(x[3:])):
+            if r in boundary:
+                continue
+            miss = (["implements"] if r not in impl else []) + (["이행 선언"] if table and r not in table else [])
+            if miss:
+                rel, ln = heads[r]
+                out.append(Finding("D68", doc.rel, doc.fm_end + 1,
+                                   f"제목에만 있는 요구 {r} — {' · '.join(miss)} 에 없다 ({rel}:{ln})",
+                                   "받는 요구면 그 자리에 더하고, 아니면 제목에서 걷는다 (SDD_RM §10.13)"))
     return out
 
 
@@ -9022,6 +9100,8 @@ def _run_repo(root: Path, docs: str, th: Thresholds,
     findings += check_chain_consistency(root, docs_dir)
     findings += check_declaration_mismatch(root, docs_dir)
     findings += check_decl_section_numbers(root, docs)
+    findings += check_decl_blank_products(root, docs)       # D67 — 이행 선언 «이행물» 빈칸([SDD_RM §10.12]<!--r888416594577-->)
+    findings += check_heading_reqs(root, docs_dir)          # D68 — 설계 제목에만 있는 요구([SDD_RM §10.13]<!--r573520322140-->)
     findings += check_chain_gap(root, docs_dir)
     findings += check_ref_mark_gap(root, docs_dir)
     findings += check_dangling(root, docs_dir)
@@ -9141,7 +9221,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -9214,6 +9294,8 @@ CODE_DESC = {
     "D64": "SKILL.md 가 한 번 읽기 상한을 넘었다",
     "D65": "저장소에 세션이 저절로 읽는 파일이 없거나 그 안의 길이 끊겼다",
     "D66": "흡수한 module 루트와 품은 저장소의 장치 설정이 다르다",
+    "D67": "이행 선언 «이행물» 칸이 비었다",
+    "D68": "설계 제목에 병기한 요구가 implements · 이행 선언에 없다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
@@ -9360,6 +9442,8 @@ CODE_SINCE: dict[str, str] = {
     "D64": "v8.294",       # SKILL.md 가 한 번 읽기 상한을 넘었다 ([DD-RM-75]<!--r499009739818-->)
     "D65": "v8.296",       # 세션이 저절로 읽는 파일 ([DD-RM-76]<!--r718028165068-->)
     "D66": "v8.297",       # module 루트와 품은 저장소의 장치 설정이 다르다 ([DD-RM-77]<!--r170893669089-->)
+    "D67": "v8.302",       # 이행 선언 «이행물» 빈칸 ([DD-RM-83]<!--r888416594577-->)
+    "D68": "v8.302",       # 설계 제목에만 있는 요구 ([DD-RM-84]<!--r573520322140-->)
 }
 HELD_MARK = "[판 거름]"
 

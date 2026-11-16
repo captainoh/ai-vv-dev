@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-14
+updated: 2026-11-16
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76, DD-RM-77, DD-RM-78, DD-RM-79, DD-RM-80, DD-RM-81, DD-RM-82]
@@ -639,6 +639,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-11-16 (`Q-447` · `Q-449`)** — [Phase 288](feature_task/phase_288.md)<!--r577504975695--> — 장부 `schedule` 이 열린 가지를 «물결 1 · 열려 있음» 으로 함께 찍고(넘긴 계획서가 그 가지의 것이면 그 자리로) 물결을 필요한 만큼 덧붙이며 빈 물결 1 을 남긴다 · `검사 D55` 가 장부가 발급한 작은 번호를 «발급됨» 으로 센다(감시 설계 [DD-RM-81]<!--r429800395921--> · [DD-RM-79]<!--r220421373998--> · [DD-RM-57]<!--r722696399683-->) · 판은 안 올린다(Claude Opus 5.5).
 
 - **2026-11-14 (`W21` 닫음)** — [Phase 287](feature_task/phase_287.md)<!--r496895251348--> 을 열고 닫았다(완료 718차 · 판 안 올림) — 번호 장부에 `schedule` · `limit` · `close-branch` · 계획 밖 warning · 없는 Feature 거부 · 들인 번호를 «안 쓰인 번호» 로 읽지 않기(감시 설계 [DD-RM-81]<!--r429800395921--> · [DD-RM-82]<!--r185256378122-->). `implements` 에 `DD-RM-79` ~ `82` — 79 · 80 은 묶음 `W20` 이 이 Feature 로 구현하고 빠뜨린 것이다.(Claude Opus 5.5).
 

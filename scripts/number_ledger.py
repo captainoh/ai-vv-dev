@@ -556,10 +556,41 @@ def cmd_schedule(orig: Path, a) -> int:
         rows = plan_rows(pp)
         prov, need = plan_deps(rows)
         items[p] = {"files": files, "prov": prov, "need": need, "chain": plan_chain(rows), "bump": plan_bumps(rows)}
-    before = {p: {q for q in items if q != p and items[q]["prov"] & items[p]["need"]} for p in items}
+    # 🔴 열린 가지는 «물결 1 · 열려 있음» 으로 함께 찍는다([SDD_RM §25.7]<!--r429800395921-->) — 넘기지 않아도 등록한
+    #    계획서로 · 넘긴 계획서가 그 가지의 것(같은 파일)이면 그 자리로 센다. 다시 짜면 자기 가지와 «겹침» 으로
+    #    읽히고(2026-11-15 IndexError), 빼면 그 «제공» 을 기다릴 묶음이 물결 1 로 나온다.
+    pinned: dict[str, str] = {}                  # 계획서(등록한 글자) → 열린 가지
+    prev_order = read_json(pend(orig) / SCHEDULE).get("merge_order", [])
+    note: dict[str, list[str]] = {}
+    opened_rows = sorted(open_branches(orig), key=lambda d: (
+        prev_order.index(d["plan"]) if d.get("plan") in prev_order else len(prev_order), d.get("opened_at", "")))
+    for d in opened_rows:
+        dp, b = d.get("plan", ""), d.get("branch", "")
+        if not dp:
+            continue                              # 계획서 없이 연 가지 — «지금 열린 가지» 줄에만
+        dpath = plan_at(orig, dp)[1]
+        same = [p for p in list(items) if p not in pinned and plan_at(orig, p)[1].resolve() == dpath.resolve()]
+        for p in same:
+            if p != dp:
+                note.setdefault(dp, []).append(f"넘긴 계획서 {p} 는 열린 가지 {b} 의 것 — 그 자리로 센다")
+            items[dp] = items.pop(p)
+        if dp not in items:
+            if not dpath.is_file():
+                print(f"[장부] 열린 가지 {b} 의 계획서를 못 읽었다({dp}) — 파일 겹침만 센다")
+                continue
+            files, _ = plan_targets(*plan_at(orig, dp), n2p)
+            rows = plan_rows(dpath)
+            prov, need = plan_deps(rows)
+            items[dp] = {"files": files, "prov": prov, "need": need, "chain": plan_chain(rows),
+                         "bump": plan_bumps(rows)}
+        pinned[dp] = b
+    keys = list(pinned) + [p for p in a.plan if p in items and p not in pinned]
+    # 열린 묶음의 «필요» 는 보지 않는다 — 이미 열렸다
+    before = {p: set() if p in pinned else {q for q in items if q != p and items[q]["prov"] & items[p]["need"]}
+              for p in items}
     order, left = [], dict(before)
     while left:
-        ready = [p for p in a.plan if p in left and not (left[p] - set(order))]
+        ready = [p for p in keys if p in left and not (left[p] - set(order))]
         if not ready:
             print(f"[장부] 멈춤 — 제공 · 필요가 고리를 이룬다: {', '.join(left)} — 계획서의 «제공 · 필요» 행을 고친다")
             return 2
@@ -575,8 +606,14 @@ def cmd_schedule(orig: Path, a) -> int:
     cap = lim["value"] if lim else None
     waves: list[list[str]] = []
     placed: dict[str, int] = {}
-    note: dict[str, list[str]] = {}
     for p in order:
+        if p in pinned:                          # 열린 묶음 — 물결 1 · 새로 짜지 않는다
+            while not waves:
+                waves.append([])
+            waves[0].append(p)
+            placed[p] = 0
+            note.setdefault(p, []).insert(0, f"열려 있음 — {pinned[p]}")
+            continue
         w = max([placed[q] + 1 for q in before[p]], default=0)
         if before[p]:
             note.setdefault(p, []).append("제공 대기 " + ", ".join(sorted(before[p])))
@@ -585,10 +622,13 @@ def cmd_schedule(orig: Path, a) -> int:
             w = max(w, 1)
             note.setdefault(p, []).append("열린 가지와 겹침 " + ", ".join(busy))
         while True:
-            if w >= len(waves):
+            # 🔴 «필요한 만큼» 덧붙인다 — 열린 가지와 겹친 묶음이 맨 앞이면 w 가 물결 수보다 둘 크다
+            while w >= len(waves):
                 waves.append([])
             hit = [q for q in waves[w] if clash(p, q)]
-            full = cap is not None and len(waves[w]) + (len(opened) if w == 0 else 0) >= cap
+            # 열린 가지는 상한을 이미 차지한다 — 물결 1 의 «열려 있음» 을 두 번 세지 않는다
+            full = cap is not None and len([q for q in waves[w] if q not in pinned]) + (
+                len(opened) if w == 0 else 0) >= cap
             if hit or full:
                 if hit:
                     note.setdefault(p, []).append("겹침 " + ", ".join(hit))
@@ -597,17 +637,20 @@ def cmd_schedule(orig: Path, a) -> int:
             break
         waves[w].append(p)
         placed[p] = w
-    waves = [w for w in waves if w]
+    # 🔴 맨 뒤의 빈 물결만 걷는다 — 물결 1 은 «지금 열 수 있는 무리» 다. 비어도 남겨야 열린 가지를
+    #    기다리는 묶음이 물결 1 로 당겨지지 않는다([SDD_RM §25.7]<!--r429800395921-->)
+    while waves and not waves[-1]:
+        waves.pop()
     merge = [p for w in waves for p in w]
     write_json(pend(orig) / SCHEDULE, {"at": now(), "by": me, "plans": list(items), "waves": waves,
                                        "merge_order": merge, "limit": cap})
-    print("[스케줄] 여는 것은 사람이다 — 물결마다 함께 열고, 들이기는 순서대로 한 번에 하나")
+    print("[스케줄] 여는 것은 사람이다 — 물결마다 함께 열고, 들이기는 한 번에 하나 — 준비된 차례 · 기능 의존은 지킨다")
     print(f"  함께 열 수 상한: {cap} (정함 {lim.get('at')})" if lim else
           f"  함께 열 수 상한: 정하지 않았다 — 열기 전에 사람에게 묻는다 · {limit_hint(orig)}")
     if opened:
         print(f"  지금 열린 가지: {', '.join(b for b, _, _ in opened)}")
     for i, w in enumerate(waves):
-        print(f"  물결 {i + 1}: " + " · ".join(w))
+        print(f"  물결 {i + 1}: " + (" · ".join(w) if w else "새로 열 묶음 없음 — 열린 가지가 들어간 뒤 물결 2"))
         for p in w:
             if p in note:
                 print(f"    {p} — " + " / ".join(note[p]))

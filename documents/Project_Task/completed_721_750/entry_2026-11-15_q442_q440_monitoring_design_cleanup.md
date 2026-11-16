@@ -13,7 +13,7 @@ tag: t129595206081
 | **구간** | [721~750차](../completed_721_750.md)<!--r543676638923--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | `Q-442` — 이 파일이 그 닻을 이었다 |
 | **닫은 칸** | [Q-440]<!--t357579126622--> — 같은 묶음에서 닫았다 |
-| **새 칸** | [Q-447]<!--r975053990082--> — `number_ledger.py schedule` 이 이미 열린 가지의 계획서를 함께 받으면 `IndexError` · 트리거 «다음에 `number_ledger` 를 손댈 때» |
+| **새 칸** | [Q-447](entry_2026-11-16_q447_q449_ledger_schedule_d55.md)<!--r975053990082--> — `number_ledger.py schedule` 이 이미 열린 가지의 계획서를 함께 받으면 `IndexError` · 트리거 «다음에 `number_ledger` 를 손댈 때» |
 | **경위** | [계획서](../../Works/monitoring_design_cleanup_q442_q440/work_plan.md)<!--r806215341788--> · [진척](../../Works/monitoring_design_cleanup_q442_q440/work_task.md)<!--r642647128985--> · [결과 보고](../../Works/monitoring_design_cleanup_q442_q440/walkthrough.md)<!--r305868868152--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 

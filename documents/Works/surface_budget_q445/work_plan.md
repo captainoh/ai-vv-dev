@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-16
 status: closed
+tag: t805788696882
 ---
 
 # 표면 검토 시간 예산 `Q-445` — 계획
@@ -159,7 +160,7 @@ status: closed
 멈춤 1 «Q-445 설계» `b6aef1ca` · 멈춤 2 «Q-445 코드» `01e39be3` — 둘 다 위임 아래 조정자 AI 세션 승인 · 상한 값은 사람의 «(가) 1200초».
 Phase [surface_checker 237](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_237.md) 을 닫았다.
 계획과 달라진 것은 [walkthrough](walkthrough.md) 가 갖는다 — hook 변환기 둘이 새 `timeout` 을 옮기지 않는 것은 계획 밖이라 고치지 않았다.
-남은 것은 들이기 단계 몫이다 — 머리글 «들이기 단계에서 고칠 공유 파일» 행 · 결정 3 의 새 대기열 칸.
+들이기 단계에서 대기열 `Q-445` 를 [완료 732차](../../Project_Task/completed_721_750/entry_2026-11-16_q445_surface_budget.md)<!--r272052081231--> 로 닫고 새 칸 `Q-454`(변환기의 `timeout`) · `Q-455`(보고는 표면 검토 뒤)를 열었다 · 판은 그대로다.
 
 ## 변경이력
 

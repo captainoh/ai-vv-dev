@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-16
 status: closed
+tag: t532335865296
 ---
 
 ## Phase 237 ✅ — 표면 검토 hook 의 시간 상한 1200초 · 예산 건너뜀 안내 (2026-11-16)

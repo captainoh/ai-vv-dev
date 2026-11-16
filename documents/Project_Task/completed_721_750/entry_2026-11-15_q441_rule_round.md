@@ -12,7 +12,7 @@ tag: t528402755106
 |------|------|
 | **구간** | [721~750차](../completed_721_750.md)<!--r543676638923--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | `Q-441` — 이 파일이 그 닻을 이었다 |
-| **새 칸** | [Q-443](entry_2026-11-16_q443_decl_heading_check.md)<!--r330612372042--> 설계의 이행 선언 · 제목을 기계가 맞대기 · [Q-444](entry_2026-11-16_q444_delegated_approval.md)<!--r685656206558--> 조정자 AI 세션의 위임 승인 차례 · [Q-445]<!--r272052081231--> 표면 검토 시간 예산 · [Q-446](entry_2026-11-16_q446_merge_order.md)<!--r126603090663--> 먼저 끝난 묶음부터 들이기 · [Q-448](entry_2026-11-16_q448_sdd040_down_row.md)<!--r263142830599--> 설계 `040` «하위» 행 |
+| **새 칸** | [Q-443](entry_2026-11-16_q443_decl_heading_check.md)<!--r330612372042--> 설계의 이행 선언 · 제목을 기계가 맞대기 · [Q-444](entry_2026-11-16_q444_delegated_approval.md)<!--r685656206558--> 조정자 AI 세션의 위임 승인 차례 · [Q-445](entry_2026-11-16_q445_surface_budget.md)<!--r272052081231--> 표면 검토 시간 예산 · [Q-446](entry_2026-11-16_q446_merge_order.md)<!--r126603090663--> 먼저 끝난 묶음부터 들이기 · [Q-448](entry_2026-11-16_q448_sdd040_down_row.md)<!--r263142830599--> 설계 `040` «하위» 행 |
 | **경위** | [계획서](../../Works/rule_round_q441/work_plan.md)<!--r602270839827--> · [진척](../../Works/rule_round_q441/work_task.md)<!--r932281260890--> · [결과 보고](../../Works/rule_round_q441/walkthrough.md)<!--r685983754719--> · Phase [doc_rules 200](../../Implementation/documentation_system/doc_rules/feature_task/phase_200.md)<!--r962075044239--> · [doc_procedure 256](../../Implementation/skills/doc_procedure/feature_task/phase_256.md)<!--r748089936445--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 

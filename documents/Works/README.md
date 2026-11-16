@@ -576,6 +576,7 @@ tag: t489237488650
 | `subtree_split_skip` | [subtree 를 둘 이상 품은 저장소에서 split 을 부르지 않는다](subtree_split_skip/walkthrough.md)<!--r757766502670--> | 2026-10-30 |
 | `summary_rows_stale` | [요약 자리 넷을 실물에 맞춘다](summary_rows_stale/walkthrough.md)<!--r958340960889--> | 2026-08-24 |
 | `surface_answer_keep_w13` | [위반만 찾은 회차의 원문 · «언제 없는 현재» 한 줄(묶음 `W13`)](surface_answer_keep_w13/walkthrough.md)<!--r583292119395--> | 2026-11-13 |
+| `surface_budget_q445` | [표면 검토 시간 예산 `Q-445`](surface_budget_q445/walkthrough.md)<!--r538644127304--> | 2026-11-16 |
 | `surface_c2_target` | [표면 항목 `C2` 의 물음을 다시 세운다](surface_c2_target/walkthrough.md)<!--r227965190663--> | 2026-08-28 |
 | `surface_direct_cmd` | [턴 안에서 부른 표면 검토가 검토자 없이 건너뛴다(묶음 `W4-0`)](surface_direct_cmd/walkthrough.md)<!--r345365413333--> | 2026-11-12 |
 | `surface_evidence_gap` | [표면 검사의 대조 두 층을 조였다](surface_evidence_gap/walkthrough.md)<!--r554187979791--> | 2026-08-26 |

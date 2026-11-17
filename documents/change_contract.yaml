@@ -86,6 +86,20 @@ rules:
       🔴 2026-10-29 · 010 의 본문을 짝 폴더 조각으로 나눌 때 위 두 규칙을 본떠 더했다(Works/sdd_deploy_split).
       CHANGELOG.md 는 «분리만» 때(체계 v8.29) 이미 있던 파일이라 다시 새로 만들 일이 없다.
 
+  - id: ocd-split-file-to-entry
+    title: 운용 개념 OCD 의 조각 파일을 신설·개편했다
+    when:
+      files: ["documents/OCD/000_OCD_ai_agent_skills/*.md"]
+      # 조각의 머리글 첫 행이 「진입점」이다. 본문만 고친 변경은 뺀다.
+      content: ["| **진입점** |"]
+    then:
+      - path: documents/OCD/000_OCD_ai_agent_skills.md
+        what: |
+          §4 파일 지도의 트리와 «절 → 파일 대응» 표에 그 조각 행이 있는가 · 받는 시나리오가 맞는가.
+    note: |
+      🔴 2026-11-17 · OCD 의 시나리오를 짝 폴더 조각 일곱으로 나눌 때 설계 셋의 규칙을 본떠 더했다(Works/ocd_split).
+      변경이력은 짝 폴더 «밖» 의 OCD/CHANGELOG.md 라 이 규칙에 걸리지 않는다.
+
   # ── 문서 체계의 «판정 축» → 그 축을 담은 skill ────────────────────
   - id: doc-system-axis-to-skill
     title: 문서 체계의 «배치 판정 축» 을 고쳤다

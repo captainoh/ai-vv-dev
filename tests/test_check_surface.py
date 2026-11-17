@@ -202,7 +202,9 @@ class TestIncremental(unittest.TestCase):
 
 
 class TestVerify(unittest.TestCase):
-    REL = "documents/OCD/000_OCD_ai_agent_skills.md"
+    # 🔴 «C1 후보가 있는» 실물 `OCD` 문서를 표본으로 쓴다 (2026-11-17 · `OCD` 나누기 · [DD-RM-87]<!--r448901216770-->).
+    #    나눈 뒤 진입 파일에는 하위층 ID 를 든 줄이 없어 `C1` 이 비었다 — 그 줄은 조각으로 갔다.
+    REL = "documents/OCD/000_OCD_ai_agent_skills/040_many_repos.md"
 
     def test_invented_line_is_error(self):
         ans = "ITEM C1\nJUDGE Yes\nLINES L99999\nWHY x"

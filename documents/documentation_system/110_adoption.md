@@ -33,7 +33,7 @@ tag: t151825951950
 
 > **문서가 «없는» project 는 이 절의 대상이 아니다** (이 문서 v8.157).
 > 옮길 것이 없으므로 §11.2 의 2단계(백업 복사)부터 성립하지 않는다.
-> 그쪽은 **seeding** 이 맡는다 — `scripts/seed_docs.py` · [OC-0013](../OCD/000_OCD_ai_agent_skills.md)<!--r569795094030-->.
+> 그쪽은 **seeding** 이 맡는다 — `scripts/seed_docs.py` · [OC-0013](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md)<!--r569795094030-->.
 > **여기는 brownfield(문서를 이미 가진 project) 전용이다.**
 
 **(2)를 먼저 하는 이유** — 요약층은 `source: documents/...` 로 원천을 건다.

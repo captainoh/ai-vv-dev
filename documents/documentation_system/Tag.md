@@ -46,7 +46,7 @@ tag: t185390181258
 | 0007_rule_monitoring_kickoff | `878035809022` |  |  | 수동 | [0007_rule_monitoring_kickoff.md](../Decisions/0007_rule_monitoring_kickoff.md) | (파일) | 14 |
 | 0008_false_positive_layers | `905988907648` |  |  | 수동 | [0008_false_positive_layers.md](../Decisions/0008_false_positive_layers.md) | (파일) | 12 |
 | 0009_vv_process_as_collaboration_model | `379897924270` |  |  | 수동 | [0009_vv_process_as_collaboration_model.md](../Decisions/0009_vv_process_as_collaboration_model.md) | (파일) | 8 |
-| 000_OCD_ai_agent_skills | `268616193816` |  |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | (파일) | 27 |
+| 000_OCD_ai_agent_skills | `268616193816` |  |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | (파일) | 42 |
 | 000_SDD_ai_agent_skills | `480729162539` |  |  | 수동 | [000_SDD_ai_agent_skills.md](../SDD/000_SDD_ai_agent_skills.md) | (파일) | 22 |
 | 000_SyRS_ai_agent_skills | `689615740742` |  |  | 수동 | [000_SyRS_ai_agent_skills.md](../SyRS/000_SyRS_ai_agent_skills.md) | (파일) | 73 |
 | 0010_pilot_hello_spec_exemption | `340398109046` |  |  | 수동 | [0010_pilot_hello_spec_exemption.md](../Decisions/0010_pilot_hello_spec_exemption.md) | (파일) | 7 |
@@ -86,6 +86,7 @@ tag: t185390181258
 | 0044_number_ledger_placement | `563308224978` |  |  | 수동 | [0044_number_ledger_placement.md](../Decisions/0044_number_ledger_placement.md) | (파일) | 3 |
 | 010_SDD_deploy | `993724034032` |  |  | 수동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | (파일) | 38 |
 | 010_categories | `475985684991` |  |  | 수동 | [010_categories.md](../SDD/020_SDD_rule_monitoring/010_categories.md) | (파일) | 6 |
+| 010_chain_reading | `108619819606` |  |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | (파일) | 1 |
 | 010_core | `301317863211` |  |  | 수동 | [010_core.md](../SDD/050_SDD_tag_tool/010_core.md) | (파일) | 2 |
 | 010_deploy | `719989999280` |  |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | (파일) | 1 |
 | 010_notation | `669081998312` |  |  | 수동 | [010_notation.md](010_notation.md) | (파일) | 1 |
@@ -102,8 +103,10 @@ tag: t185390181258
 | 020_overview | `341432359681` |  |  | 수동 | [020_overview.md](../SDD/020_SDD_rule_monitoring/020_overview.md) | (파일) | 23 |
 | 020_quality | `834986366096` |  |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | (파일) | 1 |
 | 020_scope | `885277681207` |  |  | 수동 | [020_scope.md](020_scope.md) | (파일) | 3 |
+| 020_tag_use | `839835330917` |  |  | 수동 | [020_tag_use.md](../OCD/000_OCD_ai_agent_skills/020_tag_use.md) | (파일) | 1 |
 | 030_SDD_skills | `455557823047` |  |  | 수동 | [030_SDD_skills.md](../SDD/030_SDD_skills.md) | (파일) | 34 |
 | 030_boundary | `379122185434` |  |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | (파일) | 1 |
+| 030_cli_setup | `201611719816` |  |  | 수동 | [030_cli_setup.md](../OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | (파일) | 1 |
 | 030_deployer | `872807045730` |  |  | 수동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | (파일) | 2 |
 | 030_map | `420129203425` |  |  | 수동 | [030_map.md](030_map.md) | (파일) | 5 |
 | 030_scope_modes | `541388172622` |  |  | 수동 | [030_scope_modes.md](../SDD/050_SDD_tag_tool/030_scope_modes.md) | (파일) | 1 |
@@ -121,20 +124,24 @@ tag: t185390181258
 | 036_code_map_undecided | `580836860695` |  |  | 수동 | [036_code_map_undecided.md](../SDD/040_SDD_documentation_system/036_code_map_undecided.md) | (파일) | 1 |
 | 040_SDD_documentation_system | `808011663892` |  |  | 수동 | [040_SDD_documentation_system.md](../SDD/040_SDD_documentation_system.md) | (파일) | 33 |
 | 040_documents | `660008067751` |  |  | 수동 | [040_documents.md](040_documents.md) | (파일) | 3 |
+| 040_many_repos | `830851593888` |  |  | 수동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | (파일) | 1 |
 | 040_relation | `902514521578` |  |  | 수동 | [040_relation.md](../SDD/020_SDD_rule_monitoring/040_relation.md) | (파일) | 9 |
 | 041_chain | `374333725022` |  |  | 수동 | [041_chain.md](041_chain.md) | (파일) | 7 |
 | 042_non_chain | `150836452926` |  |  | 수동 | [042_non_chain.md](042_non_chain.md) | (파일) | 5 |
 | 050_SDD_tag_tool | `400381723350` |  |  | 수동 | [050_SDD_tag_tool.md](../SDD/050_SDD_tag_tool.md) | (파일) | 59 |
 | 050_format | `667921356548` |  |  | 수동 | [050_format.md](050_format.md) | (파일) | 8 |
+| 050_spec_edition | `553803363752` |  |  | 수동 | [050_spec_edition.md](../OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | (파일) | 1 |
 | 050_thresholds | `214130400267` |  |  | 수동 | [050_thresholds.md](../SDD/020_SDD_rule_monitoring/050_thresholds.md) | (파일) | 11 |
 | 051_checks | `480613817871` |  |  | 수동 | [051_checks.md](051_checks.md) | (파일) | 5 |
 | 052_reference | `804344619145` |  |  | 수동 | [052_reference.md](052_reference.md) | (파일) | 3 |
+| 060_adopt_publish | `698034207869` |  |  | 수동 | [060_adopt_publish.md](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | (파일) | 1 |
 | 060_file_refs | `362881670323` |  |  | 수동 | [060_file_refs.md](../SDD/050_SDD_tag_tool/060_file_refs.md) | (파일) | 1 |
 | 060_helper | `562316895776` |  |  | 수동 | [060_helper.md](../SDD/020_SDD_rule_monitoring/060_helper.md) | (파일) | 9 |
 | 060_lifecycle | `427323050634` |  |  | 수동 | [060_lifecycle.md](060_lifecycle.md) | (파일) | 1 |
 | 070_notation | `896013223886` |  |  | 수동 | [070_notation.md](../SDD/050_SDD_tag_tool/070_notation.md) | (파일) | 1 |
 | 070_sources | `746521834373` |  |  | 수동 | [070_sources.md](../SyRS/000_SyRS_ai_agent_skills/070_sources.md) | (파일) | 2 |
 | 070_traceability | `999962706614` |  |  | 수동 | [070_traceability.md](070_traceability.md) | (파일) | 1 |
+| 070_work_split | `819474426372` |  |  | 수동 | [070_work_split.md](../OCD/000_OCD_ai_agent_skills/070_work_split.md) | (파일) | 1 |
 | 090_tests | `590367564796` |  |  | 수동 | [090_tests.md](../SDD/020_SDD_rule_monitoring/090_tests.md) | (파일) | 6 |
 | 100_anchor_alias | `853781457744` |  |  | 수동 | [100_anchor_alias.md](../SDD/050_SDD_tag_tool/100_anchor_alias.md) | (파일) | 1 |
 | 100_chain | `733520554416` |  |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | (파일) | 6 |
@@ -246,6 +253,7 @@ tag: t185390181258
 | CHANGELOG | `556267168023` |  |  | 수동 | [CHANGELOG.md](../SDD/040_SDD_documentation_system/CHANGELOG.md) | (파일) | 20 |
 | CHANGELOG | `562333878984` |  |  | 수동 | [CHANGELOG.md](CHANGELOG.md) | (파일) | 386 |
 | CHANGELOG | `652601066923` |  |  | 수동 | [CHANGELOG.md](../SDD/010_SDD_deploy/CHANGELOG.md) | (파일) | 8 |
+| CHANGELOG | `653280193436` |  |  | 수동 | [CHANGELOG.md](../OCD/CHANGELOG.md) | (파일) | 16 |
 | CHANGELOG | `720285140289` |  |  | 수동 | [CHANGELOG.md](../SDD/020_SDD_rule_monitoring/CHANGELOG.md) | (파일) | 60 |
 | CHANGELOG | `768947096275` |  |  | 수동 | [CHANGELOG.md](../Project_Task/CHANGELOG.md) | (파일) | 2 |
 | CHANGELOG | `834299139213` |  |  | 수동 | [CHANGELOG.md](../SDD/050_SDD_tag_tool/CHANGELOG.md) | (파일) | 18 |
@@ -467,52 +475,60 @@ tag: t185390181258
 | Integration_Test §3 | `491586941811` | Integration_Test |  | 자동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 3. 최근 결과 | 1 |
 | Integration_Test §4 | `246218639586` | Integration_Test |  | 자동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 4. 아직 자동화되지 않은 것 | 4 |
 | MRS집계누락 | `588111326592` | MRS집계누락 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.3 결함 7 · 사슬 집계가 MRS 를 0 으로 센다 —… | 1 |
-| OC-0001 | `530278252764` | OC-0001 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0001 · 요구에서 산출물까지 | 7 |
-| OC-0002 | `797636100554` | OC-0002 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0002 · 지금 어디까지 왔나 | 1 |
-| OC-0003 | `502446059195` | OC-0003 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0003 · 그때 왜 그렇게 했나 | 2 |
-| OC-0004 | `301032638977` | OC-0004 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0004 · 내 요구가 어디까지 갔나 | 14 |
-| OC-0005 | `916435838900` | OC-0005 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0005 · 다중 Tag.md 파일 처리 | 27 |
-| OC-0006 | `604118372509` | OC-0006 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 24 |
-| OC-0007 | `149941077295` | OC-0007 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0007 · Tag 를 붙인다 — 닻을 심고 별명을 정… | 23 |
-| OC-0008 | `318574220963` | OC-0008 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0008 · 작업 규약을 여러 CLI 로 배포하고, 배… | 17 |
-| OC-0009 | `331327709630` | OC-0009 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0009 · 별명이 없는 표기를 만난다 — 평문과 열쇠… | 9 |
-| OC-0010 | `863950727441` | OC-0010 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0010 · AI 의 답변을 사람이 읽는다 | 10 |
-| OC-0011 | `666798926173` | OC-0011 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0011 · 문서를 고치면 그 자리에서 «문장» 이 검… | 22 |
-| OC-0012 | `673771277108` | OC-0012 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0012 · 새 장치에 작업공간을 세운다 | 28 |
-| OC-0013 | `569795094030` | OC-0013 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0013 · 빈 project 에 seed 를 심는다 | 30 |
-| OC-0014 | `576518128301` | OC-0014 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0014 · 문서를 가진 project 를 체계로 옮긴다 | 14 |
-| OC-0015 | `424111690187` | OC-0015 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0015 · 다중 project 운영 — 나란히 둔 저… | 36 |
-| OC-0016 | `812783168718` | OC-0016 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0016 · 품은 project 운영 — subtree… | 40 |
-| OC-0017 | `178794841090` | OC-0017 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0017 · module을 품은 저장소와 module … | 23 |
-| OC-0018 | `645030123654` | OC-0018 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0018 · 일반 project 가 규격 저장소의 절을… | 10 |
-| OC-0019 | `488470910633` | OC-0019 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0019 · Top 에서 고친 module 문서를 단독… | 5 |
-| OC-0020 | `340484080144` | OC-0020 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0020 · module 이 «자기 자신» 을 가리킨 … | 2 |
-| OC-0021 | `815817857745` | OC-0021 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0021 · 자기 루트 안에서 절이 이사한다 | 15 |
-| OC-0022 | `114099798263` | OC-0022 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0022 · 형제 루트의 절이 이사한다 | 6 |
-| OC-0023 | `882732763019` | OC-0023 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0023 · 규격 저장소의 절이 이사한다 | 3 |
-| OC-0024 | `558018616921` | OC-0024 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0024 · 규격의 버전이 오르고 이행표에 한 줄이 선다 | 14 |
-| OC-0025 | `171016481964` | OC-0025 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0025 · 단독 저장소를 최신 버전으로 올린다 | 19 |
-| OC-0026 | `432672906778` | OC-0026 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0026 · module을 품은 저장소와 module … | 24 |
-| OC-0027 | `601150230046` | OC-0027 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0027 · 문서가 이사하고 script 가 그 이름을… | 31 |
-| OC-0028 | `268253177679` | OC-0028 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0028 · 밀린 규격버전을 기계가 알린다 | 10 |
-| OC-0029 | `905430954621` | OC-0029 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0029 · 규격 저장소가 «없는» 작업공간이 그것을 … | 24 |
-| OC-0030 | `660744296669` | OC-0030 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0030 · skill 이 Tag 층에 든다 | 24 |
-| OC-0031 | `400305449688` | OC-0031 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0031 · 별명에 «절 이름이 아닌 말» 을 붙인다 | 5 |
-| OC-0032 | `355044487490` | OC-0032 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0032 · 규격을 고치고 «판을 올릴지» 정한다 | 12 |
-| OC-0033 | `689810934370` | OC-0033 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0033 · 규격이 든 «예시» 가 그 규격을 따른다 | 3 |
-| OC-0034 | `221341513087` | OC-0034 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0034 · 인용을 따라가 원문을 확인한다 | 5 |
-| OC-0035 | `135079368068` | OC-0035 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0035 · 생성물을 다시 만들고 그것이 «언제 것인지… | 9 |
-| OC-0036 | `814297317862` | OC-0036 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0036 · 루트를 넘는 번호가 그 루트에서 풀린다 | 4 |
-| OC-0037 | `247832808336` | OC-0037 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0037 · 공개본을 내보낸다 — 정리한 이력째 · 공… | 28 |
-| OC-0038 | `602379296595` | OC-0038 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0038 · 다른 언어로 채택한다 — 본문은 그 언어로… | 8 |
-| OC-0039 | `260389675752` | OC-0039 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0039 · 문서에 비밀 등급을 매긴다 — 공개 문서는… | 6 |
-| OC-0040 | `463676947236` | OC-0040 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0040 · 커진 문서를 여러 파일로 나눈다 — 가리키… | 13 |
-| OC-0041 | `300445387112` | OC-0041 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0041 · 여러 저장소의 일을 조정자 AI 세션이 나… | 124 |
-| OC-0042 | `290439713508` | OC-0042 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0042 · 그때의 코드 읽기를 지도로 남긴다 — 사람… | 12 |
-| OC-0043 | `734894415590` | OC-0043 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0043 · 코드에서 읽어 적은 규칙을 사람이 «정했다… | 31 |
-| OC-0044 | `242783410934` | OC-0044 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0044 · 저장소마다 plugin 을 골라 켠다 — … | 12 |
-| OC-0045 | `890061885889` | OC-0045 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0045 · AI 세션이 여러 줄 python 을 셸로… | 3 |
-| OC-0046 | `881055387316` | OC-0046 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | OC-0046 · 새 AI 세션이 그 저장소를 처음 연다 —… | 14 |
+| OC-0001 | `530278252764` | OC-0001 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0001 · 요구에서 산출물까지 | 7 |
+| OC-0002 | `797636100554` | OC-0002 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0002 · 지금 어디까지 왔나 | 1 |
+| OC-0003 | `502446059195` | OC-0003 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0003 · 그때 왜 그렇게 했나 | 2 |
+| OC-0004 | `301032638977` | OC-0004 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0004 · 내 요구가 어디까지 갔나 | 14 |
+| OC-0005 | `916435838900` | OC-0005 |  | 수동 | [020_tag_use.md](../OCD/000_OCD_ai_agent_skills/020_tag_use.md) | OC-0005 · 다중 Tag.md 파일 처리 | 27 |
+| OC-0006 | `604118372509` | OC-0006 |  | 수동 | [020_tag_use.md](../OCD/000_OCD_ai_agent_skills/020_tag_use.md) | OC-0006 · 참조를 새로 붙인다 — 기계가 후보를 내고… | 24 |
+| OC-0007 | `149941077295` | OC-0007 |  | 수동 | [020_tag_use.md](../OCD/000_OCD_ai_agent_skills/020_tag_use.md) | OC-0007 · Tag 를 붙인다 — 닻을 심고 별명을 정… | 23 |
+| OC-0008 | `318574220963` | OC-0008 |  | 수동 | [030_cli_setup.md](../OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0008 · 작업 규약을 여러 CLI 로 배포하고, 배… | 17 |
+| OC-0009 | `331327709630` | OC-0009 |  | 수동 | [020_tag_use.md](../OCD/000_OCD_ai_agent_skills/020_tag_use.md) | OC-0009 · 별명이 없는 표기를 만난다 — 평문과 열쇠… | 9 |
+| OC-0010 | `863950727441` | OC-0010 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0010 · AI 의 답변을 사람이 읽는다 | 10 |
+| OC-0011 | `666798926173` | OC-0011 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0011 · 문서를 고치면 그 자리에서 «문장» 이 검… | 22 |
+| OC-0012 | `673771277108` | OC-0012 |  | 수동 | [030_cli_setup.md](../OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0012 · 새 장치에 작업공간을 세운다 | 28 |
+| OC-0013 | `569795094030` | OC-0013 |  | 수동 | [060_adopt_publish.md](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | OC-0013 · 빈 project 에 seed 를 심는다 | 30 |
+| OC-0014 | `576518128301` | OC-0014 |  | 수동 | [060_adopt_publish.md](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | OC-0014 · 문서를 가진 project 를 체계로 옮긴다 | 14 |
+| OC-0015 | `424111690187` | OC-0015 |  | 수동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | OC-0015 · 다중 project 운영 — 나란히 둔 저… | 36 |
+| OC-0016 | `812783168718` | OC-0016 |  | 수동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | OC-0016 · 품은 project 운영 — subtree… | 40 |
+| OC-0017 | `178794841090` | OC-0017 |  | 수동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | OC-0017 · module을 품은 저장소와 module … | 23 |
+| OC-0018 | `645030123654` | OC-0018 |  | 수동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | OC-0018 · 일반 project 가 규격 저장소의 절을… | 10 |
+| OC-0019 | `488470910633` | OC-0019 |  | 수동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | OC-0019 · Top 에서 고친 module 문서를 단독… | 5 |
+| OC-0020 | `340484080144` | OC-0020 |  | 수동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | OC-0020 · module 이 «자기 자신» 을 가리킨 … | 2 |
+| OC-0021 | `815817857745` | OC-0021 |  | 수동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | OC-0021 · 자기 루트 안에서 절이 이사한다 | 15 |
+| OC-0022 | `114099798263` | OC-0022 |  | 수동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | OC-0022 · 형제 루트의 절이 이사한다 | 6 |
+| OC-0023 | `882732763019` | OC-0023 |  | 수동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | OC-0023 · 규격 저장소의 절이 이사한다 | 3 |
+| OC-0024 | `558018616921` | OC-0024 |  | 수동 | [050_spec_edition.md](../OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | OC-0024 · 규격의 버전이 오르고 이행표에 한 줄이 선다 | 14 |
+| OC-0025 | `171016481964` | OC-0025 |  | 수동 | [050_spec_edition.md](../OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | OC-0025 · 단독 저장소를 최신 버전으로 올린다 | 19 |
+| OC-0026 | `432672906778` | OC-0026 |  | 수동 | [050_spec_edition.md](../OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | OC-0026 · module을 품은 저장소와 module … | 24 |
+| OC-0027 | `601150230046` | OC-0027 |  | 수동 | [050_spec_edition.md](../OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | OC-0027 · 문서가 이사하고 script 가 그 이름을… | 31 |
+| OC-0028 | `268253177679` | OC-0028 |  | 수동 | [050_spec_edition.md](../OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | OC-0028 · 밀린 규격버전을 기계가 알린다 | 10 |
+| OC-0029 | `905430954621` | OC-0029 |  | 수동 | [050_spec_edition.md](../OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | OC-0029 · 규격 저장소가 «없는» 작업공간이 그것을 … | 24 |
+| OC-0030 | `660744296669` | OC-0030 |  | 수동 | [020_tag_use.md](../OCD/000_OCD_ai_agent_skills/020_tag_use.md) | OC-0030 · skill 이 Tag 층에 든다 | 24 |
+| OC-0031 | `400305449688` | OC-0031 |  | 수동 | [020_tag_use.md](../OCD/000_OCD_ai_agent_skills/020_tag_use.md) | OC-0031 · 별명에 «절 이름이 아닌 말» 을 붙인다 | 5 |
+| OC-0032 | `355044487490` | OC-0032 |  | 수동 | [050_spec_edition.md](../OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | OC-0032 · 규격을 고치고 «판을 올릴지» 정한다 | 12 |
+| OC-0033 | `689810934370` | OC-0033 |  | 수동 | [050_spec_edition.md](../OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | OC-0033 · 규격이 든 «예시» 가 그 규격을 따른다 | 3 |
+| OC-0034 | `221341513087` | OC-0034 |  | 수동 | [020_tag_use.md](../OCD/000_OCD_ai_agent_skills/020_tag_use.md) | OC-0034 · 인용을 따라가 원문을 확인한다 | 5 |
+| OC-0035 | `135079368068` | OC-0035 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0035 · 생성물을 다시 만들고 그것이 «언제 것인지… | 9 |
+| OC-0036 | `814297317862` | OC-0036 |  | 수동 | [020_tag_use.md](../OCD/000_OCD_ai_agent_skills/020_tag_use.md) | OC-0036 · 루트를 넘는 번호가 그 루트에서 풀린다 | 4 |
+| OC-0037 | `247832808336` | OC-0037 |  | 수동 | [060_adopt_publish.md](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | OC-0037 · 공개본을 내보낸다 — 정리한 이력째 · 공… | 28 |
+| OC-0038 | `602379296595` | OC-0038 |  | 수동 | [060_adopt_publish.md](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | OC-0038 · 다른 언어로 채택한다 — 본문은 그 언어로… | 8 |
+| OC-0039 | `260389675752` | OC-0039 |  | 수동 | [060_adopt_publish.md](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | OC-0039 · 문서에 비밀 등급을 매긴다 — 공개 문서는… | 6 |
+| OC-0040 | `463676947236` | OC-0040 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0040 · 커진 문서를 여러 파일로 나눈다 — 가리키… | 13 |
+| OC-0041 | `300445387112` | OC-0041 |  | 수동 | [070_work_split.md](../OCD/000_OCD_ai_agent_skills/070_work_split.md) | OC-0041 · 여러 저장소의 일을 조정자 AI 세션이 나… | 124 |
+| OC-0042 | `290439713508` | OC-0042 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0042 · 그때의 코드 읽기를 지도로 남긴다 — 사람… | 12 |
+| OC-0043 | `734894415590` | OC-0043 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0043 · 코드에서 읽어 적은 규칙을 사람이 «정했다… | 31 |
+| OC-0044 | `242783410934` | OC-0044 |  | 수동 | [030_cli_setup.md](../OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0044 · 저장소마다 plugin 을 골라 켠다 — … | 12 |
+| OC-0045 | `890061885889` | OC-0045 |  | 수동 | [030_cli_setup.md](../OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0045 · AI 세션이 여러 줄 python 을 셸로… | 3 |
+| OC-0046 | `881055387316` | OC-0046 |  | 수동 | [030_cli_setup.md](../OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0046 · 새 AI 세션이 그 저장소를 처음 연다 —… | 14 |
+| OCD §3.1 | `150939892605` | OCD |  | 자동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | 3.1 운용 시나리오 — 사슬을 따라 읽고 쓴다 — 추적 ·… | 0 |
+| OCD §3.2 | `375069648003` | OCD |  | 자동 | [020_tag_use.md](../OCD/000_OCD_ai_agent_skills/020_tag_use.md) | 3.2 운용 시나리오 — Tag 를 읽고 붙인다 | 0 |
+| OCD §3.3 | `217348726955` | OCD |  | 자동 | [030_cli_setup.md](../OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | 3.3 운용 시나리오 — CLI 배포 · 장치 · plugi… | 0 |
+| OCD §3.4 | `749631752598` | OCD |  | 자동 | [040_many_repos.md](../OCD/000_OCD_ai_agent_skills/040_many_repos.md) | 3.4 운용 시나리오 — 여러 저장소 · module · 절… | 0 |
+| OCD §3.5 | `366060286973` | OCD |  | 자동 | [050_spec_edition.md](../OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | 3.5 운용 시나리오 — 규격 판 · 이행 | 0 |
+| OCD §3.6 | `237388068374` | OCD |  | 자동 | [060_adopt_publish.md](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | 3.6 운용 시나리오 — 채택 · 언어 · 비밀 등급 · 공… | 0 |
+| OCD §3.7 | `887396514021` | OCD |  | 자동 | [070_work_split.md](../OCD/000_OCD_ai_agent_skills/070_work_split.md) | 3.7 운용 시나리오 — 조정자 AI 세션이 일을 나눠 맡긴다 | 0 |
+| OCD §4 파일 지도 | `588984084967` | OCD | 파일 지도 | 자동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 4. 파일 지도 | 2 |
 | Project_Task | `589388193006` |  |  | 수동 | [Project_Task.md](../Project_Task.md) | (파일) | 46 |
 | Q-1 | `852319586767` | Q-1 |  | 수동 | [entry_2026-11-17_q1_hand_metrics_closed.md](../Project_Task/completed_721_750/entry_2026-11-17_q1_hand_metrics_closed.md) | (파일) | 1 |
 | Q-114 | `456630641282` | Q-114 |  | 수동 | [entry_2026-09-12_metrics_exemption.md](../Project_Task/completed_511_540/entry_2026-09-12_metrics_exemption.md) | (파일) | 1 |
@@ -1097,16 +1113,16 @@ tag: t185390181258
 | Traceability §4.1 | `439845527745` | Traceability |  | 자동 | [Traceability.md](../Traceability.md) | 4.1 운용 → 요구 | 3 |
 | Traceability §4.2 | `770347958625` | Traceability |  | 자동 | [Traceability.md](../Traceability.md) | 4.2 요구 → 설계 | 12 |
 | Unit 층 해체 §5 | `416568118634` | Unit 층 해체 |  | 자동 | [work_plan.md](../Works/rule_monitoring_unit_dissolution/work_plan.md) | 5. 순서 — A 가 맨 앞인 이유 | 1 |
-| WP-12 | `778184272634` | WP-12 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 33 |
+| WP-12 | `778184272634` | WP-12 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 34 |
 | WP-13 | `152247525682` | WP-13 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
 | WP-14 | `523866899804` | WP-14 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 12 |
 | WP-15 | `137299127944` | WP-15 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 0 |
 | WP-16 | `120904261970` | WP-16 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 7 |
 | WP-17 | `615032407641` | WP-17 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 201 |
-| WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 36 |
+| WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 37 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 912 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 921 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -2763,7 +2779,7 @@ tag: t185390181258
 | phase_293 | `771223283826` |  |  | 수동 | [phase_293.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_293.md) | (파일) | 4 |
 | phase_294 | `732513074288` |  |  | 수동 | [phase_294.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_294.md) | (파일) | 5 |
 | phase_295 | `930285660257` |  |  | 수동 | [phase_295.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_295.md) | (파일) | 5 |
-| phase_296 | `358692176177` |  |  | 수동 | [phase_296.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_296.md) | (파일) | 2 |
+| phase_296 | `358692176177` |  |  | 수동 | [phase_296.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_296.md) | (파일) | 3 |
 | phase_30 | `676513781941` |  |  | 수동 | [phase_30.md](../Implementation/tag_tool/gen_tags/feature_task/phase_30.md) | (파일) | 4 |
 | phase_30 | `991312459913` |  |  | 수동 | [phase_30.md](../Implementation/rule_monitoring/hooks/feature_task/phase_30.md) | (파일) | 3 |
 | phase_31 | `136205359221` |  |  | 수동 | [phase_31.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_31.md) | (파일) | 2 |
@@ -3891,7 +3907,7 @@ tag: t185390181258
 | work_plan | `988707464915` |  |  | 수동 | [work_plan.md](../Works/traceability_declaration/work_plan.md) | (파일) | 1 |
 | work_plan | `991593496697` |  |  | 수동 | [work_plan.md](../Works/sdd_spec_questions_w11/work_plan.md) | (파일) | 8 |
 | work_plan | `992239331962` |  |  | 수동 | [work_plan.md](../Works/foldered_doc_spec/work_plan.md) | (파일) | 4 |
-| work_plan | `992749364366` |  |  | 수동 | [work_plan.md](../Works/ocd_split/work_plan.md) | (파일) | 5 |
+| work_plan | `992749364366` |  |  | 수동 | [work_plan.md](../Works/ocd_split/work_plan.md) | (파일) | 6 |
 | work_plan | `993206860960` |  |  | 수동 | [work_plan.md](../Works/invocation_map_resync/work_plan.md) | (파일) | 3 |
 | work_plan | `994365358793` |  |  | 수동 | [work_plan.md](../Works/skill_md_anchor_exclusion/work_plan.md) | (파일) | 1 |
 | work_plan | `995511494736` |  |  | 수동 | [work_plan.md](../Works/surface_state_lock_q456/work_plan.md) | (파일) | 3 |

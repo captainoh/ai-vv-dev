@@ -48,7 +48,7 @@ tag: t633545661533
 
 ## 도입 안내 `Guide/adopt_in_new_workspace.md` 를 세웠다
 
-운용 시나리오 [OC-0012](../../OCD/000_OCD_ai_agent_skills.md)<!--r673771277108-->~[OC-0014](../../OCD/000_OCD_ai_agent_skills.md)<!--r576518128301--> 를
+운용 시나리오 [OC-0012](../../OCD/000_OCD_ai_agent_skills/030_cli_setup.md)<!--r673771277108-->~[OC-0014](../../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md)<!--r576518128301--> 를
 **제3자용 절차**로 폈다 — 장치 세우기 · seeding · migration 셋이다.
 
 **규칙과 도구 사용법은 담지 않았다** — 체계와 `doc_migration` 을 가리킨다.

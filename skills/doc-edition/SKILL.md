@@ -242,7 +242,7 @@ python <ai_agent_skills>/scripts/gen_tags.py --root <대상 저장소> --sync-re
 **4 ~ 7 을 한 덩어리로 본다** — 절차·버전 기록·검사가 같은 커밋에 든다.
 
 **판을 적은 «뒤» 검사한다**(`v8.286`) — 적기 전에 검사하면 방금 밟은 판의 검사가 걸러져([DD-RM-65]<!--r731524318750-->) 밟았는데 통과로 읽힌다.
-적은 값은 7 전에 커밋되지 않으므로, 검사가 짚으면 고치고 다시 돌린다. 시나리오 [OC-0025](../../documents/OCD/000_OCD_ai_agent_skills.md)<!--r171016481964--> 흐름 7 · 8 이 이 차례다.
+적은 값은 7 전에 커밋되지 않으므로, 검사가 짚으면 고치고 다시 돌린다. 시나리오 [OC-0025](../../documents/OCD/000_OCD_ai_agent_skills/050_spec_edition.md)<!--r171016481964--> 흐름 7 · 8 이 이 차례다.
 
 ### 7.1 커밋은 판마다, push 는 구간 끝에 한 번 [doc-edition §7.1]<!--t413523550394-->
 
@@ -261,7 +261,7 @@ python <ai_agent_skills>/scripts/gen_tags.py --root <대상 저장소> --sync-re
 **사람이 보는 동안 밟는다.** 걸음 5 의 검사는 서식·링크·frontmatter 를 잡고
 **「뜻이 바뀐 것」은 못 잡는다** — `v8.188` 의 절 이동에서 정규식 하나가 저장소를 절반 망가뜨린 적이 있다.
 
-**규정은 [OC-0025](../../documents/OCD/000_OCD_ai_agent_skills.md)<!--r171016481964--> 흐름 9 · 12 가 갖는다** — 여기는 그 실행 절차다.
+**규정은 [OC-0025](../../documents/OCD/000_OCD_ai_agent_skills/050_spec_edition.md)<!--r171016481964--> 흐름 9 · 12 가 갖는다** — 여기는 그 실행 절차다.
 2026-10-23 전에는 이 구간만 AI 가 커밋하는 «예외» 였다 — 경위: [git_ai_default 계획서](../../documents/Works/git_ai_default/work_plan.md)<!--r443226902065-->
 
 ### 걸음 6 이 «따로» 서는 이유

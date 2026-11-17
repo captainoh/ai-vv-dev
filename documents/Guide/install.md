@@ -69,10 +69,10 @@ git --version; pwsh --version; python --version
 brew install python                     # git 은 Xcode 명령줄 도구에 있다 — 없을 때만 brew install git
 pwsh -c 'Install-Module powershell-yaml -Scope CurrentUser'
 python3 --version                       # PATH 의 첫 python3 가 Homebrew 가 아닐 수 있다(conda 등) — 판 하한은 위 표
-python3 -m venv ~/.venvs/ai-vv-dev && source ~/.venvs/ai-vv-dev/bin/activate   # Homebrew Python 은 시스템 설치를 막는다(PEP 668)
+python3 -m venv ~/.venvs/ai-vv-dev && source ~/.venvs/ai-vv-dev/bin/activate   # 선택 — 검사 · 시험의 PyYAML · pytest 를 깔 자리(Homebrew Python 은 시스템 설치를 막는다 · PEP 668)
 python -m pip install pyyaml pytest
-git --version && python --version && pwsh -v
-# claude 는 이 가상환경을 켠 셸에서 띄운다 — hook 이 «python» 을 부르는데, python3 만 있으면 hook 이 하나도 안 돈다
+git --version && python3 --version && pwsh -v
+# hook 은 가상환경 없이도 돈다 — 실행기가 python 을 먼저, 없으면 python3 를 고른다(3.9 이상)
 ```
 
 ### 1.3 PowerShell 버전 주의 [install §1.3]<!--t255062187652-->
@@ -175,7 +175,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간>
 |---|---|
 | **pwsh 7 이상** | `bootstrap_profile.ps1` 이 `ConvertFrom-Json -AsHashtable`(6.0+)를 쓴다 |
 | **powershell-yaml** | `manifest.yaml`·`local.config.yaml` 파싱 — 없으면 즉시 멈춘다 |
-| **`python` 이 PATH 에** | hook 선언이 `python <경로>` 꼴이다. macOS 기본에는 `python3` 만 있을 수 있다 |
+| **`python` 이나 `python3` 가 PATH 에(3.9 이상)** | hook 은 실행기(`hooks/run_python.sh`)를 거쳐 `python` 을 먼저, 없으면 `python3` 를 고른다 — macOS 기본의 `python3` 만 있어도 돈다. 하나도 못 찾으면 «python 을 찾지 못했다» 한 줄을 내고 작업은 막지 않는다. Codex · Antigravity 의 hook 은 배포할 때 이 장치에서 이름을 골라 박으므로 해석기를 바꾸면 다시 배포한다 |
 
 > **Codex hook 의 명령 꼴도 갈린다** — 어댑터는 `command` 에 **POSIX 꼴**을, `commandWindows` 에만
 > `cmd.exe /c` 꼴을 넣는다. 종전에는 둘 다 `cmd.exe` 라 **mac·linux 에서 hook 이 조용히 전부 죽었다**.
@@ -335,6 +335,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-11-17 (3차)** — §1 macOS 예시의 가상환경을 «선택»(PyYAML · pytest 를 깔 자리)으로 · «claude 는 가상환경을 켠 셸에서 띄운다» 줄을 «hook 은 가상환경 없이도 돈다» 로 · §2.1 «그 장치에 필요한 것» 표의 «`python` 이 PATH 에» 행을 «`python` 이나 `python3`(3.9 이상)» 로 — hook 이 실행기를 거쳐 장치에서 python 을 고른다(대기열 `Q-325` · 감시 설계 [DD-RM-85]<!--r679743071955-->)(Claude Opus 5.5).
 
 - **2026-11-17 (2차)** — §5 «쓴다» — diff 줄 번호 · 덩어리 머리 · «Obsidian 에서» / «VSCode 에서» 단추 둘(Claude Opus 5.5). 경위: [계획서](../Works/chain_review_line_numbers/work_plan.md)<!--r929405298523-->.
 

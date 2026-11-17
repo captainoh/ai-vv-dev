@@ -11,6 +11,7 @@
    2) PreInvocation·PostInvocation·Stop 은 «평면» 이다 — matcher/hooks 묶음이 없다.
    3) 명령을 harness 가 cmd /c 로 «감싸 준다» — 우리가 감싸면 두 번 감긴다.
    4) SessionStart·SessionEnd 가 «없다». 앞엣것은 PreInvocation 으로 근사하고 뒤엣것은 버린다.
+  해석기 이름은 배포하는 장치에서 고른다 — 실행기(sh)는 생성물에 남기지 않는다([DD-RM-85]<!--r679743071955-->).
 .PARAMETER Src   hooks/ 디렉터리 (SoT)
 .PARAMETER Dest  출력 루트 (예: ~/.gemini/config)
 #>
@@ -63,9 +64,14 @@ function Convert-Command([string]$cmd, [string]$root) {
   return $out.Replace('"', '').Trim()
 }
 
+. (Join-Path $PSScriptRoot '../lib/hook_python.ps1')
+
 $srcFile = Join-Path $Src 'hooks.json'
 if (-not (Test-Path $srcFile)) { throw "SoT 를 찾지 못했다: $srcFile" }
 if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $Src '..')).Path }
+
+# 🔴 해석기는 «이 장치» 에서 고른다 — 생성물은 장치마다 따로 만든다([DD-RM-85]<!--r679743071955-->)
+$pyName = Get-HookPythonName
 
 $sot = Get-Content $srcFile -Raw | ConvertFrom-Json
 $outEvents = [ordered]@{}
@@ -84,7 +90,7 @@ foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
       # 시간 상한은 원본 값을 그대로 옮기고, 없으면 그동안 박아 온 60 을 둔다(SDD §18.5.2 — 그 harness 기본값은 30)
       $t = $DEFAULT_TIMEOUT
       if ($h.PSObject.Properties.Name -contains 'timeout' -and $null -ne $h.timeout) { $t = [int]$h.timeout }
-      $handlers += [ordered]@{ type = 'command'; command = (Convert-Command $h.command $RepoRoot); timeout = $t }
+      $handlers += [ordered]@{ type = 'command'; command = (Set-HookPythonName (Convert-Command $h.command $RepoRoot) $pyName); timeout = $t }
     }
     if ($isGrouped) {
       $entry = [ordered]@{}
@@ -107,7 +113,7 @@ foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
 #    PostToolUse 에서 말하면 도구가 깨지므로 H2 는 모아 두고 여기서 낸다(SDD §18.3).
 $drain = Join-Path $RepoRoot 'hooks/agy_notice_drain.py'
 if (Test-Path $drain) {
-  $cmd = 'python ' + $drain      # 🔴 인용하지 않는다 — 위 Convert-Command 와 같은 까닭이다
+  $cmd = $pyName + ' ' + $drain      # 🔴 인용하지 않는다 — 위 Convert-Command 와 같은 까닭이다
   $entry = [ordered]@{ type = 'command'; command = $cmd; timeout = $DEFAULT_TIMEOUT }
   if ($outEvents.Contains('PostInvocation')) { $outEvents['PostInvocation'] = @($outEvents['PostInvocation']) + @($entry) }
   else { $outEvents['PostInvocation'] = @($entry) }

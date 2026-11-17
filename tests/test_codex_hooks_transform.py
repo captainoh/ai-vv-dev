@@ -82,4 +82,73 @@ def test_command_는_감싸지_않고_commandwindows_만_감싼다(built):
     """`command` 에 cmd.exe 를 붙이면 macOS·Linux 에서 hook 이 조용히 죽는다(2026-09-18)."""
     for _, _, oh in _pairs(built):
         assert not oh["command"].startswith("cmd.exe")
-        assert oh["commandWindows"] == "cmd.exe /c " + oh["command"]
+        # 해석기 이름만 다를 수 있다 — POSIX 칸은 장치에서 고른 이름 · Windows 칸은 python([DD-RM-85]<!--r679743071955-->)
+        rest = oh["command"].split(" ", 1)[1]
+        assert oh["commandWindows"] == "cmd.exe /c python " + rest
+
+
+# ── 해석기 이름 — 배포하는 장치에서 고른다([DD-RM-85]<!--r679743071955--> · 대기열 `Q-325`) ──
+
+def _fake_python(bin_dir: Path, name: str, ok: bool) -> None:
+    """판 확인에 ok 로 답하는 가짜 해석기 — Windows 는 `.cmd`, 그 밖은 sh 스크립트."""
+    import os
+    import stat
+    if os.name == "nt":
+        (bin_dir / f"{name}.cmd").write_text(f"@exit /b {0 if ok else 1}\r\n", encoding="ascii")
+    else:
+        p = bin_dir / name
+        p.write_text(f"#!/bin/sh\nexit {0 if ok else 1}\n", encoding="utf-8", newline="\n")
+        p.chmod(p.stat().st_mode | stat.S_IXUSR)
+
+
+def build_with(tmp_path: Path, command: str, fakes: dict) -> dict:
+    """원본 한 줄짜리 선언과 가짜 PATH 로 변환기를 돌린다."""
+    import os
+    src = tmp_path / "hooks"
+    src.mkdir()
+    (src / "hooks.json").write_text(json.dumps({"hooks": {"Stop": [{"hooks": [
+        {"type": "command", "command": command}]}]}}), encoding="utf-8")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for name, ok in fakes.items():
+        _fake_python(bin_dir, name, ok)
+    env = dict(os.environ)
+    env["PATH"] = str(bin_dir)
+    out = tmp_path / "out"
+    r = subprocess.run(
+        [PWSH, "-NoProfile", "-NonInteractive", "-File", str(HANDLER),
+         "-Src", str(src), "-Dest", str(out), "-RepoRoot", "/repo"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
+    assert r.returncode == 0, r.stderr
+    return json.loads((out / "hooks.json").read_text(encoding="utf-8"))["hooks"]["Stop"][0]["hooks"][0]
+
+
+LAUNCHER = 'sh "${CLAUDE_PLUGIN_ROOT}/hooks/run_python.sh" "${CLAUDE_PLUGIN_ROOT}/hooks/x.py" --mode stop'
+
+
+def test_실행기를_벗기고_POSIX_칸은_장치에서_고른_이름이다(tmp_path):
+    """python 이 판 확인에 실패하고 python3 가 돌면 POSIX 칸은 python3 — 생성물에 sh 를 남기지 않는다."""
+    h = build_with(tmp_path, LAUNCHER, {"python": False, "python3": True})
+    assert h["command"] == "python3 /repo/hooks/x.py --mode stop", h
+    assert "run_python.sh" not in json.dumps(h)
+
+
+def test_Windows_칸은_python_그대로다(tmp_path):
+    """cmd.exe 는 실행기를 못 돌린다 — Windows 칸의 이름은 고르지 않는다."""
+    h = build_with(tmp_path, LAUNCHER, {"python": False, "python3": True})
+    assert h["commandWindows"] == "cmd.exe /c python /repo/hooks/x.py --mode stop", h
+
+
+def test_python_이_돌면_python_을_고른다(tmp_path):
+    h = build_with(tmp_path, LAUNCHER, {"python": True, "python3": True})
+    assert h["command"].startswith("python /repo/"), h
+
+
+def test_하나도_못_찾으면_python_을_두고_멈추지_않는다(tmp_path):
+    h = build_with(tmp_path, LAUNCHER, {})
+    assert h["command"].startswith("python /repo/"), h
+
+
+def test_옛_꼴_python_명령도_고른_이름으로_바뀐다(tmp_path):
+    h = build_with(tmp_path, 'python "${CLAUDE_PLUGIN_ROOT}/hooks/x.py"', {"python3": True})
+    assert h["command"] == "python3 /repo/hooks/x.py", h

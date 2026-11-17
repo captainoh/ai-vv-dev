@@ -64,6 +64,17 @@ class HookCommands(unittest.TestCase):
             self.assertIn("gone.py", got[0].message)
             self.assertTrue(got[0].is_error, "D41 은 오류 등급이다")
 
+    def test_counts_the_launcher_as_well_as_the_script(self):
+        """실행기를 거치는 꼴 — 실행기가 사라져도 hook 이 전부 죽는다([DD-RM-85]<!--r679743071955--> · `Q-325`)."""
+        launcher = 'sh "${CLAUDE_PLUGIN_ROOT}/hooks/run_python.sh" "${CLAUDE_PLUGIN_ROOT}/%s"'
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self._repo(tmp, _decl(launcher % "hooks/live.py"), "hooks/live.py")
+            got = C.check_hook_commands(r)
+            self.assertEqual(len(got), 1)
+            self.assertIn("run_python.sh", got[0].message)
+            (r / "hooks/run_python.sh").write_text("", encoding="utf-8")
+            self.assertEqual(C.check_hook_commands(r), [])
+
     def test_reports_the_declaration_itself_when_it_moved(self):
         """폴더는 있는데 선언만 없다 — 개명 의심 (`SR-97` (2)·(3))."""
         with tempfile.TemporaryDirectory() as tmp:

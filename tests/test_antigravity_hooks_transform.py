@@ -108,7 +108,9 @@ def _source_timeouts() -> dict[str, int]:
         for g in groups:
             for h in g["hooks"]:
                 if "timeout" in h:
-                    out[Path(h["command"].split('"')[1]).name] = int(h["timeout"])
+                    # 스크립트(.py)를 열쇠로 — 앞의 실행기(run_python.sh)가 아니다(DD-RM-85 · `Q-325`)
+                    script = next(t for t in h["command"].split('"') if t.endswith(".py"))
+                    out[Path(script).name] = int(h["timeout"])
     return out
 
 
@@ -130,3 +132,53 @@ def test_원본에_없는_줄은_60_이다(built):
             for x in items for h in (x.get("hooks") or [x])]
     rest = [h for h in flat if not any(n in h["command"] for n in want)]
     assert rest and all(h["timeout"] == 60 for h in rest)
+
+
+# ── 해석기 이름 — 배포하는 장치에서 고른다([DD-RM-85]<!--r679743071955--> · 대기열 `Q-325`) ──
+
+def _fake_python(bin_dir: Path, name: str, ok: bool) -> None:
+    import os
+    import stat
+    if os.name == "nt":
+        (bin_dir / f"{name}.cmd").write_text(f"@exit /b {0 if ok else 1}\r\n", encoding="ascii")
+    else:
+        p = bin_dir / name
+        p.write_text(f"#!/bin/sh\nexit {0 if ok else 1}\n", encoding="utf-8", newline="\n")
+        p.chmod(p.stat().st_mode | stat.S_IXUSR)
+
+
+def _build_with(tmp_path: Path, command: str, fakes: dict) -> dict:
+    import os
+    src = tmp_path / "hooks"
+    src.mkdir()
+    (src / "hooks.json").write_text(json.dumps({"hooks": {"Stop": [{"hooks": [
+        {"type": "command", "command": command}]}]}}), encoding="utf-8")
+    (src / "agy_notice_drain.py").write_text("", encoding="utf-8")   # 꺼내기 줄이 생기게
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for name, ok in fakes.items():
+        _fake_python(bin_dir, name, ok)
+    env = dict(os.environ)
+    env["PATH"] = str(bin_dir)
+    out = tmp_path / "out"
+    r = subprocess.run(
+        [PWSH, "-NoProfile", "-NonInteractive", "-File", str(HANDLER),
+         "-Src", str(src), "-Dest", str(out), "-RepoRoot", str(tmp_path)],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
+    assert r.returncode == 0, r.stderr
+    return json.loads((out / "hooks.json").read_text(encoding="utf-8"))["ai-agent-skills"]
+
+
+def test_실행기를_벗기고_장치에서_고른_이름을_박는다(tmp_path):
+    """Mac mini 에는 Antigravity 가 있고 python 이 없다(2026-11-17 재기) — 생성물에 sh 를 남기지 않는다."""
+    ev = _build_with(tmp_path, 'sh "${CLAUDE_PLUGIN_ROOT}/hooks/run_python.sh" "${CLAUDE_PLUGIN_ROOT}/hooks/x.py"',
+                     {"python": False, "python3": True})
+    cmd = ev["Stop"][0]["command"]
+    assert cmd.startswith("python3 ") and cmd.endswith("x.py"), cmd
+    assert "run_python.sh" not in json.dumps(ev)
+
+
+def test_꺼내기_줄도_고른_이름이다(tmp_path):
+    ev = _build_with(tmp_path, 'python "${CLAUDE_PLUGIN_ROOT}/hooks/x.py"', {"python3": True})
+    drain = [h["command"] for h in ev["PostInvocation"] if "agy_notice_drain" in h["command"]]
+    assert drain and drain[0].startswith("python3 "), ev["PostInvocation"]

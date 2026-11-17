@@ -18,7 +18,7 @@
 |---|---|---|
 | 최상위 | `$comment` + `hooks` | **`description` + `hooks`** — `$comment` 는 파싱 오류다 |
 | `matcher` | `Write\|Edit\|MultiEdit\|NotebookEdit` | **`apply_patch`** — 「편집 직후」를 뜻으로 옮긴다 |
-| 명령 | `python "${CLAUDE_PLUGIN_ROOT}/…"` | **절대경로** — `command` 는 그대로, `commandWindows` 만 `cmd.exe /c` 로 감싼다 |
+| 명령 | `sh "${CLAUDE_PLUGIN_ROOT}/hooks/run_python.sh" "${CLAUDE_PLUGIN_ROOT}/…"` | **절대경로** · **실행기를 벗긴다** — `command` 는 이 장치에서 고른 해석기 이름(`python` 먼저 · `python3` 다음 · 3.9 이상 · [DD-RM-85]<!--r679743071955-->), `commandWindows` 는 `cmd.exe /c python …` |
 | `${CLAUDE_PROJECT_DIR}` 인자 | `--root`·`--log` 에 쓰인다 | **뺀다** — payload 의 `cwd` 가 대신한다(§18.5.1) |
 | 시간 상한 `timeout` | 그 hook 줄에 있으면 초 | **그 값 그대로 옮긴다** — 없으면 칸을 만들지 않는다(Codex 기본 600초 · §18.5.2) |
 

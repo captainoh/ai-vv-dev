@@ -12,6 +12,7 @@
    3) 명령: ${CLAUDE_PLUGIN_ROOT} 를 절대경로로 박는다. cmd.exe /c 는 commandWindows 에만 감싼다(직접 spawn 회피 · 2026-09-18).
    4) ${CLAUDE_PROJECT_DIR} 를 쓰는 인자는 «뺀다» — payload 의 cwd 가 대신한다(§18.5.1).
   그리고 시간 상한(timeout)은 원본에 있으면 그 값 그대로 옮긴다 — 없으면 칸을 만들지 않는다(§18.5.2).
+  해석기 이름은 배포하는 장치에서 고른다 — POSIX 칸(command)만 그 이름 · Windows 칸은 python 그대로([DD-RM-85]<!--r679743071955-->).
 .PARAMETER Src   hooks/ 디렉터리 (SoT)
 .PARAMETER Dest  출력 루트 (예: ~/.codex)
 #>
@@ -45,9 +46,15 @@ function Convert-Command([string]$cmd, [string]$root) {
   return $out
 }
 
+. (Join-Path $PSScriptRoot '../lib/hook_python.ps1')
+
 $srcFile = Join-Path $Src 'hooks.json'
 if (-not (Test-Path $srcFile)) { throw "SoT 를 찾지 못했다: $srcFile" }
 if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $Src '..')).Path }
+
+# 🔴 POSIX 칸의 해석기는 «이 장치» 에서 고른다 — 실행기(sh)는 생성물에 남기지 않는다.
+#    Windows 칸은 cmd.exe 라 실행기를 못 돌리고, 이름은 python 그대로 둔다([DD-RM-85]<!--r679743071955-->).
+$pyName = Get-HookPythonName
 
 $sot = Get-Content $srcFile -Raw | ConvertFrom-Json
 $outHooks = [ordered]@{}
@@ -66,7 +73,9 @@ foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
     foreach ($h in $g.hooks) {
       $c = Convert-Command $h.command $RepoRoot
       # command = POSIX 꼴 · commandWindows = cmd.exe 로 감싼 꼴. Codex 가 플랫폼에 맞게 고른다.
-      $handler = [ordered]@{ type = 'command'; command = $c; commandWindows = "cmd.exe /c $c" }
+      $posix = Set-HookPythonName $c $pyName
+      $win = Set-HookPythonName $c 'python'
+      $handler = [ordered]@{ type = 'command'; command = $posix; commandWindows = "cmd.exe /c $win" }
       # 시간 상한은 원본에 있을 때만 그 값 그대로 옮긴다 — 없으면 칸을 만들지 않는다(Codex 기본 600초 · SDD §18.5.2)
       if ($h.PSObject.Properties.Name -contains 'timeout' -and $null -ne $h.timeout) { $handler['timeout'] = [int]$h.timeout }
       $hs += $handler

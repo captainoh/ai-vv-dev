@@ -5,6 +5,7 @@ status: reviewed
 tag: t522656490288
 source:
   - hooks/hooks.json
+  - hooks/run_python.sh
   - hooks/session_close_notice.py
   - hooks/doc_check_notice.py
   - hooks/agy_notice_drain.py
@@ -219,6 +220,10 @@ hooks/hooks.json  (SoT · Claude 가 그대로 읽는다)
 - **이름이 «있다» 가 아니라 «돈다» 로 고른다 — 후보마다 판 하한(3.9) 확인을 표준 입력 없이 한 번 돌려 통과한 첫 후보를 쓴다**
   - 왜: 이름은 있는데 실행하면 안내만 내고 실패하는 껍데기가 있다(Python 없는 Windows 의 스토어 바로가기 · 명령줄 도구 없는 macOS 의 `/usr/bin/python3` — 둘 다 알려진 동작이고 이 묶음에서 재지 않았다). 하한 3.9 는 설치 안내의 하한이자 macOS 기본 `python3` 의 판이다. 확인에 표준 입력을 쓰면 hook 의 payload 를 먹는다.
   - 어기면: 껍데기를 골라 hook 이 다른 오류로 죽거나, 판이 낮은 해석기에서 문법 오류로 죽는다.
+- **고른 이름은 그 장치에 `PATH` 와 함께 남기고, `PATH` 가 같고 그 이름이 아직 있으면 판 확인을 다시 돌리지 않는다 — 남긴 값은 `python` · `python3` 두 이름일 때만 믿는다**
+  - 왜: 판 확인은 python 을 한 번 더 띄운다 — 편집 전 · 편집 직후 hook 은 도구 호출마다 돈다. 2026-11-17 이 PC 에서 실행기를 거친 hook 하나가 `bash -c` 로 감싼 지금 꼴보다 중앙값 95ms 늘었고, 남긴 값을 쓰면 27 ~ 31ms 였다. 남기는 자리는 그 장치의 임시 폴더라 남이 둔 값일 수 있다.
+  - 어기면(늘 확인하면): 도구 호출마다 느려진다 · 어기면(아무 값이나 믿으면): 임시 폴더에 둔 값으로 아무 실행 파일이나 띄운다 · 어기면(`PATH` 를 안 보면): conda 를 켜고 끈 두 길이 서로의 고른 결과를 쓴다.
+  - 확인할 자리: `hooks/run_python.sh` · `tests/test_run_python.py`.
 - **hook 이 부르는 스크립트는 python 3.9 에서 돌아야 한다**
   - 왜: 고르기가 3.9 를 통과시키고, macOS 에서 conda 를 빼면 골리는 것이 3.9.6 이다(2026-11-17 Mac 재기).
   - 어기면: 그 장치에서만 hook 이 문법 오류로 죽는다 — 개발 장치(3.13 · 3.14)의 시험은 이것을 못 잡는다.

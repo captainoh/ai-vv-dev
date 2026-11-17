@@ -10,13 +10,13 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | 새 항목 하나 — 번호는 장부(아래 «필요한 번호») · 대기열에 올리는 일은 들이기 단계(공유 파일) |
-| **이 가지** | `aas-worker-20261117-5` 를 이어 쓴다 — 바탕 `a947308b`(완료 740차 들어감 · 장부에서 앞 회차는 닫혔다 · 같은 이름 새 회차) · 장부 묶음(`aas-worker-20261117-6`)이 들이는 중이라 `main` 이 곧 움직인다 — 작업 단계 첫 걸음에서 합친다 |
-| **변경 대상** | `documents/SDD/030_SDD_skills.md`(§5.5.12 [DD-SK-13]<!--r437301324414--> «화면» 규범에 한 구절 · «문서 열기» 규범 고침 · 변경이력) · `obsidian/chain-review/src/engine/worddiff.ts`(줄마다 옛 · 새 줄 번호 · 덩어리 머리) · `obsidian/chain-review/src/engine/collect.ts`(덩어리 제목을 문서에서 찾기 — 물음 2 가 (가)일 때) · `obsidian/chain-review/src/view.ts`(줄 번호 칸 · 덩어리 머리 · 열기 단추) · `obsidian/chain-review/src/main.ts`(보관함 안 자리 찾기 · Obsidian / VSCode 열기 · 설정 «기본 열기») · `obsidian/chain-review/styles.css`(줄 번호 칸) · `obsidian/chain-review/test/engine.test.ts` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 Phase — 번호는 장부) · `documents/Works/chain_review_line_numbers/work_plan.md` · `documents/Works/chain_review_line_numbers/work_task.md` · `documents/Works/chain_review_line_numbers/walkthrough.md` |
+| **이 가지** | `aas-worker-20261117-5` 를 이어 쓴다 — 가지는 `a947308b`(완료 740차) 위에 있다 · 장부 묶음이 들어가 원래 작업 폴더 `main` = `origin/main` = `118d5d22`(판 `v8.304` · 조정자 2026-11-17) — 이 계획의 바탕은 `118d5d22` 로 보고, 작업 단계 첫 걸음에서 합친다 |
+| **변경 대상** | `documents/SDD/030_SDD_skills.md`(§5.5.12 [DD-SK-13]<!--r437301324414--> «화면» 규범에 한 구절 · «문서 열기» 규범 고침 · §5.5.4 [DD-SK-05]<!--r682768128807--> 의 «`main` 합치기» 두 자리를 «기준 가지 합치기» 로 · 변경이력) · `obsidian/chain-review/src/engine/worddiff.ts`(줄마다 옛 · 새 줄 번호 · 덩어리 머리) · `obsidian/chain-review/src/engine/collect.ts`(덩어리 제목을 문서에서 찾기 — 물음 2 가 (가)일 때) · `obsidian/chain-review/src/view.ts`(줄 번호 칸 · 덩어리 머리 · 열기 단추) · `obsidian/chain-review/src/main.ts`(보관함 안 자리 찾기 · Obsidian / VSCode 열기 · 설정 «기본 열기») · `obsidian/chain-review/styles.css`(줄 번호 칸) · `obsidian/chain-review/test/engine.test.ts` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 Phase — 번호는 장부) · `documents/Works/chain_review_line_numbers/work_plan.md` · `documents/Works/chain_review_line_numbers/work_task.md` · `documents/Works/chain_review_line_numbers/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(새 항목 등록 · 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · `documents/.doc_provenance.json` · 신선도 기준선 · 장부 커밋본(`land`) · 보관함에 다시 놓기(사람 확인 뒤) |
 | **제공 · 필요** | 제공 — 덩어리 줄의 옛 · 새 줄 번호(엔진 자료) · 필요 — 없다(git 출력의 `@@ -a,b +c,d @@` 를 이미 읽는다) |
 | **필요한 번호** | 대기열 1 · Phase 1(Feature `skills/doc_procedure`) · 요구 0 · 설계 항목 0(`DD-SK-13` 을 고친다) — 번호는 작업 단계를 열 때 조정자 AI 세션이 장부로 준다 |
-| **사슬 항목** | 고침 — [DD-SK-13]<!--r437301324414-->(«화면» · «문서 열기» 규범) · 요구 [SR-217]<!--r437315466820--> 그대로 — «지운 글과 더한 글을 낱말 단위로 본다» 는 약속은 같고 줄 번호는 보이는 수단이다 |
-| **사슬 층 · 멈출 자리** | 멈춤 «검토 화면 줄 번호 설계»(`SDD` 030 §5.5.12) → 멈춤 «검토 화면 줄 번호 코드»(엔진 · 화면 · 시험 · Phase) → 들이기 전 보고 |
+| **사슬 항목** | 고침 — [DD-SK-13]<!--r437301324414-->(«화면» · «문서 열기» 규범) · [DD-SK-05]<!--r682768128807-->(«`main` 합치기» → «기준 가지 합치기» · 낱말 맞춤) · 요구 [SR-217]<!--r437315466820--> 그대로 — «지운 글과 더한 글을 낱말 단위로 본다» 는 약속은 같고 줄 번호는 보이는 수단이다 |
+| **사슬 층 · 멈출 자리** | 멈춤 «검토 화면 줄 번호 설계»(`SDD` 030 §5.5.12 · §5.5.4 `DD-SK-05` 낱말 — 같은 파일이라 한 멈춤) → 멈춤 «검토 화면 줄 번호 코드»(엔진 · 화면 · 시험 · Phase) → 들이기 전 보고 |
 | **판 올림 예측** | 안 올림 — 규격과 검사기를 고치지 않는다 |
 | **검사 무게** | 가볍다 — 엔진 시험과 시험 고리 · 표면 검토는 설계 030 하나 |
 | **승인** | 사슬 층은 조정자 AI 세션이 내용 검토 뒤 승인한다(맡긴 범위) — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌». 사람의 말 «diff 화면에서 라인수가 보이게 하고자 함.» · «(1) diff 화면에서 편집이 가능한지? (2) 문서열기를 누르면 vscode 창에서 열리는데, obsidian 이나 vscode 에서 열리는 것을 선택할 수 있게 했으면 함.»(2026-11-17) — (1) 편집은 조정자가 사람에게 답한다 · 이 계획에 넣지 않는다 |
@@ -96,6 +96,19 @@ status: draft
 
 **시험** — «실제 경로 → 보관함 안 경로» 표 만들기를 엔진 쪽 함수로 떼어(`obsidian` 을 가져오지 않는다) 시험한다: 임시 폴더에 보관함 · symlink(Windows 는 디렉터리 junction) · 대상 저장소를 심고, 대상 안 파일은 보관함 경로로 · 대상 밖(떼어 낸 폴더) 파일은 «없음» 으로 나오는지. `vscode://` 주소 꼴(드라이브 문자 · 빈칸 · 한글 경로의 인코딩)도 함수 시험. 실제 창 열림은 사람이 본다.
 
+## 4.2 설계 [DD-SK-05]<!--r682768128807--> 의 «`main` 합치기» 를 skill 낱말에 맞춘다(조정 쪽 판단 · 2026-11-17)
+
+장부 묶음(`v8.304`)이 skill([doc-coordinate §4]<!--r464488048096--> · `worker_side.md`)만 «제 가지에 기준 가지(원래 작업 폴더가 꺼낸 가지 — `main` · `main2` 등 · 감시 설계 [DD-RM-79]<!--r220421373998-->) 합치기» 로 고쳐, 설계와 낱말이 어긋났다.
+원래 작업 폴더 `check_all` 에 신선도 STALE 하나(설계 030 ← `skills/`)로 남아 있다 — 이 고침 뒤에 찍는다.
+
+| 자리(`118d5d22` 기준) | 지금 | 고침(안) |
+|---|---|---|
+| 475행 근처 — 들이기 차례 규범의 끝 | «… 우회하지 않고 `main` 합치기부터 다시 한다.» | «… 우회하지 않고 기준 가지 합치기부터 다시 한다.» |
+| 493행 근처 — 한 묶음이 들어간 뒤 규범 | «… 남은 작업 단계 묶음에 «제 가지에 `main` 합치기» 를 알려야 하고 …» | «… 남은 작업 단계 묶음에 «제 가지에 기준 가지(원래 작업 폴더가 꺼낸 가지 · [DD-RM-79]<!--r220421373998-->) 합치기» 를 알려야 하고 …» |
+
+- 왜: 기본 가지가 `main` 이 아닌 저장소가 있다(`triangle_game` `main2`) — 이 묶음의 [DD-SK-13]<!--r437301324414--> 4차와 같은 결이다.
+- 뜻은 바뀌지 않는다 — 낱말만 skill 과 감시 설계에 맞춘다. 같은 파일(설계 030)이라 «설계» 멈춤 하나에 함께 둔다.
+
 ## 5. 시험
 
 | 갈래 | 무엇을 재나 |
@@ -126,6 +139,8 @@ status: draft
 | 되돌리기 | 이 묶음의 커밋을 되돌린다 — 보관함에 놓인 판은 다시 놓는다 | — |
 
 ## 변경이력
+
+- **2026-11-17 (3차)** — 바탕을 `118d5d22`(장부 묶음 들어감 · `v8.304`)로 · 설계 [DD-SK-05]<!--r682768128807--> 낱말 맞춤을 더했다(4.2 절 · 조정 쪽 판단). Claude Opus 5.5.
 
 - **2026-11-17 (2차)** — «문서 열기» 를 Obsidian / VSCode 중 고르기를 더했다(조정자 덧붙임 · 사람의 말 (2)) — 4.1 절 · 물음 3 · 4 · 변경 대상에 `main.ts`. Claude Opus 5.5.
 

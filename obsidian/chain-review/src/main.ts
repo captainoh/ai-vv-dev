@@ -1,0 +1,142 @@
+// Chain Review — Obsidian plugin entry (design [DD-SK-13]<!--r437301324414-->).
+// A person sees chain-document changes across many work folders in one window, word by word.
+// The plugin only reads: no git writes, no network, no AI calls.
+
+import { App, FileSystemAdapter, Notice, Plugin, PluginSettingTab, Setting } from "obsidian";
+import { existsSync, readdirSync, statSync } from "node:fs";
+import * as path from "node:path";
+import { ChainReviewView, VIEW_TYPE } from "./view.ts";
+
+export type Layout = "inline" | "split";
+
+export interface ChainReviewSettings {
+  /** Repository folders, one absolute path each. Empty → every git repository right under the vault. */
+  repos: string[];
+  /** Show every changed file, not only chain documents. */
+  showAll: boolean;
+  layout: Layout;
+}
+
+const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline" };
+
+/** Extensions the OS default app may open — never anything that could run. */
+const OPENABLE = new Set([".md", ".txt", ".yaml", ".yml", ".json", ".csv"]);
+
+export default class ChainReviewPlugin extends Plugin {
+  settings: ChainReviewSettings = { ...DEFAULTS };
+
+  async onload(): Promise<void> {
+    await this.loadSettings();
+    this.registerView(VIEW_TYPE, (leaf) => new ChainReviewView(leaf, this));
+    this.addRibbonIcon("git-compare", "Chain Review", () => void this.openView("tab"));
+    this.addCommand({ id: "open", name: "검토 화면 열기", callback: () => void this.openView("tab") });
+    this.addCommand({ id: "open-window", name: "검토 화면을 새 창으로", callback: () => void this.openView("window") });
+    this.addSettingTab(new ChainReviewSettingTab(this.app, this));
+  }
+
+  async loadSettings(): Promise<void> {
+    const data = (await this.loadData()) as Partial<ChainReviewSettings> | null;
+    this.settings = { ...DEFAULTS, ...(data ?? {}) };
+    if (!Array.isArray(this.settings.repos)) this.settings.repos = [];
+  }
+
+  async saveSettings(): Promise<void> {
+    await this.saveData(this.settings);
+  }
+
+  async openView(where: "tab" | "window"): Promise<void> {
+    const leaf = this.app.workspace.getLeaf(where);
+    await leaf.setViewState({ type: VIEW_TYPE, active: true });
+    this.app.workspace.revealLeaf(leaf);
+  }
+
+  /** The vault folder on disk, or null on a non-desktop adapter. */
+  vaultBase(): string | null {
+    const ad = this.app.vault.adapter;
+    return ad instanceof FileSystemAdapter ? ad.getBasePath() : null;
+  }
+
+  /** Repositories to read: the settings, or the git repositories right under the vault. */
+  repoList(): string[] {
+    const listed = this.settings.repos.map((r) => r.trim()).filter((r) => r !== "");
+    if (listed.length > 0) return listed;
+    const base = this.vaultBase();
+    if (!base) return [];
+    const found: string[] = [];
+    for (const name of readdirSync(base)) {
+      if (name.startsWith(".")) continue;
+      const dir = path.join(base, name);
+      try {
+        const dotGit = path.join(dir, ".git");
+        if (statSync(dir).isDirectory() && existsSync(dotGit) && statSync(dotGit).isDirectory()) found.push(dir);
+      } catch {
+        // unreadable entry — skip
+      }
+    }
+    return found.sort();
+  }
+
+  /** Open a file: inside the vault in the editor, outside with the OS default app (text files only). */
+  async openFile(abs: string): Promise<void> {
+    const base = this.vaultBase();
+    if (base) {
+      const rel = path.relative(base, abs);
+      if (!rel.startsWith("..") && !path.isAbsolute(rel)) {
+        await this.app.workspace.openLinkText(rel.split(path.sep).join("/"), "", true);
+        return;
+      }
+    }
+    if (!OPENABLE.has(path.extname(abs).toLowerCase())) {
+      new Notice(`글 파일이 아니라 열지 않습니다: ${abs}`);
+      return;
+    }
+    const electron = (window as unknown as { require: (m: string) => { shell: { openPath: (p: string) => Promise<string> } } }).require("electron");
+    const err = await electron.shell.openPath(abs);
+    if (err) new Notice(`열지 못했습니다: ${err}`);
+  }
+}
+
+class ChainReviewSettingTab extends PluginSettingTab {
+  plugin: ChainReviewPlugin;
+
+  constructor(app: App, plugin: ChainReviewPlugin) {
+    super(app, plugin);
+    this.plugin = plugin;
+  }
+
+  display(): void {
+    const { containerEl } = this;
+    containerEl.empty();
+    new Setting(containerEl)
+      .setName("저장소")
+      .setDesc("한 줄에 저장소 폴더 하나(절대경로). 비워 두면 보관함 바로 아래의 git 저장소를 읽습니다. 떼어 낸 작업 폴더는 git 이 알려 주므로 적지 않습니다.")
+      .addTextArea((ta) => {
+        ta.setValue(this.plugin.settings.repos.join("\n")).onChange(async (v) => {
+          this.plugin.settings.repos = v.split(/\r?\n/).map((s) => s.trim()).filter((s) => s !== "");
+          await this.plugin.saveSettings();
+        });
+        ta.inputEl.rows = 5;
+      });
+    new Setting(containerEl)
+      .setName("모든 바뀐 파일 보기")
+      .setDesc("끄면 사슬 문서(운용 · 요구 · 설계 · 시험과 그 변경이력, 추적 표)만 보입니다.")
+      .addToggle((t) =>
+        t.setValue(this.plugin.settings.showAll).onChange(async (v) => {
+          this.plugin.settings.showAll = v;
+          await this.plugin.saveSettings();
+        }),
+      );
+    new Setting(containerEl)
+      .setName("diff 보기")
+      .addDropdown((d) =>
+        d
+          .addOption("inline", "한 줄로")
+          .addOption("split", "좌우 나란히")
+          .setValue(this.plugin.settings.layout)
+          .onChange(async (v) => {
+            this.plugin.settings.layout = v === "split" ? "split" : "inline";
+            await this.plugin.saveSettings();
+          }),
+      );
+  }
+}

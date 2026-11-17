@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-16
+updated: 2026-11-17
 status: draft
 tag: t682138365086
 source:
@@ -32,8 +32,11 @@ source:
   - skills/doc-coordinate/SKILL.md
   - skills/doc-coordinate/references/handover.md
   - skills/doc-coordinate/references/worker_names.md
+  - obsidian/chain-review/src/
+  - install/deploy_obsidian_plugin.ps1
 implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
-             DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09, DD-SK-10, DD-SK-11, DD-SK-12]
+             DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09, DD-SK-10, DD-SK-11, DD-SK-12,
+             DD-SK-13]
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -43,7 +46,7 @@ implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
 |------|------|
 | **상위** | [스킬묶음](../../../SDD/030_SDD_skills.md)<!--r794295322084--> 「문서 절차」 — 그 위는 설계가 가리킨다([체계 §5.9]<!--r333758366061--> 상향 단일) |
 | **진척** | [feature_task.md](feature_task.md)<!--r662879854391--> |
-| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25)<br>**`doc-edition`** — 규격버전 이행(2026-09-08) · **`doc-adopt`** — 채택 게이트(2026-09-17)<br>**`doc-coordinate`** — 여러 저장소의 일을 나눠 맡기기(2026-10-29 · 조정자 AI 세션 쪽 · 작업자 AI 세션 쪽은 `doc-work` 의 소절) |
+| **대상** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace` · `doc-migrate` · `doc-seed`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별 skill(2026-08-23 · 넷째는 08-25)<br>**`doc-edition`** — 규격버전 이행(2026-09-08) · **`doc-adopt`** — 채택 게이트(2026-09-17)<br>**`doc-coordinate`** — 여러 저장소의 일을 나눠 맡기기(2026-10-29 · 조정자 AI 세션 쪽 · 작업자 AI 세션 쪽은 `doc-work` 의 소절)<br>**검토 화면** — 사람이 사슬 문서의 변경을 직접 보는 Obsidian 플러그인 `obsidian/chain-review/`(2026-11-17 · skill 이 아니다 · `doc-coordinate` 가 가리킨다) |
 | **만든 경위(박제)** | [`Works/skillization`](../../../Works/skillization/work_plan.md)<!--r196404732546--> (2026-07-29 완료) |
 | **작성자** | Claude (Opus 5, 1M context) |
 
@@ -165,6 +168,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-17 (`Q-461`)** — [Phase 261](feature_task/phase_261.md)<!--r369743942223--> 을 열었다 — 검토 화면(Obsidian 플러그인 `aas-chain-review`) · 배포 스크립트 · 시험 고리 · `check_all` `TEST_DIRS` 한 줄 · 안내서 새 절 · `doc-coordinate` §6 한 줄(설계 [DD-SK-13]<!--r437301324414--> — `implements` 에 더함 · `source:` 에 플러그인 원본과 배포 스크립트). 경위: [계획서](../../../Works/chain_review_app/work_plan.md)<!--r574612527439-->(Claude Opus 5.5).
 
 - **2026-11-17 (`Q-455`)** — [Phase 260](feature_task/phase_260.md)<!--r666590579081--> 을 열고 닫았다 — `doc-work` 작업자 쪽과 `doc-coordinate` §3 · §6 이 «멈춤 보고는 직접 회차를 끝낸 뒤» 차례를 갖는다(설계 [DD-SK-11]<!--r341076145645-->). 경위: [`Q-455` 계획서](../../../Works/stop_report_after_surface_q455/work_plan.md)<!--r346355517014-->.
 

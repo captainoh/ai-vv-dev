@@ -1,0 +1,248 @@
+// Chain Review — the view: a tree on the left, a word-level diff on the right.
+// Every piece of document text goes in as text (createEl/createSpan with `text`) — never as HTML.
+
+import { ItemView, Notice, WorkspaceLeaf } from "obsidian";
+import * as path from "node:path";
+import { Review } from "./engine/collect.ts";
+import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
+import { countChars, splitAnchors, toSide } from "./engine/worddiff.ts";
+import type { Hunk, Segment } from "./engine/worddiff.ts";
+import type ChainReviewPlugin from "./main.ts";
+
+export const VIEW_TYPE = "aas-chain-review";
+
+interface Selected {
+  repo: string;
+  worktree: string;
+  lane: Lane;
+  file: FileChange;
+}
+
+const STATUS_LABEL: Record<string, string> = { A: "새", M: "고침", D: "지움", U: "새(추적 전)" };
+const LANE_LABEL: Record<Lane, string> = { uncommitted: "미커밋", committed: "가지의 커밋" };
+
+export class ChainReviewView extends ItemView {
+  plugin: ChainReviewPlugin;
+  review: Review | null = null;
+  selected: Selected | null = null;
+  busy = false;
+  treeEl!: HTMLElement;
+  diffEl!: HTMLElement;
+  statusEl!: HTMLElement;
+
+  constructor(leaf: WorkspaceLeaf, plugin: ChainReviewPlugin) {
+    super(leaf);
+    this.plugin = plugin;
+  }
+
+  getViewType(): string {
+    return VIEW_TYPE;
+  }
+
+  getDisplayText(): string {
+    return "Chain Review";
+  }
+
+  getIcon(): string {
+    return "git-compare";
+  }
+
+  async onOpen(): Promise<void> {
+    const root = this.contentEl;
+    root.empty();
+    root.addClass("cr-root");
+
+    const bar = root.createDiv({ cls: "cr-bar" });
+    const refresh = bar.createEl("button", { text: "새로고침" });
+    refresh.addEventListener("click", () => void this.refresh());
+
+    const allLabel = bar.createEl("label", { cls: "cr-check" });
+    const all = allLabel.createEl("input", { type: "checkbox" });
+    all.checked = this.plugin.settings.showAll;
+    allLabel.createSpan({ text: "모든 바뀐 파일" });
+    all.addEventListener("change", async () => {
+      this.plugin.settings.showAll = all.checked;
+      await this.plugin.saveSettings();
+      this.renderTree();
+    });
+
+    const layout = bar.createEl("select");
+    layout.createEl("option", { text: "한 줄로", value: "inline" });
+    layout.createEl("option", { text: "좌우 나란히", value: "split" });
+    layout.value = this.plugin.settings.layout;
+    layout.addEventListener("change", async () => {
+      this.plugin.settings.layout = layout.value === "split" ? "split" : "inline";
+      await this.plugin.saveSettings();
+      void this.renderDiff();
+    });
+
+    const pop = bar.createEl("button", { text: "새 창으로" });
+    pop.addEventListener("click", () => void this.plugin.openView("window"));
+
+    this.statusEl = bar.createSpan({ cls: "cr-status" });
+
+    const body = root.createDiv({ cls: "cr-body" });
+    this.treeEl = body.createDiv({ cls: "cr-tree" });
+    this.diffEl = body.createDiv({ cls: "cr-diff" });
+    this.diffEl.createDiv({ cls: "cr-empty", text: "왼쪽에서 문서를 고르세요." });
+
+    await this.refresh();
+  }
+
+  async onClose(): Promise<void> {
+    this.contentEl.empty();
+  }
+
+  async refresh(): Promise<void> {
+    if (this.busy) return;
+    this.busy = true;
+    this.statusEl.setText("읽는 중…");
+    try {
+      const repos = this.plugin.repoList();
+      if (repos.length === 0) {
+        this.statusEl.setText("읽을 저장소가 없습니다 — 설정에서 적으세요.");
+        this.treeEl.empty();
+        return;
+      }
+      this.review = new Review(repos);
+      await this.review.refresh();
+      this.statusEl.setText(`저장소 ${repos.length}개 · ${new Date().toLocaleTimeString()}`);
+      this.renderTree();
+      if (this.selected) await this.renderDiff();
+    } catch (e) {
+      this.statusEl.setText(`읽지 못했습니다: ${String((e as Error).message ?? e)}`);
+    } finally {
+      this.busy = false;
+    }
+  }
+
+  private visible(files: FileChange[]): FileChange[] {
+    return this.plugin.settings.showAll ? files : files.filter((f) => f.chain);
+  }
+
+  renderTree(): void {
+    const tree = this.treeEl;
+    tree.empty();
+    const reports: RepoReport[] = this.review?.reports ?? [];
+    for (const rep of reports) {
+      const repoEl = tree.createEl("details", { cls: "cr-repo" });
+      repoEl.open = true;
+      const sum = repoEl.createEl("summary", { text: path.basename(rep.repo) });
+      sum.title = rep.repo;
+      if (rep.error) repoEl.createDiv({ cls: "cr-error", text: rep.error });
+      for (const wt of rep.worktrees) this.renderWorktree(repoEl, rep, wt);
+    }
+  }
+
+  private renderWorktree(parent: HTMLElement, rep: RepoReport, wt: WorktreeReport): void {
+    const shown = (["uncommitted", "committed"] as Lane[]).map((l) => this.visible(wt.lanes[l]).length);
+    const total = shown[0] + shown[1];
+    const wtEl = parent.createEl("details", { cls: "cr-wt" });
+    wtEl.open = total > 0;
+    const label = `${wt.branch ?? "(detached)"} — ${path.basename(wt.path)}${wt.isMain ? " · 원래 폴더" : ""}`;
+    const sum = wtEl.createEl("summary", { text: total > 0 ? `${label} (${total})` : `${label} · 변경 없음` });
+    sum.title = wt.path;
+    if (wt.error) wtEl.createDiv({ cls: "cr-error", text: wt.error });
+    for (const lane of ["uncommitted", "committed"] as Lane[]) {
+      const files = this.visible(wt.lanes[lane]);
+      if (files.length === 0) continue;
+      const laneName = lane === "committed" && wt.baseLabel ? `${LANE_LABEL[lane]} (${wt.baseLabel} 에서 갈린 뒤)` : LANE_LABEL[lane];
+      const laneEl = wtEl.createDiv({ cls: "cr-lane" });
+      laneEl.createDiv({ cls: "cr-lane-name", text: laneName });
+      for (const f of files) {
+        const row = laneEl.createDiv({ cls: "cr-file" });
+        if (this.isSelected(rep.repo, wt.path, lane, f)) row.addClass("is-selected");
+        row.createSpan({ cls: `cr-badge cr-badge-${f.status}`, text: STATUS_LABEL[f.status] ?? f.status });
+        row.createSpan({ cls: "cr-path", text: f.path });
+        const counts = row.createSpan({ cls: "cr-counts" });
+        if (f.added !== null) counts.createSpan({ cls: "cr-n-add", text: `+${f.added}` });
+        if (f.removed !== null) counts.createSpan({ cls: "cr-n-del", text: ` −${f.removed}` });
+        row.title = `${f.path} · 줄 수`;
+        row.addEventListener("click", () => {
+          this.selected = { repo: rep.repo, worktree: wt.path, lane, file: f };
+          this.renderTree();
+          void this.renderDiff();
+        });
+      }
+    }
+  }
+
+  private isSelected(repo: string, wt: string, lane: Lane, f: FileChange): boolean {
+    const s = this.selected;
+    return !!s && s.repo === repo && s.worktree === wt && s.lane === lane && s.file.path === f.path;
+  }
+
+  async renderDiff(): Promise<void> {
+    const el = this.diffEl;
+    const s = this.selected;
+    if (!s || !this.review) return;
+    el.empty();
+    const head = el.createDiv({ cls: "cr-diff-head" });
+    head.createSpan({ cls: "cr-diff-title", text: s.file.path });
+    head.createSpan({ cls: "cr-diff-lane", text: ` · ${LANE_LABEL[s.lane]} · ${path.basename(s.worktree)}` });
+    const open = head.createEl("button", { text: "문서 열기" });
+    open.addEventListener("click", async () => {
+      try {
+        const abs = this.review?.absPath(s.repo, s.worktree, s.lane, s.file.path) ?? null;
+        if (!abs) {
+          new Notice("지운 파일이라 열 문서가 없습니다.");
+          return;
+        }
+        await this.plugin.openFile(abs);
+      } catch (e) {
+        new Notice(String((e as Error).message ?? e));
+      }
+    });
+    const countsEl = head.createSpan({ cls: "cr-counts" });
+
+    let hunks: Hunk[];
+    try {
+      hunks = await this.review.diff(s.repo, s.worktree, s.lane, s.file.path);
+    } catch (e) {
+      el.createDiv({ cls: "cr-error", text: String((e as Error).message ?? e) });
+      return;
+    }
+    const c = countChars(hunks);
+    countsEl.createSpan({ cls: "cr-n-add", text: ` +${c.added}` });
+    countsEl.createSpan({ cls: "cr-n-del", text: ` −${c.removed}` });
+    countsEl.title = "더한 · 지운 글자 수(빈칸 제외)";
+    if (hunks.length === 0) {
+      el.createDiv({ cls: "cr-empty", text: "글의 차이가 없습니다(줄 끝이나 권한만 바뀌었을 수 있습니다)." });
+      return;
+    }
+    const split = this.plugin.settings.layout === "split";
+    for (const h of hunks) {
+      if (h.heading) el.createDiv({ cls: "cr-hunk", text: h.heading });
+      else el.createDiv({ cls: "cr-hunk", text: "…" });
+      const body = el.createDiv({ cls: split ? "cr-split" : "cr-inline" });
+      for (const line of h.lines) {
+        if (split) {
+          const side = toSide(line);
+          this.renderSegments(body.createDiv({ cls: side.left === null ? "cr-cell cr-none" : "cr-cell" }), side.left ?? []);
+          this.renderSegments(body.createDiv({ cls: side.right === null ? "cr-cell cr-none" : "cr-cell" }), side.right ?? []);
+        } else {
+          this.renderSegments(body.createDiv({ cls: "cr-line" }), line.segments);
+        }
+      }
+    }
+  }
+
+  /** Put segments in as text. Hidden anchors become a small mark with the anchor in its tooltip. */
+  private renderSegments(target: HTMLElement, segs: Segment[]): void {
+    if (segs.length === 0) {
+      target.createSpan({ text: " " });
+      return;
+    }
+    for (const seg of segs) {
+      const span = target.createSpan({ cls: `cr-seg cr-${seg.kind}` });
+      for (const part of splitAnchors(seg.text)) {
+        if (part.anchor) {
+          const a = span.createSpan({ cls: "cr-anchor", text: "#" });
+          a.title = part.text;
+        } else {
+          span.appendText(part.text);
+        }
+      }
+    }
+  }
+}

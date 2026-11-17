@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-17
-status: draft
+status: closed
 tag: t992749364366
 ---
 
@@ -12,7 +12,7 @@ tag: t992749364366
 |------|------|
 | **대기열** | 없다 — 조정자 AI 세션이 추천해 사람이 고른 묶음이다(«권고안으로 선택» · 2026-11-17). 검사 `D69` 경고 기준선(완료 754차)이 근거다 |
 | **이 가지** | `aas-worker-20261117-12` 새 회차 — 바탕 `3aef60e6`(= 원래 폴더 `main` = `origin/main` · 판 `v8.305` · 조정자 AI 세션 확인 2026-11-17) |
-| **이 걸음** | 계획 단계 — 이 계획서를 커밋하고 보고한다 · push 없음 · `OCD` 는 옮기지 않는다 |
+| **이 걸음** | 닫았다(2026-11-17) — 완료 757차 · 판 `v8.306` |
 | **변경 대상** | 작업 단계에서 고칠 파일 — 권고(6 절 물음 1 ~ 6)대로일 때다<br>`documents/OCD/000_OCD_ai_agent_skills.md`(진입 파일로 줄인다) · `documents/OCD/000_OCD_ai_agent_skills/`(새 짝 폴더 · 조각 일곱) · `documents/OCD/CHANGELOG.md`(새 파일 · 변경이력을 옮긴다) · `scripts/check_docs.py`(`OCD` 를 «진입 파일 + 조각» 으로 읽는 도우미 · `_scenarios` · 검사 `D25` 자리) · `scripts/surface_candidates.py`(`OCD` 후보 고르기) · `tests/test_edition_commit_delegation.py`(실물 `OCD` 를 읽는 시험) · 새 단위 시험(나뉜 `OCD` 읽기) · `documents/SDD/020_SDD_rule_monitoring/100_chain.md`(설계 항목 하나) · `documents/SDD/020_SDD_rule_monitoring.md`(진입 `implements` 가 바뀌면) · `documents/change_contract.yaml`(«조각 → 진입점» 규칙 — 물음 6) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · 새 Phase 파일 하나 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md` · 완료 이력 새 항목과 색인 · Phase 색인 · `documents/Works/README.md` · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선(`documents/.doc_warnings.json`) · 사슬 집계(`documents/Traceability.md`) · 판을 올리면 체계 변경로그 · 이행표 |
 | **손대지 않는 것** | 원래 폴더 · 다른 저장소 · `OCD` 의 문장(옮기기만 한다 — 예측된 차이는 물음 4) · 대기열 `Q-457` · `Q-467` 의 폴더와 파일 |
@@ -221,7 +221,12 @@ tag: t992749364366
 
 ## 10. 결과
 
-(마감 때 채운다)
+- 권고 일곱(가)로 갔다 — 조각 머리 꼴만 «## 3.N 운용 시나리오 — <묶음 이름>» 으로 바꿨다(물음 2 «결정»)
+- 걸음: 계획 `09af38cb` · 설계 `2eae439f` · 코드 `404b83e6` · 나누기 `24c08574` · 판과 들이기
+- 크기: 진입 파일 12,570 · 조각 16,796 ~ 31,304 · `OCD/CHANGELOG.md` 67,121 바이트 — `검사 D69` 기준선 5 → 4
+- 같은 답: 시나리오 46(집합) · 알려진 ID · `검사 D25` · 사슬 집계가 나누기 전과 같다 — 시나리오 «차례» 만 조각 차례를 따른다
+- 판: **올렸다 — `v8.306`**(물음 7 예측대로) · [판올림판정]<!--r822839541044--> «쓸 수 있는 것이 늘었다» · 이행 없음
+- 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r850828539669--> 가 갖는다
 
 ## 변경이력
 

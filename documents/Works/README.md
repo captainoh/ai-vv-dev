@@ -446,6 +446,7 @@ tag: t489237488650
 | `ocd_scenario_form` | [`OCD` 시나리오에서 표를 걷었다](ocd_scenario_form/walkthrough.md)<!--r851715434699--> | 2026-08-28 |
 | `ocd_scenario_item_rollout` | [시나리오 «항목» 규격 잇기 — 경위](ocd_scenario_item_rollout/walkthrough.md)<!--r729263319416--> | 2026-09-05 |
 | `ocd_scope_and_mapping` | [`OCD` 범위 절 이동과 요구 20건 잇기](ocd_scope_and_mapping/walkthrough.md)<!--r296950231815--> | 2026-08-23 |
+| `ocd_split` | [운용 개념 `OCD` 를 짝 폴더의 조각으로 나눈다](ocd_split/walkthrough.md)<!--r850828539669--> | 2026-11-17 |
 | `output_style_tool_recall` | [계획대로 되지 않은 것 — 도구 환기를 매 턴 자리로](output_style_tool_recall/walkthrough.md)<!--r432331322910--> | 2026-09-18 |
 | `parallel_bundles_w19` | [예정 항목의 병렬 실행(묶음 `W19`)](parallel_bundles_w19/walkthrough.md)<!--r156112405095--> | 2026-11-14 |
 | `parallel_scheduling_w21` | [여러 묶음을 의존으로 짜서 함께 돌리고, 부딪힘은 등급으로 푼다(묶음 `W21`)](parallel_scheduling_w21/walkthrough.md)<!--r108288449855--> | 2026-11-14 |

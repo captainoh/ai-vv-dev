@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-17 | `v8.306` | [`OCD` 도 «폴더가 된 문서» 로 나눌 수 있다](Changelog/change_log_2026-11-17_v8.306_ocd_folder_document.md)<!--r621040111272--> | 050_format.md 의 [type목록]<!--r227778700382--> 아래 메모(`ocd` 한 문단) · `check_docs.py` 의 사슬 층 읽기 도우미(`layer_entry` · `layer_docs` · `ocd_entry` · `ocd_docs`)와 `OCD` 를 읽는 자리 · `gen_traceability.py` 의 `MRS` 단 |
 | 2026-11-17 | `v8.305` | [고쳐 나가는 문서가 나눌 만큼 커지면 알린다(`검사 D69`)](Changelog/change_log_2026-11-17_v8.305_doc_size_alarm.md)<!--r349339680148--> | 규격 [검사목록]<!--r111260224460--> 의 `검사 D69` 행 · 설정 열쇠 `doc_read_bytes` |
 | 2026-11-17 | `v8.304` | [따르는 저장소가 규격 저장소를 찾는 작업공간은 «원래 작업 폴더의 부모» 다](Changelog/change_log_2026-11-17_v8.304_spec_repo_from_original_folder.md)<!--r880448103104--> | 규격 설계 [DD-DS-29]<!--r149924754519--> «project 생성기가 공용 함수에 닿는 법»(`documents/SDD/040_SDD_documentation_system/034_generated.md`) |
 | 2026-11-17 | `v8.303` | [꼬리 붙은 절 번호(`§7.2-A`)를 한 토큰으로 읽고 숨은번호를 토큰 뒤에 붙인다](Changelog/change_log_2026-11-17_v8.303_tail_section_refs.md)<!--r145483109864--> | `scripts/check_docs.py` · `052_reference.md` · `980_glossary.md` · skill `doc-verify` |

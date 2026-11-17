@@ -319,6 +319,29 @@ class TestRegressionStep(unittest.TestCase):
             (r.root / "skills" / "doc-x" / "SKILL.md").write_bytes(b"# x\n")
             self.assertEqual(A.code_changed(r.root), ["skills/doc-x/SKILL.md"])
 
+    def test_skill_안_스크립트를_잡는다(self) -> None:
+        """🔴 본 시험 — `Q-462`. skill 안 `.py` · `.yaml` 만 고쳐도 13단계가 돈다.
+
+        배포 해시 시험이 skill 폴더 안 파일을 다 읽는다 — 빠지면 배포를 빠뜨린 커밋이 조용하다.
+        """
+        with TempRepo() as r:
+            self._repo(r.root)
+            d = r.root / "skills" / "doc-x"
+            (d / "scripts").mkdir(parents=True)
+            (d / "templates").mkdir()
+            (d / "scripts" / "x.py").write_bytes(b"x = 1\n")
+            (d / "templates" / "t.yaml").write_bytes(b"a: 1\n")
+            self.assertEqual(sorted(A.code_changed(r.root)),
+                             ["skills/doc-x/scripts/x.py", "skills/doc-x/templates/t.yaml"])
+
+    def test_skills_바로_아래_생성물은_안_잡는다(self) -> None:
+        """짝 — `skills/.doc_warnings.json` 은 경고 기준선이다. 잡으면 문서 작업마다 회귀가 돈다."""
+        with TempRepo() as r:
+            self._repo(r.root)
+            (r.root / "skills").mkdir()
+            (r.root / "skills" / ".doc_warnings.json").write_bytes(b"{}\n")
+            self.assertEqual(A.code_changed(r.root), [])
+
     def test_매트릭스_자신도_잡는다(self) -> None:
         """대조군 — `manifest.yaml` 은 폴더가 아니라 «파일» 이다."""
         with TempRepo() as r:

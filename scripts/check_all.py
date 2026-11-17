@@ -195,13 +195,15 @@ TEST_STEP = "13) 회귀 시험"
 #    의 실물과 배포본을 맞댄다. 그것들이 빠지면 **skill 을 새로 만든 그 커밋에서
 #    13단계가 조용하다** — 2026-08-29 오전에 실제로 그 사고가 났고(doc-migrate 배포 누락)
 #    오후에 넣은 이 단계가 그것을 «못 잡는» 상태였다.
-#    🔴 확장자를 자리마다 다르게 둔다 — `skills/` 는 `.md` 가 입력이고 `.py` 가 아니다.
+#    🔴 확장자를 자리마다 다르게 둔다 — `skills/` 는 skill 폴더 안의 `.md` · `.py` · `.yaml` 이 입력이다
+#       (`Q-462` · DD-RM-21 — 배포 해시 시험이 skill 폴더 안 파일을 읽는다 · 2026-11-17 에 꼴이 이 셋이다).
+#       `skills/` 바로 아래 생성물(`.doc_warnings.json`)은 확장자로 걸러진다 — 기준선 갱신이 회귀를 부르지 않는다.
 TEST_DIRS = {
     "scripts/": (".py",),
     "tests/": (".py",),
     "hooks/": (".py", ".json"),
     "adapters/": (".py", ".ps1"),
-    "skills/": (".md",),          # test_integration — 배포 대상 집합
+    "skills/": (".md", ".py", ".yaml"),  # test_integration — 배포 대상 집합 · 해시 대조(Q-462)
     "commands/": (".md",),        # 〃
     "agents/": (".md",),          # 〃 (codex TOML 로 변환된다)
     "profiles/": (".md", ".json"),  # 〃 — 플레이스홀더 잔존 검사

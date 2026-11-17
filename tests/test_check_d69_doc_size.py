@@ -1,0 +1,123 @@
+# -*- coding: utf-8 -*-
+"""`검사 D69` — 고쳐 나가는 문서가 나눌 만큼 커졌다 (`Q-329`).
+
+설계: [DD-RM-86]<!--r252669589737--> · 설정 열쇠 [설정파일]<!--r284756006030--> 의 `doc_read_bytes`.
+요구: [SR-220]<!--r829492292534--> — 검증 칸을 그대로 짝으로 둔다.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import check_docs as C  # noqa: E402
+
+LF = chr(10)
+
+
+def _doc(tmp: Path, rel: str, typ: str, size: int, extra: list[str] | None = None,
+         status: str = "draft") -> Path:
+    head = LF.join(["---", f"type: {typ}", "updated: 2026-11-17", f"status: {status}",
+                    *(extra or []), "---", "", "# 제목", ""]) + LF
+    body = head + "x" * max(0, size - len(head.encode("utf-8")))
+    p = tmp / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(body.encode("utf-8"))
+    assert len(p.read_bytes()) == size
+    return p
+
+
+def _d69(tmp: Path, p: Path, cap: int = 1000) -> list:
+    doc = C.load(p, tmp)
+    return [x for x in C.check_doc_size(doc, C.Thresholds(doc_read_bytes=cap)) if x.code == "D69"]
+
+
+# ── 뜬다 · 침묵한다 ────────────────────────────────────────────────────────
+
+def test_D69_문턱을_넘긴_갱신형에서_뜬다(tmp_path: Path):
+    p = _doc(tmp_path, "documents/SDD/010_SDD_x.md", "sdd", 1001)
+    got = _d69(tmp_path, p)
+    assert len(got) == 1
+    assert "1,001" in got[0].message and "1,000" in got[0].message
+
+
+def test_D69_문턱_이하는_침묵한다(tmp_path: Path):
+    p = _doc(tmp_path, "documents/SDD/010_SDD_x.md", "sdd", 1000)
+    assert _d69(tmp_path, p) == []
+
+
+# ── 빼는 것 넷 ─────────────────────────────────────────────────────────────
+
+def test_D69_생성물_색인은_침묵한다(tmp_path: Path):
+    p = _doc(tmp_path, "documents/Works/README.md", "works_index", 5000)
+    assert _d69(tmp_path, p) == []
+
+
+def test_D69_generated_by_가_있으면_침묵한다(tmp_path: Path):
+    p = _doc(tmp_path, "documents/glossary_candidates.md", "reference", 5000,
+             extra=["generated_by: tools/harvest_glossary.py"])
+    assert _d69(tmp_path, p) == []
+
+
+def test_D69_박제는_침묵한다(tmp_path: Path):
+    p = _doc(tmp_path, "documents/Decisions/0001_x.md", "decision", 5000)
+    assert _d69(tmp_path, p) == []
+
+
+def test_D69_누적은_침묵한다(tmp_path: Path):
+    p = _doc(tmp_path, "documents/SDD/CHANGELOG.md", "changelog", 5000)
+    assert _d69(tmp_path, p) == []
+
+
+def test_D69_닫힌_작업_묶음_안은_침묵한다(tmp_path: Path):
+    _doc(tmp_path, "documents/Works/b/work_plan.md", "work_plan", 300, status="closed")
+    p = _doc(tmp_path, "documents/Works/b/tables.md", "reference", 5000)
+    assert _d69(tmp_path, p) == []
+
+
+def test_D69_열린_작업_묶음_안은_뜬다(tmp_path: Path):
+    _doc(tmp_path, "documents/Works/b/work_plan.md", "work_plan", 300)
+    p = _doc(tmp_path, "documents/Works/b/tables.md", "reference", 5000)
+    assert len(_d69(tmp_path, p)) == 1
+
+
+def test_D69_계획서가_없는_작업_폴더_안은_뜬다(tmp_path: Path):
+    p = _doc(tmp_path, "documents/Works/b/tables.md", "reference", 5000)
+    assert len(_d69(tmp_path, p)) == 1
+
+
+def test_D69_문서_루트_밖은_침묵한다(tmp_path: Path):
+    p = _doc(tmp_path, "skills/s/references/long.md", "reference", 5000)
+    assert _d69(tmp_path, p) == []
+
+
+# ── 문턱 · 편집 순간 ───────────────────────────────────────────────────────
+
+def test_D69_기본_문턱은_래칫_1차다():
+    assert C.Thresholds().doc_read_bytes == 103000
+
+
+def test_D69_설정_파일로_문턱을_바꾼다(tmp_path: Path):
+    (tmp_path / C.CONFIG_NAME).write_text('{"doc_read_bytes": 300}', encoding="utf-8")
+    th = C.Thresholds.load(tmp_path, {})
+    assert th.doc_read_bytes == 300
+    p = _doc(tmp_path, "documents/SDD/010_SDD_x.md", "sdd", 301)
+    assert len([x for x in C.check_doc_size(C.load(p, tmp_path), th) if x.code == "D69"]) == 1
+
+
+def test_D69_설정_열쇠가_전수에_든다():
+    assert "doc_read_bytes" in C.config_keys()
+
+
+def test_D69_편집_순간과_일괄_검사가_같다(tmp_path: Path):
+    p = _doc(tmp_path, "documents/SDD/010_SDD_x.md", "sdd", 2001)
+    th = C.Thresholds(doc_read_bytes=2000)
+    one = [(x.code, x.message) for x in C.run_one(tmp_path, p, th) if x.code == "D69"]
+    allr = [(x.code, x.message) for x in C.run(tmp_path, "documents", th) if x.code == "D69"]
+    assert one and one == allr
+
+
+def test_D69_코드가_등재됐다():
+    assert "D69" in C.CODE_DESC
+    assert "D69" in C.UNIVERSAL_CODES

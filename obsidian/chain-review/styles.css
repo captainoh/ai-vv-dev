@@ -127,3 +127,4 @@
 
 .cr-empty { color: var(--text-muted); padding: 12px 0; font-family: var(--font-interface); }
 .cr-error { color: var(--text-error); white-space: pre-wrap; }
+.cr-note { color: var(--text-warning); margin-left: 12px; font-size: var(--font-ui-smaller); }

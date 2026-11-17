@@ -40,8 +40,19 @@ export interface WorktreeInfo {
 export interface WorktreeReport extends WorktreeInfo {
   base: string | null; // commit the "committed" lane starts from
   baseLabel: string | null;
+  /** Why there is no base — for example "원격 없음". Null when there is one. */
+  baseNote: string | null;
   lanes: Record<Lane, FileChange[]>;
+  /** A lane with more files than the cap: its file count. Its file list is left empty. */
+  oversize: Partial<Record<Lane, number>>;
   error?: string;
+}
+
+/** A lane with more files than this is not read file by file (design DD-SK-13 «읽는 때»). */
+export const LANE_CAP = 500;
+
+export interface CollectOptions {
+  laneCap?: number;
 }
 
 export interface RepoReport {
@@ -152,21 +163,39 @@ async function revOk(cwd: string, ref: string): Promise<string | null> {
   return sha === "" ? null : sha;
 }
 
-/** The commit the "committed" lane starts from, and its label. */
-async function findBase(wt: WorktreeInfo): Promise<{ base: string | null; label: string | null }> {
-  let def = "main";
-  const sym = await git(wt.path, "symbolic-ref", ["--quiet", "--short", "refs/remotes/origin/HEAD"], { okCodes: [1, 128] });
-  if (sym.trim().startsWith("origin/")) def = sym.trim().slice("origin/".length);
-  // The original work folder sits on the default branch — its own commits not yet on the remote.
-  // A detached work folder compares with the local default branch first.
-  const candidates = wt.isMain || wt.branch === def ? [`origin/${def}`] : [def, `origin/${def}`];
-  for (const ref of candidates) {
-    const sha = await revOk(wt.path, ref);
-    if (!sha) continue;
-    const mb = (await git(wt.path, "merge-base", [sha, "HEAD"], { okCodes: [1] })).trim();
-    if (mb) return { base: mb, label: ref };
+export interface Base {
+  base: string | null;
+  label: string | null;
+  note: string | null;
+}
+
+/** The upstream of a local branch (`origin/main2`), or null when it has none. */
+async function upstreamOf(cwd: string, branch: string): Promise<string | null> {
+  const out = await git(cwd, "rev-parse", ["--abbrev-ref", "--symbolic-full-name", `${branch}@{upstream}`], { okCodes: [128] });
+  const name = out.trim();
+  return name === "" ? null : name;
+}
+
+/**
+ * The commit the "committed" lane starts from (design DD-SK-13 — no branch name is fixed):
+ * the original work folder starts from its branch's upstream; a detached work folder starts from
+ * where it parted from the branch the original work folder has checked out. `origin/HEAD` is not used.
+ */
+export async function findBase(wt: WorktreeInfo, originalBranch: string | null): Promise<Base> {
+  let ref: string | null;
+  if (wt.isMain) {
+    if (!wt.branch) return { base: null, label: null, note: "가지 없음(detached)" };
+    ref = await upstreamOf(wt.path, wt.branch);
+    if (!ref) return { base: null, label: null, note: "원격 없음" };
+  } else {
+    if (!originalBranch) return { base: null, label: null, note: "원래 폴더의 가지 없음" };
+    ref = originalBranch;
   }
-  return { base: null, label: null };
+  const sha = await revOk(wt.path, ref);
+  if (!sha) return { base: null, label: ref, note: `${ref} 를 찾지 못함` };
+  const mb = (await git(wt.path, "merge-base", [sha, "HEAD"], { okCodes: [1] })).trim();
+  if (!mb) return { base: null, label: ref, note: `${ref} 와 갈린 점 없음` };
+  return { base: mb, label: ref, note: null };
 }
 
 async function readHeadText(cwd: string, rev: string, rel: string): Promise<string | null> {
@@ -191,7 +220,7 @@ async function typeOf(wt: string, rel: string, lane: Lane, status: Status, base:
   return text === null ? null : frontmatterType(text.slice(0, 4096));
 }
 
-async function laneFiles(wt: WorktreeInfo, lane: Lane, base: string | null): Promise<FileChange[]> {
+async function laneFiles(wt: WorktreeInfo, lane: Lane, base: string | null, cap: number): Promise<FileChange[] | number> {
   let pairs: Array<[Status, string]> = [];
   let counts = new Map<string, { added: number | null; removed: number | null }>();
   if (lane === "uncommitted") {
@@ -209,6 +238,8 @@ async function laneFiles(wt: WorktreeInfo, lane: Lane, base: string | null): Pro
     pairs = parseNameStatus(await git(wt.path, "diff-tree", ["-r", "--name-status", "-z", "--no-renames", base, "HEAD", "--"]));
     counts = parseNumstat(await git(wt.path, "diff-tree", ["-r", "--numstat", "-z", "--no-renames", base, "HEAD", "--"]));
   }
+  // Too many files: do not read headers one by one — report the count instead.
+  if (pairs.length > cap) return pairs.length;
   const files: FileChange[] = [];
   for (const [status, rel] of pairs) {
     const type = await typeOf(wt.path, rel, lane, status, base);
@@ -229,22 +260,32 @@ async function laneFiles(wt: WorktreeInfo, lane: Lane, base: string | null): Pro
 }
 
 /** Collect one repository: every worktree git knows, each split into two lanes. */
-export async function collectRepo(repo: string): Promise<RepoReport> {
+export async function collectRepo(repo: string, opts: CollectOptions = {}): Promise<RepoReport> {
+  const cap = opts.laneCap ?? LANE_CAP;
   let infos: WorktreeInfo[];
   try {
     infos = parseWorktrees(await git(repo, "worktree", ["list", "--porcelain"]));
   } catch (e) {
     return { repo, worktrees: [], error: String((e as Error).message ?? e) };
   }
+  const originalBranch = infos.find((w) => w.isMain)?.branch ?? null;
   const worktrees: WorktreeReport[] = [];
   for (const wt of infos) {
     try {
-      const { base, label } = await findBase(wt);
-      const uncommitted = await laneFiles(wt, "uncommitted", base);
-      const committed = await laneFiles(wt, "committed", base);
-      worktrees.push({ ...wt, base, baseLabel: label, lanes: { uncommitted, committed } });
+      const b = await findBase(wt, originalBranch);
+      const lanes: Record<Lane, FileChange[]> = { uncommitted: [], committed: [] };
+      const oversize: Partial<Record<Lane, number>> = {};
+      for (const lane of ["uncommitted", "committed"] as Lane[]) {
+        const r = await laneFiles(wt, lane, b.base, cap);
+        if (typeof r === "number") oversize[lane] = r;
+        else lanes[lane] = r;
+      }
+      worktrees.push({ ...wt, base: b.base, baseLabel: b.label, baseNote: b.note, lanes, oversize });
     } catch (e) {
-      worktrees.push({ ...wt, base: null, baseLabel: null, lanes: { uncommitted: [], committed: [] }, error: String((e as Error).message ?? e) });
+      worktrees.push({
+        ...wt, base: null, baseLabel: null, baseNote: null,
+        lanes: { uncommitted: [], committed: [] }, oversize: {}, error: String((e as Error).message ?? e),
+      });
     }
   }
   return { repo, worktrees };
@@ -254,16 +295,22 @@ export async function collectRepo(repo: string): Promise<RepoReport> {
 export class Review {
   repos: string[];
   reports: RepoReport[] = [];
+  opts: CollectOptions;
 
-  constructor(repos: readonly string[]) {
+  constructor(repos: readonly string[], opts: CollectOptions = {}) {
     this.repos = repos.map((r) => path.resolve(r));
+    this.opts = opts;
   }
 
-  async refresh(): Promise<RepoReport[]> {
-    const out: RepoReport[] = [];
-    for (const r of this.repos) out.push(await collectRepo(r));
-    this.reports = out;
-    return out;
+  /** Read every repository in turn. `onRepo` runs as each one finishes, so a view can show it at once. */
+  async refresh(onRepo?: (rep: RepoReport, index: number, total: number) => void): Promise<RepoReport[]> {
+    this.reports = [];
+    for (let i = 0; i < this.repos.length; i++) {
+      const rep = await collectRepo(this.repos[i], this.opts);
+      this.reports.push(rep);
+      onRepo?.(rep, i, this.repos.length);
+    }
+    return this.reports;
   }
 
   /** Find a listed file — throws PathRefused if the repo, worktree or path was not listed. */

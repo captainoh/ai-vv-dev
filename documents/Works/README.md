@@ -277,6 +277,7 @@ tag: t489237488650
 | `chain_one_step_up` | [사슬을 «한 칸씩» 잇는다](chain_one_step_up/walkthrough.md)<!--r400362294122--> | 2026-08-17 |
 | `chain_ownership_rule` | [사슬 규칙을 «방향» 에서 «소유» 로](chain_ownership_rule/walkthrough.md)<!--r122590050458--> | 2026-08-23 |
 | `chain_review_app` | [사슬 문서 검토 앱(aas 묶음 마) `Q-461`](chain_review_app/walkthrough.md)<!--r918581391357--> | 2026-11-17 |
+| `chain_review_base_fix` | [검토 화면(Chain Review)의 기준 가지 · 느린 첫 읽기 고침 `Q-463`](chain_review_base_fix/walkthrough.md)<!--r929617313004--> | 2026-11-17 |
 | `chain_silence_table_titles` | [침묵 표 제목 가르기 · 절 순서 교정](chain_silence_table_titles/walkthrough.md)<!--r678490220372--> | 2026-09-01 |
 | `chain_skill_for_implementation` | [사슬의 넷째 층에 skill 을 세웠다](chain_skill_for_implementation/walkthrough.md)<!--r794085478180--> | 2026-08-25 |
 | `chain_skills_alignment` | [사슬 skill 셋 정합과 순서 장치](chain_skills_alignment/walkthrough.md)<!--r772884892354--> | 2026-08-23 |

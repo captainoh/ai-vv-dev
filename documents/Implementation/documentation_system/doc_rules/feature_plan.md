@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-16
+updated: 2026-11-17
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
@@ -69,6 +69,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-17 (`Q-460` 닫음)** — [Phase 202](feature_task/phase_202.md)<!--r649578134185--> 을 열고 닫았다(완료 741차 · `v8.304`) — 따르는 저장소가 규격 저장소를 찾는 작업공간을 «원래 작업 폴더의 부모» 로([DD-DS-29]<!--r149924754519-->) · 이 저장소 코드는 없고 찾는 몇 줄은 따르는 저장소가 판을 따라 고친다. 경위: 조율형 `ledger_worktree_ops_q458_q460`.
 
 - **2026-11-16** — [Phase 201](feature_task/phase_201.md)<!--r928536448961--> 을 열고 닫았다 — `Q-450`: 체계 묶음병렬 표에 «계획서 · 진척(조정 기록)의 자리» 한 행 · 조율형과 용어집은 가리킴. 경위: 조율형 `rule_touchup_q450_q451`.
 

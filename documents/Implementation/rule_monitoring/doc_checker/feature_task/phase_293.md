@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-17
-status: draft
+status: closed
 tag: t771223283826
 ---
 
@@ -13,8 +13,8 @@ tag: t771223283826
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [292](phase_292.md)<!--r807891170921--> · 경위: 조율형 — [`Q-458` · `Q-459` · `Q-460` 계획서](../../../../Works/ledger_worktree_ops_q458_q460/work_plan.md)<!--r423176909462--> |
 | **대기열** | `Q-458` · `Q-459` |
 | **이행** | 감시 설계 [DD-RM-79]<!--r220421373998--> «25.1 장부의 꼴»(`land` 를 쓰는 자리) · «25.2 번호를 세는 법»(기준 가지) · 기준 가지 표기를 따르는 [DD-RM-80]<!--r507461917199--> · [DD-RM-82]<!--r185256378122--> |
-| **변경 대상** | `scripts/number_ledger.py`(`MAIN` 상수를 걷고 `base_branch` · `need_base` · `branch_worktree` · 쓰는 곳 여섯 · `land` 거부 · `list` 문구 · `check` 건너뜀) · 시험 `tests/test_number_ledger.py`(`LandWhere` · `BaseBranch`) · skill 곁 문서 `skills/doc-work/references/worker_side.md` |
-| **상태** | 작업 단계 — 코드 멈춤(미커밋) |
+| **변경 대상** | `scripts/number_ledger.py`(`MAIN` 상수를 걷고 `base_branch` · `need_base` · `branch_worktree` · 쓰는 곳 여섯 · `land` 거부 · `list` 문구 · `check` 건너뜀) · 시험 `tests/test_number_ledger.py`(`LandWhere` · `BaseBranch`) · skill 곁 문서 `skills/doc-work/references/worker_side.md` · 들이기에서 `skills/doc-coordinate/SKILL.md` §4 의 «제 가지에 `main` 합치기» 와 `worker_side.md` 의 같은 뜻 두 자리를 «기준 가지» 로(조정 쪽 결정 2026-11-17 — 그 skill 에는 변경이력 절이 없어 경위는 여기 둔다) |
+| **상태** | 닫았다(2026-11-17) — 완료 741차 · 판 `v8.304` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261117-6` |
 
 ### 조정 기록
@@ -41,5 +41,7 @@ tag: t771223283826
 | `LandWhere` — `list` 문구 | 앞으로 감기 뒤 «close-branch 가 지운다» |
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — 닫았다(들이기 단계 · 완료 741차 · `v8.304`) · «기준 가지» 낱말을 skill 세 자리에 맞췄다.
 
 - **2026-11-17** — 최초 작성(작업 단계 · Claude Opus 5.5).

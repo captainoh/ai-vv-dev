@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-17
-status: draft
+status: closed
 tag: t344951244075
 ---
 
@@ -15,7 +15,7 @@ tag: t344951244075
 | **대기열** | `Q-325` |
 | **이행** | 감시 설계 [DD-RM-85]<!--r679743071955--> — 요구 [SR-218]<!--r449119878828--> |
 | **변경 대상** | `hooks/run_python.sh`(새 파일) · `hooks/hooks.json` · `adapters/lib/hook_python.ps1`(새 파일) · `adapters/claude_hooks_to_codex/handler.ps1` · `adapters/claude_hooks_to_codex/README.md` · `adapters/claude_hooks_to_antigravity/handler.ps1` · `tests/test_run_python.py`(새 파일) · `tests/test_codex_hooks_transform.py` · `tests/test_antigravity_hooks_transform.py` · `tests/test_check_d41_d42.py` · `documents/Guide/install.md` |
-| **상태** | 코드 멈춤 — 미커밋(조정자 승인 대기) |
+| **상태** | 닫힘 — 들였다(`d4fb9189` · 완료 749차 · 2026-11-17) · Mac 실기 M4 ~ M6 은 조율형 [walkthrough](../../../../Works/hook_interpreter_q325/walkthrough.md)<!--r263194487073--> 가 갖는다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261117-8` |
 
 ### 조정 기록
@@ -56,6 +56,8 @@ tag: t344951244075
 배포(`sync_all`)는 하지 않았다 — 들이기 끝에 원래 작업 폴더에서만 한다. 변환기가 바뀌므로 그때 Codex 선언의 재승인이 든다([DD-RM-44]<!--r836101048345-->).
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — 닫았다 — 들임 `d4fb9189` · 완료 749차(Claude Opus 5.5).
 
 - **2026-11-17** — 열었다 · 코드 멈춤(Claude Opus 5.5).
 

@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 749 | 2026-11-17 | [hook 이 `python` 이름 없이 `python3` 만 있는 장치에서도 돈다 — 실행기가 장치에서 python 을 고른다(`Q-325`) · 판 그대로](completed_721_750/entry_2026-11-17_q325_hook_interpreter.md) |  |
 | 748 | 2026-11-17 | [`SyRS` 사건 트리거를 가리키기만 하던 대기열 칸을 닫는다 — 감시는 `SyRS` §4 표가 갖는다(`Q-3`) · 판 그대로](completed_721_750/entry_2026-11-17_q3_syrs_trigger_pointer_closed.md) |  |
 | 747 | 2026-11-17 | [손으로 적은 수치를 없애는 일은 다른 길로 이미 이뤄져 닫는다(`Q-1`) · 판 그대로](completed_721_750/entry_2026-11-17_q1_hand_metrics_closed.md)<!--r852319586767--> |  |
 | 746 | 2026-11-17 | [검토 화면을 새 창으로 열면 그 잎을 불러와 앞에 세우고, 열지 못하면 그 잎에 까닭을 보인다(`Q-466`) · 판 그대로](completed_721_750/entry_2026-11-17_q466_chain_review_popout.md)<!--r827944163880--> | |

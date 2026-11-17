@@ -279,6 +279,7 @@ tag: t489237488650
 | `chain_review_app` | [사슬 문서 검토 앱(aas 묶음 마) `Q-461`](chain_review_app/walkthrough.md)<!--r918581391357--> | 2026-11-17 |
 | `chain_review_base_fix` | [검토 화면(Chain Review)의 기준 가지 · 느린 첫 읽기 고침 `Q-463`](chain_review_base_fix/walkthrough.md)<!--r929617313004--> | 2026-11-17 |
 | `chain_review_line_numbers` | [검토 화면(Chain Review) diff 에 줄 번호 · 문서 열기 고르기 `Q-464`](chain_review_line_numbers/walkthrough.md)<!--r496360397372--> | 2026-11-17 |
+| `chain_review_newtab` | [검토 화면(Chain Review) 새 창에 빈 탭이 생기는 결함](chain_review_newtab/walkthrough.md)<!--r631999212961--> | 2026-11-17 |
 | `chain_review_popout` | [검토 화면(Chain Review) 새 창 결함 고침](chain_review_popout/walkthrough.md)<!--r299295364668--> | 2026-11-17 |
 | `chain_review_units` | [검토 화면(Chain Review) 다듬기 — 수에 단위 · 덩어리 머리의 숨은번호 · 나무 폭 끌기](chain_review_units/walkthrough.md)<!--r607002880145--> | 2026-11-17 |
 | `chain_silence_table_titles` | [침묵 표 제목 가르기 · 절 순서 교정](chain_silence_table_titles/walkthrough.md)<!--r678490220372--> | 2026-09-01 |

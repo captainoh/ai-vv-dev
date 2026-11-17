@@ -1,7 +1,8 @@
 ---
 type: work_task
 updated: 2026-11-17
-status: draft
+status: closed
+tag: t231278778517
 ---
 
 # 진척 — 검토 화면(Chain Review) 새 창에 빈 탭이 생기는 결함
@@ -9,10 +10,10 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 들이기 단계(`Q-467`) |
-| **다음 작업** | 등록과 닫기 · 생성기 · 장부 `land` · 앞으로 감기 · push |
+| **현재 단계** | 닫았다(2026-11-17) — 설계 `60d1fd15` · 코드 `fe0a18de` · 들이기(완료 750차) |
+| **다음 작업** | 없다 — 보관함에 다시 놓기 · 화면 확인 · 최종 평가는 조정자가 사람에게 묻는다 |
 | **차단 요소** | 없음 |
-| **계획** | [work_plan.md](work_plan.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r221500495826--> |
 
 ## 단계
 
@@ -20,8 +21,8 @@ status: draft
 |---|---|---|
 | 계획 | 끝 — `64ac66c6` · `5759fc18` | Chain Review 코드 전수 · `docs_vault` 플러그인 읽기 · Obsidian `getLeaf` 본체 읽기 · 원인 판정 · 고칠 안 · 시험 · 물음 넷 |
 | 멈춤 «새 창 빈 탭 설계» | 끝 — 조정자 승인(위임) · 커밋 `60d1fd15` | 계획서 원인 확인 · 창 가름 근거 · 설계 030 §5.5.12 한 구절 · 변경이력 8차 |
-| 멈춤 «새 창 빈 탭 코드» | 끝 — 조정자 승인(위임) · [Phase 266](../../Implementation/skills/doc_procedure/feature_task/phase_266.md) | `view.ts`(`navigation` 접근자 · 흔적 줄 가름) · 정적 시험 · Phase 266 |
-| 들이기 | 기다림 | 등록과 닫기 · 생성기 · 신선도 · 장부 `land` · 앞으로 감기 · push |
+| 멈춤 «새 창 빈 탭 코드» | 끝 — 조정자 승인(위임) · 커밋 `fe0a18de` · [Phase 266](../../Implementation/skills/doc_procedure/feature_task/phase_266.md)<!--r669747104243--> | `view.ts`(`navigation` 접근자 · 흔적 줄 가름) · 정적 시험 · Phase 266 |
+| 들이기 | 끝 — 완료 750차 | 등록과 닫기 · 생성기 · 신선도 · 장부 `land` · 앞으로 감기 · push |
 
 ## 조정 기록
 
@@ -41,6 +42,8 @@ status: draft
 | 1 | 설계 030 §5.5.12 [DD-SK-13]<!--r437301324414--> «읽는 때» 새 규범 · 변경이력 8차 · 커밋 `60d1fd15` | 새 창의 검토 화면은 «지금 탭으로 쓸 수 있는 탭» 으로 선다 · 본 창은 아니다 · 창 가름은 부를 때마다 | 사람(왜) «새 창에서 내용이 정상으로 표시 안됨. 새 창에서 'Chain Review' 탭을 클릭하고 button을 눌른상태에서 눌른 것을 놓을 때 잠깐 directory list가 보이다가 사라지고 새 탭이 생성 됨.» · «Canvas Layer Order를 끄면 '새 창으로'가 정상 동작 함.» · 위임(꼴) «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌» |
 
 ## 변경이력
+
+- **2026-11-17 (4차)** — 코드 멈춤 승인 · 들이기 · 닫았다. Claude Opus 5.5.
 
 - **2026-11-17 (3차)** — 설계 멈춤 승인 · 최종 평가 목록. Claude Opus 5.5.
 

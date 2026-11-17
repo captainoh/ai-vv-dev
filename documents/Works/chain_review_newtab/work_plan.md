@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-17
-status: draft
+status: closed
+tag: t221500495826
 ---
 
 # 검토 화면(Chain Review) 새 창에 빈 탭이 생기는 결함 — 계획
@@ -24,7 +25,7 @@ status: draft
 | **승인** | 사슬 층은 조정자 AI 세션이 내용 검토 뒤 승인한다(맡긴 범위) — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌» |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `skills/doc_procedure` 에 Phase 하나 · 선례 [`chain_review_popout`](../chain_review_popout/work_plan.md)<!--r112491247443--> |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-17 · 1단계 «한 작업의 산물» → 1-b단계 · 2 · 3단계 해당 없음) — 제자리다 · 한 작업의 산물 · 병렬 묶음의 계획 단계는 `Works/<issue>/` · 고치는 것은 계속 사는 Feature 라 Phase 는 `Implementation/` 쪽 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r231278778517--> · 결과는 [walkthrough](walkthrough.md)<!--r631999212961--> |
 | **작성** | 2026-11-17 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261117-11`) |
 
 ---
@@ -150,6 +151,8 @@ status: draft
 | 되돌리기 | 이 묶음의 커밋을 되돌린다 — 보관함에 놓인 판은 다시 놓는다 | — |
 
 ## 변경이력
+
+- **2026-11-17 (3차)** — 닫았다(들이기 단계) — 결과는 [walkthrough](walkthrough.md)<!--r631999212961-->. Claude Opus 5.5.
 
 - **2026-11-17 (2차)** — 작업 단계 시작 — 받은 번호(`Q-467` · Phase 266) · 원인 확인(사람 실측) · 받은 Console · 물음 닫음 · 창 가름을 `getContainer` 로(«창을 무엇으로 가르나» 표 · 조정 쪽 지적) · 흔적 줄 고침 더함. Claude Opus 5.5.
 

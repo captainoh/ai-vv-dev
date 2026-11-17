@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-291",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261117",
+  "issued_at": "2026-11-17T07:46:16",
+  "by": "local_cdcdf395-4beb-43ac-8363-44bbd3927aba",
+  "purpose": "Q-438 check_docs repo-wide split"
+}

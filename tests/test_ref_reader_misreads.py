@@ -279,3 +279,53 @@ def test_alias_generator_does_not_read_a_step_heading_as_a_section() -> None:
                for sec in ("2단계 준비", "1-1. 세부", "4.3 넷셋")]
     G.make_aliases(anchors, [])
     assert [a["alias"] for a in anchors] == ["체계", "체계", "체계 §4.3"]
+
+
+# ── 꼬리 붙은 번호(`§4.3-A`) — 문서 쪽 `R2` · `D22` (Q-346 · 감시 설계 DD-RM-49 «꼬리 붙은 번호» 소절) ──
+#    🔴 종전에는 꼬리를 버리고 `§4.3` 으로 읽어 — 없는 꼬리 절이 지나갔고 · 다른 절의 열쇠를 요구했다.
+
+TAIL_SPEC = ("## 4.3 SSOT [체계 §4.3]<!--t444444444444-->\n\n"
+             "### 4.3-A 꼬리 절 [꼬리절]<!--t555555555555-->\n\n"
+             "### 4.3-B 닻 없는 꼬리 절\n")
+
+
+def _tail_doc(tmp: Path, body: str) -> C.Doc:
+    _repo(tmp)
+    _write(tmp, "documents/documentation_system/04b_reference.md", SPEC + "\n" + TAIL_SPEC, None)
+    for fn in (C._tail_heads, C._section_index, C._anchored_nums):
+        fn.cache_clear()
+    return C.load(_write(tmp, "documents/a.md", body), tmp)
+
+
+def test_tail_ref_missing_heading_is_r2(tmp_path: Path) -> None:
+    """없는 꼬리 절은 `R2` 가 운다 — 꼬리를 버리면 `§4.3` 이 살아 있어 지나갔다."""
+    doc = _tail_doc(tmp_path, "체계 §4.3-Z 를 본다.\n")
+    got = [x.message for x in C.check_section_refs(doc, tmp_path)]
+    assert len(got) == 1 and "§4.3-Z" in got[0]
+
+
+def test_tail_ref_live_heading_is_not_r2(tmp_path: Path) -> None:
+    """대조군 — 있는 꼬리 절은 `R2` 가 조용하다."""
+    doc = _tail_doc(tmp_path, "체계 §4.3-A 를 본다.\n")
+    assert C.check_section_refs(doc, tmp_path) == []
+
+
+def test_tail_ref_without_key_is_d22_as_tail(tmp_path: Path) -> None:
+    """닻 있는 꼬리 절 — `D22` 가 그 토큰으로 운다(`§4.3` 으로 줄이지 않는다)."""
+    doc = _tail_doc(tmp_path, "체계 §4.3-A 를 본다.\n")
+    got = [x.message for x in C.check_body_section_keys(doc, tmp_path)]
+    assert len(got) == 1 and "§4.3-A" in got[0] and "닻이 없다" not in got[0]
+
+
+def test_tail_heading_without_anchor_asks_for_name_tag_d22(tmp_path: Path) -> None:
+    """닻 없는 꼬리 제목 — 이름표 닻을 심고 토큰 뒤에 붙이라 한다."""
+    doc = _tail_doc(tmp_path, "체계 §4.3-B 를 본다.\n")
+    got = C.check_body_section_keys(doc, tmp_path)
+    assert len(got) == 1 and "꼬리 붙은 번호" in got[0].message and "이름표 닻" in got[0].note
+
+
+def test_tail_ref_with_key_after_token_is_quiet(tmp_path: Path) -> None:
+    """숨은번호를 토큰 뒤에 붙이면 `R2` · `D22` 둘 다 조용하다."""
+    doc = _tail_doc(tmp_path, "체계 §4.3-A<!--r555555555555--> 를 본다.\n")
+    assert C.check_section_refs(doc, tmp_path) == []
+    assert C.check_body_section_keys(doc, tmp_path) == []

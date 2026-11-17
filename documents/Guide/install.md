@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-13
+updated: 2026-11-17
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -281,7 +281,41 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 
 ---
 
-## 5. 다음 단계
+## 5. 검토 화면 — Obsidian 플러그인 (선택) [install §5]<!--t397175342639-->
+
+사람이 사슬 문서의 변경을 작업 폴더 여럿에 걸쳐 한 창에서 낱말 단위로 보는 플러그인이다(«Chain Review» · 설계 [DD-SK-13]<!--r437301324414-->).
+읽기만 한다 — git 에 쓰지 않고, AI 를 부르지 않고, 네트워크를 쓰지 않는다.
+CLI 배포(`sync_all`)와 따로다 — Node 가 없는 장치에서는 이 절을 건너뛴다.
+
+**준비** — Node 22.18 이상 · npm · Obsidian 데스크톱 · 이 장치에서 Obsidian 으로 한 번 연 보관함.
+
+**(1) 놓을 보관함을 적는다** — `local.config.yaml`(git 밖)에 적는다. 꼴은 `local.config.example.yaml` 의 `obsidian.vaults` 다.
+
+```yaml
+obsidian:
+  vaults:
+    - D:/path/to/vault
+```
+
+**(2) 먼저 보고 놓는다** — 처음 한 번 `npm ci` 가 꾸러미 둘(`esbuild` · `obsidian` 형 정의)을 내려받는다.
+
+```powershell
+pwsh install/deploy_obsidian_plugin.ps1 -WhatIf   # 어디에 무엇을 놓을지만 본다
+pwsh install/deploy_obsidian_plugin.ps1
+```
+
+보관함의 `.obsidian/plugins/aas-chain-review/` 에 `main.js` · `manifest.json` · `styles.css` 를 놓는다.
+그 폴더의 `data.json`(화면에서 고른 설정)은 건드리지 않는다. 코드를 고친 뒤에는 같은 명령을 다시 돌린다.
+
+**(3) 켠다 — 사람이 한다** — Obsidian 설정 › 커뮤니티 플러그인 › «제한 모드» 끄기 › «Chain Review» 켜기.
+제한 모드는 보관함 전체의 설정이라 AI 가 바꾸지 않는다.
+
+**(4) 쓴다** — 명령 팔레트의 «검토 화면 열기»(본 창 탭) · «검토 화면을 새 창으로». 플러그인 설정의 «저장소» 를 비워 두면 보관함 바로 아래의 git 저장소를 읽는다.
+떼어 낸 작업 폴더는 git 이 알려 주므로 적지 않는다. 보관함 밖 문서의 «문서 열기» 는 운영체제의 기본 앱으로 연다(글 파일만).
+
+---
+
+## 6. 다음 단계
 
 | 하고 싶은 것 | 볼 곳 |
 |---|---|
@@ -299,6 +333,8 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 ---
 
 ## 변경이력
+
+- **2026-11-17** — §5 검토 화면(Obsidian 플러그인) 신설 · 다음 단계를 §6 으로(Claude Opus 5.5). 경위: [계획서](../Works/chain_review_app/work_plan.md).
 
 - **2026-11-13** — §3 떼어 낸 작업 폴더 — 작업 원칙의 사본 셋(부모의 `CLAUDE.md` · `GEMINI.md` · 폴더 안 `AGENTS.md`) · 준비할 때만 맞춘다 · 지우기는 부모 사본을 남긴다(Claude Opus 5.5). 경위: [Q-412 계획서](../Works/worktree_principles_loading/work_plan.md)<!--r724457907688-->.
 

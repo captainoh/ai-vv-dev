@@ -1,0 +1,129 @@
+/* Chain Review — colours come only from Obsidian theme variables, so light and dark themes both work. */
+
+.cr-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 !important;
+}
+
+.cr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.cr-check { display: flex; align-items: center; gap: 4px; }
+.cr-status { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+
+.cr-body { display: flex; flex: 1; min-height: 0; }
+
+.cr-tree {
+  width: 34%;
+  min-width: 220px;
+  overflow: auto;
+  padding: 6px;
+  border-right: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-small);
+}
+
+.cr-tree summary { cursor: pointer; padding: 2px 0; }
+.cr-repo > summary { font-weight: var(--font-semibold); }
+.cr-wt { margin-left: 10px; }
+.cr-lane { margin-left: 12px; }
+.cr-lane-name { color: var(--text-muted); margin: 4px 0 2px; }
+
+.cr-file {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 2px 4px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+.cr-file:hover { background: var(--background-modifier-hover); }
+.cr-file.is-selected { background: var(--background-modifier-active-hover); }
+.cr-path { flex: 1; overflow-wrap: anywhere; }
+
+.cr-badge {
+  font-size: var(--font-ui-smaller);
+  padding: 0 4px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.cr-badge-A, .cr-badge-U { color: var(--color-green); }
+.cr-badge-D { color: var(--color-red); }
+
+.cr-counts { white-space: nowrap; font-size: var(--font-ui-smaller); }
+.cr-n-add { color: var(--color-green); }
+.cr-n-del { color: var(--color-red); }
+
+.cr-diff {
+  flex: 1;
+  overflow: auto;
+  padding: 6px 10px;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+
+.cr-diff-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+  background: var(--background-primary);
+  font-family: var(--font-interface);
+}
+.cr-diff-title { font-weight: var(--font-semibold); }
+.cr-diff-lane { color: var(--text-muted); }
+
+.cr-hunk {
+  margin: 10px 0 4px;
+  padding: 2px 6px;
+  color: var(--text-accent);
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+}
+
+.cr-line, .cr-cell {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 1px 4px;
+  color: var(--text-normal);
+}
+
+.cr-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8px;
+}
+.cr-none { background: var(--background-secondary-alt); }
+
+.cr-add {
+  background-color: rgba(var(--color-green-rgb), 0.22);
+  border-radius: 2px;
+}
+.cr-del {
+  background-color: rgba(var(--color-red-rgb), 0.22);
+  text-decoration: line-through;
+  border-radius: 2px;
+}
+
+.cr-anchor {
+  font-size: 0.7em;
+  vertical-align: super;
+  color: var(--text-faint);
+  cursor: help;
+}
+
+.cr-empty { color: var(--text-muted); padding: 12px 0; font-family: var(--font-interface); }
+.cr-error { color: var(--text-error); white-space: pre-wrap; }

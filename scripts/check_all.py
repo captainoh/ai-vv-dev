@@ -208,6 +208,7 @@ TEST_DIRS = {
     "packaging/": (".json",),     # 〃
     "manifest.yaml": ("",),       # 🔴 «파일» 이다 — 매트릭스 자신
     "install/": (".ps1",),        # 배포기 — 시험이 그 선언을 읽는다
+    "obsidian/": (".ts", ".json", ".mjs"),  # 검토 화면 플러그인 — test_chain_review_plugin 이 node --test 를 부른다(DD-SK-13)
 }
 #    🔴 4 는 여기 없다 — `documentation_system/` 은 «체계를 호스팅하는 저장소» 의 것이라
 #       배포받는 project 에는 없는 것이 정상이다. seed 가 심지 않는다.

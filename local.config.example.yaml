@@ -15,6 +15,12 @@ clis:
     # root: "~/.gemini/config/plugins/local-skills"
     enabled: true
 
+# 검토 화면(Chain Review) Obsidian 플러그인을 놓을 보관함 — install/deploy_obsidian_plugin.ps1 이 읽는다.
+# 절차: documents/Guide/install.md 의 «검토 화면» 절. 아래 값은 가짜다 — 쓰려면 주석을 풀고 이 장치의 보관함 폴더를 적는다.
+# obsidian:
+#   vaults:
+#     - D:/path/to/vault          # Obsidian 으로 한 번 연 폴더(.obsidian 이 있는 곳)
+
 # 공개본 내보내기(scripts/export_public.py) — 공개본을 내보내는 장치에만 둔다. 절차: documents/Guide/public_export.md
 # 아래 값은 모두 가짜다. 실제 값은 개인 정보라 local.config.yaml(git 밖)에만 적는다 — 쓰려면 주석을 푼다.
 # public_export:

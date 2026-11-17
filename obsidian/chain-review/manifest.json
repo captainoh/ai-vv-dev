@@ -1,0 +1,9 @@
+{
+  "id": "aas-chain-review",
+  "name": "Chain Review",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "See chain-document changes across many git work folders in one window, word by word. Reads only.",
+  "author": "ai_agent_skills",
+  "isDesktopOnly": true
+}

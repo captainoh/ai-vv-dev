@@ -3,5 +3,11 @@
   "anchor_extra": [
     "profiles",
     "skills"
+  ],
+  "src_dirs": [
+    "scripts",
+    "hooks",
+    "install",
+    "obsidian"
   ]
 }

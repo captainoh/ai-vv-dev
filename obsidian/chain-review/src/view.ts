@@ -6,6 +6,7 @@ import * as path from "node:path";
 import { Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
+import { TREE_WIDTH_STEP, clampTreeWidth } from "./engine/layout.ts";
 import type { Hunk, Segment } from "./engine/worddiff.ts";
 import type ChainReviewPlugin from "./main.ts";
 
@@ -48,6 +49,38 @@ export class ChainReviewView extends ItemView {
   }
 
   async onOpen(): Promise<void> {
+    this.trace("onOpen");
+    try {
+      this.build();
+    } catch (e) {
+      // Never leave an empty leaf (design DD-SK-13): show why in the leaf and in the Console.
+      console.error("[chain-review] onOpen failed", e);
+      this.stopTicker();
+      this.resizeObs?.disconnect();
+      this.resizeObs = null;
+      const root = this.contentEl;
+      root.empty();
+      root.createDiv({ cls: "cr-error", text: `검토 화면을 열지 못했다: ${String((e as Error)?.message ?? e)}` });
+      return;
+    }
+    // Do not wait for reading here — Obsidian waits for onOpen, and reading can take long (design DD-SK-13).
+    void this.refresh();
+  }
+
+  /** The window this leaf lives in — the main window or a pop-out. Timers and observers come from here. */
+  private get win(): Window & typeof globalThis {
+    return this.containerEl.win as Window & typeof globalThis;
+  }
+
+  /** One fixed-prefix Console line when the view opens or closes — not on reads or refreshes. */
+  private trace(what: "onOpen" | "onClose"): void {
+    const where = this.containerEl.win === window ? "본 창" : "새 창";
+    const id = String((this.leaf as unknown as { id?: string }).id ?? "?").slice(0, 6);
+    console.info(`[chain-review] ${what} · ${where} · ${id}`);
+  }
+
+  /** Build the bar, tree, border and diff panes. Throws go to onOpen, which shows them in the leaf. */
+  private build(): void {
     const root = this.contentEl;
     root.empty();
     root.addClass("cr-root");
@@ -82,23 +115,94 @@ export class ChainReviewView extends ItemView {
     this.statusEl = bar.createSpan({ cls: "cr-status" });
 
     const body = root.createDiv({ cls: "cr-body" });
+    this.bodyEl = body;
     this.treeEl = body.createDiv({ cls: "cr-tree" });
+    this.buildBorder(body.createDiv({ cls: "cr-split-handle" }));
     this.diffEl = body.createDiv({ cls: "cr-diff" });
     this.diffEl.createDiv({ cls: "cr-empty", text: "왼쪽에서 문서를 고르세요." });
-
-    // Do not wait for reading here — Obsidian waits for onOpen, and reading can take long (design DD-SK-13).
-    void this.refresh();
+    this.applyTreeWidth(this.plugin.settings.treeWidth);
+    // Re-hold the kept width when the window or pane changes size (design DD-SK-13 — both panes keep a minimum).
+    // From the leaf's own window, so it runs in a pop-out too.
+    this.resizeObs = new this.win.ResizeObserver(() => this.applyTreeWidth(this.plugin.settings.treeWidth));
+    this.resizeObs.observe(body);
   }
 
   async onClose(): Promise<void> {
+    this.trace("onClose");
     this.stopTicker();
+    this.resizeObs?.disconnect();
+    this.resizeObs = null;
     this.contentEl.empty();
+  }
+
+  private bodyEl: HTMLElement | null = null;
+  private resizeObs: ResizeObserver | null = null;
+
+  /** Set the tree width (null → stylesheet default), held inside both panes' minimums. Returns what was applied. */
+  private applyTreeWidth(want: number | null): number | null {
+    const w = clampTreeWidth(want, this.bodyEl?.clientWidth ?? 0);
+    this.treeEl.style.width = w === null ? "" : `${w}px`;
+    this.treeEl.style.flex = w === null ? "" : "0 0 auto";
+    return w;
+  }
+
+  private async keepTreeWidth(w: number | null): Promise<void> {
+    if (this.plugin.settings.treeWidth === w) return;
+    this.plugin.settings.treeWidth = w;
+    await this.plugin.saveSettings();
+  }
+
+  /**
+   * The border between tree and diff: drag it, or focus it and use the arrow keys (Home → default width).
+   * The pointer is captured on the border itself, so moves arrive here in a pop-out window too —
+   * nothing listens on the global `document`.
+   */
+  private buildBorder(handle: HTMLElement): void {
+    handle.setAttr("role", "separator");
+    handle.setAttr("aria-orientation", "vertical");
+    handle.setAttr("aria-label", "목록 폭 — 끌거나 화살표 키");
+    handle.tabIndex = 0;
+    handle.title = "끌어서 목록 폭을 바꾼다 · 화살표 키 · Home 은 처음 폭";
+    let startX = 0;
+    let startW = 0;
+    let dragging = false;
+    handle.addEventListener("pointerdown", (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      startX = e.clientX;
+      startW = this.treeEl.getBoundingClientRect().width;
+      handle.setPointerCapture(e.pointerId);
+      handle.addClass("is-dragging");
+      e.preventDefault();
+    });
+    handle.addEventListener("pointermove", (e: PointerEvent) => {
+      if (dragging) this.applyTreeWidth(startW + (e.clientX - startX));
+    });
+    const end = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId);
+      handle.removeClass("is-dragging");
+      void this.keepTreeWidth(this.applyTreeWidth(startW + (e.clientX - startX)));
+    };
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+    handle.addEventListener("keydown", (e: KeyboardEvent) => {
+      const now = this.treeEl.getBoundingClientRect().width;
+      let next: number | null;
+      if (e.key === "ArrowLeft") next = now - TREE_WIDTH_STEP;
+      else if (e.key === "ArrowRight") next = now + TREE_WIDTH_STEP;
+      else if (e.key === "Home") next = null;
+      else return;
+      e.preventDefault();
+      void this.keepTreeWidth(this.applyTreeWidth(next));
+    });
   }
 
   private ticker: number | null = null;
 
   private stopTicker(): void {
-    if (this.ticker !== null) window.clearInterval(this.ticker);
+    if (this.ticker !== null) this.win.clearInterval(this.ticker);
     this.ticker = null;
   }
 
@@ -125,7 +229,7 @@ export class ChainReviewView extends ItemView {
       };
       tick();
       this.stopTicker();
-      this.ticker = window.setInterval(tick, 1000);
+      this.ticker = this.win.setInterval(tick, 1000);
       await this.review.refresh((_rep, i) => {
         at = i + 1;
         this.renderTree(); // show each repository as soon as it is read
@@ -188,8 +292,9 @@ export class ChainReviewView extends ItemView {
         row.createSpan({ cls: `cr-badge cr-badge-${f.status}`, text: STATUS_LABEL[f.status] ?? f.status });
         row.createSpan({ cls: "cr-path", text: f.path });
         const counts = row.createSpan({ cls: "cr-counts" });
-        if (f.added !== null) counts.createSpan({ cls: "cr-n-add", text: `+${f.added}` });
-        if (f.removed !== null) counts.createSpan({ cls: "cr-n-del", text: ` −${f.removed}` });
+        // Units next to the counts: the tree counts lines, the diff head counts characters (design DD-SK-13).
+        if (f.added !== null) counts.createSpan({ cls: "cr-n-add", text: `+${f.added}줄` });
+        if (f.removed !== null) counts.createSpan({ cls: "cr-n-del", text: ` −${f.removed}줄` });
         row.title = `${f.path} · 줄 수`;
         row.addEventListener("click", () => {
           this.selected = { repo: rep.repo, worktree: wt.path, lane, file: f };
@@ -254,8 +359,8 @@ export class ChainReviewView extends ItemView {
       return;
     }
     const c = countChars(hunks);
-    countsEl.createSpan({ cls: "cr-n-add", text: ` +${c.added}` });
-    countsEl.createSpan({ cls: "cr-n-del", text: ` −${c.removed}` });
+    countsEl.createSpan({ cls: "cr-n-add", text: ` +${c.added}자` });
+    countsEl.createSpan({ cls: "cr-n-del", text: ` −${c.removed}자` });
     countsEl.title = "더한 · 지운 글자 수(빈칸 제외)";
     if (hunks.length === 0) {
       el.createDiv({ cls: "cr-empty", text: "글의 차이가 없습니다(줄 끝이나 권한만 바뀌었을 수 있습니다)." });
@@ -265,11 +370,17 @@ export class ChainReviewView extends ItemView {
     for (const h of hunks) {
       // Hunk header: line range on each side and the nearest Markdown heading — not git's heading guess.
       const r = hunkRange(h);
+      // The heading goes through the same anchor path as body lines — hidden anchors become a small mark.
       const parts: string[] = [];
       if (r.old) parts.push(`옛 ${r.old[0]}–${r.old[1]}`);
       if (r.new) parts.push(`새 ${r.new[0]}–${r.new[1]}`);
-      if (h.title) parts.push(h.title);
-      el.createDiv({ cls: "cr-hunk", text: parts.join(" · ") || "…" });
+      const hunkEl = el.createDiv({ cls: "cr-hunk" });
+      const range = parts.join(" · ");
+      if (!h.title) hunkEl.appendText(range || "…");
+      else {
+        if (range) hunkEl.appendText(`${range} · `);
+        this.appendAnchored(hunkEl, h.title);
+      }
       const body = el.createDiv({ cls: split ? "cr-split" : "cr-inline" });
       for (const line of h.lines) {
         if (split) {
@@ -301,15 +412,17 @@ export class ChainReviewView extends ItemView {
       target.createSpan({ text: " " });
       return;
     }
-    for (const seg of segs) {
-      const span = target.createSpan({ cls: `cr-seg cr-${seg.kind}` });
-      for (const part of splitAnchors(seg.text)) {
-        if (part.anchor) {
-          const a = span.createSpan({ cls: "cr-anchor", text: "#" });
-          a.title = part.text;
-        } else {
-          span.appendText(part.text);
-        }
+    for (const seg of segs) this.appendAnchored(target.createSpan({ cls: `cr-seg cr-${seg.kind}` }), seg.text);
+  }
+
+  /** Put text in as text; each hidden anchor becomes a small «#» with the anchor in its tooltip. */
+  private appendAnchored(target: HTMLElement, text: string): void {
+    for (const part of splitAnchors(text)) {
+      if (part.anchor) {
+        const a = target.createSpan({ cls: "cr-anchor", text: "#" });
+        a.title = part.text;
+      } else {
+        target.appendText(part.text);
       }
     }
   }

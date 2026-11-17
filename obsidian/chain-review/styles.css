@@ -22,13 +22,27 @@
 
 .cr-body { display: flex; flex: 1; min-height: 0; }
 
+/* Default width; a dragged width is set inline by the view. min-width matches MIN_TREE_WIDTH (engine/layout.ts). */
 .cr-tree {
   width: 34%;
-  min-width: 220px;
+  min-width: 160px;
   overflow: auto;
   padding: 6px;
-  border-right: 1px solid var(--background-modifier-border);
   font-size: var(--font-ui-small);
+}
+
+/* The border between tree and diff — drag it or use the arrow keys (design DD-SK-13). */
+.cr-split-handle {
+  flex: 0 0 5px;
+  cursor: col-resize;
+  border-right: 1px solid var(--background-modifier-border);
+  touch-action: none;
+}
+.cr-split-handle:hover,
+.cr-split-handle.is-dragging,
+.cr-split-handle:focus-visible {
+  background: var(--interactive-accent);
+  outline: none;
 }
 
 .cr-tree summary { cursor: pointer; padding: 2px 0; }

@@ -3,6 +3,7 @@
 // The plugin only reads: no git writes, no network, no AI calls.
 
 import { App, FileSystemAdapter, Notice, Plugin, PluginSettingTab, Setting } from "obsidian";
+import type { WorkspaceLeaf } from "obsidian";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import * as path from "node:path";
 import { ChainReviewView, VIEW_TYPE } from "./view.ts";
@@ -17,9 +18,11 @@ export interface ChainReviewSettings {
   /** Show every changed file, not only chain documents. */
   showAll: boolean;
   layout: Layout;
+  /** Tree width in pixels, set by dragging the border. Null → the stylesheet's default. */
+  treeWidth: number | null;
 }
 
-const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline" };
+const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", treeWidth: null };
 
 /** Extensions the OS default app may open — never anything that could run. */
 const OPENABLE = new Set([".md", ".txt", ".yaml", ".yml", ".json", ".csv"]);
@@ -40,16 +43,28 @@ export default class ChainReviewPlugin extends Plugin {
     const data = (await this.loadData()) as Partial<ChainReviewSettings> | null;
     this.settings = { ...DEFAULTS, ...(data ?? {}) };
     if (!Array.isArray(this.settings.repos)) this.settings.repos = [];
+    if (typeof this.settings.treeWidth !== "number" || !Number.isFinite(this.settings.treeWidth)) this.settings.treeWidth = null;
   }
 
   async saveSettings(): Promise<void> {
     await this.saveData(this.settings);
   }
 
+  /**
+   * Open the review (design DD-SK-13 — the same in the main window and pop-outs):
+   * reuse a Chain Review leaf already in that place (main area for «tab», a pop-out for «window»),
+   * load it if Obsidian left it deferred, and bring it to the front with focus.
+   * A deferred leaf that is never loaded stays an empty shell — clicking it opened a new empty tab (2026-11-17).
+   */
   async openView(where: "tab" | "window"): Promise<void> {
-    const leaf = this.app.workspace.getLeaf(where);
+    const ws = this.app.workspace;
+    const inMain = (l: WorkspaceLeaf) => l.getRoot() === ws.rootSplit;
+    const existing = ws.getLeavesOfType(VIEW_TYPE);
+    const leaf = (where === "window" ? existing.find((l) => !inMain(l)) : existing.find(inMain)) ?? ws.getLeaf(where);
     await leaf.setViewState({ type: VIEW_TYPE, active: true });
-    this.app.workspace.revealLeaf(leaf);
+    await ws.revealLeaf(leaf);
+    if (typeof leaf.loadIfDeferred === "function") await leaf.loadIfDeferred(); // 1.7.2 and later
+    ws.setActiveLeaf(leaf, { focus: true });
   }
 
   /** The vault folder on disk, or null on a non-desktop adapter. */

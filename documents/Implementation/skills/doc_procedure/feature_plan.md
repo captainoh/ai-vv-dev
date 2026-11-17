@@ -169,6 +169,10 @@ skills/
 
 ## 변경이력
 
+- **2026-11-17 (`Q-466`)** — [Phase 265](feature_task/phase_265.md)<!--r659550846597--> 를 열었다 — 검토 화면의 새 창 결함 — 기존 잎을 불러와 앞에 세움 · 타이머 · 관찰자를 잎의 창에서 · 열지 못하면 그 잎에 까닭 · 열림 흔적 한 줄(설계 [DD-SK-13]<!--r437301324414--> 7차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_popout/work_plan.md)<!--r112491247443-->(Claude Opus 5.5).
+
+- **2026-11-17 (`Q-465`)** — [Phase 264](feature_task/phase_264.md)<!--r643565918802--> 를 열었다 — 검토 화면의 수에 단위(나무 «줄» · 머리 «자») · 덩어리 머리의 숨은번호를 작은 표시로 · 나무와 diff 경계를 끌어(키보드로도) 바꾸고 폭 기억(설계 [DD-SK-13]<!--r437301324414--> 6차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_units/work_plan.md)<!--r103032588924-->(Claude Opus 5.5).
+
 - **2026-11-17 (`Q-464`)** — [Phase 263](feature_task/phase_263.md)<!--r164434812101--> 을 열었다 — 검토 화면 diff 의 줄마다 옛 · 새 번호 · 덩어리 머리는 마크다운 제목 · 문서 열기는 Obsidian / VSCode 단추 둘(설계 [DD-SK-13]<!--r437301324414--> 5차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_line_numbers/work_plan.md)<!--r929405298523-->(Claude Opus 5.5).
 
 - **2026-11-17 (`Q-463`)** — [Phase 262](feature_task/phase_262.md)<!--r446055753977--> 을 열었다 — 검토 화면의 «가지의 커밋» 기준이 가지 이름을 박지 않는다 · 보기 열기가 읽기를 기다리지 않는다 · 큰 갈래 상한(설계 [DD-SK-13]<!--r437301324414--> 4차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_base_fix/work_plan.md)<!--r358231169745-->(Claude Opus 5.5).

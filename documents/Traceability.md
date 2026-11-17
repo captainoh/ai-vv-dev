@@ -28,7 +28,7 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 46 | 46 | 0 |
 | SyRS | 212 | 212 | 0 |
-| SDD | 157 | 157 | 0 |
+| SDD | 158 | 157 | 1 |
 | Impl | 19 | 11 | 8 |
 | Test | 44 | — | — |
 
@@ -36,6 +36,7 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
+| `DD-RM-87` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -203,7 +204,7 @@ tag: t180225282494
 | [SR-47]<!--r978710856005--> 마감 «완결성» | `020_SDD_rule_monitoring` | **[§3.13](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r768867648912-->** | `hook H11`(`Stop` · `H8` 과 문턱 독립) |
 | [SR-48]<!--r235692438259--> 진행 중의 «나이» | `020_SDD_rule_monitoring` | **[§2.3](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r132571989905-->** | `검사 W15`(상태 검사기 · 문턱 조절) |
 | [SR-17]<!--r752303719889--> 회귀 점검 | `020_SDD_rule_monitoring` | **[§9](SDD/020_SDD_rule_monitoring/090_tests.md)<!--r640768083103-->** | 회귀 시험 — 뮤테이션으로 «비어 있지 않은가» 를 잰다 (2026-08-17 신설) |
-| [SR-42]<!--r398065835275--> 사슬 대조 | `020_SDD_rule_monitoring` | **[§10](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r199281884634-->** · **[§10.9](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r631566135488-->** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) · SyRS 를 이루는 문서를 정하는 도우미 |
+| [SR-42]<!--r398065835275--> 사슬 대조 | `020_SDD_rule_monitoring` | **[§10](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r199281884634-->** · **[§10.9](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r631566135488-->** · **[§10.14](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r448901216770-->** | `검사 D13` — 선언과 계산값을 맞댄다 (2026-08-17 신설) · SyRS 를 이루는 문서를 정하는 도우미 · `OCD` 를 이루는 문서를 정하는 도우미 |
 | [SR-198]<!--r550141757537--> 항목 표 ↔ 머리글 | `020_SDD_rule_monitoring` | **[§10.11](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r407229113227-->** | `검사 D61` — 한 시험 문서 안 두 선언 (2026-11-12 신설) |
 | [SR-216]<!--r672191285306--> 이행 선언 빈칸 · 제목의 요구 | `020_SDD_rule_monitoring` | **[§10.12](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r888416594577-->**·**[§10.13](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r573520322140-->** | `검사 D67` · `D68` — 이행 선언 «이행물» 빈칸 · 제목에만 있는 요구 (2026-11-16 신설) |
 | [SR-200]<!--r590622385998--> 나뉜 문서의 지도 | `020_SDD_rule_monitoring` | **[§2.4](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r429803589467-->** | `검사 D62` — 짝 폴더의 조각 ↔ 진입 파일 (2026-11-13 신설) |
@@ -415,6 +416,8 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-11-17 (6차)** — **§4.2 의 [SR-42]<!--r398065835275--> 행 «절» 칸에 §10.14([DD-RM-87]<!--r448901216770-->)를 더했다** — `OCD` 를 «진입 파일 + 조각» 으로 읽는다(`OCD` 나누기 묶음). 요구는 그대로다. 경위: [계획서](Works/ocd_split/work_plan.md)<!--r992749364366-->(Claude Opus 5.5).
 
 - **2026-11-17 (5차)** — **§4.1 의 [OC-0008]<!--r318574220963--> 에 [SR-219]<!--r893163211999--> 를 잇고 · §4.2 에 한 행 — [SR-219]<!--r893163211999--> → `010_SDD_deploy` §13.3.1([DD-TM-06]<!--r216361529123--> 곁)** — 작업공간 `GEMINI.md` 가 Antigravity 적재 상한을 넘기 전에 막는다(대기열 `Q-376`). 경위: [계획서](Works/workspace_principles_load_margin/work_plan.md)<!--r590999144281-->(Claude Opus 5.5).
 

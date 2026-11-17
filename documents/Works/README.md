@@ -264,6 +264,7 @@ tag: t489237488650
 | `append_region_exemption` | [누적형 면제를 «구역 단위» 로 좁힐까](append_region_exemption/walkthrough.md)<!--r197468450822--> | 2026-08-26 |
 | `axis_vs_anchor_home` | [닻 자리와 판정 축을 가른다](axis_vs_anchor_home/walkthrough.md)<!--r793836848430--> | 2026-09-02 |
 | `baseline_file_scope` | [기준선에 «파일 단위» 가 없다](baseline_file_scope/walkthrough.md)<!--r444697190269--> | 2026-08-26 |
+| `body_evidence_r7` | [몸통 근거 측정 7회차 `Q-350`](body_evidence_r7/walkthrough.md)<!--r511423236959--> | 2026-11-18 |
 | `bulk_attach_damage` | [일괄 부착 손상 복원 (298차)](bulk_attach_damage/walkthrough.md)<!--r387913667750--> | 2026-08-26 |
 | `candidate_volume_ruler` | [`C2` 후보의 자와 목록](candidate_volume_ruler/walkthrough.md)<!--r223464525668--> | 2026-08-28 |
 | `chain_consistency_check` | [사슬 대조](chain_consistency_check/walkthrough.md)<!--r374128058558--> | 2026-08-17 |

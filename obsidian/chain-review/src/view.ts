@@ -86,11 +86,20 @@ export class ChainReviewView extends ItemView {
     this.diffEl = body.createDiv({ cls: "cr-diff" });
     this.diffEl.createDiv({ cls: "cr-empty", text: "왼쪽에서 문서를 고르세요." });
 
-    await this.refresh();
+    // Do not wait for reading here — Obsidian waits for onOpen, and reading can take long (design DD-SK-13).
+    void this.refresh();
   }
 
   async onClose(): Promise<void> {
+    this.stopTicker();
     this.contentEl.empty();
+  }
+
+  private ticker: number | null = null;
+
+  private stopTicker(): void {
+    if (this.ticker !== null) window.clearInterval(this.ticker);
+    this.ticker = null;
   }
 
   async refresh(): Promise<void> {
@@ -105,11 +114,27 @@ export class ChainReviewView extends ItemView {
         return;
       }
       this.review = new Review(repos);
-      await this.review.refresh();
-      this.statusEl.setText(`저장소 ${repos.length}개 · ${new Date().toLocaleTimeString()}`);
-      this.renderTree();
+      this.treeEl.empty();
+      const t0 = Date.now();
+      let at = 0;
+      const tick = () => {
+        const sec = Math.round((Date.now() - t0) / 1000);
+        const name = path.basename(repos[Math.min(at, repos.length - 1)]);
+        this.statusEl.setText(`읽는 중 ${at + 1}/${repos.length} · ${name} · ${sec}초`);
+      };
+      tick();
+      this.stopTicker();
+      this.ticker = window.setInterval(tick, 1000);
+      await this.review.refresh((_rep, i) => {
+        at = i + 1;
+        this.renderTree(); // show each repository as soon as it is read
+        if (at < repos.length) tick();
+      });
+      this.stopTicker();
+      this.statusEl.setText(`저장소 ${repos.length}개 · ${Math.round((Date.now() - t0) / 1000)}초 · ${new Date().toLocaleTimeString()}`);
       if (this.selected) await this.renderDiff();
     } catch (e) {
+      this.stopTicker();
       this.statusEl.setText(`읽지 못했습니다: ${String((e as Error).message ?? e)}`);
     } finally {
       this.busy = false;
@@ -136,14 +161,21 @@ export class ChainReviewView extends ItemView {
 
   private renderWorktree(parent: HTMLElement, rep: RepoReport, wt: WorktreeReport): void {
     const shown = (["uncommitted", "committed"] as Lane[]).map((l) => this.visible(wt.lanes[l]).length);
+    const big = Object.keys(wt.oversize).length > 0;
     const total = shown[0] + shown[1];
     const wtEl = parent.createEl("details", { cls: "cr-wt" });
-    wtEl.open = total > 0;
+    wtEl.open = total > 0 || big;
     const label = `${wt.branch ?? "(detached)"} — ${path.basename(wt.path)}${wt.isMain ? " · 원래 폴더" : ""}`;
     const sum = wtEl.createEl("summary", { text: total > 0 ? `${label} (${total})` : `${label} · 변경 없음` });
     sum.title = wt.path;
     if (wt.error) wtEl.createDiv({ cls: "cr-error", text: wt.error });
+    if (wt.baseNote) wtEl.createDiv({ cls: "cr-note", text: `가지의 커밋: ${wt.baseNote}` });
     for (const lane of ["uncommitted", "committed"] as Lane[]) {
+      const n = wt.oversize[lane];
+      if (n !== undefined) {
+        wtEl.createDiv({ cls: "cr-note", text: `${LANE_LABEL[lane]}: 파일 ${n}개 — 기준을 확인하라(${wt.baseLabel ?? "기준 없음"})` });
+        continue;
+      }
       const files = this.visible(wt.lanes[lane]);
       if (files.length === 0) continue;
       const laneName = lane === "committed" && wt.baseLabel ? `${LANE_LABEL[lane]} (${wt.baseLabel} 에서 갈린 뒤)` : LANE_LABEL[lane];

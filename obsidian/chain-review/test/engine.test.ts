@@ -11,6 +11,8 @@ import * as path from "node:path";
 import { ALLOWED_SUBCOMMANDS, GitRefused, buildArgs, gitEnv } from "../src/engine/git.ts";
 import {
   CHAIN_TYPES,
+  LANE_CAP,
+  collectRepo,
   PathRefused,
   Review,
   frontmatterType,
@@ -275,4 +277,88 @@ test("allAdded keeps blank lines as empty lines", () => {
   const h = allAdded("a\n\nb\n");
   assert.equal(h[0].lines.length, 3);
   assert.deepEqual(h[0].lines[1].segments, []);
+});
+
+// ---------- base branch: no branch name is fixed (design DD-SK-13 fourth revision) ----------
+
+/**
+ * A repository whose remote default branch is `main` (old) while the original work folder works on
+ * `main2` with upstream `origin/main2`, everything pushed — the triangle_game shape (2026-11-17).
+ */
+function plantMain2(): { root: string; repo: string; wt: string } {
+  const root = mkdtempSync(path.join(tmpdir(), "chain-review-main2-"));
+  const bare = path.join(root, "remote.git");
+  const repo = path.join(root, "repo");
+  mkdirSync(repo);
+  g(root, "init", "-q", "--bare", bare);
+  g(repo, "init", "-q", "-b", "main");
+  put(repo, "documents/SDD/000_SDD.md", doc("sdd", "옛 설계."));
+  g(repo, "add", "-A");
+  g(repo, "commit", "-q", "-m", "old main");
+  g(repo, "remote", "add", "origin", bare);
+  g(repo, "push", "-q", "origin", "main");
+  g(repo, "checkout", "-q", "-b", "main2");
+  for (let i = 0; i < 4; i++) put(repo, `documents/SDD/0${i + 1}0_part.md`, doc("sdd", `조각 ${i}.`));
+  g(repo, "add", "-A");
+  g(repo, "commit", "-q", "-m", "main2 work");
+  g(repo, "push", "-q", "-u", "origin", "main2");
+  g(repo, "remote", "set-head", "origin", "main"); // origin/HEAD → origin/main (stale default)
+  const wt = path.join(root, "wt-fix");
+  g(repo, "worktree", "add", "-q", "-b", "fix", wt);
+  put(wt, "documents/SDD/050_fix.md", doc("sdd", "고침."));
+  g(wt, "add", "-A");
+  g(wt, "commit", "-q", "-m", "fix");
+  return { root, repo, wt };
+}
+
+test("original folder on main2 starts from its upstream, not origin/HEAD", async () => {
+  const fx = plantMain2();
+  try {
+    const rep = await collectRepo(fx.repo);
+    const main = rep.worktrees.find((w) => w.isMain)!;
+    assert.equal(main.branch, "main2");
+    assert.equal(main.baseLabel, "origin/main2");
+    assert.equal(main.baseNote, null);
+    assert.equal(main.lanes.committed.length, 0); // everything pushed — not the 4 files since origin/main
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("a detached work folder starts from the original folder's branch", async () => {
+  const fx = plantMain2();
+  try {
+    const rep = await collectRepo(fx.repo);
+    const wt = rep.worktrees.find((w) => !w.isMain)!;
+    assert.equal(wt.baseLabel, "main2");
+    assert.deepEqual(wt.lanes.committed.map((f) => f.path), ["documents/SDD/050_fix.md"]);
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("no upstream: the committed lane is empty and says so", async () => {
+  const fx = plant(); // no remote at all
+  try {
+    const rep = await collectRepo(fx.repo);
+    const main = rep.worktrees.find((w) => w.isMain)!;
+    assert.equal(main.base, null);
+    assert.equal(main.baseNote, "원격 없음");
+    assert.equal(main.lanes.committed.length, 0);
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("a lane over the cap is not read file by file", async () => {
+  const fx = plant();
+  try {
+    const rep = await collectRepo(fx.repo, { laneCap: 2 });
+    const main = rep.worktrees.find((w) => w.isMain)!;
+    assert.equal(main.lanes.uncommitted.length, 0);
+    assert.ok((main.oversize.uncommitted ?? 0) > 2);
+    assert.equal(LANE_CAP, 500);
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
 });

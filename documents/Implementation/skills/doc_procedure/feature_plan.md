@@ -169,6 +169,8 @@ skills/
 
 ## 변경이력
 
+- **2026-11-17 (`Q-463`)** — [Phase 262](feature_task/phase_262.md)<!--r446055753977--> 을 열었다 — 검토 화면의 «가지의 커밋» 기준이 가지 이름을 박지 않는다 · 보기 열기가 읽기를 기다리지 않는다 · 큰 갈래 상한(설계 [DD-SK-13]<!--r437301324414--> 4차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_base_fix/work_plan.md)(Claude Opus 5.5).
+
 - **2026-11-17 (`Q-461`)** — [Phase 261](feature_task/phase_261.md)<!--r369743942223--> 을 열었다 — 검토 화면(Obsidian 플러그인 `aas-chain-review`) · 배포 스크립트 · 시험 고리 · `check_all` `TEST_DIRS` 한 줄 · 안내서 새 절 · `doc-coordinate` §6 한 줄(설계 [DD-SK-13]<!--r437301324414--> — `implements` 에 더함 · `source:` 에 플러그인 원본과 배포 스크립트). 경위: [계획서](../../../Works/chain_review_app/work_plan.md)<!--r574612527439-->(Claude Opus 5.5).
 
 - **2026-11-17 (`Q-455`)** — [Phase 260](feature_task/phase_260.md)<!--r666590579081--> 을 열고 닫았다 — `doc-work` 작업자 쪽과 `doc-coordinate` §3 · §6 이 «멈춤 보고는 직접 회차를 끝낸 뒤» 차례를 갖는다(설계 [DD-SK-11]<!--r341076145645-->). 경위: [`Q-455` 계획서](../../../Works/stop_report_after_surface_q455/work_plan.md)<!--r346355517014-->.

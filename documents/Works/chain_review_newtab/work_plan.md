@@ -23,7 +23,7 @@ status: draft
 | **검사 무게** | 가볍다 — 엔진 시험은 안 바뀐다 · 정적 시험 하나 · 표면 검토는 설계 030 을 고칠 때만 |
 | **승인** | 사슬 층은 조정자 AI 세션이 내용 검토 뒤 승인한다(맡긴 범위) — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌» |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `skills/doc_procedure` 에 Phase 하나 · 선례 [`chain_review_popout`](../chain_review_popout/work_plan.md)<!--r112491247443--> |
-| **자리 판정** | 앞 묶음과 같은 판정 — 한 작업의 산물 · 병렬 묶음의 계획 단계는 `Works/<issue>/` · 고치는 것은 계속 사는 Feature 라 Phase 는 `Implementation/` 쪽 |
+| **자리 판정** | `doc-place` 를 밟았다(2026-11-17 · 1단계 «한 작업의 산물» → 1-b단계 · 2 · 3단계 해당 없음) — 제자리다 · 한 작업의 산물 · 병렬 묶음의 계획 단계는 `Works/<issue>/` · 고치는 것은 계속 사는 Feature 라 Phase 는 `Implementation/` 쪽 |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성** | 2026-11-17 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261117-11`) |
 

@@ -10,11 +10,11 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-325` |
-| **변경 대상** | `hooks/hooks.json`(명령 일곱 줄 · `$comment`) · `hooks/run_python.sh`(새 실행기 — 이름은 5 절 물음 2) · `adapters/claude_hooks_to_codex/handler.ps1` · `adapters/claude_hooks_to_antigravity/handler.ps1`(`Convert-Command` · 꺼내기 줄) · `tests/test_codex_hooks_transform.py` · `tests/test_antigravity_hooks_transform.py` · `tests/test_run_python.py`(새 시험) · `tests/test_check_d41_d42.py`(`CMD` 꼴) · `documents/OCD/000_OCD_ai_agent_skills.md`(`OC-0012` «어긋날 때») · `documents/SyRS/000_SyRS_ai_agent_skills/010_deploy.md`(새 요구) · `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`(선언 · 명령 꼴 절 · 새 설계 항목) · `documents/Guide/install.md`(필수 패키지 · PowerShell 버전 주의 절의 해석기 줄) · `documents/Implementation/rule_monitoring/hooks/feature_task/phase_NN.md`(새 Phase — 번호는 장부) |
+| **변경 대상** | `hooks/hooks.json`(명령 일곱 줄 · `$comment`) · `hooks/run_python.sh`(새 실행기 — 이름은 5 절 물음 2) · `adapters/claude_hooks_to_codex/handler.ps1` · `adapters/claude_hooks_to_antigravity/handler.ps1`(`Convert-Command` · 꺼내기 줄) · `tests/test_codex_hooks_transform.py` · `tests/test_antigravity_hooks_transform.py` · `tests/test_run_python.py`(새 시험) · `tests/test_check_d41_d42.py`(`CMD` 꼴) · `documents/OCD/000_OCD_ai_agent_skills.md`(`OC-0012` «어긋날 때») · `documents/SyRS/000_SyRS_ai_agent_skills/010_deploy.md`(새 요구) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 한 행 — 작업 단계에서 더함) · `documents/SyRS/CHANGELOG.md`(신설 이력 — 작업 단계에서 더함) · `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`(선언 · 명령 꼴 절 · 새 설계 항목) · `documents/Guide/install.md`(필수 패키지 · PowerShell 버전 주의 절의 해석기 줄) · `documents/Implementation/rule_monitoring/hooks/feature_task/phase_170.md`(새 Phase — 장부 발급) |
 | **고칠 안만** | 없다 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md` · `documents/Tag.md` · `documents/documentation_system/Tag.md` · 생성물(사슬 집계 · Phase 색인 · 완료 색인) · `documents/Integration_Test/Integration_Test.md`(시험 계획 칸 — 5 절 물음 5 가 «연다» 일 때) |
 | **제공 · 필요** | 제공 — `hooks/run_python.sh`(hook 이 부르는 해석기 고르기) · 설계 항목 하나(해석기 고르기 규범). 필요 — `${CLAUDE_PLUGIN_ROOT}` · hook 핸들러의 `shell` 칸(Claude Code 공식 문서) · `check_docs.PLUGIN_PATH`(`검사 D41`) |
-| **사슬 항목** | 운용 `OC-0012` «어긋날 때» 한 줄 · 새 요구 하나(`SR` — 번호는 장부) · 새 설계 항목 하나(`DD-RM` — 번호는 장부) |
+| **사슬 항목** | 운용 `OC-0012` «어긋날 때» 한 줄 · 새 요구 `SR-218` · 새 설계 항목 `DD-RM-85` · Phase `rule_monitoring.hooks` 170 (번호는 장부 발급 · 2026-11-17) |
 | **판 올림 예측** | 안 올린다 — 규격 본문 · 검사 판정 · 서식이 그대로다. 검사기는 고치지 않는다(`검사 D41` 은 실행기 경로도 실물로 센다 — 시험 상수만 바뀐다). 5 절 물음 6 |
 | **검사 무게** | 회귀 전체(hook · 변환기 · `검사 D41` 시험이 바뀐다) · 실기 둘(이 PC · Mac mini) |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
@@ -265,6 +265,8 @@ macOS 26.6.2 · arm64 · claude 를 VS Code 확장으로 띄워 conda(miniforge)
 (작업 단계에서 채운다)
 
 ## 변경이력
+
+- **2026-11-17 (3차)** — 머리글 «변경 대상» 에 `SyRS` 원천 표(`070_sources.md`) · `SyRS/CHANGELOG.md` 를 더하고 Phase 파일 이름을 `phase_170.md` 로 · «사슬 항목» 에 장부 번호 `SR-218` · `DD-RM-85` · Phase 170 — 요구를 쓰며 원천 표 · 이력 두 파일이 계획에 빠져 있던 것을 찾았다(계획 밖 — 조정자에게 알림)(Claude Opus 5.5).
 
 - **2026-11-17 (2차)** — 6 절을 «Mac mini — 그쪽 Claude 세션과 함께 일해야 하나 · 볼 것» 으로 넓혔다 — 단계별 판정 · 일하는 꼴 셋(권고: 조정자가 나르고 Mac 은 읽기 · 재기 · 실기만) · 멈춤 M-가 · M-나 · 볼 것 M0 · M6 추가 · 4 절 멈춤 칸 · 바탕 표기(조정자 덧붙임 지시 · 사람의 말 «Q-325 관련 Mac mini 의 claude session과 같이 작업해야 하는지도 같이 검토해줄 것.»)(Claude Opus 5.5).
 

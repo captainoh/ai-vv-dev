@@ -508,7 +508,7 @@ tag: t356886782143
 | 1 | 변환 CI(`Dp40`) | 등록 안 함 |
 | 2 | `name` 과 폴더를 `-Validate` 가 견주기(`Sp12`) | 등록 안 함 |
 | 3 | 호출처 없는 `keep_numbers` | 등록 — [Q-382](../../Project_Task/completed_661_690/entry_2026-11-07_small_cleanups_fuse_guard.md)<!--r289587181876--> |
-| 4 | module 사전으로 `SDD_tag_tool §11.6` 다시 재기 | 등록 — [Q-383]<!--r213652404488--> |
+| 4 | module 사전으로 `SDD_tag_tool §11.6` 다시 재기 | 등록 — [Q-383](../../Project_Task/completed_721_750/entry_2026-11-17_q383_module_dict_remeasure.md)<!--r213652404488--> |
 | 5 | 한 흐름 파이프라인(`Tp19`) | 등록 안 함 — «미정» 표지 |
 | 6 | `SDD_DS §3.8` 적용 모드(`Xp22`) | 등록 안 함 — «미정» 표지 |
 | 7 | SSOT 정의 절(`Xt3`) | [Q-374](../../Project_Task/completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> 재료로 |

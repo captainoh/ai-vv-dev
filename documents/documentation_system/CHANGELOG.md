@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-17 | `v8.304` | [따르는 저장소가 규격 저장소를 찾는 작업공간은 «원래 작업 폴더의 부모» 다](Changelog/change_log_2026-11-17_v8.304_spec_repo_from_original_folder.md)<!--r880448103104--> | 규격 설계 [DD-DS-29]<!--r149924754519--> «project 생성기가 공용 함수에 닿는 법»(`documents/SDD/040_SDD_documentation_system/034_generated.md`) |
 | 2026-11-17 | `v8.303` | [꼬리 붙은 절 번호(`§7.2-A`)를 한 토큰으로 읽고 숨은번호를 토큰 뒤에 붙인다](Changelog/change_log_2026-11-17_v8.303_tail_section_refs.md)<!--r145483109864--> | `scripts/check_docs.py` · `052_reference.md` · `980_glossary.md` · skill `doc-verify` |
 | 2026-11-16 | `v8.302` | [이행 선언 «이행물» 빈칸 · 설계 제목에만 있는 요구를 검사가 짚는다](Changelog/change_log_2026-11-16_v8.302_decl_product_heading_reqs.md)<!--r155935536180--> | `scripts/check_docs.py` · `051_checks.md` · skill `doc-verify` · `doc-sdd` |
 | 2026-11-16 | `v8.301` | [병렬 묶음 계획서의 자리 · 설계 «하위» 행의 Unit 폴더 링크](Changelog/change_log_2026-11-16_v8.301_bundle_plan_place_unit_folder_link.md)<!--r886574305547--> | `042_non_chain.md` · `980_glossary.md` · skill `doc-place` · `doc-sdd` |

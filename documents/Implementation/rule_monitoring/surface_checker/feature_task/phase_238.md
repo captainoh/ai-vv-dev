@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-17
 status: closed
+tag: t303968054092
 ---
 
 ## Phase 238 ✅ — 상태 잠금 · 바꿔치기 · 읽기가 Windows 경합을 견딘다 (2026-11-17)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [237](phase_237.md)<!--r532335865296--> · 경위: 조율형 [`surface_state_lock_q456` 계획서](../../../../Works/surface_state_lock_q456/work_plan.md) «조율표» |
+| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [237](phase_237.md)<!--r532335865296--> · 경위: 조율형 [`surface_state_lock_q456` 계획서](../../../../Works/surface_state_lock_q456/work_plan.md)<!--r995511494736--> «조율표» |
 | **대기열** | `Q-456` |
 | **이행** | 감시 설계 [DD-RM-17]<!--r286005509756--> — «잠금은 없을 때만 만드는 파일 하나 · 잡지 못하고 오래 걸리면 쓰기를 건너뛰고 그 사실을 남긴다» 를 Windows 에서도 지킨다. 설계는 고치지 않았다 |
 | **변경 대상** | `scripts/check_surface.py` · `tests/test_surface_fanout.py` |
@@ -18,7 +19,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/surface_state_lock_q456/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/surface_state_lock_q456/work_task.md)<!--r398832858134--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

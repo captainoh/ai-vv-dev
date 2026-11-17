@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-11-17
 status: closed
+tag: t879065789388
 ---
 
 # 결과 보고 — 표면 검토 상태 잠금의 Windows 경합 `Q-456`
@@ -10,7 +11,7 @@ status: closed
 | 항목 | 내용 |
 |------|------|
 | 무엇을 했나 | 들쭉날쭉하던 경합 시험의 원인을 재현으로 갈랐다 — 시험이 아니라 상태 잠금 코드의 Windows 결함이었다. 잠금 · 바꿔치기 · 읽기가 Windows 의 `PermissionError` 를 기다리거나 다시 해 보고, 끝내 안 되면 예외 대신 까닭을 남긴다 |
-| 결과 | Phase 238 을 닫았다 · 사슬 층 멈춤 없음(설계 그대로) · 판 안 올림 · 확인 표는 [Phase 238](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_238.md) |
+| 결과 | Phase 238 을 닫았다 · 사슬 층 멈춤 없음(설계 그대로) · 판 안 올림 · 확인 표는 [Phase 238](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_238.md)<!--r303968054092--> |
 
 ## 1. 계획대로 되지 않은 것
 

@@ -597,6 +597,7 @@ tag: t489237488650
 | `surface_s1_precision` | [`S1` 정밀도 재측정](surface_s1_precision/walkthrough.md)<!--r264292699450--> | 2026-09-01 |
 | `surface_section_grain` | [절 단위 «판정» 은 기각했다](surface_section_grain/walkthrough.md)<!--r508640090059--> | 2026-08-28 |
 | `surface_settled_sections` | [표면 검사의 되풀이와 후보 없는 항목](surface_settled_sections/walkthrough.md)<!--r442595072704--> | 2026-08-27 |
+| `surface_state_lock_q456` | [표면 검토 상태 잠금의 Windows 경합 `Q-456`](surface_state_lock_q456/walkthrough.md)<!--r879065789388--> | 2026-11-17 |
 | `surface_sweep_after_body` | [본문 전달 뒤 첫 전수의 지적 가르기](surface_sweep_after_body/walkthrough.md)<!--r870701817974--> | 2026-09-01 |
 | `sync_refs_edit_order` | [참조 맞추기가 한 줄의 고침 여럿을 «위치 순서» 로 적용하게 한다](sync_refs_edit_order/walkthrough.md)<!--r638380600730--> | 2026-10-23 |
 | `syrs_changelog_split` | [`SyRS` 변경이력 분리](syrs_changelog_split/walkthrough.md)<!--r243325201963--> | 2026-08-08 |

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-17
 status: closed
+tag: t995511494736
 ---
 
 # 표면 검토 상태 잠금의 Windows 경합 `Q-456` — 계획
@@ -24,7 +25,7 @@ status: closed
 | **결정** | 조정 쪽 결정 · 사람 위임(«ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · 2026-11-17 «위임 다시 줌») — 물음 1 (다) A · B · C 셋 다 · 물음 2 예 — 잠금 생성의 `PermissionError` 도 기다리되 `STATE_LOCK_WAIT` 마감은 그대로 · 물음 3 더하지 않음 — 사슬 층 멈춤 없음(2026-11-17) · 작업 단계를 연 사람의 말 «스케줄대로 열기»(2026-11-17 · 물음 «이 스케줄대로 묶음 다 · 라의 작업 단계를 열까요?» 의 답 — 장부 `schedule` 이 네 묶음을 물결 1 로 짰다) |
 | **상태 쓰기의 뜻** | 바꾸지 않는다 — 잠금 파일의 자리 · 이름 · 마감 · 상태 파일의 꼴과 내용(«본 줄» 캐시)은 그대로이고, Windows 경합에서 기다리거나 까닭을 돌려주는 것만 달라진다. 묶음 나(`Q-455`)가 «직접 회차 뒤 hook 이 건너뛴다» 를 이 상태 코드로 잰다 |
 | **자리 판정** | `doc-place` — 자리가 둘(이 폴더 · Feature `surface_checker` Phase)이라 조율형 · 병렬 묶음의 계획 단계는 `Works/<issue>/`(2026-11-17) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r398832858134--> · 결과는 [walkthrough](walkthrough.md)<!--r879065789388--> |
 | **작성** | 2026-11-17 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261117-3` · 떼어 낸 작업 폴더 · 바탕 `a5111e62`) |
 
 ---
@@ -185,8 +186,8 @@ JSON 이 깨진 것 · 꼴이 다른 것은 지금처럼 곧바로 `StateReadErr
 ## 10. 결과
 
 멈춤 «Q-456 코드» 에서 결함 셋을 다 고쳤다 — 사슬 층 멈춤은 없었다.
-Phase [surface_checker 238](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_238.md) 을 닫았다 — 확인 표가 거기 있다.
-계획과 달라진 것은 [walkthrough](walkthrough.md) 가 갖는다.
+Phase [surface_checker 238](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_238.md)<!--r303968054092--> 을 닫았다 — 확인 표가 거기 있다.
+계획과 달라진 것은 [walkthrough](walkthrough.md)<!--r879065789388--> 가 갖는다.
 판은 그대로다(위 «판» 절). 대기열 `Q-456` 을 닫는 것은 들이기 단계다.
 
 ## 변경이력

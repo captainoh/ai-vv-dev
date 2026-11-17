@@ -14,6 +14,7 @@ status: draft
 | **변경 대상** | `documents/SDD/030_SDD_skills.md`(§5.5.12 [DD-SK-13]<!--r437301324414--> «화면» 규범에 한 구절 · «문서 열기» 규범 고침 · §5.5.4 [DD-SK-05]<!--r682768128807--> 의 «`main` 합치기» 두 자리를 «기준 가지 합치기» 로 · 변경이력) · `obsidian/chain-review/src/engine/worddiff.ts`(줄마다 옛 · 새 줄 번호 · 덩어리 머리) · `obsidian/chain-review/src/engine/collect.ts`(덩어리 제목을 문서에서 찾기 — 물음 2 가 (가)일 때) · `obsidian/chain-review/src/view.ts`(줄 번호 칸 · 덩어리 머리 · 열기 단추) · `obsidian/chain-review/src/main.ts`(보관함 안 자리 찾기 · Obsidian / VSCode 열기 · 설정 «기본 열기») · `obsidian/chain-review/styles.css`(줄 번호 칸) · `obsidian/chain-review/test/engine.test.ts` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 Phase — 번호는 장부) · `documents/Works/chain_review_line_numbers/work_plan.md` · `documents/Works/chain_review_line_numbers/work_task.md` · `documents/Works/chain_review_line_numbers/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(새 항목 등록 · 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · `documents/.doc_provenance.json` · 신선도 기준선 · 장부 커밋본(`land`) · 보관함에 다시 놓기(사람 확인 뒤) |
 | **제공 · 필요** | 제공 — 덩어리 줄의 옛 · 새 줄 번호(엔진 자료) · 필요 — 없다(git 출력의 `@@ -a,b +c,d @@` 를 이미 읽는다) |
+| **받은 번호** | 장부(2026-11-17 · 조정자 AI 세션 발급) — `Q-464`(이 일) · Phase `skills/doc_procedure` 263 |
 | **필요한 번호** | 대기열 1 · Phase 1(Feature `skills/doc_procedure`) · 요구 0 · 설계 항목 0(`DD-SK-13` 을 고친다) — 번호는 작업 단계를 열 때 조정자 AI 세션이 장부로 준다 |
 | **사슬 항목** | 고침 — [DD-SK-13]<!--r437301324414-->(«화면» · «문서 열기» 규범) · [DD-SK-05]<!--r682768128807-->(«`main` 합치기» → «기준 가지 합치기» · 낱말 맞춤) · 요구 [SR-217]<!--r437315466820--> 그대로 — «지운 글과 더한 글을 낱말 단위로 본다» 는 약속은 같고 줄 번호는 보이는 수단이다 |
 | **사슬 층 · 멈출 자리** | 멈춤 «검토 화면 줄 번호 설계»(`SDD` 030 §5.5.12 · §5.5.4 `DD-SK-05` 낱말 — 같은 파일이라 한 멈춤) → 멈춤 «검토 화면 줄 번호 코드»(엔진 · 화면 · 시험 · Phase) → 들이기 전 보고 |
@@ -123,6 +124,8 @@ status: draft
 
 ## 6. 물을 것 — 사람이 정할 것
 
+**닫힘(2026-11-17)** — 물음 1 사람 «줄마다 줄 번호 (Recommended)» · 물음 3 사람 «단추 둘 (Recommended)» · 물음 2 · 4 는 조정 쪽 결정(사람 위임) — 2 (가) · 4 (가).
+
 | # | 물음 | 권고 | 다른 안 |
 |:-:|---|---|---|
 | 1 | **«라인수» 를 무엇으로 읽나** | (가) diff 줄마다 왼쪽에 줄 번호(옛 · 새 — 좌우 보기에서는 쪽마다 하나) | (나) 파일마다 바뀐 줄 «수» 만 — 나무에 이미 «+N −M» 줄 수가 있다 · (다) 둘 다 |
@@ -139,6 +142,8 @@ status: draft
 | 되돌리기 | 이 묶음의 커밋을 되돌린다 — 보관함에 놓인 판은 다시 놓는다 | — |
 
 ## 변경이력
+
+- **2026-11-17 (4차)** — 작업 단계 시작 — 받은 번호 · 물음 넷 닫음. Claude Opus 5.5.
 
 - **2026-11-17 (3차)** — 바탕을 `118d5d22`(장부 묶음 들어감 · `v8.304`)로 · 설계 [DD-SK-05]<!--r682768128807--> 낱말 맞춤을 더했다(4.2 절 · 조정 쪽 판단). Claude Opus 5.5.
 

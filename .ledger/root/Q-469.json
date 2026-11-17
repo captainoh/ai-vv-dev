@@ -1,0 +1,9 @@
+{
+  "alias": "Q-469",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261118-3",
+  "issued_at": "2026-11-18T08:16:52",
+  "by": "local_2ddab21c-dc3d-4c59-a104-5b1a8d2cd4c7",
+  "purpose": "check_docs section ref readers and tail tokens (from Q-432 r6)"
+}

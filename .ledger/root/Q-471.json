@@ -1,0 +1,9 @@
+{
+  "alias": "Q-471",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261118",
+  "issued_at": "2026-11-18T08:26:26",
+  "by": "local_2ddab21c-dc3d-4c59-a104-5b1a8d2cd4c7",
+  "purpose": "Q-349 stale sweep round 7"
+}

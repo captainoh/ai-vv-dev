@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 750 | 2026-11-17 | [검토 화면의 새 창에 빈 탭이 생기지 않는다 — 새 창에서만 «지금 탭으로 쓸 수 있는 탭» 으로 선다(`Q-467`) · 판 그대로](completed_721_750/entry_2026-11-17_q467_chain_review_newtab.md)<!--r690445900494--> |  |
 | 749 | 2026-11-17 | [hook 이 `python` 이름 없이 `python3` 만 있는 장치에서도 돈다 — 실행기가 장치에서 python 을 고른다(`Q-325`) · 판 그대로](completed_721_750/entry_2026-11-17_q325_hook_interpreter.md) |  |
 | 748 | 2026-11-17 | [`SyRS` 사건 트리거를 가리키기만 하던 대기열 칸을 닫는다 — 감시는 `SyRS` §4 표가 갖는다(`Q-3`) · 판 그대로](completed_721_750/entry_2026-11-17_q3_syrs_trigger_pointer_closed.md) |  |
 | 747 | 2026-11-17 | [손으로 적은 수치를 없애는 일은 다른 길로 이미 이뤄져 닫는다(`Q-1`) · 판 그대로](completed_721_750/entry_2026-11-17_q1_hand_metrics_closed.md)<!--r852319586767--> |  |

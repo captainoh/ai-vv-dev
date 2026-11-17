@@ -83,6 +83,24 @@ class PopoutSafe(unittest.TestCase):
         self.assertIn('this.trace("onOpen")', body)
         self.assertRegex(text, r"console\.info\(`\[chain-review\] \$\{what\} · \$\{where\} · \$\{id\}`\)")
 
+    def test_navigation_only_in_popout_judged_per_call(self):
+        """새 창에서만 «지금 탭으로 쓸 수 있는 탭» 이다 — 창은 부를 때마다 잎이 든 창으로 가린다(Q-467).
+
+        다른 플러그인이 `getLeaf(false)` 를 부르면 Obsidian 은 지금 탭이 쓸 수 없는 탭일 때
+        같은 창(`getContainer()`)에서 찾고 없으면 빈 탭을 만든다 — 같은 자로 가린다.
+        """
+        text = VIEW_TS.read_text(encoding="utf-8")
+        self.assertRegex(text, r'Object\.defineProperty\(this, "navigation", \{[^}]*get: \(\) => this\.inPopout\(\)')
+        m = re.search(r"private inPopout\(\)[^{]*\{(.*?)\n  \}", text, re.S)
+        self.assertIsNotNone(m, "view.ts 에 inPopout() 이 없다")
+        body = m.group(1)
+        self.assertIn("getContainer", body)
+        self.assertIn("rootSplit", body)
+        t = re.search(r"private trace\([^)]*\)[^{]*\{(.*?)\n  \}", text, re.S)
+        self.assertIsNotNone(t, "view.ts 에서 trace 를 못 찾았다")
+        self.assertIn("this.inPopout()", t.group(1), "흔적 줄도 같은 자로 창을 가린다")
+        self.assertNotIn("containerEl.win === window", text)
+
 
 @unittest.skipUnless(HAS_NODE, f"Node {NODE_MIN[0]}.{NODE_MIN[1]} 이상이 없다(있는 것: {NODE}) — 엔진 시험을 건너뛴다")
 @unittest.skipUnless(HAS_GIT, "git 이 없다 — 엔진 시험은 진짜 git 저장소를 심는다")

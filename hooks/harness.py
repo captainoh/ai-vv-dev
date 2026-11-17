@@ -137,8 +137,10 @@ def log_home(start) -> Path | None:
 def project_root(payload: dict | None) -> str:
     """작업 뿌리 — 없으면 빈 문자열.
 
-    🔴 **Antigravity 의 `cwd` 는 쓸 수 없다** — 그 harness 는 hook 을
-       `hooks.json` 이 «있는 폴더» 에서 돌린다(2026-09-11 실측). `workspacePaths` 를 본다.
+    🔴 **차례는 payload 의 `cwd` 가 먼저, 없으면 `workspacePaths`** 다([DD-RM-03]<!--r198367223677--> «다른 harness»).
+       Antigravity 는 판에 따라 `cwd` 를 주지 않는다 — `agy 1.2.1` 에는 없었고 hook 은
+       `hooks.json` 이 «있는 폴더» 에서 돌았다(2026-09-11 실측). `agy 1.5.10` 은 작업공간
+       폴더를 `cwd` 로 준다(2026-11-17 실측 · `Q-457`).
     🔴 **그것마저 빌 수 있다** — `--add-dir` 없이 돈 턴에서 `[]` 였다.
        비면 부르는 쪽이 `os.getcwd()` 로 떨어진다.
     """

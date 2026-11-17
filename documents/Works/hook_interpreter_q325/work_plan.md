@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-17
 status: draft
+tag: t370160873590
 ---
 
 # hook 이 `python3` 만 있는 장치에서도 돌게 한다(`Q-325`) — 계획
@@ -17,7 +18,7 @@ status: draft
 | **사슬 항목** | 운용 `OC-0012` «어긋날 때» 한 줄 · 새 요구 `SR-218` · 새 설계 항목 `DD-RM-85` · Phase `rule_monitoring.hooks` 170 (번호는 장부 발급 · 2026-11-17) |
 | **판 올림 예측** | 안 올린다 — 규격 본문 · 검사 판정 · 서식이 그대로다. 검사기는 고치지 않는다(`검사 D41` 은 실행기 경로도 실물로 센다 — 시험 상수만 바뀐다). 5 절 물음 6 |
 | **검사 무게** | 회귀 전체(hook · 변환기 · `검사 D41` 시험이 바뀐다) · 실기 둘(이 PC · Mac mini) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r322175611696--> · 결과는 [walkthrough](walkthrough.md)<!--r263194487073--> |
 | **성격** | 조율형([체계 §4.8.8]<!--r135776853986-->) — 계획 · 사슬 멈춤 · 실기는 이 `Works` 로 닫히고, 코드 몫은 계속 사는 `rule_monitoring/hooks` 에 Phase 로 선다(조율표는 Phase 를 열 때 7 절에 더한다). 사슬은 위층부터 탄다 — 사슬 문서마다 멈춘다 |
 | **작성** | 2026-11-17 · Claude Opus 5.5(`ai_agent_skills` 작업자 AI 세션 · 떼어 낸 작업 폴더 `aas-worker-20261117-8` · 바탕 `7b8c911c` — 원래 폴더는 `Q-462` 로 `038d18bc` 에 있다 · 작업 단계 첫 걸음에 합친다) |
 
@@ -266,6 +267,8 @@ macOS 26.6.2 · arm64 · claude 를 VS Code 확장으로 띄워 conda(miniforge)
 (작업 단계에서 채운다)
 
 ## 변경이력
+
+- **2026-11-17 (6차)** — 머리글 «변경 대상» 에 `SyRS` 진입점(§4 의 `Q-3` 한 문장) · 지도 색인(생성물)을 더했다 — 장부의 계획 밖 감시가 «변경 대상» 칸만 읽는다(Claude Opus 5.5).
 
 - **2026-11-17 (5차)** — 머리글 «변경 대상» 에 코드 걸음의 계획 밖 셋 — 두 변환기의 공용 고르기 파일 · Codex 변환기 README · Feature 계획서 `implements` (조정자에게 알림)(Claude Opus 5.5).
 

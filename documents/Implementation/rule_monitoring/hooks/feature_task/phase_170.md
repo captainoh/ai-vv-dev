@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-17
 status: draft
+tag: t344951244075
 ---
 
 ## Phase 170 — hook 이 부르는 python 을 장치에서 고른다 (2026-11-17)
@@ -9,7 +10,7 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [169](phase_169.md)<!--r385540793385--> · 경위: 조율형 [`hook_interpreter_q325` 계획서](../../../../Works/hook_interpreter_q325/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [169](phase_169.md)<!--r385540793385--> · 경위: 조율형 [`hook_interpreter_q325` 계획서](../../../../Works/hook_interpreter_q325/work_plan.md)<!--r370160873590--> |
 | **자리** | 이 Feature — hook 선언 · 실행기 · 두 변환기(앞 Phase 169 가 같은 자리에 섰다) · 장부 `Phase-rule_monitoring.hooks-170` |
 | **대기열** | `Q-325` |
 | **이행** | 감시 설계 [DD-RM-85]<!--r679743071955--> — 요구 [SR-218]<!--r449119878828--> |
@@ -19,7 +20,7 @@ status: draft
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/hook_interpreter_q325/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/hook_interpreter_q325/work_task.md)<!--r322175611696--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

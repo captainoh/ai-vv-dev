@@ -400,6 +400,7 @@ tag: t489237488650
 | `header_row_check` | [머리글 필수 행을 재는 자리](header_row_check/walkthrough.md)<!--r271657090754--> | 2026-08-17 |
 | `header_row_impl_family` | [계열 표는 두 벌이 아니라 «세 벌» 이었다](header_row_impl_family/walkthrough.md)<!--r582659611838--> | 2026-08-30 |
 | `helper_layer` | [helper 층 세우기](helper_layer/walkthrough.md)<!--r447445888979--> | 2026-08-09 |
+| `hook_interpreter_q325` | [hook 이 `python3` 만 있는 장치에서도 돌게 한다(`Q-325`)](hook_interpreter_q325/walkthrough.md)<!--r263194487073--> | 2026-11-17 |
 | `hook_log_home` | [hook 기록의 자리와 내용 손질(묶음 W2)](hook_log_home/walkthrough.md)<!--r738410821912--> | 2026-11-12 |
 | `hook_timeout_port_q454` | [hook 변환기의 시간 상한 `Q-454`](hook_timeout_port_q454/walkthrough.md)<!--r856797361062--> | 2026-11-17 |
 | `id_width_to_project` | [ID 자릿수를 프로젝트에 넘긴다](id_width_to_project/walkthrough.md)<!--r233464868342--> | 2026-08-09 |

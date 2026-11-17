@@ -153,7 +153,7 @@ Claude 와 Codex 의 전사를 견준 표(2026-09-11 실측)는 [박제 지도](
 | `--root` | `${CLAUDE_PROJECT_DIR}` | **안 주면 공용 함수가 payload 에서 고른 값** — `cwd`, 없으면 `workspacePaths` 의 첫 값(2026-11-13 · 아래) |
 | `--log` | `${CLAUDE_PROJECT_DIR}/../…` | **안 주면 그 저장소의 원래 작업 폴더의 부모** — `cwd` 에서 위로 찾는다(2026-11-12 · [DD-RM-72]<!--r405974970011-->) |
 
-**Antigravity 의 payload 에는 `cwd` 키가 없었다** — 2026-09-11 `agy 1.2.1` 실측에서 `Stop` 을 포함한 다섯 이벤트의 공통 키와 `Stop` 고유 키 어디에도 없었고, hook 이 도는 폴더는 `hooks.json` 자리였다([Antigravity 구조](../../Reference/antigravity_structure.md)<!--r314771297109--> «stdin» · «실측» 행 · 그 뒤로 다시 재지 않았다) — 그래서 payload 를 읽는 자리는 harness 마다 직접 고르지 않고 공용 모듈의 함수로 얻어야 한다.
+**Antigravity 의 payload 는 판에 따라 `cwd` 키가 없다** — 2026-09-11 `agy 1.2.1` 실측에서는 `Stop` 을 포함한 다섯 이벤트의 공통 키와 `Stop` 고유 키 어디에도 없었고, hook 이 도는 폴더는 `hooks.json` 자리였다. 2026-11-17 `agy 1.5.10` 실측(Windows · Mac · `Stop`)에서는 `cwd` 가 있다(`Q-457` · [Antigravity 구조](../../Reference/antigravity_structure.md)<!--r314771297109--> «stdin» · «실측» 행) — 옛 판이 남은 장치가 있을 수 있어 두 꼴을 다 받는다. 그래서 payload 를 읽는 자리는 harness 마다 직접 고르지 않고 공용 모듈의 함수로 얻어야 한다.
 - 왜: 키를 직접 읽은 검사기 하나(답변 측정)가 그 harness 에서 루트 · 대화 기록 경로를 둘 다 놓쳤다 — 공용 함수는 두 꼴을 받고 있었다(2026-11-13 · [Antigravity hook 정합](../../Analysis/antigravity_hook_alignment_2026-11-13.md)<!--r508622456950-->).
 - 어기면: 오류 없이 침묵한다 — [조용한실패셋]<!--r560182962547--> 과 같은 꼴이다. 검사기별 규범은 [DD-RM-03]<!--r198367223677--> 의 «다른 harness» 문단이 갖는다.
 
@@ -176,7 +176,7 @@ Claude 선언에는 `${CLAUDE_PROJECT_DIR}` 까지 둘이 남는다.
 「편집 직후」는 Codex 에서 **`apply_patch`** 다.
 
 **변환기는 원본 hook 줄의 시간 상한(`timeout`)을 그 harness 의 같은 칸으로 그 값 그대로 옮긴다 — 원본에 없는 줄은 Codex 에서 칸을 만들지 않고(그 harness 기본값) Antigravity 에서 60초를 둔다**(2026-11-17).
-- 왜: 표면 검토 hook 은 상한 1200초를 가정하고 예산을 셈한다([DD-RM-17]<!--r286005509756-->) — 칸이 빠지면 Codex 는 기본값 600초에, Antigravity 는 변환기가 박던 60초에 끊는다. 두 harness 모두 `timeout` 을 초 단위로 받고 상한을 두지 않는다고 적는다(2026-11-17 · 각 공식 hook 문서 — Antigravity 기본값은 30초). 원본에 없는 줄의 Antigravity 값 60초는 그동안 박아 온 값이라 그대로 둔다 — 이 규범이 바꾸는 것은 «있는 값을 옮기기» 하나다.
+- 왜: 표면 검토 hook 은 상한 1200초를 가정하고 예산을 셈한다([DD-RM-17]<!--r286005509756-->) — 칸이 빠지면 Codex 는 기본값 600초에, Antigravity 는 변환기가 박던 60초에 끊는다. 두 harness 모두 `timeout` 을 초 단위로 받고 상한을 두지 않는다고 적는다(2026-11-17 · 각 공식 hook 문서 — Antigravity 기본값은 30초). Antigravity 는 그 칸을 평면 이벤트(`Stop`)의 핸들러에서도 따른다 — 공식 문서는 `matcher` 묶음 안 핸들러에만 적지만, 2026-11-17 `agy 1.5.10` 실측(Windows · Mac)에서 120 은 70초 잠든 hook 을 끝까지 기다렸고 10 은 10초 남짓에 끊었다(`Q-457`). 끊긴 뒤 hook 의 python 은 Windows 에서 살아 끝까지 돌고 Mac 에서 함께 끝난다. 원본에 없는 줄의 Antigravity 값 60초는 그동안 박아 온 값이라 그대로 둔다 — 이 규범이 바꾸는 것은 «있는 값을 옮기기» 하나다.
 - 어기면: 오류 없이 hook 이 먼저 끊긴다 — 표면 검토는 «검토 없이 지나갔다» 를 남길 틈도 없이 사라진다([조용한실패셋]<!--r560182962547--> 과 같은 꼴 · 요구 [SR-45]<!--r779814695026-->).
 
 **그러므로 꼴은 이렇다.**

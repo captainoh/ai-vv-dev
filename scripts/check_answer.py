@@ -204,7 +204,8 @@ def _harness(payload: dict | None) -> str:
 def payload_root(payload: dict | None) -> str:
     """hook payload 가 주는 작업 뿌리 — 공용 모듈이 harness 마다 고른다([DD-RM-03]<!--r198367223677--> «다른 harness»).
 
-    🔴 키를 여기서 직접 읽지 않는다 — Antigravity 는 `cwd` 를 주지 않고 `workspacePaths` 를 준다.
+    🔴 키를 여기서 직접 읽지 않는다 — Antigravity 는 판에 따라 `cwd` 를 주지 않고 `workspacePaths` 만 준다
+       (`agy 1.2.1` · 2026-09-11 · `1.5.10` 은 `cwd` 도 준다 · 2026-11-17 `Q-457`).
        어댑터가 없으면 종전대로 `cwd` 다.
     """
     d = payload or {}
@@ -371,7 +372,7 @@ def _run() -> tuple[int, dict]:
     if not text.strip():
         return 0, payload
 
-    # 🔴 harness 변수에 기대지 «않는다» ([SDD_RM §18.5]<!--r836101048345-->) — payload 가 뿌리를 준다(Claude · Codex 는 `cwd` · Antigravity 는 `workspacePaths` — 공용 모듈이 고른다).
+    # 🔴 harness 변수에 기대지 «않는다» ([SDD_RM §18.5]<!--r836101048345-->) — payload 가 뿌리를 준다(Claude · Codex 는 `cwd` · Antigravity 는 판에 따라 `cwd` 또는 `workspacePaths` — 공용 모듈이 고른다).
     #    `${CLAUDE_PROJECT_DIR}` 의 짝이 Codex 에는 없고, 배포 «시점» 에는
     #    어느 저장소에서 돌지 알 수 없다. 그래서 그 값을 «받아서» 쓴다.
     root = Path(args.root or payload_root(payload) or ".").resolve()

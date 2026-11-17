@@ -124,15 +124,15 @@ tag: t314771297109
 | 자리 | **[실측]** `~/.gemini/config/hooks.json`(전역) · `.agents/hooks.json`(작업공간) |
 | 이벤트 | **[실측]** 다섯이 **전부 발화**했다 — `Pre/PostToolUse`·`Pre/PostInvocation`·`Stop` |
 | 🔴 없는 것 | **`SessionStart`·`SessionEnd`** — 세션 «경계» 이벤트가 없다 |
-| stdin | **[실측] camelCase** — `conversationId`·`workspacePaths`·`transcriptPath`·`modelName`·`toolCall.name`/`.args`. ★ **`args` 의 «키» 는 PascalCase 다**(`TargetFile`) |
+| stdin | **[실측] camelCase** — `conversationId`·`workspacePaths`·`transcriptPath`·`modelName`·`toolCall.name`/`.args`. ★ **`args` 의 «키» 는 PascalCase 다**(`TargetFile`) · **[실측 2026-11-17 · `agy 1.5.10`]** `Stop` 에 **`cwd` 가 있다**(`1.2.1` 에는 없었다) — 그 밖에 `hookEventName`·`terminationReason`·`fullyIdle` (`Q-457`) |
 | 되먹임 | **[실측] 이벤트마다 다르다** — `PostToolUse` 는 `{}` 만(말하면 도구가 깨진다) · `Pre/PostInvocation` 은 `injectSteps` · `Stop` 은 `decision: continue` + `reason` |
 | Gemini CLI 와 | 🔴 **다르다.** 그쪽은 `SessionStart`(`startup\|resume\|clear`)까지 Claude 와 같다 — **그 문서를 근거로 삼으면 틀린다** |
 | 선언 꼴 | **[실측]** 최상위 키가 **hook 이름**이다. 도구 이벤트만 `matcher` 묶음, 나머지는 평면 |
-| 시간 상한 | 핸들러의 `timeout` · **초(정수)** · 없으면 30초 · 상한은 적혀 있지 않다 — **[문서 2026-11-17]** 공식 hook 문서. 🔴 문서는 그 칸을 `matcher` 묶음 안 핸들러에만 적는다 — **평면 이벤트(`Stop` 등)에도 듣는지는 확인하지 못했다.** 우리 변환기는 원본 값을 옮기고 없으면 60 을 둔다(`Q-454`) |
+| 시간 상한 | 핸들러의 `timeout` · **초(정수)** · 없으면 30초 · 상한은 적혀 있지 않다 — **[문서 2026-11-17]** 공식 hook 문서. 문서는 그 칸을 `matcher` 묶음 안 핸들러에만 적지만 **[실측 2026-11-17 · `agy 1.5.10` · Windows · Mac] 평면 `Stop` 핸들러에서도 듣는다** — 120 은 70초 hook 을 끝까지 기다렸고 10 은 10초 남짓에 끊었다. 끊긴 뒤 python 은 Windows 에서 남아 끝까지 돌고(로그는 `exit status 1`) Mac 에서 함께 끝난다(`signal: killed`) (`Q-457`). 우리 변환기는 원본 값을 옮기고 없으면 60 을 둔다(`Q-454`) |
 | 전사 | **[실측]** `brain/<uuid>/.system_generated/logs/transcript_full.jsonl` — **snake_case** |
 | 편집 도구 | **[실측]** `replace_file_content`·`write_to_file`·`create_file` 계열 |
 | ⚠ 함정 | 경로를 **따옴표로 감싸면 조용히 실패** · 최상위에 딴 키를 두면 **파일 전체가 죽는다** |
-| 실측 | **2026-09-11 · `agy 1.2.1`** — 경위는 `Works/antigravity_hook_port/` |
+| 실측 | **2026-09-11 · `agy 1.2.1`** — 경위는 `Works/antigravity_hook_port/` · **2026-11-17 · `agy 1.5.10`**(시간 상한 · `cwd`) — 경위는 `Works/antigravity_hook_timeout_q457/` |
 
 ### (9) Artifacts (Antigravity 고유)
 | | 내용 |
@@ -192,6 +192,8 @@ tag: t314771297109
 - Google Antigravity 공식 문서: https://antigravity.google/docs/gcli-migration
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — «(8) Hooks» 표 «stdin» · «시간 상한» · «실측» 세 행 — 평면 `Stop` 에서도 `timeout` 이 듣고 `agy 1.5.10` payload 에 `cwd` 가 있음을 실측으로 적었다(Claude Opus 5.5). 경위: [Q-457 계획서](../Works/antigravity_hook_timeout_q457/work_plan.md)<!--r883892634305-->.
 
 - **2026-11-17** — «(8) Hooks» 표에 «시간 상한» 행 — 공식 hook 문서로 칸 · 단위 · 기본값 · 상한을 읽었다(Claude Opus 5.5). 경위: [rule_monitoring/hooks Phase 169](../Implementation/rule_monitoring/hooks/feature_task/phase_169.md)<!--r385540793385-->.
 

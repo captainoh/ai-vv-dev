@@ -35,7 +35,7 @@
   },
   "documents/Guide/invocation_map.md": {
     "documents/OCD/000_OCD_ai_agent_skills.md": "3b16daa4cced3bf0edc7aef5bef5d896b2f2ba953af7acc00c1d5e0fa8150dc8",
-    "documents/Traceability.md": "d42dabdc2d06a065a0c462117f1247e318f1d91d54eb9b114db6c27f753db980",
+    "documents/Traceability.md": "ab49e777867f651b58eb7c33c2f5ba74a825966cae10e9a85c79e983eeb57ebd",
     "hooks/hooks.json": "60b4332e4c906ec7b35c34efeab047e59dbafc6a69cb70c2d0ccb72fa3d92fff",
     "scripts/check_all.py": "e19f8b6daa5e318888b460851ca495c1685cad47c5ec959334f91917ca4939d0",
     "scripts/edition_step.py": "cce0a340018c6896bbd515dbd97bcffa6fd4a984e5fd5a39de077287845b7e44",
@@ -77,20 +77,20 @@
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3"
   },
   "documents/Implementation/deploy/asset_sync/feature_plan.md": {
-    "documents/SDD/010_SDD_deploy.md": "18fb18609becda47910f6c1cf2e667aa27953f71d85e741ccf49a277a46a8653",
+    "documents/SDD/010_SDD_deploy.md": "73354ebb26bc4886299068aa651fda8d469ca450a198c597fc783bc056f444e2",
     "install/install.ps1": "eded2ef96d39911da3fe8d8ddb29a3e526a313f7831fb6040170376a944359c8",
     "install/sync_all.ps1": "a4c3cd4880e0bc27bb9dde2e130b570d119fe7bb42203fa8b621671a90ba726a",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "install/lib/": "d9f871f730d6fb4257ddb5fc33a790cdb84532bf153b98fb308db49859323c7e",
-    "documents/SDD/010_SDD_deploy/": "5bc6b209da91a5f5692922c3fbfad9b8a4ffd6a1ab7d816421fc396b16cb0818",
+    "documents/SDD/010_SDD_deploy/": "b6b6c050dd9ea7ea53fb395c6053e24045e524eecddc2e5d675df4e1f81772d6",
     "directives/": "977e8fa5bacccdd84487124ae785aa22c3a938e95660f95b9d7072e7440897ee"
   },
   "documents/Implementation/deploy/profile_bootstrap/feature_plan.md": {
-    "documents/SDD/010_SDD_deploy.md": "18fb18609becda47910f6c1cf2e667aa27953f71d85e741ccf49a277a46a8653",
+    "documents/SDD/010_SDD_deploy.md": "73354ebb26bc4886299068aa651fda8d469ca450a198c597fc783bc056f444e2",
     "install/bootstrap_profile.ps1": "5d3b2f7ceb52d202c9f6b7401f42bfc930d9abb865777d984ddb2184497c5214",
     "profiles/": "53870ccc593fea6be2aa3f52eb8f99a7338ae826aa8c64c382851cef006a2c0e",
     "install/lib/": "d9f871f730d6fb4257ddb5fc33a790cdb84532bf153b98fb308db49859323c7e",
-    "documents/SDD/010_SDD_deploy/": "5bc6b209da91a5f5692922c3fbfad9b8a4ffd6a1ab7d816421fc396b16cb0818"
+    "documents/SDD/010_SDD_deploy/": "b6b6c050dd9ea7ea53fb395c6053e24045e524eecddc2e5d675df4e1f81772d6"
   },
   "documents/Implementation/documentation_system/doc_rules/feature_plan.md": {
     "documents/SDD/040_SDD_documentation_system.md": "781ea7baad60b6815a89655ae384562da84fe3e77966a22f34e6d1e71dae6745",
@@ -356,10 +356,10 @@
     "scripts/gen_tags.py": "bc99b83bb362d7147dd9c4ba2a5dcd8ae4e6783b86e5e1f19e0638d741e28a17"
   },
   "documents/Implementation/deploy/adapters/feature_plan.md": {
-    "documents/SDD/010_SDD_deploy.md": "18fb18609becda47910f6c1cf2e667aa27953f71d85e741ccf49a277a46a8653",
+    "documents/SDD/010_SDD_deploy.md": "73354ebb26bc4886299068aa651fda8d469ca450a198c597fc783bc056f444e2",
     "adapters/": "889e87db03a27d6c2c6a23fba30f6db4d114ad8a1e67cb99eafe3a98736db706",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
-    "documents/SDD/010_SDD_deploy/": "5bc6b209da91a5f5692922c3fbfad9b8a4ffd6a1ab7d816421fc396b16cb0818"
+    "documents/SDD/010_SDD_deploy/": "b6b6c050dd9ea7ea53fb395c6053e24045e524eecddc2e5d675df4e1f81772d6"
   },
   "documents/SDD/020_SDD_rule_monitoring/170_spec_example.md": {
     "scripts/check_docs.py": "32878dcc87c8262bc037c1d34b94c97cc7055a1163aa563e6a4a99c7a8d7a2c9",
@@ -448,9 +448,9 @@
     "scripts/doc_scope.py": "ba7236d2c9c2cc4e52e5463e80d1a16bd5a124a53dc19cf9d0de712bd5652afb"
   },
   "documents/Implementation/deploy/public_export/feature_plan.md": {
-    "documents/SDD/010_SDD_deploy.md": "18fb18609becda47910f6c1cf2e667aa27953f71d85e741ccf49a277a46a8653",
+    "documents/SDD/010_SDD_deploy.md": "73354ebb26bc4886299068aa651fda8d469ca450a198c597fc783bc056f444e2",
     "scripts/export_public.py": "7dfc50d15f266d0cafd4b35d4f3291bf514de287151297e69b2ba2a2c01a2f80",
-    "documents/SDD/010_SDD_deploy/": "5bc6b209da91a5f5692922c3fbfad9b8a4ffd6a1ab7d816421fc396b16cb0818"
+    "documents/SDD/010_SDD_deploy/": "b6b6c050dd9ea7ea53fb395c6053e24045e524eecddc2e5d675df4e1f81772d6"
   },
   "documents/Guide/public_export.md": {
     "scripts/export_public.py": "7dfc50d15f266d0cafd4b35d4f3291bf514de287151297e69b2ba2a2c01a2f80"
@@ -477,7 +477,7 @@
     "scripts/spec_worktree.py": "4ef7e31426e49da18ce87fc247fd00f32a3a07358ad38a1d15bfc08bbc358c7d"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "ad0a0eedca7e883140c14bf72921a8e7e6e5083ee3b209abd2daba79d353e6b5"
+    "documents/SDD/": "dc7e59d0a3f4f2ab7aa25770ba093d518d4e32c7e61411ba8748d6e966306082"
   },
   "documents/SDD/040_SDD_documentation_system/036_code_map_undecided.md": {
     "scripts/gen_code_map_index.py": "59080094d3d92bb23839bd324a002c384c082c29c2fb56adbd78559b6677da49",

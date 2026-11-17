@@ -27,7 +27,7 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 46 | 46 | 0 |
-| SyRS | 211 | 210 | 1 |
+| SyRS | 211 | 211 | 0 |
 | SDD | 156 | 156 | 0 |
 | Impl | 19 | 11 | 8 |
 | Test | 43 | — | — |
@@ -36,7 +36,6 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-219` | SyRS — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -233,6 +232,7 @@ tag: t180225282494
 | [SR-07]<!--r435962722164--> 실행 전 계획 제시 | `010_SDD_deploy` | **[§5](SDD/010_SDD_deploy/030_deployer.md)<!--r504749541962-->**·**[§13.2](SDD/010_SDD_deploy/130_applicator.md)<!--r592819346003-->** | `-DryRun` |
 | [SR-08]<!--r780487409877-->·[SR-09]<!--r950549017240--> 장치 종속 값 · 3층 규약 | `010_SDD_deploy` | **[§13.2](SDD/010_SDD_deploy/130_applicator.md)<!--r592819346003-->**·**[§13.3](SDD/010_SDD_deploy/130_applicator.md)<!--r114306707585-->** | 플레이스홀더 치환 · 규약 3층 |
 | [SR-128]<!--r202652121437-->·[SR-129]<!--r736723529876--> Codex 에 작업 원칙 전문 · 저장소 지시 보존 | `010_SDD_deploy` | **[§13.3.1](SDD/010_SDD_deploy/130_applicator.md)<!--r216361529123-->** | 저장소별 `AGENTS.md` 적용 |
+| [SR-219]<!--r893163211999--> Antigravity 에 작업공간 지침 끝까지 | `010_SDD_deploy` | **[§13.3.1](SDD/010_SDD_deploy/130_applicator.md)<!--r216361529123-->** | 작업공간 `GEMINI.md` 크기 판정 · 템플릿 예산 |
 | [SR-13]<!--r848351712714--> 기계 점검 | `010_SDD_deploy` | **[§13.2](SDD/010_SDD_deploy/130_applicator.md)<!--r592819346003-->** | `-Validate` |
 | [SR-14]<!--r561515173240--> 선언 파일에도 절대경로 금지 | `010_SDD_deploy` | **[§13.5](SDD/010_SDD_deploy/130_applicator.md)<!--r498024843046-->** | 치환 순서 제약 |
 | [SR-15]<!--r932381583886--> 단계 건너뛰기 | `010_SDD_deploy` | **[§13.2](SDD/010_SDD_deploy/130_applicator.md)<!--r592819346003-->** | `-SkipMcp` |

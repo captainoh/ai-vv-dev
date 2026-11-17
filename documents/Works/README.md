@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-11-17
+updated: 2026-11-18
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -310,6 +310,7 @@ tag: t489237488650
 | `comment_code_consistency` | [주석 정합성 감사](comment_code_consistency/walkthrough.md)<!--r366312914997--> | 2026-08-30 |
 | `comment_sweep_2026-09` | [주석·문서의 정합성 스윕 2026-09 회차](comment_sweep_2026-09/walkthrough.md)<!--r355356423816--> | 2026-09-17 |
 | `comment_sweep_2026-11_r5` | [주석·문서 정합성 스윕 5회차(`Q-351`)](comment_sweep_2026-11_r5/walkthrough.md)<!--r970508376494--> | 2026-11-14 |
+| `comment_sweep_2026-11_r6` | [주석·문서 정합성 스윕 6회차(`Q-432`)](comment_sweep_2026-11_r6/walkthrough.md)<!--r300216389170--> | 2026-11-18 |
 | `completed_entry_checks` | [항목 파일의 검사](completed_entry_checks/walkthrough.md)<!--r784065687805--> | 2026-08-28 |
 | `completed_per_entry` | [완료 항목을 «파일 하나»로](completed_per_entry/walkthrough.md)<!--r168336112724--> | 2026-08-16 |
 | `completed_section_rollover` | [구간 마감을 기계가 알린다](completed_section_rollover/walkthrough.md)<!--r934405676416--> | 2026-08-16 |

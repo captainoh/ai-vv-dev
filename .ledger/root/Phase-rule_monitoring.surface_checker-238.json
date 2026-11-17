@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.surface_checker-238",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261117-3",
+  "issued_at": "2026-11-17T08:26:32",
+  "by": "local_cdcdf395-4beb-43ac-8363-44bbd3927aba",
+  "purpose": "Q-456 surface state lock Windows race"
+}

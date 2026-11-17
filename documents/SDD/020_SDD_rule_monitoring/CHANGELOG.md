@@ -18,6 +18,13 @@ tag: t720285140289
 
 ---
 
+## 2026-11-17 (5차) — `§18.5.5`(180) hook 이 부르는 python 을 장치에서 고른다(`Q-325`)
+
+- **[DD-RM-85]<!--r679743071955--> 신설** — [SR-218]<!--r449119878828--> 이행 · 진입점 `implements` 에 `SR-218` · 규범 여섯(고르기를 한 자리에 · `python` 먼저 · «돈다» 로 고름 · 판 하한 3.9 · 못 찾으면 한 줄 + exit 0 · 다른 harness 는 배포할 때) · 하지 않는 것 둘(셸을 고르지 않음 · 절대경로를 박지 않음) · «미정» 둘(못 찾음 한 줄이 닿는 자리 · 배포 뒤 낡음).
+- 재료: 이 PC 실측(2026-11-17 · `python` = anaconda 3.13 · `python3` = Python Install Manager 3.14) · Mac mini 재기 M0 ~ M3(2026-11-17 · conda 를 뺀 `sh -c` 에서 `python` 127 · `python3` = `/usr/bin/python3` 3.9.6 · Antigravity 있음 · Codex 없음).
+- 사람의 원문(2026-11-17 · 조정자 전달): «ai_agent_skills 의 Q-325 를 진행하고자 함.» · «Mac mini에서도 ai_agent_skills을 사용함.» · «쓴다» · 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» «위임 다시 줌».
+- 경위: [계획서](../../Works/hook_interpreter_q325/work_plan.md)(Claude Opus 5.5).
+
 ## 2026-11-17 (4차) — `§2.5`(020) 회귀가 skill 안 `.py` · `.yaml` 에도 돈다(`Q-462`)
 
 - **[DD-RM-21]<!--r933993586605--> 문장 하나** — «`skills/` 는 `.md` 가 입력이고 `.py` 가 아니다» → skill 폴더 안의 `.md` · `.py` · `.yaml` 이 입력이다 · `skills/` 바로 아래 생성물은 입력이 아니다(조정 쪽 결정 물음 1 (가) · 대기열 행의 `.py` 하나보다 넓혔다).

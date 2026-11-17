@@ -1,24 +1,25 @@
 ---
 type: phase
 updated: 2026-11-17
-status: draft
+status: closed
+tag: t643565918802
 ---
 
-## Phase 264 — 검토 화면 다듬기 `Q-465` — 수에 단위 · 덩어리 머리의 숨은번호 · 나무 폭 끌기 (2026-11-17)
+## Phase 264 ✅ — 검토 화면 다듬기 `Q-465` — 수에 단위 · 덩어리 머리의 숨은번호 · 나무 폭 끌기 (2026-11-17)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [263](phase_263.md)<!--r164434812101--> · 경위: [계획서](../../../../Works/chain_review_units/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [263](phase_263.md)<!--r164434812101--> · 경위: [계획서](../../../../Works/chain_review_units/work_plan.md)<!--r103032588924--> |
 | **대기열** | `Q-465` |
 | **설계** | [DD-SK-13]<!--r437301324414-->(설계 030 §5.5.12 · 6차 — 단위 · 숨은번호 · 경계 끌기) |
 | **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts`(새) · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` |
-| **상태** | 멈춤 «검토 화면 다듬기 코드» — 설계 `672d3607` · 코드는 미커밋 |
+| **상태** | 닫았다(2026-11-17 · 완료 745차) — 설계 `672d3607` · 코드 `08bf2745` · 판 안 올림 · 보관함에 다시 놓기는 사람에게 따로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261117-9` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/chain_review_units/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/chain_review_units/work_task.md)<!--r361907390225--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -40,7 +41,8 @@ status: draft
 
 ### 2. 계획대로 되지 않은 것
 
-- (코드 멈춤 뒤 채운다)
+- 덩어리 머리의 숨은번호는 엔진을 고칠 일이 아니었다 — `splitAnchors` 가 이미 `t` 를 갈랐고, 머리가 그 길을 안 탔을 뿐이다.
+- 형 검사가 없다 — esbuild 는 형을 보지 않고 `typescript` 꾸러미가 없다(앞 묶음과 같다). 나머지는 [결과 보고](../../../../Works/chain_review_units/walkthrough.md)<!--r607002880145--> 가 갖는다.
 
 ### 3. 시험
 
@@ -55,5 +57,7 @@ status: draft
 **판은 안 올린다(판정 2026-11-17 · `doc-edition` §A)** — 규격과 검사기를 고치지 않았다.
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — 닫았다(들이기 단계 · 완료 745차).
 
 - **2026-11-17** — 열었다 — 멈춤 «검토 화면 다듬기 코드»(대기열 `Q-465` · 번호는 장부 발급).

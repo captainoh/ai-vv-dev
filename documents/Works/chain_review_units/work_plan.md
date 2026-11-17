@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-17
-status: draft
+status: closed
+tag: t103032588924
 ---
 
 # 검토 화면(Chain Review) 다듬기 — 수에 단위 · 덩어리 머리의 숨은번호 · 나무 폭 끌기 — 계획
@@ -24,7 +25,7 @@ status: draft
 | **승인** | 사슬 층은 조정자 AI 세션이 내용 검토 뒤 승인한다(맡긴 범위) — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌» |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `skills/doc_procedure` 에 Phase 하나 · 선례 [`chain_review_line_numbers`](../chain_review_line_numbers/work_plan.md)<!--r929405298523--> |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-17 · 1단계 «한 작업의 산물» → 1-b단계 · 병렬 묶음의 계획 단계는 `Works/<issue>/`) — 제자리다. 고치는 것은 계속 사는 Feature 라 Phase 는 `Implementation/` 쪽 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r361907390225--> · 결과는 [walkthrough](walkthrough.md)<!--r607002880145--> |
 | **작성** | 2026-11-17 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261117-9`) |
 
 ---
@@ -125,6 +126,8 @@ status: draft
 ## 변경이력
 
 - **2026-11-17 (2차)** — 작업 단계 시작 — 받은 번호 · 물음 1 · 2 닫음 · 나무 폭 끌기를 더했다(조정자 덧붙임 · 4.1 절 · 물음 3 · 4 · 변경 대상에 `main.ts` · `layout.ts` · `styles.css`). Claude Opus 5.5.
+
+- **2026-11-17 (3차)** — 닫았다(들이기 단계) — 결과는 [walkthrough](walkthrough.md)<!--r607002880145-->. Claude Opus 5.5.
 
 - **2026-11-17** — 처음 썼다 — 계획 단계(조정자 지시 «검토 화면 다듬기 묶음»). Claude Opus 5.5.
 

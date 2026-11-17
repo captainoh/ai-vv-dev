@@ -169,7 +169,7 @@ skills/
 
 ## 변경이력
 
-- **2026-11-17 (`Q-465`)** — [Phase 264](feature_task/phase_264.md) 를 열었다 — 검토 화면의 수에 단위(나무 «줄» · 머리 «자») · 덩어리 머리의 숨은번호를 작은 표시로 · 나무와 diff 경계를 끌어(키보드로도) 바꾸고 폭 기억(설계 [DD-SK-13]<!--r437301324414--> 6차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_units/work_plan.md)(Claude Opus 5.5).
+- **2026-11-17 (`Q-465`)** — [Phase 264](feature_task/phase_264.md)<!--r643565918802--> 를 열었다 — 검토 화면의 수에 단위(나무 «줄» · 머리 «자») · 덩어리 머리의 숨은번호를 작은 표시로 · 나무와 diff 경계를 끌어(키보드로도) 바꾸고 폭 기억(설계 [DD-SK-13]<!--r437301324414--> 6차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_units/work_plan.md)<!--r103032588924-->(Claude Opus 5.5).
 
 - **2026-11-17 (`Q-464`)** — [Phase 263](feature_task/phase_263.md)<!--r164434812101--> 을 열었다 — 검토 화면 diff 의 줄마다 옛 · 새 번호 · 덩어리 머리는 마크다운 제목 · 문서 열기는 Obsidian / VSCode 단추 둘(설계 [DD-SK-13]<!--r437301324414--> 5차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_line_numbers/work_plan.md)<!--r929405298523-->(Claude Opus 5.5).
 

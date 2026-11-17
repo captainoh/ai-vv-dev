@@ -5,7 +5,7 @@ import { ItemView, Notice, WorkspaceLeaf } from "obsidian";
 import * as path from "node:path";
 import { Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
-import { countChars, splitAnchors, toSide } from "./engine/worddiff.ts";
+import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
 import type { Hunk, Segment } from "./engine/worddiff.ts";
 import type ChainReviewPlugin from "./main.ts";
 
@@ -114,6 +114,7 @@ export class ChainReviewView extends ItemView {
         return;
       }
       this.review = new Review(repos);
+      void this.plugin.refreshVaultMap(); // symlinks may have changed — rebuild «real path → vault path»
       this.treeEl.empty();
       const t0 = Date.now();
       let at = 0;
@@ -212,19 +213,37 @@ export class ChainReviewView extends ItemView {
     const head = el.createDiv({ cls: "cr-diff-head" });
     head.createSpan({ cls: "cr-diff-title", text: s.file.path });
     head.createSpan({ cls: "cr-diff-lane", text: ` · ${LANE_LABEL[s.lane]} · ${path.basename(s.worktree)}` });
-    const open = head.createEl("button", { text: "문서 열기" });
-    open.addEventListener("click", async () => {
-      try {
-        const abs = this.review?.absPath(s.repo, s.worktree, s.lane, s.file.path) ?? null;
-        if (!abs) {
-          new Notice("지운 파일이라 열 문서가 없습니다.");
-          return;
+    // Open: two buttons (design DD-SK-13). Obsidian only when a vault path reaches the same file.
+    const abs = this.review.absPath(s.repo, s.worktree, s.lane, s.file.path);
+    const inObsidian = head.createEl("button", { text: "Obsidian 에서" });
+    const inVSCode = head.createEl("button", { text: "VSCode 에서" });
+    if (!abs) {
+      inObsidian.disabled = true;
+      inVSCode.disabled = true;
+      inObsidian.title = inVSCode.title = "지운 파일이라 열 문서가 없습니다";
+    } else {
+      inObsidian.disabled = true;
+      inObsidian.title = "보관함 안 자리를 찾는 중…";
+      void this.plugin.vaultPathOf(abs).then((rel) => {
+        inObsidian.disabled = rel === null;
+        inObsidian.title = rel === null ? "보관함 밖 — Obsidian 이 열 수 없다(떼어 낸 작업 폴더 등)" : `보관함의 ${rel}`;
+      });
+      inObsidian.addEventListener("click", async () => {
+        try {
+          if (!(await this.plugin.openInObsidian(abs))) new Notice("보관함 밖 — Obsidian 이 열 수 없다");
+        } catch (e) {
+          new Notice(String((e as Error).message ?? e));
         }
-        await this.plugin.openFile(abs);
-      } catch (e) {
-        new Notice(String((e as Error).message ?? e));
-      }
-    });
+      });
+      inVSCode.title = "vscode:// 주소로 연다";
+      inVSCode.addEventListener("click", async () => {
+        try {
+          await this.plugin.openInVSCode(abs);
+        } catch (e) {
+          new Notice(String((e as Error).message ?? e));
+        }
+      });
+    }
     const countsEl = head.createSpan({ cls: "cr-counts" });
 
     let hunks: Hunk[];
@@ -244,19 +263,36 @@ export class ChainReviewView extends ItemView {
     }
     const split = this.plugin.settings.layout === "split";
     for (const h of hunks) {
-      if (h.heading) el.createDiv({ cls: "cr-hunk", text: h.heading });
-      else el.createDiv({ cls: "cr-hunk", text: "…" });
+      // Hunk header: line range on each side and the nearest Markdown heading — not git's heading guess.
+      const r = hunkRange(h);
+      const parts: string[] = [];
+      if (r.old) parts.push(`옛 ${r.old[0]}–${r.old[1]}`);
+      if (r.new) parts.push(`새 ${r.new[0]}–${r.new[1]}`);
+      if (h.title) parts.push(h.title);
+      el.createDiv({ cls: "cr-hunk", text: parts.join(" · ") || "…" });
       const body = el.createDiv({ cls: split ? "cr-split" : "cr-inline" });
       for (const line of h.lines) {
         if (split) {
           const side = toSide(line);
-          this.renderSegments(body.createDiv({ cls: side.left === null ? "cr-cell cr-none" : "cr-cell" }), side.left ?? []);
-          this.renderSegments(body.createDiv({ cls: side.right === null ? "cr-cell cr-none" : "cr-cell" }), side.right ?? []);
+          const left = body.createDiv({ cls: side.left === null ? "cr-cell cr-none" : "cr-cell" });
+          this.lineNo(left, side.leftNo);
+          this.renderSegments(left.createSpan({ cls: "cr-text" }), side.left ?? []);
+          const right = body.createDiv({ cls: side.right === null ? "cr-cell cr-none" : "cr-cell" });
+          this.lineNo(right, side.rightNo);
+          this.renderSegments(right.createSpan({ cls: "cr-text" }), side.right ?? []);
         } else {
-          this.renderSegments(body.createDiv({ cls: "cr-line" }), line.segments);
+          const row = body.createDiv({ cls: "cr-line" });
+          this.lineNo(row, line.oldNo);
+          this.lineNo(row, line.newNo);
+          this.renderSegments(row.createSpan({ cls: "cr-text" }), line.segments);
         }
       }
     }
+  }
+
+  /** A line-number cell — empty when the line is not on that side. Not selectable, so copying takes text only. */
+  private lineNo(target: HTMLElement, n: number | null): void {
+    target.createSpan({ cls: "cr-no", text: n === null ? "" : String(n) });
   }
 
   /** Put segments in as text. Hidden anchors become a small mark with the anchor in its tooltip. */

@@ -11,11 +11,17 @@ export interface Segment {
 
 export interface DiffLine {
   segments: Segment[];
+  /** Line number in the old file, or null when the line exists only in the new file. */
+  oldNo: number | null;
+  /** Line number in the new file, or null when the line exists only in the old file. */
+  newNo: number | null;
 }
 
 export interface Hunk {
-  /** Text after the second `@@` — git's guess at the nearest heading. Empty if none. */
+  /** Text after the second `@@` — git's guess at the nearest heading. Not shown (design DD-SK-13). */
   heading: string;
+  /** Nearest Markdown heading above the hunk, filled by the collector from the file text. */
+  title: string;
   oldStart: number;
   newStart: number;
   lines: DiffLine[];
@@ -25,6 +31,8 @@ export interface SideLine {
   /** null when the line exists on one side only. */
   left: Segment[] | null;
   right: Segment[] | null;
+  leftNo: number | null;
+  rightNo: number | null;
 }
 
 /** The word regex — a Korean word is the space-separated unit. */
@@ -37,57 +45,71 @@ export function wordDiffArgs(context = 3): string[] {
 
 const HUNK_HEAD = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@ ?(.*)$/;
 
-/** Parse porcelain word-diff output of one file into hunks of lines of segments. */
+/** A line being read, with the kinds of rows seen — an empty added or removed line has no segment. */
+interface Building {
+  segments: Segment[];
+  ctx: boolean;
+  add: boolean;
+  del: boolean;
+}
+
+function fresh(): Building {
+  return { segments: [], ctx: false, add: false, del: false };
+}
+
+/**
+ * Parse porcelain word-diff output of one file into hunks of numbered lines of segments.
+ * A line is in the old file when it has context or removed text, in the new file when it has
+ * context or added text; a line with nothing seen is an empty context line (in both).
+ */
 export function parsePorcelain(out: string): Hunk[] {
   const hunks: Hunk[] = [];
   let cur: Hunk | null = null;
-  let line: DiffLine = { segments: [] };
+  let b = fresh();
+  let oldNo = 0;
+  let newNo = 0;
   const rows = out.split("\n");
   // A trailing newline leaves one empty row — drop it.
   if (rows.length > 0 && rows[rows.length - 1] === "") rows.pop();
 
+  const finish = () => {
+    if (cur === null) return;
+    const none = !b.ctx && !b.add && !b.del;
+    const inOld = none || b.ctx || b.del;
+    const inNew = none || b.ctx || b.add;
+    cur.lines.push({ segments: b.segments, oldNo: inOld ? oldNo++ : null, newNo: inNew ? newNo++ : null });
+    b = fresh();
+  };
+  const open = (m: RegExpExecArray) => {
+    cur = { heading: m[3] ?? "", title: "", oldStart: Number(m[1]), newStart: Number(m[2]), lines: [] };
+    hunks.push(cur);
+    oldNo = cur.oldStart;
+    newNo = cur.newStart;
+    b = fresh();
+  };
+
   for (const row of rows) {
-    if (cur === null) {
-      const m = HUNK_HEAD.exec(row);
-      if (m) {
-        cur = { heading: m[3] ?? "", oldStart: Number(m[1]), newStart: Number(m[2]), lines: [] };
-        hunks.push(cur);
-        line = { segments: [] };
-      }
-      continue; // file header rows (diff --git, index, ---, +++)
-    }
     const m = HUNK_HEAD.exec(row);
     if (m) {
-      if (line.segments.length > 0) cur.lines.push(line);
-      cur = { heading: m[3] ?? "", oldStart: Number(m[1]), newStart: Number(m[2]), lines: [] };
-      hunks.push(cur);
-      line = { segments: [] };
+      if (cur !== null && b.segments.length > 0) finish();
+      open(m);
       continue;
     }
-    if (row.startsWith("diff --git ")) {
-      // A second file in the same output — the engine asks for one file at a time, so stop here.
-      break;
-    }
+    if (cur === null) continue; // file header rows (diff --git, index, ---, +++)
+    if (row.startsWith("diff --git ")) break; // one file at a time
     const tag = row.charAt(0);
     const text = row.slice(1);
-    if (tag === "~") {
-      cur.lines.push(line);
-      line = { segments: [] };
-    } else if (tag === " ") {
-      pushSeg(line, "ctx", text);
-    } else if (tag === "+") {
-      pushSeg(line, "add", text);
-    } else if (tag === "-") {
-      pushSeg(line, "del", text);
-    } else if (tag === "\\") {
-      // "\ No newline at end of file" — not content
-    }
+    if (tag === "~") finish();
+    else if (tag === " ") { b.ctx = true; pushSeg(b, "ctx", text); }
+    else if (tag === "+") { b.add = true; pushSeg(b, "add", text); }
+    else if (tag === "-") { b.del = true; pushSeg(b, "del", text); }
+    // "\ No newline at end of file" — not content
   }
-  if (cur !== null && line.segments.length > 0) cur.lines.push(line);
+  if (cur !== null && b.segments.length > 0) finish();
   return hunks;
 }
 
-function pushSeg(line: DiffLine, kind: SegKind, text: string): void {
+function pushSeg(line: { segments: Segment[] }, kind: SegKind, text: string): void {
   if (text === "") return;
   const last = line.segments[line.segments.length - 1];
   if (last && last.kind === kind) {
@@ -97,34 +119,75 @@ function pushSeg(line: DiffLine, kind: SegKind, text: string): void {
   }
 }
 
+function splitBody(content: string): string[] | null {
+  const body = content.endsWith("\n") ? content.slice(0, -1) : content;
+  return body === "" ? null : body.split("\n").map((l) => l.replace(/\r$/, ""));
+}
+
 /** A whole file shown as added — for files git does not track yet. */
 export function allAdded(content: string): Hunk[] {
-  const body = content.endsWith("\n") ? content.slice(0, -1) : content;
-  if (body === "") return [];
-  const lines = body.split("\n").map((t) => ({ segments: t === "" ? [] : [{ kind: "add" as SegKind, text: t.replace(/\r$/, "") }] }));
-  return [{ heading: "", oldStart: 0, newStart: 1, lines }];
+  const rows = splitBody(content);
+  if (!rows) return [];
+  const lines = rows.map((t, i) => ({
+    segments: t === "" ? [] : [{ kind: "add" as SegKind, text: t }], oldNo: null, newNo: i + 1,
+  }));
+  return [{ heading: "", title: "", oldStart: 0, newStart: 1, lines }];
 }
 
 /** A whole file shown as removed — for deleted files. */
 export function allRemoved(content: string): Hunk[] {
-  const body = content.endsWith("\n") ? content.slice(0, -1) : content;
-  if (body === "") return [];
-  const lines = body.split("\n").map((t) => ({ segments: t === "" ? [] : [{ kind: "del" as SegKind, text: t.replace(/\r$/, "") }] }));
-  return [{ heading: "", oldStart: 1, newStart: 0, lines }];
+  const rows = splitBody(content);
+  if (!rows) return [];
+  const lines = rows.map((t, i) => ({
+    segments: t === "" ? [] : [{ kind: "del" as SegKind, text: t }], oldNo: i + 1, newNo: null,
+  }));
+  return [{ heading: "", title: "", oldStart: 1, newStart: 0, lines }];
 }
 
-/** Pair a line into left (old: ctx + del) and right (new: ctx + add). */
+/** Pair a line into left (old: ctx + del) and right (new: ctx + add), each with its line number. */
 export function toSide(line: DiffLine): SideLine {
-  const hasCtx = line.segments.some((s) => s.kind === "ctx");
-  const hasAdd = line.segments.some((s) => s.kind === "add");
-  const hasDel = line.segments.some((s) => s.kind === "del");
-  const left = line.segments.filter((s) => s.kind !== "add");
-  const right = line.segments.filter((s) => s.kind !== "del");
-  if (line.segments.length === 0) return { left: [], right: [] }; // an empty context line
   return {
-    left: hasCtx || hasDel ? left : null,
-    right: hasCtx || hasAdd ? right : null,
+    left: line.oldNo === null ? null : line.segments.filter((s) => s.kind !== "add"),
+    right: line.newNo === null ? null : line.segments.filter((s) => s.kind !== "del"),
+    leftNo: line.oldNo,
+    rightNo: line.newNo,
   };
+}
+
+/** First and last line numbers of a hunk on each side, or null when that side has none. */
+export function hunkRange(h: Hunk): { old: [number, number] | null; new: [number, number] | null } {
+  const olds = h.lines.map((l) => l.oldNo).filter((n): n is number => n !== null);
+  const news = h.lines.map((l) => l.newNo).filter((n): n is number => n !== null);
+  return {
+    old: olds.length ? [olds[0], olds[olds.length - 1]] : null,
+    new: news.length ? [news[0], news[news.length - 1]] : null,
+  };
+}
+
+/**
+ * The nearest Markdown heading above line `lineNo` (1-based) — front matter and fenced code are
+ * skipped. Returns "" when there is none. git's own hunk heading does not know Markdown.
+ */
+export function nearestHeading(text: string, lineNo: number): string {
+  const rows = text.split("\n").map((l) => l.replace(/\r$/, ""));
+  let i = 0;
+  if (rows[0] === "---") {
+    for (i = 1; i < rows.length && rows[i] !== "---"; i++) { /* skip front matter */ }
+    i++;
+  }
+  let fence: string | null = null;
+  let found = "";
+  for (; i < Math.min(lineNo - 1, rows.length); i++) {
+    const r = rows[i];
+    const f = /^\s*(```+|~~~+)/.exec(r);
+    if (f) {
+      if (fence === null) fence = f[1].charAt(0);
+      else if (f[1].charAt(0) === fence) fence = null;
+      continue;
+    }
+    if (fence === null && /^#{1,6}\s+\S/.test(r)) found = r.trim();
+  }
+  return found;
 }
 
 export interface LineCounts {

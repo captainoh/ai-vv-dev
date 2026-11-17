@@ -4,7 +4,7 @@
 import { readFile } from "node:fs/promises";
 import * as path from "node:path";
 import { git } from "./git.ts";
-import { allAdded, allRemoved, parsePorcelain, wordDiffArgs } from "./worddiff.ts";
+import { allAdded, allRemoved, nearestHeading, parsePorcelain, wordDiffArgs } from "./worddiff.ts";
 import type { Hunk } from "./worddiff.ts";
 
 /** Must equal `scripts/check_docs.py` CHAIN_TYPES — tests/test_chain_review_plugin.py compares them. */
@@ -328,15 +328,37 @@ export class Review {
   /** Word-level diff of one listed file. */
   async diff(repo: string, worktree: string, lane: Lane, rel: string): Promise<Hunk[]> {
     const { wt, file } = this.lookup(repo, worktree, lane, rel);
+    let hunks: Hunk[];
     if (file.status === "U") {
-      return allAdded(await readFile(safeRelPath(wt.path, rel), "utf8"));
+      hunks = allAdded(await readFile(safeRelPath(wt.path, rel), "utf8"));
+    } else if (lane === "uncommitted") {
+      if (file.status === "D") hunks = allRemoved((await readHeadText(wt.path, "HEAD", rel)) ?? "");
+      else hunks = parsePorcelain(await git(wt.path, "diff-index", ["-p", ...wordDiffArgs(), "HEAD", "--", rel]));
+    } else {
+      if (!wt.base) return [];
+      hunks = parsePorcelain(await git(wt.path, "diff-tree", ["-r", "-p", ...wordDiffArgs(), wt.base, "HEAD", "--", rel]));
     }
-    if (lane === "uncommitted") {
-      if (file.status === "D") return allRemoved((await readHeadText(wt.path, "HEAD", rel)) ?? "");
-      return parsePorcelain(await git(wt.path, "diff-index", ["-p", ...wordDiffArgs(), "HEAD", "--", rel]));
+    await this.fillTitles(wt, lane, file, rel, hunks);
+    return hunks;
+  }
+
+  /**
+   * Hunk titles: the nearest Markdown heading above each hunk, read from the new text
+   * (the old text for a deleted file) — git's own hunk heading is not used (design DD-SK-13).
+   */
+  private async fillTitles(wt: WorktreeReport, lane: Lane, file: FileChange, rel: string, hunks: Hunk[]): Promise<void> {
+    if (hunks.length === 0 || !rel.toLowerCase().endsWith(".md")) return;
+    let text: string | null = null;
+    const deleted = file.status === "D";
+    try {
+      if (deleted) text = await readHeadText(wt.path, lane === "uncommitted" ? "HEAD" : (wt.base ?? "HEAD"), rel);
+      else if (lane === "uncommitted") text = await readFile(safeRelPath(wt.path, rel), "utf8");
+      else text = await readHeadText(wt.path, "HEAD", rel);
+    } catch {
+      return;
     }
-    if (!wt.base) return [];
-    return parsePorcelain(await git(wt.path, "diff-tree", ["-r", "-p", ...wordDiffArgs(), wt.base, "HEAD", "--", rel]));
+    if (text === null) return;
+    for (const h of hunks) h.title = nearestHeading(text, deleted ? h.oldStart : h.newStart);
   }
 
   /** Absolute path of a listed file (for "open"). Deleted files have none. */

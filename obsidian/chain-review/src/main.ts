@@ -6,6 +6,8 @@ import { App, FileSystemAdapter, Notice, Plugin, PluginSettingTab, Setting } fro
 import { existsSync, readdirSync, statSync } from "node:fs";
 import * as path from "node:path";
 import { ChainReviewView, VIEW_TYPE } from "./view.ts";
+import { buildVaultMap, vaultPathFor, vscodeUrl } from "./engine/vault.ts";
+import type { VaultLink } from "./engine/vault.ts";
 
 export type Layout = "inline" | "split";
 
@@ -76,22 +78,48 @@ export default class ChainReviewPlugin extends Plugin {
     return found.sort();
   }
 
-  /** Open a file: inside the vault in the editor, outside with the OS default app (text files only). */
-  async openFile(abs: string): Promise<void> {
+  /** The vault's symlink map — built once per refresh of the view. */
+  vaultMap: VaultLink[] | null = null;
+
+  async refreshVaultMap(): Promise<void> {
     const base = this.vaultBase();
-    if (base) {
-      const rel = path.relative(base, abs);
-      if (!rel.startsWith("..") && !path.isAbsolute(rel)) {
-        await this.app.workspace.openLinkText(rel.split(path.sep).join("/"), "", true);
-        return;
-      }
+    this.vaultMap = base ? await buildVaultMap(base) : [];
+  }
+
+  /** The vault-relative path that reaches the same file, or null (design DD-SK-13 «문서 열기»). */
+  async vaultPathOf(abs: string): Promise<string | null> {
+    if (!this.vaultMap) await this.refreshVaultMap();
+    return vaultPathFor(this.vaultMap ?? [], abs);
+  }
+
+  private electron(): { shell: { openPath: (p: string) => Promise<string>; openExternal: (u: string) => Promise<void> } } {
+    return (window as unknown as { require: (m: string) => ReturnType<ChainReviewPlugin["electron"]> }).require("electron");
+  }
+
+  /** Open in Obsidian — only when a vault path reaches the same file. Returns false when none does. */
+  async openInObsidian(abs: string): Promise<boolean> {
+    const rel = await this.vaultPathOf(abs);
+    if (rel === null) return false;
+    await this.app.workspace.openLinkText(rel, "", true);
+    return true;
+  }
+
+  /** Open in VSCode — a vscode:// link handed to the OS; the plugin starts no process itself. */
+  async openInVSCode(abs: string): Promise<void> {
+    try {
+      await this.electron().shell.openExternal(vscodeUrl(abs));
+    } catch {
+      await this.openWithDefault(abs); // last path — text files only
     }
+  }
+
+  /** The OS default app — the last path, text files only (a script would run). */
+  async openWithDefault(abs: string): Promise<void> {
     if (!OPENABLE.has(path.extname(abs).toLowerCase())) {
       new Notice(`글 파일이 아니라 열지 않습니다: ${abs}`);
       return;
     }
-    const electron = (window as unknown as { require: (m: string) => { shell: { openPath: (p: string) => Promise<string> } } }).require("electron");
-    const err = await electron.shell.openPath(abs);
+    const err = await this.electron().shell.openPath(abs);
     if (err) new Notice(`열지 못했습니다: ${err}`);
   }
 }

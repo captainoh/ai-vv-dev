@@ -95,10 +95,29 @@
 }
 
 .cr-line, .cr-cell {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  display: flex;
+  align-items: flex-start;
   padding: 1px 4px;
   color: var(--text-normal);
+}
+
+.cr-text {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* line numbers: fixed width, faint, not selectable — copying a diff takes the text only */
+.cr-no {
+  flex: none;
+  width: 3.2em;
+  padding-right: 0.6em;
+  text-align: right;
+  color: var(--text-faint);
+  user-select: none;
+  -webkit-user-select: none;
+  font-variant-numeric: tabular-nums;
 }
 
 .cr-split {

@@ -311,7 +311,9 @@ pwsh install/deploy_obsidian_plugin.ps1
 제한 모드는 보관함 전체의 설정이라 AI 가 바꾸지 않는다.
 
 **(4) 쓴다** — 명령 팔레트의 «검토 화면 열기»(본 창 탭) · «검토 화면을 새 창으로». 플러그인 설정의 «저장소» 를 비워 두면 보관함 바로 아래의 git 저장소를 읽는다.
-떼어 낸 작업 폴더는 git 이 알려 주므로 적지 않는다. 보관함 밖 문서의 «문서 열기» 는 운영체제의 기본 앱으로 연다(글 파일만).
+떼어 낸 작업 폴더는 git 이 알려 주므로 적지 않는다.
+diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가장 가까운 마크다운 제목이 보인다.
+문서는 머리의 단추 둘로 연다 — «Obsidian 에서» 는 보관함이 symlink 로 그 파일에 닿을 때만 켜지고(떼어 낸 작업 폴더의 파일은 흐리다), «VSCode 에서» 는 `vscode://` 주소로 연다.
 
 ---
 
@@ -333,6 +335,8 @@ pwsh install/deploy_obsidian_plugin.ps1
 ---
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — §5 «쓴다» — diff 줄 번호 · 덩어리 머리 · «Obsidian 에서» / «VSCode 에서» 단추 둘(Claude Opus 5.5). 경위: [계획서](../Works/chain_review_line_numbers/work_plan.md).
 
 - **2026-11-17** — §5 검토 화면(Obsidian 플러그인) 신설 · 다음 단계를 §6 으로(Claude Opus 5.5). 경위: [계획서](../Works/chain_review_app/work_plan.md)<!--r574612527439-->.
 

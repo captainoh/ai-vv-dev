@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, readdirSync, statSync, existsSync, rmSync, unlinkSync, utimesSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readdirSync, statSync, existsSync, rmSync, unlinkSync, utimesSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
 
@@ -21,7 +21,8 @@ import {
   parseWorktrees,
   safeRelPath,
 } from "../src/engine/collect.ts";
-import { allAdded, countChars, parsePorcelain, splitAnchors, toSide } from "../src/engine/worddiff.ts";
+import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide } from "../src/engine/worddiff.ts";
+import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
 
 /** A made-up hidden anchor — built from pieces so the doc checker does not read it as a reference. */
 const FAKE = "<!--" + "r" + "1234567890" + "12" + "-->";
@@ -138,8 +139,10 @@ test("parsePorcelain: context, added, removed, heading, empty line", () => {
   assert.deepEqual(toSide(hunks[0].lines[0]), {
     left: [{ kind: "ctx", text: "사람이 " }, { kind: "del", text: "옛" }, { kind: "ctx", text: " 글을 본다." }],
     right: [{ kind: "ctx", text: "사람이 " }, { kind: "add", text: "새" }, { kind: "ctx", text: " 글을 본다." }],
+    leftNo: 1,
+    rightNo: 1,
   });
-  assert.deepEqual(toSide(hunks[0].lines[2]), { left: null, right: [{ kind: "add", text: "더한 줄" }] });
+  assert.deepEqual(toSide(hunks[0].lines[2]), { left: null, right: [{ kind: "add", text: "더한 줄" }], leftNo: null, rightNo: 3 });
   assert.deepEqual(countChars(hunks), { added: 4, removed: 1 });
 });
 
@@ -360,5 +363,97 @@ test("a lane over the cap is not read file by file", async () => {
     assert.equal(LANE_CAP, 500);
   } finally {
     rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+// ---------- line numbers, hunk titles, opening (design DD-SK-13 fifth revision) ----------
+
+test("line numbers: context in both, removed only old, added only new, empty removed line counts", () => {
+  const out = [
+    "@@ -10,5 +20,5 @@ source: [a, b]",
+    " 앞 문맥",
+    "~",
+    "-지운 줄",
+    "~",
+    "-",
+    "~",
+    "+더한 줄",
+    "~",
+    " 가운데 ",
+    "-옛",
+    "+새",
+    "~",
+    "",
+  ].join("\n");
+  const [h] = parsePorcelain(out);
+  assert.deepEqual(h.lines.map((l) => [l.oldNo, l.newNo]), [
+    [10, 20], // context
+    [11, null], // removed line
+    [12, null], // removed EMPTY line — no segment, still an old line
+    [null, 21], // added line
+    [13, 22], // changed in place
+  ]);
+  assert.deepEqual(hunkRange(h), { old: [10, 13], new: [20, 22] });
+  assert.equal(h.title, ""); // git's heading "source: [a, b]" is kept aside, not used as the title
+  assert.deepEqual(allAdded("a\nb\n")[0].lines.map((l) => [l.oldNo, l.newNo]), [[null, 1], [null, 2]]);
+  assert.deepEqual(allRemoved("a\nb\n")[0].lines.map((l) => [l.oldNo, l.newNo]), [[1, null], [2, null]]);
+});
+
+test("nearestHeading skips front matter and fenced code", () => {
+  const text = ["---", "type: sdd", "source: [a, b]", "---", "", "# T", "", "## Sec", "", "```", "# not a heading", "```", "body", "line"].join("\n");
+  assert.equal(nearestHeading(text, 14), "## Sec");
+  assert.equal(nearestHeading(text, 7), "# T");
+  assert.equal(nearestHeading(text, 3), "");
+});
+
+test("a real edit: numbers match the file and the title is the Markdown heading", async () => {
+  const fx = plant();
+  try {
+    const rel = "documents/SDD/010_new.md";
+    const body = ["---", "type: sdd", "source: [a, b]", "---", "", "# T", "", "## Sec", "", "line1", "line2", "line3", "line4", "line5", "line6"].join("\n") + "\n";
+    put(fx.repo, rel, body);
+    g(fx.repo, "add", "-A");
+    g(fx.repo, "commit", "-q", "-m", "numbered");
+    put(fx.repo, rel, body.replace("line4", "LINE4")); // line 13 of the file
+    const review = new Review([fx.repo]);
+    await review.refresh();
+    const [h] = await review.diff(fx.repo, fx.repo, "uncommitted", rel);
+    const changed = h.lines.find((l) => l.segments.some((s) => s.kind === "add"))!;
+    assert.equal(changed.oldNo, 13);
+    assert.equal(changed.newNo, 13);
+    assert.equal(h.title, "## Sec"); // git alone would have said "line3" or "source: [a, b]"
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("vault map: a file reached through a vault link maps to the vault path; outside it does not", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "chain-review-vault-"));
+  try {
+    const vault = path.join(root, "vault");
+    const repoDocs = path.join(root, "repo", "documents");
+    const worktree = path.join(root, "worktrees", "wt", "documents");
+    mkdirSync(path.join(vault, ".obsidian"), { recursive: true });
+    mkdirSync(path.join(vault, "0.Project_Documents"), { recursive: true });
+    mkdirSync(repoDocs, { recursive: true });
+    mkdirSync(worktree, { recursive: true });
+    put(repoDocs, "SDD/a.md", "x\n");
+    put(worktree, "SDD/a.md", "x\n"); // same name, different file — must NOT map
+    put(vault, "local.md", "y\n");
+    symlinkSync(repoDocs, path.join(vault, "0.Project_Documents", "repo"), "junction");
+    const map = await buildVaultMap(vault);
+    assert.equal(await vaultPathFor(map, path.join(repoDocs, "SDD", "a.md")), "0.Project_Documents/repo/SDD/a.md");
+    assert.equal(await vaultPathFor(map, path.join(vault, "local.md")), "local.md");
+    assert.equal(await vaultPathFor(map, path.join(worktree, "SDD", "a.md")), null);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("vscodeUrl keeps the drive letter and encodes spaces and Korean", () => {
+  if (process.platform === "win32") {
+    assert.equal(vscodeUrl("C:\\My Data\\문서\\a#b.md"), "vscode://file/C:/My%20Data/%EB%AC%B8%EC%84%9C/a%23b.md");
+  } else {
+    assert.equal(vscodeUrl("/home/me/My Data/a.md"), "vscode://file/home/me/My%20Data/a.md");
   }
 });

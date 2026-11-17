@@ -21,7 +21,7 @@ tag: t720285140289
 ## 2026-11-17 (4차) — `§2.5`(020) 회귀가 skill 안 `.py` · `.yaml` 에도 돈다(`Q-462`)
 
 - **[DD-RM-21]<!--r933993586605--> 문장 하나** — «`skills/` 는 `.md` 가 입력이고 `.py` 가 아니다» → skill 폴더 안의 `.md` · `.py` · `.yaml` 이 입력이다 · `skills/` 바로 아래 생성물은 입력이 아니다(조정 쪽 결정 물음 1 (가) · 대기열 행의 `.py` 하나보다 넓혔다).
-- 경위: 배포 해시 시험(`test_integration`)이 skill 폴더 안 파일을 다 읽는데 `.py` · `.yaml` 만 고친 커밋에서 13단계가 건너뛰었다. 계획: [check_all_skill_scripts_q462](../../Works/check_all_skill_scripts_q462/work_plan.md).
+- 경위: 배포 해시 시험(`test_integration`)이 skill 폴더 안 파일을 다 읽는데 `.py` · `.yaml` 만 고친 커밋에서 13단계가 건너뛰었다. 계획: [check_all_skill_scripts_q462](../../Works/check_all_skill_scripts_q462/work_plan.md)<!--r190747123499-->.
 
 ## 2026-11-17 (3차) — `§25`(250) 장부의 기준 가지 · `land` 를 쓰는 자리(`Q-458` · `Q-459`)
 

@@ -287,6 +287,7 @@ tag: t489237488650
 | `chain_timepoint_writing` | [사슬 문서의 시점 서술](chain_timepoint_writing/walkthrough.md)<!--r449968637329--> | 2026-08-25 |
 | `changelog_generator_generalize` | [변경이력 색인 생성기 일반화](changelog_generator_generalize/walkthrough.md)<!--r697885119610--> | 2026-08-08 |
 | `changelog_placement` | [변경이력을 문서 «끝» 으로 옮긴다](changelog_placement/walkthrough.md)<!--r286384347641--> | 2026-08-02 |
+| `check_all_skill_scripts_q462` | [skill 안 `.py` 회귀 `Q-462`](check_all_skill_scripts_q462/walkthrough.md)<!--r795971326013--> | 2026-11-17 |
 | `check_code_layer_map` | [검사 코드의 계열 지도](check_code_layer_map/walkthrough.md)<!--r289662971448--> | 2026-08-26 |
 | `check_code_registry_source` | [`검사 D3` 의 정본을 소스로](check_code_registry_source/walkthrough.md)<!--r796292089324--> | 2026-08-27 |
 | `check_desc_from_code` | [검사 설명을 코드에서 다시 쓴다](check_desc_from_code/walkthrough.md)<!--r921902869894--> | 2026-08-21 |

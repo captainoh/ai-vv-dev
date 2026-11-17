@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-17
-status: draft
+status: closed
+tag: t190747123499
 ---
 
 # skill 안 `.py` 만 고친 변경에도 회귀가 돈다 `Q-462` — 계획
@@ -25,7 +26,7 @@ status: draft
 | **커밋** | 계획 단계는 계획서 3종을 제 가지에 커밋만 · push 안 함(조정자 지시 2026-11-17) |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `rule_monitoring/doc_checker` 에 Phase 하나 · 선례 [`hook_timeout_port_q454`](../hook_timeout_port_q454/work_plan.md)<!--r346025970491--> 와 같은 꼴 |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-17 · «한 작업의 산물» · 검증 문서 아님 · 성격 섞임 없음) — 병렬 묶음의 계획 단계는 `Works/<issue>/` 에 두고 코드 기록은 Feature Phase 로 간다 · 자리가 둘이라 조율형 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r124444564185--> · 결과는 [walkthrough](walkthrough.md)<!--r795971326013--> |
 | **작성** | 2026-11-17 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261117-7` · 떼어 낸 작업 폴더) |
 
 ---
@@ -151,7 +152,14 @@ status: draft
 | 회귀가 전보다 자주 돌아 `check_all` 이 무거워진다 | skill 안 `.py` · `.yaml` 을 고친 커밋에만 붙는다 — 문서 작업은 그대로다 |
 | 되돌리기 | `TEST_DIRS` 한 줄 · 설계 문장 하나 · 시험 둘을 되돌리면 끝난다 |
 
+## 9. 결과
+
+- 계획대로 들어갔다 — 설계(`8ef81578`) · 코드(`fc58bbde`) · 완료 744차 · 판 그대로.
+- 계획과 다른 것은 [결과 보고](walkthrough.md)<!--r795971326013--> §1 이 갖는다 — 표면 검토 `C2` 하나 · 장부의 «못 푼 것» · Phase 색인을 들이기에서 다시 지음.
+
 ## 변경이력
+
+- **2026-11-17 (3차)** — 닫았다 — «결과» 절(Claude Opus 5.5).
 
 - **2026-11-17 (2차)** — 작업 단계 시작 — 물음 둘 (가)로 닫음(조정 쪽 결정 · 위임) · Phase 294 · «변경 대상» 을 경로만 백틱으로(장부가 확장자 낱말을 못 풀었다)(Claude Opus 5.5).
 

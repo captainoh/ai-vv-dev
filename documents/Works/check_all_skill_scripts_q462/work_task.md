@@ -1,7 +1,8 @@
 ---
 type: work_task
 updated: 2026-11-17
-status: draft
+status: closed
+tag: t124444564185
 ---
 
 # 진척 — skill 안 `.py` 회귀 `Q-462`
@@ -9,10 +10,10 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 작업 — 멈춤 «Q-462 코드»(미커밋) |
-| **다음 작업** | 조정자 AI 세션의 코드 층 승인 → 커밋 → 들이기 전 보고 |
+| **현재 단계** | 닫았다(2026-11-17) — 계획 `acee3f75` · 설계 `8ef81578` · 코드 `fc58bbde` · 들이기 · 완료 744차 |
+| **다음 작업** | 없다 |
 | **차단 요소** | 없음 |
-| **계획** | [work_plan.md](work_plan.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r190747123499--> |
 
 ## 단계
 
@@ -20,8 +21,8 @@ status: draft
 |---|---|---|
 | 계획 | 끝 — 커밋 | 시험 유무 · 사슬 판정 · 변경 대상 · 물음 둘 |
 | 멈춤 «Q-462 설계» | 끝 — 조정자 승인(위임) · 커밋 | 감시 설계 `DD-RM-21` 문장 하나 · 변경이력 |
-| 멈춤 «Q-462 코드» | 멈춤 — 조정자 승인 기다림 · [Phase 294](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_294.md) | `check_all.py` · `test_check_all.py` · Phase |
-| 들이기 | 아직 | 대기열 `Q-462` 닫기 · 완료 항목 · 생성기 · 장부 |
+| 멈춤 «Q-462 코드» | 끝 — 조정자 승인(위임) · 커밋 · [Phase 294](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_294.md)<!--r732513074288--> | `check_all.py` · `test_check_all.py` · Phase |
+| 들이기 | 끝 | 대기열 `Q-462` 닫기 · 완료 744차 · 생성기 · 신선도 · 장부 · 앞으로 감기 · push |
 
 ## 조정 기록
 
@@ -46,6 +47,8 @@ status: draft
 | 설계 | 감시 설계 [DD-RM-21]<!--r933993586605-->(020_overview §2.5) «skills/ 입력 = skill 폴더 안 `.md` · `.py` · `.yaml`» 한 문장 · 설계 변경이력 한 항목 | `8ef81578` | **조정자 승인**(위임 범위) — 근거 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌»(2026-11-17) · 사람의 답은 최종 평가에서 |
 
 ## 변경이력
+
+- **2026-11-17 (4차)** — 코드 층 커밋 `fc58bbde` · 들이기 · 닫았다(Claude Opus 5.5).
 
 - **2026-11-17 (3차)** — 설계 층 커밋 `8ef81578` · 멈춤 «Q-462 코드»(Claude Opus 5.5).
 

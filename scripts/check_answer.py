@@ -329,7 +329,7 @@ def _run() -> tuple[int, dict]:
     ap.add_argument("--quiet", action="store_true", help="넘은 것이 없으면 아무것도 출력하지 않는다")
     ap.add_argument("--log", metavar="경로",
                     help="측정값을 JSONL 로 누적할 경로 (option · hook 으로 불리면 안 줘도 "
-                         "표지 루트의 부모에 남긴다 · 손으로 부른 회차는 줄 때만 남긴다)")
+                         "그 저장소 원래 작업 폴더의 부모에 남긴다 · 손으로 부른 회차는 줄 때만 남긴다)")
     args = ap.parse_args()
 
     # 🔴 --transcript 가 주어지면 stdin 을 «읽지 않는다».
@@ -385,7 +385,7 @@ def _run() -> tuple[int, dict]:
         #    손으로 준 `--log` 는 그 경로가 이긴다 — 사람이 고른 자리다([SDD_RM §3.2]<!--r198367223677-->).
         write_log(args.log, m, feedback, notice, harness=_harness(payload))
     elif payload:
-        # 🔴 hook 은 경로를 넘기지 않는다 — 검사기가 «표지 루트의 부모» 로 정한다([SDD_RM §3.2]<!--r198367223677-->).
+        # 🔴 hook 은 경로를 넘기지 않는다 — 검사기가 «그 저장소 원래 작업 폴더의 부모» 로 정한다([DD-RM-72]<!--r405974970011--> · [SDD_RM §3.2]<!--r198367223677-->).
         #    harness 변수에 기대지 않아 harness 마다 같은 규칙 하나다.
         write_log(str(_log_dir(root) / ".answer_metrics.jsonl"), m, feedback, notice,
                   harness=_harness(payload))

@@ -376,7 +376,7 @@ class MigrateBaseline(unittest.TestCase):
                 self.assertEqual(2, p.returncode, extra)
 
     def test_source_without_file_is_refused_in_every_mode(self):
-        """🔴 `--source` 를 `--file` 없이 주면 어느 모드든 거절한다 (2026-11-12 `W4` · 감시 설계 §4.2).
+        """🔴 `--source` 를 `--file` 없이 주면 모아 찍기(`--all-users`) 밖의 어느 모드든 거절한다 (2026-11-12 `W4` · 감시 설계 §4.2).
         종전에는 `--all-roots` · `--who-uses` 가 먼저 돌아 `--source` 를 «버렸고»,
         `--update` 까지 함께면 모든 루트를 찍었다(거짓 신선)."""
         with Repo() as r:

@@ -817,7 +817,7 @@ def main() -> int:
     if args.migrate_baseline and (args.update or args.file or args.source):
         print("[신선도] --migrate-baseline 은 --update · --file · --source 와 함께 쓸 수 없다")
         return 2
-    # 🔴 `--source` 는 어느 모드든 `--file` 과 함께다 (2026-11-12 `W4` · [DD-RM-06]<!--r317732756789-->) —
+    # 🔴 `--source` 는 모아 찍기(`--all-users`) 밖의 어느 모드든 `--file` 과 함께다 (2026-11-12 `W4` · [DD-RM-06]<!--r317732756789-->) —
     #    종전에는 이 거절이 `--who-uses` · `--all-roots` 갈래 «뒤» 에 있어 그 값을 버렸고,
     #    `--all-roots --update` 와 섞이면 모든 루트를 찍었다(거짓 신선).
     # 🔴 모아 찍기는 `--source` 와만 — `--file` · `--all-roots` · 옮기기와 섞지 않는다 (Q-365 · [DD-RM-06]<!--r317732756789-->).

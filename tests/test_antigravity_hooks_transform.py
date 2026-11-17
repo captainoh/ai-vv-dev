@@ -98,3 +98,35 @@ def test_cmd_를_두_번_감싸지_않는다(built):
     """그 harness 가 이미 `cmd /c` 로 감싼다(실측) — 우리가 또 감싸면 깨진다."""
     blob = json.dumps(built, ensure_ascii=False)
     assert "cmd.exe /c" not in blob
+
+
+def _source_timeouts() -> dict[str, int]:
+    """원본 `hooks/hooks.json` 에서 `timeout` 을 가진 줄 — 스크립트 파일 이름 → 초."""
+    src = json.loads((ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))
+    out = {}
+    for groups in src["hooks"].values():
+        for g in groups:
+            for h in g["hooks"]:
+                if "timeout" in h:
+                    out[Path(h["command"].split('"')[1]).name] = int(h["timeout"])
+    return out
+
+
+def test_원본의_시간_상한을_그대로_옮긴다(built):
+    """🔴 60 을 박으면 표면 검토 hook 이 60초에 끊긴다 — 대기열 `Q-454` · SDD §18.5.2."""
+    want = _source_timeouts()
+    assert want, "원본에 timeout 을 가진 줄이 없다 — 시험의 전제가 깨졌다"
+    flat = [h for items in built["ai-agent-skills"].values()
+            for x in items for h in (x.get("hooks") or [x])]
+    for name, secs in want.items():
+        got = [h["timeout"] for h in flat if name in h["command"]]
+        assert got == [secs], (name, got)
+
+
+def test_원본에_없는_줄은_60_이다(built):
+    """그동안 박아 온 값을 그대로 둔다(조정 쪽 결정 물음 1 (가)) — 그 harness 기본값 30 이 아니다."""
+    want = _source_timeouts()
+    flat = [h for items in built["ai-agent-skills"].values()
+            for x in items for h in (x.get("hooks") or [x])]
+    rest = [h for h in flat if not any(n in h["command"] for n in want)]
+    assert rest and all(h["timeout"] == 60 for h in rest)

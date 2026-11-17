@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-10-27
+updated: 2026-11-17
 status: reviewed
 tag: t543143367129
 ---
@@ -114,6 +114,7 @@ tag: t543143367129
 | stdin | `session_id`·`turn_id`·`transcript_path`·`cwd`·`hook_event_name`·`model`·`permission_mode`(+`source`·`stop_hook_active`·`last_assistant_message`) |
 | 되먹임 | **stdout 에 유효 JSON** — `Stop` 은 **필수**다. 안 내면 「invalid stop hook JSON output」 |
 | 호출 | **직접 spawn** — 인용이 든 명령은 실패했다. `cmd.exe /c` 로 감싸면 선다 |
+| 시간 상한 | 핸들러의 `timeout` · **초** · 없으면 600초(`SessionEnd`·`Interrupt` 는 1초 · 3초까지) · 그 밖의 상한은 적혀 있지 않다 — **[문서 2026-11-17]** 공식 hook 문서 · 회차로 재지 않았다. 우리 변환기는 원본 값을 그대로 옮긴다(`Q-454`) |
 | 신뢰 | **새·바뀐 선언은 TUI 에서 사람이 한 번 승인**한다. 해시는 «선언» 만 덮는다 |
 | plugin 번들 | 🔴 **회수됐다** — `codex features list` 가 `plugin_hooks = removed` 라 한다 |
 | 편집 기록 | 전사에 `custom_tool_call` · `name = apply_patch` 로 남는다(`function_call` 이 **아니다**) |
@@ -171,6 +172,8 @@ tag: t543143367129
 - feiskyer/codex-settings (GitHub): https://github.com/feiskyer/codex-settings
 
 ## 변경이력
+
+- **2026-11-17** — «(8) Hooks» 표에 «시간 상한» 행 — 공식 hook 문서로 칸 · 단위 · 기본값 · 상한을 읽었다(Claude Opus 5.5). 경위: [rule_monitoring/hooks Phase 169](../Implementation/rule_monitoring/hooks/feature_task/phase_169.md).
 
 - **2026-10-27** — 본문의 개인 경로를 자리표(`<user>` · `<workspace>`)로 바꿨다 — 공개본 정리와 같은 꼴이라 공개본에서 내용이 그대로다(사용자 결정 «살아 있는 문서만»). 경위: [public_export Phase 3](../Implementation/deploy/public_export/feature_task/phase_03.md)<!--r779866275977-->
 

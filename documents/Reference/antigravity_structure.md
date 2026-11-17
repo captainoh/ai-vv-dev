@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-10-27
+updated: 2026-11-17
 status: reviewed
 tag: t314771297109
 ---
@@ -128,6 +128,7 @@ tag: t314771297109
 | 되먹임 | **[실측] 이벤트마다 다르다** — `PostToolUse` 는 `{}` 만(말하면 도구가 깨진다) · `Pre/PostInvocation` 은 `injectSteps` · `Stop` 은 `decision: continue` + `reason` |
 | Gemini CLI 와 | 🔴 **다르다.** 그쪽은 `SessionStart`(`startup\|resume\|clear`)까지 Claude 와 같다 — **그 문서를 근거로 삼으면 틀린다** |
 | 선언 꼴 | **[실측]** 최상위 키가 **hook 이름**이다. 도구 이벤트만 `matcher` 묶음, 나머지는 평면 |
+| 시간 상한 | 핸들러의 `timeout` · **초(정수)** · 없으면 30초 · 상한은 적혀 있지 않다 — **[문서 2026-11-17]** 공식 hook 문서. 🔴 문서는 그 칸을 `matcher` 묶음 안 핸들러에만 적는다 — **평면 이벤트(`Stop` 등)에도 듣는지는 확인하지 못했다.** 우리 변환기는 원본 값을 옮기고 없으면 60 을 둔다(`Q-454`) |
 | 전사 | **[실측]** `brain/<uuid>/.system_generated/logs/transcript_full.jsonl` — **snake_case** |
 | 편집 도구 | **[실측]** `replace_file_content`·`write_to_file`·`create_file` 계열 |
 | ⚠ 함정 | 경로를 **따옴표로 감싸면 조용히 실패** · 최상위에 딴 키를 두면 **파일 전체가 죽는다** |
@@ -191,6 +192,8 @@ tag: t314771297109
 - Google Antigravity 공식 문서: https://antigravity.google/docs/gcli-migration
 
 ## 변경이력
+
+- **2026-11-17** — «(8) Hooks» 표에 «시간 상한» 행 — 공식 hook 문서로 칸 · 단위 · 기본값 · 상한을 읽었다(Claude Opus 5.5). 경위: [rule_monitoring/hooks Phase 169](../Implementation/rule_monitoring/hooks/feature_task/phase_169.md).
 
 - **2026-10-27** — 본문의 개인 경로를 자리표(`<user>` · `<workspace>`)로 바꿨다 — 공개본 정리와 같은 꼴이라 공개본에서 내용이 그대로다(사용자 결정 «살아 있는 문서만»). 경위: [public_export Phase 3](../Implementation/deploy/public_export/feature_task/phase_03.md)<!--r779866275977-->
 

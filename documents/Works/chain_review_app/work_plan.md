@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-17
-status: draft
+status: closed
+tag: t574612527439
 ---
 
 # 사슬 문서 검토 앱 — Obsidian 플러그인 — 운용 · 요구 · 설계 · 코드(aas 묶음 마) — 계획
@@ -25,7 +26,7 @@ status: draft
 | **결정** | 조정 쪽 결정 · 사람 위임 — 물음 5 (가) `Traceability.md` 를 거르기에 넣는다 · `TEST_DIRS` 빈틈은 들이기 때 새 대기열 칸(2026-11-17) · 형태가 Obsidian 플러그인으로 바뀌어 옛 물음 1 ~ 3(포트 · 창 · 서버 수명)은 걷었다(조정자 지시 2026-11-17) · 이 판의 물음 다섯은 사람이 정했다 — «(1) 플러그인 물음 다서가지에 모두 다 권고안으로 결정.»(2026-11-17) · 조정 쪽 풀이: 다섯 다 (가) — 아래 8 절 |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `skills/doc_procedure` 에 Phase 하나 · 선례 [`delegated_approval_q444`](../delegated_approval_q444/work_plan.md)<!--r222199335838--> 와 같은 꼴 |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-17 · 1단계 «한 작업의 산물» → 1-b단계 · 검증 문서 아님 · 성격 섞임 없음) — 제자리다. 사슬을 여는 신규 기능이라 «계속 산다» 쪽(Feature Phase)이고, 병렬 묶음의 계획 단계는 `Works/<issue>/` 에 둔다 — 자리가 둘이라 조율형 · 코드 자리는 아래 3.4 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r243931619219--> · 결과는 [walkthrough](walkthrough.md)<!--r918581391357--> |
 | **작성** | 2026-11-17 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261117-5` · 떼어 낸 작업 폴더) · 같은 날 형태를 Obsidian 플러그인으로 다시 썼다 |
 
 ---
@@ -257,6 +258,8 @@ skill `doc-coordinate` 에 한 줄 · 새 플러그인 · 새 배포 스크립�
 | 되돌리기 | `obsidian/` 폴더 · 배포 스크립트 · 시험 고리를 지우고 `TEST_DIRS` 한 줄을 뺀다 · 보관함에 놓인 플러그인은 사람이 Obsidian 에서 지운다 · 사슬 문서는 각 멈춤의 커밋을 되돌린다 | — |
 
 ## 변경이력
+
+- **2026-11-17 (4차)** — 닫았다(들이기 단계) — 결과는 [walkthrough](walkthrough.md)<!--r918581391357-->. Claude Opus 5.5.
 
 - **2026-11-17 (3차)** — 작업 단계 시작 — 물음 다섯을 닫고(사람 «(1) 플러그인 물음 다서가지에 모두 다 권고안으로 결정.») 장부 번호를 머리글에 적었다. Claude Opus 5.5.
 

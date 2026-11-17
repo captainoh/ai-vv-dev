@@ -18,6 +18,9 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 739 | 2026-11-17 | [거의 안 고치는 넷(`agents` · `commands` · `overrides` · `packaging`)에 구현 문서 자리를 열지 않고 닫았다 — 값이 작다(`Q-32`) · 판 그대로](completed_721_750/entry_2026-11-17_q32_rare_folders_closed.md)<!--r379384462100--> | |
+| 738 | 2026-11-17 | [커밋 직전 자동 검사는 두지 않고 닫았다 — 목적은 «검사 결과를 읽은 다음 호출에서 커밋» 규칙과 묶음의 멈춤으로 대부분 이뤄졌다(`Q-39`) · 판 그대로](completed_721_750/entry_2026-11-17_q39_precommit_check_closed.md)<!--r185646683518--> | |
+| 737 | 2026-11-17 | [사람이 사슬 문서의 변경을 작업 폴더 여럿에 걸쳐 한 창에서 낱말 단위로 보는 검토 화면(Obsidian 플러그인 «Chain Review»)을 만들었다(`Q-461`) · 판 그대로](completed_721_750/entry_2026-11-17_q461_chain_review_plugin.md)<!--r840073333077--> | |
 | 736 | 2026-11-17 | [hook 변환기가 원본의 시간 상한(`timeout`)을 Codex · Antigravity 선언으로 옮겨, 표면 검토 hook 의 1200초가 두 harness 에 닿는다(`Q-454`) · 판 그대로](completed_721_750/entry_2026-11-17_q454_hook_timeout_port.md) | — |
 | 735 | 2026-11-17 | [표면 검토 상태의 잠금 · 바꿔치기 · 읽기가 Windows 의 `PermissionError` 를 견뎌, 들쭉날쭉하던 경합 시험이 멎었다(`Q-456`) · 판 그대로](completed_721_750/entry_2026-11-17_q456_surface_state_lock.md) | — |
 | 734 | 2026-11-17 | [명령줄 문서 검사의 저장소 전체 검사를 조각 둘로 흩고, 꼬리 붙은 절 번호(`§7.2-A`)를 한 토큰으로 읽는다(`Q-438` · `Q-346`) · `v8.303`](completed_721_750/entry_2026-11-17_q438_q346_check_split_tail_refs.md) | — |

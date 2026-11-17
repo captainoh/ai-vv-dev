@@ -334,7 +334,7 @@ pwsh install/deploy_obsidian_plugin.ps1
 
 ## 변경이력
 
-- **2026-11-17** — §5 검토 화면(Obsidian 플러그인) 신설 · 다음 단계를 §6 으로(Claude Opus 5.5). 경위: [계획서](../Works/chain_review_app/work_plan.md).
+- **2026-11-17** — §5 검토 화면(Obsidian 플러그인) 신설 · 다음 단계를 §6 으로(Claude Opus 5.5). 경위: [계획서](../Works/chain_review_app/work_plan.md)<!--r574612527439-->.
 
 - **2026-11-13** — §3 떼어 낸 작업 폴더 — 작업 원칙의 사본 셋(부모의 `CLAUDE.md` · `GEMINI.md` · 폴더 안 `AGENTS.md`) · 준비할 때만 맞춘다 · 지우기는 부모 사본을 남긴다(Claude Opus 5.5). 경위: [Q-412 계획서](../Works/worktree_principles_loading/work_plan.md)<!--r724457907688-->.
 

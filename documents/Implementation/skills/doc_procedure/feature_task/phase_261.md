@@ -1,25 +1,25 @@
 ---
 type: phase
 updated: 2026-11-17
-status: draft
+status: closed
 tag: t369743942223
 ---
 
-## Phase 261 — 검토 화면 `Q-461` — 사람이 사슬 문서의 변경을 작업 폴더 여럿에 걸쳐 한 창에서 낱말 단위로 본다 (2026-11-17)
+## Phase 261 ✅ — 검토 화면 `Q-461` — 사람이 사슬 문서의 변경을 작업 폴더 여럿에 걸쳐 한 창에서 낱말 단위로 본다 (2026-11-17)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase 260(대기열 `Q-455`) · 경위: [계획서](../../../../Works/chain_review_app/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase 260(대기열 `Q-455`) · 경위: [계획서](../../../../Works/chain_review_app/work_plan.md)<!--r574612527439--> |
 | **대기열** | `Q-461` |
 | **요구** | [SR-217]<!--r437315466820--> (사람은 사슬 문서의 변경을 작업 폴더 여럿에 걸쳐 한 창에서 낱말 단위로 본다 — AI 세션을 거치지 않고 저장소에 쓰지 않는다) — 이행하는 설계 항목은 [DD-SK-13]<!--r437301324414--> |
 | **변경 대상** | `obsidian/chain-review/`(새) · `install/deploy_obsidian_plugin.ps1`(새) · `tests/test_chain_review_plugin.py`(새) · `scripts/check_all.py`(`TEST_DIRS` 한 줄) · `local.config.example.yaml` · `.doccheck.json`(`src_dirs` — 계획 밖) · `documents/Guide/install.md` · `skills/doc-coordinate/SKILL.md` |
-| **상태** | 열었다 — 멈춤 «검토 앱 코드» 에서 보고(미커밋) · 사슬 층 운용 · 요구 `f01be1b9` · 설계 `84320a2e` · 판 안 올림 · 배포(`sync_all`)와 보관함 배포는 들이기 단계 · 사람 확인 뒤 |
+| **상태** | 닫았다(2026-11-17) — 사슬 층 운용 · 요구 `f01be1b9` · 설계 `84320a2e` · 코드 `b26ac68e` · 판 안 올림 · `sync_all` 은 들이기에서 · 화면 확인과 운영 보관함 배포는 사람에게 따로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261117-5` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/chain_review_app/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/chain_review_app/work_task.md)<!--r243931619219--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -89,5 +89,7 @@ tag: t369743942223
 따르는 저장소에서 새로 우는 검사 · 규격 밖이 되는 표기 · 새로 읽어야 할 자리가 없다.
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — 닫았다(들이기 단계 · 완료 737차).
 
 - **2026-11-17** — 열었다 — 멈춤 «검토 앱 코드»(대기열 `Q-461` · 번호는 장부 발급).

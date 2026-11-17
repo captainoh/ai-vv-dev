@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -29,7 +30,10 @@ END = "<!-- <<< ai_agent_skills profile <<< -->"
 BLOCK = "원칙 블록 본문"
 SKEL = "SKELETON-TAIL"
 FUNCS = ("Invoke-ProfileMerge,Get-WorkspaceRepos,Test-GitTracked,Add-GitExclude,"
-         "Invoke-RepoAgentsMerge,Write-TextExact,Write-Plan,Write-Skip,Write-Warn")
+         "Invoke-RepoAgentsMerge,Test-AntigravityDocSize,Write-TextExact,Write-Plan,Write-Skip,Write-Warn")
+# 적용기의 실제 값을 읽어 넣는다 — 시험이 따로 값을 지으면 적용기 값이 바뀌어도 모른다(설계 DD-TM-06 곁 «상한 값»)
+_AG = re.search(r"^\$AntigravityDocLimit\s*=\s*(\d+)", SCRIPT.read_text(encoding="utf-8"), re.M)
+AG_LIMIT = int(_AG.group(1)) if _AG else 24000
 
 pytestmark = pytest.mark.skipif(not (PWSH and GIT), reason="PowerShell 이나 git 이 없다")
 
@@ -59,6 +63,7 @@ def _apply(ws: Path, tmp_path: Path, block: str = BLOCK, call: str = "repo") -> 
     src.write_bytes(block.encode("utf-8"))
     body = {
         "repo": "Invoke-RepoAgentsMerge ([string](Get-Content -Raw -Path $env:RA_SRC))",
+        "gemini": "Write-Output (\"RESULT=\" + (Test-AntigravityDocSize (Join-Path $env:RA_WS 'GEMINI.md')))",
         "doc": "Invoke-ProfileMerge (Join-Path $env:RA_WS 'CLAUDE.md') "
                "([string](Get-Content -Raw -Path $env:RA_SRC)) 'CLAUDE.md'",
     }[call]
@@ -76,6 +81,7 @@ def _apply(ws: Path, tmp_path: Path, block: str = BLOCK, call: str = "repo") -> 
         "$DryRun = $false; $WorkspaceRoot = $env:RA_WS",
         "$MarkerBegin = $env:RA_BEGIN; $MarkerEnd = $env:RA_END; $Skeleton = $env:RA_SKEL",
         "$CodexDocLimit = 32768; $RepoAgentsExclude = @('/AGENTS.md', '/AGENTS.md.bak-pre-aiskills_*')",
+        f"$AntigravityDocLimit = {AG_LIMIT}",
         body,
     )).encode("utf-8"))
     env = dict(os.environ, RA_LIB=str(LIB), RA_SCRIPT=str(SCRIPT), RA_FUNCS=FUNCS, RA_WS=str(ws),
@@ -135,3 +141,26 @@ def test_작업공간_문서의_최초_배치에는_뼈대가_그대로_붙는�
     ws = _workspace(tmp_path)
     _apply(ws, tmp_path, call="doc")
     assert SKEL in (ws / "CLAUDE.md").read_text(encoding="utf-8")
+
+
+def test_Antigravity_상한을_넘은_작업공간_GEMINI_md_를_알린다(tmp_path):
+    """요구 SR-219 · 설계 DD-TM-06 곁 «크기» — 넘으면 알리고 거짓을 돌려준다(`-Validate` 가 그 값으로 실패한다)."""
+    ws = _workspace(tmp_path)
+    (ws / "GEMINI.md").write_bytes(b"x" * (AG_LIMIT + 1))
+    out = _apply(ws, tmp_path, call="gemini")
+    assert "RESULT=False" in out, out
+    assert "GEMINI.md" in out and "Antigravity" in out and "상한" in out, out
+
+
+def test_Antigravity_상한_안이면_조용하다(tmp_path):
+    ws = _workspace(tmp_path)
+    (ws / "GEMINI.md").write_bytes(b"x" * AG_LIMIT)
+    out = _apply(ws, tmp_path, call="gemini")
+    assert "RESULT=True" in out, out
+    assert "상한" not in out, out
+
+
+def test_적용과_검증이_같은_크기_판정을_부른다():
+    """주입 뒤 알림과 `-Validate` 실패가 한 함수에서 온다 — 두 자리가 따로 재면 한쪽만 고쳐진다."""
+    text = SCRIPT.read_text(encoding="utf-8")
+    assert text.count("Test-AntigravityDocSize ") >= 2, "적용 뒤와 -Validate 두 자리에서 불러야 한다"

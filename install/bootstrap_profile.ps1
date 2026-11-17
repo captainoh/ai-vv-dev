@@ -283,6 +283,24 @@ function Invoke-ProfileMerge([string]$dest, [string]$block, [string]$docName, [s
   }
 }
 
+# Antigravity — 작업공간 `GEMINI.md` 를 앞에서부터 이 바이트까지만 싣는다(2026-09-15 대화형 실측).
+#   넘친 꼬리는 소리 없이 빠지고, 가장 먼저 빠지는 것이 «위 원칙보다 우선» 하는 부록 A 다.
+#   🔴 시험(`tests/test_integration.py` 의 `ANTIGRAVITY_DOC_LIMIT`)과 같은 값이어야 한다 — 다르면 한쪽만 운다.
+#   설계: [SDD_deploy §13.3.1]<!--r216361529123--> 곁 «Antigravity 쪽 크기»(DD-TM-06 · 요구 SR-219)
+$AntigravityDocLimit = 24000
+
+# 파일 «전체» 를 잰다 — 마커 구간 뒤에 마커 밖 꼬리가 붙는다. 넘으면 알리고 $false — `-Validate` 가 그 값으로 실패한다.
+#   함수로 둔 까닭은 적용 뒤와 `-Validate` 가 같은 판정을 쓰게 하려는 것이다 — 따로 재면 한쪽만 고쳐진다.
+function Test-AntigravityDocSize([string]$path) {
+  if (-not (Test-Path -LiteralPath $path)) { return $true }
+  $n = (Get-Item -LiteralPath $path).Length
+  if ($n -gt $AntigravityDocLimit) {
+    Write-Warn "GEMINI.md 가 $n 바이트 — Antigravity 적재 상한 $AntigravityDocLimit 을 넘어 뒤(부록 A 부터)가 잘린다: $path"
+    return $false
+  }
+  return $true
+}
+
 # Codex — 같은 구간을 작업공간의 저장소마다 `AGENTS.md` 에도 넣는다([DD-TM-06]<!--r216361529123-->).
 #   Codex 는 루트 표지가 `.git` 이라, 저장소 폴더에서 연 세션이 작업공간 루트의 파일을 읽지 않는다(2026-09-26 실측).
 #   🔴 git 추적에서 뺀다 — 작업공간 층은 «적용» 산출물이라 장치에만 둔다(ADR-0040).
@@ -358,6 +376,7 @@ if (-not $Validate) {
     #   번호는 그대로 둔다 — 사본의 참조가 같은 번호라야 원문 검색으로 이어진다.
     $block    = [regex]::Replace($block, '<!--t(\d{12,})-->', '<!--r$1-->')
     Invoke-ProfileMerge $dest $block $docName
+    if ($docName -eq 'GEMINI.md' -and -not $DryRun) { Test-AntigravityDocSize $dest | Out-Null }
    }
    Invoke-RepoAgentsMerge $block
   }
@@ -494,6 +513,10 @@ if ($Validate) {
     $state = if (Test-Path $wc) { (Find-MarkerSpan ([string](Get-Content -Raw -Path $wc)) $MarkerBegin $MarkerEnd).State } else { 'none' }
     if ((Test-Path $wc) -and $state -eq 'pair') {
       Write-Plan "$docName 배치 OK (마커 있음)"
+      if ($docName -eq 'GEMINI.md') {
+        if (Test-AntigravityDocSize $wc) { Write-Plan "GEMINI.md 크기 OK ($((Get-Item -LiteralPath $wc).Length) 바이트 · Antigravity 상한 $AntigravityDocLimit)" }
+        else { $ok = $false }
+      }
     } elseif (Test-Path $wc) {
       Write-Warn "$docName 은 있으나 마커가 없다 — 부트스트랩이 관리하지 않는 상태"; $ok = $false
     } else {

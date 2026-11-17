@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-13
+updated: 2026-11-17
 status: draft
 entrypoint: directory
 tag: t444593284832
@@ -36,6 +36,7 @@ tag: t444593284832
 | 17 | [규격 저장소의 떼어 낸 작업 폴더를 준비하는 네 번째 실행 경로 (2026-11-12)](feature_task/phase_17.md)<!--r943518440388--> | 🟢 |
 | 18 | [떼어 낸 작업 폴더의 기본 자리 · 작업공간 안 거부 · 밖 캐시 · 지우기 실패 글 (2026-11-12)](feature_task/phase_18.md)<!--r485377822639--> | 🟢 |
 | 19 | [떼어 낸 작업 폴더에 작업 원칙의 git 밖 사본 셋 (2026-11-13)](feature_task/phase_19.md)<!--r668584535558--> | 🟢 |
+| 20 | [작업공간 `GEMINI.md` 의 Antigravity 적재 상한을 지킨다 (2026-11-17)](feature_task/phase_20.md)<!--r132429299205--> | 🟡 |
 
 ## 변경이력
 

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-13
+updated: 2026-11-17
 status: draft
 tag: t580529733832
 implements: [DD-TM-02, DD-TM-04, DD-TM-05, DD-TM-06, DD-TM-11, DD-TM-12]
@@ -63,6 +63,7 @@ profiles/claude/output-styles/          출력 스타일 SoT
 | **마커 구간만 건드린다** | 남의 파일을 통째로 덮으면 그 사람 설정이 사라진다(SR-03[SR-03]<!--r252337437180-->) |
 | **마커 «안» 도 로컬에서 고치지 않는다** | 다음 배포에 덮여(overwrite) **유실된다** — SSOT 는 `profiles/` |
 | **잔존 플레이스홀더 0건** | 치환이 덜 된 채 배포되면 조용히 깨진다(시험 **IT-13**[IT-13]<!--r917223873912-->) |
+| **작업공간 `GEMINI.md` 는 Antigravity 상한 안 · 템플릿은 예산 안** | 넘친 꼬리(부록 A 부터)가 소리 없이 빠진다 — 적용기가 주입 뒤 알리고 시험이 템플릿 예산을 잰다(SR-219[SR-219]<!--r893163211999--> · 시험 **IT-44**[IT-44]<!--r338620369128-->) |
 
 ---
 
@@ -77,6 +78,8 @@ profiles/claude/output-styles/          출력 스타일 SoT
 ---
 
 ## 변경이력
+
+- **2026-11-17 (Q-376)** — [Phase 20](feature_task/phase_20.md)<!--r132429299205--> — `DD-TM-06` 곁 «Antigravity 쪽 크기»(`SR-219` · `Q-376`) — 적용기 `Test-AntigravityDocSize`(주입 뒤 알림 · `-Validate` 실패) · 시험 `IT-44`(상한 · 템플릿 예산 · 상한 값 맞대기) · 템플릿 머리말만 줄임 · §3 제약 한 행.
 
 - **2026-11-13 (Q-412)** — [Phase 19](feature_task/phase_19.md)<!--r668584535558--> 을 닫았다<!--r668584535558--> — `DD-TM-12` 작업 원칙의 git 밖 사본 셋(`SR-199` · `Q-412`) — 부모의 `CLAUDE.md` · `GEMINI.md` · 폴더 안 `AGENTS.md` · 다르면 새로 쓴다 · 낡음은 준비할 때만 알린다.
 

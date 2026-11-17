@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-27
+updated: 2026-11-17
 status: reviewed
 tag: t563313518715
 source:
@@ -227,6 +227,7 @@ pwsh <규격저장소>\install\install.ps1 -LinkSpecRepoInto C:\<새작업공간
 |---|---|
 | marketplace 등록 | 전역 `settings.json` 에 `extraKnownMarketplaces` 가 있다 |
 | 작업 원칙 배치 | `CLAUDE.md`·`GEMINI.md` 에 **마커가 있다** |
+| 작업공간 `GEMINI.md` 크기(Antigravity) | 파일 전체가 24,000 바이트 안이다 — 넘으면 앞에서부터 싣는 Antigravity 가 꼬리(부록 A 부터)를 잘라 **실패로 알린다**(2026-09-15 실측 상한) |
 | 저장소 `AGENTS.md`(Codex) | 작업공간 바로 아래 저장소마다 구간이 `CLAUDE.md` 와 **같고** 32,768 바이트 안이다 — git 이 추적하는 `AGENTS.md` 는 적용하지 않아 **실패로 알린다** |
 | 출력 스타일 | `settings.local.json` 의 `outputStyle` · 실물 배치 |
 | MCP | 등록된 목록을 찍는다 |
@@ -247,6 +248,8 @@ pwsh <규격저장소>\install\install.ps1 -LinkSpecRepoInto C:\<새작업공간
 여기 옮겨 적으면 두 벌이 되어 갈라진다.
 
 ## 변경이력
+
+- **2026-11-17** — `-Validate` 의 작업공간 `GEMINI.md` 크기(Antigravity 상한 24,000) 한 줄을 더했다(대기열 `Q-376` · 요구 SR-219 · Claude Opus 5.5).
 
 - **2026-10-27** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 

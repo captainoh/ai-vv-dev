@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-27
+updated: 2026-11-17
 status: reviewed
 tag: t285635143294
 source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps1, profiles/workspace/CLAUDE.template.md]
@@ -38,6 +38,7 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 - marketplace 등록 OK
 - CLAUDE.md 배치 OK (마커 있음)
 - GEMINI.md 배치 OK (마커 있음)
+- GEMINI.md 크기 OK (… 바이트 · Antigravity 상한 24000)
 - ai_agent_skills/AGENTS.md 배치 OK (… 바이트)      ← 작업공간 바로 아래 저장소마다 한 줄
 - outputStyle = Readable Explanatory
 검증 통과.
@@ -188,6 +189,8 @@ Install-Module powershell-yaml -Scope CurrentUser
 ---
 
 ## 변경이력
+
+- **2026-11-17** — `-Validate` 의 작업공간 `GEMINI.md` 크기(Antigravity 상한 24,000) 한 줄을 더했다(대기열 `Q-376` · 요구 SR-219 · Claude Opus 5.5).
 
 - **2026-10-27** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 

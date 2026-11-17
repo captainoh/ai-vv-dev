@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""접점 시험 자동화 — `IT-02` · `IT-12` · `IT-13` · `IT-33`.
+"""접점 시험 자동화 — `IT-02` · `IT-12` · `IT-13` · `IT-33` · `IT-44`.
 
 **단위 시험과 성격이 다르다.** 여기 있는 것은 합성 자료가 아니라
 **이 장치의 «실제 배포 상태»** 를 본다. 그래서 파일을 갈라 두었다.
@@ -112,6 +112,60 @@ class TestRepoAgents(unittest.TestCase):
             with self.subTest(repo=f.parent.name):
                 self.assertLessEqual(f.stat().st_size, CODEX_DOC_LIMIT,
                                      "Codex 가 뒤(저장소 고유 지시)를 자른다 — SR-129")
+
+
+ANTIGRAVITY_DOC_LIMIT = 24000   # Antigravity 대화형이 작업공간 `GEMINI.md` 를 싣는 앞 바이트(2026-09-15 실측)
+TAIL_RESERVE = 2000             # 마커 밖 꼬리 몫 — 2026-11-17 꼬리 1,490 + 작업공간 고유 규약에 적을 몫(확신도 낮음)
+TEMPLATE = REPO / "profiles" / "workspace" / "CLAUDE.template.md"
+APPLICATOR = REPO / "install" / "bootstrap_profile.ps1"
+PROFILE_BEGIN = "<!-- >>> ai_agent_skills profile >>> -->"
+PROFILE_END = "<!-- <<< ai_agent_skills profile <<< -->"
+
+
+def marker_section_bytes(template: bytes) -> int:
+    """템플릿이 주입되면 마커 구간이 몇 바이트가 되나 — 마커 두 줄과 그 앞뒤 줄바꿈 둘을 더한다.
+
+    닻을 참조로 낮추는 치환(`t` → `r`)은 길이를 바꾸지 않는다(설계 DD-TM-04).
+    2026-11-17 작업공간 `GEMINI.md` 의 끝 마커 끝 자리(22,367)와 바이트까지 같다.
+    """
+    return len(template) + len(PROFILE_BEGIN.encode()) + len(PROFILE_END.encode()) + 2
+
+
+def within_template_budget(template: bytes) -> bool:
+    return marker_section_bytes(template) <= ANTIGRAVITY_DOC_LIMIT - TAIL_RESERVE
+
+
+class TestAntigravityLoad(unittest.TestCase):
+    """`IT-44` — Antigravity 가 읽는 작업공간 `GEMINI.md` 가 상한 안이고 템플릿이 예산 안인가 (`SR-219`).
+
+    🔴 `IT-33` 과 CLI 가 다르다 — 저쪽은 Codex 의 저장소 `AGENTS.md`, 이쪽은 작업공간 `GEMINI.md` 다.
+    🔴 템플릿 예산은 저장소 안 파일이라 어디서나 돈다 — 작업공간이 없는 장치에서는 `GEMINI.md` 몫만 건너뛴다.
+    🔴 상한 값 자체(대화형 실측)는 여기서 못 잰다 — 시험 계획 §4 의 수동 몫이다.
+    """
+
+    def test_workspace_gemini_within_limit(self):
+        g = need(WORKSPACE / "GEMINI.md")
+        self.assertLessEqual(g.stat().st_size, ANTIGRAVITY_DOC_LIMIT,
+                             "Antigravity 가 꼬리(작업공간 고유 규약부터)를 자른다 — SR-219")
+
+    def test_template_within_budget(self):
+        n = marker_section_bytes(TEMPLATE.read_bytes())
+        self.assertTrue(within_template_budget(TEMPLATE.read_bytes()),
+                        f"주입될 마커 구간 {n} 바이트 — 예산 {ANTIGRAVITY_DOC_LIMIT - TAIL_RESERVE}"
+                        f"(상한 {ANTIGRAVITY_DOC_LIMIT} − 꼬리 예비분 {TAIL_RESERVE})을 넘는다")
+
+    def test_budget_rejects_a_template_over_budget(self):
+        """돌연변이 — 예산을 한 바이트 넘긴 사본을 판정이 실제로 거절하는가."""
+        over = ANTIGRAVITY_DOC_LIMIT - TAIL_RESERVE - marker_section_bytes(b"") + 1
+        self.assertTrue(within_template_budget(b"x" * (over - 1)))
+        self.assertFalse(within_template_budget(b"x" * over))
+        self.assertFalse(within_template_budget(TEMPLATE.read_bytes() + b"x" * 3000))
+
+    def test_applicator_and_test_share_the_limit(self):
+        m = re.search(r"^\$AntigravityDocLimit\s*=\s*(\d+)", APPLICATOR.read_text(encoding="utf-8"), re.M)
+        self.assertIsNotNone(m, "적용기에 $AntigravityDocLimit 이 없다 — 크기 판정이 빠졌다")
+        self.assertEqual(int(m.group(1)), ANTIGRAVITY_DOC_LIMIT,
+                         "적용기와 시험의 상한 값이 다르다 — 한쪽만 운다(설계 DD-TM-06 곁 «상한 값»)")
 
 
 class TestPlaceholders(unittest.TestCase):

@@ -4,22 +4,22 @@ updated: 2026-11-17
 status: draft
 ---
 
-# 검토 화면(Chain Review) diff 에 줄 번호 — 계획
+# 검토 화면(Chain Review) diff 에 줄 번호 · «문서 열기» 를 Obsidian / VSCode 중 고르기 — 계획
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대기열** | 새 항목 하나 — 번호는 장부(아래 «필요한 번호») · 대기열에 올리는 일은 들이기 단계(공유 파일) |
 | **이 가지** | `aas-worker-20261117-5` 를 이어 쓴다 — 바탕 `a947308b`(완료 740차 들어감 · 장부에서 앞 회차는 닫혔다 · 같은 이름 새 회차) · 장부 묶음(`aas-worker-20261117-6`)이 들이는 중이라 `main` 이 곧 움직인다 — 작업 단계 첫 걸음에서 합친다 |
-| **변경 대상** | `documents/SDD/030_SDD_skills.md`(§5.5.12 [DD-SK-13]<!--r437301324414--> «화면» 규범에 한 구절 · 변경이력) · `obsidian/chain-review/src/engine/worddiff.ts`(줄마다 옛 · 새 줄 번호 · 덩어리 머리) · `obsidian/chain-review/src/engine/collect.ts`(덩어리 제목을 문서에서 찾기 — 물음 2 가 (가)일 때) · `obsidian/chain-review/src/view.ts`(줄 번호 칸 · 덩어리 머리) · `obsidian/chain-review/styles.css`(줄 번호 칸) · `obsidian/chain-review/test/engine.test.ts` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 Phase — 번호는 장부) · `documents/Works/chain_review_line_numbers/work_plan.md` · `documents/Works/chain_review_line_numbers/work_task.md` · `documents/Works/chain_review_line_numbers/walkthrough.md` |
+| **변경 대상** | `documents/SDD/030_SDD_skills.md`(§5.5.12 [DD-SK-13]<!--r437301324414--> «화면» 규범에 한 구절 · «문서 열기» 규범 고침 · 변경이력) · `obsidian/chain-review/src/engine/worddiff.ts`(줄마다 옛 · 새 줄 번호 · 덩어리 머리) · `obsidian/chain-review/src/engine/collect.ts`(덩어리 제목을 문서에서 찾기 — 물음 2 가 (가)일 때) · `obsidian/chain-review/src/view.ts`(줄 번호 칸 · 덩어리 머리 · 열기 단추) · `obsidian/chain-review/src/main.ts`(보관함 안 자리 찾기 · Obsidian / VSCode 열기 · 설정 «기본 열기») · `obsidian/chain-review/styles.css`(줄 번호 칸) · `obsidian/chain-review/test/engine.test.ts` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 Phase — 번호는 장부) · `documents/Works/chain_review_line_numbers/work_plan.md` · `documents/Works/chain_review_line_numbers/work_task.md` · `documents/Works/chain_review_line_numbers/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(새 항목 등록 · 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · `documents/.doc_provenance.json` · 신선도 기준선 · 장부 커밋본(`land`) · 보관함에 다시 놓기(사람 확인 뒤) |
 | **제공 · 필요** | 제공 — 덩어리 줄의 옛 · 새 줄 번호(엔진 자료) · 필요 — 없다(git 출력의 `@@ -a,b +c,d @@` 를 이미 읽는다) |
 | **필요한 번호** | 대기열 1 · Phase 1(Feature `skills/doc_procedure`) · 요구 0 · 설계 항목 0(`DD-SK-13` 을 고친다) — 번호는 작업 단계를 열 때 조정자 AI 세션이 장부로 준다 |
-| **사슬 항목** | 고침 — [DD-SK-13]<!--r437301324414-->(«화면» 규범) · 요구 [SR-217]<!--r437315466820--> 그대로 — «지운 글과 더한 글을 낱말 단위로 본다» 는 약속은 같고 줄 번호는 보이는 수단이다 |
+| **사슬 항목** | 고침 — [DD-SK-13]<!--r437301324414-->(«화면» · «문서 열기» 규범) · 요구 [SR-217]<!--r437315466820--> 그대로 — «지운 글과 더한 글을 낱말 단위로 본다» 는 약속은 같고 줄 번호는 보이는 수단이다 |
 | **사슬 층 · 멈출 자리** | 멈춤 «검토 화면 줄 번호 설계»(`SDD` 030 §5.5.12) → 멈춤 «검토 화면 줄 번호 코드»(엔진 · 화면 · 시험 · Phase) → 들이기 전 보고 |
 | **판 올림 예측** | 안 올림 — 규격과 검사기를 고치지 않는다 |
 | **검사 무게** | 가볍다 — 엔진 시험과 시험 고리 · 표면 검토는 설계 030 하나 |
-| **승인** | 사슬 층은 조정자 AI 세션이 내용 검토 뒤 승인한다(맡긴 범위) — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌». 사람의 말 «diff 화면에서 라인수가 보이게 하고자 함.»(2026-11-17) |
+| **승인** | 사슬 층은 조정자 AI 세션이 내용 검토 뒤 승인한다(맡긴 범위) — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌». 사람의 말 «diff 화면에서 라인수가 보이게 하고자 함.» · «(1) diff 화면에서 편집이 가능한지? (2) 문서열기를 누르면 vscode 창에서 열리는데, obsidian 이나 vscode 에서 열리는 것을 선택할 수 있게 했으면 함.»(2026-11-17) — (1) 편집은 조정자가 사람에게 답한다 · 이 계획에 넣지 않는다 |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `skills/doc_procedure` 에 Phase 하나 · 선례 [`chain_review_base_fix`](../chain_review_base_fix/work_plan.md)<!--r358231169745--> |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-17 · 1단계 «한 작업의 산물» → 1-b단계 · 병렬 묶음의 계획 단계는 `Works/<issue>/`) — 제자리다. 고치는 것은 계속 사는 Feature 라 Phase 는 `Implementation/` 쪽 |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
@@ -57,6 +57,45 @@ status: draft
 | `src/engine/worddiff.ts` · `collect.ts` | 덩어리 제목(물음 2 (가)): 새 판의 글(지운 파일은 옛 판)에서 덩어리 시작 줄 위쪽의 가장 가까운 `#` 줄을 찾는다 — 고른 문서를 한 번 더 읽는다(미커밋은 작업 트리 파일 · 커밋은 `show HEAD:<경로>` · 허용 목록 안). 코드 블록 안의 `#` 은 제목으로 치지 않는다 |
 | `src/view.ts` · `styles.css` | 줄 앞에 번호 칸(한 줄로: «옛 · 새» 두 칸 · 좌우: 쪽마다 한 칸) — 고정폭 · 흐린 색 · 선택해도 글과 섞이지 않게(`user-select: none`). 덩어리 머리: «옛 12–18 · 새 12–20 · ## 제목» |
 
+## 4.1 «문서 열기» 를 Obsidian / VSCode 중 고르기
+
+**사람의 말**(2026-11-17): «(2) 문서열기를 누르면 vscode 창에서 열리는데, obsidian 이나 vscode 에서 열리는 것을 선택할 수 있게 했으면 함.»
+(1) «diff 화면에서 편집이 가능한지?» 는 넣지 않는다 — 요구 [SR-217]<!--r437315466820--> «어느 저장소에도 쓰지 않는다» · 설계 «하지 않는 것». 조정자가 사람에게 답한다.
+
+**지금 어떻게 되어 있나(2026-11-17 확인)**
+
+| 무엇 | 사실 | 확신도 |
+|---|---|---|
+| `docs_vault` 의 저장소 문서 | `0.Project_Documents/` 아래 symlink 열넷 — `ai_agent_skills` · `triangle_game`(+ `backend` · `hosting`) · `md_to_video` · `cloudflare_proj` · `firebase_proj` · `Dev_Wiki` · `ai-vv-dev` · `supabase2` · `python` · `profiles` · `skills` · `session_handoff`. 보관함 맨 위 `7.Work` 도 symlink 다 | 확인했다(`readlink`) |
+| «보관함 안인가» 판정 | `main.ts` `openFile` 이 저장소 경로를 보관함 경로와 글자로만 견준다 — symlink 로 들어오는 자리를 모르고, 원래 작업 폴더의 문서도 «밖» 으로 보고 운영체제 기본 앱(이 장치는 VSCode)으로 연다 | 확인했다(코드) — 사람이 본 «vscode 창에서 열린다» 와 맞는다 |
+| 떼어 낸 작업 폴더 | `0.spec_worktrees` 는 어느 symlink 에도 없다 — Obsidian 이 열 수 없다 | 확인했다 |
+| VSCode | `code` 가 PATH 에 있다 · `vscode://` 주소의 처리기가 등록돼 있다(`Code.exe --open-url`) | 확인했다(이 장치) |
+
+**고칠 안**
+
+| 자리 | 고침 |
+|---|---|
+| `src/main.ts` — 보관함 안 자리 | 보관함 맨 위와 그 아래 한 겹의 symlink 를 모아 «실제 경로 → 보관함 안 경로» 표를 만든다(`fs.realpath` · 보기를 열 때 한 번). 고른 파일의 실제 경로가 어느 표의 대상 안에 있으면 그 보관함 안 경로로 연다 — 같은 파일일 때만이다. 떼어 낸 작업 폴더의 파일은 표에 없으므로 Obsidian 열기를 끄고 «보관함 밖 — Obsidian 이 열 수 없다» 를 보인다(설계 «원래 작업 폴더의 같은 이름 파일로 바꿔 열지 않는다» 그대로) |
+| `src/main.ts` — VSCode 열기 | `vscode://file/<실제 경로>` 를 운영체제에 넘긴다(Electron `shell.openExternal`) — 새 프로세스를 이 플러그인이 부르지 않고 git 허용 목록도 넓히지 않는다. 처리기가 없으면 운영체제가 알린다 |
+| `src/view.ts` | 머리의 «문서 열기» 단추를 «Obsidian 에서» · «VSCode 에서» 둘로 — 못 쓰는 쪽은 흐리게 하고 까닭을 말풍선에 |
+| 설정 | «기본 열기»(Obsidian / VSCode) — 파일 이름을 두 번 누르면 그쪽으로 연다(물음 3 이 (다)일 때) |
+
+**VSCode 길 견줌**
+
+| 길 | 장점 | 단점 |
+|---|---|---|
+| **(가) 권고 — `vscode://file/<경로>` 를 운영체제에 넘김** | 이 플러그인이 프로세스를 부르지 않는다 · PATH 에 기대지 않는다 · 설치만 돼 있으면 된다 | `vscode://` 처리기가 등록돼 있어야 한다(VSCode 설치가 등록한다) · Insiders 판은 `vscode-insiders://` |
+| (나) `code <경로>` 실행 | 처리기 등록과 무관 | 셸 · PATH 에 기대고, 이 플러그인이 git 밖 실행 파일을 부르게 된다 — 설계 «읽기만» 의 실행 허용 범위가 넓어진다 |
+
+**글 파일 규범과의 관계** — VSCode 는 파일을 «편집기로 여는» 것이라 스크립트를 돌리지 않는다.
+그래서 VSCode 열기는 바뀐 파일 목록의 모든 파일에 허용하고, 운영체제 기본 앱으로 여는 길(지금의 글 파일만 규범)은 Obsidian · VSCode 둘 다 못 쓸 때의 마지막 길로 남긴다(물음 4).
+
+**사슬** — 설계 [DD-SK-13]<!--r437301324414--> «문서 열기» 규범 고침(안):
+«문서 열기는 사람이 Obsidian 과 VSCode 중 고른다. Obsidian 은 보관함 안에서 같은 파일에 닿는 자리(symlink 를 풀어 맞댄 자리 포함)가 있을 때만 열고, 없으면 까닭을 보인다. VSCode 는 `vscode://` 주소를 운영체제에 넘겨 연다. 원래 작업 폴더의 같은 이름 파일로 바꿔 열지 않는다.»
+요구 [SR-217]<!--r437315466820--> 는 그대로다 — «본다» 의 약속이고, 여는 도구는 수단이다.
+
+**시험** — «실제 경로 → 보관함 안 경로» 표 만들기를 엔진 쪽 함수로 떼어(`obsidian` 을 가져오지 않는다) 시험한다: 임시 폴더에 보관함 · symlink(Windows 는 디렉터리 junction) · 대상 저장소를 심고, 대상 안 파일은 보관함 경로로 · 대상 밖(떼어 낸 폴더) 파일은 «없음» 으로 나오는지. `vscode://` 주소 꼴(드라이브 문자 · 빈칸 · 한글 경로의 인코딩)도 함수 시험. 실제 창 열림은 사람이 본다.
+
 ## 5. 시험
 
 | 갈래 | 무엇을 재나 |
@@ -75,6 +114,8 @@ status: draft
 |:-:|---|---|---|
 | 1 | **«라인수» 를 무엇으로 읽나** | (가) diff 줄마다 왼쪽에 줄 번호(옛 · 새 — 좌우 보기에서는 쪽마다 하나) | (나) 파일마다 바뀐 줄 «수» 만 — 나무에 이미 «+N −M» 줄 수가 있다 · (다) 둘 다 |
 | 2 | **덩어리 머리** | (가) 줄 범위 «옛 12–18 · 새 12–20» + 위쪽의 가장 가까운 마크다운 제목(문서를 한 번 더 읽는다) | (나) 줄 범위만 · git 의 머리 글은 버린다 · (다) 지금처럼 git 의 머리 글 + 줄 범위 |
+| 3 | **열기를 고르는 꼴** | (가) 머리에 단추 둘 «Obsidian 에서» · «VSCode 에서» — 못 쓰는 쪽은 흐리게 | (나) 설정 «기본 열기» 하나 + 단추 하나 · (다) 둘 다 — 단추 둘 + 설정의 기본으로 파일 이름 두 번 누르기 |
+| 4 | **VSCode 를 여는 길 · 글 파일 규범** | (가) `vscode://file/<경로>` 를 운영체제에 넘긴다 · VSCode 열기는 바뀐 파일 모두에 허용(편집기라 돌리지 않는다) · 운영체제 기본 앱(글 파일만)은 둘 다 못 쓸 때의 마지막 길 | (나) `code` 실행 · (다) VSCode 열기도 글 파일만 |
 
 ## 7. 위험 · 되돌릴 근거
 
@@ -85,6 +126,8 @@ status: draft
 | 되돌리기 | 이 묶음의 커밋을 되돌린다 — 보관함에 놓인 판은 다시 놓는다 | — |
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — «문서 열기» 를 Obsidian / VSCode 중 고르기를 더했다(조정자 덧붙임 · 사람의 말 (2)) — 4.1 절 · 물음 3 · 4 · 변경 대상에 `main.ts`. Claude Opus 5.5.
 
 - **2026-11-17** — 처음 썼다 — 계획 단계(조정자 지시 «검토 화면 diff 에 줄 번호»). Claude Opus 5.5.
 

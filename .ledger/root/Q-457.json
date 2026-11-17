@@ -1,0 +1,9 @@
+{
+  "alias": "Q-457",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261117-4",
+  "issued_at": "2026-11-17T09:04:33",
+  "by": "local_cdcdf395-4beb-43ac-8363-44bbd3927aba",
+  "purpose": "Antigravity flat-event hook timeout unverified (live run)"
+}

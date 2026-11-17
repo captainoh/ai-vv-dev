@@ -1,0 +1,9 @@
+{
+  "alias": "Q-460",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261117-4",
+  "issued_at": "2026-11-17T09:12:08",
+  "by": "local_cdcdf395-4beb-43ac-8363-44bbd3927aba",
+  "purpose": "spec_repo discovery breaks with several aas worktrees in 0.spec_worktrees"
+}

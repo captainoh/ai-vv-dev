@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-12
+updated: 2026-11-17
 status: draft
 entrypoint: directory
 tag: t680742804093
@@ -79,6 +79,7 @@ tag: t680742804093
 | 166 | [감시 층 hook 코드 손질 묶음 A ✅ (2026-11-12)](feature_task/phase_166.md)<!--r439638226189--> | 🟢 |
 | 167 | [표면 hook 재진입에서도 안 본 줄을 검토한다 (2026-11-12)](feature_task/phase_167.md)<!--r995033735305--> | 🟢 |
 | 168 | [hook 기록의 자리를 원래 작업 폴더 옆으로 (2026-11-12)](feature_task/phase_168.md)<!--r622058660467--> | 🟢 |
+| 169 | [hook 변환기가 원본의 시간 상한을 옮긴다 (2026-11-17)](feature_task/phase_169.md)<!--r385540793385--> | 🟢 |
 
 ## 변경이력
 

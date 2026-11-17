@@ -11,6 +11,7 @@
    2) matcher: Claude 도구 이름은 Codex 에 없다. 「편집 직후」를 apply_patch 로 옮긴다.
    3) 명령: ${CLAUDE_PLUGIN_ROOT} 를 절대경로로 박는다. cmd.exe /c 는 commandWindows 에만 감싼다(직접 spawn 회피 · 2026-09-18).
    4) ${CLAUDE_PROJECT_DIR} 를 쓰는 인자는 «뺀다» — payload 의 cwd 가 대신한다(§18.5.1).
+  그리고 시간 상한(timeout)은 원본에 있으면 그 값 그대로 옮긴다 — 없으면 칸을 만들지 않는다(§18.5.2).
 .PARAMETER Src   hooks/ 디렉터리 (SoT)
 .PARAMETER Dest  출력 루트 (예: ~/.codex)
 #>
@@ -65,7 +66,10 @@ foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
     foreach ($h in $g.hooks) {
       $c = Convert-Command $h.command $RepoRoot
       # command = POSIX 꼴 · commandWindows = cmd.exe 로 감싼 꼴. Codex 가 플랫폼에 맞게 고른다.
-      $hs += [ordered]@{ type = 'command'; command = $c; commandWindows = "cmd.exe /c $c" }
+      $handler = [ordered]@{ type = 'command'; command = $c; commandWindows = "cmd.exe /c $c" }
+      # 시간 상한은 원본에 있을 때만 그 값 그대로 옮긴다 — 없으면 칸을 만들지 않는다(Codex 기본 600초 · SDD §18.5.2)
+      if ($h.PSObject.Properties.Name -contains 'timeout' -and $null -ne $h.timeout) { $handler['timeout'] = [int]$h.timeout }
+      $hs += $handler
     }
     $entry['hooks'] = $hs
     $groups += $entry

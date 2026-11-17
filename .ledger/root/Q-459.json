@@ -1,0 +1,9 @@
+{
+  "alias": "Q-459",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261117-4",
+  "issued_at": "2026-11-17T09:05:54",
+  "by": "local_cdcdf395-4beb-43ac-8363-44bbd3927aba",
+  "purpose": "land leaves untracked .ledger/root files blocking fast-forward"
+}

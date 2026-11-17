@@ -26,6 +26,9 @@ $ErrorActionPreference = 'Stop'
 
 $HOOK_NAME = 'ai-agent-skills'
 
+# 원본 hook 줄에 timeout 이 없을 때 두는 초 — 원본에 있으면 그 값이 이긴다(SDD §18.5.2)
+$DEFAULT_TIMEOUT = 60
+
 # Claude 이벤트 → Antigravity 이벤트. $null 이면 «그 harness 에 자리가 없다».
 $EVENT_MAP = @{
   'SessionStart' = 'PreInvocation'    # 세션 시작이 없다 — 첫 호출로 근사한다(hook 이 스스로 거른다)
@@ -78,7 +81,10 @@ foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
   foreach ($g in $sot.hooks.$ev) {
     $handlers = @()
     foreach ($h in $g.hooks) {
-      $handlers += [ordered]@{ type = 'command'; command = (Convert-Command $h.command $RepoRoot); timeout = 60 }
+      # 시간 상한은 원본 값을 그대로 옮기고, 없으면 그동안 박아 온 60 을 둔다(SDD §18.5.2 — 그 harness 기본값은 30)
+      $t = $DEFAULT_TIMEOUT
+      if ($h.PSObject.Properties.Name -contains 'timeout' -and $null -ne $h.timeout) { $t = [int]$h.timeout }
+      $handlers += [ordered]@{ type = 'command'; command = (Convert-Command $h.command $RepoRoot); timeout = $t }
     }
     if ($isGrouped) {
       $entry = [ordered]@{}
@@ -102,7 +108,7 @@ foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
 $drain = Join-Path $RepoRoot 'hooks/agy_notice_drain.py'
 if (Test-Path $drain) {
   $cmd = 'python ' + $drain      # 🔴 인용하지 않는다 — 위 Convert-Command 와 같은 까닭이다
-  $entry = [ordered]@{ type = 'command'; command = $cmd; timeout = 60 }
+  $entry = [ordered]@{ type = 'command'; command = $cmd; timeout = $DEFAULT_TIMEOUT }
   if ($outEvents.Contains('PostInvocation')) { $outEvents['PostInvocation'] = @($outEvents['PostInvocation']) + @($entry) }
   else { $outEvents['PostInvocation'] = @($entry) }
 }

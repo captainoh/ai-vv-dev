@@ -29,7 +29,8 @@
 함께 열 수 상한은 장치 설정(`.surface_check.json` · git 밖)의 열쇠 `parallel_bundle_limit` 이다.
 
 🔴 호출자 확인은 실수 방지이지 인증이 아니다([SR-210]<!--r216233988305-->).
-🔴 막는 것은 «등록된 병렬 가지» 뿐이다 — 핑퐁 가지 · 따르는 저장소 · `main` 은 해당 없음이다.
+🔴 막는 것은 «등록된 병렬 가지» 뿐이다 — 핑퐁 가지 · 따르는 저장소 · 기준 가지(원래 작업 폴더가 꺼낸 가지 · DD-RM-79)는 해당 없음이다.
+🔴 `land` 는 들이는 가지가 꺼내진 작업 폴더에만 쓴다 — 원래 작업 폴더에 쓰면 앞으로 감기가 멈춘다(Q-459).
 """
 from __future__ import annotations
 
@@ -63,7 +64,6 @@ SHARED_SUFFIX = ("/feature_task.md",)
 SESSION_ENV = "CLAUDE_CODE_HOST_SESSION_ID"
 #: 조정자 AI 세션의 작업 폴더에 두는 표지 파일 — 저장소 밖이다([SDD_RM §25]<!--r220421373998--> 호출자 확인 (2))
 MARKER = ".number_ledger_session"
-MAIN = "main"
 CHANGELOG = "CHANGELOG.md"            # 사슬 층 변경이력 — 겹침에서 뺀다(DD-RM-80)
 KINDS = ("Q", "SR", "OC", "DD", "Phase")
 ALIAS = re.compile(r"^(?:(Q|SR|OC)-(\d+)|DD-([A-Z]+)-(\d+)|Phase-([\w.\-]+?)-(\d+))$")
@@ -98,9 +98,44 @@ def current_branch(root: Path) -> str:
     return out.strip() if rc == 0 else ""
 
 
+def base_branch(repo: Path) -> str | None:
+    """기준 가지 — 원래 작업 폴더가 꺼낸 가지 · 가지 없이(detached) 있으면 None(DD-RM-79 · Q-458).
+
+    🔴 이름을 박지 않는다 — `main` 고정은 기본 가지가 `main2` 인 저장소에서 거짓 겹침을 냈다.
+       `origin/HEAD` 도 쓰지 않는다 — 낡은 값을 가리킨 저장소가 있었다(2026-11-17).
+    """
+    orig = original_root(repo) or repo
+    rc, out = git(orig, "symbolic-ref", "--short", "-q", "HEAD")
+    return (out.strip() or None) if rc == 0 else None
+
+
+def need_base(orig: Path) -> str | None:
+    """장부를 고치는 명령의 문 — 기준 가지가 없으면 거부를 찍고 None."""
+    b = base_branch(orig)
+    if not b:
+        print(f"[장부] 거부 — 원래 작업 폴더({orig})가 가지 없이(detached) 있어 기준 가지를 모른다. "
+              f"그 폴더에서 기준 가지를 꺼낸 뒤 다시 부른다(DD-RM-79)")
+    return b
+
+
+def branch_worktree(repo: Path, branch: str) -> Path | None:
+    """그 가지가 꺼내진 작업 폴더 — 없으면 None."""
+    rc, out = git(repo, "worktree", "list", "--porcelain")
+    path = None
+    for line in out.splitlines() if rc == 0 else []:
+        if line.startswith("worktree "):
+            path = Path(line[len("worktree "):].strip())
+        elif line.strip() == f"branch refs/heads/{branch}":
+            return path
+    return None
+
+
 def branch_files(repo: Path, branch: str) -> set[str] | None:
-    """그 가지가 `main` 과의 분기점 뒤로 고친 파일 — 실제 겹(높음)."""
-    rc, base = git(repo, "merge-base", MAIN, branch)
+    """그 가지가 기준 가지와의 분기점 뒤로 고친 파일 — 실제 겹(높음)."""
+    bb = base_branch(repo)
+    if not bb:
+        return None
+    rc, base = git(repo, "merge-base", bb, branch)
     if rc:
         return None
     rc, out = git(repo, "diff", "--name-only", base.strip(), branch)
@@ -516,7 +551,7 @@ def cmd_open_branch(orig: Path, a) -> int:
               f"schedule --plan <계획서> … 로 물결과 들이기 순서를 짜서 사람에게 보인다 · "
               f"넘기려면 사람의 결정을 받은 뒤 --allow-unscheduled \"<사유>\"")
         return EXIT_REFUSE
-    _, base = git(orig, "rev-parse", MAIN)
+    _, base = git(orig, "rev-parse", base_branch(orig) or "HEAD")
     write_json(pend(orig) / BRANCHES / f"{safe_branch(a.branch)}.json", {
         "branch": a.branch, "opened_at": now(), "by": me, "plan": a.plan or "",
         "base": base.strip(), "wave": wave,
@@ -788,7 +823,7 @@ def cmd_list(orig: Path, a) -> int:
           "  함께 열 수 상한: 정하지 않았다 — limit 로 추천값을 본다")
     for f, d in entries(orig, committed=False):
         done = (orig / LEDGER / f.parent.name / f.name).is_file()
-        print(f"  커밋 전: {f.stem} → {d.get('branch')}" + (" · 정리할 것(커밋본 있음)" if done else ""))
+        print(f"  커밋 전: {f.stem} → {d.get('branch')}" + (" · 정리할 것(커밋본 있음 — close-branch 가 지운다)" if done else ""))
     for f, d in entries(orig, committed=True):
         print(f"  커밋본: {f.stem} → {d.get('branch')}")
     return 0
@@ -796,6 +831,15 @@ def cmd_list(orig: Path, a) -> int:
 
 def cmd_land(root: Path, orig: Path, a) -> int:
     b = a.branch or current_branch(root)
+    # 🔴 들이는 가지가 꺼내진 작업 폴더에만 쓴다 — 원래 작업 폴더에 쓰면 커밋본이 추적 안 된 파일로 남아
+    #    앞으로 감기가 «untracked would be overwritten» 으로 멈춘다(DD-RM-79 · Q-459 · 2026-11-17)
+    here = current_branch(root)
+    if here != b:
+        wt = branch_worktree(orig, b)
+        print(f"[장부] 거부 — {root} 는 {here or '가지 없음'} 을 꺼낸 폴더라 {b} 몫을 여기 쓰지 않는다. "
+              + (f"그 가지가 꺼내진 작업 폴더에서 부른다: number_ledger.py --root {wt} land"
+                 if wt else f"{b} 를 꺼낸 작업 폴더가 없다 — 들이는 작업자의 떼어 낸 작업 폴더에서 부른다"))
+        return EXIT_REFUSE
     n = 0
     for f, d in entries(orig, committed=False):
         if d.get("branch") != b:
@@ -849,6 +893,8 @@ def skip_reason(root: Path) -> str | None:
         return "장부가 없다 — 이 저장소는 번호 장부를 쓰지 않는다"
     if not (orig / LEDGER).is_dir() and not (root / LEDGER).is_dir():
         return "장부가 없다 — 이 저장소는 번호 장부를 쓰지 않는다"
+    if not base_branch(root):
+        return f"건너뜀 — 원래 작업 폴더({orig})가 가지 없이(detached) 있어 기준 가지를 모른다(DD-RM-79)"
     b = current_branch(root)
     if not (pend(orig) / BRANCHES / f"{safe_branch(b)}.json").is_file():
         if not pend(orig).is_dir() and (root / LEDGER).is_dir():
@@ -868,8 +914,11 @@ def dict_aliases(text: str) -> set[str]:
 
 
 def new_aliases(root: Path) -> set[str]:
-    """`main` 과의 분기점 뒤로 새로 생긴 번호 — 사전의 별명 · 새 Phase 파일."""
-    rc, base = git(root, "merge-base", MAIN, "HEAD")
+    """기준 가지와의 분기점 뒤로 새로 생긴 번호 — 사전의 별명 · 새 Phase 파일."""
+    bb = base_branch(root)
+    if not bb:
+        return set()
+    rc, base = git(root, "merge-base", bb, "HEAD")
     if rc:
         return set()
     base = base.strip()
@@ -913,7 +962,7 @@ def cmd_check(root: Path, a) -> int:
     for x in unlanded:
         print(f"[장부] warning — {x} 가 아직 커밋본 자리에 없다 — 들이기 커밋 직전에 한 번 "
               f"number_ledger.py land 뒤 «Ledger: …» 커밋(그 사이 더 받은 번호도 함께 옮긴다)")
-    # 🔴 «안 쓰인 번호» 는 이 가지를 연 뒤의 발급만 · main 에 들어간 번호는 쓰인 것이다(DD-RM-79 · 2026-11-14 관찰)
+    # 🔴 «안 쓰인 번호» 는 이 가지를 연 뒤의 발급만 · 기준 가지에 들어간 번호는 쓰인 것이다(DD-RM-79 · 2026-11-14 관찰)
     opened_at = read_json(pend(orig) / BRANCHES / f"{safe_branch(b)}.json").get("opened_at", "")
     issued = {f.stem: d.get("issued_at", "") for base, c in ((orig, False), (orig, True), (root, True))
               for f, d in entries(base, c)}
@@ -930,19 +979,23 @@ def cmd_check(root: Path, a) -> int:
 
 
 def main_used(root: Path) -> set[str]:
-    """`main` 에 이미 들어간 번호 — 사전의 별명 ∪ 장부 커밋본(DD-RM-79)."""
-    rc, tag = git(root, "show", f"{MAIN}:documents/Tag.md")
+    """기준 가지에 이미 들어간 번호 — 사전의 별명 ∪ 장부 커밋본(DD-RM-79)."""
+    bb = base_branch(root)
+    if not bb:
+        return set()
+    rc, tag = git(root, "show", f"{bb}:documents/Tag.md")
     out = dict_aliases(tag) if rc == 0 else set()
-    rc, names = git(root, "ls-tree", "-r", "--name-only", MAIN, "--", LEDGER)
+    rc, names = git(root, "ls-tree", "-r", "--name-only", bb, "--", LEDGER)
     if rc == 0:
         out |= {Path(n).stem for n in names.split() if ALIAS.match(Path(n).stem)}
     return out
 
 
 def changed_files(root: Path) -> set[str]:
-    """`main` 과의 분기점 뒤로 고친 파일 ∪ 아직 커밋하지 않은 것 — 작업 중에도 본다(DD-RM-82)."""
+    """기준 가지와의 분기점 뒤로 고친 파일 ∪ 아직 커밋하지 않은 것 — 작업 중에도 본다(DD-RM-82)."""
     out: set[str] = set()
-    rc, base = git(root, "merge-base", MAIN, "HEAD")
+    bb = base_branch(root)
+    rc, base = git(root, "merge-base", bb, "HEAD") if bb else (1, "")
     if rc == 0:
         _, d = git(root, "diff", "--name-only", base.strip())
         out |= {x.strip() for x in d.splitlines() if x.strip()}
@@ -1035,6 +1088,11 @@ def main(argv: list[str] | None = None) -> int:
     if orig is None:
         print(f"[장부] {root} 의 원래 작업 폴더를 찾지 못했다 — git 저장소인가")
         return 2
+    # 🔴 장부를 고치는 명령은 기준 가지가 있어야 한다 — 가지 없는 원래 작업 폴더에서는 거부(DD-RM-79)
+    writes = a.cmd in ("claim", "open-branch", "reserve", "release", "close-branch", "schedule", "land") \
+        or (a.cmd == "limit" and a.set is not None)
+    if writes and not need_base(orig):
+        return EXIT_REFUSE
     return {"claim": lambda: cmd_claim(orig, a), "open-branch": lambda: cmd_open_branch(orig, a),
             "reserve": lambda: cmd_reserve(orig, a), "release": lambda: cmd_release(orig, a),
             "list": lambda: cmd_list(orig, a), "land": lambda: cmd_land(root, orig, a),

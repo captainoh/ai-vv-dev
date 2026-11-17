@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-17
 status: draft
+tag: t423176909462
 ---
 
 # 장부 · 떼어 낸 작업 폴더 운용 `Q-458` · `Q-459` · `Q-460` — 계획
@@ -10,9 +11,9 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-458` · `Q-459` · `Q-460` — 이 묶음이 세 항목 전체를 다룬다 · 들이기 단계에서 닫는다 |
-| **변경 대상** | `scripts/number_ledger.py`(기준 가지 함수 하나가 `MAIN` 상수를 대신한다 · 쓰는 곳 여섯 · `land` 가 원래 작업 폴더에 쓰려 하면 거부한다 · `list` 의 «정리할 것» 문구에 `close-branch` 를 가리킨다) · `tests/test_number_ledger.py`(기본 가지가 `main` 이 아닌 저장소 · `land` 거부 시험) · `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md`(감시 설계 [DD-RM-79]<!--r220421373998--> 에 «기준 가지» 규범 · «`land` 는 들이는 가지의 작업 폴더에 쓴다» 규범 · `main` 표기 여섯 자리를 «기준 가지» 로) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(새 항목) · `skills/doc-work/references/worker_side.md`(«병렬 가지에서 일한다» 행 — `land` 의 `--root` 를 떼어 낸 작업 폴더로 밝힌다 · 변경이력) · `documents/SDD/040_SDD_documentation_system/034_generated.md`(규격 설계 [DD-DS-29]<!--r149924754519--> «project 생성기가 공용 함수에 닿는 법» — 작업공간을 «원래 작업 폴더의 부모» 로) · `documents/SDD/040_SDD_documentation_system/CHANGELOG.md`(새 항목) |
+| **변경 대상** | `scripts/number_ledger.py`(기준 가지 함수 하나가 `MAIN` 상수를 대신한다 · 쓰는 곳 여섯 · `land` 가 원래 작업 폴더에 쓰려 하면 거부한다 · `list` 의 «정리할 것» 문구에 `close-branch` 를 가리킨다) · `tests/test_number_ledger.py`(기본 가지가 `main` 이 아닌 저장소 · `land` 거부 시험) · `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md`(감시 설계 [DD-RM-79]<!--r220421373998--> 에 «기준 가지» 규범 · «`land` 는 들이는 가지의 작업 폴더에 쓴다» 규범 · `main` 표기 여섯 자리를 «기준 가지» 로) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(새 항목) · `skills/doc-work/references/worker_side.md`(«병렬 가지에서 일한다» 행 — `land` 의 `--root` 를 떼어 낸 작업 폴더로 밝힌다 · 변경이력) · `documents/SDD/040_SDD_documentation_system/034_generated.md`(규격 설계 [DD-DS-29]<!--r149924754519--> «project 생성기가 공용 함수에 닿는 법» — 작업공간을 «원래 작업 폴더의 부모» 로) · `documents/SDD/040_SDD_documentation_system/CHANGELOG.md`(새 항목) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_293.md`(새 Phase · 장부 발급) · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_202.md`(새 Phase · 장부 발급) |
 | **고칠 안만 — 이 묶음이 고치지 않는다** | `triangle_game` 의 `tools/spec_repo.py` 와 그 시험(tg 작업자 몫 — 아래 6 절) · `md_to_video` 의 `scripts/update_metrics.py` 의 `load_gen_common` 과 그 시험(mtv 작업자 몫 — 아래 6 절) · 감시 설계 [DD-SK-05]<!--r682768128807--> 의 `land` 문장(`030_SDD_skills.md` — 묶음 마와 겹쳐 손대지 않는다 · 아래 5 절) |
-| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(대기열 셋 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선(늘면) · 판을 올리면 `doc-edition` §A 의 파일(물음 4) · `install/sync_all.ps1` 배포(skill 곁 문서를 고친다 — 들이기 끝에 원래 작업 폴더에서만) |
+| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(대기열 셋 닫기 · 조정 쪽 지시 둘 — `Q-373` 트리거 끝에 «또는 `Q-375` 를 열 때» 와 `Q-375` 에 `Q-373` 을 가리키는 한 줄 · `Q-383` 을 «측정 끝 · 판정 유지 · 닫음» 으로 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선(늘면) · 판을 올리면 `doc-edition` §A 의 파일(물음 4) · `install/sync_all.ps1` 배포(skill 곁 문서를 고친다 — 들이기 끝에 원래 작업 폴더에서만) |
 | **제공 · 필요** | 제공 — 함수 `number_ledger.base_branch`(이름은 작업 단계에서 정한다 · 원래 작업 폴더의 가지) · 낱말 «기준 가지»(감시 설계 `250` 안에서만) · 필요 — `number_ledger.original_root`(있는 것 · 재사용) |
 | **필요한 번호** | Phase 2 (Feature `rule_monitoring/doc_checker` 하나 — `Q-458` · `Q-459` · Feature `documentation_system/doc_rules` 하나 — `Q-460` · 물음 3 이 (나)면 Phase 1) · 대기열 0 · 요구 0 · 시나리오 0 · 설계 항목 0 (있는 항목에 규범을 더한다) · 완료 차수 1 은 들이기 단계(장부 계열이 아니다) — **번호는 조정자 AI 세션이 장부로 준다 · 아직 받지 않았다** |
 | **사슬 항목** | 감시 설계 [DD-RM-79]<!--r220421373998-->(번호 장부) · 규격 설계 [DD-DS-29]<!--r149924754519-->(생성물 머리 이어받기 · 찾는 법) — 요구 · 시나리오는 고치지 않는다(아래 3 절) |
@@ -23,7 +24,7 @@ status: draft
 | **커밋** | «조정자가 승인한 것은 git 의 commit 및 push 작업을 너가 직접 수행하도록 한다.»(2026-11-15) — 계획 단계는 제 가지 커밋만 · push 안 함 |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature 둘에 Phase 하나씩(체계 묶음병렬 «계획서 · 진척의 자리») |
 | **결정** | 조정 쪽 결정(2026-11-17 · 사람 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌» — 사람의 말이 아니다): 물음 1 (가) · 2 (가) · 3 (가) · 4 (가) 판을 올린다(들이기 단계 · 따르는 저장소의 따라가기를 언제 열지는 들인 뒤 사람에게 묻는다) · 5 (나) — 아래 7 절 · 작업 단계를 연 말 — 사람 «Q-460 더해 열기» |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r223954963569--> · 결과는 [walkthrough](walkthrough.md)<!--r336030423297--> |
 | **작성** | 2026-11-17 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261117-6` · 떼어 낸 작업 폴더 · 바탕 `d9e3e30d`) |
 
 ---

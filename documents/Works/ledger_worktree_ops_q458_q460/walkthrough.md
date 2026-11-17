@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-11-17
 status: skeleton
+tag: t336030423297
 ---
 
 # 결과 보고 — 장부 · 떼어 낸 작업 폴더 운용(aas `Q-458` · `Q-459` · `Q-460`)

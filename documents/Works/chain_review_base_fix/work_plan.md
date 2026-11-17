@@ -10,11 +10,12 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | 새 항목 하나 — 번호는 장부(아래 «필요한 번호») · 대기열에 올리는 일은 들이기 단계(공유 파일) |
-| **이 가지** | `aas-worker-20261117-5` 를 이어 쓴다 — 바탕 `d168899a`(완료 737 ~ 739차 들어감) · 🔴 이 가지는 묶음 마로 이미 들어갔다. 장부 `close-branch` 전에 같은 이름을 다시 쓰면 들어간 번호가 «안 쓰인 번호» 로 읽힐 수 있다([OC-0041]<!--r300445387112--> «어긋날 때») — 가지 이름 · `open-branch` 는 조정자 AI 세션이 정한다 |
+| **이 가지** | `aas-worker-20261117-5` 를 이어 쓴다 — 바탕 `d168899a`(완료 737 ~ 739차 들어감) · 앞 회차는 장부 `close-branch` 로 닫았고 같은 이름을 새 회차로 열었다(조정자 2026-11-17 · [OC-0041]<!--r300445387112--> «어긋날 때» 의 조건은 «닫지 않고» 다) · 물결 1 · 들이기 순서는 장부 묶음(`aas-worker-20261117-6`) 다음 |
 | **변경 대상** | `documents/SDD/030_SDD_skills.md`(§5.5.12 [DD-SK-13]<!--r437301324414--> 의 «대상» · «읽는 때» 규범 · 변경이력) · `obsidian/chain-review/src/engine/collect.ts`(기준 가지 · 큰 갈래 상한) · `obsidian/chain-review/src/view.ts`(보기 열기가 읽기를 기다리지 않음 · 저장소마다 진행 · 큰 갈래 표시) · `obsidian/chain-review/test/engine.test.ts`(시험 셋) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 Phase — 번호는 장부) · `documents/Works/chain_review_base_fix/work_plan.md` · `documents/Works/chain_review_base_fix/work_task.md` · `documents/Works/chain_review_base_fix/walkthrough.md` |
 | **고칠 안만 — 이 묶음이 고치지 않는다** | 사슬 판정용 머리 읽기를 `git cat-file --batch` 한 프로세스로 묶는 일 — 허용 목록에 하위 명령이 하나 늘고, 기준 가지를 고치면 이번 느림은 사라진다(아래 2 절). 큰 갈래가 실제로 다시 나오면 그때 새 대기열 칸 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(새 항목 등록 · 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · `documents/.doc_provenance.json` · 신선도 기준선 · 장부 커밋본(`land`) · 보관함 다시 놓기(사람 확인 뒤) |
 | **제공 · 필요** | 제공 — 없다(엔진 함수 이름은 그대로) · 필요 — git 의 `<가지>@{upstream}` 풀이 · 장부 묶음의 규칙 «기준 = 원래 작업 폴더가 꺼낸 가지»(감시 설계 [DD-RM-79]<!--r220421373998--> 와 같은 결) |
+| **받은 번호** | 장부(2026-11-17 · 조정자 AI 세션 발급) — `Q-463`(이 일) · Phase `skills/doc_procedure` 262 |
 | **필요한 번호** | 대기열 1 · Phase 1(Feature `skills/doc_procedure`) · 요구 0 · 설계 항목 0(`DD-SK-13` 을 고친다) · 시나리오 0 · 시험 항목 0 — 번호는 작업 단계를 열 때 조정자 AI 세션이 장부로 준다 |
 | **사슬 항목** | 고침 — [DD-SK-13]<!--r437301324414-->(«대상» · «읽는 때») · 요구 [SR-217]<!--r437315466820--> 와 운용 [OC-0041]<!--r300445387112--> 은 그대로 — 약속(한 창에서 본다 · 쓰지 않는다)은 맞고 수단의 규범만 틀렸다 |
 | **사슬 층 · 멈출 자리** | 멈춤 «검토 화면 기준 가지 설계»(`SDD` 030 §5.5.12) → 멈춤 «검토 화면 기준 가지 코드»(엔진 · 화면 · 시험 · Phase) → 들이기 전 보고 |
@@ -94,6 +95,8 @@ status: draft
 | 되돌리기 | 이 묶음의 커밋을 되돌린다 — 보관함에 놓인 판은 다시 놓는다 | — |
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — 작업 단계 시작 — 받은 번호 · 가지 행. Claude Opus 5.5.
 
 - **2026-11-17** — 처음 썼다 — 계획 단계(조정자 지시 «작은 고침 묶음의 계획서 초안»). Claude Opus 5.5.
 

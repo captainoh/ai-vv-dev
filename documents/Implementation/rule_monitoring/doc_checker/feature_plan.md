@@ -640,7 +640,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-11-17 (`Q-329`)** — [Phase 295](feature_task/phase_295.md)<!--r930285660257--> 을 열었다 — `검사 D69`(고쳐 나가는 문서가 나눌 만큼 커지면 알린다 · `DD-RM-86`) · `implements` 에 `DD-RM-86`.
+- **2026-11-17 (`Q-329` 닫음)** — [Phase 295](feature_task/phase_295.md)<!--r930285660257--> 을 열고 닫았다(완료 754차 · 판 `v8.305`) — `검사 D69`(고쳐 나가는 문서가 나눌 만큼 커지면 알린다 · `DD-RM-86`) · `implements` 에 `DD-RM-86`.
 
 - **2026-11-17 (`Q-462` 닫음)** — [Phase 294](feature_task/phase_294.md)<!--r732513074288--> 을 열고 닫았다(완료 744차 · 판 그대로) — `check_all` 의 `TEST_DIRS` 에서 `skills/` 의 입력을 skill 폴더 안 `.md` · `.py` · `.yaml` 로(대기열 행의 `.py` 하나보다 넓힘 · [DD-RM-21]<!--r933993586605-->). 경위: 조율형 `check_all_skill_scripts_q462`(Claude Opus 5.5).
 

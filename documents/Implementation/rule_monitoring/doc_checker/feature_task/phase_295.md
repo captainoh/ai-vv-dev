@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-17
-status: draft
+status: closed
 tag: t930285660257
 ---
 
@@ -14,7 +14,7 @@ tag: t930285660257
 | **대기열** | `Q-329` |
 | **이행** | 감시 설계 [DD-RM-86]<!--r252669589737-->(`검사 D69` — 고쳐 나가는 문서의 바이트가 문턱을 넘으면 운다 · 빼는 것 넷 · 래칫) · 설정 열쇠 [설정파일]<!--r284756006030--> 의 `doc_read_bytes` |
 | **변경 대상** | `scripts/check_docs.py`(`check_doc_size` · `_in_closed_bundle` · `MAX_DOC_READ_BYTES` · `Thresholds.doc_read_bytes` · 코드 등재 넷 — 보편 목록 · `CODE_ORDER` · `CODE_DESC` · 코드가 선 판) · 새 시험 `tests/test_check_d69_doc_size.py` · skill `doc-verify` 의 [doc-verify §3]<!--r210846598718--> 코드 표 · skill `doc-split` 의 «언제 부르나» · `Guide/system_internals.md` 코드 표 · `Guide/invocation_map.md` «커진 문서를 나눈다» 행 · 경고 기준선 |
-| **상태** | 열림 — 멈춤 «Q-329 코드» |
+| **상태** | 닫았다(2026-11-17) — 완료 754차 · 판 v8.305 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261117-10` |
 
 ### 조정 기록
@@ -53,6 +53,8 @@ tag: t930285660257
 | `cloudflare_proj` | 0 | — |
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — 닫았다(완료 754차 · 판 `v8.305` · 경고 기준선 `D69` 5).
 
 - **2026-11-17** — 열었다(코드 층). Claude (Opus 5.5).
 

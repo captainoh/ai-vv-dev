@@ -640,6 +640,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-11-17 (`Q-462` 닫음)** — [Phase 294](feature_task/phase_294.md)<!--r732513074288--> 을 열고 닫았다(완료 744차 · 판 그대로) — `check_all` 의 `TEST_DIRS` 에서 `skills/` 의 입력을 skill 폴더 안 `.md` · `.py` · `.yaml` 로(대기열 행의 `.py` 하나보다 넓힘 · [DD-RM-21]<!--r933993586605-->). 경위: 조율형 `check_all_skill_scripts_q462`(Claude Opus 5.5).
+
 - **2026-11-17 (`Q-458` · `Q-459` 닫음)** — [Phase 293](feature_task/phase_293.md)<!--r771223283826--> 을 열고 닫았다(완료 741차 · `v8.304`) — 번호 장부의 기준 가지를 원래 작업 폴더가 꺼낸 가지로(`main` 고정을 걷음 · detached 면 거부와 «건너뜀») · `land` 는 들이는 가지가 꺼내진 작업 폴더에만 쓴다([DD-RM-79]<!--r220421373998-->). 경위: 조율형 `ledger_worktree_ops_q458_q460`.
 
 - **2026-11-17 (`Q-346` 닫음)** — [Phase 292](feature_task/phase_292.md)<!--r807891170921--> 을 열고 닫았다(완료 734차 · `v8.303`) — 판독기가 꼬리 붙은 절 번호(`§7.2-A`)를 한 토큰으로 읽되 절 번호로 받지 않는다 · 숨은번호는 토큰 뒤 · `R2` · `R3` · `D22` · `D52` 가 함께 받는다(Claude Opus 5.5).

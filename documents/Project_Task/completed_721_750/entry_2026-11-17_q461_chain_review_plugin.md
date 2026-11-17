@@ -12,7 +12,7 @@ tag: t840073333077
 |------|------|
 | **구간** | [721~750차](../completed_721_750.md)<!--r543676638923--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | `Q-461` — 등록과 닫기를 같은 들이기에서 했다 · 이 파일이 그 닻이다 |
-| **새 칸** | [Q-462]<!--r964341949413-->(`check_all` `TEST_DIRS` 의 `skills/` `.py` 빈틈) — 조정 쪽 결정 · 장부 발급 |
+| **새 칸** | [Q-462](entry_2026-11-17_q462_check_all_skill_scripts.md)<!--r964341949413-->(`check_all` `TEST_DIRS` 의 `skills/` `.py` 빈틈) — 조정 쪽 결정 · 장부 발급 |
 | **경위** | [계획서](../../Works/chain_review_app/work_plan.md)<!--r574612527439--> · [진척](../../Works/chain_review_app/work_task.md)<!--r243931619219--> · [결과 보고](../../Works/chain_review_app/walkthrough.md)<!--r918581391357--> · Phase [doc_procedure 261](../../Implementation/skills/doc_procedure/feature_task/phase_261.md)<!--r369743942223--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 

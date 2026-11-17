@@ -34,6 +34,15 @@ export class ChainReviewView extends ItemView {
   constructor(leaf: WorkspaceLeaf, plugin: ChainReviewPlugin) {
     super(leaf);
     this.plugin = plugin;
+    // In a pop-out, stand as a leaf usable as the current tab (design DD-SK-13): another plugin asking
+    // getLeaf(false) otherwise makes Obsidian add an empty tab there. Judged on every read — leaves move.
+    // ItemView declares `navigation` as a field, so a class accessor would not type-check.
+    Object.defineProperty(this, "navigation", { configurable: true, get: () => this.inPopout() });
+  }
+
+  /** True when this leaf is in a pop-out — the same container Obsidian's getUnpinnedLeaf judges by. */
+  private inPopout(): boolean {
+    return this.leaf.getContainer() !== this.app.workspace.rootSplit; // public since 0.15.4 · sidebars → rootSplit
   }
 
   getViewType(): string {
@@ -74,7 +83,7 @@ export class ChainReviewView extends ItemView {
 
   /** One fixed-prefix Console line when the view opens or closes — not on reads or refreshes. */
   private trace(what: "onOpen" | "onClose"): void {
-    const where = this.containerEl.win === window ? "본 창" : "새 창";
+    const where = this.inPopout() ? "새 창" : "본 창";
     const id = String((this.leaf as unknown as { id?: string }).id ?? "?").slice(0, 6);
     console.info(`[chain-review] ${what} · ${where} · ${id}`);
   }

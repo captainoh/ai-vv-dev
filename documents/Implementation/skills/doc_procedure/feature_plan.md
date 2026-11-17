@@ -169,6 +169,8 @@ skills/
 
 ## 변경이력
 
+- **2026-11-17 (`Q-467`)** — [Phase 266](feature_task/phase_266.md) 를 열었다 — 검토 화면의 새 창에 빈 탭이 생기는 결함 — 새 창에서만 «지금 탭으로 쓸 수 있는 탭»(`navigation` 접근자 · 창은 `getContainer` 로 부를 때마다) · 흔적 줄도 같은 가름(설계 [DD-SK-13]<!--r437301324414--> 8차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_newtab/work_plan.md)(Claude Opus 5.5).
+
 - **2026-11-17 (`Q-466`)** — [Phase 265](feature_task/phase_265.md)<!--r659550846597--> 를 열었다 — 검토 화면의 새 창 결함 — 기존 잎을 불러와 앞에 세움 · 타이머 · 관찰자를 잎의 창에서 · 열지 못하면 그 잎에 까닭 · 열림 흔적 한 줄(설계 [DD-SK-13]<!--r437301324414--> 7차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_popout/work_plan.md)<!--r112491247443-->(Claude Opus 5.5).
 
 - **2026-11-17 (`Q-465`)** — [Phase 264](feature_task/phase_264.md)<!--r643565918802--> 를 열었다 — 검토 화면의 수에 단위(나무 «줄» · 머리 «자») · 덩어리 머리의 숨은번호를 작은 표시로 · 나무와 diff 경계를 끌어(키보드로도) 바꾸고 폭 기억(설계 [DD-SK-13]<!--r437301324414--> 6차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_units/work_plan.md)<!--r103032588924-->(Claude Opus 5.5).

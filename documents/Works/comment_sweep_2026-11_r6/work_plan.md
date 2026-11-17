@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-18
-status: draft
+status: closed
 tag: t631281473393
 ---
 
@@ -10,7 +10,7 @@ tag: t631281473393
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-432]<!--r661724210896--> — 트리거 «2026-11-28 이후» 보다 앞서 사람이 직접 열었다(«(1)Q-349, Q-350, Q-432 를 병렬로 진행한다.» · 2026-11-18) |
+| **대기열** | [Q-432](../../Project_Task/completed_751_780/entry_2026-11-18_comment_sweep_r6.md)<!--r661724210896--> — 트리거 «2026-11-28 이후» 보다 앞서 사람이 직접 열었다(2026-11-18 · 병렬 묶음 셋 가운데 하나 · 원문은 [진척 «조정 기록»](work_task.md)<!--r620255818265-->) |
 | **이 가지** | `aas-worker-20261118-3` — 바탕 `29b97f17`(= 원래 폴더 `main` = `origin/main` · 판 `v8.306` · 조정자 AI 세션 확인 2026-11-18) |
 | **이 걸음** | 계획 단계 — 이 계획서를 커밋하고 보고한다 · push 없음 · 아무것도 고치지 않는다 |
 | **변경 대상** | 작업 단계에서 고칠 수 있는 파일 — 후보가 «진짜» 로 판정될 때만 고친다(아래 5 · 6 절)<br>`scripts/check_answer.py` · `scripts/check_doc_staleness.py` · `scripts/check_docs.py`(주석 · 물음 3) · `hooks/hooks.json`(알림 문구 · 물음 4) · `skills/doc-coordinate/references/handover.md` · `skills/doc-sdd/SKILL.md` · `tests/test_doc_staleness.py` · `tests/test_antigravity_hooks_transform.py` · `tests/test_check_d41_d42.py` · `tests/test_codex_hooks_transform.py`(뒤 셋은 오탐 가능)<br>새 파일 — `documents/Analysis/comment_sweep_2026-11_r6.md`(회차 결과 · 박제) · 이 폴더의 작업 문서 셋과 낱말 표 |
@@ -194,9 +194,12 @@ python scripts/sweep_candidates.py --root . --base a6b90df5 --words documents/Wo
 ## 11. 결과
 
 작업 단계까지 계획대로 했다 — 진짜 6건을 고쳤고 1건(세 자리)을 넘겼다. 고친 파일은 머리글 «변경 대상» 안이다(시험 견본 셋 · `check_docs` · `doc-sdd` 는 오탐이라 손대지 않았다).
-수치와 판정은 [6회차 분석](../../Analysis/comment_sweep_2026-11_r6.md)<!--r989022976960--> 이 갖는다. 들이기는 아직이다.
+수치와 판정은 [6회차 분석](../../Analysis/comment_sweep_2026-11_r6.md)<!--r989022976960--> 이, 계획과 달라진 것은 [walkthrough](walkthrough.md)<!--r300216389170--> 가 갖는다.
+들이기에서 `Q-432` 를 닫아 [758차](../../Project_Task/completed_751_780/entry_2026-11-18_comment_sweep_r6.md)<!--r661724210896--> 로 옮겼고, 다음 회차 `Q-468` · 넘긴 관찰 `Q-469` 를 등록했다.
 
 ## 변경이력
+
+- **2026-11-18 (4차)** — 11 절 결과에 들이기 · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-18 (3차)** — 11 절 결과 — 작업 단계 끝(Claude Opus 5.5).
 

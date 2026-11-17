@@ -168,9 +168,21 @@ def load_state(root: Path) -> dict:
     p = root / STATE
     if not p.exists():
         return {}
+    # 🔴 Windows 는 남이 바꿔치기하는 순간의 파일을 `PermissionError` 로 막는다 — 잠깐 다시 연다(Q-456).
+    #    깨진 내용 · 다른 꼴은 다시 해 보지 않는다 — 그것은 «읽기 실패» 그대로다.
+    for tries_left in range(STATE_RETRY_TRIES - 1, -1, -1):
+        try:
+            text = p.read_text(encoding="utf-8")
+            break
+        except PermissionError as e:
+            if not tries_left:
+                raise StateReadError(f"상태를 읽지 못했다 — {type(e).__name__}") from e
+            time.sleep(STATE_RETRY_GAP)
+        except (UnicodeDecodeError, OSError) as e:
+            raise StateReadError(f"상태를 읽지 못했다 — {type(e).__name__}") from e
     try:
-        got = json.loads(p.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, UnicodeDecodeError, OSError) as e:
+        got = json.loads(text)
+    except json.JSONDecodeError as e:
         raise StateReadError(f"상태를 읽지 못했다 — {type(e).__name__}") from e
     if not isinstance(got, dict):
         raise StateReadError("상태를 읽지 못했다 — 꼴이 다르다")
@@ -178,17 +190,34 @@ def load_state(root: Path) -> dict:
 
 
 def save_state(root: Path, state: dict) -> None:
-    """🔴 임시 파일에 다 쓴 뒤 «바꿔치기» 한다 (W18) — 반쯤 쓴 파일을 남이 읽지 않게."""
+    """🔴 임시 파일에 다 쓴 뒤 «바꿔치기» 한다 (W18) — 반쯤 쓴 파일을 남이 읽지 않게.
+
+    🔴 Windows 는 남이 상태 파일을 열고 있으면 바꿔치기를 `PermissionError` 로 막는다 —
+       잠깐 다시 해 보고, 끝내 안 되면 임시 파일을 지운 뒤 예외를 그대로 올린다(Q-456).
+    """
     target = root / STATE
     tmp = target.with_name(f"{target.name}.{os.getpid()}.tmp")
     tmp.write_bytes(
         (json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
         .encode("utf-8"))
-    os.replace(tmp, target)
+    for tries_left in range(STATE_RETRY_TRIES - 1, -1, -1):
+        try:
+            os.replace(tmp, target)
+            return
+        except PermissionError:
+            if not tries_left:
+                try:
+                    tmp.unlink()
+                except OSError:
+                    pass
+                raise
+            time.sleep(STATE_RETRY_GAP)
 
 
 STATE_LOCK_WAIT = 15        # 잠금을 기다리는 최대 초 — 넘으면 쓰기를 건너뛰고 남긴다
 STATE_LOCK_STALE = 120      # 이보다 오래된 잠금은 끊긴 회차가 남긴 것으로 본다
+STATE_RETRY_GAP = 0.02      # 잠금 · 바꿔치기 · 읽기를 다시 해 보는 간격(초)
+STATE_RETRY_TRIES = 25      # 바꿔치기 · 읽기를 해 보는 횟수 — 간격과 곱해 0.5초 남짓
 
 
 def _state_lock(root: Path) -> Path:
@@ -216,7 +245,9 @@ def update_state(root: Path, marks: list) -> str | None:
     while fd is None:
         try:
             fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        except FileExistsError:
+        except (FileExistsError, PermissionError):
+            # 🔴 `PermissionError` 도 «잡혀 있다» 다 — Windows 에서 남이 막 지운 잠금은 잠깐
+            #    «지우는 중» 으로 남아 같은 이름을 만들면 이것이 난다. 마감까지 기다린다(Q-456).
             try:
                 if time.time() - lock.stat().st_mtime > STATE_LOCK_STALE:
                     lock.unlink()
@@ -225,7 +256,7 @@ def update_state(root: Path, marks: list) -> str | None:
                 pass
             if time.time() > deadline:
                 return "상태 잠금을 잡지 못했다"
-            time.sleep(0.02)
+            time.sleep(STATE_RETRY_GAP)
         except OSError as e:
             return f"상태 잠금을 만들지 못했다 — {type(e).__name__}"
     try:
@@ -236,7 +267,11 @@ def update_state(root: Path, marks: list) -> str | None:
             return str(e)
         for rel, digest, flagged in marks:
             mark_seen(root, rel, state, digest, flagged)
-        save_state(root, state)
+        try:
+            save_state(root, state)
+        except OSError as e:
+            # 🔴 예외를 올리지 않는다 — «쓰기를 건너뛰고 그 사실을 남긴다»([DD-RM-17]<!--r286005509756--> · Q-456).
+            return f"상태를 바꿔치지 못했다 — {type(e).__name__}"
         return None
     finally:
         try:

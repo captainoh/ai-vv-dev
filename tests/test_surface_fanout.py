@@ -61,14 +61,104 @@ class TestStateRace(unittest.TestCase):
             racer = Path(d) / "racer.py"
             racer.write_text(RACER, encoding="utf-8")
             n = 200
-            procs = [subprocess.Popen([sys.executable, str(racer), str(SCRIPTS), str(root), role, str(n)])
+            procs = [subprocess.Popen([sys.executable, str(racer), str(SCRIPTS), str(root), role, str(n)],
+                                      stderr=subprocess.PIPE, text=True, encoding="utf-8")
                      for role in "ab"]
             for p in procs:
-                self.assertEqual(p.wait(timeout=240), 0)
+                # 🔴 실패하면 racer 의 까닭을 싣는다 — 종전에는 버려 «시험 탓인가 코드 탓인가» 를 못 갈랐다(Q-456).
+                err = p.communicate(timeout=240)[1]
+                self.assertEqual(p.returncode, 0, err)
             st = S.load_state(root)
             kept = sum(1 for k in st if k.startswith("race/"))
             self.assertEqual(kept, 2 * n, "보호 전에는 400행 중 7행만 남았다(2026-11-14)")
             self.assertEqual(list((root / "documents").glob("*.tmp")), [], "임시 파일을 남기지 않는다")
+
+
+class TestWindowsSharing(unittest.TestCase):
+    """🔴 Windows 의 파일 공유 규칙이 내는 `PermissionError` 를 견딘다 (Q-456).
+
+      잠금 — 남이 막 지운 잠금은 «지우는 중» 이라 만들면 `PermissionError` 다 → «잡혀 있다» 로 기다린다.
+      바꿔치기 — 남이 상태 파일을 열고 있으면 막힌다 → 다시 해 보고, 끝내 안 되면 까닭을 돌려준다(예외 아님).
+      읽기 — 바꿔치기 순간에 막힌다 → 다시 읽고, 끝내 안 되면 «읽기 실패».
+    """
+
+    def _root(self, d):
+        root = Path(d)
+        (root / "documents").mkdir()
+        return root
+
+    def _flaky(self, real, fails, pick=lambda *a: True):
+        """처음 `fails` 번은 `PermissionError` 를 내고 그 뒤로는 진짜를 부른다."""
+        left = {"n": fails}
+
+        def call(*a, **kw):
+            if pick(*a) and left["n"]:
+                left["n"] -= 1
+                raise PermissionError(13, "simulated sharing violation")
+            return real(*a, **kw)
+        return call
+
+    def _marks(self, i):
+        return [(f"documents/x{i}.md", "d0", None)]
+
+    def setUp(self):
+        p = mock.patch.object(S, "mark_seen",
+                              lambda root, rel, state, digest="", flagged=None: state.__setitem__(rel, {"digest": digest}))
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_lock_permission_error_waits(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self._root(d)
+            is_lock = lambda path, *a: str(path).endswith(".lock")
+            with mock.patch.object(S.os, "open", self._flaky(S.os.open, 3, is_lock)):
+                self.assertIsNone(S.update_state(root, self._marks(1)))
+            self.assertIn("documents/x1.md", S.load_state(root))
+
+    def test_lock_permission_error_stops_at_deadline(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self._root(d)
+            is_lock = lambda path, *a: str(path).endswith(".lock")
+            with mock.patch.object(S, "STATE_LOCK_WAIT", 0.1), \
+                 mock.patch.object(S.os, "open", self._flaky(S.os.open, 10 ** 6, is_lock)):
+                self.assertEqual(S.update_state(root, self._marks(1)), "상태 잠금을 잡지 못했다")
+            self.assertFalse((root / S.STATE).exists(), "마감이 지나면 쓰지 않는다")
+
+    def test_replace_permission_error_retries(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self._root(d)
+            with mock.patch.object(S.os, "replace", self._flaky(S.os.replace, 3)):
+                self.assertIsNone(S.update_state(root, self._marks(1)))
+            self.assertIn("documents/x1.md", S.load_state(root))
+            self.assertEqual(list((root / "documents").glob("*.tmp")), [])
+
+    def test_replace_permission_error_gives_reason(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self._root(d)
+            self.assertIsNone(S.update_state(root, self._marks(1)))
+            with mock.patch.object(S, "STATE_RETRY_TRIES", 3), \
+                 mock.patch.object(S.os, "replace", self._flaky(S.os.replace, 10 ** 6)):
+                why = S.update_state(root, self._marks(2))
+            self.assertEqual(why, "상태를 바꿔치지 못했다 — PermissionError", "예외를 올리지 않는다")
+            self.assertEqual(sorted(S.load_state(root)), ["documents/x1.md"], "앞 상태는 그대로다")
+            self.assertEqual(list((root / "documents").glob("*.tmp")), [], "임시 파일을 남기지 않는다")
+            self.assertIsNone(S.update_state(root, self._marks(3)), "잠금을 풀고 나갔다")
+
+    def test_read_permission_error_retries(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self._root(d)
+            self.assertIsNone(S.update_state(root, self._marks(1)))
+            with mock.patch.object(S.Path, "read_text", self._flaky(S.Path.read_text, 3)):
+                self.assertIn("documents/x1.md", S.load_state(root))
+
+    def test_read_permission_error_persistent_is_read_failure(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self._root(d)
+            self.assertIsNone(S.update_state(root, self._marks(1)))
+            with mock.patch.object(S, "STATE_RETRY_TRIES", 3), \
+                 mock.patch.object(S.Path, "read_text", self._flaky(S.Path.read_text, 10 ** 6)):
+                with self.assertRaises(S.StateReadError):
+                    S.load_state(root)
 
 
 class TestReadFailure(unittest.TestCase):

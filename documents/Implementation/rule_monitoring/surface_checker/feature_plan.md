@@ -50,6 +50,8 @@ source:
 
 ## 변경이력
 
+- **2026-11-17 (`Q-456`)** — [Phase 238](feature_task/phase_238.md)<!--r303968054092--> 을 열고 닫았다 — 상태 잠금 · 바꿔치기 · 읽기가 Windows 의 `PermissionError`(지우는 중인 잠금 · 열린 상태 파일)를 기다리거나 다시 해 보고, 끝내 안 되면 예외 대신 까닭을 남긴다 · 들쭉날쭉하던 경합 시험의 원인이었다. 경위: 조율형 `surface_state_lock_q456`.
+
 - **2026-11-16 (`Q-445`)** — [Phase 237](feature_task/phase_237.md)<!--r532335865296--> 을 열고 닫았다 — 표면 검토 hook 의 시간 상한을 `hooks.json` 에 1200초로 밝히고 hook 상수를 맞췄다(예산 800초) · 예산 건너뜀 줄이 «커밋 전에 직접 돌린다» 를 말한다. 경위: 조율형 `surface_budget_q445`.
 
 - **2026-11-15** — `implements` 에 [DD-RM-72]<!--r405974970011--> 를 이었다 — [Phase 231](feature_task/phase_231.md)<!--r907822755941--> 이 이행했는데 빠져 있어 `검사 D25` 에 남았다(`Q-440` · 짝 `hooks` · `answer_checker` 계획서도 같이)(Claude Opus 5.5).

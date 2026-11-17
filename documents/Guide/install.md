@@ -336,7 +336,7 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 
 ## 변경이력
 
-- **2026-11-17 (2차)** — §5 «쓴다» — diff 줄 번호 · 덩어리 머리 · «Obsidian 에서» / «VSCode 에서» 단추 둘(Claude Opus 5.5). 경위: [계획서](../Works/chain_review_line_numbers/work_plan.md).
+- **2026-11-17 (2차)** — §5 «쓴다» — diff 줄 번호 · 덩어리 머리 · «Obsidian 에서» / «VSCode 에서» 단추 둘(Claude Opus 5.5). 경위: [계획서](../Works/chain_review_line_numbers/work_plan.md)<!--r929405298523-->.
 
 - **2026-11-17** — §5 검토 화면(Obsidian 플러그인) 신설 · 다음 단계를 §6 으로(Claude Opus 5.5). 경위: [계획서](../Works/chain_review_app/work_plan.md)<!--r574612527439-->.
 

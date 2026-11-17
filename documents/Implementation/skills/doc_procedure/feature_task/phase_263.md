@@ -1,25 +1,25 @@
 ---
 type: phase
 updated: 2026-11-17
-status: draft
+status: closed
 tag: t164434812101
 ---
 
-## Phase 263 — 검토 화면 줄 번호 · 문서 열기 고르기 `Q-464` — diff 줄마다 옛 · 새 번호 · 덩어리 머리는 마크다운 제목 · Obsidian / VSCode 단추 둘 (2026-11-17)
+## Phase 263 ✅ — 검토 화면 줄 번호 · 문서 열기 고르기 `Q-464` — diff 줄마다 옛 · 새 번호 · 덩어리 머리는 마크다운 제목 · Obsidian / VSCode 단추 둘 (2026-11-17)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [262](phase_262.md)<!--r446055753977--> · 경위: [계획서](../../../../Works/chain_review_line_numbers/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [262](phase_262.md)<!--r446055753977--> · 경위: [계획서](../../../../Works/chain_review_line_numbers/work_plan.md)<!--r929405298523--> |
 | **대기열** | `Q-464` |
 | **설계** | [DD-SK-13]<!--r437301324414-->(설계 030 §5.5.12 · 5차 — 줄 번호 · 문서 열기) |
 | **변경 대상** | `obsidian/chain-review/src/engine/worddiff.ts` · `obsidian/chain-review/src/engine/collect.ts` · `obsidian/chain-review/src/engine/vault.ts`(새) · `documents/Guide/install.md`(§5) · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` |
-| **상태** | 열었다 — 멈춤 «검토 화면 줄 번호 코드» 에서 보고(미커밋) · 설계 층 `f20d3288` · 판 안 올림 · 보관함에 다시 놓기는 들인 뒤 사람 확인 |
+| **상태** | 닫았다(2026-11-17 · 완료 743차) — 설계 `f20d3288` · 코드 `6f797108` · 판 안 올림 · 보관함에 다시 놓기는 사람에게 따로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261117-5` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/chain_review_line_numbers/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/chain_review_line_numbers/work_task.md)<!--r710845076327--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -40,7 +40,7 @@ tag: t164434812101
 
 ### 2. 계획대로 되지 않은 것
 
-- 없다 — 허용 목록은 그대로다(제목 읽기는 `show` · 작업 트리 파일).
+- `Guide/install.md` §5 를 계획 밖으로 고쳤다 — hook `H3` 뒤 `doc-trace` 로 찾은 낡은 줄 · 조정자가 받았다. 허용 목록은 그대로다(제목 읽기는 `show` · 작업 트리 파일).
 
 ### 3. 시험
 
@@ -61,5 +61,7 @@ tag: t164434812101
 **판은 안 올린다(판정 2026-11-17 · `doc-edition` §A)** — 규격과 검사기를 고치지 않았다.
 
 ## 변경이력
+
+- **2026-11-17 (2차)** — 닫았다(들이기 단계 · 완료 743차).
 
 - **2026-11-17** — 열었다 — 멈춤 «검토 화면 줄 번호 코드»(대기열 `Q-464` · 번호는 장부 발급).

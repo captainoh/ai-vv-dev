@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-17
-status: draft
+status: closed
+tag: t929405298523
 ---
 
 # 검토 화면(Chain Review) diff 에 줄 번호 · «문서 열기» 를 Obsidian / VSCode 중 고르기 — 계획
@@ -23,7 +24,7 @@ status: draft
 | **승인** | 사슬 층은 조정자 AI 세션이 내용 검토 뒤 승인한다(맡긴 범위) — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌». 사람의 말 «diff 화면에서 라인수가 보이게 하고자 함.» · «(1) diff 화면에서 편집이 가능한지? (2) 문서열기를 누르면 vscode 창에서 열리는데, obsidian 이나 vscode 에서 열리는 것을 선택할 수 있게 했으면 함.»(2026-11-17) — (1) 편집은 조정자가 사람에게 답한다 · 이 계획에 넣지 않는다 |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `skills/doc_procedure` 에 Phase 하나 · 선례 [`chain_review_base_fix`](../chain_review_base_fix/work_plan.md)<!--r358231169745--> |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-17 · 1단계 «한 작업의 산물» → 1-b단계 · 병렬 묶음의 계획 단계는 `Works/<issue>/`) — 제자리다. 고치는 것은 계속 사는 Feature 라 Phase 는 `Implementation/` 쪽 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r710845076327--> · 결과는 [walkthrough](walkthrough.md)<!--r496360397372--> |
 | **작성** | 2026-11-17 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261117-5`) |
 
 ---
@@ -142,6 +143,8 @@ status: draft
 | 되돌리기 | 이 묶음의 커밋을 되돌린다 — 보관함에 놓인 판은 다시 놓는다 | — |
 
 ## 변경이력
+
+- **2026-11-17 (5차)** — 닫았다(들이기 단계) — 결과는 [walkthrough](walkthrough.md)<!--r496360397372-->. Claude Opus 5.5.
 
 - **2026-11-17 (4차)** — 작업 단계 시작 — 받은 번호 · 물음 넷 닫음. Claude Opus 5.5.
 

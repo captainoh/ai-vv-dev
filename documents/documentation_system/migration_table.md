@@ -359,6 +359,7 @@ tag: t300343585831
 | v8.301 | **이행 없음** — 새 검사가 없고, 두 문장(병렬 묶음 계획서의 자리 · 설계 «하위» 행의 Unit 폴더 링크) 모두 허용을 넓혀 규격 밖이 되는 문서가 없다. skill 이 바뀌었으니 Claude 창은 `/reload-plugins` 한 번 |
 | v8.302 | **이행 없음** — 새 경고 둘(`검사 D67` 이행 선언 «이행물» 빈칸 · `검사 D68` 설계 제목에만 있는 요구)이 따르는 일곱 루트(`cloudflare_proj` · `md_to_video` · `triangle_game` · `triangle_game/backend` · `triangle_game/hosting` · `firebase_proj` · `supabase2`)에서 0 건이다(2026-11-16 셈 · 새 검사 함수를 읽기만으로 돌렸다). 판을 밟은 뒤 `check_all` 에 둘 중 하나가 뜨면 그 행의 «이행물» 을 채우거나 그 요구를 `implements` · 이행 선언에 잇는다. skill 이 바뀌었으니 Claude 창은 `/reload-plugins` 한 번 |
 | v8.303 | 판을 밟은 뒤 `check_all` 의 늘어난 지적을 읽는다 — 판독기가 꼬리 붙은 절 번호(`§7.2-A`)를 한 토큰으로 읽어 `R2` · `R3` 가 없는 꼬리 절을 새로 짚고 `D22` · `D52` 문구가 바뀐다. `md_to_video`: `R2` 넷(`asset_design_system` 계획서 «레퍼런스 `§3-C`» 셋 · `subtitle_caption_style` 계획서 «`§7-E`» 하나) — 표지 · 링크를 밝히고 꼬리 제목의 이름표 닻으로 `§7.2-A<!--r번호-->` 꼴로 붙인다. `triangle_game`: 같은 12줄의 번호만 바뀐다 · 기준선의 `D52` 9줄은 꼬리 제목에 이름표 닻을 심고 붙인 뒤 걷는다. `cloudflare_proj` · 그 밖: 이행 없음(2026-11-17 전후 대조) |
+| v8.304 | 생성기가 규격 저장소를 찾는 «찾는 몇 줄» 이 있으면 고친다 — 작업공간을 «원래 작업 폴더(`git -C <저장소 루트> worktree list --porcelain` 의 첫 `worktree` 줄)의 부모 · git 이 답하지 못하면 저장소 루트의 부모» 로 구한다 · 내용으로 찾기 · 경로로 불러오기 · `sys.modules` 등록 · 없거나 둘 이상이면 종료 코드 2 는 그대로다([DD-DS-29]<!--r149924754519-->) · 떼어 낸 작업 폴더에서 돌아도 원래 작업 폴더의 작업공간에서 찾는 시험을 하나 둔다. `triangle_game`: `tools/spec_repo.py` 의 `find_spec_repo`. `md_to_video`: `scripts/update_metrics.py` 의 `load_gen_common`. 찾는 몇 줄이 없는 저장소는 이행 없음 |
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 type: changelog
-updated: 2026-11-16
+updated: 2026-11-17
 status: reviewed
 tag: t556267168023
 ---
@@ -16,6 +16,10 @@ tag: t556267168023
 | **절별 이력** | `grep '§3.10' CHANGELOG.md` — 항목이 절 번호나 설계 항목 ID 를 그대로 쓴다 |
 
 ---
+
+- **2026-11-17** — **[DD-DS-29]<!--r149924754519--> 작업공간은 원래 작업 폴더의 부모다**(`Q-460` · `§3.26` «project 생성기가 공용 함수에 닿는 법») — 따르는 저장소가 규격 저장소를 찾는 작업공간을 «project 루트의 부모» 에서 «원래 작업 폴더(`git worktree list` 첫 줄)의 부모 · 못 구하면 루트의 부모» 로 바꿨다.
+  떼어 낸 작업 폴더의 모음 폴더(`0.spec_worktrees`)에서 «규격 저장소가 둘 이상» 으로 멈추던 것을 막는다 — hook 기록 자리([DD-RM-72]<!--r405974970011-->) · 검사 `D6` 와 같은 규칙이다.
+  따르는 저장소의 «찾는 몇 줄»(`triangle_game` `tools/spec_repo.py` · `md_to_video` `scripts/update_metrics.py`)이 고쳐야 하므로 판으로 알린다 — 판은 들이기 단계에서 올린다. 경위: [ledger_worktree_ops_q458_q460](../../Works/ledger_worktree_ops_q458_q460/work_plan.md)<!--r423176909462-->.
 
 - **2026-11-16** — **진입 파일 머리글 «하위» 행을 걷었다**(`Q-448` · 꼴 고침) — 그 행은 Unit `documentation_system` 의 Feature 셋(`doc_rules` · `edition_migration` · `seed_tool`) 가운데 `doc_rules` 계획서 하나만 가리켰다. skill `doc-sdd` 머리글 표의 «하위» 행 규칙(체계 v8.300 · «Feature 가 여럿인데 Unit 진입 문서가 없으면 두지 않는다»)에 맞췄다 — 이 Unit 에는 Unit 진입 문서가 없다.
   아래로 가는 길은 «진입점» 행이 가리키는 `SDD_Top` 의 «짝 Unit» 칸과 Feature 계획서 셋의 «상위» 링크가 갖는다. 다른 행 · 본문 · 규범은 바꾸지 않았다. 경위: [계획서](../../Works/sdd040_down_row_q448/work_plan.md)<!--r778522664291-->.

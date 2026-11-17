@@ -249,6 +249,74 @@ class Landing(Base):
         self.assertIn("장부가 없다", L.skip_reason(bare.orig))
 
 
+class LandWhere(Base):
+    """`land` 는 들이는 가지가 꺼내진 작업 폴더에만 쓴다(DD-RM-79 · Q-459)."""
+
+    write_number = Landing.write_number    # Landing 의 시험은 이어받지 않는다 — 바탕만 같다
+
+    def setUp(self):
+        super().setUp()
+        self.wt = self.repo.worktree("w1")
+        run("--root", self.root(), "claim")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
+
+    def test_land_from_original_folder_refused_and_points_to_worktree(self):
+        alias = run("--root", self.root(), "reserve", "SR", "--branch", "w1")[1].strip()
+        rc, out = run("--root", self.root(), "land", "--branch", "w1")
+        self.assertEqual(rc, L.EXIT_REFUSE)
+        self.assertIn(str(self.wt), out)                       # 그 가지의 작업 폴더를 찍는다
+        self.assertFalse((self.repo.orig / L.LEDGER / "root" / f"{alias}.json").exists())   # 쓰지 않았다
+
+    def test_list_points_cleanup_at_close_branch(self):
+        alias = run("--root", self.root(), "reserve", "SR", "--branch", "w1")[1].strip()
+        self.write_number(alias, "100000000209")
+        run("--root", str(self.wt), "land")
+        git(self.wt, "add", "-A")
+        git(self.wt, "commit", "-qm", "Ledger")
+        git(self.repo.orig, "merge", "--ff-only", "w1")
+        self.assertIn("close-branch 가 지운다", run("--root", self.root(), "list")[1])
+
+
+class BaseBranch(Base):
+    """기준 가지는 원래 작업 폴더가 꺼낸 가지다 — `main` 을 박지 않는다(DD-RM-79 · Q-458)."""
+
+    def setUp(self):
+        super().setUp()
+        # triangle_game 꼴 — 기본 가지는 main2 이고 옛 main 이 뒤에 남아 있다
+        git(self.repo.orig, "branch", "-m", "main", "main2")
+        git(self.repo.orig, "branch", "main")
+        (self.repo.orig / "big.md").write_text("b\n", encoding="utf-8")
+        tag = self.repo.orig / "documents" / "Tag.md"
+        tag.write_text(tag.read_text(encoding="utf-8") + ROW.format(a="SR-3", n="100000000003"), encoding="utf-8")
+        git(self.repo.orig, "add", "-A")
+        git(self.repo.orig, "commit", "-qm", "main2 only")
+        self.wt = self.repo.worktree("w1")
+        run("--root", self.root(), "claim")
+
+    def test_base_is_original_folder_branch(self):
+        self.assertEqual(L.base_branch(self.wt), "main2")
+        self.assertEqual(L.base_branch(self.repo.orig), "main2")
+
+    def test_no_false_overlap_against_old_main(self):
+        self.assertEqual(L.branch_files(self.repo.orig, "w1"), set())   # 옛 main 과 견주면 big.md · Tag.md
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
+        rc, out = run("--root", str(self.wt), "check")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("SR-3", out)                             # main2 에 들어간 번호는 새 번호가 아니다
+        self.assertNotIn("계획 밖", out)
+
+    def test_detached_original_refuses_writes_and_check_skips(self):
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
+        git(self.repo.orig, "checkout", "-q", "--detach")
+        rc, out = run("--root", self.root(), "reserve", "Q", "--branch", "w1")
+        self.assertEqual(rc, L.EXIT_REFUSE)
+        self.assertIn("detached", out)
+        rc, out = run("--root", str(self.wt), "check")
+        self.assertEqual(rc, 0)
+        self.assertIn("건너뜀", out)
+        self.assertNotIn("통과", out)
+
+
 class Candidates(Base):
     def setUp(self):
         super().setUp()

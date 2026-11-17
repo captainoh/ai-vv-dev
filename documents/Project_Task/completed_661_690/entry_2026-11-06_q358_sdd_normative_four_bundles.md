@@ -35,7 +35,7 @@ tag: t841236715084
 |---|---|
 | `RM` · `Top` 9,358 줄 — 옛 칸 그대로 | [Q-381](entry_2026-11-11_q381_sdd_normative_rm_top.md)<!--r124790145513--> |
 | 호출처 없는 `keep_numbers` | [Q-382](entry_2026-11-07_small_cleanups_fuse_guard.md)<!--r289587181876--> |
-| module 사전으로 다시 재기 | [Q-383]<!--r213652404488--> |
+| module 사전으로 다시 재기 | [Q-383](../completed_721_750/entry_2026-11-17_q383_module_dict_remeasure.md)<!--r213652404488--> |
 | 되먹임 재료 | [Q-374](entry_2026-11-07_q374_sdd_pilot_feedback_round4.md)<!--r774512895880--> — 트리거가 찼다 |
 | 조정자 세션의 저장소 진입 | [Q-355](entry_2026-11-07_q355_coordinator_seen_lines.md)<!--r884046031192--> — 사람이 «이 항목 뒤» 로 정했다 |
 | «미정» 표지 셋 | `metrics.md` 목록 |

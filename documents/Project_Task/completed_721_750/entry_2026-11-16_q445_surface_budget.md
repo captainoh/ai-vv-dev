@@ -12,7 +12,7 @@ tag: t272052081231
 |------|------|
 | **구간** | [721~750차](../completed_721_750.md)<!--r543676638923--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | `Q-445` — 이 파일이 그 닻을 이었다 |
-| **새 칸** | [Q-454]<!--r536796846123--> 배포 변환기가 hook 줄 `timeout` 을 옮기지 않는다(Codex 버림 · Antigravity 60 고정) · [Q-455](entry_2026-11-17_q455_stop_report_after_surface.md)<!--r999974714924--> 작업자 보고는 턴 끝 표면 검토 뒤 |
+| **새 칸** | [Q-454](entry_2026-11-17_q454_hook_timeout_port.md)<!--r536796846123--> 배포 변환기가 hook 줄 `timeout` 을 옮기지 않는다(Codex 버림 · Antigravity 60 고정) · [Q-455](entry_2026-11-17_q455_stop_report_after_surface.md)<!--r999974714924--> 작업자 보고는 턴 끝 표면 검토 뒤 |
 | **경위** | [계획서](../../Works/surface_budget_q445/work_plan.md)<!--r805788696882--> · [진척](../../Works/surface_budget_q445/work_task.md)<!--r109110775961--> · [결과 보고](../../Works/surface_budget_q445/walkthrough.md)<!--r538644127304--> · Phase [surface_checker 237](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_237.md)<!--r532335865296--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 

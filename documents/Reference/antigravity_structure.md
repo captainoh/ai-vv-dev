@@ -193,7 +193,7 @@ tag: t314771297109
 
 ## 변경이력
 
-- **2026-11-17** — «(8) Hooks» 표에 «시간 상한» 행 — 공식 hook 문서로 칸 · 단위 · 기본값 · 상한을 읽었다(Claude Opus 5.5). 경위: [rule_monitoring/hooks Phase 169](../Implementation/rule_monitoring/hooks/feature_task/phase_169.md).
+- **2026-11-17** — «(8) Hooks» 표에 «시간 상한» 행 — 공식 hook 문서로 칸 · 단위 · 기본값 · 상한을 읽었다(Claude Opus 5.5). 경위: [rule_monitoring/hooks Phase 169](../Implementation/rule_monitoring/hooks/feature_task/phase_169.md)<!--r385540793385-->.
 
 - **2026-10-27** — 본문의 개인 경로를 자리표(`<user>` · `<workspace>`)로 바꿨다 — 공개본 정리와 같은 꼴이라 공개본에서 내용이 그대로다(사용자 결정 «살아 있는 문서만»). 경위: [public_export Phase 3](../Implementation/deploy/public_export/feature_task/phase_03.md)<!--r779866275977-->
 

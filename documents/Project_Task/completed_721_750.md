@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 736 | 2026-11-17 | [hook 변환기가 원본의 시간 상한(`timeout`)을 Codex · Antigravity 선언으로 옮겨, 표면 검토 hook 의 1200초가 두 harness 에 닿는다(`Q-454`) · 판 그대로](completed_721_750/entry_2026-11-17_q454_hook_timeout_port.md) | — |
 | 735 | 2026-11-17 | [표면 검토 상태의 잠금 · 바꿔치기 · 읽기가 Windows 의 `PermissionError` 를 견뎌, 들쭉날쭉하던 경합 시험이 멎었다(`Q-456`) · 판 그대로](completed_721_750/entry_2026-11-17_q456_surface_state_lock.md) | — |
 | 734 | 2026-11-17 | [명령줄 문서 검사의 저장소 전체 검사를 조각 둘로 흩고, 꼬리 붙은 절 번호(`§7.2-A`)를 한 토큰으로 읽는다(`Q-438` · `Q-346`) · `v8.303`](completed_721_750/entry_2026-11-17_q438_q346_check_split_tail_refs.md) | — |
 | 733 | 2026-11-17 | [작업자 AI 세션의 사슬 문서 멈춤 보고가 그 층의 직접 표면 검토를 끝낸 «뒤» 에 가고 `[표면]` 줄을 담는다(`Q-455`) · 판 그대로](completed_721_750/entry_2026-11-17_q455_stop_report_after_surface.md)<!--r999974714924--> | — |

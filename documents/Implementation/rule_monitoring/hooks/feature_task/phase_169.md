@@ -1,7 +1,8 @@
 ---
 type: phase
 updated: 2026-11-17
-status: draft
+status: closed
+tag: t385540793385
 ---
 
 ## Phase 169 — hook 변환기가 원본의 시간 상한을 옮긴다 (2026-11-17)
@@ -9,17 +10,17 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [168](phase_168.md)<!--r622058660467--> · 경위: 조율형 [`hook_timeout_port_q454` 계획서](../../../../Works/hook_timeout_port_q454/work_plan.md) · 앞 이력: 두 변환기를 세운 [Phase 88](phase_88.md)<!--r639090863733--> · [Phase 89](phase_89.md)<!--r387912528136--> |
+| **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [168](phase_168.md)<!--r622058660467--> · 경위: 조율형 [`hook_timeout_port_q454` 계획서](../../../../Works/hook_timeout_port_q454/work_plan.md)<!--r346025970491--> · 앞 이력: 두 변환기를 세운 [Phase 88](phase_88.md)<!--r639090863733--> · [Phase 89](phase_89.md)<!--r387912528136--> |
 | **자리** | 이 Feature — `deploy/adapters` 계획서 «무엇을 맡지 «않나»» 가 hook 방언 변환기를 이쪽 몫으로 정한다(조정 쪽 결정 2026-11-17 · 장부 `Phase-rule_monitoring.hooks-169`) |
 | **대기열** | `Q-454` |
 | **이행** | 감시 설계 [DD-RM-44]<!--r836101048345--> ([SDD_RM §18.5.2]<!--r109758860175-->) — 변환기는 원본 hook 줄의 `timeout` 을 그 harness 의 같은 칸으로 그 값 그대로 옮긴다 · 원본에 없는 줄은 Codex 에서 칸을 만들지 않고 Antigravity 에서 60초 |
 | **변경 대상** | `adapters/claude_hooks_to_codex/handler.ps1` · `adapters/claude_hooks_to_codex/README.md` · `adapters/claude_hooks_to_antigravity/handler.ps1` · `tests/test_codex_hooks_transform.py`(새 파일) · `tests/test_antigravity_hooks_transform.py` · `documents/Reference/codex_structure.md` · `documents/Reference/antigravity_structure.md` |
-| **상태** | 코드 층 승인(조정자 AI 세션 · 위임 · 2026-11-17) — 들이기 단계에서 닫는다 |
+| **상태** | 닫힘 — 들였다(완료 736차 · 2026-11-17) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261117-4` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/hook_timeout_port_q454/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/hook_timeout_port_q454/work_task.md)<!--r989838333018--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

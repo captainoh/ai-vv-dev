@@ -15,13 +15,14 @@ status: draft
 | **고칠 안만 — 이 묶음이 고치지 않는다** | `scripts/check_all.py` 의 `TEST_DIRS` 가 `skills/` 에서 `.md` 만 받는 빈틈(skill 안 `.py` 만 고치면 13단계가 안 돈다) — 이 묶음은 `obsidian/` 한 줄만 더한다 · 빈틈은 들이기 때 새 대기열 칸(조정자 결정 2026-11-17) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(새 항목 둘 — 이 묶음 · `TEST_DIRS` 빈틈 — 등록과 이 묶음 닫기) · 완료 이력 새 항목과 그 색인 · Phase 색인(`feature_task.md` · 생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 사슬 집계(`gen_traceability.py` 생성 부분) · `documents/.doc_provenance.json` · 신선도 기준선 · 경고 기준선(늘면) · `install/sync_all.ps1` 배포(skill 을 고친다) · 장부 커밋본(`land`) |
 | **제공 · 필요** | 제공 — Obsidian 플러그인 `chain-review`(이름은 물음 3) · 명령 `install/deploy_obsidian_plugin.ps1` · 설정 열쇠 `obsidian.vaults`(`local.config.yaml`) · 낱말 «검토 화면»(이 계획서 용어표에만) · 필요 — `scripts/check_docs.py` 의 `CHAIN_TYPES` 값(TypeScript 에 같은 값을 두고 시험이 둘을 맞댄다 — 아래 3.5) · Node 22.18 이상(`node --test` 의 TypeScript 바로 돌리기) · npm 꾸러미 셋(`esbuild` · `typescript` · `obsidian` — 물음 2) |
+| **받은 번호** | 장부(2026-11-17 · 조정자 AI 세션 발급) — `Q-461`(이 일) · `Q-462`(`TEST_DIRS` 빈틈) · `SR-217` · `DD-SK-13` · Phase `skills/doc_procedure` 261 |
 | **필요한 번호** | 대기열 2(이 항목 · `TEST_DIRS` 빈틈) · 요구 1(`SR`) · 설계 항목 1(`DD-SK` — `DD-SK-12` 다음) · Phase 1(Feature `skills/doc_procedure`) · 시나리오 0(`OC-0041` 을 고친다) · 시험 항목 0(`IT`) · 완료 차수 1 은 들이기 단계 — 번호는 작업 단계를 열 때 조정자 AI 세션이 장부로 준다 |
 | **사슬 항목** | 고침 — [OC-0041]<!--r300445387112-->(흐름 7 · 어긋날 때) · 새 요구 하나 · 새 설계 항목 하나 — 기존 요구 [SR-172]<!--r127790167256--> 는 넓히지 않는다(아래 3.2 절) |
 | **사슬 층 · 멈출 자리** | 멈춤 «검토 앱 운용 · 요구»(`OCD` · `SyRS` · `Traceability` §4.1) → 멈춤 «검토 앱 설계»(`SDD` · `Traceability` §4.2) → 멈춤 «검토 앱 코드»(플러그인 · 배포 스크립트 · 시험 · skill 한 줄 · 안내서 · Phase) → 들이기 전 보고 |
 | **판 올림 예측** | 안 올림 — 규격(`documents/documentation_system/`)과 검사기(`check_docs` · hook)를 고치지 않는다 · `check_all` 의 시험 고르기에 한 줄 · skill 에 한 줄 · 새 도구를 더할 뿐 따르는 저장소에서 새로 우는 검사 · 규격 밖이 되는 표기가 없다(아래 7 절) |
 | **검사 무게** | 보통 — 이 저장소에 처음 드는 TypeScript 와 그 시험(`check_all` 13단계 — `tests/` · `scripts/` 를 고쳐 돈다) · 표면 검토는 사슬 문서 다섯(`OCD` · `SyRS` 조각 둘 · 설계 030 · `Traceability.md`) |
 | **승인** | 사슬 층은 조정자 AI 세션이 내용 검토 뒤 승인한다(맡긴 범위) — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · 사슬 문서 승인 포함 여부에 «포함 · Q-441은 사람» — 2026-11-17 «위임 다시 줌». 이 묶음을 연 말 «올리고 묶음으로»(2026-11-17 · 물음 «검토 앱을 aas 대기열에 올리고 이번 무리에서 묶음으로 열까요?» 의 답). 형태 «Obsidian 플러그인»(2026-11-17 · 물음 «검토 앱(묶음 마)을 어떤 형태로 만들까요?» 의 답). 커밋 «조정자가 승인한 것은 git 의 commit 및 push 작업을 너가 직접 수행하도록 한다.»(2026-11-15) |
-| **결정** | 조정 쪽 결정 · 사람 위임 — 물음 5 (가) `Traceability.md` 를 거르기에 넣는다 · `TEST_DIRS` 빈틈은 들이기 때 새 대기열 칸(2026-11-17) · 형태가 Obsidian 플러그인으로 바뀌어 옛 물음 1 ~ 3(포트 · 창 · 서버 수명)은 걷었다(조정자 지시 2026-11-17) · 이 판의 물음은 아래 8 절 |
+| **결정** | 조정 쪽 결정 · 사람 위임 — 물음 5 (가) `Traceability.md` 를 거르기에 넣는다 · `TEST_DIRS` 빈틈은 들이기 때 새 대기열 칸(2026-11-17) · 형태가 Obsidian 플러그인으로 바뀌어 옛 물음 1 ~ 3(포트 · 창 · 서버 수명)은 걷었다(조정자 지시 2026-11-17) · 이 판의 물음 다섯은 사람이 정했다 — «(1) 플러그인 물음 다서가지에 모두 다 권고안으로 결정.»(2026-11-17) · 조정 쪽 풀이: 다섯 다 (가) — 아래 8 절 |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `skills/doc_procedure` 에 Phase 하나 · 선례 [`delegated_approval_q444`](../delegated_approval_q444/work_plan.md)<!--r222199335838--> 와 같은 꼴 |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-17 · 1단계 «한 작업의 산물» → 1-b단계 · 검증 문서 아님 · 성격 섞임 없음) — 제자리다. 사슬을 여는 신규 기능이라 «계속 산다» 쪽(Feature Phase)이고, 병렬 묶음의 계획 단계는 `Works/<issue>/` 에 둔다 — 자리가 둘이라 조율형 · 코드 자리는 아래 3.4 |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
@@ -234,6 +235,8 @@ skill `doc-coordinate` 에 한 줄 · 새 플러그인 · 새 배포 스크립�
 옛 물음 5(`Traceability.md`)는 조정자가 정했다.
 아래 다섯을 묻는다 — 권고가 첫째다.
 
+**닫힘(2026-11-17)** — 사람의 원문 «(1) 플러그인 물음 다서가지에 모두 다 권고안으로 결정.» · 조정 쪽 풀이: 다섯 다 (가) — 보관함은 작업공간 루트 · TypeScript + `esbuild`, `main.js` 는 git 밖 · npm 으로 `esbuild` · `typescript` · `obsidian` 을 받는 것까지 허락 · id `aas-chain-review` · «Chain Review» · 안내는 `Guide/install.md` 새 절 + [doc-coordinate §6]<!--r261081563959--> 한 줄 · 보관함 밖 파일은 운영체제의 기본 앱으로 연다.
+
 | # | 물음 | 권고 | 다른 안 |
 |:-:|---|---|---|
 | 1 | **놓을 보관함** | (가) 작업공간 루트 보관함 하나 — 저장소 넷이 그 안에 있어 저장소 목록을 저절로 채운다 | (나) `Dev_Wiki/wiki/` 보관함 하나 · (다) 둘 다 — 설정 `obsidian.vaults` 에 둘을 적는다 |
@@ -254,6 +257,8 @@ skill `doc-coordinate` 에 한 줄 · 새 플러그인 · 새 배포 스크립�
 | 되돌리기 | `obsidian/` 폴더 · 배포 스크립트 · 시험 고리를 지우고 `TEST_DIRS` 한 줄을 뺀다 · 보관함에 놓인 플러그인은 사람이 Obsidian 에서 지운다 · 사슬 문서는 각 멈춤의 커밋을 되돌린다 | — |
 
 ## 변경이력
+
+- **2026-11-17 (3차)** — 작업 단계 시작 — 물음 다섯을 닫고(사람 «(1) 플러그인 물음 다서가지에 모두 다 권고안으로 결정.») 장부 번호를 머리글에 적었다. Claude Opus 5.5.
 
 - **2026-11-17 (2차)** — 형태를 Obsidian 플러그인으로 다시 썼다(사람 «Obsidian 플러그인») — 코드 자리를 `obsidian/chain-review/` 로 뒤집음 · 엔진과 화면을 떼고 `node --test` 로 시험 · `check_all` `TEST_DIRS` 한 줄 · 배포 스크립트를 따로 · 서버 보안 규범을 프로세스 · 경로 · 잠금 규범으로 · 물음을 다섯으로 다시 모음 · 요구에 Obsidian 을 박지 않는다는 판정. Claude Opus 5.5.
 

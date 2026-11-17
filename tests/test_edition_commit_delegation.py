@@ -32,8 +32,18 @@ def _read(*parts: str) -> str:
     return REPO.joinpath(*parts).read_text(encoding="utf-8")
 
 
+def _read_ocd() -> str:
+    """`OCD` 를 이루는 문서들 — 진입 파일 + 나뉘었으면 짝 폴더의 조각([DD-RM-87]<!--r448901216770-->).
+
+    🔴 진입 파일 하나만 읽으면 시나리오가 조각으로 간 뒤 이 시험이 문장을 못 찾는다.
+    """
+    import check_docs as C  # noqa: PLC0415 — `helpers` 가 경로를 넣은 뒤에 부른다
+    docs = REPO / "documents"
+    return "\n".join("\n".join(d.lines) for d in C.ocd_docs(REPO, docs))
+
+
 SKILL = _read("skills", "doc-edition", "SKILL.md")
-OCD = _read("documents", "OCD", "000_OCD_ai_agent_skills.md")
+OCD = _read_ocd()
 COMMON = _read("directives", "common.md")
 CODEX = _read("directives", "codex.partial.md")
 TEMPLATE = _read("profiles", "workspace", "CLAUDE.template.md")

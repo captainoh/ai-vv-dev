@@ -74,7 +74,7 @@ def collect(root: Path, docs: Path) -> dict:
     # 🔴 `MRS` 를 받는 아래는 «운용» 이다 — 4.0 선언이 갖는다([체계 §4.4.2]<!--r399211200371--> · Q-310).
     #    종전에는 `SyRS` 표에서 찾아, `OCD` 가 사이에 든 뒤의 사슬을 못 읽었다.
     #    «운용이 없다» 고 적은 행(아래가 빈 것)은 받은 것이 아니다 — 끊김으로 남긴다.
-    ocd = C.entry_dirs(root, docs).get(docs / "OCD")
+    ocd = C.ocd_entry(root, docs)            # 나눈 OCD 도 찾는다([DD-RM-87]<!--r448901216770-->)
     if "MRS" in items and ocd is not None:
         taken["MRS"] = {m for m, ocs in C.decl_mapping(ocd, root, docs.name).items() if ocs}
     elif "MRS" in items and syrs is not None:

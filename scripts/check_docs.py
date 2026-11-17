@@ -3025,33 +3025,34 @@ def _syrs_head(line: str) -> tuple[str, bool] | None:
     return (m.group(2), bool(m.group(1))) if m else None
 
 
-# ── SyRS 는 «진입 파일 + 조각» 이다 ([DD-RM-58]<!--r631566135488--> · 2026-10-22) ─────────
-#   🔴 요구를 읽는 자리가 저마다 진입점을 찾지 않는다 — 한 자리가 빠지면 그 검사만 조용히 꺼진다.
-def syrs_entry(root: Path, docs_dir: Path) -> Doc | None:
-    """SyRS 진입 파일 — `SyRS/` 의 `file` 진입점, 없으면 그 폴더에서 `directory` 를 선언한 `syrs`.
+# ── 사슬 층은 «진입 파일 + 조각» 이다 ([DD-RM-58]<!--r631566135488--> · [DD-RM-87]<!--r448901216770-->) ──
+#   🔴 층을 읽는 자리가 저마다 진입점을 찾지 않는다 — 한 자리가 빠지면 그 검사만 조용히 꺼진다.
+#   🔴 층마다 베끼지 않는다 — 도우미는 층 이름과 `type` 을 받는 한 짝이다(2026-11-17 · `OCD` 를 나눌 때 일반화).
+def layer_entry(root: Path, docs_dir: Path, layer: str, kind: str) -> Doc | None:
+    """사슬 층의 진입 파일 — `<layer>/` 의 `file` 진입점, 없으면 그 폴더에서 `directory` 를 선언한 `kind`.
 
     🔴 층 폴더의 진입점만 보지 않는다 — 나누면 진입 파일이 `directory` 를 선언해
-       `SyRS/` 의 `file` 진입점이 없어진다. 그러면 요구를 읽는 검사가 «오류 없이» 빈다.
+       `<layer>/` 의 `file` 진입점이 없어진다. 그러면 그 층을 읽는 검사가 «오류 없이» 빈다.
     """
-    layer = docs_dir / "SyRS"
+    folder = docs_dir / layer
     ents = entry_dirs(root, docs_dir)
-    if layer in ents:
-        return ents[layer]
+    if folder in ents:
+        return ents[folder]
     for d in sorted(ents):
         doc = ents[d]
-        if (d.parent == layer and (root / doc.rel).parent == layer
-                and (doc.frontmatter.get("type") or "").strip() == "syrs"):
+        if (d.parent == folder and (root / doc.rel).parent == folder
+                and (doc.frontmatter.get("type") or "").strip() == kind):
             return doc
     return None
 
 
-def syrs_docs(root: Path, docs_dir: Path) -> list:
-    """그 SyRS 를 이루는 문서 — 진입 파일 + `directory` 면 짝 폴더의 `type: syrs` 조각(이름순).
+def layer_docs(root: Path, docs_dir: Path, layer: str, kind: str) -> list:
+    """그 층을 이루는 문서 — 진입 파일 + `directory` 면 짝 폴더의 `type: <kind>` 조각(이름순).
 
-    🔴 이어 붙이지 않고 «문서마다» 돌려준다 — 진입 파일에 `§4` 이하가 남아,
-       이어 붙이면 «`§4` 에서 멈춘다» 는 경계가 뒤의 조각을 통째로 가린다.
+    🔴 이어 붙이지 않고 «문서마다» 돌려준다 — 진입 파일에 남는 끝 절(`SyRS` 의 `§4` 이하 ·
+       변경이력 제목)이 이어 붙이면 뒤의 조각을 통째로 가린다.
     """
-    entry = syrs_entry(root, docs_dir)
+    entry = layer_entry(root, docs_dir, layer, kind)
     if entry is None:
         return []
     out = [entry]
@@ -3065,9 +3066,29 @@ def syrs_docs(root: Path, docs_dir: Path) -> list:
             doc = load(g, root)
         except Exception:
             continue
-        if (doc.frontmatter.get("type") or "").strip() == "syrs":
+        if (doc.frontmatter.get("type") or "").strip() == kind:
             out.append(doc)
     return out
+
+
+def syrs_entry(root: Path, docs_dir: Path) -> Doc | None:
+    """SyRS 진입 파일 ([DD-RM-58]<!--r631566135488-->)."""
+    return layer_entry(root, docs_dir, "SyRS", "syrs")
+
+
+def syrs_docs(root: Path, docs_dir: Path) -> list:
+    """그 SyRS 를 이루는 문서 ([DD-RM-58]<!--r631566135488-->)."""
+    return layer_docs(root, docs_dir, "SyRS", "syrs")
+
+
+def ocd_entry(root: Path, docs_dir: Path) -> Doc | None:
+    """OCD 진입 파일 ([DD-RM-87]<!--r448901216770-->)."""
+    return layer_entry(root, docs_dir, "OCD", "ocd")
+
+
+def ocd_docs(root: Path, docs_dir: Path) -> list:
+    """그 OCD 를 이루는 문서 ([DD-RM-87]<!--r448901216770-->)."""
+    return layer_docs(root, docs_dir, "OCD", "ocd")
 
 
 def _boundary_reqs(root: Path, docs_dir: Path) -> set:
@@ -3666,16 +3687,15 @@ def _scenarios(root: Path, docs_dir: Path) -> list:
     """
     # 🔴 파일 «이름» 을 박지 않는다 (2026-09-06) — 진입점은 선언이 정한다.
     #    2026-09-06 에 `SyRS` 만 고치고 이 세 줄 위를 안 봤다.
-    doc = entry_dirs(root, docs_dir).get(docs_dir / "OCD")
-    if doc is None:
-        return []
+    # 🔴 진입 파일 «하나» 만 읽지 않는다 — 나뉜 `OCD` 는 정의가 조각에 있다([DD-RM-87]<!--r448901216770-->).
     out = []
-    for i, line in enumerate(doc.lines):
-        if doc.in_fence[i] or "~~" in line:
-            continue
-        m = SCENARIO_HEAD.match(line)
-        if m:
-            out.append(m.group(1))
+    for doc in ocd_docs(root, docs_dir):
+        for i, line in enumerate(doc.lines):
+            if doc.in_fence[i] or "~~" in line:
+                continue
+            m = SCENARIO_HEAD.match(line)
+            if m:
+                out.append(m.group(1))
     return out
 
 
@@ -3720,7 +3740,7 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
         if taken:                                # 이행표가 없으면 `D10` 의 몫이다
             orphan = [x for x in dict.fromkeys(scen) if x not in taken]
             if orphan:
-                ocd = entry_dirs(root, docs_dir).get(docs_dir / "OCD")
+                ocd = ocd_entry(root, docs_dir)          # 지적은 진입 파일에 찍는다([DD-RM-87]<!--r448901216770-->)
                 out.append(Finding("D25", ocd.rel if ocd else "documents/OCD", 1,
                                    f"어느 요구도 받지 않는 시나리오 {len(orphan)}건: "
                                    f"{' · '.join(orphan)}",

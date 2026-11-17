@@ -12,7 +12,7 @@ tag: t954767342436
 |------|------|
 | **구간** | [691~720차](../completed_691_720.md)<!--r262125054962--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | `Q-433`(이 파일의 닻) |
-| **고쳐 쓴 칸** | [Q-376]<!--r866980144891--> — 열어 둔다 |
+| **고쳐 쓴 칸** | [Q-376](../completed_751_780/entry_2026-11-17_q376_workspace_principles_load_margin.md)<!--r866980144891--> — 열어 둔다 |
 | **경위** | [W17 계획서](../../Works/coordination_ops_w17/work_plan.md)<!--r447471055732--> · [진척](../../Works/coordination_ops_w17/work_task.md)<!--r944353089803--> · [결과 보고](../../Works/coordination_ops_w17/walkthrough.md)<!--r875204187065--> · [doc_procedure Phase 252](../../Implementation/skills/doc_procedure/feature_task/phase_252.md)<!--r866860916043--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 

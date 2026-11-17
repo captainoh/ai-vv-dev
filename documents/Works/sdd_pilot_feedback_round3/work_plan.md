@@ -149,7 +149,7 @@ tag: t581857844157
 |---|---|---|
 | [Q-355](../../Project_Task/completed_661_690/entry_2026-11-07_q355_coordinator_seen_lines.md)<!--r884046031192--> 셸 `cd` | 이번 마감 보고 셋은 금지선을 지켰다고 적었다(보고 기준) | 그대로 — 여는 때도 그대로([Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> 과 함께) |
 | [Q-358](../../Project_Task/completed_661_690/entry_2026-11-06_q358_sdd_normative_four_bundles.md)<!--r841236715084--> 이 저장소 개편 | 이 판을 따른 뒤 맨 마지막 | 첫 커밋이 칸을 맞췄다 · 마감 때 판 번호를 적는다 |
-| [Q-360]<!--r637357916445--> 유지 점검 목록 | 없다 — 세 저장소에서 낱말로 찾아 `triangle_game` 시범의 그 행뿐이었다 | 그대로 |
+| [Q-360](../../Project_Task/completed_751_780/entry_2026-11-17_q360_maintenance_list_home_closed.md)<!--r637357916445--> 유지 점검 목록 | 없다 — 세 저장소에서 낱말로 찾아 `triangle_game` 시범의 그 행뿐이었다 | 그대로 |
 | [Q-362](../../Project_Task/completed_661_690/entry_2026-11-08_q362_code_map_checks.md)<!--r519925497007--> 지도 검사 후보 | 없다 | 그대로 — 결정 9 |
 | [Q-364](../../Project_Task/completed_661_690/entry_2026-11-07_q364_edition_filter.md)<!--r213559941443--> 판 거름 장치 | 새 `check_all` 단계 · 생성물 꼴 변경이 없다 | **안 찬다** — 결정 9 |
 | [Q-367]<!--r443653904916--> `C1` 오탐 | `T12` 의 Ad 세 줄은 그 등록 사건이다 · `C1` 의 다른 지적(`SDD_Match` L108 ~ L110)은 진짜다 | **안 찬다** — 결정 5 가 물음을 안 바꾼다 |

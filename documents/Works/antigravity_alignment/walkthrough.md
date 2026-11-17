@@ -37,7 +37,7 @@ tag: t598075761715
 |---|---|
 | 실세션 실측 넷(payload 의 `cwd` · 기록 · 적재 상한 · 떼어 낸 폴더의 지침) | [Q-413](../../Project_Task/completed_691_720/entry_2026-11-13_q413_q414_worktree_measurements.md)<!--r609851980719--> |
 | 떼어 낸 작업 폴더에 작업공간 지침이 안 실린다 | [Q-412](../../Project_Task/completed_691_720/entry_2026-11-13_q412_worktree_principles.md)<!--r202159255709--> |
-| 적재 상한 여유 | [Q-376]<!--r866980144891--> — 오늘 값만 더했다 |
+| 적재 상한 여유 | [Q-376](../../Project_Task/completed_751_780/entry_2026-11-17_q376_workspace_principles_load_margin.md)<!--r866980144891--> — 오늘 값만 더했다 |
 | `SDD` · 구현 · 마감 커밋의 push · `sync_all` | 사람 |
 
 ## 변경이력

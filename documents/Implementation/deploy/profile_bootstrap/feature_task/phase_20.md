@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-17
-status: draft
+status: closed
 tag: t132429299205
 ---
 
@@ -14,7 +14,7 @@ tag: t132429299205
 | **대기열** | `Q-376` |
 | **이행** | 설계 [DD-TM-06]<!--r216361529123--> 곁 «Antigravity 쪽 크기» — 요구 [SR-219]<!--r893163211999--> · 시험 [IT-44]<!--r338620369128--> |
 | **변경 대상** | `install/bootstrap_profile.ps1` · `tests/test_integration.py` · `tests/test_repo_agents.py` · `profiles/workspace/CLAUDE.template.md`(머리말만) · `profiles/workspace/CHANGELOG.md` |
-| **상태** | 멈춤 «Q-376 코드» 조정자 승인(위임) — 들이기 대기 |
+| **상태** | 닫았다(2026-11-17) — 완료 755차 · 판 그대로 · 배포는 들인 뒤(사람 결정 «들인 뒤 AI 가 돌림») |
 | **작성자** | Claude (Opus 5.5) · `aas-worker-20261117-12`(작업 단계 — Q-376) |
 
 ### 조정 기록

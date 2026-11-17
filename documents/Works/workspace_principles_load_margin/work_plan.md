@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-17
-status: draft
+status: closed
 tag: t590999144281
 ---
 
@@ -10,7 +10,7 @@ tag: t590999144281
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-376]<!--r866980144891--> — 이 묶음이 닫을지 열어 둘지는 물음 1 의 답이 정한다 |
+| **대기열** | [Q-376](../../Project_Task/completed_751_780/entry_2026-11-17_q376_workspace_principles_load_margin.md)<!--r866980144891--> — 이 묶음이 닫을지 열어 둘지는 물음 1 의 답이 정한다 |
 | **이 가지** | `aas-worker-20261117-12` — 바탕 `24bda1f8`(= `origin/main` · 조정자 AI 세션 확인 2026-11-17) |
 | **이 걸음** | 계획 단계 — 이 계획서를 커밋하고 보고한다 · push 없음 |
 | **변경 대상** | 작업 단계에서 고칠 파일 — 권고(물음 1 (라))대로일 때다. 안마다의 목록은 5 절<br>`install/bootstrap_profile.ps1`(주입 뒤 크기 경고 · `-Validate` 실패) · `tests/test_repo_agents.py` 또는 새 단위 시험(적용기 경고) · `tests/test_integration.py`(작업공간 `GEMINI.md` 의 상한 시험) · `profiles/workspace/CLAUDE.template.md`(머리말만 · 물음 2) · `documents/SyRS/000_SyRS_ai_agent_skills/010_deploy.md`(요구 신설) · `documents/SDD/010_SDD_deploy/130_applicator.md`(크기 행) · `documents/SDD/010_SDD_deploy/030_deployer.md`(«두지 않는 자리» 의 낡은 수) · 시험 계획(`Integration_Test/`의 작업공간 지침 시험 표) · `documents/Implementation/deploy/profile_bootstrap/` 의 새 Phase |
@@ -34,7 +34,7 @@ tag: t590999144281
 
 **사람의 말**(조정자 AI 세션 전달 · 2026-11-17): «ai_agent_skills 에서 병렬로 진행할 묶음을 추천해줘 그리고 목적이 약해진 것들을 분석해줘.» → 조정자 추천 `Q-376` → «(2) Q-376 을 병렬로 진행하고자 함.»
 
-대기열 [Q-376]<!--r866980144891--> 의 목적은 **작업공간 지침이 Antigravity 의 적재 상한에 잘리지 않게 여유를 지키는 것**이다.
+대기열 [Q-376](../../Project_Task/completed_751_780/entry_2026-11-17_q376_workspace_principles_load_margin.md)<!--r866980144891--> 의 목적은 **작업공간 지침이 Antigravity 의 적재 상한에 잘리지 않게 여유를 지키는 것**이다.
 지금은 트리거(«다음에 작업 원칙을 더하기 전 · 부록 A 에 무엇을 적기 전»)를 **사람이 기억해야** 지켜진다.
 여러 묶음이 이 칸 때문에 작업 원칙에 줄을 더하지 못했다 — [repo_session_entry_q378 계획서](../repo_session_entry_q378/work_plan.md)<!--r525235130077--> · [repo_session_entry_w16 계획서](../repo_session_entry_w16/work_plan.md)<!--r950872858992--> 가 그 예다.
 
@@ -231,7 +231,14 @@ tag: t590999144281
 - 머리말: 템플릿을 앞 커밋으로 되돌리고 사람이 `bootstrap_profile` 을 다시 돌린다.
 - 사슬: 요구는 지우지 않고 철회한다([doc-syrs §4.4]<!--r547809374974-->).
 
+## 8. 결과
+
+닫았다(2026-11-17 · 완료 [755차](../../Project_Task/completed_751_780/entry_2026-11-17_q376_workspace_principles_load_margin.md)<!--r866980144891-->) — 권고 (라)(상한 검사 + 머리말만 줄임)대로 했다.
+계획과 다른 것(머리말에서 되찾은 것이 452 B · 템플릿 예산 여유 85 B 등)은 [결과 보고](walkthrough.md)<!--r811784544527--> 가 갖는다.
+
 ## 변경이력
+
+- **2026-11-17 (2차)** — «결과» 절을 더하고 닫았다(들이기 단계 · Claude Opus 5.5).
 
 - **2026-11-17** — 작성(계획 단계 · Claude Opus 5.5 · 작업자 AI 세션 `aas-worker-20261117-12`).
 

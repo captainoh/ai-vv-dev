@@ -18,6 +18,8 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 756 | 2026-11-17 | [유지 점검 목록의 정본 자리 칸을 닫는다 — 같은 꼴의 목록이 둘째로 나오지 않았고 첫 사례가 셋으로 나눠 굴러간다(`Q-360`) · 판 그대로](completed_751_780/entry_2026-11-17_q360_maintenance_list_home_closed.md)<!--r637357916445--> | — |
+| 755 | 2026-11-17 | [작업공간 `GEMINI.md` 가 Antigravity 적재 상한을 넘기 전에 막는다 — 적용기 크기 판정 · 템플릿 예산 시험 · 머리말 −452 B(`Q-376`) · 판 그대로](completed_751_780/entry_2026-11-17_q376_workspace_principles_load_margin.md)<!--r866980144891--> | — |
 | 754 | 2026-11-17 | [고쳐 나가는 문서가 나눌 만큼 커지면 기계가 알린다 — `검사 D69` · 문턱 래칫 1차 103,000 바이트(`Q-329`) · `v8.305`](completed_751_780/entry_2026-11-17_q329_doc_size_alarm.md) |  |
 | 753 | 2026-11-17 | [VSCode 중첩 세션을 기다리던 띄우기 표 case 4 칸을 닫는다 — 그 기능 없이 Remote Control 로 조정이 됐다(`Q-344`) · 판 그대로](completed_751_780/entry_2026-11-17_q344_nested_session_case4_closed.md) |  |
 | 752 | 2026-11-17 | [규격 저장소의 읽기 전용 사본(대안) 칸을 닫는다 — 트리거가 한 번도 안 났고 떼어 낸 폴더 규율 · `v8.304` 가 그 자리를 막는다(`Q-406`) · 판 그대로](completed_751_780/entry_2026-11-17_q406_spec_readonly_copy_closed.md) |  |

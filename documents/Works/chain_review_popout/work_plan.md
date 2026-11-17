@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-17
-status: draft
+status: closed
+tag: t112491247443
 ---
 
 # 검토 화면(Chain Review) 새 창 결함 고침 — 계획
@@ -24,7 +25,7 @@ status: draft
 | **승인** | 사슬 층은 조정자 AI 세션이 내용 검토 뒤 승인한다(맡긴 범위) — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌» · 고칠 안의 판단은 조정 쪽 |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `skills/doc_procedure` 에 Phase 하나 · 선례 [`chain_review_units`](../chain_review_units/work_plan.md)<!--r103032588924--> |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-17 · 1단계 «한 작업의 산물» → 1-b단계 · 병렬 묶음의 계획 단계는 `Works/<issue>/`) — 제자리다. 고치는 것은 계속 사는 Feature 라 Phase 는 `Implementation/` 쪽 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r208471101230--> · 결과는 [walkthrough](walkthrough.md)<!--r299295364668--> |
 | **작성** | 2026-11-17 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261117-9`) |
 
 ---
@@ -116,6 +117,8 @@ status: draft
 | 되돌리기 | 이 묶음의 커밋을 되돌린다 — 보관함에 놓인 판은 다시 놓는다 | — |
 
 ## 변경이력
+
+- **2026-11-17 (4차)** — 닫았다(들이기 단계) — 결과는 [walkthrough](walkthrough.md)<!--r299295364668-->. Claude Opus 5.5.
 
 - **2026-11-17 (3차)** — 작업 단계 시작 — 받은 번호 · 본 창 Console(플러그인 줄 없음)로 원인 표를 닫음(던짐 없음 · 후보 1 쪽) · 물음 1 · 2 닫음 · 물음 3 열림. Claude Opus 5.5.
 

@@ -23,6 +23,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
+import { MIN_DIFF_WIDTH, MIN_TREE_WIDTH, clampTreeWidth } from "../src/engine/layout.ts";
 
 /** A made-up hidden anchor — built from pieces so the doc checker does not read it as a reference. */
 const FAKE = "<!--" + "r" + "1234567890" + "12" + "-->";
@@ -152,6 +153,25 @@ test("splitAnchors keeps anchors apart from text", () => {
     { anchor: true, text: FAKE },
     { anchor: false, text: " 나" },
   ]);
+});
+
+test("splitAnchors splits a t anchor at the end of a hunk heading (design DD-SK-13 sixth revision)", () => {
+  const tAnchor = "<!--" + "t" + "1234567890" + "12" + "-->";
+  assert.deepEqual(splitAnchors(`### OC-0012 · 새 장치에 작업공간을 세운다 [OC-0012]${tAnchor}`), [
+    { anchor: false, text: "### OC-0012 · 새 장치에 작업공간을 세운다 [OC-0012]" },
+    { anchor: true, text: tAnchor },
+  ]);
+});
+
+test("clampTreeWidth holds both panes' minimums", () => {
+  const body = 1000;
+  assert.equal(clampTreeWidth(null, body), null); // never dragged → stylesheet default
+  assert.equal(clampTreeWidth(Number.NaN, body), null);
+  assert.equal(clampTreeWidth(50, body), MIN_TREE_WIDTH); // narrower than the tree minimum
+  assert.equal(clampTreeWidth(400.4, body), 400);
+  assert.equal(clampTreeWidth(990, body), body - MIN_DIFF_WIDTH); // would squeeze the diff
+  assert.equal(clampTreeWidth(300, MIN_TREE_WIDTH + MIN_DIFF_WIDTH - 50), MIN_TREE_WIDTH); // body too narrow for both
+  assert.equal(clampTreeWidth(300, 0), MIN_TREE_WIDTH); // body not laid out yet
 });
 
 test("frontmatterType and isChainDoc", () => {

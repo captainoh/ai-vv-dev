@@ -17,9 +17,11 @@ export interface ChainReviewSettings {
   /** Show every changed file, not only chain documents. */
   showAll: boolean;
   layout: Layout;
+  /** Tree width in pixels, set by dragging the border. Null → the stylesheet's default. */
+  treeWidth: number | null;
 }
 
-const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline" };
+const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", treeWidth: null };
 
 /** Extensions the OS default app may open — never anything that could run. */
 const OPENABLE = new Set([".md", ".txt", ".yaml", ".yml", ".json", ".csv"]);
@@ -40,6 +42,7 @@ export default class ChainReviewPlugin extends Plugin {
     const data = (await this.loadData()) as Partial<ChainReviewSettings> | null;
     this.settings = { ...DEFAULTS, ...(data ?? {}) };
     if (!Array.isArray(this.settings.repos)) this.settings.repos = [];
+    if (typeof this.settings.treeWidth !== "number" || !Number.isFinite(this.settings.treeWidth)) this.settings.treeWidth = null;
   }
 
   async saveSettings(): Promise<void> {

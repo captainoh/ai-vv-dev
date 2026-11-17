@@ -1,0 +1,9 @@
+{
+  "alias": "Q-458",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261117-4",
+  "issued_at": "2026-11-17T09:05:14",
+  "by": "local_cdcdf395-4beb-43ac-8363-44bbd3927aba",
+  "purpose": "number_ledger MAIN hard-coded main (main2 repos)"
+}

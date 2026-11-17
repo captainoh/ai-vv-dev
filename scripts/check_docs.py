@@ -2541,6 +2541,7 @@ UNIVERSAL_CODES = (
     "D64",                 # `skills/<이름>/SKILL.md` 라는 «자리» 로 거른다 — 문서 계열이 아니다(DD-RM-75)
     "D65",                 # 저장소 루트 파일 하나 — 문서 계열과 무관하다(DD-RM-76)
     "D66",                 # 장치 설정 두 벌 — 문서 계열과 무관하다(DD-RM-77)
+    "D69",                 # «수명주기» 로 거른다 — 문서 계열이 아니다(DD-RM-86)
 )
 
 
@@ -5257,6 +5258,8 @@ MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 ([체계 §4.13
 MAX_TASK_STALE_DAYS = 7          # W15 진행 중 항목이 열린 채 며칠인가 (SR-48 · 사용자 결정)
 HANDOFF_STALE_DAYS = 14          # 재개 문서가 열린 채 며칠인가 — `hook H1` (Q-227)
 MAX_SKILL_READ_BYTES = 51500     # D64 SKILL.md 한 번 읽기 상한 25,000 토큰의 바이트 어림 (Q-384 · DD-RM-75 · 추정)
+MAX_DOC_READ_BYTES = 103000      # D69 고쳐 나가는 문서의 문턱 — 래칫 1차(한 번 읽기 상한의 두 배) · 목표 51,500 (Q-329 · DD-RM-86)
+                                 #   🔴 2026-11-17 실측: 상한 그대로면 네 저장소 32 건 · 두 배면 6 건 — 조이는 때는 사람이 정한다
                                  #   🔴 2026-08-02 실측: 최장 647자 · 200자 초과 24줄 / 232줄
                                  #   🔴 2026-08-15: 세는 것을 «본문» 으로 바꿨다(item_length).
                                  #      값은 그대로 300 이다 — 고친 것은 «재는 방식» 이다.
@@ -5380,6 +5383,7 @@ class Thresholds:
     #    재는 대상이 다르므로 값이 갈려도 된다. 쓰는 쪽은 검사기가 아니라 hook 이다.
     handoff_stale_days: int = HANDOFF_STALE_DAYS    # 재개 문서의 나이 (Q-227 · [SDD_RM §5.1]<!--r284756006030-->)
     skill_read_bytes: int = MAX_SKILL_READ_BYTES    # D64 — SKILL.md 한 번 읽기 상한의 바이트 ([SDD_RM §5.1]<!--r284756006030-->)
+    doc_read_bytes: int = MAX_DOC_READ_BYTES        # D69 — 고쳐 나가는 문서가 나눌 만큼 커졌다고 볼 바이트 ([SDD_RM §5.1]<!--r284756006030-->)
     # 🔴 «값 필드가 아니다» — 키마다 어느 단에서 왔나 (SR-72 · [SDD_RM §5.3]<!--r882477268766-->).
     #    설정 파일이 이 이름을 주더라도 받지 않는다(아래 VALUE_FIELDS 가 거른다).
     origin: dict = field(default_factory=dict, compare=False, repr=False)
@@ -6828,6 +6832,44 @@ def check_skill_size(doc: Doc, th: "Thresholds") -> list[Finding]:
                     f"SKILL.md 가 한 번 읽기 상한을 넘었다 — {n:,} 바이트"
                     f"(어림 {int(n * SKILL_TOKENS_PER_BYTE):,} 토큰) · 상한 {th.skill_read_bytes:,}",
                     "어떤 때에만 쓰는 절을 references/ 로 뗀다 (DD-RM-75 · doc-split)")]
+
+
+# ── D69 고쳐 나가는 문서가 나눌 만큼 커졌다 ([DD-RM-86]<!--r252669589737--> · SR-220 · 2026-11-17) ──
+#   🔴 `D64` 와 같은 자리다 — 바이트로 재고, 문서 단위로 `run` 과 `run_one` 둘 다 부른다.
+#   🔴 빼는 것 넷은 «새 표지» 를 만들지 않고 이미 있는 판정에 잇는다(skill `doc-split` 의 «나눌 문서인가»).
+#      넷째(닫힌 작업 묶음 안)는 2026-11-17 실측에서 더했다 — 묶음 안 표는 `type: reference` 라 «갱신» 으로 읽힌다.
+def _in_closed_bundle(doc: Doc) -> bool:
+    """그 문서가 `Works/<묶음>/` 아래이고 그 묶음의 `work_plan.md` 가 `closed` 인가."""
+    parts = Path(doc.rel).parts
+    if "Works" not in parts:
+        return False
+    i = parts.index("Works")
+    if len(parts) < i + 3:                 # `Works/README.md` 처럼 묶음 폴더 밖
+        return False
+    plan = doc.path.parents[len(parts) - i - 3] / "work_plan.md"
+    if not plan.is_file():
+        return False
+    m = re.search(r"^status:\s*(.+)$", plan.read_text(encoding="utf-8", errors="replace")[:2000], re.M)
+    return bool(m) and "closed" in m.group(1)
+
+
+def check_doc_size(doc: Doc, th: "Thresholds") -> list[Finding]:
+    """D69 고쳐 나가는 문서가 문턱(`doc_read_bytes`)을 넘었다 — 나눌지는 사람이 정한다."""
+    if "documents" not in Path(doc.rel).parts:      # 문서 루트 밖 — `SKILL.md` 는 D64 가 갖는다
+        return []
+    if doc.lifecycle != UPDATE:                      # 박제 · 누적
+        return []
+    if doc.frontmatter.get("type", "") in GENERATED_INDEX_TYPES or "generated_by" in doc.frontmatter:
+        return []
+    n = doc.path.stat().st_size
+    if n <= th.doc_read_bytes:
+        return []
+    if _in_closed_bundle(doc):
+        return []
+    return [Finding("D69", doc.rel, 1,
+                    f"고쳐 나가는 문서가 나눌 만큼 커졌다 — {n:,} 바이트"
+                    f"(어림 {int(n * SKILL_TOKENS_PER_BYTE):,} 토큰) · 문턱 {th.doc_read_bytes:,}",
+                    "나눌지는 사람이 정한다 — skill doc-split 의 «나눌 문서인가» 로 가른다 (DD-RM-86)")]
 
 
 def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
@@ -9003,6 +9045,7 @@ def _run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_alias_target(doc, root)
     out += check_readability(doc, th)
     out += check_skill_size(doc, th)        # D64 — 편집 순간과 일괄 검사가 같은 답 (DD-RM-75)
+    out += check_doc_size(doc, th)          # D69 — 같은 자리 · 같은 까닭 (DD-RM-86)
     out += check_references(doc, root)
     out += check_section_refs(doc, root)
     # 🔴 `D22` 도 이 묶음에서 돈다 (2026-09-13 · [SDD_RM §19.7]<!--r247489389278--> · DD-RM-50) — hook 이 «새로 쓴 줄» 만 되먹인다.
@@ -9132,6 +9175,7 @@ def _run_docs(root: Path, docs: str, th: Thresholds) -> list[Finding]:
         findings += check_alias_target(doc, root)
         findings += check_readability(doc, th)
         findings += check_skill_size(doc, th)
+        findings += check_doc_size(doc, th)          # D69 (DD-RM-86)
         findings += check_references(doc, root)
         findings += check_section_refs(doc, root, docs)
         findings += check_record_row_keys(doc, root, docs)
@@ -9310,7 +9354,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 CODE_DESC = {
     "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
@@ -9385,6 +9429,7 @@ CODE_DESC = {
     "D66": "흡수한 module 루트와 품은 저장소의 장치 설정이 다르다",
     "D67": "이행 선언 «이행물» 칸이 비었다",
     "D68": "설계 제목에 병기한 요구가 implements · 이행 선언에 없다",
+    "D69": "고쳐 나가는 문서가 나눌 만큼 커졌다",
     "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
     "D33": "이행표와 설계의 implements 가 갈렸다",
     "D34": "「제외」 행의 성격·트리거·실재",
@@ -9533,6 +9578,7 @@ CODE_SINCE: dict[str, str] = {
     "D66": "v8.297",       # module 루트와 품은 저장소의 장치 설정이 다르다 ([DD-RM-77]<!--r170893669089-->)
     "D67": "v8.302",       # 이행 선언 «이행물» 빈칸 ([DD-RM-83]<!--r888416594577-->)
     "D68": "v8.302",       # 설계 제목에만 있는 요구 ([DD-RM-84]<!--r573520322140-->)
+    "D69": "v8.305",       # 고쳐 나가는 문서가 나눌 만큼 커졌다 ([DD-RM-86]<!--r252669589737-->)
 }
 HELD_MARK = "[판 거름]"
 

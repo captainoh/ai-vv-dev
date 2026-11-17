@@ -49,6 +49,38 @@ export class ChainReviewView extends ItemView {
   }
 
   async onOpen(): Promise<void> {
+    this.trace("onOpen");
+    try {
+      this.build();
+    } catch (e) {
+      // Never leave an empty leaf (design DD-SK-13): show why in the leaf and in the Console.
+      console.error("[chain-review] onOpen failed", e);
+      this.stopTicker();
+      this.resizeObs?.disconnect();
+      this.resizeObs = null;
+      const root = this.contentEl;
+      root.empty();
+      root.createDiv({ cls: "cr-error", text: `검토 화면을 열지 못했다: ${String((e as Error)?.message ?? e)}` });
+      return;
+    }
+    // Do not wait for reading here — Obsidian waits for onOpen, and reading can take long (design DD-SK-13).
+    void this.refresh();
+  }
+
+  /** The window this leaf lives in — the main window or a pop-out. Timers and observers come from here. */
+  private get win(): Window & typeof globalThis {
+    return this.containerEl.win as Window & typeof globalThis;
+  }
+
+  /** One fixed-prefix Console line when the view opens or closes — not on reads or refreshes. */
+  private trace(what: "onOpen" | "onClose"): void {
+    const where = this.containerEl.win === window ? "본 창" : "새 창";
+    const id = String((this.leaf as unknown as { id?: string }).id ?? "?").slice(0, 6);
+    console.info(`[chain-review] ${what} · ${where} · ${id}`);
+  }
+
+  /** Build the bar, tree, border and diff panes. Throws go to onOpen, which shows them in the leaf. */
+  private build(): void {
     const root = this.contentEl;
     root.empty();
     root.addClass("cr-root");
@@ -90,14 +122,13 @@ export class ChainReviewView extends ItemView {
     this.diffEl.createDiv({ cls: "cr-empty", text: "왼쪽에서 문서를 고르세요." });
     this.applyTreeWidth(this.plugin.settings.treeWidth);
     // Re-hold the kept width when the window or pane changes size (design DD-SK-13 — both panes keep a minimum).
-    this.resizeObs = new ResizeObserver(() => this.applyTreeWidth(this.plugin.settings.treeWidth));
+    // From the leaf's own window, so it runs in a pop-out too.
+    this.resizeObs = new this.win.ResizeObserver(() => this.applyTreeWidth(this.plugin.settings.treeWidth));
     this.resizeObs.observe(body);
-
-    // Do not wait for reading here — Obsidian waits for onOpen, and reading can take long (design DD-SK-13).
-    void this.refresh();
   }
 
   async onClose(): Promise<void> {
+    this.trace("onClose");
     this.stopTicker();
     this.resizeObs?.disconnect();
     this.resizeObs = null;
@@ -171,7 +202,7 @@ export class ChainReviewView extends ItemView {
   private ticker: number | null = null;
 
   private stopTicker(): void {
-    if (this.ticker !== null) window.clearInterval(this.ticker);
+    if (this.ticker !== null) this.win.clearInterval(this.ticker);
     this.ticker = null;
   }
 
@@ -198,7 +229,7 @@ export class ChainReviewView extends ItemView {
       };
       tick();
       this.stopTicker();
-      this.ticker = window.setInterval(tick, 1000);
+      this.ticker = this.win.setInterval(tick, 1000);
       await this.review.refresh((_rep, i) => {
         at = i + 1;
         this.renderTree(); // show each repository as soon as it is read

@@ -48,6 +48,42 @@ class ChainTypesMatch(unittest.TestCase):
         self.assertEqual(engine, set(check_docs.CHAIN_TYPES))
 
 
+VIEW_TS = PLUGIN / "src" / "view.ts"
+MAIN_TS = PLUGIN / "src" / "main.ts"
+
+
+class PopoutSafe(unittest.TestCase):
+    """새 창(pop-out)에서도 보기가 서는가 — 화면 코드라 엔진 시험 밖이므로 글자로 잰다(설계 DD-SK-13 7차 · Q-466).
+
+    플러그인의 `window` 는 늘 본 창이다 — 새 창의 잎에서 본 창의 타이머 · 관찰자를 쓰지 않는다.
+    열 때는 늦게 불러오는 잎을 불러와 앞에 세우고, 열지 못하면 그 잎에 까닭을 보인다.
+    """
+
+    def test_view_uses_leaf_window_not_global(self):
+        text = VIEW_TS.read_text(encoding="utf-8")
+        for bad in ("window.setInterval", "window.clearInterval", "new ResizeObserver("):
+            self.assertNotIn(bad, text, f"view.ts 가 본 창 전역 `{bad}` 를 쓴다 — this.win(잎의 창)에서 만든다")
+        self.assertIn("containerEl.win", text)
+
+    def test_open_view_loads_and_focuses_the_leaf(self):
+        text = MAIN_TS.read_text(encoding="utf-8")
+        m = re.search(r"async openView\([^)]*\)[^{]*\{(.*?)\n  \}", text, re.S)
+        self.assertIsNotNone(m, "main.ts 에서 openView 를 못 찾았다")
+        body = m.group(1)
+        for need in ("getLeavesOfType", "await ws.revealLeaf", "loadIfDeferred", "setActiveLeaf"):
+            self.assertIn(need, body, f"openView 에 `{need}` 가 없다")
+
+    def test_on_open_shows_failure_and_traces(self):
+        text = VIEW_TS.read_text(encoding="utf-8")
+        m = re.search(r"async onOpen\(\)[^{]*\{(.*?)\n  \}", text, re.S)
+        self.assertIsNotNone(m, "view.ts 에서 onOpen 을 못 찾았다")
+        body = m.group(1)
+        self.assertIn("catch", body)
+        self.assertIn("검토 화면을 열지 못했다", body)
+        self.assertIn('this.trace("onOpen")', body)
+        self.assertRegex(text, r"console\.info\(`\[chain-review\] \$\{what\} · \$\{where\} · \$\{id\}`\)")
+
+
 @unittest.skipUnless(HAS_NODE, f"Node {NODE_MIN[0]}.{NODE_MIN[1]} 이상이 없다(있는 것: {NODE}) — 엔진 시험을 건너뛴다")
 @unittest.skipUnless(HAS_GIT, "git 이 없다 — 엔진 시험은 진짜 git 저장소를 심는다")
 class EngineTests(unittest.TestCase):

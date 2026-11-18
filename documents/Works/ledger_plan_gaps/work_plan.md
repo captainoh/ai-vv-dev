@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-18
 status: closed
+tag: t132329707285
 ---
 
 # 장부 «계획 밖» 판정 틈 넷 보완 — 계획
@@ -23,7 +24,7 @@ status: closed
 | **승인** | 사슬 층(설계)은 조정자 AI 세션이 내용 검토 뒤 승인한다 — 사람의 위임 «ai_agent_skills 과 md_to_video 의 결정권한을 위임 함.» · «위임 다시 줌»(2026-11-18) |
 | **커밋** | «조정자가 승인한 것은 git 의 commit 및 push 작업을 너가 직접 수행하도록 한다.»(2026-11-15) — 계획 단계는 제 가지 커밋만 · push 안 함 |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `rule_monitoring/doc_checker` 에 Phase 하나(체계 [묶음병렬]<!--r397045887537--> «계획서 · 진척의 자리») |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r115379933506--> · 결과는 [walkthrough](walkthrough.md)<!--r361012274772--> |
 | **작성** | 2026-11-18 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261118-4` · 떼어 낸 작업 폴더 · 바탕 `593ae2f5`) |
 
 ---
@@ -128,7 +129,7 @@ status: closed
 
 ## 변경이력
 
-- **2026-11-18 (2차)** — 닫았다 — 물음 다섯 모두 (가) · 판 `v8.307`(들이기에서 다시 판정 — 올림 그대로 · 이행 없음) · 완료 761차 · 결과는 [walkthrough](walkthrough.md)(Claude Opus 5.5).
+- **2026-11-18 (2차)** — 닫았다 — 물음 다섯 모두 (가) · 판 `v8.307`(들이기에서 다시 판정 — 올림 그대로 · 이행 없음) · 완료 761차 · 결과는 [walkthrough](walkthrough.md)<!--r361012274772-->(Claude Opus 5.5).
 
 - **2026-11-18** — 계획 단계 — 코드 자리 넷 확인 · 사례 넷(다른 저장소는 읽기만) · 물음 다섯 · 판 올림 예측(Claude Opus 5.5).
 

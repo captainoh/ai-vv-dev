@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-18
 status: closed
+tag: t814484331987
 ---
 
 ## Phase 297 — 장부의 «계획 밖» 판정 틈 넷 — 같은 이름의 행 · «/» 없는 이름 · 공유 파일 행 · 무시 규칙 (2026-11-18)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [296](phase_296.md)<!--r358692176177--> · 경위: 조율형 — [장부 틈 넷 계획서](../../../../Works/ledger_plan_gaps/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [296](phase_296.md)<!--r358692176177--> · 경위: 조율형 — [장부 틈 넷 계획서](../../../../Works/ledger_plan_gaps/work_plan.md)<!--r132329707285--> |
 | **대기열** | 없음(조정자 메모의 후보를 이 묶음이 다룸) |
 | **이행** | 감시 설계 [DD-RM-80]<!--r507461917199-->(같은 이름의 행 · «/» 없는 파일 이름) · [DD-RM-82]<!--r185256378122-->(공유 파일 행) · [DD-RM-79]<!--r220421373998--> 25.1 절(무시 규칙 확인) |
 | **변경 대상** | `scripts/number_ledger.py`(`plan_rows` · `plan_targets` · `_resolve` · 새 `file_name` · 새 `plan_shared` · `outside_plan` · 새 `warn_unignored` · `cmd_claim` · `cmd_open_branch`) · 시험 `tests/test_number_ledger.py`(`PlanGaps`) |
@@ -18,7 +19,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/ledger_plan_gaps/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/ledger_plan_gaps/work_task.md)<!--r115379933506--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -43,7 +44,7 @@ status: closed
 
 ### 3. 계획대로 되지 않은 것
 
-- 계획서 «변경 대상» 의 `phase_NN.md` 를 받은 번호로 고쳐 적었다 — 경위는 [결과 보고](../../../../Works/ledger_plan_gaps/walkthrough.md) 2 절
+- 계획서 «변경 대상» 의 `phase_NN.md` 를 받은 번호로 고쳐 적었다 — 경위는 [결과 보고](../../../../Works/ledger_plan_gaps/walkthrough.md)<!--r361012274772--> 2 절
 
 ## 변경이력
 

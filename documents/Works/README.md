@@ -413,6 +413,7 @@ tag: t489237488650
 | `indented_zone_anchors` | [들여쓴 제목·표를 읽는 앵커를 «짝으로» 넓힌다](indented_zone_anchors/walkthrough.md)<!--r648065102527--> | 2026-09-02 |
 | `index_doc_type` | [`type: index` 신설](index_doc_type/walkthrough.md)<!--r243457135410--> | 2026-08-06 |
 | `invocation_map_resync` | [계획대로 되지 않은 것 — 진입점 지도 전수 재대조](invocation_map_resync/walkthrough.md)<!--r268815122327--> | 2026-09-26 |
+| `ledger_plan_gaps` | [장부 «계획 밖» 판정 틈 넷 보완](ledger_plan_gaps/walkthrough.md)<!--r361012274772--> | 2026-11-18 |
 | `ledger_schedule_d55_q447_q449` | [장부 스케줄의 열린 가지 · 검사 D55 의 장부 번호(대기열 `Q-447` · `Q-449`)](ledger_schedule_d55_q447_q449/walkthrough.md)<!--r210978716927--> | 2026-11-16 |
 | `ledger_worktree_ops_q458_q460` | [장부 · 떼어 낸 작업 폴더 운용(aas `Q-458` · `Q-459` · `Q-460`)](ledger_worktree_ops_q458_q460/walkthrough.md)<!--r336030423297--> | 2026-11-17 |
 | `mapping_table_parse` | [이행표를 기계가 읽는다](mapping_table_parse/walkthrough.md)<!--r610697760920--> | 2026-08-17 |

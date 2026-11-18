@@ -640,7 +640,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-11-18 (장부 틈 넷)** — [Phase 297](feature_task/phase_297.md) 을 열었다 — 장부가 같은 이름의 머리글 행을 합쳐 읽고 · «/» 없는 아직 없는 파일 이름을 루트 경로로 받고 · 계획서의 공유 파일 행을 계획 밖으로 세지 않고 · `claim` · `open-branch` 가 `.ledger/pending/` 의 무시 규칙을 확인한다(감시 설계 [DD-RM-80]<!--r507461917199--> · [DD-RM-82]<!--r185256378122--> · [DD-RM-79]<!--r220421373998-->). 경위: [계획서](../../../Works/ledger_plan_gaps/work_plan.md)(Claude Opus 5.5).
+- **2026-11-18 (장부 틈 넷)** — [Phase 297](feature_task/phase_297.md)<!--r814484331987--> 을 열었다 — 장부가 같은 이름의 머리글 행을 합쳐 읽고 · «/» 없는 아직 없는 파일 이름을 루트 경로로 받고 · 계획서의 공유 파일 행을 계획 밖으로 세지 않고 · `claim` · `open-branch` 가 `.ledger/pending/` 의 무시 규칙을 확인한다(감시 설계 [DD-RM-80]<!--r507461917199--> · [DD-RM-82]<!--r185256378122--> · [DD-RM-79]<!--r220421373998-->). 경위: [계획서](../../../Works/ledger_plan_gaps/work_plan.md)<!--r132329707285-->(Claude Opus 5.5).
 
 - **2026-11-17 (`OCD` 나누기)** — [Phase 296](feature_task/phase_296.md)<!--r358692176177--> 을 열었다(코드 층) — 사슬 층의 «진입 파일 + 조각» 읽기를 층 이름과 `type` 을 받는 한 짝(`layer_entry` · `layer_docs`)으로 일반화하고 `SyRS` 쪽(`syrs_entry` · `syrs_docs`)과 새 `OCD` 쪽(`ocd_entry` · `ocd_docs`)이 그것을 부른다 · `_scenarios` · `검사 D25` 의 짚는 자리 · `gen_traceability` 의 `MRS` 단이 그것으로 읽는다 · `implements` 에 [DD-RM-87]<!--r448901216770-->. 경위: [계획서](../../../Works/ocd_split/work_plan.md)<!--r992749364366-->(Claude Opus 5.5).
 

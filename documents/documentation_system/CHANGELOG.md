@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-11-17
+updated: 2026-11-18
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-18 | `v8.307` | [묶음 계획서의 «변경 대상» 을 여러 행으로 나눠 적어도 된다](Changelog/change_log_2026-11-18_v8.307_ledger_plan_rows.md)<!--r656792070544--> | 050_format.md 의 «묶음을 함께 열 계획서» 표와 그 아래 한 줄 · `number_ledger.py` 의 계획서 읽기(`plan_rows` · `plan_targets` · `_resolve` · `plan_shared` · `outside_plan`)와 무시 규칙 알림(`claim` · `open-branch`) |
 | 2026-11-17 | `v8.306` | [`OCD` 도 «폴더가 된 문서» 로 나눌 수 있다](Changelog/change_log_2026-11-17_v8.306_ocd_folder_document.md)<!--r621040111272--> | 050_format.md 의 [type목록]<!--r227778700382--> 아래 메모(`ocd` 한 문단) · `check_docs.py` 의 사슬 층 읽기 도우미(`layer_entry` · `layer_docs` · `ocd_entry` · `ocd_docs`)와 `OCD` 를 읽는 자리 · `gen_traceability.py` 의 `MRS` 단 |
 | 2026-11-17 | `v8.305` | [고쳐 나가는 문서가 나눌 만큼 커지면 알린다(`검사 D69`)](Changelog/change_log_2026-11-17_v8.305_doc_size_alarm.md)<!--r349339680148--> | 규격 [검사목록]<!--r111260224460--> 의 `검사 D69` 행 · 설정 열쇠 `doc_read_bytes` |
 | 2026-11-17 | `v8.304` | [따르는 저장소가 규격 저장소를 찾는 작업공간은 «원래 작업 폴더의 부모» 다](Changelog/change_log_2026-11-17_v8.304_spec_repo_from_original_folder.md)<!--r880448103104--> | 규격 설계 [DD-DS-29]<!--r149924754519--> «project 생성기가 공용 함수에 닿는 법»(`documents/SDD/040_SDD_documentation_system/034_generated.md`) |

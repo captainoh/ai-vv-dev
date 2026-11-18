@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-11-18
 status: closed
+tag: t361012274772
 ---
 
 # 결과 보고 — 장부 «계획 밖» 판정 틈 넷 보완
@@ -11,7 +12,7 @@ status: closed
 |------|------|
 | 무엇을 했나 | 장부(`scripts/number_ledger.py`)가 계획서를 읽는 틈 넷을 메웠다 — 같은 이름의 머리글 행 · «/» 없는 아직 없는 파일 이름 · 계획서의 공유 파일 행 · `.ledger/pending/` 무시 규칙 |
 | 결과 | 완료 761차 · 판 `v8.307`(이행 없음) · 시험 일곱 · 회귀 2925 통과 · 감시 설계 `250` 의 25.1 · 25.6 · 25.8 절 |
-| 진척 | [work_task.md](work_task.md) · 계획은 [work_plan.md](work_plan.md) · 코드 층은 [Phase 297](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_297.md) |
+| 진척 | [work_task.md](work_task.md)<!--r115379933506--> · 계획은 [work_plan.md](work_plan.md)<!--r132329707285--> · 코드 층은 [Phase 297](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_297.md)<!--r814484331987--> |
 
 ---
 

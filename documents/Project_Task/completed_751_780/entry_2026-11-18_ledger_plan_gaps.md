@@ -2,6 +2,7 @@
 type: completed_entry
 updated: 2026-11-18
 status: reviewed
+tag: t135932677273
 ---
 
 # 761차 · 2026-11-18 — 장부가 계획서를 읽는 틈 넷을 메운다 — 같은 이름의 행 · «/» 없는 이름 · 공유 파일 행 · 무시 규칙 · `v8.307`
@@ -12,7 +13,7 @@ status: reviewed
 | **구간** | [751~780차](../completed_751_780.md)<!--r794636593997--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | 없다 — 대기열 칸이 아니라 조정자 메모의 후보(틈 1 · 2 · 3)에 틈 4 를 더해 사람이 고른 묶음이다 |
 | **새 칸** | 없다 |
-| **경위** | [계획서](../../Works/ledger_plan_gaps/work_plan.md) · [진척](../../Works/ledger_plan_gaps/work_task.md) · [결과 보고](../../Works/ledger_plan_gaps/walkthrough.md) · Phase [doc_checker 297](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_297.md) |
+| **경위** | [계획서](../../Works/ledger_plan_gaps/work_plan.md)<!--r132329707285--> · [진척](../../Works/ledger_plan_gaps/work_task.md)<!--r115379933506--> · [결과 보고](../../Works/ledger_plan_gaps/walkthrough.md)<!--r361012274772--> · Phase [doc_checker 297](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_297.md)<!--r814484331987--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---

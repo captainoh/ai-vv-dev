@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-11-18
 status: closed
+tag: t115379933506
 ---
 
 # 진척 — 장부 «계획 밖» 판정 틈 넷 보완
@@ -12,7 +13,7 @@ status: closed
 | **현재 단계** | 닫았다 — 들이기 단계(2026-11-18) · 완료 761차 · 판 `v8.307` |
 | **다음 작업** | 없음 |
 | **차단 요소** | 없음 |
-| **계획** | [work_plan.md](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r132329707285--> · 결과는 [walkthrough](walkthrough.md)<!--r361012274772--> |
 
 ## 조정 기록
 

@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-11-17
+updated: 2026-11-18
 status: reviewed
 tag: t300343585831
 ---
@@ -362,6 +362,7 @@ tag: t300343585831
 | v8.304 | 생성기가 규격 저장소를 찾는 «찾는 몇 줄» 이 있으면 고친다 — 작업공간을 «원래 작업 폴더(`git -C <저장소 루트> worktree list --porcelain` 의 첫 `worktree` 줄)의 부모 · git 이 답하지 못하면 저장소 루트의 부모» 로 구한다 · 내용으로 찾기 · 경로로 불러오기 · `sys.modules` 등록 · 없거나 둘 이상이면 종료 코드 2 는 그대로다([DD-DS-29]<!--r149924754519-->) · 떼어 낸 작업 폴더에서 돌아도 원래 작업 폴더의 작업공간에서 찾는 시험을 하나 둔다. `triangle_game`: `tools/spec_repo.py` 의 `find_spec_repo`. `md_to_video`: `scripts/update_metrics.py` 의 `load_gen_common`. 찾는 몇 줄이 없는 저장소는 이행 없음 |
 | v8.305 | 판을 밟은 뒤 `check_all` 의 `검사 D69`(고쳐 나가는 문서가 나눌 만큼 커졌다 · 경고)를 읽는다 — 2026-11-17 실측(따르는 일곱 루트): `md_to_video` 의 `documents/Reference/conti_request_format.md`(약 119 KB) 1 건 · 나머지 여섯 루트(`cloudflare_proj` · `triangle_game` · `triangle_game/backend` · `triangle_game/hosting` · `firebase_proj`) 0 건. 뜬 문서는 나눌지 사람이 정한다(skill `doc-split` 의 «나눌 문서인가») — 지금 나누지 않으면 경고 기준선(`check_docs.py --update-baseline`)에 올린다. 문턱은 `.doccheck.json` 의 `doc_read_bytes`(기본 103,000) |
 | v8.306 | **이행 없음 — 한 파일 `OCD` 는 같은 답을 낸다**(2026-11-17 · 세 저장소 실측). `OCD` 를 «폴더가 된 문서» 로 나누려는 저장소만 [체계 §5.2.0]<!--r227778700382--> 아래 메모를 따른다 — 조각도 `type: ocd` · 변경이력 파일은 `OCD/CHANGELOG.md` 자리. 검사기는 규격 저장소에 있어 따르는 쪽은 부르기만 한다 |
+| v8.307 | **이행 없음 — 한 행으로 합쳐 둔 계획서는 그대로 읽힌다**(2026-11-18). 묶음 계획서의 «변경 대상» 을 파일마다 한 행으로 나눠 적어도 된다 · 계획서의 «들이기 단계에서 고칠 공유 파일» 행이 «계획 밖» 에서 빠진다. 장부를 쓰는 저장소에 `.ledger/pending/` 무시 줄이 없으면 `claim` 이 넣을 줄을 알린다 — 그때 그 저장소의 커밋으로 넣는다 |
 
 ---
 

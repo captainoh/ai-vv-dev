@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-297",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261118-4",
+  "issued_at": "2026-11-18T11:50:22",
+  "by": "local_2ddab21c-dc3d-4c59-a104-5b1a8d2cd4c7",
+  "purpose": "ledger outside-plan gaps 1-4"
+}

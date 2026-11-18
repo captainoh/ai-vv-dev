@@ -345,12 +345,17 @@ CHAIN_ID = re.compile(r"\b(?:SR|OC)-\d+\b|\bDD-[A-Z]+-\d+\b")
 
 
 def plan_rows(plan: Path) -> dict[str, str]:
+    """머리글 행 — 이름 → 칸. 🔴 같은 이름의 행은 « · » 로 이어 붙인다([SDD_RM §25.6]<!--r507461917199-->).
+
+    첫 행만 두면 둘째 행부터 오류 없이 사라진다 — md_to_video 묶음 D 의 «변경 대상» 넷 행(2026-11-18).
+    """
     out: dict[str, str] = {}
     if plan.is_file():
         for line in plan.read_text(encoding="utf-8").splitlines():
             m = HEAD_ROW.match(line)
             if m:
-                out.setdefault(m.group(1).strip(), m.group(2))
+                k = m.group(1).strip()
+                out[k] = f"{out[k]} · {m.group(2)}" if k in out else m.group(2)
     return out
 
 
@@ -407,15 +412,22 @@ def _resolve(repo: Path, here: Path, text: str, num_to_path: dict) -> tuple[set[
         (files.add(p) if p else loose.add("r" + m.group(1)))
     for m in TICK.finditer(text):
         tok = m.group(1)
-        if "/" in tok or tok.endswith((".py", ".md", ".ps1", ".json")):
+        if "/" in tok or file_name(tok):
             hit = [c for c in (tok, f"scripts/{tok}", f"hooks/{tok}") if (repo / c).is_file()]
-            if hit:
-                files.add(hit[0])
-            elif "/" in tok:
-                files.add(tok.strip("/"))       # 아직 없는 경로 — «새로 만듦»(겹침 판정에도 든다 · DD-RM-80)
-            else:
-                loose.add(tok)
+            # 🔴 «/» 없는 아직 없는 이름도 저장소 루트 기준 경로다([SDD_RM §25.6]<!--r507461917199-->) — 지울 루트
+            #    파일(triangle_game `Q-229` 의 `AGENTS.md`)이 «못 푼 것» 이 되었다(2026-11-18)
+            files.add(hit[0] if hit else tok.strip("/"))   # 아직 없으면 «새로 만듦»(겹침 판정에도 든다)
     return files, loose
+
+
+#: 파일 이름으로 받는 확장자 — 함수 이름(`number_ledger.base_branch`) · 판 번호(`v8.306`)를 파일로 받지 않는다
+FILE_EXT = (".py", ".md", ".ps1", ".json", ".yaml", ".yml", ".toml", ".txt", ".sh", ".cfg", ".ini", ".js", ".ts")
+DOT_NAME = re.compile(r"^\.[A-Za-z][\w.\-]*$")
+
+
+def file_name(tok: str) -> bool:
+    """«/» 없는 낱말이 파일 이름인가 — 알려진 확장자이거나 점으로 시작하는 이름(`.gitignore`)."""
+    return tok.endswith(FILE_EXT) or bool(DOT_NAME.match(tok))
 
 
 def num_paths(repo: Path) -> dict:
@@ -445,11 +457,27 @@ def plan_targets(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], s
     """계획서 머리글 «변경 대상» 칸 — 계획 겹(중)."""
     if not plan.is_file():
         return set(), {str(plan)}
-    for line in plan.read_text(encoding="utf-8").splitlines():
-        if line.startswith("|") and "변경 대상" in line:
-            cell = line.split("|", 2)[-1]
-            return _resolve(repo, plan.parent, cell, num_to_path)
-    return set(), {"«변경 대상» 칸이 없다"}
+    cell = plan_rows(plan).get("변경 대상")
+    if cell is None:
+        return set(), {"«변경 대상» 칸이 없다"}
+    return _resolve(repo, plan.parent, cell, num_to_path)
+
+
+SHARED_ROW = "들이기 단계에서 고칠 공유 파일"
+
+
+def plan_shared(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], tuple[str, ...]]:
+    """계획서 «들이기 단계에서 고칠 공유 파일» 행 — (파일, 폴더 접두). 계획 밖에서만 «계획 안» 으로 센다.
+
+    🔴 겹침 판정에는 넣지 않는다 — 공유 파일은 모든 묶음이 들이기에서 고친다([SDD_RM §25.8]<!--r185256378122-->).
+    """
+    cell = plan_rows(plan).get(SHARED_ROW)
+    if cell is None:
+        return set(), ()
+    files, _ = _resolve(repo, plan.parent, cell, num_to_path)
+    dirs = tuple(f"{f}/" for f in files if (repo / f).is_dir()) + tuple(
+        f"{m.group(1).strip('/')}/" for m in TICK.finditer(cell) if m.group(1).endswith("/"))
+    return files, dirs
 
 
 def queue_items(repo: Path, num_to_path: dict) -> list[tuple[str, set[str], set[str]]]:
@@ -491,6 +519,26 @@ def open_set(orig: Path, num_to_path: dict, skip: str = "") -> list[tuple[str, s
 
 
 # ── 명령 ───────────────────────────────────────────────────────────────
+#: 무시 규칙에 넣을 줄 — 이 저장소 `.gitignore` 의 꼴(커밋본 자리 `.ledger/<공간>/` 는 덮지 않는다)
+IGNORE_LINES = ("# 번호 장부의 «커밋하지 않는 자리» — 주인 · 병렬 가지 · 커밋 전 발급",
+                f"{LEDGER}/{PENDING}/")
+
+
+def warn_unignored(orig: Path) -> None:
+    """`.ledger/pending/` 이 그 저장소의 무시 규칙에 드나 — 안 들면 막지 않고 넣을 줄을 찍는다([SDD_RM §25]<!--r220421373998--> 의 25.1).
+
+    🔴 장부가 `.gitignore` 를 고치지 않는다 — 그 저장소의 파일이다. md_to_video 가 그 줄 없이 쓰다
+       2026-11-18 묶음 C 들이기에서 손으로 더했다(커밋 전 발급이 미커밋 변경으로 보였다).
+    """
+    rc, _ = git(orig, "check-ignore", "-q", f"{LEDGER}/{PENDING}/")
+    if rc == 0:
+        return
+    print(f"[장부] 알림 — {LEDGER}/{PENDING}/ 이 이 저장소의 무시 규칙(.gitignore)에 들지 않는다 · 막지 않는다. "
+          f"커밋 전 발급이 미커밋 변경으로 보인다 — 넣을 줄({orig / '.gitignore'}):")
+    for line in IGNORE_LINES:
+        print(f"  {line}")
+
+
 def cmd_claim(orig: Path, a) -> int:
     me = caller_id()
     if not me:
@@ -508,6 +556,7 @@ def cmd_claim(orig: Path, a) -> int:
     write_json(p, {"owner": me, "since": cur.get("since") if own == me else now(), "previous": prev})
     print(f"[장부] 주인 조정자 {me}" + (f" · 넘겨받음(옛 주인 {own})" if own and own != me else ""))
     cleanup(orig)
+    warn_unignored(orig)
     return 0
 
 
@@ -560,6 +609,7 @@ def cmd_open_branch(orig: Path, a) -> int:
     print(f"[장부] 병렬 가지 {a.branch} 를 열었다" + (f" · 물결 {wave}" if wave else "") +
           (f" · 겹침을 넘김 — 사유: {a.allow_overlap}" if hits else "") +
           (f" · 스케줄을 넘김 — 사유: {a.allow_unscheduled}" if wave is None else ""))
+    warn_unignored(orig)
     return 0
 
 
@@ -1017,12 +1067,15 @@ def outside_plan(root: Path, branch: str) -> list[str]:
             pass                                    # 다른 작업 폴더의 계획서 — 그 경로 그대로 읽는다
     if not plan or not (root / plan).is_file():
         return []
-    targets, _ = plan_targets(root, root / plan, num_paths(root))
+    n2p = num_paths(root)
+    targets, _ = plan_targets(root, root / plan, n2p)
+    # 🔴 계획서의 공유 파일 행 «과» 고정 목록 — 행이 고정 목록을 줄이지 않는다(늘 깔린다 · [SDD_RM §25.8]<!--r185256378122-->)
+    shared, shared_dirs = plan_shared(root, root / plan, n2p)
     home = Path(plan).parent.as_posix() + "/"
     out = []
     for f in sorted(changed_files(root)):
-        if (f in targets or Path(f).name == CHANGELOG or f in SHARED_FILES or f.startswith(home)
-                or f.startswith(SHARED_PREFIX) or f.endswith(SHARED_SUFFIX)):
+        if (f in targets or Path(f).name == CHANGELOG or f in SHARED_FILES or f in shared or f.startswith(home)
+                or f.startswith(SHARED_PREFIX + shared_dirs) or f.endswith(SHARED_SUFFIX)):
             continue
         out.append(f)
     return out

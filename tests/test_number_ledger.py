@@ -780,5 +780,100 @@ class PlanParser(W21Base):
         self.assertNotIn("계획 밖: skills/x/SKILL.md", out)
 
 
+class PlanGaps(W21Base):
+    """«계획 밖» 판정 틈 넷([DD-RM-79] · [DD-RM-80] · [DD-RM-82] · 2026-11-18 묶음 `ledger_plan_gaps`).
+
+    틈 1 — 같은 이름의 머리글 행이 여럿이면 첫 행만 읽었다(md_to_video 묶음 D 의 «변경 대상» 넷 행).
+    틈 2 — «/» 없는 아직 없는 이름(지울 루트 `AGENTS.md`)이 «못 푼 것» 이 되었다(triangle_game `Q-229`).
+    틈 3 — 계획서의 «들이기 단계에서 고칠 공유 파일» 행을 읽지 않고 고정 목록만 보았다.
+    틈 4 — `.ledger/pending/` 이 무시 규칙에 없어도 알리지 않았다(md_to_video 2026-11-18 묶음 C).
+    """
+
+    SHARED = "| **들이기 단계에서 고칠 공유 파일** | {shared} |\n"
+
+    def raw(self, name: str, rows: str) -> str:
+        rel = f"documents/Works/{name}/work_plan.md"
+        p = self.repo.orig / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("---\ntype: work_plan\n---\n\n# 계획\n\n| 항목 | 내용 |\n|------|------|\n" + rows,
+                     encoding="utf-8")
+        return rel
+
+    def open_with(self, rel: str, branch: str = "w1") -> Path:
+        self.commit_orig()
+        wt = self.repo.worktree(branch)
+        run("--root", self.root(), "claim")
+        rc, out = run("--root", self.root(), "open-branch", branch, "--plan", rel, "--allow-unscheduled", "t")
+        self.assertEqual(rc, 0, out)
+        return wt
+
+    # ── 틈 1 ──
+    def test_rows_of_same_name_are_joined(self):
+        rel = self.raw("g1", "| **변경 대상** | `a.md` |\n| **변경 대상** | `b.md` |\n")
+        cell = L.plan_rows(self.repo.orig / rel)["변경 대상"]
+        self.assertIn("`a.md`", cell)
+        self.assertIn("`b.md`", cell)
+        files, _ = L.plan_targets(self.repo.orig, self.repo.orig / rel, {})
+        self.assertEqual(files & {"a.md", "b.md"}, {"a.md", "b.md"})
+
+    def test_second_target_row_is_inside_plan(self):
+        wt = self.open_with(self.raw("g1", "| **변경 대상** | `a.md` |\n| **변경 대상** | `b.md` |\n"))
+        (wt / "b.md").write_text("b\n", encoding="utf-8")
+        out = run("--root", str(wt), "check")[1]
+        self.assertNotIn("계획 밖: b.md", out)
+
+    # ── 틈 2 ──
+    def test_missing_root_name_with_extension_is_a_path(self):
+        rel = self.raw("g2", "| **변경 대상** | `AGENTS.md`(지운다) · `.editorconfig` · "
+                             "`number_ledger.base_branch` · `v8.306` |\n")
+        files, loose = L.plan_targets(self.repo.orig, self.repo.orig / rel, {})
+        self.assertIn("AGENTS.md", files)
+        self.assertIn(".editorconfig", files)
+        self.assertNotIn("AGENTS.md", loose)
+        self.assertFalse({"number_ledger.base_branch", "v8.306"} & files)   # 함수 이름 · 판 번호는 파일이 아니다
+
+    # ── 틈 3 ──
+    def test_shared_row_is_inside_plan(self):
+        rel = self.raw("g3", "| **변경 대상** | `a.md` |\n" + self.SHARED.format(
+            shared="`documents/glossary_candidates.md`(생성물) · `.gitignore` · `docs_dir/`"))
+        wt = self.open_with(rel)
+        for f in ("documents/glossary_candidates.md", ".gitignore", "docs_dir/x.md", "documents/Tag.md", "c.md"):
+            (wt / f).parent.mkdir(parents=True, exist_ok=True)
+            (wt / f).write_text("x\n", encoding="utf-8")
+        out = run("--root", str(wt), "check")[1]
+        for f in ("documents/glossary_candidates.md", ".gitignore", "docs_dir/x.md"):
+            self.assertNotIn(f"계획 밖: {f}", out)
+        self.assertNotIn("계획 밖: documents/Tag.md", out)          # 고정 목록은 행이 있어도 깔린다
+        self.assertIn("계획 밖: c.md", out)
+
+    def test_shared_row_is_not_overlap(self):
+        a = self.raw("g3a", "| **변경 대상** | `a.md` |\n" + self.SHARED.format(shared="`shared.md`"))
+        files, _ = L.plan_targets(self.repo.orig, self.repo.orig / a, {})
+        self.assertNotIn("shared.md", files)
+        b = self.raw("g3b", "| **변경 대상** | `shared.md` |\n")
+        self.open_with(a)
+        rc, out = run("--root", self.root(), "open-branch", "w2", "--plan", b, "--allow-unscheduled", "t")
+        self.assertEqual(rc, 0, out)
+
+    # ── 틈 4 ──
+    def test_claim_and_open_branch_say_pending_not_ignored(self):
+        (self.repo.orig / ".gitignore").write_text(".surface_check.json\n", encoding="utf-8")
+        rel = self.raw("g4", "| **변경 대상** | `a.md` |\n")
+        self.commit_orig()
+        rc, out = run("--root", self.root(), "claim")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("무시 규칙", out)
+        self.assertIn(".ledger/pending/", out)
+        rc, out = run("--root", self.root(), "open-branch", "w1", "--plan", rel, "--allow-unscheduled", "t")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("무시 규칙", out)
+        self.assertNotIn(".ledger/pending/", (self.repo.orig / ".gitignore").read_text(encoding="utf-8"))
+
+    def test_quiet_when_pending_ignored(self):
+        rc, out = run("--root", self.root(), "claim")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("무시 규칙", out)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-17
+updated: 2026-11-18
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76, DD-RM-77, DD-RM-78, DD-RM-79, DD-RM-80, DD-RM-81, DD-RM-82, DD-RM-83, DD-RM-84, DD-RM-86, DD-RM-87]
@@ -639,6 +639,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-11-18 (장부 틈 넷)** — [Phase 297](feature_task/phase_297.md) 을 열었다 — 장부가 같은 이름의 머리글 행을 합쳐 읽고 · «/» 없는 아직 없는 파일 이름을 루트 경로로 받고 · 계획서의 공유 파일 행을 계획 밖으로 세지 않고 · `claim` · `open-branch` 가 `.ledger/pending/` 의 무시 규칙을 확인한다(감시 설계 [DD-RM-80]<!--r507461917199--> · [DD-RM-82]<!--r185256378122--> · [DD-RM-79]<!--r220421373998-->). 경위: [계획서](../../../Works/ledger_plan_gaps/work_plan.md)(Claude Opus 5.5).
 
 - **2026-11-17 (`OCD` 나누기)** — [Phase 296](feature_task/phase_296.md)<!--r358692176177--> 을 열었다(코드 층) — 사슬 층의 «진입 파일 + 조각» 읽기를 층 이름과 `type` 을 받는 한 짝(`layer_entry` · `layer_docs`)으로 일반화하고 `SyRS` 쪽(`syrs_entry` · `syrs_docs`)과 새 `OCD` 쪽(`ocd_entry` · `ocd_docs`)이 그것을 부른다 · `_scenarios` · `검사 D25` 의 짚는 자리 · `gen_traceability` 의 `MRS` 단이 그것으로 읽는다 · `implements` 에 [DD-RM-87]<!--r448901216770-->. 경위: [계획서](../../../Works/ocd_split/work_plan.md)<!--r992749364366-->(Claude Opus 5.5).
 

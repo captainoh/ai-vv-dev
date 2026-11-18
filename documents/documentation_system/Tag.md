@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-11-18
+updated: 2026-11-19
 status: reviewed
 tag: t185390181258
 ---
@@ -781,7 +781,7 @@ tag: t185390181258
 | Q-469 | `413070957286` | Q-469 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-470 | `177708922605` | Q-470 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-471 | `851098005451` | Q-471 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
-| README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 51 |
+| README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |
 | README | `788597774391` |  |  | 수동 | [README.md](README.md) | (파일) | 78 |
@@ -878,8 +878,8 @@ tag: t185390181258
 | SDD_tag_tool §7.9 | `443104507769` | SDD_tag_tool |  | 자동 | [070_notation.md](../SDD/050_SDD_tag_tool/070_notation.md) | 7.9 의존 — 판정의 «정본» 은 검사기 쪽이다 | 5 |
 | SDD_tag_tool §8 | `236218977859` | SDD_tag_tool |  | 자동 | [structure_2026-11-06.md](../Analysis/code_map/050_tag_tool/structure_2026-11-06.md) | 8. 아직 이 문서에 없는 것 — 코드와 대조한 결과 | 1 |
 | SDD미정 | `601549541654` | SDD미정 |  | 수동 | [041_chain.md](041_chain.md) | «미정» — 정하지 않은 것을 적는 자리 (이 문서 v8.2… | 48 |
-| SDD본문 | `210782629101` | SDD본문 |  | 수동 | [041_chain.md](041_chain.md) | 4.4.3 본문 — 무엇을 담나 (이 문서 v8.295) | 98 |
-| SDD칸갈래 | `215725026362` | SDD칸갈래 |  | 수동 | [041_chain.md](041_chain.md) | 무엇을 남기나 — 규범과 서술을 가르는 기준 (이 문서 v8… | 163 |
+| SDD본문 | `210782629101` | SDD본문 |  | 수동 | [041_chain.md](041_chain.md) | 4.4.3 본문 — 무엇을 담나 (이 문서 v8.295) | 99 |
+| SDD칸갈래 | `215725026362` | SDD칸갈래 |  | 수동 | [041_chain.md](041_chain.md) | 무엇을 남기나 — 규범과 서술을 가르는 기준 (이 문서 v8… | 166 |
 | SR-01 | `510676956053` | SR-01 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-01 · 하나의 원본에서 여러 CLI 로 배포한다 | 28 |
 | SR-02 | `606710443839` | SR-02 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-02 · 한 자산을 CLI 마다 다른 방식으로 놓을 수… | 17 |
 | SR-03 | `252337437180` | SR-03 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-03 · 남의 전역 설정을 파괴하지 않는다 | 31 |
@@ -1126,7 +1126,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 37 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 929 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 932 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1578,7 +1578,7 @@ tag: t185390181258
 | completed_661_690 | `897714356569` |  |  | 수동 | [completed_661_690.md](../Project_Task/completed_661_690.md) | (파일) | 31 |
 | completed_691_720 | `262125054962` |  |  | 수동 | [completed_691_720.md](../Project_Task/completed_691_720.md) | (파일) | 31 |
 | completed_721_750 | `543676638923` |  |  | 수동 | [completed_721_750.md](../Project_Task/completed_721_750.md) | (파일) | 31 |
-| completed_751_780 | `794636593997` |  |  | 수동 | [completed_751_780.md](../Project_Task/completed_751_780.md) | (파일) | 13 |
+| completed_751_780 | `794636593997` |  |  | 수동 | [completed_751_780.md](../Project_Task/completed_751_780.md) | (파일) | 14 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dd_ds_05_id_home_retired_2026-11-06 | `901208069476` |  |  | 수동 | [dd_ds_05_id_home_retired_2026-11-06.md](../Analysis/dd_ds_05_id_home_retired_2026-11-06.md) | (파일) | 2 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
@@ -2078,6 +2078,7 @@ tag: t185390181258
 | entry_2026-11-17_ocd_split | `839019583969` |  |  | 수동 | [entry_2026-11-17_ocd_split.md](../Project_Task/completed_751_780/entry_2026-11-17_ocd_split.md) | (파일) | 1 |
 | entry_2026-11-18_ledger_mechanism_analysis | `441649135553` |  |  | 수동 | [entry_2026-11-18_ledger_mechanism_analysis.md](../Project_Task/completed_751_780/entry_2026-11-18_ledger_mechanism_analysis.md) | (파일) | 1 |
 | entry_2026-11-18_ledger_plan_gaps | `135932677273` |  |  | 수동 | [entry_2026-11-18_ledger_plan_gaps.md](../Project_Task/completed_751_780/entry_2026-11-18_ledger_plan_gaps.md) | (파일) | 2 |
+| entry_2026-11-19_sdd_code_redundancy_analysis | `997292305535` |  |  | 수동 | [entry_2026-11-19_sdd_code_redundancy_analysis.md](../Project_Task/completed_751_780/entry_2026-11-19_sdd_code_redundancy_analysis.md) | (파일) | 1 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](../Guide/environment_portability.md) | (파일) | 10 |
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 2 |
 | environment_portability §6 | `219308426757` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 6. 절차 | 1 |
@@ -2961,10 +2962,12 @@ tag: t185390181258
 | repo_instruction_file_trap_promotion | `369044059208` |  |  | 수동 | [repo_instruction_file_trap_promotion.md](../Analysis/repo_instruction_file_trap_promotion.md) | (파일) | 4 |
 | repo_procedure_skill_need | `384591161051` |  |  | 수동 | [repo_procedure_skill_need.md](../Analysis/repo_procedure_skill_need.md) | (파일) | 1 |
 | sdd_code_map_snapshot_design | `531468561613` |  |  | 수동 | [sdd_code_map_snapshot_design.md](../Analysis/sdd_code_map_snapshot_design.md) | (파일) | 14 |
-| sdd_normative_criteria | `232512841295` |  |  | 수동 | [sdd_normative_criteria.md](../Analysis/sdd_normative_criteria.md) | (파일) | 12 |
+| sdd_code_redundancy_2026-11-19 | `889006107334` |  |  | 수동 | [sdd_code_redundancy_2026-11-19.md](../Analysis/sdd_code_redundancy_2026-11-19.md) | (파일) | 2 |
+| sdd_code_redundancy_2026-11-19_appendix | `731297035815` |  |  | 수동 | [sdd_code_redundancy_2026-11-19_appendix.md](../Analysis/sdd_code_redundancy_2026-11-19_appendix.md) | (파일) | 3 |
+| sdd_normative_criteria | `232512841295` |  |  | 수동 | [sdd_normative_criteria.md](../Analysis/sdd_normative_criteria.md) | (파일) | 13 |
 | sdd_normative_restructure | `793968203108` |  |  | 수동 | [sdd_normative_restructure.md](../Analysis/sdd_normative_restructure.md) | (파일) | 10 |
 | sdd_rule_monitoring_split 계획서 §7 | `564994713743` | sdd_rule_monitoring_split 계획서 |  | 자동 | [work_plan.md](../Works/sdd_rule_monitoring_split/work_plan.md) | 7. 2단계 — 파일 분할 (2026-08-06 착수) | 0 |
-| sdd_vs_code_reading | `754080899884` |  |  | 수동 | [sdd_vs_code_reading.md](../Analysis/sdd_vs_code_reading.md) | (파일) | 18 |
+| sdd_vs_code_reading | `754080899884` |  |  | 수동 | [sdd_vs_code_reading.md](../Analysis/sdd_vs_code_reading.md) | (파일) | 19 |
 | se_document_chain_ocd_syrs_sdd_impl | `977718749634` |  |  | 수동 | [se_document_chain_ocd_syrs_sdd_impl.md](../Reference/se_document_chain_ocd_syrs_sdd_impl.md) | (파일) | 5 |
 | se_document_chain_ocd_syrs_sdd_impl §1 | `699925954717` | se_document_chain_ocd_syrs_sdd_impl |  | 자동 | [se_document_chain_ocd_syrs_sdd_impl.md](../Reference/se_document_chain_ocd_syrs_sdd_impl.md) | 1. 표준 근거 지도 | 1 |
 | se_document_chain_ocd_syrs_sdd_impl §3 | `773133848448` | se_document_chain_ocd_syrs_sdd_impl |  | 자동 | [se_document_chain_ocd_syrs_sdd_impl.md](../Reference/se_document_chain_ocd_syrs_sdd_impl.md) | 3. SyRS — 시스템 요구 명세서 | 3 |

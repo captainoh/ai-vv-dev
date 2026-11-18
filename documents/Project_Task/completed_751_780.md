@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-11-18
+updated: 2026-11-19
 status: reviewed
 tag: t794636593997
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 763 | 2026-11-19 | [설계(SDD)가 코드에 없는 정보만 담았나를 재어 분석 문서로 남긴다(2026-11-19 스냅샷) · 판 그대로](completed_751_780/entry_2026-11-19_sdd_code_redundancy_analysis.md)<!--r997292305535--> |  |
 | 762 | 2026-11-18 | [번호 장부 사용 구조를 분석 문서로 남긴다(2026-11-18 스냅샷) · 판 그대로](completed_751_780/entry_2026-11-18_ledger_mechanism_analysis.md)<!--r441649135553--> |  |
 | 761 | 2026-11-18 | [장부가 계획서를 읽는 틈 넷을 메운다 — 같은 이름의 행 · «/» 없는 이름 · 공유 파일 행 · 무시 규칙 · `v8.307`](completed_751_780/entry_2026-11-18_ledger_plan_gaps.md)<!--r135932677273--> |  |
 | 760 | 2026-11-18 | [«STALE 쓸이» 6회차를 «거둘 것 없음» 으로 닫았다(`Q-349`) · 주기 4주 그대로 · 판 그대로](completed_751_780/entry_2026-11-18_stale_sweep_r6.md)<!--r493773861089--> |  |

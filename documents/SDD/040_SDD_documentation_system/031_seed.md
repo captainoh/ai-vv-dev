@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-14
+updated: 2026-11-19
 status: reviewed
 tag: t700056190012
 source:
@@ -26,7 +26,7 @@ source:
 
 | 층 | 무엇 | 유형에 따라 바뀌나 |
 |---|---|---|
-| **1층 · 도구가 돌 최소한** | `documents/` · `README.md` · `Project_Task.md` · `Works/README.md` · `Traceability.md` · `change_contract.yaml`(빈 껍데기) | 아니다 |
+| **1층 · 도구가 돌 최소한** | `documents/` · `README.md` · `Project_Task.md` · `Works/README.md` · `Traceability.md` · `change_contract.yaml`(빈 껍데기) | 거의 아니다 — module형의 `Project_Task.md` 만 조건부다(단독으로 개발할 때만 · [체계 §2.3]<!--r639647583761-->) |
 | **2층 · 채택 범위** | `OCD/`·`SyRS/`·`SDD/`·`Implementation/`·`Integration_Test/`·`MRS/` | **그렇다** |
 
 ### 1층에 드는 것과 들지 않는 것
@@ -113,8 +113,8 @@ source:
 | 해당 없음 | *"이 저장소에는 그것이 없다"* — 정상이다 |
 | 아직 안 갖췄다 | *"seed 를 심으면 살아난다"* — 할 일이다 |
 
-**둘을 가르는 정보는 이미 코드가 갖고 있다** — `SKIP_IF_MISSING` 과 `SUBTREE_STEPS` 가
-무엇이 없어서 건너뛰는지 알고 있으면서 **그 이유를 화면에 내지 않을 뿐**이다.
+**둘을 가르는 정보는 «건너뛰나» 를 정하는 판정이 이미 갖고 있다.**
+확인할 자리: `check_all.SKIP_IF_MISSING` · `check_all.SUBTREE_STEPS`
 
 > **새 판정을 만들지 않는다** — 이미 있는 판정의 **출력**을 여는 것이다.
 

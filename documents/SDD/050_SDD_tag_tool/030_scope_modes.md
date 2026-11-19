@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-16
+updated: 2026-11-19
 status: reviewed
 tag: t541388172622
 source:
@@ -27,7 +27,7 @@ subtree 로 흡수한 module 이 각자 `documents/` 를 가지면 **루트마�
 
 | 무엇 | 값 |
 |---|---|
-| 루트 판정 | `check_docs.doc_roots_or_self` — **베끼지 않는다**(2026-08-27 · `Q-125`)<br>그 함수가 `find_doc_roots` 를 감싸고 **다섯 생성기가 함께 쓴다** |
+| 루트 판정 | `check_docs.doc_roots_or_self` — **베끼지 않는다**(2026-08-27 · `Q-125`)<br>그 함수가 `find_doc_roots` 를 감싸고 **생성기들이 함께 쓴다** |
 | 못 판정하면 | 루트 하나로 물러선다 — **막지 않는다** |
 | 루트를 넘는 참조 | 그 루트에서 닻을 못 찾는다 — **`검사 D15` 가 알린다** |
 

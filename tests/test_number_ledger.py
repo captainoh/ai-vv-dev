@@ -1002,5 +1002,35 @@ class FolderTarget(W21Base):
         self.assertFalse([d for d in dirs if d.endswith("//")])
 
 
+class ChainItems(W21Base):
+    """«사슬 항목» 겹침이 시험 항목 · 조사 붙은 번호를 읽는다([DD-RM-81] §25.7 · Q-506)."""
+
+    def waves(self, chain_a: str, chain_b: str) -> tuple[dict, str, str, str]:
+        a = self.plan("ca", "`a.md`", chain=chain_a)
+        b = self.plan("cb", "`b.md`", chain=chain_b)
+        self.commit_orig()
+        run("--root", self.root(), "claim")
+        rc, out = run("--root", self.root(), "schedule", "--plan", a, b)
+        self.assertEqual(rc, 0, out)
+        s = L.read_json(L.pend(self.repo.orig) / L.SCHEDULE)
+        return {p: i for i, w in enumerate(s["waves"]) for p in w}, a, b, out
+
+    def test_same_test_item_goes_to_other_waves(self):
+        wave, a, b, out = self.waves("고침 — IT-45", "고침 — IT-45 · DD-RM-81 은 안 고침")
+        self.assertNotEqual(wave[a], wave[b], out)
+
+    def test_different_test_items_share_a_wave(self):
+        wave, a, b, out = self.waves("고침 — IT-45", "고침 — IT-46")
+        self.assertEqual(wave[a], wave[b], out)
+
+    def test_particle_suffixed_number_is_read(self):
+        wave, a, b, out = self.waves("SR-12의 본문을 고친다", "고침 — SR-12")
+        self.assertNotEqual(wave[a], wave[b], out)
+
+    def test_number_boundaries(self):
+        got = L.plan_chain({"사슬 항목": "SR-12의 · XSR-7 · SR-123 · DD-RM-81 행 · OC-0041 · IT-45을 · DD-rm-9"})
+        self.assertEqual(got, {"SR-12", "SR-123", "DD-RM-81", "OC-0041", "IT-45"})
+
+
 if __name__ == "__main__":
     unittest.main()

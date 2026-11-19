@@ -1,24 +1,25 @@
 ---
 type: phase
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t416340357215
 ---
 
-## Phase 272 — `doc-coordinate` 4 절 «들이기 단계는 하나» 불릿의 설계 사본을 가리킴으로 줄인다 `Q-499` (2026-11-19)
+## Phase 272 ✅ — `doc-coordinate` 4 절 «들이기 단계는 하나» 불릿의 설계 사본을 가리킴으로 줄인다 `Q-499` (2026-11-19)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [271](phase_271.md)<!--r122256870776--> · 경위: 조율형 — [묶음 계획서](../../../../Works/coordinate_ledger_q496_q499_q505/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [271](phase_271.md)<!--r122256870776--> · 경위: 조율형 — [묶음 계획서](../../../../Works/coordinate_ledger_q496_q499_q505/work_plan.md)<!--r439967225456--> |
 | **대기열** | `Q-499` |
 | **설계** | [조정절차]<!--r451867470462-->(`DD-SK-05`) — 고치지 않았다 · 설계와 갈린 줄이 없었다 |
 | **변경 대상** | `skills/doc-coordinate/SKILL.md`(4 절 «들이기 단계는 한 번에 하나» 불릿) |
-| **상태** | 작업 단계 — 들이기를 기다림 · 배포(`sync_all`)는 들이기 단계 |
+| **상태** | 닫았다(2026-11-19) — 완료 779차 · 판 `v8.311` · 배포(`sync_all`)는 원래 작업 폴더에서 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261119-i` |
 
 ### 조정 기록
 
-조정 기록과 줄 판정 표는 [진척](../../../../Works/coordinate_ledger_q496_q499_q505/work_task.md) · [계획서](../../../../Works/coordinate_ledger_q496_q499_q505/work_plan.md) 3.2 절이 갖는다.
+조정 기록과 줄 판정 표는 [진척](../../../../Works/coordinate_ledger_q496_q499_q505/work_task.md)<!--r805999520252--> · [계획서](../../../../Works/coordinate_ledger_q496_q499_q505/work_plan.md)<!--r439967225456--> 3.2 절이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -34,6 +35,8 @@ status: draft
 - copy 배포본 대조 시험은 들인 뒤 원래 작업 폴더의 `sync_all` 로 맞는다 — 그 전에는 깰 것으로 예상한다(앞 회차와 같다).
 
 ## 변경이력
+
+- **2026-11-19 (닫음)** — 들이기 · 완료 779차(Claude Opus 5.5).
 
 - **2026-11-19** — 작업 단계(Claude Opus 5.5).
 

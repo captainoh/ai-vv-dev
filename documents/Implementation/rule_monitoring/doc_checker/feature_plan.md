@@ -640,7 +640,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-11-19 (`Q-496`)** — [Phase 301](feature_task/phase_301.md) 을 열었다 — 장부가 시험 항목 번호(`IT`)를 발급하고 들이기에서 대조한다(요구 [SR-221]<!--r217810825784--> · 감시 설계 [DD-RM-79]<!--r220421373998-->). 경위: [묶음 계획서](../../../Works/coordinate_ledger_q496_q499_q505/work_plan.md)(Claude Opus 5.5).
+- **2026-11-19 (`Q-496`)** — [Phase 301](feature_task/phase_301.md)<!--r285854591077--> 을 열었다 — 장부가 시험 항목 번호(`IT`)를 발급하고 들이기에서 대조한다(요구 [SR-221]<!--r217810825784--> · 감시 설계 [DD-RM-79]<!--r220421373998-->). 경위: [묶음 계획서](../../../Works/coordinate_ledger_q496_q499_q505/work_plan.md)<!--r439967225456-->(Claude Opus 5.5).
 
 - **2026-11-19 (`R6` 이름 목록)** — [Phase 300](feature_task/phase_300.md)<!--r543204491760--> 을 열었다 — `검사 R6` 이 git 이 있을 때 이름 목록 대신 시험 · 문서 폴더만 건너뛴다(감시 설계 [DD-RM-25]<!--r159520905471-->). 경위: [계획서](../../../Works/checker_design_q498_q504/work_plan.md)<!--r815680083721-->(Claude Opus 5.5).
 

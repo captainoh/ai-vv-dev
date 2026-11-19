@@ -1,7 +1,8 @@
 ---
 type: phase
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t285854591077
 ---
 
 ## Phase 301 — 장부가 시험 항목 번호(`IT`)를 발급하고 들이기에서 대조한다 `Q-496` (2026-11-19)
@@ -9,16 +10,16 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [299](phase_299.md)<!--r700831351681-->(300 은 같은 회차 다른 묶음 몫) · 경위: 조율형 — [묶음 계획서](../../../../Works/coordinate_ledger_q496_q499_q505/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [300](phase_300.md)<!--r543204491760-->(같은 회차 묶음 (4) 몫) · 경위: 조율형 — [묶음 계획서](../../../../Works/coordinate_ledger_q496_q499_q505/work_plan.md)<!--r439967225456--> |
 | **대기열** | `Q-496` |
 | **이행** | 요구 [SR-221]<!--r217810825784--> · 감시 설계 [DD-RM-79]<!--r220421373998-->(25.1 파일 이름 · 25.2 발급 최대 · 25.4 새로 생긴 별명) |
 | **변경 대상** | `scripts/number_ledger.py`(`KINDS` · `ALIAS` · `same_kind` · `alias_of` · `issued_max` 접두 표 · 머리 도움말) · 시험 `tests/test_number_ledger.py`(`TestItems` · `RealIssued.test_reads_test_items`) |
-| **상태** | 작업 단계 — 들이기를 기다림 · 판 `v8.309`(들이기에서 올림 예상) |
+| **상태** | 닫았다(2026-11-19) — 완료 779차 · 판 `v8.311` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261119-i` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/coordinate_ledger_q496_q499_q505/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/coordinate_ledger_q496_q499_q505/work_task.md)<!--r805999520252--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -41,6 +42,8 @@ status: draft
 고친 뒤 — 장부 시험 71 통과 · `tests/test_check_d55.py` 39 통과(2026-11-19 · 작업 단계).
 
 ## 변경이력
+
+- **2026-11-19 (닫음)** — 들이기 · 완료 779차(Claude Opus 5.5).
 
 - **2026-11-19** — 작업 단계(Claude Opus 5.5).
 

@@ -248,8 +248,8 @@ source:
 
 #### 열쇠 목록을 «손으로 적지 않는다» (2026-09-07)
 
-`config_keys()` 가 임계값 절반을 `Thresholds.value_fields()` 에서 받고
-나머지는 `CONFIG_EXTRA_KEYS` 한 줄로 갖는다.
+열쇠 목록은 임계값 정의에서 끌어오고, 임계값이 아닌 열쇠만 한 자리에 따로 둔다.
+확인할 자리: `scripts/check_docs.py` — `config_keys` · `Thresholds.value_fields` · `CONFIG_EXTRA_KEYS` · 그때의 코드 읽기는 [박제 지도](../../Analysis/code_map/020_rule_monitoring/categories_2026-11-10.md)<!--r121988316602--> 5.3 절
 
 **시험 오라클도 같은 함수를 부른다** — 따로 적으면 코드와 «같은 자리에서 함께» 낡는다(추정).
 

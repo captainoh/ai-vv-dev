@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-14
+updated: 2026-11-19
 status: reviewed
 tag: t171282400865
 source: [hooks/hooks.json, hooks/session_handoff_notice.py, install/install.ps1]
@@ -56,12 +56,14 @@ hook 은 harness 가 채우는 경로로 불리므로 **링크와 무관하게 �
 
 ### 15.2.2 네 상태 [SDD_RM §15.2.2]<!--t948360216037-->
 
-| 상태 | 어떻게 보이나 | 무엇을 하나 |
-|---|---|---|
-| 살아 있는 링크 | reparse 있음 · `exists()` 참 | 🟢 침묵 |
-| **끊어진 링크** | reparse 있음 · `exists()` 거짓 | **알린다** |
-| 실물 폴더 | reparse 없음 · `exists()` 참 | 🟢 침묵 |
-| 없다 | `lstat` 이 던진다 | 🟢 침묵 — 링크를 안 쓰는 작업공간이다 |
+| 상태 | 무엇을 하나 |
+|---|---|
+| 살아 있는 링크 | 🟢 침묵 |
+| **끊어진 링크** | **알린다** |
+| 실물 폴더 | 🟢 침묵 |
+| 없다 | 🟢 침묵 — 링크를 안 쓰는 작업공간이다 |
+
+확인할 자리: `hooks/session_handoff_notice.py` — `link_state` · 넷을 무엇으로 가르나(reparse 비트)의 그때 읽기는 [박제 지도](../../Analysis/code_map/020_rule_monitoring/checks_2026-11-08.md)<!--r676488795941--> 15.2.1 절
 
 **[SR-97]<!--r469274701523--> 의 세 상태에 「실물」 하나를 더한 것이다.**
 가르지 않으면 끊어진 링크가 (1) 「해당 없음 → 침묵」으로 떨어진다.

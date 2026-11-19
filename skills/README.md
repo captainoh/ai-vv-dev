@@ -18,7 +18,7 @@ skills/<skill_name>/
 
 > **규격의 정본은 여기가 아니다** (2026-08-14).
 > 구성·frontmatter·엔진이 사는 자리·`version:` 은
-> **[`SDD_skills`](../documents/SDD/030_SDD_skills.md)<!--r455557823047--> 의 [스킬구성](../documents/SDD/030_SDD_skills.md)<!--r375666842708-->~[분량상한](../documents/SDD/030_SDD_skills.md)<!--r835528034599-->** 가 갖는다.
+> **[`SDD_skills`](../documents/SDD/030_SDD_skills.md)<!--r455557823047--> 의 [스킬구성](../documents/SDD/030_SDD_skills/010_scope.md)<!--r375666842708-->~[분량상한](../documents/SDD/030_SDD_skills/010_scope.md)<!--r835528034599-->** 가 갖는다.
 > 여기 옮겨 적으면 두 벌이 되어 반드시 갈라진다(SSOT).
 
 <!--tag:head_table-->

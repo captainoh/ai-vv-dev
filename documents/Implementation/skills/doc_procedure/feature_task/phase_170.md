@@ -10,7 +10,7 @@ tag: t828443067964
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 설계는 [옮김절차](../../../../SDD/030_SDD_skills.md)<!--r394192543430--> |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 설계는 [옮김절차](../../../../SDD/030_SDD_skills/050_procedures.md)<!--r394192543430--> |
 | **조율** | [`toolchain_portability`](../../../../Works/toolchain_portability/work_plan.md)<!--r658745035430--> — 갈래 B |
 
 ## 판정 둘을 먼저 밟았다

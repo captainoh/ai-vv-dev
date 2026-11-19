@@ -572,7 +572,7 @@ def rotate_log(f: Path) -> None:
 
 def keep_answer(path: str | None, source: str, judged: str,
                 result: list[tuple], answer: str, text: str = "",
-                repo: str = "", worktree: str = "") -> None:
+                repo: str = "", worktree: str = "", asks: dict | None = None) -> None:
     """검토가 돈 회차를 남긴다 — 지적 0 은 등급만(`Q-397` · 2026-11-12) · 지적이 있으면 «두 층» (Q-143 · 2026-08-27).
 
     | 층 | 언제 | 무엇 |
@@ -624,6 +624,11 @@ def keep_answer(path: str | None, source: str, judged: str,
         # 🔴 «시각» 을 남긴다 (`Q-369` · 2026-11-07) — 답 행에 없어 회차의 차례를 행 순서로만 알았다.
         verdict = ([{"item": i, "grade": g, "why": w, "lines": coord.get(i, "")} for i, g, w in result]
                    if found else [{"item": i, "grade": g} for i, g, _ in result])   # 지적 0 — 등급만
+        # 🔴 물음 머리 구절을 항목마다 싣는다 (Q-492 · 2026-11-19) — 지적 0 행은 답 글이 없어
+        #    기록만으로는 무엇을 물었는지 몰랐다(묶음 3 의 직접 회차). 화면 한 줄과 같은 값이다.
+        if asks:
+            for v in verdict:
+                v["ask"] = asks.get(v["item"], "")
         row = json.dumps({"repo": repo, "judged": judged, "source": source,
                           "at": datetime.now().isoformat(timespec="seconds"),
                           "digest": hashlib.sha1(text.encode("utf-8")).hexdigest()[:12] if text else "",
@@ -753,6 +758,24 @@ def rerun_hint(root: Path, rel: str, timeout: int) -> str:
     return (f"[표면] 검토 없음 — 지적 0 이 아니다. 직접 회차로 다시 돌린다: "
             f"python {Path(__file__).resolve().as_posix()} --root {root.as_posix()} "
             f"--file {rel} --timeout {longer}")
+
+
+def asked_heads(prompt: str) -> str:
+    """이 회차가 물은 것 — «C1 <머리 구절> · C2 <머리 구절>» (Q-492 · 2026-11-19).
+
+    🔴 «물음 2» 만으로는 무엇을 물었는지 모른다 — 보고를 받는 쪽이 내용 검토를 못 했다
+       (`doc-coordinate` 함정 3). 머리 구절은 물음 줄에서 «—» 앞까지다.
+    """
+    return " · ".join(f"{item} {head}" for item, head in asked_head_map(prompt).items())
+
+
+def asked_head_map(prompt: str) -> dict[str, str]:
+    """물음 번호 → 머리 구절 — 화면 한 줄과 기록 행이 같은 값을 쓴다(Q-492)."""
+    return {item: re.sub(r"\s+", " ", strip_tags(rest.split(" — ")[0])).strip()   # 숨은 번호는 화면 글자가 아니다
+            for item, rest in QUESTION.findall(prompt)}
+
+
+QUESTION = re.compile(r"^([A-Z]\d)\s+\([^)]*\)\s+(.+)$", re.M)
 
 
 def _judge_output(code: int, stdout: str, stderr: str) -> tuple[bool, str]:
@@ -1299,10 +1322,13 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    🔴 정보가 없던 것이 아니라 «늦게» 왔다 — 순서만 바꾼다.
     print(f"[표면] {where} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}"
           + left_note(text, entry, digest))
+    asks = asked_head_map(prompt)
+    if asks:                               # 🔴 무엇을 물었나 — 요약 줄 «바로 아래» 한 줄 (Q-492)
+        print(f"  물음: {asked_heads(prompt)}")
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
-    keep_answer(log, rel, rel, result, out, text, repo, worktree=wt)
+    keep_answer(log, rel, rel, result, out, text, repo, worktree=wt, asks=asks)
     if defer_state:
         # 🔴 전수 fan-off 회차에서는 «부모가» 한 번에 쓴다 (2026-09-10).
         #    자식마다 상태를 통째로 쓰면 «마지막 하나만» 남는다 —

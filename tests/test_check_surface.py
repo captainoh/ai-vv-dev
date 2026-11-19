@@ -357,6 +357,37 @@ class TestPortableRules(unittest.TestCase):
                 S.run_one(root, self.CHAIN, "echo", 30, False)
         return [l for l in buf.getvalue().splitlines() if l.strip()]
 
+    def test_물음_내용을_요약_줄_아래_한_줄로(self):
+        """Q-492 — «물음 2» 만으로는 무엇을 물었는지 모른다. 물음 머리 구절을 한 줄로 찍는다."""
+        out = self._once((True, "ITEM C1 JUDGE No LINES -\nITEM C2 JUDGE No LINES -"))
+        self.assertRegex(out[0], r"물음 \d+ · 지적 \d+")
+        self.assertTrue(out[1].startswith("  물음: C1 "), out)
+        self.assertIn(" · C2 ", out[1])
+        self.assertNotIn("(줄 범위)", out[1], "머리 구절만 — 물음 줄의 꼴 표지는 싣지 않는다")
+        self.assertNotRegex(out[1], r"지적 [1-9]", "hook 의 지적 판독(`FINDING`)에 걸리면 안 된다")
+
+    def test_기록에도_물음_머리_구절(self):
+        """Q-492 물음 가) — 지적 0 행은 답 글을 싣지 않으니 기록만으로 무엇을 물었는지 알게 한다."""
+        import io, json, tempfile
+        from contextlib import redirect_stdout
+        from unittest import mock
+        import check_surface as S
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d)
+            log = Path(d) / "log.jsonl"
+            with mock.patch.object(S, "run_external",
+                                   lambda *a, **k: (True, "ITEM C1 JUDGE No LINES -\nITEM C2 JUDGE No LINES -")), \
+                    mock.patch.object(S, "reviewing_now", lambda r: False), \
+                    mock.patch.object(S, "quota_until", lambda c: 0), \
+                    redirect_stdout(io.StringIO()):
+                S.run_one(root, self.CHAIN, "echo", 30, False, log=str(log))
+            row = json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
+        self.assertEqual(row["answer"], "", "지적 0 행은 답 글을 싣지 않는다 — 그래서 머리 구절이 필요하다")
+        asks = {v["item"]: v.get("ask", "") for v in row["verdict"]}
+        self.assertEqual(set(asks), {"C1", "C2"})
+        self.assertTrue(all(asks.values()), asks)
+        self.assertNotIn("(줄 범위)", " ".join(asks.values()))
+
     def test_시간_초과는_검토_없음을_밝힌다(self):
         """Q-486 — 끊긴 회차가 «지적 0» 으로 읽히지 않게 «검토 없음» 과 직접 회차 명령을 붙인다."""
         out = self._once((False, "시간 초과 — 30초에 끊었다"))

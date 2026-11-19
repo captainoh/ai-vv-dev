@@ -246,6 +246,8 @@ source:
 
 ## 변경이력
 
+- **2026-11-19 (`Q-502`)** — [Phase 173](feature_task/phase_173.md) 을 열었다 — Codex · Antigravity hook 변환 handler 가 공백 든 저장소 경로를 만나면 생성물을 쓰지 않고 멈춘다(감시 설계 [DD-RM-44]<!--r836101048345--> `§18.5` · 사람 결정 «가) 배포 전제 + 멈춤») · 조율은 [묶음 2 계획서](../../../Works/deploy_codex_q497_q502/work_plan.md)(Claude Opus 5.5).
+
 - **2026-11-19 (`Q-480` · `Q-483` 의 일부)** — [Phase 171](feature_task/phase_171.md)<!--r555431140898--> 을 열었다 — `hook H5` · `H10` · `H12` 진입점에 최상위 예외 받기(stderr 한 줄 · «조용함» 꼴 · `exit 0`) · handoff 안내의 회수된 낱말 «session» 을 뺐다(Claude Opus 5.5).
 
 - **2026-11-17 (2차)** — [Phase 170](feature_task/phase_170.md)<!--r344951244075--> — `implements` 에 [DD-RM-85]<!--r679743071955--> 를 이었다 · hook 이 실행기를 거쳐 장치에서 python 을 고른다(`Q-325`)(Claude Opus 5.5).

@@ -26,6 +26,16 @@ function Get-HookPythonName {
   return 'python'
 }
 
+function Assert-HookRepoRootNoSpace([string]$root) {
+  # 저장소 경로에 공백이 있으면 생성물을 쓰기 «전» 에 멈춘다(대기열 Q-502 · SDD §18.5 [DD-RM-44]<!--r836101048345-->).
+  # 🔴 변환은 인용을 걷은 명령을 내놓는다 — 공백 경로는 인자가 갈려 hook 이 소리 없이 죽는다.
+  #    지키는 꼴(감싼 실행 파일 · 짧은 경로)은 두지 않는다 — 배포 전제(«공백 없는 경로») 로 정했다(사람 결정 2026-11-19).
+  # 🔴 이미 있는 생성물은 건드리지 않는다 — 깨진 것으로 덮지 않는다.
+  if ($root -match '\s') {
+    throw "[hook 변환] 저장소 경로에 공백이 있다: $root — 공백 없는 경로로 옮긴 뒤 다시 배포한다(SDD §18.5)"
+  }
+}
+
 function Set-HookPythonName([string]$cmd, [string]$name) {
   # 원본 명령(이미 경로를 박고 인용을 걷은 꼴)의 해석기 자리를 $name 으로 바꾼다.
   #   sh <…>/hooks/run_python.sh <스크립트> …  →  <name> <스크립트> …   (실행기를 벗긴다)

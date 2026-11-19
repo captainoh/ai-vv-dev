@@ -131,6 +131,35 @@ def test_배포기_overlay_파일은_결손이_아니다(tmp_path):
     assert "미등록 자산" not in out
 
 
+def test_배포기_숨김_속성_파일은_자산으로_세지_않는다(tmp_path):
+    """탐색기가 남기는 숨김 파일이 규칙 밖에 있어도 결손이 아니다(대기열 Q-497 · 설계 DD-TM-01 §5)."""
+    if os.name != "nt":
+        pytest.skip("숨김 속성은 Windows 에만 있다")
+    import ctypes
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    _directives(root, "Thumbs.db")
+    hidden = 0x2                                   # FILE_ATTRIBUTE_HIDDEN — 셸 명령(attrib)에 기대지 않는다
+    assert ctypes.windll.kernel32.SetFileAttributesW(str(root / "directives" / "Thumbs.db"), hidden)
+    r = _run(root, home, "install.ps1", "-Validate")
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "미등록 자산" not in out
+
+
+def test_배포기_점_이름_파일은_자산으로_세지_않는다(tmp_path):
+    """다른 장치에서 옮겨 온 .DS_Store 는 숨김 속성이 없어도 결손이 아니다 — 장치마다 답이 같다(Q-497)."""
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    _directives(root, ".DS_Store")
+    r = _run(root, home, "install.ps1", "-Validate")
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "미등록 자산" not in out
+
+
 # ── 적용기 `bootstrap_profile.ps1 -Validate` ───────────────────────────────
 
 def test_적용기_적용_전_빈_작업공간이면_0_이_아니다(tmp_path):

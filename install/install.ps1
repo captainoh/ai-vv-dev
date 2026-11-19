@@ -440,6 +440,9 @@ if ($Validate) {
   #    🔴 mode: none 도 규칙이다 — 그 아래는 결손이 아니다([DD-TM-03]<!--r471504244070--> 의 none 문단).
   #    🔴 자산 폴더 목록을 따로 두지 않는다 — 선언의 src 에서 뽑는다. 따로 두면 두 번째 «등록» 이 되어 같은 잊음이 옮겨 갈 뿐이다.
   #    🔴 git 에 기대지 않는다 — 시험의 임시 저장소는 git 저장소가 아니다. 파일 시스템을 읽는다.
+  #    🔴 숨김 파일(점으로 시작하는 마디 · 숨김 속성)은 세지 않는다(Q-497) — 탐색기 · Finder 가 남기는 파일이
+  #       장치마다 결손이 되면 같은 저장소가 한 장치에서 통과하고 다른 장치에서 실패한다. 점 이름은 속성과 따로 본다 —
+  #       다른 장치에서 옮겨 온 .DS_Store 는 Windows 에서 숨김 속성이 없다.
   $covered = @(foreach ($rule in $manifest.rules) {   # 인덱싱 접근 — overlay 가 없는 규칙의 StrictMode 크래시 방지
     ([string]$rule['src']).TrimEnd('/')
     if ($rule['overlay']) { foreach ($v in $rule['overlay'].Values) { ([string]$v).TrimEnd('/') } }
@@ -450,6 +453,12 @@ if ($Validate) {
     if (-not (Test-Path -LiteralPath $topPath -PathType Container)) { continue }   # 없는 자산 폴더는 결손이 아니다
     foreach ($af in @(Get-ChildItem -LiteralPath $topPath -Recurse -File -Force -ErrorAction SilentlyContinue)) {
       $rel = $af.FullName.Substring($RepoRoot.Length).TrimStart('\', '/') -replace '\\', '/'
+      if (@($rel -split '/' | Where-Object { $_.StartsWith('.') }).Count) { continue }   # 점 이름 마디
+      $hidden = $false
+      for ($it = $af; $it -and $it.FullName.Length -gt $topPath.Length; $it = $(if ($it -is [System.IO.FileInfo]) { $it.Directory } else { $it.Parent })) {
+        if ($it.Attributes -band [System.IO.FileAttributes]::Hidden) { $hidden = $true; break }   # 파일이나 자산 폴더 아래 조상의 숨김 속성
+      }
+      if ($hidden) { continue }
       $hit = $false
       foreach ($c in $covered) { if ($rel -eq $c -or $rel.StartsWith("$c/")) { $hit = $true; break } }
       if (-not $hit) { Write-Warning "미등록 자산: $rel — manifest 의 어느 규칙에도 없다(배포하지 않을 것이면 mode: none 으로 밝힌다)"; $bad++ }

@@ -69,6 +69,7 @@ function Convert-Command([string]$cmd, [string]$root) {
 $srcFile = Join-Path $Src 'hooks.json'
 if (-not (Test-Path $srcFile)) { throw "SoT 를 찾지 못했다: $srcFile" }
 if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $Src '..')).Path }
+Assert-HookRepoRootNoSpace $RepoRoot   # 🔴 쓰기 «전» — 공백 경로면 생성물을 쓰지 않고 멈춘다(SDD §18.5)
 
 # 🔴 해석기는 «이 장치» 에서 고른다 — 생성물은 장치마다 따로 만든다([DD-RM-85]<!--r679743071955-->)
 $pyName = Get-HookPythonName

@@ -104,6 +104,8 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 
 ## 변경이력
 
+- **2026-11-19 (Q-497)** — [Phase 11](feature_task/phase_11.md) — 미등록 자산 걷기가 숨김 파일(점 이름 마디 · 숨김 속성)을 세지 않는다(설계 DD-TM-01 · 시험 `tests/test_validate_exit_code.py`) · 조율은 [묶음 2 계획서](../../../Works/deploy_codex_q497_q502/work_plan.md).
+
 - **2026-11-19 (Q-481)** — [Phase 10](feature_task/phase_10.md)<!--r461085564964--> — 배포기 `-Validate` 가 규칙이 맡는 자산 폴더 아래 어느 규칙에도 들지 않는 파일을 «미등록 자산» 결손으로 센다(설계 DD-TM-01 · 시험 계획 IT-45 · 시험 `tests/test_validate_exit_code.py`) · 조율은 [묶음 2 계획서](../../../Works/deploy_export_q481_q488/work_plan.md)<!--r472629281830-->.
 
 - **2026-11-19 (Q-479)** — [Phase 09](feature_task/phase_09.md)<!--r151647614729--> — 배포기 `-Validate` 가 결손을 세어 끝에서 종료 코드로 · `sync_all.ps1` 이 그 값을 넘겨받는다(설계 DD-TM-01 의 «-Validate» 계약 · 시험 `tests/test_validate_exit_code.py`) · 조율은 [Q-479 계획서](../../../Works/validate_exit_code_q479/work_plan.md)<!--r229047495254-->.

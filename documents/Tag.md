@@ -682,7 +682,7 @@ tag: t299259570106
 | Q-372 | `597504220190` | Q-372 |  | 수동 | [entry_2026-11-07_q372_undecided_host_run.md](Project_Task/completed_661_690/entry_2026-11-07_q372_undecided_host_run.md) | (파일) | 2 |
 | Q-373 | `339687450590` | Q-373 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-374 | `774512895880` | Q-374 |  | 수동 | [entry_2026-11-07_q374_sdd_pilot_feedback_round4.md](Project_Task/completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md) | (파일) | 23 |
-| Q-375 | `943543687467` | Q-375 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 11 |
+| Q-375 | `943543687467` | Q-375 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 13 |
 | Q-376 | `866980144891` | Q-376 |  | 수동 | [entry_2026-11-17_q376_workspace_principles_load_margin.md](Project_Task/completed_751_780/entry_2026-11-17_q376_workspace_principles_load_margin.md) | (파일) | 9 |
 | Q-377 | `431028354421` | Q-377 |  | 수동 | [entry_2026-11-06_q377_agents_tracked_overlap.md](Project_Task/completed_661_690/entry_2026-11-06_q377_agents_tracked_overlap.md) | (파일) | 1 |
 | Q-378 | `910556170591` | Q-378 |  | 수동 | [entry_2026-11-13_q378_repo_session_entry.md](Project_Task/completed_691_720/entry_2026-11-13_q378_repo_session_entry.md) | (파일) | 7 |
@@ -784,11 +784,24 @@ tag: t299259570106
 | Q-472 | `293657726300` | Q-472 |  | 수동 | [entry_2026-11-19_sdd_redundancy_030.md](Project_Task/completed_751_780/entry_2026-11-19_sdd_redundancy_030.md) | (파일) | 7 |
 | Q-473 | `466613743511` | Q-473 |  | 수동 | [entry_2026-11-19_sdd_redundancy_030.md](Project_Task/completed_751_780/entry_2026-11-19_sdd_redundancy_030.md) | 772차 · 2026-11-19 — 스킬 설계의 코드 되풀이… | 6 |
 | Q-474 | `208693194532` | Q-474 |  | 수동 | [entry_2026-11-19_sdd_redundancy_030.md](Project_Task/completed_751_780/entry_2026-11-19_sdd_redundancy_030.md) | 772차 · 2026-11-19 — 스킬 설계의 코드 되풀이… | 6 |
-| Q-475 | `213942617012` | Q-475 |  | 수동 | [entry_2026-11-19_q475_coordinate_overlap.md](Project_Task/completed_751_780/entry_2026-11-19_q475_coordinate_overlap.md) | (파일) | 2 |
+| Q-475 | `213942617012` | Q-475 |  | 수동 | [entry_2026-11-19_q475_coordinate_overlap.md](Project_Task/completed_751_780/entry_2026-11-19_q475_coordinate_overlap.md) | (파일) | 3 |
 | Q-476 | `741924657627` | Q-476 |  | 수동 | [entry_2026-11-19_q476_ledger_form.md](Project_Task/completed_751_780/entry_2026-11-19_q476_ledger_form.md) | (파일) | 2 |
 | Q-477 | `891207314702` | Q-477 |  | 수동 | [entry_2026-11-19_sdd_redundancy_030.md](Project_Task/completed_751_780/entry_2026-11-19_sdd_redundancy_030.md) | 772차 · 2026-11-19 — 스킬 설계의 코드 되풀이… | 5 |
 | Q-478 | `282100914142` | Q-478 |  | 수동 | [entry_2026-11-19_q478_sdd_head_sentence.md](Project_Task/completed_751_780/entry_2026-11-19_q478_sdd_head_sentence.md) | (파일) | 2 |
 | Q-479 | `799758669763` | Q-479 |  | 수동 | [entry_2026-11-19_q479_validate_exit_code.md](Project_Task/completed_751_780/entry_2026-11-19_q479_validate_exit_code.md) | (파일) | 7 |
+| Q-480 | `100149532719` | Q-480 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-481 | `935221003666` | Q-481 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-482 | `130712079383` | Q-482 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-483 | `179424329461` | Q-483 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-484 | `244113718361` | Q-484 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-485 | `835131600128` | Q-485 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-486 | `632157398904` | Q-486 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-487 | `781888047022` | Q-487 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-488 | `615642740954` | Q-488 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-489 | `849907460139` | Q-489 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-490 | `968068838919` | Q-490 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-491 | `350632849885` | Q-491 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-492 | `199298491539` | Q-492 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |
@@ -2087,7 +2100,7 @@ tag: t299259570106
 | entry_2026-11-14_w21_parallel_scheduling | `892578476637` |  |  | 수동 | [entry_2026-11-14_w21_parallel_scheduling.md](Project_Task/completed_691_720/entry_2026-11-14_w21_parallel_scheduling.md) | (파일) | 1 |
 | entry_2026-11-17_ocd_split | `839019583969` |  |  | 수동 | [entry_2026-11-17_ocd_split.md](Project_Task/completed_751_780/entry_2026-11-17_ocd_split.md) | (파일) | 2 |
 | entry_2026-11-18_ledger_mechanism_analysis | `441649135553` |  |  | 수동 | [entry_2026-11-18_ledger_mechanism_analysis.md](Project_Task/completed_751_780/entry_2026-11-18_ledger_mechanism_analysis.md) | (파일) | 1 |
-| entry_2026-11-18_ledger_plan_gaps | `135932677273` |  |  | 수동 | [entry_2026-11-18_ledger_plan_gaps.md](Project_Task/completed_751_780/entry_2026-11-18_ledger_plan_gaps.md) | (파일) | 2 |
+| entry_2026-11-18_ledger_plan_gaps | `135932677273` |  |  | 수동 | [entry_2026-11-18_ledger_plan_gaps.md](Project_Task/completed_751_780/entry_2026-11-18_ledger_plan_gaps.md) | (파일) | 3 |
 | entry_2026-11-19_sdd_code_redundancy_analysis | `997292305535` |  |  | 수동 | [entry_2026-11-19_sdd_code_redundancy_analysis.md](Project_Task/completed_751_780/entry_2026-11-19_sdd_code_redundancy_analysis.md) | (파일) | 1 |
 | entry_2026-11-19_sdd_redundancy_000_010 | `932533673606` |  |  | 수동 | [entry_2026-11-19_sdd_redundancy_000_010.md](Project_Task/completed_751_780/entry_2026-11-19_sdd_redundancy_000_010.md) | (파일) | 1 |
 | entry_2026-11-19_sdd_redundancy_020_back | `849881909755` |  |  | 수동 | [entry_2026-11-19_sdd_redundancy_020_back.md](Project_Task/completed_751_780/entry_2026-11-19_sdd_redundancy_020_back.md) | (파일) | 1 |
@@ -3068,7 +3081,7 @@ tag: t299259570106
 | walkthrough | `105457846145` |  |  | 수동 | [walkthrough.md](Works/phase_upstream_link/walkthrough.md) | (파일) | 5 |
 | walkthrough | `108288449855` |  |  | 수동 | [walkthrough.md](Works/parallel_scheduling_w21/walkthrough.md) | (파일) | 5 |
 | walkthrough | `110066486756` |  |  | 수동 | [walkthrough.md](Works/sdd_conformance_q439_030_000/walkthrough.md) | (파일) | 3 |
-| walkthrough | `116754204487` |  |  | 수동 | [walkthrough.md](Works/sdd_trim_020_front/walkthrough.md) | (파일) | 5 |
+| walkthrough | `116754204487` |  |  | 수동 | [walkthrough.md](Works/sdd_trim_020_front/walkthrough.md) | (파일) | 8 |
 | walkthrough | `118128910821` |  |  | 수동 | [walkthrough.md](Works/doc_system_design_layer/walkthrough.md) | (파일) | 6 |
 | walkthrough | `118331990371` |  |  | 수동 | [walkthrough.md](Works/generated_index_head_region/walkthrough.md) | (파일) | 4 |
 | walkthrough | `120315222175` |  |  | 수동 | [walkthrough.md](Works/doc_system_rationale_extract/walkthrough.md) | (파일) | 5 |
@@ -3084,7 +3097,7 @@ tag: t299259570106
 | walkthrough | `140527429760` |  |  | 수동 | [walkthrough.md](Works/spec_repo_sdd_normative_rm_top/walkthrough.md) | (파일) | 4 |
 | walkthrough | `148344382419` |  |  | 수동 | [walkthrough.md](Works/sdd_deploy_split/walkthrough.md) | (파일) | 9 |
 | walkthrough | `150137953638` |  |  | 수동 | [walkthrough.md](Works/memory_rename/walkthrough.md) | (파일) | 2 |
-| walkthrough | `152130818791` |  |  | 수동 | [walkthrough.md](Works/sdd_redundancy_030/walkthrough.md) | (파일) | 4 |
+| walkthrough | `152130818791` |  |  | 수동 | [walkthrough.md](Works/sdd_redundancy_030/walkthrough.md) | (파일) | 7 |
 | walkthrough | `153801566663` |  |  | 수동 | [walkthrough.md](Works/section_count_check/walkthrough.md) | (파일) | 7 |
 | walkthrough | `155645890667` |  |  | 수동 | [walkthrough.md](Works/entrypoint_declaration/walkthrough.md) | (파일) | 4 |
 | walkthrough | `156112405095` |  |  | 수동 | [walkthrough.md](Works/parallel_bundles_w19/walkthrough.md) | (파일) | 3 |
@@ -3315,7 +3328,7 @@ tag: t299259570106
 | walkthrough | `582659611838` |  |  | 수동 | [walkthrough.md](Works/header_row_impl_family/walkthrough.md) | (파일) | 8 |
 | walkthrough | `583292119395` |  |  | 수동 | [walkthrough.md](Works/surface_answer_keep_w13/walkthrough.md) | (파일) | 5 |
 | walkthrough | `583493771503` |  |  | 수동 | [walkthrough.md](Works/tool_parser_fixes_q452_q453/walkthrough.md) | (파일) | 6 |
-| walkthrough | `591161136647` |  |  | 수동 | [walkthrough.md](Works/sdd_redundancy_unit_000_010/walkthrough.md) | (파일) | 5 |
+| walkthrough | `591161136647` |  |  | 수동 | [walkthrough.md](Works/sdd_redundancy_unit_000_010/walkthrough.md) | (파일) | 9 |
 | walkthrough | `593827407642` |  |  | 수동 | [walkthrough.md](Works/test_runner_of_record/walkthrough.md) | (파일) | 6 |
 | walkthrough | `598075761715` |  |  | 수동 | [walkthrough.md](Works/antigravity_alignment/walkthrough.md) | (파일) | 4 |
 | walkthrough | `599550665349` |  |  | 수동 | [walkthrough.md](Works/skill_section_sync/walkthrough.md) | (파일) | 5 |
@@ -3408,7 +3421,7 @@ tag: t299259570106
 | walkthrough | `789877787728` |  |  | 수동 | [walkthrough.md](Works/stage_drift_verdict/walkthrough.md) | (파일) | 9 |
 | walkthrough | `791524608395` |  |  | 수동 | [walkthrough.md](Works/marker_notation/walkthrough.md) | (파일) | 10 |
 | walkthrough | `792485071457` |  |  | 수동 | [walkthrough.md](Works/decl_heading_check_q443/walkthrough.md) | (파일) | 6 |
-| walkthrough | `792664801536` |  |  | 수동 | [walkthrough.md](Works/sdd_redundancy_020_back/walkthrough.md) | (파일) | 5 |
+| walkthrough | `792664801536` |  |  | 수동 | [walkthrough.md](Works/sdd_redundancy_020_back/walkthrough.md) | (파일) | 7 |
 | walkthrough | `793836848430` |  |  | 수동 | [walkthrough.md](Works/axis_vs_anchor_home/walkthrough.md) | (파일) | 9 |
 | walkthrough | `794085478180` |  |  | 수동 | [walkthrough.md](Works/chain_skill_for_implementation/walkthrough.md) | (파일) | 7 |
 | walkthrough | `794248830586` |  |  | 수동 | [walkthrough.md](Works/walkthrough_type_integrity/walkthrough.md) | (파일) | 6 |
@@ -3424,7 +3437,7 @@ tag: t299259570106
 | walkthrough | `813158083777` |  |  | 수동 | [walkthrough.md](Works/doc_consistency_audit/walkthrough.md) | (파일) | 2 |
 | walkthrough | `815210540462` |  |  | 수동 | [walkthrough.md](Works/format_section_split/walkthrough.md) | (파일) | 5 |
 | walkthrough | `816817590133` |  |  | 수동 | [walkthrough.md](Works/sdd_conformance_q439_040/walkthrough.md) | (파일) | 4 |
-| walkthrough | `819178896403` |  |  | 수동 | [walkthrough.md](Works/sdd_redundancy_040_050/walkthrough.md) | (파일) | 4 |
+| walkthrough | `819178896403` |  |  | 수동 | [walkthrough.md](Works/sdd_redundancy_040_050/walkthrough.md) | (파일) | 6 |
 | walkthrough | `819789941618` |  |  | 수동 | [walkthrough.md](Works/tag_regex_path_blind/walkthrough.md) | (파일) | 5 |
 | walkthrough | `819895533648` |  |  | 수동 | [walkthrough.md](Works/handoff_baseline_transfer/walkthrough.md) | (파일) | 5 |
 | walkthrough | `823104847679` |  |  | 수동 | [walkthrough.md](Works/surface_finding_log/walkthrough.md) | (파일) | 6 |

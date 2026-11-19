@@ -265,7 +265,13 @@ class TestRunOneGuards(_Guarded):
             p.kill()
             p.wait()
         self.assertEqual(rc, 0)
-        self.assertEqual(buf.getvalue().strip(), "", "되먹임을 내면 검토자 쪽 턴이 늘어난다")
+        # 🔴 화면에 «건너뛴다» 한 줄을 찍는다 (Q-485 · 2026-11-19) — 직접 회차에서 «건너뜀» 과 «돌지 않음» 을 가른다.
+        #    hook 은 «건너뛴다» 가 든 줄을 말하지 않으므로 검토자 쪽 턴은 늘지 않는다(아래 `TestHookReentry`).
+        said = buf.getvalue().strip()
+        self.assertTrue(said.startswith("[표면] "), said)
+        self.assertIn("다른 검토가 도는 중", said)
+        self.assertIn("건너뛴다", said)
+        self.assertEqual(len(said.splitlines()), 1)
         rows = self._rows(log)
         self.assertEqual(len(rows), 1)
         self.assertNotIn("failure", rows[0], "실패 줄에 섞이면 진짜 실패를 못 센다")
@@ -397,6 +403,17 @@ class TestHookReentry(unittest.TestCase):
         _, _, cmds, said = self._main({"stop_hook_active": False, "cwd": str(ROOT)}, raise_=OSError("no exe"))
         self.assertIn("부르지 못했다", said)
         self.assertFalse(any(c[0] == "kept" for c in cmds))
+
+    def test_reviewing_skip_line_is_not_said(self):
+        """검사기가 찍는 «다른 검토가 도는 중 — 건너뛴다» 줄을 hook 은 말하지 않는다 (Q-485).
+
+        🔴 검토자 «안» 의 hook 이 되먹임을 내면 그 턴이 늘어 몫을 더 쓴다([DD-RM-51] 1).
+        """
+        line = f"[표면] {S.REVIEWING_WHY} — 건너뛴다 (documents/SDD/x.md)\n"
+        for active in (False, True):
+            code, _, _, said = self._main({"stop_hook_active": active, "cwd": str(ROOT)}, stdout=line)
+            self.assertNotIn("건너뛴다", said)
+            self.assertEqual(code, 0)
 
     def test_first_stop_says_skips_as_before(self):
         """대조군 — 첫 Stop 은 종전대로 건너뜀도 말한다."""

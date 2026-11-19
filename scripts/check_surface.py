@@ -1233,13 +1233,17 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         return 0
 
     # 🔴 검토자 «안» 의 hook 이면 부르지 않는다 (`Q-247` · 2026-09-13) — 사슬을 끊는다.
-    #    «조용히» 끝낸다 — 되먹임을 내면 검토자 쪽 Stop hook 이 턴을 늘려 몫을 더 쓴다.
+    #    hook 에는 «조용히» 끝낸다 — 되먹임을 내면 검토자 쪽 Stop hook 이 턴을 늘려 몫을 더 쓴다.
     #    그래도 [SR-45] 대로 «건너뛰었다» 는 로그에 남긴다. 상태는 안 찍으니 다음에 다시 묻는다.
+    #    🔴 화면에는 «건너뛴다» 한 줄을 찍는다 (Q-485 · 2026-11-19) — 직접 회차에서 «건너뜀» 과
+    #       «돌지 않음» 을 못 갈랐다(기록에만 `skipped` 가 남았다). hook 은 «건너뛴다» 가 든 줄을
+    #       사람에게 말하지 않으므로(`surface_check_notice.judge`) 검토자 쪽 턴은 늘지 않는다.
     #    🔴 흩은 형제는 묻지 않는다 — 전수 · `--file` 여럿 · hook 모두(W18 · [DD-RM-51]<!--r518019415053-->).
     #       형제 프로세스가 각자 표지를 두므로 서로를 막게 된다. 겹침은 상태 쓰기 보호가 받는다.
     if not (sweep or sibling) and reviewing_now(root):
         keep_failure(log, rel, rel, f"{REVIEWING_WHY} — 검토자 안의 hook 일 수 있다",
                      len(prompt), len(fresh), repo, key=SKIPPED_KEY, worktree=wt)
+        print(f"[표면] {REVIEWING_WHY} — 건너뛴다 ({rel}) · 상태를 쓰지 않았다. 다음 회차가 다시 묻는다")
         return 0
     # 🔴 몫이 소진 중이면 부르지 않는다 (`Q-247`) — 부르면 Stop 마다 몇 분씩 막힌다.
     until = quota_until(cmd)

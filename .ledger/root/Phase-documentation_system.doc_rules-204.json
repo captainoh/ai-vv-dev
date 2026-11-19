@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-documentation_system.doc_rules-204",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261119-k",
+  "issued_at": "2026-11-19T19:09:42",
+  "by": "local_c73eac98-153a-40e5-80db-7012cc14184f",
+  "purpose": "Q-495 체계 §5.2 frontmatter 를 050_format.md 에서 053_frontmatter.md 로 떼기"
+}

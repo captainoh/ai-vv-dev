@@ -1149,7 +1149,7 @@ python scripts/check_docs.py --root <루트> --print-config
 | `source:` | frontmatter | 신선도의 **근거 파일** |
 | `<!--tag:no_check-->` | 줄 끝·칸 끝 | 그 줄 전체를 검사 면제 |
 | 〃 | 링크·별명에 **인접** | **그 토큰만** 면제(`v8.171`) |
-| `type` × `status` | frontmatter | **수명주기를 유도한다**([체계 §5.2.2](../documentation_system/050_format.md)<!--r724679467044-->) |
+| `type` × `status` | frontmatter | **수명주기를 유도한다**([체계 §5.2.2](../documentation_system/053_frontmatter.md)<!--r724679467044-->) |
 
 셋째가 가장 크다 — 갱신형이냐 박제냐가 여기서 갈리므로 값이 틀리면 판정이 통째로 뒤집힌다.
 

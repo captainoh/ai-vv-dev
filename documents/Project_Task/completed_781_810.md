@@ -19,3 +19,4 @@ entrypoint: directory
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
 | 781 | 2026-11-19 | [배포기의 미등록 자산 걷기가 숨김 파일을 세지 않고, hook 변환 handler 가 공백 든 저장소 경로에서 쓰지 않고 멈춘다(`Q-497` · `Q-502`) · 판 그대로](completed_781_810/entry_2026-11-19_q497_q502_hidden_files_space_path.md) | — |
+| 782 | 2026-11-19 | [크기 문턱을 넘은 문서 셋 가운데 체계 §5.2 frontmatter 규격만 `053_frontmatter.md` 로 뗐다(`Q-495`) · `v8.312`](completed_781_810/entry_2026-11-19_q495_frontmatter_split.md) | — |

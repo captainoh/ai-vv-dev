@@ -351,6 +351,7 @@ tag: t489237488650
 | `doc_eol_check` | [문서의 줄끝을 검사가 보게 한다](doc_eol_check/walkthrough.md)<!--r808572276769--> | 2026-08-28 |
 | `doc_ref_hidden_key` | [`documents/` 의 참조에도 열쇠를 붙인다](doc_ref_hidden_key/walkthrough.md)<!--r681099321047--> | 2026-08-19 |
 | `doc_size_alarm_q329` | [문서가 «나눌 만큼» 커지면 기계가 알린다 `Q-329`](doc_size_alarm_q329/walkthrough.md)<!--r836061006375--> | 2026-11-17 |
+| `doc_split_q495` | [묶음 (5) 문서 나누기(Q-495)](doc_split_q495/walkthrough.md)<!--r992408017227--> | 2026-11-19 |
 | `doc_split_skill` | [커진 문서를 여러 파일로 나누는 skill `doc-split`](doc_split_skill/walkthrough.md)<!--r528790070224--> | 2026-10-29 |
 | `doc_symbol_liveness` | [문서가 가리키는 코드 심볼](doc_symbol_liveness/walkthrough.md)<!--r243475014676--> | 2026-08-28 |
 | `doc_system_design_layer` | [문서 체계를 설계·구현 층에 올린다](doc_system_design_layer/walkthrough.md)<!--r118128910821--> | 2026-08-09 |

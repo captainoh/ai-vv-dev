@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-19
-status: draft
+status: closed
 tag: t147527759488
 ---
 
@@ -10,7 +10,7 @@ tag: t147527759488
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-495]<!--r330672670317--> 크기 문턱(`검사 D69`)을 넘은 문서 셋을 나눌지 정한다 |
+| **대기열** | [Q-495](../../Project_Task/completed_781_810/entry_2026-11-19_q495_frontmatter_split.md)<!--r330672670317--> 크기 문턱(`검사 D69`)을 넘은 문서 셋을 나눌지 정한다 |
 | **변경 대상** | `documents/documentation_system/050_format.md`(문서 A — 4.1 절 경계안대로 체계 §5.2 를 뗀다) |
 | **변경 대상** | `documents/documentation_system/053_frontmatter.md`(문서 A 새 파일 — 체계는 짝 폴더가 아니라 «번호 형제 파일» 꼴이다) |
 | **변경 대상** | `documents/documentation_system/README.md`(문서 A — 파일 지도 줄 · 절 → 파일 표 한 행씩) |

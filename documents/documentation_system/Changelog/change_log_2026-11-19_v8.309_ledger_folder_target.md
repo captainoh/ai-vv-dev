@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-11-19
 status: reviewed
+tag: t641436687532
 ---
 
 # 2026-11-19 · v8.309 — 묶음 계획서 «변경 대상» 에 번호 받을 Phase 를 폴더로 적는다
@@ -10,9 +11,9 @@ status: reviewed
 | 항목 | 내용 |
 |------|------|
 | **대상** | 050_format.md 의 «묶음을 함께 열 계획서» 표 한 행과 그 아래 세 줄 · `number_ledger.py` 의 «변경 대상» 읽기(폴더 대상 · 겹침 · 계획 밖) |
-| **색인** | [CHANGELOG](../CHANGELOG.md) |
+| **색인** | [CHANGELOG](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다 |
-| **경위** | 조율형 [ledger_phase_folder_q491](../../Works/ledger_phase_folder_q491/work_plan.md) · 대기열 `Q-491` |
+| **경위** | 조율형 [ledger_phase_folder_q491](../../Works/ledger_phase_folder_q491/work_plan.md)<!--r783983084458--> · 대기열 `Q-491` |
 
 ## 왜 올리나
 

@@ -1,7 +1,8 @@
 ---
 type: phase
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t700831351681
 ---
 
 ## Phase 299 — 장부가 계획서 «변경 대상» 의 «/» 로 끝나는 폴더를 폴더 대상으로 읽는다 (2026-11-19)
@@ -9,16 +10,16 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [297](phase_297.md)<!--r814484331987--> · 경위: 조율형 — [Q-491 계획서](../../../../Works/ledger_phase_folder_q491/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [297](phase_297.md)<!--r814484331987--> · 경위: 조율형 — [Q-491 계획서](../../../../Works/ledger_phase_folder_q491/work_plan.md)<!--r783983084458--> |
 | **대기열** | `Q-491` |
 | **이행** | 감시 설계 [DD-RM-80]<!--r507461917199-->(폴더 대상 · 겹침) · [DD-RM-82]<!--r185256378122-->(계획 밖에서 폴더 대상이 그 아래 파일을 품는다) |
 | **변경 대상** | `scripts/number_ledger.py`(`_resolve` · 새 `under` · `overlap` · `plan_shared` · `outside_plan`) · 시험 `tests/test_number_ledger.py`(`FolderTarget`) |
-| **상태** | 작업 단계 — 들이기를 기다림 · 판 `v8.309` |
+| **상태** | 닫았다(2026-11-19) — 완료 775차 · 판 `v8.309` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261119-e` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/ledger_phase_folder_q491/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/ledger_phase_folder_q491/work_task.md)<!--r574744096742--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

@@ -21,7 +21,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps
 ## 1. 명령으로 확인
 
 ```powershell
-pwsh install/install.ps1 -Validate                            # 중복 name·댕글링 링크 0
+pwsh install/install.ps1 -Validate                            # 중복 name·댕글링 링크·미등록 자산 0
 pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간> -Validate
 claude mcp list                                               # 등록된 서버가 connected
 python -m pytest tests                                        # IT-02·IT-12·IT-13 (정본 · 2026-08-25)
@@ -192,6 +192,8 @@ Install-Module powershell-yaml -Scope CurrentUser
 ---
 
 ## 변경이력
+
+- **2026-11-19 (2차)** — §1 배포기 `-Validate` 명령 주석에 «미등록 자산 0» 을 더했다(대기열 Q-481 · 설계 [DD-TM-01]<!--r504749541962--> · Claude Opus 5.5).
 
 - **2026-11-19** — §1 에 «두 `-Validate` 는 결손이면 0 이 아닌 종료 코드» 두 줄을 더했다(대기열 Q-479 · 설계 [DD-TM-02]<!--r924630875732--> · [DD-TM-01]<!--r504749541962--> · Claude Opus 5.5).
 

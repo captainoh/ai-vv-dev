@@ -404,6 +404,8 @@ class TestModeEnd(unittest.TestCase):
             ["/x/documents/session_handoff/session_handoff.md"]))
         self.assertIn("새로 썼다", out)
         self.assertNotIn("[안 쓴다]", out)
+        # 🔴 `session:` 키는 회수됐다(체계 `v8.169`) — 안내가 그 낱말을 규격으로 부르지 않는다(Q-483).
+        self.assertNotIn("session·", out)
 
     def test_done_move_alone_gets_the_other_branch(self):
         """`done/` 로 치우기만 한 것은 «쓴 것» 이 아니다 — 갈래와 승격을 안내한다."""

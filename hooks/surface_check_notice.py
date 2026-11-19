@@ -292,14 +292,37 @@ def log_file(root: Path) -> Path:
 
 def _keep_reentry_failure(root: Path, rel: str, why: str) -> None:
     """재진입 회차에서 검사기가 죽었다 — 말하지 않는 대신 기록에 남긴다([SR-45] · [DD-RM-51]<!--r518019415053--> 5)."""
+    _keep_hook_failure(root, rel, why, reentry=True)
+
+
+def _keep_hook_failure(root: Path, rel: str, why: str, reentry: bool = False) -> None:
+    """hook 이 검사기를 거치지 않고 끝낸 회차를 한 행 남긴다 — 검사기의 `keep_failure` 와 같은 꼴이다.
+
+    🔴 검토자 명령이 없는 회차도 여기로 온다 (Q-480 `B60` · 2026-11-19) — 종전에는 사람에게만 말하고
+       기록 행이 없어, 직접 부른 회차만 «설정 없음» 으로 셌다([DD-RM-17]<!--r286005509756--> «돌지 못한 회차»).
+    🔴 떼어 낸 작업 폴더면 그 이름을 `worktree` 키로 함께 밝힌다 (Q-484 · [DD-RM-72]<!--r405974970011-->) —
+       `repo` 는 원래 작업 폴더 이름 그대로다. `check_surface.worktree_name` 과 같은 판정이다.
+    """
     try:
         orig = harness.original_folder(root)
-        row = json.dumps({"repo": orig.name if orig else root.name, "judged": rel, "source": rel,
-                          "failure": why, "reentry": True,
-                          "at": datetime.now().isoformat(timespec="seconds")}, ensure_ascii=False)
-        with log_file(root).open("a", encoding="utf-8", newline="") as fh:
-            fh.write(row + NL)
+        data = {"repo": orig.name if orig else root.name, "judged": rel, "source": rel,
+                "failure": why, "via": "hook",
+                "at": datetime.now().isoformat(timespec="seconds")}
+        if orig is not None and orig.resolve() != root.resolve():
+            data["worktree"] = root.name
+        if reentry:
+            data["reentry"] = True
+        f = log_file(root)
+        with f.open("a", encoding="utf-8", newline="") as fh:
+            fh.write(json.dumps(data, ensure_ascii=False) + NL)
     except OSError:                        # 막지 않는다([SR-27])
+        return
+    # 🔴 회전은 검사기의 것을 쓴다 — 검토자 명령이 없는 장치는 Stop 마다 행이 붙는다(`B60`).
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import check_surface
+        check_surface.rotate_log(f)
+    except Exception:                      # noqa: BLE001 — 막지 않는다([SR-27])
         pass
 
 
@@ -327,6 +350,23 @@ def split_blocks(out: str) -> dict:
 
 
 def main() -> int:
+    """최상위 예외를 받는 껍데기 — 스스로 죽을 때는 `exit 0` 으로 빠진다 (Q-480 `B09` · [DD-RM-01]<!--r711883871262-->).
+
+    🔴 종전에는 설정 읽기 밖의 예외(판정 · harness 부르기)가 traceback 과 0 아닌 종료 코드로 끝났다 —
+       막지 않는 장치가 예외로 작업을 멈춘다([SR-27]). 까닭은 stderr 한 줄로 남긴다.
+    """
+    try:
+        return _main()
+    except Exception as e:                 # noqa: BLE001
+        print(f"[표면] 훅이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        try:
+            harness.silent()               # Codex · Antigravity 는 «조용함» 도 JSON 이다
+        except Exception:                  # noqa: BLE001
+            pass
+        return 0
+
+
+def _main() -> int:
     try:
         raw = sys.stdin.read()    # Stop hook 이 주는 JSON — `transcript_path` 가 여기 있다
     except Exception:             # noqa: BLE001 — stdin 이 없어도 계속한다
@@ -361,6 +401,9 @@ def main() -> int:
 
     if not cfg.get("cmd"):
         # 🔴 스위치가 아니라 «부를 것이 없다» 는 사실이다 ([SR-45]).
+        # 🔴 화면에만 두지 않는다 (Q-480 `B60`) — 문서마다 실패 행을 남겨 «돌지 못한 회차» 로 센다.
+        for rel in docs:
+            _keep_hook_failure(root, rel, "검토자가 설정되지 않았다", reentry=reentry)
         return harness.feedback(
             f"[표면] 검토자가 설정되지 않았다 — 사슬 문서 {len(docs)}건이 «검토 없이» 지나간다. "
             f"`{CONFIG}` 에 `cmd` 를 둔다", block=True, harness=h, payload=payload)

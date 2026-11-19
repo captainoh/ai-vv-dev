@@ -294,6 +294,25 @@ def judge(cmd: str) -> str | None:
 # ── 4. 껍데기 ───────────────────────────────────────────────────────
 
 def main() -> int:
+    """최상위 예외를 받는 껍데기 — 스스로 죽을 때는 `exit 0` 으로 빠진다 (Q-480 `B09` · [DD-RM-01]<!--r711883871262-->).
+
+    🔴 종전에는 판정 «뒤» 의 harness 부르기가 `try` 밖이라 거기서 난 예외가 traceback 과
+       0 아닌 종료 코드로 끝났다 — 판정기의 결함이 셸을 막는다. 까닭은 stderr 한 줄로 남긴다.
+    """
+    try:
+        return _main()
+    except Exception as e:                         # noqa: BLE001
+        print(f"[H12] 훅이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import harness  # noqa: E402
+            harness.silent()                       # Codex · Antigravity 는 «조용함» 도 JSON 이다
+        except Exception:                          # noqa: BLE001
+            pass
+        return 0
+
+
+def _main() -> int:
     try:
         payload = json.loads(sys.stdin.read() or "{}")
         if payload.get("tool_name") not in SHELL_TOOLS:

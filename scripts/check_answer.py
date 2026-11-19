@@ -421,9 +421,26 @@ def _reentered(payload: dict, h: str) -> bool:
         return False
 
 
+def _quiet_exit() -> int:
+    """실패해도 그 harness 의 «조용함» 꼴로 빠진다 — Codex · Antigravity 는 JSON 이 있어야 한다."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+        import harness as _h
+        _h.silent(harness=_H or None)
+    except Exception:                                       # noqa: BLE001
+        pass
+    return 0
+
+
 def main() -> int:
     """harness 계약을 지키는 껍데기 — 그 자리가 요구하면 stdout 에 JSON 을 남긴다."""
-    code, payload = _run()
+    try:
+        code, payload = _run()
+    except Exception as e:                                  # noqa: BLE001
+        # 🔴 스스로 죽을 때는 `exit 0` 으로 빠진다 (Q-480 `B09` · [DD-RM-01]<!--r711883871262-->) —
+        #    판정 밖 예외가 traceback 과 0 아닌 종료 코드로 끝나 작업을 멈췄다. 까닭은 stderr 한 줄.
+        print(f"[check_answer] 훅이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        return _quiet_exit()
     if _H in ("codex", "antigravity"):
         try:
             sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))

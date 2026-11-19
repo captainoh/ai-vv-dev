@@ -875,5 +875,84 @@ class PlanGaps(W21Base):
         self.assertNotIn("무시 규칙", out)
 
 
+class FolderTarget(W21Base):
+    """«변경 대상» 의 «/» 로 끝나는 백틱은 폴더 대상 — 그 아래 경로를 품는다([DD-RM-80] · [DD-RM-82] · `Q-491`).
+
+    번호 받을 Phase 파일 이름을 계획 단계에는 모른다 — 폴더를 글자 하나로 읽어
+    2026-11-19 두 묶음(Phase 268 · 239)이 번호를 받은 뒤 «변경 대상» 에 파일 행을 손으로 더했다.
+    """
+
+    SHARED, raw, open_with = PlanGaps.SHARED, PlanGaps.raw, PlanGaps.open_with   # 상속하면 그 시험까지 다시 돈다
+
+    def test_folder_target_reads_as_prefix(self):
+        files, loose = L.plan_targets(self.repo.orig, self.repo.orig / self.raw("u", "| **변경 대상** | `docs/ft/` |\n"), {})
+        self.assertIn("docs/ft/", files)
+        self.assertFalse(loose)
+        self.assertEqual(L.overlap({"docs/ft/"}, {"docs/ft/phase_9.md"}), {"docs/ft/phase_9.md"})
+        self.assertEqual(L.overlap({"docs/ft/phase_9.md"}, {"docs/ft/"}), {"docs/ft/phase_9.md"})
+        self.assertEqual(L.overlap({"docs/"}, {"docs/ft/"}), {"docs/ft/"})       # 폴더끼리 — 품으면 겹친다
+        self.assertFalse(L.overlap({"docs/ft/"}, {"docs/ftx.md", "docs/f"}))     # 글자 접두가 아니라 경로 접두다
+
+    # T1
+    def test_file_under_folder_target_is_inside_plan(self):
+        wt = self.open_with(self.raw("t1", "| **변경 대상** | `docs/ft/`(새 Phase — 번호는 장부) |\n"))
+        for f in ("docs/ft/phase_9.md", "c.md"):
+            (wt / f).parent.mkdir(parents=True, exist_ok=True)
+            (wt / f).write_text("x\n", encoding="utf-8")
+        out = run("--root", str(wt), "check")[1]
+        self.assertNotIn("계획 밖: docs/ft/phase_9.md", out)
+        self.assertIn("계획 밖: c.md", out)
+
+    # T2
+    def test_folder_plan_overlaps_file_plan_on_open(self):
+        self.open_with(self.raw("t2a", "| **변경 대상** | `docs/ft/` |\n"))
+        b = self.raw("t2b", "| **변경 대상** | `docs/ft/phase_9.md` |\n")
+        rc, out = run("--root", self.root(), "open-branch", "w2", "--plan", b, "--allow-unscheduled", "t")
+        self.assertEqual(rc, L.EXIT_REFUSE, out)
+        self.assertIn("docs/ft/phase_9.md", out)
+
+    # T3
+    def test_schedule_puts_folder_and_file_in_other_waves(self):
+        a = self.raw("t3a", "| **변경 대상** | `docs/ft/` |\n")
+        b = self.raw("t3b", "| **변경 대상** | `docs/ft/phase_9.md` |\n")
+        self.commit_orig()
+        run("--root", self.root(), "claim")
+        rc, out = run("--root", self.root(), "schedule", "--plan", a, b)
+        self.assertEqual(rc, 0, out)
+        s = L.read_json(L.pend(self.repo.orig) / L.SCHEDULE)
+        wave = {p: i for i, w in enumerate(s["waves"]) for p in w}
+        self.assertNotEqual(wave[a], wave[b], out)
+
+    # T4
+    def test_actual_change_overlaps_folder_plan(self):
+        b = self.raw("t4", "| **변경 대상** | `docs/ft/` |\n")
+        self.commit_orig()
+        wt = self.repo.worktree("w1")
+        (wt / "docs/ft").mkdir(parents=True)
+        (wt / "docs/ft/phase_9.md").write_text("x\n", encoding="utf-8")
+        git(wt, "add", "-A")
+        git(wt, "commit", "-qm", "w1")
+        run("--root", self.root(), "claim")
+        self.assertEqual(run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "t")[0], 0)
+        rc, out = run("--root", self.root(), "open-branch", "w2", "--plan", b, "--allow-unscheduled", "t")
+        self.assertEqual(rc, L.EXIT_REFUSE, out)
+        self.assertIn("docs/ft/phase_9.md", out)
+
+    # T5
+    def test_folder_without_slash_is_not_a_folder_target(self):
+        (self.repo.orig / "docs/ft").mkdir(parents=True)
+        (self.repo.orig / "docs/ft/old.md").write_text("x\n", encoding="utf-8")
+        wt = self.open_with(self.raw("t5", "| **변경 대상** | `docs/ft` |\n"))
+        (wt / "docs/ft/phase_9.md").write_text("x\n", encoding="utf-8")
+        self.assertIn("계획 밖: docs/ft/phase_9.md", run("--root", str(wt), "check")[1])
+
+    # T6 — 공유 행의 폴더 접두는 `test_shared_row_is_inside_plan` · `test_shared_row_is_not_overlap` 가 지킨다
+    def test_shared_row_folder_not_doubled(self):
+        rel = self.raw("t6", "| **변경 대상** | `a.md` |\n" + self.SHARED.format(shared="`docs_dir/`"))
+        _, dirs = L.plan_shared(self.repo.orig, self.repo.orig / rel, {})
+        self.assertIn("docs_dir/", dirs)
+        self.assertFalse([d for d in dirs if d.endswith("//")])
+
+
 if __name__ == "__main__":
     unittest.main()

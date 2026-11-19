@@ -69,5 +69,40 @@ class TestWorktreeWorkspace(unittest.TestCase):
         self.assertEqual(C.workspace_of(plain), plain.parent)
 
 
+class TestSurfaceRowNamesTheWorktree(unittest.TestCase):
+    """표면 검토 기록이 떼어 낸 작업 폴더의 회차를 가른다 (Q-484 · [DD-RM-72] · 2026-11-19).
+
+    🔴 `repo` 는 원래 작업 폴더 이름 그대로다 — 저장소별로 센다(`Q-408`). 폴더는 다른 키가 밝힌다.
+    """
+
+    REL = "documents/SyRS/000_SyRS_x.md"
+    setUp = TestWorktreeWorkspace.setUp          # 같은 짝(원래 폴더 · 떼어 낸 폴더)을 쓴다 — 위 시험은 다시 돌지 않는다
+    tearDown = TestWorktreeWorkspace.tearDown
+
+    def _row(self, root: Path) -> dict:
+        import io
+        import json
+        from contextlib import redirect_stdout
+        import check_surface as S
+        doc = root / self.REL
+        doc.parent.mkdir(parents=True, exist_ok=True)
+        doc.write_bytes("---\ntype: syrs\nentrypoint: file\nupdated: 2026-11-19\nstatus: reviewed\n---\n\n# x\n\n문장 (2026-11-19).\n".encode("utf-8"))
+        log = Path(self._td.name) / "log.jsonl"
+        with redirect_stdout(io.StringIO()):
+            S.run_one(root, self.REL, None, 30, False, log=str(log))
+        return json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
+
+    def test_worktree_row_names_the_folder(self):
+        row = self._row(self.wt)
+        self.assertEqual(row["repo"], "spec")
+        self.assertEqual(row.get("worktree"), "spec-wt")
+
+    def test_original_folder_row_has_no_key(self):
+        """대조군 — 원래 작업 폴더에서 돈 회차에는 키가 없다."""
+        row = self._row(self.main)
+        self.assertEqual(row["repo"], "spec")
+        self.assertNotIn("worktree", row)
+
+
 if __name__ == "__main__":
     unittest.main()

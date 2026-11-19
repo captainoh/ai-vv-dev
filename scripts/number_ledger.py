@@ -416,8 +416,18 @@ def _resolve(repo: Path, here: Path, text: str, num_to_path: dict) -> tuple[set[
             hit = [c for c in (tok, f"scripts/{tok}", f"hooks/{tok}") if (repo / c).is_file()]
             # 🔴 «/» 없는 아직 없는 이름도 저장소 루트 기준 경로다([SDD_RM §25.6]<!--r507461917199-->) — 지울 루트
             #    파일(triangle_game `Q-229` 의 `AGENTS.md`)이 «못 푼 것» 이 되었다(2026-11-18)
+            if tok.endswith("/") and tok.strip("/"):
+                # 🔴 «/» 로 끝나면 폴더 대상 — 그 아래 경로를 품는다([SDD_RM §25.6]<!--r507461917199--> · Q-491).
+                #    끝 «/» 를 떼면 글자 하나가 되어 그 아래 Phase 파일과 겹치지 않았다(2026-11-19 Phase 268 · 239)
+                files.add(tok.strip("/") + "/")
+                continue
             files.add(hit[0] if hit else tok.strip("/"))   # 아직 없으면 «새로 만듦»(겹침 판정에도 든다)
     return files, loose
+
+
+def under(path: str, folder: str) -> bool:
+    """`path` 가 폴더 대상 `folder`(끝 «/») 아래에 있나 — 글자 접두가 아니라 경로 접두다."""
+    return folder.endswith("/") and path != folder and path.startswith(folder)
 
 
 #: 파일 이름으로 받는 확장자 — 함수 이름(`number_ledger.base_branch`) · 판 번호(`v8.306`)를 파일로 받지 않는다
@@ -475,8 +485,9 @@ def plan_shared(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], tu
     if cell is None:
         return set(), ()
     files, _ = _resolve(repo, plan.parent, cell, num_to_path)
-    dirs = tuple(f"{f}/" for f in files if (repo / f).is_dir()) + tuple(
-        f"{m.group(1).strip('/')}/" for m in TICK.finditer(cell) if m.group(1).endswith("/"))
+    # 끝 «/» 백틱은 `_resolve` 가 이미 폴더 대상(`x/`)으로 준다 · 이 행만은 끝 «/» 없는 있는 폴더도 접두로 받는다
+    dirs = tuple(dict.fromkeys(f if f.endswith("/") else f"{f}/" for f in files
+                               if f.endswith("/") or (repo / f).is_dir()))
     return files, dirs
 
 
@@ -495,7 +506,9 @@ def queue_items(repo: Path, num_to_path: dict) -> list[tuple[str, set[str], set[
 
 
 def overlap(a: set[str], b: set[str]) -> set[str]:
-    return {p for p in a & b if Path(p).name != CHANGELOG}
+    """겹친 경로 — 같은 경로와, 한쪽 폴더 대상(끝 «/») 아래의 다른 쪽 경로([SDD_RM §25.6]<!--r507461917199-->)."""
+    hit = (a & b) | {q for q in b for d in a if under(q, d)} | {p for p in a for d in b if under(p, d)}
+    return {p for p in hit if Path(p).name != CHANGELOG}
 
 
 def open_set(orig: Path, num_to_path: dict, skip: str = "") -> list[tuple[str, set[str], str]]:
@@ -1072,9 +1085,10 @@ def outside_plan(root: Path, branch: str) -> list[str]:
     # 🔴 계획서의 공유 파일 행 «과» 고정 목록 — 행이 고정 목록을 줄이지 않는다(늘 깔린다 · [SDD_RM §25.8]<!--r185256378122-->)
     shared, shared_dirs = plan_shared(root, root / plan, n2p)
     home = Path(plan).parent.as_posix() + "/"
+    folders = tuple(t for t in targets if t.endswith("/"))   # 폴더 대상은 그 아래 파일을 품는다(Q-491)
     out = []
     for f in sorted(changed_files(root)):
-        if (f in targets or Path(f).name == CHANGELOG or f in SHARED_FILES or f in shared or f.startswith(home)
+        if (f in targets or f.startswith(folders) or Path(f).name == CHANGELOG or f in SHARED_FILES or f in shared or f.startswith(home)
                 or f.startswith(SHARED_PREFIX + shared_dirs) or f.endswith(SHARED_SUFFIX)):
             continue
         out.append(f)

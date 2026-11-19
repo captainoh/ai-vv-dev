@@ -72,7 +72,8 @@ hook 의 성질(「검사기」·「껍데기」·「제시기」·「외부 검
   확인할 자리: `hooks/harness.py` 의 `reentered` · `hooks/session_close_notice.py` 의 `mode_stop`
 - **예외 처리는 이 축과 별개다** — 어느 hook 이든 **스스로 죽을 때는 `exit 0`** 으로 빠진다.
   판정 결과로서의 종료 코드와 혼동하지 않는다.
-  어긋남(2026-11-19 코드 대조): `H5` · `H10` · `H12` 는 진입점에 최상위 예외 받기가 없어, 판정 밖 예외(설정 읽기 · 판정 뒤 harness 부르기 등)가 나면 traceback 과 0 아닌 종료 코드로 끝난다 — `H2` 는 받는다.
+  빠질 때는 까닭을 stderr 한 줄로 남기고, 그 harness 가 «조용함» 도 JSON 으로 받으면 그 꼴로 빠진다(2026-11-19 · `Q-480`).
+  확인할 자리: `hooks/doc_check_notice.py`(`H2`) · `scripts/check_answer.py`(`H5`) · `hooks/surface_check_notice.py`(`H10`) · `hooks/stdin_python_guard.py`(`H12`) 의 진입점 · 시험 `tests/test_hook_top_level_exception.py`
 
 ### 2.1 보는 단위가 다르다 — 이것이 층을 가른다 [보는단위]<!--t627927397719-->
 
@@ -421,9 +422,10 @@ hook `H2` 는 문서를 **고친 직후**(`PostToolUse`) 파일 하나의 입구
 |---|---|---|
 | 열쇠 붙은 별명 구간 | `check_docs.keyed_alias_view()` | 문서의 `검사 R1`·`D51` · 답변 검사([DD-RM-03]<!--r198367223677-->) |
 | 지시가 걸리는 범위 | `check_docs.directive_spans()` | **지시를 읽는 검사 전부** · 생성기([체계 §5.3.1]<!--r813540782699--> 이 판정을 이 함수에 맡긴다) |
-| 제목의 절 번호 조각 | `check_docs.SECTION_NUM_PAT` | 검사의 `HEADING_NUM` · 생성기의 `SEC_NO`([SDD_RM §19.2]<!--r923014578080-->) |
+| 제목의 절 번호 조각 | `check_docs.SECTION_NUM_PAT` | 제목의 절 번호를 읽는 검사 · `gen_tags`([SDD_RM §19.2]<!--r923014578080-->) |
 
 **어느 검사가 읽나는 각 검사의 면제 표가 갖는다** — 여기 늘어놓으면 같은 어긋남이 다시 난다(추정).
+확인할 자리: `check_docs.py` 의 `HEADING_NUM` · `gen_tags.py` 의 `SEC_NO`
 
 **코드 span 을 지우는 전처리가 그 판정의 일부다** — 백틱 안의 `[…](…)` 는 링크가 아니라
 글자다.

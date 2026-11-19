@@ -103,7 +103,8 @@ class ReadPolicy(unittest.TestCase):
 
     def test_정책이_없으면_빈_표(self):
         self.assertEqual(S.read_policy(self.docs), {})
-        self.assertEqual(S.DEFAULT_GRADE, S.Grade(commit=None, export=False))
+        # 모르는 등급을 막는 것은 호출부다 — 쓰지 않는 기본값 상수를 두지 않는다(Q-483 `C72` · 2026-11-19).
+        self.assertFalse(hasattr(S, "DEFAULT_GRADE"))
 
 
 class SecretLinkTarget(unittest.TestCase):

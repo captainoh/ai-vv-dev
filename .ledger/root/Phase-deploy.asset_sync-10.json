@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-deploy.asset_sync-10",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261119-b",
+  "issued_at": "2026-11-19T15:02:34",
+  "by": "local_c73eac98-153a-40e5-80db-7012cc14184f",
+  "purpose": "Q-481 배포기 미등록 자산 검사"
+}

@@ -826,7 +826,7 @@ def mode_end(g: dict, today: str | None = None, truncated: bool = False) -> None
     print(f"[session] 이번 세션 편집 — 문서 {n_doc}건 · 문서 아닌 것 {n_other}건 · handoff {n_ho}건")
     if n_ho:
         if handoff_is_new(g["handoff"], today or _dt.date.today().isoformat()):
-            print("  handoff 를 새로 썼다. 체계 §2.4 규격(session·status·done/)을 지켰는지만 확인하면 된다.")
+            print("  handoff 를 새로 썼다. 체계 §2.4 규격(status·done/)을 지켰는지만 확인하면 된다.")
             return
         print("  🔴 «기존» handoff 를 갱신했다 — 새로 쓴 것이 아니다(체계 §2.4 v8.47).")
         print("    [이었다]     그 작업의 연장이면 덧붙이는 것이 맞다")

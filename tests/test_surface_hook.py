@@ -471,6 +471,36 @@ class TestCoordinatorEndToEnd(unittest.TestCase):
         self.assertNotIn(H.LEAVE_REPO, r.stderr)
 
 
+class TestNoReviewerIsKept(unittest.TestCase):
+    """검토자 명령이 없는 hook 회차도 «돌지 못한 회차» 로 남는다 (Q-480 `B60` · 2026-11-19).
+
+    🔴 종전에는 hook 이 검사기를 부르지 않고 사람에게만 말해 기록 행이 없었다 —
+       직접 부른 회차만 «설정 없음» 행을 남겼다([DD-RM-17] «돌지 못한 회차를 남긴다»).
+    """
+
+    DOCS = ["documents/SDD/a.md", "documents/SyRS/b.md"]
+
+    def test_rows_per_document(self):
+        import io, json, sys, tempfile
+        from unittest import mock
+        here = Path(__file__).resolve().parent.parent
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / H.LOG_NAME
+            err = io.StringIO()
+            with mock.patch.object(sys, "stdin", io.StringIO(json.dumps({"cwd": str(here)}))), \
+                    mock.patch.object(H, "load_config", lambda root: {}), \
+                    mock.patch.object(H, "changed_chain_docs", lambda root: list(self.DOCS)), \
+                    mock.patch.object(H, "log_file", lambda root: log), \
+                    mock.patch.object(sys, "stderr", err):
+                code = H.main()
+            rows = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+        self.assertEqual(code, 2)                               # 사람에게 말하는 것은 그대로다
+        self.assertIn("검토자가 설정되지 않았다", err.getvalue())
+        self.assertEqual([r["source"] for r in rows], self.DOCS, "문서마다 실패 행이 없다")
+        self.assertTrue(all("검토자가 설정되지 않았다" in r["failure"] for r in rows))
+        self.assertTrue(all(r.get("via") == "hook" for r in rows))
+
+
 class TestFindRoot(unittest.TestCase):
     def test_finds_repo_root(self):
         here = Path(__file__).resolve().parent

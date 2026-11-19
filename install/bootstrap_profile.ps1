@@ -580,9 +580,11 @@ if ($Validate) {
     & claude mcp list 2>&1 | ForEach-Object { Write-Host "        $_" -ForegroundColor DarkGray }
   }
 
-  if ($ok) { Write-Host "`n검증 통과." -ForegroundColor Green }
-  else     { Write-Host "`n검증 실패 항목이 있다 — 위 (!) 표시를 확인할 것." -ForegroundColor Yellow }
-  return
+  # 🔴 결손은 «종료 코드» 로도 낸다 — 부르는 쪽(공개본 내보내기 1겹 «적용 확인»)은 출력이 아니라 종료 코드로 가른다.
+  #    `return` 이면 결손이 있어도 0 으로 끝나 «통과» 로 읽혔다(Q-479 · 설계 [DD-TM-02]<!--r924630875732--> 의 «-Validate» 계약).
+  #    결손 수는 싣지 않는다 — 부르는 쪽은 «0 인가» 만 본다.
+  if ($ok) { Write-Host "`n검증 통과." -ForegroundColor Green; exit 0 }
+  else     { Write-Host "`n검증 실패 항목이 있다 — 위 (!) 표시를 확인할 것." -ForegroundColor Yellow; exit 1 }
 }
 
 # ─────────────────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-14
+updated: 2026-11-19
 status: draft
 tag: t709545326309
 implements: [DD-TM-01, DD-TM-03, DD-TM-05, DD-TM-13, DD-RM-34, DD-RM-36]
@@ -103,6 +103,8 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 ---
 
 ## 변경이력
+
+- **2026-11-19 (Q-479)** — [Phase 09](feature_task/phase_09.md)<!--r151647614729--> — 배포기 `-Validate` 가 결손을 세어 끝에서 종료 코드로 · `sync_all.ps1` 이 그 값을 넘겨받는다(설계 DD-TM-01 의 «-Validate» 계약 · 시험 `tests/test_validate_exit_code.py`) · 조율은 [Q-479 계획서](../../../Works/validate_exit_code_q479/work_plan.md)<!--r229047495254-->.
 
 - **2026-11-14** — [Phase 08](feature_task/phase_08.md)<!--r478134968074--> — Claude 가 아닌 CLI 의 전역 지침 조각에 «저장소 루트의 `CLAUDE.md` 를 먼저 연다» 한 줄 · `implements` 에 [DD-TM-13]<!--r820958177023--> · `source:` 에 `directives/`(묶음 `W16` · `Q-430`).
 

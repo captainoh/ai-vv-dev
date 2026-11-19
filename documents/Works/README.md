@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-11-18
+updated: 2026-11-19
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -675,6 +675,7 @@ tag: t489237488650
 | `unverifiable_task_record` | [«가릴 수 없다» 를 기록했다](unverifiable_task_record/walkthrough.md)<!--r974472341313--> | 2026-08-25 |
 | `update_manual` | [구현 계획서: manual.md 문서 내 코드 불일치 수정](update_manual/walkthrough.md)<!--r360176528247--> | 2026-08-25 |
 | `v865_consistency_sweep` | [v8.65 파급 보수](v865_consistency_sweep/walkthrough.md)<!--r136670355312--> | 2026-08-16 |
+| `validate_exit_code_q479` | [`-Validate` 가 실패를 종료 코드로 낸다](validate_exit_code_q479/walkthrough.md)<!--r875830795591--> | 2026-11-19 |
 | `verification_cell_mapping` | [이사하고 두고 온 것](verification_cell_mapping/walkthrough.md)<!--r161496848594--> | 2026-08-30 |
 | `version_entry_check` | [판 번호와 변경로그를 맞댄다](version_entry_check/walkthrough.md)<!--r752262232259--> | 2026-08-17 |
 | `walkthrough_status_unify` | [walkthrough `status` 통일](walkthrough_status_unify/walkthrough.md)<!--r748247549116--> | 2026-08-14 |

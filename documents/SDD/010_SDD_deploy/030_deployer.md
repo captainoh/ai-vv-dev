@@ -1,10 +1,11 @@
 ---
 type: sdd
-updated: 2026-11-14
+updated: 2026-11-19
 status: reviewed
 tag: t872807045730
 source:
   - install/install.ps1
+  - install/sync_all.ps1
   - manifest.yaml
   - adapters/
   - directives/
@@ -79,6 +80,11 @@ source:
 | 사전 준비 · 새 장치 부트스트랩 · 프로필 적용 · Claude 플러그인 등록 | [`documents/Guide/`](../../Guide/install.md)<!--r701349874799--> |
 | 일상 편집 → 동기화 · **재배포 트리거** · 신규 스킬/CLI · transform 빌드 | [Guide/workflow.md](../../Guide/workflow.md)<!--r812776368279--> |
 | 설치 후 확인 · 문제 해결 | [Guide/verify.md](../../Guide/verify.md)<!--r285635143294--> |
+
+**배포기 `-Validate` 는 결손이 하나라도 있으면 0 이 아닌 종료 코드로 끝나야 한다** — 부르는 쪽(공개본 내보내기 1겹의 «설치 확인» · 동기화 3단계)이 종료 코드로 가르므로 — 어기면 끊긴 링크 · 중복 이름이 «통과» 로 읽힌다.
+결손은 다 보인 뒤 끝에서 한 번 낸다 — 첫 결손에서 멈추면 나머지를 못 본다.
+**동기화(`sync_all.ps1`)는 그 값을 넘겨받는다** — 끝의 안내는 마저 찍고, 3단계가 0 이 아니면 그 값으로 끝난다 — 어기면 부른 쪽 스크립트에서 실패가 다시 사라진다(2026-11-19 실측: 안에서 부른 스크립트의 `exit 1` 은 부른 쪽이 `$LASTEXITCODE` 를 보지 않으면 0 으로 끝난다).
+확인할 자리: `install.ps1` 의 «4. 검증» 절 끝 · `sync_all.ps1` 의 3단계와 끝.
 
 ### 5.3 transform 은 단방향·온디맨드다 — 설계 원칙 [SDD_deploy §5.3]<!--t989512209874-->
 

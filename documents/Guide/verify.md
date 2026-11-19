@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-17
+updated: 2026-11-19
 status: reviewed
 tag: t285635143294
 source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps1, profiles/workspace/CLAUDE.template.md]
@@ -31,6 +31,9 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 > `-Validate` 는 *"CLAUDE.md 배치 OK(마커 있음)"* 까지만 보고 **내용이 같은지는 안 본다** —
 > 실제로 [WP-21]<!--r476959438020--> 스냅샷 예외가 **한 달 가까이 한쪽에만** 있었다.
 > 되풀이 시험의 정본은 [verify §5]<!--r552451611527--> 대로 `Integration_Test` 이며, 여기서는 **부를 수 있다는 것만** 적는다.
+
+**두 `-Validate` 는 결손이 있으면 0 이 아닌 종료 코드로 끝난다** — 스크립트 · CI 에서 부를 때는 출력이 아니라 종료 코드 0 을 통과로 읽는다(2026-11-19 · 대기열 [Q-479](../Project_Task/completed_751_780/entry_2026-11-19_q479_validate_exit_code.md)<!--r799758669763-->).
+`sync_all.ps1` 도 3단계 검증에 결손이 있으면 안내를 마친 뒤 그 값으로 끝난다.
 
 `bootstrap_profile.ps1 -Validate` 가 아래를 모두 출력하면 통과다.
 
@@ -189,6 +192,8 @@ Install-Module powershell-yaml -Scope CurrentUser
 ---
 
 ## 변경이력
+
+- **2026-11-19** — §1 에 «두 `-Validate` 는 결손이면 0 이 아닌 종료 코드» 두 줄을 더했다(대기열 Q-479 · 설계 [DD-TM-02]<!--r924630875732--> · [DD-TM-01]<!--r504749541962--> · Claude Opus 5.5).
 
 - **2026-11-17** — `-Validate` 의 작업공간 `GEMINI.md` 크기(Antigravity 상한 24,000) 한 줄을 더했다(대기열 `Q-376` · 요구 SR-219 · Claude Opus 5.5).
 

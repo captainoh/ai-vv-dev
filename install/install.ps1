@@ -421,16 +421,19 @@ if (-not $Validate) {
 # --- 4. 검증 ---
 if ($Validate) {
   Write-Step "검증 시작"
+  # 🔴 결손을 세어 «끝에서 한 번» 종료 코드로 낸다 — 첫 결손에서 멈추면 나머지를 못 본다.
+  #    부르는 쪽(공개본 내보내기 1겹 «설치 확인» · sync_all 3단계)은 종료 코드로 가른다(Q-479 · 설계 [DD-TM-01]<!--r504749541962--> 의 «-Validate» 계약).
+  $bad = 0
   $names = @{}
   $skillFiles = @(Get-ChildItem -Path (Join-Path $RepoRoot 'skills') -Recurse -Filter 'SKILL.md' -ErrorAction SilentlyContinue)
   foreach ($f in $skillFiles) {
     $head = Get-Content -Raw -Path $f.FullName
-    if ($head -notmatch '(?m)^name:\s*\S') { Write-Warning "name 누락: $($f.FullName)" }
-    if ($head -notmatch '(?m)^description:\s*\S') { Write-Warning "description 누락: $($f.FullName)" }
+    if ($head -notmatch '(?m)^name:\s*\S') { Write-Warning "name 누락: $($f.FullName)"; $bad++ }
+    if ($head -notmatch '(?m)^description:\s*\S') { Write-Warning "description 누락: $($f.FullName)"; $bad++ }
     $m = [regex]::Match($head, '(?m)^name:\s*(.+)$')
     if ($m.Success) {
       $n = $m.Groups[1].Value.Trim()
-      if ($names.ContainsKey($n)) { Write-Warning "중복 name '$n': $($f.FullName)" } else { $names[$n] = $f.FullName }
+      if ($names.ContainsKey($n)) { Write-Warning "중복 name '$n': $($f.FullName)"; $bad++ } else { $names[$n] = $f.FullName }
     }
   }
   # 댕글링 junction 점검
@@ -440,9 +443,11 @@ if ($Validate) {
       $lp = Join-Path $root $p
       if (Test-Path $lp) {
         $it = Get-Item $lp -Force
-        if ($it.LinkType -in @('Junction', 'SymbolicLink') -and -not (Test-Path $it.Target)) { Write-Warning "댕글링 링크: $lp -> $($it.Target)" }
+        if ($it.LinkType -in @('Junction', 'SymbolicLink') -and -not (Test-Path $it.Target)) { Write-Warning "댕글링 링크: $lp -> $($it.Target)"; $bad++ }
       }
     }
   }
-  Write-Step "검증 완료 (스킬 $($skillFiles.Count)개 점검)"
+  Write-Step "검증 완료 (스킬 $($skillFiles.Count)개 점검 · 결손 $bad 건)"
+  if ($bad -gt 0) { exit 1 }
+  exit 0
 }

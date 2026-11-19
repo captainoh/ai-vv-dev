@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-17
+updated: 2026-11-19
 status: draft
 tag: t580529733832
 implements: [DD-TM-02, DD-TM-04, DD-TM-05, DD-TM-06, DD-TM-11, DD-TM-12]
@@ -78,6 +78,8 @@ profiles/claude/output-styles/          출력 스타일 SoT
 ---
 
 ## 변경이력
+
+- **2026-11-19 (Q-479)** — [Phase 21](feature_task/phase_21.md)<!--r770316488460--> — 적용기 `-Validate` 가 결손이면 `exit 1` · 통과면 `exit 0`(설계 DD-TM-02 의 «-Validate» 계약 · 시험 `tests/test_validate_exit_code.py`) · 조율은 [Q-479 계획서](../../../Works/validate_exit_code_q479/work_plan.md)<!--r229047495254-->.
 
 - **2026-11-17 (Q-376)** — [Phase 20](feature_task/phase_20.md)<!--r132429299205--> — `DD-TM-06` 곁 «Antigravity 쪽 크기»(`SR-219` · `Q-376`) — 적용기 `Test-AntigravityDocSize`(주입 뒤 알림 · `-Validate` 실패) · 시험 `IT-44`(상한 · 템플릿 예산 · 상한 값 맞대기) · 템플릿 머리말만 줄임 · §3 제약 한 행.
 

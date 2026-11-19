@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-14
+updated: 2026-11-19
 status: draft
 entrypoint: directory
 tag: t119602390939
@@ -25,6 +25,7 @@ tag: t119602390939
 | 6 | [Phase 06 ✅ — merge-block 이 마커 밖을 바이트 그대로 둔다 — 공용 함수와 bash 판 (2026-09-15)](feature_task/phase_06.md)<!--r367494709266--> | 🟢 |
 | 7 | [Phase 07 ✅ — 배포기가 macOS·Linux 에서도 돈다 — 링크 종류와 홈 경로 (2026-09-18 변경 · 2026-09-26 기록)](feature_task/phase_07.md)<!--r276698982779--> | 🟢 |
 | 8 | [Phase 08 ✅ — Claude 가 아닌 CLI 의 전역 지침 조각에 «저장소 루트의 `CLAUDE.md` 를 먼저 연다» 한 줄 (2026-11-14)](feature_task/phase_08.md)<!--r478134968074--> | 🟢 |
+| 9 | [배포기 `-Validate` 가 결손을 종료 코드로 내고 동기화가 넘겨받는다 (2026-11-19)](feature_task/phase_09.md)<!--r151647614729--> | 🟢 |
 
 ## 변경이력
 

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-17
+updated: 2026-11-19
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -132,7 +132,7 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 | 옵션 | 뜻 |
 |------|-----|
 | `-DryRun` | 바꾸지 않고 **계획만** 출력한다 |
-| `-Validate` | frontmatter 스키마 · 중복 `name` · 댕글링 junction 을 점검한다 |
+| `-Validate` | frontmatter 스키마 · 중복 `name` · 댕글링 junction 을 점검한다 — 결손이 있으면 0 이 아닌 종료 코드로 끝난다 |
 | `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow §2.1](workflow.md)<!--r904495258092-->) |
 | `-ManifestPath` | `manifest.yaml` 경로를 지정한다. **기본은 저장소 루트**라 평소엔 쓰지 않는다 |
 | `-LinkSpecRepoInto` | 규격 저장소를 **그 작업공간 안으로 링크**한다. 배포가 아니라 «위상» 이라 다른 옵션과 섞이지 않는다 — [새 작업공간 채택](adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](adopt_in_new_workspace.md)<!--r279462950301--> |
@@ -237,7 +237,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validat
 | `-WorkspaceRoot` | **필수**. 작업공간 루트. `${WORKSPACE_ROOT}` 치환값 |
 | `-DryRun` | 변경 없이 계획만 출력 |
 | `-SkipMcp` | MCP 등록 건너뜀 |
-| `-Validate` | 적용 결과 점검 |
+| `-Validate` | 적용 결과 점검 — 결손이 있으면 0 이 아닌 종료 코드로 끝난다 |
 
 ### 4.1 알아 둘 동작
 
@@ -335,6 +335,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-11-19** — 배포기 · 적용기 옵션 표의 `-Validate` 행에 «결손이면 0 이 아닌 종료 코드» 를 더했다(대기열 Q-479 · Claude Opus 5.5).
 
 - **2026-11-17 (3차)** — §1 macOS 예시의 가상환경을 «선택»(PyYAML · pytest 를 깔 자리)으로 · «claude 는 가상환경을 켠 셸에서 띄운다» 줄을 «hook 은 가상환경 없이도 돈다» 로 · §2.1 «그 장치에 필요한 것» 표의 «`python` 이 PATH 에» 행을 «`python` 이나 `python3`(3.9 이상)» 로 — hook 이 실행기를 거쳐 장치에서 python 을 고른다(대기열 `Q-325` · 감시 설계 [DD-RM-85]<!--r679743071955-->)(Claude Opus 5.5).
 

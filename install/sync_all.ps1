@@ -58,11 +58,15 @@ if ($Prune)  { $deployArgs['Prune']  = $true }
 & $InstallScript @deployArgs
 
 # --- 3) 검증 ([multi_cli_concurrent_conflict §5]<!--r740233435815-->: 중복 name / 댕글링 junction) ---
+#     🔴 그 종료 코드를 «넘겨받는다» — 안에서 부른 스크립트의 `exit 1` 은 여기서 읽지 않으면 사라진다(Q-479 · 설계 [DD-TM-01]<!--r504749541962--> 의 «-Validate» 계약).
+#        안내(4단계)는 마저 찍고 끝에서 그 값으로 끝난다.
+$validateExit = 0
 if ($SkipValidate -or $DryRun) {
   Write-Head "[3/4] 검증 (건너뜀)"
 } else {
   Write-Head "[3/4] 검증 (install.ps1 -Validate)"
   & $InstallScript -Validate
+  $validateExit = $LASTEXITCODE
 }
 
 # --- 4) Claude 후속 작업 안내 (directory 소스 라이브 — install.ps1 비대상, reload 만 필요) ---
@@ -72,4 +76,8 @@ Write-Host "  편집/신규 스킬 반영은 Claude Code 세션에서 reload 만
 Write-Host "    /reload-plugins"
 Write-Host "  (최초 1회만: /plugin marketplace add $RepoRoot  →  /plugin install ai-vv-dev)" -ForegroundColor DarkGray
 
+if ($validateExit -ne 0) {
+  Write-Host "`n동기화는 끝났으나 검증에 결손이 있다 — 위 [3/4] 의 WARNING 을 확인할 것 (종료 코드 $validateExit)" -ForegroundColor Yellow
+  exit $validateExit
+}
 Write-Host "`n동기화 사이클 완료. (커밋·푸시는 사용자가 직접 수행)" -ForegroundColor Green

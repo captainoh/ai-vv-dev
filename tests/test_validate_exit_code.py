@@ -1,0 +1,121 @@
+# -*- coding: utf-8 -*-
+"""`-Validate` 가 결손을 종료 코드로 내는가 (요구 SR-139 · SR-13 · 설계 DD-TM-02 §13.1 · DD-TM-01 §5).
+
+부르는 쪽(공개본 내보내기 1겹의 «설치 확인» · «적용 확인» · 동기화 3단계)은 출력이 아니라 종료 코드로 가른다.
+결손이 있는데 0 이면 결손이 «통과» 로 읽힌다(대기열 Q-479).
+
+🔴 실제 홈을 건드리지 않는다 — 스크립트를 임시 저장소 뿌리에 옮기고 `USERPROFILE` · `HOME` 을 임시 폴더로 돌린다.
+   저장소 뿌리의 `local.config.yaml`(장치 설정 · CLI 뿌리를 실제 홈에 둘 수 있다)은 옮기지 않는다.
+🔴 부르는 꼴은 내보내기 관문과 같다 — `pwsh -Command "& '<스크립트>' …"`(`scripts/export_public.py` 의 `pwsh_cmd`).
+🔴 도구(PowerShell · git)가 없으면 건너뛴다.
+
+경위: documents/Works/validate_exit_code_q479/work_plan.md
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+PWSH = shutil.which("pwsh") or shutil.which("powershell")
+GIT = shutil.which("git")
+
+pytestmark = pytest.mark.skipif(not (PWSH and GIT), reason="PowerShell 이나 git 이 없다")
+
+
+def _skill(root: Path, folder: str, name: str, description: str = "시험용") -> None:
+    d = root / "skills" / folder
+    d.mkdir(parents=True)
+    fm = f"---\nname: {name}\n" + (f"description: {description}\n" if description else "") + "---\n\n# x\n"
+    (d / "SKILL.md").write_bytes(fm.encode("utf-8"))
+
+
+def _repo(tmp_path: Path) -> Path:
+    """스크립트와 그 입력만 옮긴 임시 저장소 뿌리 — 장치 설정은 옮기지 않는다."""
+    root = tmp_path / "repo"
+    shutil.copytree(ROOT / "install", root / "install")
+    shutil.copytree(ROOT / "profiles", root / "profiles")
+    shutil.copy2(ROOT / "manifest.yaml", root / "manifest.yaml")
+    (root / "skills").mkdir()
+    return root
+
+
+def _run(root: Path, home: Path, script: str, *args: str) -> subprocess.CompletedProcess:
+    quoted = "'" + str(root / "install" / script).replace("'", "''") + "'"
+    cmd = [PWSH, "-NoProfile", "-NonInteractive", "-Command",
+           f"[Console]::OutputEncoding = [Text.Encoding]::UTF8; & {quoted} {' '.join(args)}".rstrip()]
+    env = dict(os.environ, USERPROFILE=str(home), HOME=str(home))
+    return subprocess.run(cmd, cwd=str(root), env=env, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
+
+
+def _ws_arg(ws: Path) -> str:
+    return "-WorkspaceRoot '" + str(ws).replace("'", "''") + "'"
+
+
+# ── 배포기 `install.ps1 -Validate` ─────────────────────────────────────────
+
+def test_배포기_결손이_없으면_0(tmp_path):
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    r = _run(root, home, "install.ps1", "-Validate")
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_배포기_중복_이름이면_0_이_아니다(tmp_path):
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    _skill(root, "b", "alpha")
+    r = _run(root, home, "install.ps1", "-Validate")
+    assert r.returncode != 0, r.stdout + r.stderr
+    assert "alpha" in r.stdout + r.stderr          # 결손은 화면에도 보인다
+
+
+def test_배포기_결손은_끝에서_한_번_다_보인_뒤_낸다(tmp_path):
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha", description="")     # description 누락
+    _skill(root, "b", "beta")
+    _skill(root, "c", "beta")                      # 중복 이름
+    r = _run(root, home, "install.ps1", "-Validate")
+    out = r.stdout + r.stderr
+    assert r.returncode != 0, out
+    assert "description" in out and "beta" in out  # 첫 결손에서 멈추지 않았다
+
+
+# ── 적용기 `bootstrap_profile.ps1 -Validate` ───────────────────────────────
+
+def test_적용기_적용_전_빈_작업공간이면_0_이_아니다(tmp_path):
+    root, home, ws = _repo(tmp_path), tmp_path / "home", tmp_path / "ws"
+    home.mkdir()
+    ws.mkdir()
+    r = _run(root, home, "bootstrap_profile.ps1", _ws_arg(ws), "-Validate")
+    assert r.returncode != 0, r.stdout + r.stderr
+
+
+def test_적용기_적용한_뒤면_0(tmp_path):
+    root, home, ws = _repo(tmp_path), tmp_path / "home", tmp_path / "ws"
+    home.mkdir()
+    ws.mkdir()
+    a = _run(root, home, "bootstrap_profile.ps1", _ws_arg(ws), "-SkipMcp")
+    assert a.returncode == 0, a.stdout + a.stderr
+    r = _run(root, home, "bootstrap_profile.ps1", _ws_arg(ws), "-Validate")
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+# ── 동기화 `sync_all.ps1` — 실제 배포를 돌리지 않고 꼴만 잰다 ──────────────
+
+def test_동기화는_검증의_종료_코드를_넘겨받는다():
+    text = (ROOT / "install" / "sync_all.ps1").read_text(encoding="utf-8")
+    m = re.search(r"&\s*\$InstallScript\s+-Validate\s*\n(.*)", text, re.S)
+    assert m, "3단계의 `& $InstallScript -Validate` 를 못 찾았다"
+    after = m.group(1)
+    assert "$LASTEXITCODE" in after, "3단계 뒤에 그 종료 코드를 읽어야 한다"
+    assert re.search(r"^\s*exit\s+\$", after, re.M), "끝에서 그 값으로 끝나야 한다"

@@ -102,6 +102,10 @@ frontmatter `updated:` 는 갱신할 때도 오늘로 바뀌어 둘이 구별되
 ```text
 표지(.doccheck.json)가 위에 없다 → 침묵
    ↓
+끊긴 링크가 있으면 알린다 (위 메모 — SDD §15.2)
+   ↓
+번호 장부가 있으면 장부 줄을 낸다 (SDD §25.5 — 없으면 조용하다)
+   ↓
 <project>/documents/session_handoff/session_handoff.md 를 본다
    ↓
 없다 → 침묵
@@ -109,7 +113,9 @@ frontmatter `updated:` 는 갱신할 때도 오늘로 바뀌어 둘이 구별되
        체계 §2.4 (1) 의 시작 절차 · 완료 판정 길(진입점 → 색인이면 아카이브) · «이 저장소의 몫» 을 함께 띄운다
 ```
 
-확인할 자리: `session_handoff_notice.py` 의 `main`
+확인할 자리: `session_handoff_notice.py` 의 `main` · `dead_links` · `ledger_lines`
+
+장부 줄이 무엇을 담는지는 감시 설계 [DD-RM-79]<!--r220421373998--> 의 «알리기» 절이 정본이다 — 이 그림은 차례만 갖는다.
 
 | 무엇을 | 누가 |
 |---|---|

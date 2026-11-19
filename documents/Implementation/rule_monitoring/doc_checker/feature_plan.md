@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-18
+updated: 2026-11-19
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76, DD-RM-77, DD-RM-78, DD-RM-79, DD-RM-80, DD-RM-81, DD-RM-82, DD-RM-83, DD-RM-84, DD-RM-86, DD-RM-87]
@@ -639,6 +639,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-11-19 (장부 폴더 대상)** — [Phase 299](feature_task/phase_299.md) 를 열었다 — 장부가 계획서 «변경 대상» 의 «/» 로 끝나는 백틱을 폴더 대상으로 읽어, 그 아래 경로와 겹치고 계획 밖 판정에서 그 아래 파일을 품는다(감시 설계 [DD-RM-80]<!--r507461917199--> · [DD-RM-82]<!--r185256378122-->). 경위: [계획서](../../../Works/ledger_phase_folder_q491/work_plan.md)(Claude Opus 5.5).
 
 - **2026-11-18 (장부 틈 넷)** — [Phase 297](feature_task/phase_297.md)<!--r814484331987--> 을 열었다 — 장부가 같은 이름의 머리글 행을 합쳐 읽고 · «/» 없는 아직 없는 파일 이름을 루트 경로로 받고 · 계획서의 공유 파일 행을 계획 밖으로 세지 않고 · `claim` · `open-branch` 가 `.ledger/pending/` 의 무시 규칙을 확인한다(감시 설계 [DD-RM-80]<!--r507461917199--> · [DD-RM-82]<!--r185256378122--> · [DD-RM-79]<!--r220421373998-->). 경위: [계획서](../../../Works/ledger_plan_gaps/work_plan.md)<!--r132329707285-->(Claude Opus 5.5).
 

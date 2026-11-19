@@ -1,24 +1,25 @@
 ---
 type: phase
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t555431140898
 ---
 
-## Phase 171 — hook 진입점의 최상위 예외 받기 · 회수된 낱말 «session» (2026-11-19)
+## Phase 171 ✅ — hook 진입점의 최상위 예외 받기 · 회수된 낱말 «session» (2026-11-19)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md) · 앞 Phase [170](phase_170.md) · 경위: [묶음 계획서](../../../../Works/hook_surface_tools_q480/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [170](phase_170.md)<!--r344951244075--> · 경위: [묶음 계획서](../../../../Works/hook_surface_tools_q480/work_plan.md)<!--r494501696313--> |
 | **대기열** | `Q-480` 의 일부(분석 `B09`) · `Q-483` 의 일부(«session») |
 | **이행** | 감시 설계 [DD-RM-01] — «어느 hook 이든 스스로 죽을 때는 `exit 0`» 을 `H5` · `H10` · `H12` 에서도 지킨다 · 설계의 어긋남 줄을 지웠다 |
 | **변경 대상** | `scripts/check_answer.py` · `hooks/surface_check_notice.py` · `hooks/stdin_python_guard.py` · `hooks/session_close_notice.py` · `tests/test_hook_top_level_exception.py`(새 파일) · `tests/test_hook_h3.py` |
-| **상태** | 작업 중 — 사슬 층 멈춤 `묶음 1 SDD 층` 에서 조정자 AI 세션의 승인을 기다림 |
+| **상태** | 닫았다(2026-11-19) — 층 `묶음 1 SDD 층` 을 조정자 AI 세션이 승인 · 완료 776차 · 배포는 없다(hook 은 원래 작업 폴더에 들어가는 순간 반영된다) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261119-a` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/hook_surface_tools_q480/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/hook_surface_tools_q480/work_task.md)<!--r812799759847--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

@@ -1,24 +1,25 @@
 ---
 type: phase
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t402463505643
 ---
 
-## Phase 240 — 표면 검토의 돌지 못한 회차 · 떼어 낸 폴더 · 건너뜀 · 시간 초과 · 물음 내용 (2026-11-19)
+## Phase 240 ✅ — 표면 검토의 돌지 못한 회차 · 떼어 낸 폴더 · 건너뜀 · 시간 초과 · 물음 내용 (2026-11-19)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md) · 앞 Phase [239](phase_239.md) · 경위: [묶음 계획서](../../../../Works/hook_surface_tools_q480/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [239](phase_239.md)<!--r155337496497--> · 경위: [묶음 계획서](../../../../Works/hook_surface_tools_q480/work_plan.md)<!--r494501696313--> |
 | **대기열** | `Q-480` 의 일부(분석 `B60`) · `Q-484` · `Q-485` · `Q-486` · `Q-492` |
 | **이행** | 감시 설계 [DD-RM-17] «돌지 못한 회차를 남긴다» · «행이 어느 저장소인지 밝힌다» · 화면 요약 줄 · [DD-RM-51] 표 1행 · 시간 초과 안내 · [DD-RM-72] — 같은 묶음에서 설계를 함께 고쳤다 |
 | **변경 대상** | `hooks/surface_check_notice.py` · `scripts/check_surface.py` · `tests/test_surface_hook.py` · `tests/test_worktree_workspace.py` · `tests/test_surface_reviewer_guard.py` · `tests/test_check_surface.py` |
-| **상태** | 작업 중 — 사슬 층 멈춤 `묶음 1 SDD 층` 에서 조정자 AI 세션의 승인을 기다림 |
+| **상태** | 닫았다(2026-11-19) — 층 `묶음 1 SDD 층` 을 조정자 AI 세션이 승인 · 완료 776차 · 배포는 없다(hook 은 원래 작업 폴더에 들어가는 순간 반영된다) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261119-a` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/hook_surface_tools_q480/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/hook_surface_tools_q480/work_task.md)<!--r812799759847--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

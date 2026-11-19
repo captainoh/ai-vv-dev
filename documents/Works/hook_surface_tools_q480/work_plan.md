@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t494501696313
 ---
 
 # hook 진입점 예외 · 표면 검토 도구 다듬기(Q-480 · Q-483 ~ Q-486 · Q-492) — 계획
@@ -9,7 +10,7 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-480](../../Project_Task.md) · [Q-483](../../Project_Task.md) · [Q-484](../../Project_Task.md) · [Q-485](../../Project_Task.md) · [Q-486](../../Project_Task.md) · [Q-492](../../Project_Task.md) — 여섯 다 «전체» 를 다룬다 |
+| **대기열** | [Q-480](../../Project_Task.md)<!--r589388193006--> · [Q-483](../../Project_Task.md)<!--r589388193006--> · [Q-484](../../Project_Task.md)<!--r589388193006--> · [Q-485](../../Project_Task.md)<!--r589388193006--> · [Q-486](../../Project_Task.md)<!--r589388193006--> · [Q-492](../../Project_Task.md)<!--r589388193006--> — 여섯 다 «전체» 를 다룬다 |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(§2 «예외 처리는 이 축과 별개다» 의 어긋남 줄 — Q-480 `B09`) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/010_categories.md`(§1 [DD-RM-16] «얼마나» 행 끝 구절 — Q-480 `B60`) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md`(§3.11 «돌지 못한 회차를 남긴다» · «행이 어느 저장소인지 밝힌다» · 화면 요약 줄 · §3.11.2 표 1행 · «시간 초과» 안내 문단 · §3.15.2 [DD-RM-72]) |
@@ -43,11 +44,11 @@ status: draft
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md` · 완료 색인 · Tag 사전 · Works 색인 · `documents/metrics.md` · `documents/.doc_provenance.json`(신선도 기준선) — 생성기 · 도구로만 다시 만든다 · 손으로 고치지 않는다 |
 | **다른 묶음과 겹치는 파일** | 묶음 4(Q-489)가 `020` 설계의 행 밖 잔여를 고친다 — 이 묶음과 같은 파일은 `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(«한 벌» 표 · 입구 줄)와 `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` 이다(추정 — 4 의 계획서를 보지 않았다). `033_hook_code.md` · `034_hook_session.md` 는 이 묶음이 고치지 않는다 |
 | **상위** | 없다 — 설계를 «고치는» 작업이다(아래 «사슬 항목») |
-| **사슬 항목** | 고치는 설계 항목: [DD-RM-01](../../SDD/020_SDD_rule_monitoring/020_overview.md)(§2<!--r711883871262--> 머리 줄) · [DD-RM-16](../../SDD/020_SDD_rule_monitoring/010_categories.md) · [DD-RM-17](../../SDD/020_SDD_rule_monitoring/031_hook_doc.md) · [DD-RM-51](../../SDD/020_SDD_rule_monitoring/031_hook_doc.md) · [DD-RM-72](../../SDD/020_SDD_rule_monitoring/031_hook_doc.md) 의 본문 — 새 항목 · 요구 · 시나리오는 없다 |
+| **사슬 항목** | 고치는 설계 항목: [DD-RM-01](../../SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681-->(§2<!--r711883871262--> 머리 줄) · [DD-RM-16](../../SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · [DD-RM-17](../../SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · [DD-RM-51](../../SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · [DD-RM-72](../../SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> 의 본문 — 새 항목 · 요구 · 시나리오는 없다 |
 | **제공 · 필요** | 제공: 표면 검토 기록 행의 새 키 하나(Q-484 · 이름은 9 절 물음 3) · 검사기 화면 줄 셋(건너뜀 줄 · 물음 내용 줄 · 시간 초과 안내) · 필요: `harness.original_folder` · `harness.silent` · hook `H10` 의 «건너뛴다» 거름(`judge`) · 규격 [SDD칸갈래] «머리 문장» 문단(체계 `v8.308`) |
 | **판 올림 예측** | 안 올림(추정) — 규격 · 검사 규칙을 고치지 않는다 · 7 절 |
 | **검사 무게** | `check_all` 13단계(회귀) 전체 — hook 셋 · 검사기 넷을 고친다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r812799759847--> · 결과는 [walkthrough](walkthrough.md)<!--r578987337330--> |
 | **멈춤** | `묶음 1 계획`(조정자 AI 세션이 승인했다 · 2026-11-19) → «작업 단계 시작» 을 기다림 → `묶음 1 SDD 층` → 들이기 — 6 절 |
 | **결정** | 위임 — 사람 «Q-480 부터 Q-492 까지의 예정항목들을 적절한 묶음으로 해서 병렬로 실행하고자 함.» · 고른 답 «위임 · Q-490 나눌지만 사람» · 조정자 AI 세션이 승인한 자리는 진척의 «최종 평가 목록» 에 오른다 |
 
@@ -61,11 +62,11 @@ status: draft
 
 | 항목 | 재료 | 한 줄 |
 |---|---|---|
-| Q-480 | [unit `020` 앞쪽 결과 보고](../sdd_trim_020_front/walkthrough.md) 3 절 (1) · (2) | `hook H5` · `H10` · `H12` 의 최상위 예외 받기(`B09`) · 검토자 명령이 없는 hook 회차의 실패 행(`B60`) |
-| Q-483 | [unit `020` 뒤쪽 결과 보고](../sdd_redundancy_020_back/walkthrough.md) 3 절 · 앞쪽 3 절 (3) | 주석 · 안 쓰는 상수 · 회수된 낱말 |
-| Q-484 | [unit `000` · `010` 결과 보고](../sdd_redundancy_unit_000_010/walkthrough.md) 3 절 | 표면 검토 기록에서 떼어 낸 작업 폴더의 회차를 가른다 |
+| Q-480 | [unit `020` 앞쪽 결과 보고](../sdd_trim_020_front/walkthrough.md)<!--r116754204487--> 3 절 (1) · (2) | `hook H5` · `H10` · `H12` 의 최상위 예외 받기(`B09`) · 검토자 명령이 없는 hook 회차의 실패 행(`B60`) |
+| Q-483 | [unit `020` 뒤쪽 결과 보고](../sdd_redundancy_020_back/walkthrough.md)<!--r792664801536--> 3 절 · 앞쪽 3 절 (3) | 주석 · 안 쓰는 상수 · 회수된 낱말 |
+| Q-484 | [unit `000` · `010` 결과 보고](../sdd_redundancy_unit_000_010/walkthrough.md)<!--r591161136647--> 3 절 | 표면 검토 기록에서 떼어 낸 작업 폴더의 회차를 가른다 |
 | Q-485 | 같은 절 | 건너뛴 직접 회차를 화면에 찍는다 |
-| Q-486 | [unit `040` · `050` 결과 보고](../sdd_redundancy_040_050/walkthrough.md) 3 절 | 시간 초과로 끊긴 회차가 «지적 0» 으로 읽히지 않게 한다 |
+| Q-486 | [unit `040` · `050` 결과 보고](../sdd_redundancy_040_050/walkthrough.md)<!--r819178896403--> 3 절 | 시간 초과로 끊긴 회차가 «지적 0» 으로 읽히지 않게 한다 |
 | Q-492 | 앞 조정자 AI 세션(2026-11-18)의 인계 — 조정자 지시가 옮겼다 | 검사기 화면에 «무엇을 물었나» 를 찍는다 |
 
 **하지 않는 것**
@@ -204,9 +205,13 @@ status: draft
 
 ## 10. 결과
 
-(마감 때 채운다)
+완료 776차로 여섯 칸을 닫았다(2026-11-19) — 커밋은 진척의 최종 평가 2 행 · 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r578987337330--> 1 절.
+- 판 올림: **안 올림** — 마감 때 다시 판정했다 · 규격(`documents/documentation_system/`)과 문서 검사 규칙을 고치지 않았다(`doc-edition`).
+- Q-492 는 조정자 결정 «물음 가)» 로 기록 행까지 넓혔다 · Phase 폴더 행에 더한 파일 행 셋은 남긴다(폴더 행이 품는다).
 
 ## 변경이력
+
+- **2026-11-19 (3차)** — 10 절 결과 · 닫음(Claude Opus 5.5).
 
 - **2026-11-19 (2차)** — 9.1 절 — 조정자 AI 세션의 계획 승인(Claude Opus 5.5).
 

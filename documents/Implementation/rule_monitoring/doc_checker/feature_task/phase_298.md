@@ -1,24 +1,25 @@
 ---
 type: phase
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t579083888344
 ---
 
-## Phase 298 — 추적 ID 판독 주석 · 안 쓰는 등급 기본값 (2026-11-19)
+## Phase 298 ✅ — 추적 ID 판독 주석 · 안 쓰는 등급 기본값 (2026-11-19)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md) · 앞 Phase [297](phase_297.md) · 경위: [묶음 계획서](../../../../Works/hook_surface_tools_q480/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [297](phase_297.md)<!--r814484331987--> · 경위: [묶음 계획서](../../../../Works/hook_surface_tools_q480/work_plan.md)<!--r494501696313--> |
 | **대기열** | `Q-483` 의 일부(분석 `C53` · `C72`) |
 | **이행** | 동작은 바꾸지 않는다 — 주석을 코드에 맞추고 쓰이지 않는 상수를 걷었다 · 설계는 고치지 않았다 |
 | **변경 대상** | `scripts/check_docs.py`(주석만) · `scripts/doc_scope.py` · `tests/test_doc_scope.py` |
-| **상태** | 작업 중 — 사슬 층 멈춤 `묶음 1 SDD 층` 에서 조정자 AI 세션의 승인을 기다림 |
+| **상태** | 닫았다(2026-11-19) — 층 `묶음 1 SDD 층` 을 조정자 AI 세션이 승인 · 완료 776차 · 배포는 없다(hook 은 원래 작업 폴더에 들어가는 순간 반영된다) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261119-a` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/hook_surface_tools_q480/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/hook_surface_tools_q480/work_task.md)<!--r812799759847--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

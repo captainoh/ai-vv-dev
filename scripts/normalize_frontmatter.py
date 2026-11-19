@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """frontmatter 정규화기 (마이그레이션 전용 · 공용).
 
-규칙: ai_agent_skills/documents/documentation_system/050_format.md ([체계 §5.1]<!--r682374265893--> · [체계 §5.2]<!--r703342184161--> · [체계 §5.2.1]<!--r497268568364--> · [체계 §5.2.2]<!--r724679467044-->)
+규칙: ai_agent_skills/documents/documentation_system/050_format.md ([체계 §5.1]<!--r682374265893-->)
+      ai_agent_skills/documents/documentation_system/053_frontmatter.md ([체계 §5.2]<!--r703342184161--> · [체계 §5.2.1]<!--r497268568364--> · [체계 §5.2.2]<!--r724679467044-->)
       ai_agent_skills/documents/documentation_system/110_adoption.md (체계 §11)
 절차: ai_agent_skills/documents/Guide/doc_migration.md
 

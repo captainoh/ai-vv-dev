@@ -81,9 +81,10 @@ documents/
     ├─ 040_documents.md       체계 §4        입구 표 — 네 문서가 답하는 질문
     ├─ 041_chain.md           체계 §4.1~4.7  사슬 문서 — MRS 부터 시험까지
     ├─ 042_non_chain.md       체계 §4.8~4.15 사슬 밖 — 작업 · 상시 · task 3층
-    ├─ 050_format.md          체계 §5        공통 형식 · frontmatter · 링크
+    ├─ 050_format.md          체계 §5        공통 형식 · 링크
     ├─ 051_checks.md          체계 §5.6      서식 검사 — 검사 코드 전수
     ├─ 052_reference.md       체계 §5.3      가리킴 — SSOT · Tag
+    ├─ 053_frontmatter.md     체계 §5.2      frontmatter 규격
     ├─ 060_lifecycle.md       체계 §6        수명주기
     ├─ 070_traceability.md    체계 §7·§8     추적성 · 공존
     ├─ 110_adoption.md        체계 §11·§12   도입 · 발췌
@@ -115,7 +116,8 @@ documents/
 | §4.8 · §4.9 · §4.10 · §4.11 · §4.12 · §4.13 · §4.14 · §4.15 | **사슬 밖** — 작업 · 상시 · task 3층 | [`042_non_chain.md`](042_non_chain.md)<!--r150836452926--> |
 | §4.14.2 | 흡수된 module 의 **`module_task.md`** — task 3층의 «부분집합» | [`042_non_chain.md`](042_non_chain.md)<!--r150836452926--> |
 | §4 짝 | 각 문서의 **작성예시** | [documentation_system/templates.md](templates.md)<!--r822565670541--> |
-| §5 | frontmatter · 서식 · 링크 | [`050_format.md`](050_format.md)<!--r667921356548--> |
+| §5 | 서식 · 링크 | [`050_format.md`](050_format.md)<!--r667921356548--> |
+| §5.2 | **frontmatter 규격** | [`053_frontmatter.md`](053_frontmatter.md)<!--r902054625665--> |
 | §5.3 | **가리킴 — SSOT · Tag** | [`052_reference.md`](052_reference.md)<!--r804344619145--> |
 | §5.6 | **서식 검사 — 검사 코드 전수** | [`051_checks.md`](051_checks.md)<!--r480613817871--> |
 | §6 | 수명주기(갱신·누적·박제) | [`060_lifecycle.md`](060_lifecycle.md)<!--r427323050634--> |

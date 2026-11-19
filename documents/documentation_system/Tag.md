@@ -149,7 +149,7 @@ tag: t185390181258
 | 110_eol | `684830691607` |  |  | 수동 | [110_eol.md](../SDD/020_SDD_rule_monitoring/110_eol.md) | (파일) | 3 |
 | 110_external | `411370547469` |  |  | 수동 | [110_external.md](../SDD/050_SDD_tag_tool/110_external.md) | (파일) | 1 |
 | 120_rollout | `363383863613` |  |  | 수동 | [120_rollout.md](../SDD/050_SDD_tag_tool/120_rollout.md) | (파일) | 1 |
-| 130_applicator | `265661258160` |  |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | (파일) | 1 |
+| 130_applicator | `265661258160` |  |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | (파일) | 3 |
 | 130_edition | `702702128390` |  |  | 수동 | [130_edition.md](130_edition.md) | (파일) | 2 |
 | 130_tag_integrity | `354559569485` |  |  | 수동 | [130_tag_integrity.md](../SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | (파일) | 5 |
 | 140_context | `168262308013` |  |  | 수동 | [140_context.md](../SDD/050_SDD_tag_tool/140_context.md) | (파일) | 1 |
@@ -1588,7 +1588,7 @@ tag: t185390181258
 | completed_661_690 | `897714356569` |  |  | 수동 | [completed_661_690.md](../Project_Task/completed_661_690.md) | (파일) | 31 |
 | completed_691_720 | `262125054962` |  |  | 수동 | [completed_691_720.md](../Project_Task/completed_691_720.md) | (파일) | 31 |
 | completed_721_750 | `543676638923` |  |  | 수동 | [completed_721_750.md](../Project_Task/completed_721_750.md) | (파일) | 31 |
-| completed_751_780 | `794636593997` |  |  | 수동 | [completed_751_780.md](../Project_Task/completed_751_780.md) | (파일) | 18 |
+| completed_751_780 | `794636593997` |  |  | 수동 | [completed_751_780.md](../Project_Task/completed_751_780.md) | (파일) | 19 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dd_ds_05_id_home_retired_2026-11-06 | `901208069476` |  |  | 수동 | [dd_ds_05_id_home_retired_2026-11-06.md](../Analysis/dd_ds_05_id_home_retired_2026-11-06.md) | (파일) | 2 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |
@@ -2089,6 +2089,7 @@ tag: t185390181258
 | entry_2026-11-18_ledger_mechanism_analysis | `441649135553` |  |  | 수동 | [entry_2026-11-18_ledger_mechanism_analysis.md](../Project_Task/completed_751_780/entry_2026-11-18_ledger_mechanism_analysis.md) | (파일) | 1 |
 | entry_2026-11-18_ledger_plan_gaps | `135932677273` |  |  | 수동 | [entry_2026-11-18_ledger_plan_gaps.md](../Project_Task/completed_751_780/entry_2026-11-18_ledger_plan_gaps.md) | (파일) | 2 |
 | entry_2026-11-19_sdd_code_redundancy_analysis | `997292305535` |  |  | 수동 | [entry_2026-11-19_sdd_code_redundancy_analysis.md](../Project_Task/completed_751_780/entry_2026-11-19_sdd_code_redundancy_analysis.md) | (파일) | 1 |
+| entry_2026-11-19_sdd_redundancy_000_010 | `932533673606` |  |  | 수동 | [entry_2026-11-19_sdd_redundancy_000_010.md](../Project_Task/completed_751_780/entry_2026-11-19_sdd_redundancy_000_010.md) | (파일) | 4 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](../Guide/environment_portability.md) | (파일) | 10 |
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 2 |
 | environment_portability §6 | `219308426757` | environment_portability |  | 자동 | [environment_portability.md](../Guide/environment_portability.md) | 6. 절차 | 1 |
@@ -3308,7 +3309,7 @@ tag: t185390181258
 | walkthrough | `582659611838` |  |  | 수동 | [walkthrough.md](../Works/header_row_impl_family/walkthrough.md) | (파일) | 8 |
 | walkthrough | `583292119395` |  |  | 수동 | [walkthrough.md](../Works/surface_answer_keep_w13/walkthrough.md) | (파일) | 5 |
 | walkthrough | `583493771503` |  |  | 수동 | [walkthrough.md](../Works/tool_parser_fixes_q452_q453/walkthrough.md) | (파일) | 6 |
-| walkthrough | `591161136647` |  |  | 수동 | [walkthrough.md](../Works/sdd_redundancy_unit_000_010/walkthrough.md) | (파일) | 3 |
+| walkthrough | `591161136647` |  |  | 수동 | [walkthrough.md](../Works/sdd_redundancy_unit_000_010/walkthrough.md) | (파일) | 5 |
 | walkthrough | `593827407642` |  |  | 수동 | [walkthrough.md](../Works/test_runner_of_record/walkthrough.md) | (파일) | 6 |
 | walkthrough | `598075761715` |  |  | 수동 | [walkthrough.md](../Works/antigravity_alignment/walkthrough.md) | (파일) | 4 |
 | walkthrough | `599550665349` |  |  | 수동 | [walkthrough.md](../Works/skill_section_sync/walkthrough.md) | (파일) | 5 |
@@ -3909,7 +3910,7 @@ tag: t185390181258
 | work_plan | `907024691825` |  |  | 수동 | [work_plan.md](../Works/record_row_key/work_plan.md) | (파일) | 7 |
 | work_plan | `911587891842` |  |  | 수동 | [work_plan.md](../Works/index_doc_type/work_plan.md) | (파일) | 2 |
 | work_plan | `915822857416` |  |  | 수동 | [work_plan.md](../Works/fence_mask_unification/work_plan.md) | (파일) | 5 |
-| work_plan | `918342184350` |  |  | 수동 | [work_plan.md](../Works/sdd_redundancy_unit_000_010/work_plan.md) | (파일) | 6 |
+| work_plan | `918342184350` |  |  | 수동 | [work_plan.md](../Works/sdd_redundancy_unit_000_010/work_plan.md) | (파일) | 8 |
 | work_plan | `918808340074` |  |  | 수동 | [work_plan.md](../Works/design_item_visibility/work_plan.md) | (파일) | 3 |
 | work_plan | `920077420466` |  |  | 수동 | [work_plan.md](../Works/generated_doc_updated_field/work_plan.md) | (파일) | 6 |
 | work_plan | `922081452252` |  |  | 수동 | [work_plan.md](../Works/queue_purpose_review/work_plan.md) | (파일) | 0 |
@@ -4091,7 +4092,7 @@ tag: t185390181258
 | work_task | `361616660037` |  |  | 수동 | [work_task.md](../Works/antigravity_alignment/work_task.md) | (파일) | 3 |
 | work_task | `361621244698` |  |  | 수동 | [work_task.md](../Works/design_item_visibility/work_task.md) | (파일) | 2 |
 | work_task | `361907390225` |  |  | 수동 | [work_task.md](../Works/chain_review_units/work_task.md) | (파일) | 4 |
-| work_task | `363864528883` |  |  | 수동 | [work_task.md](../Works/sdd_redundancy_unit_000_010/work_task.md) | (파일) | 1 |
+| work_task | `363864528883` |  |  | 수동 | [work_task.md](../Works/sdd_redundancy_unit_000_010/work_task.md) | (파일) | 3 |
 | work_task | `363947971173` |  |  | 수동 | [work_task.md](../Works/measured_requirement_declared/work_task.md) | (파일) | 1 |
 | work_task | `365707725053` |  |  | 수동 | [work_task.md](../Works/chain_one_step_up/work_task.md) | (파일) | 1 |
 | work_task | `366005821628` |  |  | 수동 | [work_task.md](../Works/profile_layer_upstream/work_task.md) | (파일) | 0 |

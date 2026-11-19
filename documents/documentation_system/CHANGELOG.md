@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-11-18
+updated: 2026-11-19
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-19 | `v8.308` | [규범형 머리 문장에 코드 안쪽의 이름 · 수를 박지 않는다](Changelog/change_log_2026-11-19_v8.308_sdd_head_sentence.md)<!--r808056364606--> | 041_chain.md 의 [SDD칸갈래]<!--r215725026362-->(«머리 문장» 문단 · 판정 표) · [SDD본문]<!--r210782629101-->(«확인할 자리» 한 줄) · 용어집 «머리 문장» · skill `doc-sdd`(9 절 자기검사 한 줄 · 판정 사례 1.7절) |
 | 2026-11-18 | `v8.307` | [묶음 계획서의 «변경 대상» 을 여러 행으로 나눠 적어도 된다](Changelog/change_log_2026-11-18_v8.307_ledger_plan_rows.md)<!--r656792070544--> | 050_format.md 의 «묶음을 함께 열 계획서» 표와 그 아래 한 줄 · `number_ledger.py` 의 계획서 읽기(`plan_rows` · `plan_targets` · `_resolve` · `plan_shared` · `outside_plan`)와 무시 규칙 알림(`claim` · `open-branch`) |
 | 2026-11-17 | `v8.306` | [`OCD` 도 «폴더가 된 문서» 로 나눌 수 있다](Changelog/change_log_2026-11-17_v8.306_ocd_folder_document.md)<!--r621040111272--> | 050_format.md 의 [type목록]<!--r227778700382--> 아래 메모(`ocd` 한 문단) · `check_docs.py` 의 사슬 층 읽기 도우미(`layer_entry` · `layer_docs` · `ocd_entry` · `ocd_docs`)와 `OCD` 를 읽는 자리 · `gen_traceability.py` 의 `MRS` 단 |
 | 2026-11-17 | `v8.305` | [고쳐 나가는 문서가 나눌 만큼 커지면 알린다(`검사 D69`)](Changelog/change_log_2026-11-17_v8.305_doc_size_alarm.md)<!--r349339680148--> | 규격 [검사목록]<!--r111260224460--> 의 `검사 D69` 행 · 설정 열쇠 `doc_read_bytes` |

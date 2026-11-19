@@ -156,7 +156,7 @@
     "skills/doc-seed/SKILL.md": "da2a060efeb94997bae156082b614d769e9f725f0530111ef77fe3f883769588",
     "skills/doc-ocd/SKILL.md": "7205da8e26c22101a4717bbddd89a9828bcd9ca540afa4d2e1487b291312790d",
     "skills/doc-syrs/SKILL.md": "1fadbd51fff0a2796f0ca91b9adc40e8a54aa0f17f513227d635d2c0ce168959",
-    "skills/doc-sdd/SKILL.md": "f1bf2cdbec36b9e47f73858b49b4f571c8793b07cb69c3a2f58386ec3df42b70",
+    "skills/doc-sdd/SKILL.md": "781e247fb23a02e8c95fab216399efe88b2f3ff189ed91a81eb5926e3c4f1448",
     "skills/doc-impl/SKILL.md": "822e979abe7d0ce4752d50f0998826f1fbfa38b79c5f269f733303c2f90c18e3",
     "skills/doc-edition/SKILL.md": "12838c7942d047414f9ef2402340459fd1848b6c2128f3f1ffda6a9109d92a9f",
     "skills/doc-adopt/SKILL.md": "b6e060e929ad1bb67e0357818ce45969bea02c3c71db9ef68c3ad2e8bda994d7",
@@ -325,10 +325,10 @@
     "scripts/check_docs.py": "2c9834ab30cce91b4892a381c622c3ab93b5e03dd9462b15e4d608f9da919dc2",
     "scripts/gen_tags.py": "bc99b83bb362d7147dd9c4ba2a5dcd8ae4e6783b86e5e1f19e0638d741e28a17",
     "install/install.ps1": "448e8a20b13bb5f1162c361872aebb892027a2309713b8f4df38077c15ad191d",
-    ".doccheck.json": "1e983ef8e4c9b4211c8fe75752b0bdf13f4455400eb6a58802e7268c2d1bf074"
+    ".doccheck.json": "21e96b046b296f6edd4ef039de9e188ab38b99161a032fbe4c29d2153be3074a"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "5f297f58cca94a664cf122431fe508e816dd7668b00cbcb39a3763d1014f1160",
+    "skills/": "87c623cfb2a547311b6bccee857be673dbceb5ab7bf12be88a1f842997fe713b",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "obsidian/chain-review/src/": "861472b38fa9cca8fbd1d5d843f5529dc182f8d357028a794d1433e9b409ad1e",
     "install/deploy_obsidian_plugin.ps1": "7fcf5d97e486e97a6125f872e3e57b4d817c5c9abc500e92c76ab76ec40b1707"
@@ -347,7 +347,7 @@
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/040_documents.md": "875bbdb068f1e3ffe76429747cb915a4c555d8fbff2ddf30bfa836ebf9da9c63",
-    "documents/documentation_system/041_chain.md": "c32399d872f563fdf6dc8f2639b008392a7dae4364c4f71d0383d3d27cdcb737",
+    "documents/documentation_system/041_chain.md": "54ee8bcac9430d1d1381290cca0d029a7d3ba15c50034cb397a527764646446c",
     "documents/documentation_system/042_non_chain.md": "7ffcdfad59134a3d449c50e90d3ea8624bfcb7ceb57d5626b0fb0eb20b51ed4d",
     "documents/documentation_system/050_format.md": "190dd584b79957b4ec756b359c384f5347a0c06b9324c384587839631ed2e7bb"
   },

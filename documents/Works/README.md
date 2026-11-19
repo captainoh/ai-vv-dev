@@ -531,6 +531,7 @@ tag: t489237488650
 | `sdd_design_principles` | [설계 원칙 둘을 세운다 (Phase-1)](sdd_design_principles/walkthrough.md)<!--r637689442589--> | 2026-08-09 |
 | `sdd_ds_tt_split` | [설계 둘(SDD_DS · SDD_tag_tool)을 «폴더가 된 문서» 로 나눈다](sdd_ds_tt_split/walkthrough.md)<!--r671011575267--> | 2026-10-21 |
 | `sdd_form_checks` | [SDD 양식 검사의 빈자리를 메운다](sdd_form_checks/walkthrough.md)<!--r209493717639--> | 2026-08-26 |
+| `sdd_head_sentence_q478` | [규범형 머리 문장에 코드 이름 · 수를 박지 않는다](sdd_head_sentence_q478/walkthrough.md)<!--r278034344276--> | 2026-11-19 |
 | `sdd_normative_restructure` | [SDD 를 규범만 담게 재구성한다](sdd_normative_restructure/walkthrough.md)<!--r370411939454--> | 2026-11-04 |
 | `sdd_pilot_feedback` | [`triangle_game` 시범의 되먹임을 규격에 들인다](sdd_pilot_feedback/walkthrough.md)<!--r303804235085--> | 2026-11-04 |
 | `sdd_pilot_feedback_round2` | [시범 되먹임 2차를 규격에 들인다](sdd_pilot_feedback_round2/walkthrough.md)<!--r218180954608--> | 2026-11-04 |

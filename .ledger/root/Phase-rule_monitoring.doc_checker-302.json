@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-302",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261120-b",
+  "issued_at": "2026-11-20T07:43:42",
+  "by": "local_80d18fa5-6ed5-45c0-bd80-af4be2119186",
+  "purpose": "Q-506 CHAIN_ID 시험 항목"
+}

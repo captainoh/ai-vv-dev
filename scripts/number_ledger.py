@@ -11,7 +11,7 @@
   schedule --plan <계획서> …                의존 그래프 · 물결 · 들이기 순서 — 여는 것은 사람이다
   limit [--set <N> --by <사람의 원문>]      이 장치의 함께 열 수 상한 · 추천값 · 지난 회차
   open-branch <가지> [--plan <계획서>] [--allow-overlap <사유>] [--allow-unscheduled <사유>]
-  reserve <Q|SR|OC|DD|Phase> --branch <가지> [--abbr RM] [--feature <Unit>/<Feature>] [--purpose …]
+  reserve <Q|SR|OC|IT|DD|Phase> --branch <가지> [--abbr RM] [--feature <Unit>/<Feature>] [--purpose …]
   release <별명>                            쓰지 않은 커밋 전 발급을 지운다
   close-branch <가지>                       들인 가지를 내리고 그 회차를 남긴다
   list                                      누구나 — 주인 · 병렬 가지 · 발급 · 정리할 것
@@ -65,8 +65,8 @@ SESSION_ENV = "CLAUDE_CODE_HOST_SESSION_ID"
 #: 조정자 AI 세션의 작업 폴더에 두는 표지 파일 — 저장소 밖이다([SDD_RM §25]<!--r220421373998--> 호출자 확인 (2))
 MARKER = ".number_ledger_session"
 CHANGELOG = "CHANGELOG.md"            # 사슬 층 변경이력 — 겹침에서 뺀다(DD-RM-80)
-KINDS = ("Q", "SR", "OC", "DD", "Phase")
-ALIAS = re.compile(r"^(?:(Q|SR|OC)-(\d+)|DD-([A-Z]+)-(\d+)|Phase-([\w.\-]+?)-(\d+))$")
+KINDS = ("Q", "SR", "OC", "IT", "DD", "Phase")   # IT — 시험 항목(Q-496 · SR-221)
+ALIAS = re.compile(r"^(?:(Q|SR|OC|IT)-(\d+)|DD-([A-Z]+)-(\d+)|Phase-([\w.\-]+?)-(\d+))$")
 PHASE_FILE = re.compile(r"^documents/Implementation/(.+)/feature_task/phase_(\d+)(?:_[^/]+)?\.md$")
 EXIT_REFUSE = 3
 
@@ -223,7 +223,7 @@ def need_owner(orig: Path) -> str | None:
 def alias_of(kind: str, n: int, width: int, abbr: str = "", feature: str = "") -> str:
     if kind == "Q":
         return f"Q-{n}"
-    if kind in ("SR", "OC"):
+    if kind in ("SR", "OC", "IT"):
         return f"{kind}-{n:0{width}d}"
     if kind == "DD":
         return f"DD-{abbr}-{n:0{width}d}"
@@ -235,7 +235,7 @@ def same_kind(alias: str, kind: str, abbr: str, feature: str) -> int | None:
     m = ALIAS.match(alias)
     if not m:
         return None
-    if kind in ("Q", "SR", "OC"):
+    if kind in ("Q", "SR", "OC", "IT"):
         return int(m.group(2)) if m.group(1) == kind else None
     if kind == "DD":
         return int(m.group(4)) if m.group(3) == abbr else None
@@ -250,7 +250,7 @@ def issued_max(orig: Path, kind: str, abbr: str, feature: str) -> tuple[int, int
         n, _ = next_phase(orig / "documents" / "Implementation" / feature)
         return n - 1, 0
     from gen_tags import alias_issued, dict_rows, scan, DOCS, INDEX  # noqa: PLC0415
-    pat = {"Q": r"^Q-(\d+)$", "SR": r"^SR-(\d+)$", "OC": r"^OC-(\d+)$"}.get(kind) \
+    pat = {"Q": r"^Q-(\d+)$", "SR": r"^SR-(\d+)$", "OC": r"^OC-(\d+)$", "IT": r"^IT-(\d+)$"}.get(kind) \
         or rf"^DD-{re.escape(abbr)}-(\d+)$"
     rx = re.compile(pat)
     anchors, _ = scan(orig)

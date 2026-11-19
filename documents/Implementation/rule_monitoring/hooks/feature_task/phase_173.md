@@ -1,25 +1,26 @@
 ---
 type: phase
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t500319396374
 ---
 
-## Phase 173 — 공백 든 저장소 경로에서 hook 변환 handler 가 쓰지 않고 멈춘다 (2026-11-19)
+## Phase 173 ✅ — 공백 든 저장소 경로에서 hook 변환 handler 가 쓰지 않고 멈춘다 (2026-11-19)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 조율 [묶음 2 계획서](../../../../Works/deploy_codex_q497_q502/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 조율 [묶음 2 계획서](../../../../Works/deploy_codex_q497_q502/work_plan.md)<!--r248732924534--> |
 | **대기열** | `Q-502` |
 | **이행** | 감시 설계 [DD-RM-44]<!--r836101048345--> `§18.5` 의 공백 경로 규범(2026-11-19 «미정» 을 풀었다) |
 | **변경 대상** | `adapters/lib/hook_python.ps1` · `adapters/claude_hooks_to_codex/handler.ps1` · `adapters/claude_hooks_to_antigravity/handler.ps1` · `tests/test_codex_hooks_transform.py` · `tests/test_antigravity_hooks_transform.py` · `documents/Guide/install.md` |
 | **결정** | 사람 «가) 배포 전제 + 멈춤 (권장)»(2026-11-19 · 조정자가 전함) · Antigravity 를 함께 고친 것은 조정자 결정(조율 계획서 물음 2) |
-| **상태** | 들이기 전 — 가지 안 커밋 · 판 그대로(예측) |
+| **상태** | 닫았다(2026-11-19) — 층 `묶음 2 SDD 층` 을 조정자 AI 세션이 승인 · 완료 781차 · 판 그대로 · 배포는 원래 작업 폴더의 `sync_all` |
 | **작성자** | Claude (Opus 5.5) · `aas-worker-20261119-h` |
 
 ### 조정 기록
 
-조정 기록과 최종 평가 목록은 조율의 [진척](../../../../Works/deploy_codex_q497_q502/work_task.md) 이 갖는다.
+조정 기록과 최종 평가 목록은 조율의 [진척](../../../../Works/deploy_codex_q497_q502/work_task.md)<!--r863782292433--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -39,5 +40,7 @@ status: draft
 - 대기열 칸은 Codex handler 만 적었다. Antigravity handler 도 같은 인용 걷기 · 같은 실행기 치환을 써서 같은 꼴로 깨졌다(재현) — 확인 함수를 공통 lib 에 두면 부름 한 줄이라 함께 고쳤다(조정자 결정 «묶음 2 계획 — 권고대로» 의 물음 2).
 
 ### 변경이력
+
+- **2026-11-19 (2차)** — 닫음 — 완료 781차(Claude Opus 5.5).
 
 - **2026-11-19** — 작성(Claude Opus 5.5).

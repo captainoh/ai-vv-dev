@@ -336,6 +336,7 @@ tag: t489237488650
 | `delegated_approval_q444` | [위임 아래 사슬 층 승인과 최종 평가 목록의 차례(대기열 `Q-444`)](delegated_approval_q444/walkthrough.md)<!--r668634487414--> | 2026-11-16 |
 | `deploy_anchor_demotion` | [배포본이 닻을 복제하는 것을 끊는다](deploy_anchor_demotion/walkthrough.md)<!--r510057130570--> | 2026-08-21 |
 | `deploy_chain` | [배포 층 사슬 잇기](deploy_chain/walkthrough.md)<!--r526027968301--> | 2026-08-17 |
+| `deploy_codex_q497_q502` | [묶음 2 배포 · Codex(`Q-497` · `Q-502`)](deploy_codex_q497_q502/walkthrough.md)<!--r895995405505--> | 2026-11-19 |
 | `deploy_export_q481_q488` | [묶음 2 배포 · 공개(`Q-481` · `Q-488`)](deploy_export_q481_q488/walkthrough.md)<!--r765600356730--> | 2026-11-19 |
 | `deployed_asset_reach` | [배포 자산의 «열쇠 없는» 문서 지목](deployed_asset_reach/walkthrough.md)<!--r957257166187--> | 2026-09-09 |
 | `design_entry_perishables` | [감시 층 진입점에서 낡을 것을 걷어낸다](design_entry_perishables/walkthrough.md)<!--r679562722097--> | 2026-08-27 |

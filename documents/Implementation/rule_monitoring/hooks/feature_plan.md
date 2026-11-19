@@ -246,7 +246,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-19 (`Q-502`)** — [Phase 173](feature_task/phase_173.md) 을 열었다 — Codex · Antigravity hook 변환 handler 가 공백 든 저장소 경로를 만나면 생성물을 쓰지 않고 멈춘다(감시 설계 [DD-RM-44]<!--r836101048345--> `§18.5` · 사람 결정 «가) 배포 전제 + 멈춤») · 조율은 [묶음 2 계획서](../../../Works/deploy_codex_q497_q502/work_plan.md)(Claude Opus 5.5).
+- **2026-11-19 (`Q-502`)** — [Phase 173](feature_task/phase_173.md)<!--r500319396374--> 을 열고 닫았다(완료 781차) — Codex · Antigravity hook 변환 handler 가 공백 든 저장소 경로를 만나면 생성물을 쓰지 않고 멈춘다(감시 설계 [DD-RM-44]<!--r836101048345--> `§18.5` · 사람 결정 «가) 배포 전제 + 멈춤») · 조율은 [묶음 2 계획서](../../../Works/deploy_codex_q497_q502/work_plan.md)<!--r248732924534-->(Claude Opus 5.5).
 
 - **2026-11-19 (`Q-493`)** — [Phase 172](feature_task/phase_172.md)<!--r330659944934--> 를 열고 닫았다(완료 780차) — `hook H12` 가 막기로 정한 뒤 알리는 길의 예외에서 막는다(stderr 한 줄 · `exit 2` · harness 없이) · 판정 중 예외는 그대로 지나간다(Claude Opus 5.5).
 

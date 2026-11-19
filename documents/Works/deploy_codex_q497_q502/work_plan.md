@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t248732924534
 ---
 
 # 묶음 2 배포 · Codex — 배포기 걷기의 숨김 파일(`Q-497`) · 공백 경로의 hook 변환 생성물(`Q-502`) — 계획
@@ -9,7 +10,7 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-497` · `Q-502` — 둘 다 전체를 다룬다 |
+| **대기열** | [Q-497](../../Project_Task/completed_781_810/entry_2026-11-19_q497_q502_hidden_files_space_path.md)<!--r681933940977--> · [Q-502](../../Project_Task/completed_781_810/entry_2026-11-19_q497_q502_hidden_files_space_path.md)<!--r681933940977--> — 둘 다 전체를 다뤘다 · 완료 781차 |
 | **이 가지** | `aas-worker-20261119-h` · 바탕 `main` `c8e5de9a` · 판 `v8.309` |
 | **변경 대상** | `install/install.ps1`(«4. 검증» 절의 미등록 자산 걷기) · `tests/test_validate_exit_code.py`(시험 둘) · `adapters/lib/hook_python.ps1`(공백 확인 함수 하나 — 물음 1 이 가)일 때) · `adapters/claude_hooks_to_codex/handler.ps1` · `adapters/claude_hooks_to_antigravity/handler.ps1`(물음 2 가 가)일 때) · `tests/test_codex_hooks_transform.py` · `tests/test_antigravity_hooks_transform.py`(물음 2 가 가)일 때) · `documents/SDD/010_SDD_deploy/030_deployer.md`(§5 미등록 자산 문단 한 줄) · `documents/SDD/010_SDD_deploy/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`(§18.5 공백 «미정» 을 규범으로) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Guide/install.md`(2 절 «그 장치에 필요한 것» 표 한 행 · 변경이력) · `documents/Implementation/deploy/asset_sync/feature_task/`(새 Phase) · `documents/Implementation/deploy/asset_sync/feature_plan.md`(변경이력 한 줄 · `updated`) · `documents/Implementation/rule_monitoring/hooks/feature_task/`(새 Phase) · `documents/Implementation/rule_monitoring/hooks/feature_plan.md`(변경이력 한 줄 · `updated`) · `documents/Works/deploy_codex_q497_q502/work_plan.md` · `documents/Works/deploy_codex_q497_q502/work_task.md` · `documents/Works/deploy_codex_q497_q502/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-497` · `Q-502` 닫기) · 완료 이력과 새 완료 항목 · 구간 색인 · `documents/Works/README.md` · 두 Feature 의 `feature_task.md`(Phase 색인 — 생성물) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · 사슬 집계(생성물) · `documents/.doc_provenance.json` · 경고 기준선 · `documents/metrics.md` — 모두 생성기로만 |
@@ -21,7 +22,7 @@ status: draft
 | **필요한 번호** | 계열과 수만 — 번호는 조정자 AI 세션이 장부로 준다. Phase 2(`deploy/asset_sync` 1 · `rule_monitoring/hooks` 1) · 시험 · 대기열 · 요구 · 시나리오 · 설계 항목 0 · 완료 차수 1(들이기) |
 | **결정** | 위임 — 사람 «Q-493에서 Q-505까지의 예정항목들에 대해서 묶음으로 병렬로 진행하고자 함.» · 고른 답 «다섯 묶음 (권장)» · «위임 · 판정 넷만 사람 (권장)» · «묶음마다 하나씩 지금 (권장)»(2026-11-19 · 조정자 AI 세션이 전함). **`Q-502` 의 갈림(6 절 물음 1)은 사람이 고른다** — 조정자 AI 세션이 승인한 자리는 진척의 «최종 평가 목록» 에 오른다.<br>**계획 승인**(2026-11-19): 조정자 «묶음 2 계획 — 권고대로 · 물음 1(Q-502 갈림)은 사람에게 올림» — 6 절 물음 2 ~ 7 모두 가). 물음 2 는 대기열 칸 밖이라 결과 보고에 «범위를 넓힌 까닭» 을 적는다 · 물음 1 은 다른 묶음의 사람 판정과 모아 묻는다 · 그동안 `Q-497` 을 먼저 작업 단계로 가도 된다(«작업 단계 시작» 뒤) · 이 묶음은 `180 §18.5` 의 «미정» 자리만 고친다 — `180 §18.5.5` 의 «왜:» 줄은 묶음 4(`Q-503`)가 고칠 수 있다.<br>**`Q-502` 갈림**(2026-11-19 · 조정자가 전함): 사람 «가) 배포 전제 + 멈춤 (권장)» · 겹침 «겹침 허용 · 함께 (권장)» — 설계 층은 처음대로 `030` · `180` 을 한 멈춤 |
 | **자리 판정**(`doc-place` · `doc-impl` · 2026-11-19) | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 고칠 것이 계속 사는 Feature 둘(배포기 `deploy/asset_sync` · hook 변환기 `rule_monitoring/hooks`)에 갈려 Phase 를 하나씩 연다 · 이 폴더는 물음 · 리허설 · 조율표를 갖고 닫힌다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r863782292433--> · 결과는 [walkthrough](walkthrough.md)<!--r895995405505--> |
 | **작성** | 2026-11-19 · Claude Opus 5.5(`ai_agent_skills` 작업자 AI 세션 · 묶음 2 배포 · Codex) |
 
 **최종 업데이트:** 2026-11-19 · **작성자:** Claude (Opus 5.5)
@@ -187,7 +188,15 @@ status: draft
 - 근거: 고치는 것은 배포기 · 변환 handler · 그 시험 · 배포 · 감시 설계 · 안내서다. 규격(`documentation_system/`) · 검사기 · hook 스크립트 · skill 을 고치지 않는다.
 - 조건: 들이기 때 `doc-edition` 으로 다시 판정하고 «안 올린다» 를 walkthrough 에 남긴다.
 
+## 9. 결과
+
+완료 781차로 두 칸을 닫았다(2026-11-19) — 커밋은 진척의 최종 평가 2 행 · 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r895995405505--> 1 절.
+- 판 올림: **안 올림** — 마감 때 다시 판정했다 · 규격(`documents/documentation_system/`)과 문서 검사 규칙을 고치지 않았다(`doc-edition`).
+- 범위를 넓힌 것: Antigravity handler 를 함께 고쳤다(물음 2 가)) — 까닭은 결과 보고 1 절.
+
 ## 변경이력
+
+- **2026-11-19 (4차)** — 9 절 결과 · 닫음(Claude Opus 5.5).
 
 - **2026-11-19 (3차)** — 머리글 «결정» 에 `Q-502` 사람 갈림 한 줄(Claude Opus 5.5).
 

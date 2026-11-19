@@ -334,6 +334,7 @@ tag: t489237488650
 | `delegated_approval_q444` | [위임 아래 사슬 층 승인과 최종 평가 목록의 차례(대기열 `Q-444`)](delegated_approval_q444/walkthrough.md)<!--r668634487414--> | 2026-11-16 |
 | `deploy_anchor_demotion` | [배포본이 닻을 복제하는 것을 끊는다](deploy_anchor_demotion/walkthrough.md)<!--r510057130570--> | 2026-08-21 |
 | `deploy_chain` | [배포 층 사슬 잇기](deploy_chain/walkthrough.md)<!--r526027968301--> | 2026-08-17 |
+| `deploy_export_q481_q488` | [묶음 2 배포 · 공개(`Q-481` · `Q-488`)](deploy_export_q481_q488/walkthrough.md)<!--r765600356730--> | 2026-11-19 |
 | `deployed_asset_reach` | [배포 자산의 «열쇠 없는» 문서 지목](deployed_asset_reach/walkthrough.md)<!--r957257166187--> | 2026-09-09 |
 | `design_entry_perishables` | [감시 층 진입점에서 낡을 것을 걷어낸다](design_entry_perishables/walkthrough.md)<!--r679562722097--> | 2026-08-27 |
 | `design_item_ids` | [설계 항목에 ID 를 준다](design_item_ids/walkthrough.md)<!--r510868410407--> | 2026-08-17 |
@@ -544,6 +545,7 @@ tag: t489237488650
 | `sdd_redundancy_030` | [스킬 설계(unit `030`)의 어긋남 · 꼴 · 규칙 줄 이름 · 코드 되풀이 표를 고친다](sdd_redundancy_030/walkthrough.md)<!--r152130818791--> | 2026-11-19 |
 | `sdd_redundancy_040_050` | [문서 체계 · Tag 도구 설계의 코드 되풀이 · 어긋남 · 꼴을 맞춘다(unit `040` · `050`)](sdd_redundancy_040_050/walkthrough.md)<!--r819178896403--> | 2026-11-19 |
 | `sdd_redundancy_unit_000_010` | [설계 코드 되풀이 손질 · unit `000` · `010`](sdd_redundancy_unit_000_010/walkthrough.md)<!--r591161136647--> | 2026-11-19 |
+| `sdd_remainder_q489` | [SDD 잔여 한 묶음(`Q-489`)](sdd_remainder_q489/walkthrough.md)<!--r622060593657--> | 2026-11-19 |
 | `sdd_rule_monitoring_split` | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672--> | 2026-08-07 |
 | `sdd_spec_questions_w11` | [설계 규격 물음 넷(묶음 `W11`)](sdd_spec_questions_w11/walkthrough.md)<!--r277770916302--> | 2026-11-13 |
 | `sdd_trim_020_front` | [감시 설계 앞쪽(진입 · 갈래 · 개요 · hook)의 어긋남 · 꼴 · 코드 되풀이 걷기](sdd_trim_020_front/walkthrough.md)<!--r116754204487--> | 2026-11-19 |

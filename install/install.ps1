@@ -436,6 +436,25 @@ if ($Validate) {
       if ($names.ContainsKey($n)) { Write-Warning "중복 name '$n': $($f.FullName)"; $bad++ } else { $names[$n] = $f.FullName }
     }
   }
+  # 미등록 자산 — 규칙이 맡는 자산 폴더 아래, 어느 규칙의 src · overlay 에도 들지 않는 파일(Q-481 · 설계 [DD-TM-01]<!--r504749541962-->).
+  #    🔴 mode: none 도 규칙이다 — 그 아래는 결손이 아니다([DD-TM-03]<!--r471504244070--> 의 none 문단).
+  #    🔴 자산 폴더 목록을 따로 두지 않는다 — 선언의 src 에서 뽑는다. 따로 두면 두 번째 «등록» 이 되어 같은 잊음이 옮겨 갈 뿐이다.
+  #    🔴 git 에 기대지 않는다 — 시험의 임시 저장소는 git 저장소가 아니다. 파일 시스템을 읽는다.
+  $covered = @(foreach ($rule in $manifest.rules) {   # 인덱싱 접근 — overlay 가 없는 규칙의 StrictMode 크래시 방지
+    ([string]$rule['src']).TrimEnd('/')
+    if ($rule['overlay']) { foreach ($v in $rule['overlay'].Values) { ([string]$v).TrimEnd('/') } }
+  })
+  $assetTops = @($covered | ForEach-Object { ($_ -split '/')[0] } | Where-Object { $_ } | Sort-Object -Unique)
+  foreach ($top in $assetTops) {
+    $topPath = Join-Path $RepoRoot $top
+    if (-not (Test-Path -LiteralPath $topPath -PathType Container)) { continue }   # 없는 자산 폴더는 결손이 아니다
+    foreach ($af in @(Get-ChildItem -LiteralPath $topPath -Recurse -File -Force -ErrorAction SilentlyContinue)) {
+      $rel = $af.FullName.Substring($RepoRoot.Length).TrimStart('\', '/') -replace '\\', '/'
+      $hit = $false
+      foreach ($c in $covered) { if ($rel -eq $c -or $rel.StartsWith("$c/")) { $hit = $true; break } }
+      if (-not $hit) { Write-Warning "미등록 자산: $rel — manifest 의 어느 규칙에도 없다(배포하지 않을 것이면 mode: none 으로 밝힌다)"; $bad++ }
+    }
+  }
   # 댕글링 junction 점검
   foreach ($cliName in $activeClis.Keys) {
     $root = $activeClis[$cliName].root

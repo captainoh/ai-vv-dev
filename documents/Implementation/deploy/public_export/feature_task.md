@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-30
+updated: 2026-11-19
 status: draft
 tag: t304744922481
 entrypoint: directory
@@ -34,6 +34,7 @@ entrypoint: directory
 | 12 | [`--clean` 이 이미 옮긴 대응을 다시 옮기지 않는다 (2026-10-29)](feature_task/phase_12.md)<!--r909159055880--> | 🟢 |
 | 13 | [출력의 기본 자리를 장치 설정의 고정 폴더로 (2026-10-29)](feature_task/phase_13.md)<!--r965662988672--> | 🟢 |
 | 14 | [뺀 문서의 닻 번호 목록을 `history-map` 에 함께 낸다 ✅ (2026-10-30)](feature_task/phase_14.md)<!--r105468085524--> | 🟢 |
+| 15 | [공개 안내에 1겹 Claude Code 회차를 사람 절차로 둔다 (2026-11-19)](feature_task/phase_15.md)<!--r303479879259--> | 🟢 |
 
 > **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🟢 **끝남** · 🟡 **진행 중** · ⬜ **아직**
 

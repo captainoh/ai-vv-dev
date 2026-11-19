@@ -13,6 +13,8 @@ status: draft
 | **이 가지** | `aas-worker-20261119-i` · 바탕 `main` `c8e5de9a` · 판 `v8.309` · 묶음 (3) 조정 절차 · 장부(조정자 AI 세션 조정자_2026-11-19 의 다섯 묶음 가운데) |
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md`(Q-496 — 요구 하나 신설 · `SR-209` 바로 뒤 · 아래 3.1 절 · 물음 1 이 (가)일 때만) |
 | **변경 대상** | `documents/SyRS/CHANGELOG.md`(새 항목 하나 · 물음 1 이 (가)일 때만) |
+| **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(`SyRS` 7 절 원천 표 한 행 — 작업 단계에서 더함 · 조정자 «계획 밖 둘 — 받음») |
+| **변경 대상** | `documents/Traceability.md`(4.1 절 [OC-0041]<!--r300445387112--> 행에 새 요구 · 4.2 절 한 행 · 변경이력 — 작업 단계에서 더함 · 조정자 «계획 밖 둘 — 받음» · 1 절 요약은 들이기에서 생성기로) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md`(Q-496 — 25 절 머리 `implements` 줄 · 25.1 절 «파일 이름» 불릿 · 25.2 절 «발급 최대» 불릿 · 25.4 절 «새로 생긴 별명» 불릿 — 25 절 명령 표는 고치지 않는다 · 3.1 절) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(새 항목 하나) |
 | **변경 대상** | `documents/SDD/030_SDD_skills/055_coordinate.md`(5.5.4 절 [DD-SK-05]<!--r682768128807--> «한 저장소에 작업자 AI 세션 여럿» 아래 불릿 둘만 — «들이기 차례는 들이기 준비가 된 묶음부터» 불릿(Q-505) · «사슬 안 번호 … 발급 스크립트로» 불릿(Q-496) · 그 밖의 절은 고치지 않는다 · 3.2 절 · 3.3 절) |

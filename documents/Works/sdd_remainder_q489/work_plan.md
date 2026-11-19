@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t846014449753
 ---
 
 # SDD 잔여 한 묶음(`Q-489`) — 감시 · Tag 도구 설계의 행 밖 이름 · 그림 · 대기열 가리킴 · 어긋남 표 · «미정» — 계획
@@ -9,9 +10,9 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-489]<!--r849907460139--> 한 항목 — 병렬 다섯 묶음 가운데 묶음 (4) |
+| **대기열** | [Q-489](../../Project_Task/completed_751_780/entry_2026-11-19_q489_sdd_remainder.md)<!--r849907460139--> 한 항목 — 병렬 다섯 묶음 가운데 묶음 (4) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/033_hook_code.md`(§3.3 · §3.8 · §3.14 — 자리 `R01` ~ `R03`) · `documents/SDD/020_SDD_rule_monitoring/034_hook_session.md`(§3.6 — `R04`) · `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(«한 실행 안의 캐시» · «한 벌» 표 — `R05` · `R06`) · `documents/SDD/020_SDD_rule_monitoring/060_helper.md`(«여기 없는 것» — `R07`) · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md`(§5.4 — `R08`) · `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`(§18.5 — `R10`) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` |
-| **변경 대상** | `documents/SDD/050_SDD_tag_tool/030_scope_modes.md` · `documents/SDD/050_SDD_tag_tool/060_file_refs.md` · `documents/SDD/050_SDD_tag_tool/070_notation.md` · `documents/SDD/050_SDD_tag_tool/110_external.md` · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` — 자리 `R09`(평문 대기열 번호) · **물음 4 가 나) 일 때만 고친다** · 권고 가) 면 손대지 않는다 |
+| **변경 대상** | `documents/SDD/050_SDD_tag_tool/030_scope_modes.md` · `documents/SDD/050_SDD_tag_tool/060_file_refs.md` · `documents/SDD/050_SDD_tag_tool/070_notation.md` · `documents/SDD/050_SDD_tag_tool/110_external.md` · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` — 자리 `R09`(평문 대기열 번호) · **손대지 않음**(2026-11-19 마감 — 물음 4 가 가) 로 정해졌다) |
 | **변경 대상** | `documents/Works/sdd_remainder_q489/work_plan.md` · `documents/Works/sdd_remainder_q489/work_task.md` · `documents/Works/sdd_remainder_q489/walkthrough.md` |
 | **고칠 안만 — 이 묶음이 고치지 않는다** | `scripts/check_docs.py` 의 `check_src_coverage`(`R08` 의 어긋남 — git 이 있어도 이름 목록을 건너뛴다) · `adapters/claude_hooks_to_codex/handler.ps1`(`R10` 공백 경로) — 코드 고침은 결과 보고 «남은 것» 의 후보로만 · `hooks/session_close_notice.py` 출력의 회수된 낱말 «session» 은 묶음 (1) `Q-483` 몫이라 이 묶음에서 뺀다 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-489` 칸 — 조정자 AI 세션이 닫을 때) · 완료 이력 새 항목과 그 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌(생성물) · 신선도 기준선 · 경고 기준선(늘면) · `documents/metrics.md`(생성물 — «미정» 수가 바뀌면) |
@@ -23,8 +24,8 @@ status: draft
 | **검사 무게** | 가벼움 — 문서만 고친다 · `check_all` 13단계(회귀)는 문서만이면 건너뛴다 |
 | **겹침(장부가 판정)** | 묶음 (1)(`Q-480` 등)이 `020` 설계의 어긋남 줄을 풀며 `020_overview.md` · `031_hook_doc.md` · `033_hook_code.md` · `CHANGELOG.md` 를 고칠 것으로 보인다(추정 — 어긋남 줄 «2026-11-19» 가 이 셋에 있다) · 이 묶음과 `020_overview.md` · `033_hook_code.md` · `020` `CHANGELOG.md` 가 겹치면 이 묶음이 둘째 물결이 된다 |
 | **승인** | 위임 — 사람 «Q-480 부터 Q-492 까지의 예정항목들을 적절한 묶음으로 해서 병렬로 실행하고자 함.» · 고른 답 «다섯 묶음 (권장)» · «위임 · Q-490 나눌지만 사람» · «묶음마다 하나씩 지금 (권장)» — 계획 승인 · 사슬 층 승인 · 판 · 커밋 · push 는 조정자 AI 세션이 하고, 그 자리는 진척의 «최종 평가 목록» 에 한 행씩 오른다 |
-| **성격** | `Works` — 감시 설계 · Tag 도구 설계 두 unit 의 설계를 고치지만 작업 문서의 자리는 하나라 조율형이 아니다(사슬 문서는 자리로 세지 않는다 · [체계 §4.8.8]<!--r135776853986-->). 자리 판정(`doc-place` · 2026-11-19): 이 작업으로 종료된다 · 코드를 고치지 않아 Feature 를 열지 않는다 · 되풀이 검증이 아니다 · 두 unit 에 걸쳐 top(선례 — [unit `040` · `050` 묶음](../sdd_redundancy_040_050/work_plan.md)) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **성격** | `Works` — 감시 설계 · Tag 도구 설계 두 unit 의 설계를 고치지만 작업 문서의 자리는 하나라 조율형이 아니다(사슬 문서는 자리로 세지 않는다 · [체계 §4.8.8]<!--r135776853986-->). 자리 판정(`doc-place` · 2026-11-19): 이 작업으로 종료된다 · 코드를 고치지 않아 Feature 를 열지 않는다 · 되풀이 검증이 아니다 · 두 unit 에 걸쳐 top(선례 — [unit `040` · `050` 묶음](../sdd_redundancy_040_050/work_plan.md)<!--r458597688582-->) |
+| **진척** | [work_task.md](work_task.md)<!--r309355211892--> · 결과는 [walkthrough](walkthrough.md)<!--r622060593657--> |
 | **작성** | 2026-11-19 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261119-d` · 떼어 낸 작업 폴더 · 바탕 `0ddc4c28`) |
 
 **최종 업데이트:** 2026-11-19 · **작성자:** Claude (Opus 5.5)
@@ -34,8 +35,8 @@ status: draft
 ## 1. 배경 · 목적
 
 **문제** — 2026-11-19 SDD 코드 되풀이 작업(`Q-472` ~ `Q-479`)의 결과 보고 셋이 «남은 것» 에 이번 범위 밖 자리를 남겼다.
-- 근거: [unit `020` 앞쪽](../sdd_trim_020_front/walkthrough.md) 3 절 «새 후보 (3)» · [unit `020` 뒤쪽](../sdd_redundancy_020_back/walkthrough.md) 3 절 · [unit `040` · `050`](../sdd_redundancy_040_050/walkthrough.md) 3 절.
-- 결과: 사람이 «SDD 잔여 한 묶음» 으로 골라 [Q-489]<!--r849907460139--> 가 되었다.
+- 근거: [unit `020` 앞쪽](../sdd_trim_020_front/walkthrough.md)<!--r116754204487--> 3 절 «새 후보 (3)» · [unit `020` 뒤쪽](../sdd_redundancy_020_back/walkthrough.md)<!--r792664801536--> 3 절 · [unit `040` · `050`](../sdd_redundancy_040_050/walkthrough.md)<!--r819178896403--> 3 절.
+- 결과: 사람이 «SDD 잔여 한 묶음» 으로 골라 [Q-489](../../Project_Task/completed_751_780/entry_2026-11-19_q489_sdd_remainder.md)<!--r849907460139--> 가 되었다.
 - 확신도: `033` · `034` · `020` 의 자리는 하위 에이전트가 짚은 추정이었다 — 이 계획이 열 자리를 코드와 다시 맞댔다(3.1 절).
 
 **목적** — 자리마다 코드를 다시 맞대 판정하고, 판정대로 설계를 고친다.
@@ -55,7 +56,7 @@ status: draft
 
 ## 3. 자리 판정 표의 꼴
 
-**작업 단계에서 진척([work_task.md](work_task.md))의 «자리 판정» 절에 자리마다 한 줄을 쓴다.**
+**작업 단계에서 진척([work_task.md](work_task.md)<!--r309355211892-->)의 «자리 판정» 절에 자리마다 한 줄을 쓴다.**
 
 | 열 | 담는 것 |
 |---|---|
@@ -136,9 +137,13 @@ status: draft
 
 ## 8. 결과
 
-(마감 때 채운다)
+**닫았다**(2026-11-19) — 완료 [773차](../../Project_Task/completed_751_780/entry_2026-11-19_q489_sdd_remainder.md)<!--r849907460139--> · 판 그대로(`v8.308`).
+- 커밋 둘 — `de92e2fc`(층 1) · `f60f6f49`(층 2) · 들이기 마감 커밋 하나.
+- 계획과 다른 것은 [결과 보고](walkthrough.md)<!--r622060593657--> 1 절이 갖는다 — `R08` 어긋남이 반쯤만 어긋남 · `R10` 치환 멈춤 · `R06` 출생 · 물결 1 · 첫째 들이기.
 
 ## 변경이력
+
+- **2026-11-19 (3차)** — 마감 — «결과» 절을 채우고 «변경 대상» 의 `050_SDD_tag_tool` 행을 «손대지 않음» 으로 닫았다(Claude Opus 5.5).
 
 - **2026-11-19 (2차)** — 조정자 답 반영(6.1 절) · «성격» 행을 `doc-place` 판정대로 고침 — 자리가 하나라 조율형이 아니다(Claude Opus 5.5).
 

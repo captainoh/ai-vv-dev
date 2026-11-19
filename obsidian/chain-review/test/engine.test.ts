@@ -24,6 +24,7 @@ import {
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
 import { MIN_DIFF_WIDTH, MIN_TREE_WIDTH, clampTreeWidth } from "../src/engine/layout.ts";
+import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
 
 /** A made-up hidden anchor — built from pieces so the doc checker does not read it as a reference. */
 const FAKE = "<!--" + "r" + "1234567890" + "12" + "-->";
@@ -476,4 +477,19 @@ test("vscodeUrl keeps the drive letter and encodes spaces and Korean", () => {
   } else {
     assert.equal(vscodeUrl("/home/me/My Data/a.md"), "vscode://file/home/me/My%20Data/a.md");
   }
+});
+
+test("after VSCode fails, Obsidian is pointed to when the vault reaches the file — no other app opens", () => {
+  assert.equal(afterVSCodeFailure("0.Project_Documents/repo/SDD/a.md", "C:/w/repo/SDD/a.md"), "point-to-obsidian");
+  // even a file the default app must never run — Obsidian can still show it
+  assert.equal(afterVSCodeFailure("repo/scripts/x.ps1", "C:/w/repo/scripts/x.ps1"), "point-to-obsidian");
+});
+
+test("after VSCode fails and the vault does not reach the file, only a text file goes to the default app", () => {
+  assert.equal(afterVSCodeFailure(null, "C:/wt/SDD/a.md"), "default");
+  assert.equal(afterVSCodeFailure(null, "C:/wt/conf/A.YAML"), "default");
+  assert.equal(afterVSCodeFailure(null, "C:/wt/scripts/x.ps1"), "refuse");
+  assert.equal(afterVSCodeFailure(null, "C:/wt/scripts/x.py"), "refuse");
+  assert.equal(isOpenable("a.md"), true);
+  assert.equal(isOpenable("a.exe"), false);
 });

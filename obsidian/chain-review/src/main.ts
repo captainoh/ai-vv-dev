@@ -9,6 +9,7 @@ import * as path from "node:path";
 import { ChainReviewView, VIEW_TYPE } from "./view.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "./engine/vault.ts";
 import type { VaultLink } from "./engine/vault.ts";
+import { afterVSCodeFailure, isOpenable } from "./engine/open.ts";
 
 export type Layout = "inline" | "split";
 
@@ -23,9 +24,6 @@ export interface ChainReviewSettings {
 }
 
 const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", treeWidth: null };
-
-/** Extensions the OS default app may open — never anything that could run. */
-const OPENABLE = new Set([".md", ".txt", ".yaml", ".yml", ".json", ".csv"]);
 
 export default class ChainReviewPlugin extends Plugin {
   settings: ChainReviewSettings = { ...DEFAULTS };
@@ -119,18 +117,23 @@ export default class ChainReviewPlugin extends Plugin {
     return true;
   }
 
-  /** Open in VSCode — a vscode:// link handed to the OS; the plugin starts no process itself. */
+  /**
+   * Open in VSCode — a vscode:// link handed to the OS; the plugin starts no process itself.
+   * If that fails, the OS default app is used only when Obsidian cannot open the file either (design DD-SK-13).
+   */
   async openInVSCode(abs: string): Promise<void> {
     try {
       await this.electron().shell.openExternal(vscodeUrl(abs));
     } catch {
-      await this.openWithDefault(abs); // last path — text files only
+      const next = afterVSCodeFailure(await this.vaultPathOf(abs), abs);
+      if (next === "point-to-obsidian") new Notice("VSCode 로 열지 못했습니다 — «Obsidian» 단추로 열 수 있습니다");
+      else await this.openWithDefault(abs); // last path — text files only (refuses the rest itself)
     }
   }
 
   /** The OS default app — the last path, text files only (a script would run). */
   async openWithDefault(abs: string): Promise<void> {
-    if (!OPENABLE.has(path.extname(abs).toLowerCase())) {
+    if (!isOpenable(abs)) {
       new Notice(`글 파일이 아니라 열지 않습니다: ${abs}`);
       return;
     }

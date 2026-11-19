@@ -141,6 +141,53 @@ class SourceContinuity(unittest.TestCase):
         got = V.broken_citers(before, after, "documents/big.md", rels)
         self.assertEqual([("documents/user.md", ["documents/big/010_a.md"])], got)
 
+    def test_sibling_citer_misses_only_the_new_file(self):
+        """번호 형제 파일 꼴(Q-508) — 나뉜 집합이 «원래 파일과 새 파일» 이면 다른 형제는 근거 밖으로 안 나온다."""
+        rels = ["documents/spec/050_a.md", "documents/spec/053_b.md"]
+        before = {"documents/user.md": ["documents/spec/050_a.md"]}
+        got = V.broken_citers(before, before, "documents/spec/050_a.md", rels)
+        self.assertEqual([("documents/user.md", ["documents/spec/053_b.md"])], got)
+
+    def test_pointer_count_marks_but_does_not_drop(self):
+        anchors = [{"num": "111111111111", "file": "spec/053_b.md"},
+                   {"num": "222222222222", "file": "spec/050_a.md"}]
+        refs = [{"num": "222222222222", "file": "user.md"},
+                {"num": "111111111111", "file": "other.md"}]
+        self.assertEqual([0], V.pointer_counts("documents/user.md", ["documents/spec/053_b.md"], anchors, refs))
+        refs.append({"num": "111111111111", "file": "user.md"})
+        self.assertEqual([1], V.pointer_counts("documents/user.md", ["documents/spec/053_b.md"], anchors, refs))
+
+
+class SiblingSet(unittest.TestCase):
+    """번호 형제 파일 꼴의 나뉜 집합 — `--parts` · 형제 꼴 알림(Q-508)."""
+
+    def setUp(self):
+        self._td = tempfile.TemporaryDirectory()
+        self.root = Path(self._td.name)
+        self.spec = self.root / "documents" / "spec"
+        self.spec.mkdir(parents=True)
+        for n in ("README.md", "050_a.md", "051_other.md", "053_b.md"):
+            (self.spec / n).write_text("x\n", encoding="utf-8")
+
+    def tearDown(self):
+        self._td.cleanup()
+
+    def test_parts_set_is_entry_and_parts_only(self):
+        got = V.parts_set(self.root, self.spec / "050_a.md", ["documents/spec/053_b.md"])
+        self.assertEqual([self.spec / "050_a.md", (self.spec / "053_b.md").resolve()], got)
+
+    def test_missing_part_is_an_argument_error(self):
+        with self.assertRaises(V.Fail):
+            V.parts_set(self.root, self.spec / "050_a.md", ["documents/spec/054_none.md"])
+
+    def test_readme_entry_with_a_surviving_sibling_looks_sibling(self):
+        self.assertTrue(V.looks_sibling(self.root, (self.spec / "README.md").resolve(), "documents/spec/050_a.md"))
+
+    def test_folder_form_does_not_look_sibling(self):
+        """폴더 꼴 — 원래 파일이 사라졌다(`X.md` → `X/README.md`)."""
+        self.assertFalse(V.looks_sibling(self.root, (self.spec / "README.md").resolve(), "documents/spec.md"))
+        self.assertFalse(V.looks_sibling(self.root, (self.spec / "050_a.md").resolve(), "documents/spec/050_a.md"))
+
 
 def _git(root: Path, *args: str) -> None:
     subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
@@ -254,6 +301,70 @@ class EndToEnd(unittest.TestCase):
         self.run_tool(root)
         p = subprocess.run(["git", "-C", str(root), "worktree", "list"], capture_output=True, text=True)
         self.assertEqual(1, len([x for x in p.stdout.splitlines() if x.strip()]), p.stdout)
+
+
+@unittest.skipUnless(HAVE_GIT, "git 이 없다 — 나누기 전 상태는 git 이 갖는다")
+class SiblingEndToEnd(unittest.TestCase):
+    """실제 엔진으로 끝까지 — 번호 형제 파일 꼴(원래 파일이 남고 같은 폴더에 새 형제를 뗀다 · Q-508)."""
+
+    FM = "---\ntype: reference\nupdated: 2026-11-20\nstatus: draft\n---\n\n"
+
+    def setUp(self):
+        self._td = tempfile.TemporaryDirectory()
+        root = self.root = Path(self._td.name)
+        spec = root / "documents" / "spec"
+        spec.mkdir(parents=True)
+        (root / "tests").mkdir()
+        (spec / "README.md").write_bytes((self.FM + "# 규격\n\n| 파일 | 절 |\n|---|---|\n"
+                                          "| [050](050_a.md) | §1 · §2 |\n").encode("utf-8"))
+        (spec / "050_a.md").write_bytes(ORIGINAL.encode("utf-8"))
+        (spec / "051_other.md").write_bytes((self.FM + "# 다른 형제\n\n나누기와 무관하다.\n").encode("utf-8"))
+        (root / "documents" / "user.md").write_bytes(
+            "---\ntype: reference\nupdated: 2026-11-20\nstatus: draft\n"
+            "source:\n  - documents/spec/050_a.md\n---\n\n# 쓰는 문서\n".encode("utf-8"))
+        (root / "tests" / "test_reads.py").write_bytes(READS_ALL.encode("utf-8"))
+        _git(root, "init", "-q")
+        _git(root, "config", "user.email", "t@example.com")
+        _git(root, "config", "user.name", "t")
+        _git(root, "add", "-A")
+        _git(root, "commit", "-qm", "base")
+        # 둘째 절을 새 형제 053 으로 뗀다 — 원래 파일은 그 자리에 남는다 · 지도도 함께 고친다
+        head, two = ORIGINAL.split("## 2. 둘째 절")
+        (spec / "050_a.md").write_bytes(head.encode("utf-8"))
+        (spec / "053_b.md").write_bytes((self.FM + "## 2. 둘째 절" + two).encode("utf-8"))
+        (spec / "README.md").write_bytes((self.FM + "# 규격\n\n| 파일 | 절 |\n|---|---|\n"
+                                          "| [050](050_a.md) | §1 |\n| [053](053_b.md) | §2 |\n").encode("utf-8"))
+
+    def tearDown(self):
+        self._td.cleanup()
+
+    def run_tool(self, *args: str) -> tuple[int, str]:
+        cmd = [sys.executable, "-X", "utf8", V.__file__, "--root", str(self.root),
+               "--engine", str(helpers.REPO / "scripts"), *args]
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return p.returncode, p.stdout + p.stderr
+
+    def test_parts_narrow_the_set_to_original_and_new_file(self):
+        rc, out = self.run_tool("--entry", "documents/spec/050_a.md", "--parts", "documents/spec/053_b.md")
+        self.assertIn("나뉜 파일 1개", out, out)
+        self.assertIn("1) 문장 — 빠진 줄 0 · 바뀐 줄 0", out, out)
+        self.assertNotIn("나누기 밖의 변경", out, out)      # 지도(README.md)는 나누기 밖으로 세지 않는다
+        self.assertIn("3) 근거 이음 — 끊긴 문서 1", out, out)
+        self.assertIn("053_b.md(가리킴 0)", out, out)      # 끊긴 문서를 지우지 않고 표지만 단다
+        self.assertNotIn("051_other.md", out, out)         # 무관한 형제는 나뉜 집합이 아니다
+        self.assertNotIn("README.md(가리킴", out, out)      # 지도는 근거 이음 집합이 아니다
+        self.assertEqual(1, rc, out)
+
+    def test_readme_entry_without_parts_warns_and_keeps_old_behaviour(self):
+        rc, out = self.run_tool("--entry", "documents/spec/README.md", "--original", "documents/spec/050_a.md")
+        self.assertIn("형제 파일 꼴로 보인다", out, out)
+        self.assertIn("051_other.md", out, out)            # 동작은 그대로 — 폴더 전체가 나뉜 집합이다
+        self.assertNotEqual(2, rc, out)
+
+    def test_parts_with_a_different_original_is_refused(self):
+        rc, out = self.run_tool("--entry", "documents/spec/README.md", "--original", "documents/spec/050_a.md",
+                                "--parts", "documents/spec/053_b.md")
+        self.assertEqual(2, rc, out)
 
 
 if __name__ == "__main__":

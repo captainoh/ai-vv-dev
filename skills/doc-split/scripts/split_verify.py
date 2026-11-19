@@ -16,6 +16,8 @@ AI 가 스스로 맞대 본 «뒤» 에 돈다. 셋을 이 차례로 맞댄다.
 사용:
   python <ai_agent_skills>/skills/doc-split/scripts/split_verify.py --root <저장소> --entry <진입 파일>
       [--original <나누기 전 경로>] [--base HEAD] [--engine <ai_agent_skills>/scripts]
+  번호 형제 파일 꼴(원래 파일이 남고 같은 폴더에 새 형제를 뗀다):
+      … --entry <원래 파일> --parts <새 파일> [<새 파일> …]
 
 종료 코드: 0 차이 없음 · 1 사람이 볼 차이가 있다(«틀렸다» 가 아니다) · 2 인자나 git 오류
 """
@@ -228,6 +230,19 @@ def broken_citers(before: dict[str, list[str]], after: dict[str, list[str]],
     return out
 
 
+def pointer_counts(doc: str, lost: list[str], anchors: list[dict], refs: list[dict]) -> list[int]:
+    """근거 밖 파일마다 «그 문서가 그 파일의 닻을 가리키는 수» — [DD-SK-01]<!--r359949656133--> 3 · 근거 이음.
+
+    🔴 지우지 않는다 — 표지일 뿐이다. `source:` 는 파일 단위 약속이라 가리킴 0 이어도 그 절에 기댈 수 있다.
+    닻 · 참조는 Tag 도구(`gen_tags.scan`)가 낸 것을 받는다 — `file` 은 문서 루트 기준이다.
+    """
+    def docs_rel(f: str) -> str:
+        return f"{DOCS}/{f}"
+    nums = {f: {a["num"] for a in anchors if docs_rel(a["file"]) == f} for f in lost}
+    mine = [r["num"] for r in refs if docs_rel(r["file"]) == doc]
+    return [sum(1 for n in mine if n in nums[f]) for f in lost]
+
+
 # ── git ───────────────────────────────────────────────────────────────────
 
 def git(cwd: Path, *args: str) -> str:
@@ -289,6 +304,33 @@ def split_set(root: Path, entry: Path) -> list[Path]:
     return [entry] + sorted(p for p in folder.rglob("*.md") if p != entry)
 
 
+def parts_set(root: Path, entry: Path, parts: list[str]) -> list[Path]:
+    """번호 형제 파일 꼴 — 나뉜 집합은 «원래 파일(= 진입 파일)과 새 파일» 이다([DD-SK-01]<!--r359949656133-->).
+
+    🔴 폴더로 추리지 않는다 — 형제가 나란히 있어 나누기와 무관한 파일까지 든다(2026-11-19).
+    🔴 git 의 «더한 파일» 로 추리지 않는다 — 같은 트리에 다른 새 파일이 섞이면 조용히 넓어진다.
+    """
+    out = [entry]
+    for p in parts:
+        f = (root / p).resolve()
+        if not f.is_file():
+            raise Fail(f"--parts 의 파일이 없다: {p}")
+        if f not in out:
+            out.append(f)
+    return out
+
+
+def looks_sibling(root: Path, entry: Path, original_arg: str | None) -> bool:
+    """`--parts` 없이 형제 꼴로 보이게 불렀나 — 진입이 `README.md` 인데 원래 파일이 지금도 그 폴더에 남아 있다.
+
+    폴더 꼴(원래 경로가 `X/README.md` 로 옮겨 간다)은 원래 파일이 사라지는 것으로 갈린다.
+    """
+    if entry.name.lower() != "readme.md" or not original_arg:
+        return False
+    orig = (root / original_arg).resolve()
+    return orig.is_file() and orig.parent == entry.parent and orig != entry
+
+
 def rel_of(root: Path, p: Path) -> str:
     return p.resolve().relative_to(root).as_posix()
 
@@ -300,7 +342,8 @@ def head(items: list, fmt) -> list[str]:
     return lines
 
 
-def verify(root: Path, entry_arg: str, original_arg: str | None, base: str, engine: Path) -> int:
+def verify(root: Path, entry_arg: str, original_arg: str | None, base: str, engine: Path,
+           parts: list[str] | None = None) -> int:
     root = root.resolve()
     entry = (root / entry_arg).resolve()
     if not entry.is_file():
@@ -308,7 +351,22 @@ def verify(root: Path, entry_arg: str, original_arg: str | None, base: str, engi
     top = Path(git(root, "rev-parse", "--show-toplevel").strip()).resolve()
     prefix = root.relative_to(top).as_posix()
     prefix = "" if prefix == "." else prefix + "/"
-    files = split_set(root, entry)
+    notes: list[str] = []
+    also_keep: set[str] = set()
+    if parts:
+        # 형제 꼴은 원래 파일이 그 자리에 남는다 — 진입 파일이 곧 원래 파일이다.
+        if original_arg and (root / original_arg).resolve() != entry:
+            raise Fail("--parts 꼴은 진입 파일이 원래 파일이다 — --entry 에 원래 파일을 주고 --original 은 뺀다")
+        files = parts_set(root, entry, parts)
+        # 그 폴더의 파일 지도를 함께 고친다 — «나누기 밖» 으로 세지 않되 근거 이음 집합에는 넣지 않는다.
+        readme = entry.parent / "README.md"
+        if readme.is_file() and readme != entry:
+            also_keep.add(rel_of(root, readme))
+    else:
+        files = split_set(root, entry)
+        if looks_sibling(root, entry, original_arg):
+            notes.append("형제 파일 꼴로 보인다 — 폴더 전체를 나뉜 집합으로 읽는다 · 좁히려면 "
+                         "--entry <원래 파일> --parts <새 파일…>")
     rels = [rel_of(root, p) for p in files]
     original = (original_arg or rel_of(root, entry)).replace("\\", "/")
 
@@ -322,7 +380,8 @@ def verify(root: Path, entry_arg: str, original_arg: str | None, base: str, engi
         orig_file = before_root / original
         if not orig_file.is_file():
             raise Fail(f"나누기 전 원본이 {base} 에 없다: {original} — 원래 경로를 --original 로 준다")
-        return report(root, top, prefix, base, engine, before_root, orig_file, original, files, rels)
+        return report(root, top, prefix, base, engine, before_root, orig_file, original, files, rels,
+                      notes, also_keep)
     finally:
         subprocess.run(["git", "-C", str(top), "worktree", "remove", "--force", str(wt)],
                        capture_output=True)
@@ -331,10 +390,13 @@ def verify(root: Path, entry_arg: str, original_arg: str | None, base: str, engi
 
 
 def report(root: Path, top: Path, prefix: str, base: str, engine: Path, before_root: Path,
-           orig_file: Path, original: str, files: list[Path], rels: list[str]) -> int:
+           orig_file: Path, original: str, files: list[Path], rels: list[str],
+           notes: list[str] | None = None, also_keep: set[str] | None = None) -> int:
     print(f"[나눈 뒤 확인] {rels[0]} — 나누기 전: {base}:{original} · 나뉜 파일 {len(files) - 1}개")
+    for n in notes or []:
+        print(f"  ⚠ {n}")
     keep = set(rels) | {original}
-    outside = outside_changes(top, base, prefix, keep)
+    outside = outside_changes(top, base, prefix, keep | (also_keep or set()))
     if outside:
         print(f"  ⚠ 나누기 밖의 변경 {len(outside)} — 그 차이도 아래에 함께 나온다(나누기는 꼴만 바꾼다)")
         print("\n".join(head(outside, lambda x: f"      {x}")))
@@ -383,8 +445,19 @@ def report(root: Path, top: Path, prefix: str, base: str, engine: Path, before_r
                            S.collect_source_docs(root, [DOCS]), original, rels)
     diffs += len(broken)
     print(f"\n3) 근거 이음 — 끊긴 문서 {len(broken)}")
-    print("\n".join(head(broken, lambda b: f"   {b[0]}\n      근거 밖: {' · '.join(b[1][:4])}"
-                                            + (" …" if len(b[1]) > 4 else ""))))
+    if broken:
+        # 가리킴 수는 표지일 뿐 — 끊긴 문서를 지우지 않는다. 닻 · 참조는 Tag 도구가 낸다(두 벌 금지).
+        import gen_tags as G  # noqa: PLC0415
+        anchors, refs = G.scan(root)
+
+        def line(b: tuple[str, list[str]]) -> str:
+            lost = b[1][:4]
+            if lost == ["근거 선언이 사라졌다"]:
+                shown = lost
+            else:
+                shown = [f"{f}(가리킴 {n})" for f, n in zip(lost, pointer_counts(b[0], lost, anchors, refs))]
+            return (f"   {b[0]}\n      근거 밖: {' · '.join(shown)}" + (" …" if len(b[1]) > 4 else ""))
+        print("\n".join(head(broken, line)))
 
     if diffs:
         print(f"\n[요약] 사람이 볼 차이 {diffs} — «틀렸다» 가 아니다. 늘어난 비율 지적처럼 정당한 차이가 있다")
@@ -398,6 +471,8 @@ def main() -> int:
     ap.add_argument("--root", default=".", help="저장소(문서 루트의 부모) — 절대경로 하드코딩 금지")
     ap.add_argument("--entry", help="나눈 뒤의 진입 파일 (루트 기준)")
     ap.add_argument("--original", help="나누기 전 경로 — 진입 파일 경로를 지키는 꼴이면 생략")
+    ap.add_argument("--parts", nargs="+", metavar="FILE",
+                    help="번호 형제 파일 꼴 — 새로 뗀 파일 (루트 기준). 주면 나뉜 집합이 진입 파일(원래 파일)과 이것들이다")
     ap.add_argument("--base", default="HEAD", help="나누기 전 상태의 커밋 (기본 HEAD)")
     ap.add_argument("--engine", help="판정 엔진 폴더 — <ai_agent_skills>/scripts")
     ap.add_argument("--_chain", help=argparse.SUPPRESS)
@@ -409,7 +484,7 @@ def main() -> int:
             return 0
         if not a.entry:
             raise Fail("--entry 를 준다")
-        return verify(Path(a.root), a.entry, a.original, a.base, engine)
+        return verify(Path(a.root), a.entry, a.original, a.base, engine, a.parts)
     except Fail as e:
         print(f"[나눈 뒤 확인] {e}")
         return 2

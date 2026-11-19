@@ -128,6 +128,8 @@ description: "Split a document that has grown too large into an entry file and s
 python <ai_agent_skills>/skills/doc-split/scripts/split_verify.py --root . --entry documents/<문서>.md
 
 #   진입 파일 경로가 바뀐 꼴(README 진입점)이면:  --original documents/<원래 경로>.md
+#   번호 형제 파일 꼴(원래 파일이 남고 같은 폴더에 새 형제를 뗀다)이면:
+#                                              --entry <원래 파일> --parts <새 파일> [<새 파일> …]
 #   skill 이 copy 로 배포된 자리에서 돌리면:     --engine <ai_agent_skills>/scripts
 ```
 
@@ -139,6 +141,9 @@ python <ai_agent_skills>/skills/doc-split/scripts/split_verify.py --root . --ent
 
 - **종료 코드 1 은 «틀렸다» 가 아니라 «사람이 볼 것이 있다» 다** — 함정 6 같은 정당한 차이가 있다.
 - **줄어든 지적을 반가워하지 않는다** — 그 문서를 읽던 검사가 나뉜 파일을 못 읽어 «빈 답» 을 낸 것일 수 있다.
+- **형제 파일 꼴을 진입 `README.md` 로 부르면 폴더 전체가 나뉜 집합이 된다** — 첫머리에 «형제 파일 꼴로 보인다» 가 뜨면 `--parts` 로 다시 돌린다(2026-11-19).
+  `--parts` 꼴이면 그 폴더의 `README.md`(파일 지도)는 «나누기 밖» 으로 세지 않는다.
+- **«근거 밖» 의 `(가리킴 N)` 은 표지다** — 그 문서가 새 파일의 닻을 가리키는 수다. 0 이어도 `source:` 로 옮긴 절에 기댈 수 있으니, 그 문서가 옮긴 절을 쓰는지 사람이 본다.
 - **«나누기 밖의 변경» 이 첫머리에 뜨면** 그 차이가 아래에 섞여 나온다 — 나누기만 담은 트리에서 다시 돌린다.
 - **나누기 전 트리에는 git 밖 장치 설정이 없다** — `.surface_check.json` 같은 것이 빠져, 그 설정을 요구하는 지적(`검사 D35`)이 «나누기 전에만» 뜬다. 거짓 차이다(2026-10-29).
 - 시험까지 두 트리에서 돌아 몇 분 걸린다 — 나누기는 드문 작업이라 그 값을 치른다.

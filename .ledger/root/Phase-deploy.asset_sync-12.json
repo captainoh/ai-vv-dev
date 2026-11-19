@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-deploy.asset_sync-12",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261120-c",
+  "issued_at": "2026-11-20T07:43:43",
+  "by": "local_80d18fa5-6ed5-45c0-bd80-af4be2119186",
+  "purpose": "Q-507 점 이름 자산"
+}

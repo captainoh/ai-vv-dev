@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-skills.doc_procedure-274",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261120-d",
+  "issued_at": "2026-11-20T07:45:11",
+  "by": "local_80d18fa5-6ed5-45c0-bd80-af4be2119186",
+  "purpose": "Q-508 split_verify --parts"
+}

@@ -169,6 +169,8 @@ skills/
 
 ## 변경이력
 
+- **2026-11-19 (`Q-499` · `Q-505`)** — [Phase 272](feature_task/phase_272.md) · [Phase 273](feature_task/phase_273.md) 을 열었다 — `doc-coordinate` 4 절 «들이기 단계는 하나» 불릿의 설계 사본을 가리킴으로 줄임 · 도구를 바꾸는 묶음을 같은 회차 들이기에서 앞세움(설계 [DD-SK-05]<!--r682768128807-->). 경위: [묶음 계획서](../../../Works/coordinate_ledger_q496_q499_q505/work_plan.md)(Claude Opus 5.5).
+
 - **2026-11-19 (`Q-482` · `Q-487` · `Q-490`)** — [Phase 269](feature_task/phase_269.md)<!--r871442660155--> · [Phase 270](feature_task/phase_270.md)<!--r259907553639--> · [Phase 271](feature_task/phase_271.md)<!--r122256870776--> 을 열고 닫았다 — Chain Review 의 문서 열기 · 저장소 목록을 설계와 맞춤 · `doc-coordinate` 에 남은 설계 사본을 가리킴으로 · 스킬 설계를 진입 파일과 짝 폴더로 나눔(Claude Opus 5.5).
 
 - **2026-11-19 (`Q-475`)** — [Phase 268](feature_task/phase_268.md)<!--r675430133713--> 을 열고 닫았다 — `doc-coordinate` 가 설계 조정절차의 규범 표(지시서 칸 · 메시지 꼴 · 최종 평가 목록 열)를 옮겨 적지 않고 가리킨다 · 함정 · 경험 자리는 그대로(Claude Opus 5.5).

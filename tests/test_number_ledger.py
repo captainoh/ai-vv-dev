@@ -701,6 +701,54 @@ class RealIssued(unittest.TestCase):
         self.assertEqual(w2, 4)
         self.assertGreaterEqual(oc, 41)
 
+    def test_reads_test_items(self):
+        """시험 항목 번호도 같은 닻 함수의 접두로 센다(Q-496 · SR-221) — `IT-45` 는 774차에 들어갔다."""
+        root = Path(__file__).resolve().parent.parent
+        it, w = L.issued_max(root, "IT", "", "")
+        self.assertGreaterEqual(it, 45)
+        self.assertEqual(w, 2)
+
+
+class TestItems(Base):
+    """시험 항목 번호(`IT`)도 장부가 발급하고 들이기 검사가 대조한다(Q-496 · [SR-221] · DD-RM-79)."""
+
+    def setUp(self):
+        super().setUp()
+        self.issued.stop()
+        self.issued = mock.patch.object(L, "issued_max", side_effect=lambda o, k, a, f: (
+            {"Q": 435, "SR": 208, "OC": 41, "DD": 78, "Phase": 1, "IT": 45}[k], {"OC": 4}.get(k, 2)))
+        self.issued.start()
+        self.wt = self.repo.worktree("w1")
+        run("--root", self.root(), "claim")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
+
+    def write_number(self, alias: str, num: str):
+        tag = self.wt / "documents" / "Tag.md"
+        tag.write_text(tag.read_text(encoding="utf-8") + ROW.format(a=alias, n=num), encoding="utf-8")
+        git(self.wt, "add", "-A")
+        git(self.wt, "commit", "-qm", f"use {alias}")
+
+    def test_t1_reserve_it(self):
+        rc, out = run("--root", self.root(), "reserve", "IT", "--branch", "w1")
+        self.assertEqual((rc, out.strip()), (0, "IT-46"))
+        self.assertTrue((self.repo.orig / L.LEDGER / "pending" / "root" / "IT-46.json").is_file())
+
+    def test_t2_two_reserves_follow_ledger(self):
+        got = [run("--root", self.root(), "reserve", "IT", "--branch", "w1")[1].strip() for _ in range(2)]
+        self.assertEqual(got, ["IT-46", "IT-47"])
+
+    def test_t3_unledgered_test_item_blocked(self):
+        self.write_number("IT-46", "100000000046")
+        rc, out = run("--root", str(self.wt), "check")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("IT-46 는 장부에 이 가지(w1) 몫으로 없다", out)
+
+    def test_t4_ledgered_test_item_passes(self):
+        alias = run("--root", self.root(), "reserve", "IT", "--branch", "w1")[1].strip()
+        self.write_number(alias, "100000000046")
+        rc, out = run("--root", str(self.wt), "check")
+        self.assertEqual(rc, 0, out)
+
 
 class PlanParser(W21Base):
     """계획서 파서 — 행 이름 · 판 칸의 첫 마디 · 정규화한 경로 · `--plan` 여러 번([DD-RM-80] · [DD-RM-81] · Q-452).

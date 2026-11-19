@@ -782,8 +782,8 @@ tag: t185390181258
 | Q-470 | `177708922605` | Q-470 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-471 | `851098005451` | Q-471 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-472 | `293657726300` | Q-472 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
-| Q-473 | `466613743511` | Q-473 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
-| Q-474 | `208693194532` | Q-474 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
+| Q-473 | `466613743511` | Q-473 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
+| Q-474 | `208693194532` | Q-474 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
 | Q-475 | `213942617012` | Q-475 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | Q-476 | `741924657627` | Q-476 |  | 수동 | [entry_2026-11-19_q476_ledger_form.md](../Project_Task/completed_751_780/entry_2026-11-19_q476_ledger_form.md) | (파일) | 3 |
 | Q-477 | `891207314702` | Q-477 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
@@ -887,7 +887,7 @@ tag: t185390181258
 | SDD_tag_tool §8 | `236218977859` | SDD_tag_tool |  | 자동 | [structure_2026-11-06.md](../Analysis/code_map/050_tag_tool/structure_2026-11-06.md) | 8. 아직 이 문서에 없는 것 — 코드와 대조한 결과 | 1 |
 | SDD미정 | `601549541654` | SDD미정 |  | 수동 | [041_chain.md](041_chain.md) | «미정» — 정하지 않은 것을 적는 자리 (이 문서 v8.2… | 48 |
 | SDD본문 | `210782629101` | SDD본문 |  | 수동 | [041_chain.md](041_chain.md) | 4.4.3 본문 — 무엇을 담나 (이 문서 v8.295) | 110 |
-| SDD칸갈래 | `215725026362` | SDD칸갈래 |  | 수동 | [041_chain.md](041_chain.md) | 무엇을 남기나 — 규범과 서술을 가르는 기준 (이 문서 v8… | 189 |
+| SDD칸갈래 | `215725026362` | SDD칸갈래 |  | 수동 | [041_chain.md](041_chain.md) | 무엇을 남기나 — 규범과 서술을 가르는 기준 (이 문서 v8… | 190 |
 | SR-01 | `510676956053` | SR-01 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-01 · 하나의 원본에서 여러 CLI 로 배포한다 | 28 |
 | SR-02 | `606710443839` | SR-02 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-02 · 한 자산을 CLI 마다 다른 방식으로 놓을 수… | 17 |
 | SR-03 | `252337437180` | SR-03 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-03 · 남의 전역 설정을 파괴하지 않는다 | 31 |
@@ -3905,7 +3905,7 @@ tag: t185390181258
 | work_plan | `907024691825` |  |  | 수동 | [work_plan.md](../Works/record_row_key/work_plan.md) | (파일) | 7 |
 | work_plan | `911587891842` |  |  | 수동 | [work_plan.md](../Works/index_doc_type/work_plan.md) | (파일) | 2 |
 | work_plan | `915822857416` |  |  | 수동 | [work_plan.md](../Works/fence_mask_unification/work_plan.md) | (파일) | 5 |
-| work_plan | `918342184350` |  |  | 수동 | [work_plan.md](../Works/sdd_redundancy_unit_000_010/work_plan.md) | (파일) | 4 |
+| work_plan | `918342184350` |  |  | 수동 | [work_plan.md](../Works/sdd_redundancy_unit_000_010/work_plan.md) | (파일) | 6 |
 | work_plan | `918808340074` |  |  | 수동 | [work_plan.md](../Works/design_item_visibility/work_plan.md) | (파일) | 3 |
 | work_plan | `920077420466` |  |  | 수동 | [work_plan.md](../Works/generated_doc_updated_field/work_plan.md) | (파일) | 6 |
 | work_plan | `922081452252` |  |  | 수동 | [work_plan.md](../Works/queue_purpose_review/work_plan.md) | (파일) | 0 |
@@ -4456,7 +4456,7 @@ tag: t185390181258
 | 발급판별 | `224732390174` | 발급판별 |  | 수동 | [queue_number_issuance_scope.md](../Analysis/queue_number_issuance_scope.md) | 4. 🔴 그중 «가리킬 닻이 있는» 것은 얼마인가 | 1 |
 | 발급판정 | `223647057958` | 발급판정 |  | 수동 | [queue_number_issuance_scope.md](../Analysis/queue_number_issuance_scope.md) | 9. 판정 | 2 |
 | 배포규칙 | `662925089628` | 배포규칙 |  | 수동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 3. 배포의 규칙 — 무엇을 어떻게 놓나 | 4 |
-| 배포매트릭스 | `759838578601` | 배포매트릭스 |  | 수동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 12. 배포 매트릭스 — 현재 설계 | 5 |
+| 배포매트릭스 | `759838578601` | 배포매트릭스 |  | 수동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 12. 배포 매트릭스 — 현재 설계 | 6 |
 | 버전관리전략 | `442098046017` | 버전관리전략 |  | 수동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 6. 버전 관리 전략 | 4 |
 | 범위 | `357126114402` | 범위 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 2. 운용 범위와 제약 | 2 |
 | 범위밖 | `957727272078` | 범위밖 |  | 수동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 9. 범위 밖 (Non-Goals) — `SyRS` 가 정본… | 0 |

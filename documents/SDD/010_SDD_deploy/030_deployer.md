@@ -54,14 +54,16 @@ source:
 각 규칙은 경로와 `mode` · handler · 조건 · 필드 정책을 선언한다 · 새 CLI 를 붙여도 스키마를 고치지 않는다 · 배포하지 않는 자산은 `mode: none` 으로 밝힌다([ADR-0003](../../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933--> 결정 3).
 
 ### 배포 모드 정의
-| mode | 동작 | 사용 자산 | 권한 |
-|---|---|---|---|
-| `junction` | repo→글로벌 디렉터리 링크(즉시 반영) | codex skills/commands | 불필요 |
-| `copy` | per-item 실폴더 복사(+옵션 `skill_fm.strip`) | gemini skills(symlink 미추적 회피) | 불필요 |
-| `copy-file` | 단일 파일 복사 | gemini plugin.json | 불필요 |
-| `merge-block` | 마커 사이 블록만 갱신(복사·공존) | directives/룰 파일 | 불필요 |
-| `transform` | handler 호출로 포맷 변환 후 산출(단방향·생성만) | agent→codex TOML | 불필요 |
-| **`none`** | **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** | `profiles/`(적용기가 따로 처리 — **[DD-TM-02]<!--r924630875732-->**) | 불필요 |
+| mode | 동작 | 권한 |
+|---|---|---|
+| `junction` | repo→글로벌 디렉터리 링크(즉시 반영) | 불필요 |
+| `copy` | per-item 실폴더 복사(+옵션 `skill_fm.strip`) | 불필요 |
+| `copy-file` | 단일 파일 복사 | 불필요 |
+| `merge-block` | 마커 사이 블록만 갱신(복사·공존) | 불필요 |
+| `transform` | handler 호출로 포맷 변환 후 산출(단방향·생성만) | 불필요 |
+| **`none`** | **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** · 그 자산은 적용기(**[DD-TM-02]<!--r924630875732-->**)가 받는다 | 불필요 |
+
+어느 자산이 어느 mode 인지는 `manifest.yaml` 이 갖는다 — CLI 마다의 결과는 [배포매트릭스]<!--r759838578601--> 가 보인다.
 
 > **`none` 은 «선언하지 않은 것» 과 다르다.**
 > 선언에서 빼면 *"등록을 잊었나"* 와 구별되지 않는다.

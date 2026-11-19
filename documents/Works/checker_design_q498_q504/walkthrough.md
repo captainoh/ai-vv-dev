@@ -2,13 +2,14 @@
 type: walkthrough
 updated: 2026-11-19
 status: skeleton
+tag: t921571712286
 ---
 
 # 결과 보고 — 검사기 · 설계 잔여 한 묶음(`Q-498` · `Q-501` · `Q-503` · `Q-504`)
 
 > **형식 골격이다 — 아직 내용이 없다.**
 > 작업이 끝나면 여기에 **계획대로 되지 않은 것**을 적는다.
-> 계획대로 된 것은 [work_plan.md](work_plan.md) 에 이미 있다.
+> 계획대로 된 것은 [work_plan.md](work_plan.md)<!--r815680083721--> 에 이미 있다.
 
 <!--tag:head_table-->
 | 항목 | 내용 |

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-19
 status: draft
+tag: t815680083721
 ---
 
 # 검사기 · 설계 잔여 한 묶음(`Q-498` · `Q-501` · `Q-503` · `Q-504`) — 계획
@@ -12,11 +13,11 @@ status: draft
 | **대기열** | [Q-498]<!--r217927126441--> · [Q-501]<!--r577234740430--> · [Q-503]<!--r290276316533--> · [Q-504]<!--r434053337638--> — 병렬 다섯 묶음 가운데 묶음 (4) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md`([SDD_RM §5.4]<!--r159520905471--> «git 이 무시하는 파일은 세지 않는다» 소절 — `Q-501`) · `documents/SDD/020_SDD_rule_monitoring/180_harness_port.md`([DD-RM-85]<!--r679743071955--> 절 **«하지 않는 것 — 셸을 선언에서 고르지 않는다» 불릿 «왜:» 한 줄만** — `Q-503`) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` 한 항목 |
 | **변경 대상 — 설계(물음 1 이 나) 일 때만)** | `documents/SDD/050_SDD_tag_tool/030_scope_modes.md` · `060_file_refs.md` · `070_notation.md` · `110_external.md` · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` — `Q-504` · 가) 면 손대지 않는다 |
-| **변경 대상 — 코드 · 시험** | `scripts/check_docs.py` 의 `check_src_coverage`(`Q-501`) · `tests/test_src_dirs.py`(`TestGitIgnoredIsNotSource` 에 시험 셋) |
-| **변경 대상 — 구현 층** | `documents/Implementation/rule_monitoring/doc_checker/feature_task/`(새 Phase 하나 — `Q-501`) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(변경이력 한 줄) |
-| **변경 대상 — 작업 문서** | `documents/Works/checker_design_q498_q504/work_plan.md` · `work_task.md` · `walkthrough.md` |
+| **변경 대상** | `scripts/check_docs.py` 의 `check_src_coverage`(`Q-501`) · `tests/test_src_dirs.py`(`TestGitIgnoredIsNotSource` 에 시험 셋) |
+| **변경 대상** | `documents/Implementation/rule_monitoring/doc_checker/feature_task/`(새 Phase 하나 — `Q-501`) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(변경이력 한 줄) |
+| **변경 대상** | `documents/Works/checker_design_q498_q504/work_plan.md` · `work_task.md` · `walkthrough.md` |
 | **고치지 않는 것** | `documents/change_contract.common.yaml` · `scripts/check_change_contract.py` · `tests/test_change_contract.py` — `Q-498` 은 전제가 실측으로 반증되어 판정만 남긴다(3.1 절 · 물음 2) |
-| **들이기 단계에서 고칠 공유 파일** | 판 올림 여덟 걸음의 파일(`doc-edition` 이 정한다 — 체계 변경로그 · 설정 열쇠 · 본문 표기 · 이행표) · `documents/Project_Task.md`(네 칸 — 닫을 때) · 완료 이력 새 항목과 그 색인 · `documents/Works/README.md`(생성물) · Phase 색인(생성물) · Tag 사전 두 벌(생성물) · 신선도 기준선 · 경고 기준선(늘면) |
+| **들이기 단계에서 고칠 공유 파일** | 판 올림 여덟 걸음의 파일 — `.doccheck.json` · `documents/documentation_system/Changelog/` · `documents/documentation_system/migration_table.md` · `documents/documentation_system/CHANGELOG.md`(생성물) · `documents/Project_Task.md`(네 칸 — 닫을 때) · 완료 이력 새 항목과 그 색인 · `documents/Works/README.md`(생성물) · Phase 색인(생성물) · Tag 사전 두 벌(생성물) · 신선도 기준선 · 경고 기준선(늘면) |
 | **필요한 번호** | Phase 1 — `rule_monitoring/doc_checker`(`Q-501`) · 판 1(5 절) · 그 밖 없음 — 대기열 · 요구 · 시나리오 · 설계 항목은 받지 않는다 · 완료 차수는 들이기 단계 |
 | **사슬 항목** | 고치는 설계 항목 — [DD-RM-25]<!--r159520905471-->(`050` §5.4) · [DD-RM-85]<!--r679743071955-->(`180` §18.5.5) · 물음 1 이 나) 면 Tag 도구 설계의 해당 절 — 요구 · 시나리오는 고치지 않는다 |
 | **사슬 층 · 멈출 자리** | 멈춤 «묶음(4) 계획»(이 계획서 뒤) → 작업 단계 시작 → 멈춤 «묶음(4) SDD 층» → (코드 커밋 — 사슬 문서 아님) → 들이기 단계 시작 뒤 들이기 |
@@ -25,7 +26,7 @@ status: draft
 | **겹침(장부가 판정)** | 묶음 (2)(배포 · Codex)가 `180_harness_port.md` 의 **[DD-RM-44]<!--r836101048345--> 본문 «미정»(공백 경로)** 을 고칠 수 있다 — 이 묶음은 같은 파일의 **[DD-RM-85]<!--r679743071955--> 절의 한 줄**만 고친다 · 둘 다 `020` `CHANGELOG.md` 에 항목을 더한다 · 파일 단위로는 겹친다 |
 | **승인** | 위임 — 사람 «Q-493에서 Q-505까지의 예정항목들에 대해서 묶음으로 병렬로 진행하고자 함.» · 고른 답 «다섯 묶음 (권장)» · «위임 · 판정 넷만 사람 (권장)» · «묶음마다 하나씩 지금 (권장)» — 계획 · 사슬 층 · 판 · 커밋 · push 는 조정자 AI 세션 · **`Q-504` 는 사람**(6 절 물음 1) |
 | **성격** | `Works` — 자리 판정(`doc-place` · 2026-11-19): 이 작업으로 종료된다 · 계획 단계에는 [묶음병렬]<!--r397045887537--> 대로 `Works/<issue>/` 하나다 · **작업 단계에서 `Q-501` 의 Feature Phase 를 열면 자리가 둘이 되어 조율형이다**([체계 §4.8.8]<!--r135776853986-->) — 그때 조율표(`Phase │ 무엇 │ 자리`)와 Phase 와의 양방향 링크를 이 계획서에 더한다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r707704214937--> · 결과는 [walkthrough](walkthrough.md)<!--r921571712286--> |
 | **작성** | 2026-11-19 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261119-j` · 떼어 낸 작업 폴더 · 바탕 `c8e5de9a`) |
 
 **최종 업데이트:** 2026-11-19 · **작성자:** Claude (Opus 5.5)
@@ -38,8 +39,8 @@ status: draft
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| — | `Q-498` · `Q-504` 판정 · 설계 층(`Q-501` 설계 · `Q-503`) | 이 폴더 — [진척](work_task.md) «항목별 판정» |
-| [Phase 300](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_300.md) | `Q-501` 코드 — `검사 R6` 이 git 이 있을 때 이름 목록 대신 시험 · 문서 폴더만 건너뜀 | `Implementation/rule_monitoring/doc_checker/` |
+| — | `Q-498` · `Q-504` 판정 · 설계 층(`Q-501` 설계 · `Q-503`) | 이 폴더 — [진척](work_task.md)<!--r707704214937--> «항목별 판정» |
+| [Phase 300](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_300.md)<!--r543204491760--> | `Q-501` 코드 — `검사 R6` 이 git 이 있을 때 이름 목록 대신 시험 · 문서 폴더만 건너뜀 | `Implementation/rule_monitoring/doc_checker/` |
 
 ## 1. 배경 · 목적
 

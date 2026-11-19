@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-19
 status: draft
+tag: t543204491760
 ---
 
 ## Phase 300 — `검사 R6` 이 git 이 있을 때 이름 목록 대신 시험 · 문서 폴더만 건너뛴다 (2026-11-19)
@@ -9,7 +10,7 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [299](phase_299.md)<!--r700831351681--> · 경위: 조율형 — [묶음 (4) 계획서](../../../../Works/checker_design_q498_q504/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [299](phase_299.md)<!--r700831351681--> · 경위: 조율형 — [묶음 (4) 계획서](../../../../Works/checker_design_q498_q504/work_plan.md)<!--r815680083721--> |
 | **대기열** | `Q-501` |
 | **이행** | 감시 설계 [DD-RM-25]<!--r159520905471-->(«git 이 무시하는 파일은 세지 않는다» — 시험 폴더와 문서 폴더는 git 과 무관하게 건너뛴다) |
 | **변경 대상** | `scripts/check_docs.py`(`check_src_coverage`) · 시험 `tests/test_src_dirs.py` |
@@ -18,7 +19,7 @@ status: draft
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/checker_design_q498_q504/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/checker_design_q498_q504/work_task.md)<!--r707704214937--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

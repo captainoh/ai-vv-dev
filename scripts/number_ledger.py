@@ -341,7 +341,9 @@ def open_branches(orig: Path) -> list[dict]:
 
 # ── 계획서 머리글 행 — 스케줄의 재료 (DD-RM-81) ──────────────────────────────
 HEAD_ROW = re.compile(r"^\|\s*\*\*(.+?)\*\*\s*\|(.*)\|\s*$")
-CHAIN_ID = re.compile(r"\b(?:SR|OC)-\d+\b|\bDD-[A-Z]+-\d+\b")
+# 🔴 끊는 자리는 «영문자 · 숫자가 아닌 곳» 이다([SDD_RM §25.7]<!--r429800395921--> · Q-506) — `\b` 는 한글을 낱말 글자로
+#    보아 `SR-12의` 를 오류 없이 놓쳤다(2026-11-20 실측). 시험 항목(`IT`)도 사슬 항목이다.
+CHAIN_ID = re.compile(r"(?<![A-Za-z0-9])(?:(?:SR|OC|IT)-\d+|DD-[A-Z]+-\d+)(?![0-9])")
 
 
 def plan_rows(plan: Path) -> dict[str, str]:

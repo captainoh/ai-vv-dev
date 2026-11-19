@@ -338,6 +338,7 @@ tag: t489237488650
 | `deploy_chain` | [배포 층 사슬 잇기](deploy_chain/walkthrough.md)<!--r526027968301--> | 2026-08-17 |
 | `deploy_chain_review_q500` | [Chain Review 플러그인 보관함 배포(`Q-500`)](deploy_chain_review_q500/walkthrough.md)<!--r518370772411--> | 2026-11-20 |
 | `deploy_codex_q497_q502` | [묶음 2 배포 · Codex(`Q-497` · `Q-502`)](deploy_codex_q497_q502/walkthrough.md)<!--r895995405505--> | 2026-11-19 |
+| `deploy_dotname_q507` | [배포기 점 이름 자산(`Q-507`)](deploy_dotname_q507/walkthrough.md)<!--r145529913242--> | 2026-11-20 |
 | `deploy_export_q481_q488` | [묶음 2 배포 · 공개(`Q-481` · `Q-488`)](deploy_export_q481_q488/walkthrough.md)<!--r765600356730--> | 2026-11-19 |
 | `deployed_asset_reach` | [배포 자산의 «열쇠 없는» 문서 지목](deployed_asset_reach/walkthrough.md)<!--r957257166187--> | 2026-09-09 |
 | `design_entry_perishables` | [감시 층 진입점에서 낡을 것을 걷어낸다](design_entry_perishables/walkthrough.md)<!--r679562722097--> | 2026-08-27 |
@@ -422,6 +423,7 @@ tag: t489237488650
 | `indented_zone_anchors` | [들여쓴 제목·표를 읽는 앵커를 «짝으로» 넓힌다](indented_zone_anchors/walkthrough.md)<!--r648065102527--> | 2026-09-02 |
 | `index_doc_type` | [`type: index` 신설](index_doc_type/walkthrough.md)<!--r243457135410--> | 2026-08-06 |
 | `invocation_map_resync` | [계획대로 되지 않은 것 — 진입점 지도 전수 재대조](invocation_map_resync/walkthrough.md)<!--r268815122327--> | 2026-09-26 |
+| `ledger_chain_test_items_q506` | [장부 스케줄의 «사슬 항목» 이 시험 항목을 안다(Q-506)](ledger_chain_test_items_q506/walkthrough.md)<!--r979268805813--> | 2026-11-20 |
 | `ledger_form_q476` | [장부 설계의 명령 표 · 장부 나무가 «승인된 꼴» 인지 정한다](ledger_form_q476/walkthrough.md)<!--r811041459573--> | 2026-11-19 |
 | `ledger_phase_folder_q491` | [묶음 계획서 «변경 대상» 에 번호 받을 Phase 를 폴더로 적는다](ledger_phase_folder_q491/walkthrough.md)<!--r308615578366--> | 2026-11-19 |
 | `ledger_plan_gaps` | [장부 «계획 밖» 판정 틈 넷 보완](ledger_plan_gaps/walkthrough.md)<!--r361012274772--> | 2026-11-18 |

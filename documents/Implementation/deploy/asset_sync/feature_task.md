@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-19
+updated: 2026-11-20
 status: draft
 entrypoint: directory
 tag: t119602390939
@@ -28,6 +28,7 @@ tag: t119602390939
 | 9 | [배포기 `-Validate` 가 결손을 종료 코드로 내고 동기화가 넘겨받는다 (2026-11-19)](feature_task/phase_09.md)<!--r151647614729--> | 🟢 |
 | 10 | [배포기 `-Validate` 가 미등록 자산을 결손으로 센다 (2026-11-19)](feature_task/phase_10.md)<!--r461085564964--> | 🟢 |
 | 11 | [Phase 11 ✅ — 미등록 자산 걷기가 숨김 파일을 세지 않는다 (2026-11-19)](feature_task/phase_11.md)<!--r490799480535--> | 🟢 |
+| 12 | [Phase 12 ✅ — 미등록 자산 걷기가 점 이름 진짜 자산을 센다 (2026-11-20)](feature_task/phase_12.md)<!--r268294084044--> | 🟢 |
 
 ## 변경이력
 

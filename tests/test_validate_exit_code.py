@@ -160,6 +160,56 @@ def test_배포기_점_이름_파일은_자산으로_세지_않는다(tmp_path):
     assert "미등록 자산" not in out
 
 
+def test_배포기_장치가_남기지_않는_점_이름_파일은_결손이다(tmp_path):
+    """규칙 밖 점 이름 자산은 결손이다 — 점 이름 전부를 숨김으로 보면 잊은 등록이 «통과» 로 읽힌다(Q-507 · 설계 DD-TM-01 §5)."""
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    _directives(root, ".real.md")
+    r = _run(root, home, "install.ps1", "-Validate")
+    out = r.stdout + r.stderr
+    assert r.returncode != 0, out
+    assert "미등록 자산" in out and ".real.md" in out
+
+
+def test_배포기_점_이름_폴더_아래_파일은_결손이다(tmp_path):
+    """점 이름 «폴더» 아래 규칙 밖 파일도 결손이다(Q-507)."""
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    _directives(root)
+    (root / "directives" / ".cfg").mkdir()
+    (root / "directives" / ".cfg" / "x.json").write_bytes(b"{}\n")
+    r = _run(root, home, "install.ps1", "-Validate")
+    out = r.stdout + r.stderr
+    assert r.returncode != 0, out
+    assert "미등록 자산" in out and ".cfg/x.json" in out
+
+
+def test_배포기_AppleDouble_파일은_자산으로_세지_않는다(tmp_path):
+    """Finder 가 남기는 `._이름` 곁 파일은 결손이 아니다(Q-507)."""
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    _directives(root, "._common.md")
+    r = _run(root, home, "install.ps1", "-Validate")
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "미등록 자산" not in out
+
+
+def test_배포기_속성_없는_Thumbs_db_는_자산으로_세지_않는다(tmp_path):
+    """다른 장치로 옮겨 숨김 속성이 사라진 Windows 탐색기 파일도 결손이 아니다 — .DS_Store 의 거울 꼴(Q-507)."""
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    _directives(root, "Thumbs.db", "desktop.ini")
+    r = _run(root, home, "install.ps1", "-Validate")
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "미등록 자산" not in out
+
+
 # ── 적용기 `bootstrap_profile.ps1 -Validate` ───────────────────────────────
 
 def test_적용기_적용_전_빈_작업공간이면_0_이_아니다(tmp_path):

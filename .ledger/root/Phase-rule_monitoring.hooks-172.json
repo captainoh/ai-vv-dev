@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.hooks-172",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261119-g",
+  "issued_at": "2026-11-19T17:53:07",
+  "by": "local_c73eac98-153a-40e5-80db-7012cc14184f",
+  "purpose": "Q-493 hook H12 예외 갈래별"
+}

@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.answer_checker-86",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261119-g",
+  "issued_at": "2026-11-19T17:53:08",
+  "by": "local_c73eac98-153a-40e5-80db-7012cc14184f",
+  "purpose": "Q-494 답변 기록 행에 repo worktree 칸 [DD-RM-72]"
+}

@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-17
+updated: 2026-11-19
 status: draft
 entrypoint: directory
 tag: t326981465361
@@ -67,6 +67,7 @@ tag: t326981465361
 | 236 | [여러 문서를 흩어 검토하고, 상태는 잠금 아래에서 합쳐 쓴다 (2026-11-14)](feature_task/phase_236.md)<!--r159516442991--> | 🟢 |
 | 237 | [Phase 237 ✅ — 표면 검토 hook 의 시간 상한 1200초 · 예산 건너뜀 안내 (2026-11-16)](feature_task/phase_237.md)<!--r532335865296--> | 🟢 |
 | 238 | [Phase 238 ✅ — 상태 잠금 · 바꿔치기 · 읽기가 Windows 경합을 견딘다 (2026-11-17)](feature_task/phase_238.md)<!--r303968054092--> | 🟢 |
+| 239 | [Phase 239 ✅ — 재진입 회차에서 검사기를 «부르지도» 못한 갈래도 기록만 남긴다 (2026-11-19)](feature_task/phase_239.md) | 🟢 |
 
 ## Phase 목록
 

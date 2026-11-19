@@ -31,8 +31,8 @@ class Grade(NamedTuple):
     export: bool
 
 
-# 표에 없거나 못 읽은 등급 — 내보내지 않는다.
-DEFAULT_GRADE = Grade(commit=None, export=False)
+# 표에 없거나 못 읽은 등급은 내보내지 않는다 — 막는 것은 호출부다(`export_public.py` 의 `policy.get(g)`).
+# 기본값 상수는 두지 않는다 — 아무도 쓰지 않아 «여기서 막는다» 로 잘못 읽혔다(Q-483 `C72` · 2026-11-19).
 
 _ROW = re.compile(r"^\|\s*`([^`|]+)`\s*\|([^|]*)\|([^|]*)\|")
 _COMMIT = {"커밋": True, "커밋 안 함": False}

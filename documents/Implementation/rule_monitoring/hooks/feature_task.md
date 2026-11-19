@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-17
+updated: 2026-11-19
 status: draft
 entrypoint: directory
 tag: t680742804093
@@ -81,6 +81,7 @@ tag: t680742804093
 | 168 | [hook 기록의 자리를 원래 작업 폴더 옆으로 (2026-11-12)](feature_task/phase_168.md)<!--r622058660467--> | 🟢 |
 | 169 | [hook 변환기가 원본의 시간 상한을 옮긴다 (2026-11-17)](feature_task/phase_169.md)<!--r385540793385--> | 🟢 |
 | 170 | [hook 이 부르는 python 을 장치에서 고른다 (2026-11-17)](feature_task/phase_170.md)<!--r344951244075--> | 🟢 |
+| 171 | [hook 진입점의 최상위 예외 받기 · 회수된 낱말 «session» (2026-11-19)](feature_task/phase_171.md) | 🟡 |
 
 ## 변경이력
 

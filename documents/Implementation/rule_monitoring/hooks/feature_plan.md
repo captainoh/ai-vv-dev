@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-17
+updated: 2026-11-19
 status: draft
 tag: t281039382772
 implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55, DD-RM-68, DD-RM-70, DD-RM-72, DD-RM-85]
@@ -245,6 +245,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-19 (`Q-480` · `Q-483` 의 일부)** — [Phase 171](feature_task/phase_171.md) 을 열었다 — `hook H5` · `H10` · `H12` 진입점에 최상위 예외 받기(stderr 한 줄 · «조용함» 꼴 · `exit 0`) · handoff 안내의 회수된 낱말 «session» 을 뺐다(Claude Opus 5.5).
 
 - **2026-11-17 (2차)** — [Phase 170](feature_task/phase_170.md)<!--r344951244075--> — `implements` 에 [DD-RM-85]<!--r679743071955--> 를 이었다 · hook 이 실행기를 거쳐 장치에서 python 을 고른다(`Q-325`)(Claude Opus 5.5).
 

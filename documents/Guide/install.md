@@ -132,7 +132,7 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 | 옵션 | 뜻 |
 |------|-----|
 | `-DryRun` | 바꾸지 않고 **계획만** 출력한다 |
-| `-Validate` | frontmatter 스키마 · 중복 `name` · 댕글링 junction 을 점검한다 — 결손이 있으면 0 이 아닌 종료 코드로 끝난다 |
+| `-Validate` | frontmatter 스키마 · 중복 `name` · 댕글링 junction · 미등록 자산(규칙이 맡는 자산 폴더 아래, `manifest.yaml` 의 어느 규칙에도 없는 파일)을 점검한다 — 결손이 있으면 0 이 아닌 종료 코드로 끝난다 |
 | `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow §2.1](workflow.md)<!--r904495258092-->) |
 | `-ManifestPath` | `manifest.yaml` 경로를 지정한다. **기본은 저장소 루트**라 평소엔 쓰지 않는다 |
 | `-LinkSpecRepoInto` | 규격 저장소를 **그 작업공간 안으로 링크**한다. 배포가 아니라 «위상» 이라 다른 옵션과 섞이지 않는다 — [새 작업공간 채택](adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](adopt_in_new_workspace.md)<!--r279462950301--> |
@@ -335,6 +335,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-11-19 (2차)** — 배포기 옵션 표의 `-Validate` 행에 «미등록 자산» 을 더했다(대기열 Q-481 · 설계 [DD-TM-01]<!--r504749541962--> · Claude Opus 5.5).
 
 - **2026-11-19** — 배포기 · 적용기 옵션 표의 `-Validate` 행에 «결손이면 0 이 아닌 종료 코드» 를 더했다(대기열 Q-479 · Claude Opus 5.5).
 

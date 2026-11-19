@@ -90,6 +90,47 @@ def test_배포기_결손은_끝에서_한_번_다_보인_뒤_낸다(tmp_path):
     assert "description" in out and "beta" in out  # 첫 결손에서 멈추지 않았다
 
 
+# ── 배포기 — 미등록 자산 (Q-481 · 설계 DD-TM-01 §5 · 시험 계획 IT-45) ──────────
+
+def _directives(root: Path, *extra: str) -> None:
+    """`manifest.yaml` 의 `directives` 규칙이 맡는 파일(원본 + overlay 셋)과 덧붙일 파일."""
+    d = root / "directives"
+    d.mkdir()
+    for name in ("common.md", "claude.partial.md", "gemini.partial.md", "codex.partial.md", *extra):
+        (d / name).write_bytes(b"# x\n")
+
+
+def test_배포기_규칙에_없는_자산_파일은_결손이다(tmp_path):
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    _directives(root, "stray.md")                  # 어느 규칙의 src · overlay 에도 없다
+    r = _run(root, home, "install.ps1", "-Validate")
+    out = r.stdout + r.stderr
+    assert r.returncode != 0, out
+    assert "미등록 자산" in out and "stray.md" in out
+
+
+def test_배포기_none_규칙_아래_파일은_결손이_아니다(tmp_path):
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    (root / "profiles" / "new_input.md").write_bytes(b"# x\n")   # profiles 는 mode: none
+    r = _run(root, home, "install.ps1", "-Validate")
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_배포기_overlay_파일은_결손이_아니다(tmp_path):
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    _directives(root)                              # 원본 하나 + overlay 셋뿐
+    r = _run(root, home, "install.ps1", "-Validate")
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "미등록 자산" not in out
+
+
 # ── 적용기 `bootstrap_profile.ps1 -Validate` ───────────────────────────────
 
 def test_적용기_적용_전_빈_작업공간이면_0_이_아니다(tmp_path):

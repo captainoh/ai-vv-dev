@@ -373,6 +373,8 @@ description: "Walk the document steps at the start and end of a task: three work
 | **왜 그렇게 했나** · 문제의 **원인과 교훈** | 완료 체크박스·진척률 (그건 진척서) |
 | 검증이 **잡아낸 결함**과 그 의미 | 통과/실패만 나열 |
 
+> **«남은 것» 의 후보를 대기열로 올릴지는 [대기열문턱]<!--r404547156753--> 이 정한다.**
+
 > ⚠️ **실측 위반 사례**: 같은 표("결함 4건")를 진척서와 `walkthrough.md` 양쪽에 넣었다.
 > 한쪽만 고치면 어긋난다. **올바른 형태**: 진척서에는 `결함 4건 → [walkthrough §4](walkthrough.md)` **한 줄**.
 

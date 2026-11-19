@@ -300,12 +300,16 @@ def _keep_hook_failure(root: Path, rel: str, why: str, reentry: bool = False) ->
 
     🔴 검토자 명령이 없는 회차도 여기로 온다 (Q-480 `B60` · 2026-11-19) — 종전에는 사람에게만 말하고
        기록 행이 없어, 직접 부른 회차만 «설정 없음» 으로 셌다([DD-RM-17]<!--r286005509756--> «돌지 못한 회차»).
+    🔴 떼어 낸 작업 폴더면 그 이름을 `worktree` 키로 함께 밝힌다 (Q-484 · [DD-RM-72]<!--r405974970011-->) —
+       `repo` 는 원래 작업 폴더 이름 그대로다. `check_surface.worktree_name` 과 같은 판정이다.
     """
     try:
         orig = harness.original_folder(root)
         data = {"repo": orig.name if orig else root.name, "judged": rel, "source": rel,
                 "failure": why, "via": "hook",
                 "at": datetime.now().isoformat(timespec="seconds")}
+        if orig is not None and orig.resolve() != root.resolve():
+            data["worktree"] = root.name
         if reentry:
             data["reentry"] = True
         f = log_file(root)

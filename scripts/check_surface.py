@@ -572,7 +572,7 @@ def rotate_log(f: Path) -> None:
 
 def keep_answer(path: str | None, source: str, judged: str,
                 result: list[tuple], answer: str, text: str = "",
-                repo: str = "") -> None:
+                repo: str = "", worktree: str = "") -> None:
     """검토가 돈 회차를 남긴다 — 지적 0 은 등급만(`Q-397` · 2026-11-12) · 지적이 있으면 «두 층» (Q-143 · 2026-08-27).
 
     | 층 | 언제 | 무엇 |
@@ -632,7 +632,9 @@ def keep_answer(path: str | None, source: str, judged: str,
                           # 🔴 원문은 «지적 1 이상» 회차에 — 위반만 찾은 회차(«통과» + `Yes`)도 싣는다
                           #    (`Q-421` · 2026-11-13). 통과 항목의 `why` 는 `Yes` · `No` 뿐이라
                           #    검토자의 이유 문장이 원문에만 있다. 지적 0 행은 분모라 싣지 않는다.
-                          "answer": answer if found else ""}, ensure_ascii=False)
+                          "answer": answer if found else "",
+                          # 🔴 떼어 낸 작업 폴더면 그 이름 (Q-484) — 원래 폴더면 키가 없다
+                          **({"worktree": worktree} if worktree else {})}, ensure_ascii=False)
         # 🔴 «덧붙인다» — 통째로 다시 쓰면 두 세션이 같은 `old` 를 읽어
         #    나중 쓰기가 앞 행을 덮는다(Q-178). `check_answer.write_log` 가 선례다.
         # 🔴 `newline=""` 가 없으면 Windows 에서 `\\n` 이 CRLF 가 되어
@@ -646,7 +648,7 @@ def keep_answer(path: str | None, source: str, judged: str,
 
 def keep_failure(path: str | None, source: str, judged: str,
                  reason: str, prompt_bytes: int, fresh: int,
-                 repo: str = "", key: str = "failure") -> None:
+                 repo: str = "", key: str = "failure", worktree: str = "") -> None:
     """검토가 «돌지 못한» 회차를 남긴다 ([SR-45] · Phase 23 · 2026-09-01).
 
     🔴 «다른 검토가 도는 중» 은 `key=SKIPPED_KEY` 로 남긴다 (`Q-369` · 2026-11-07) —
@@ -674,6 +676,8 @@ def keep_failure(path: str | None, source: str, judged: str,
                 key: reason, "prompt_bytes": prompt_bytes,
                 "fresh": fresh, VIA_KEY: _VIA,
                 "at": datetime.now().isoformat(timespec="seconds")}
+        if worktree:                       # 🔴 떼어 낸 작업 폴더면 그 이름 (Q-484) — `keep_answer` 와 같다
+            data["worktree"] = worktree
         if _REENTRY:                       # 🔴 재진입 회차는 화면에 말하지 않으므로 기록이 유일한 흔적이다
             data[REENTRY_KEY] = True
         row = json.dumps(data, ensure_ascii=False)
@@ -1030,7 +1034,8 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
         else:
             why = None
         if why:
-            keep_failure(a.log, rel, rel, why, 0, 0, repo_name(root) if a.log else root.name)
+            keep_failure(a.log, rel, rel, why, 0, 0, repo_name(root) if a.log else root.name,
+                         worktree=worktree_name(root) if a.log else "")
             # 🔴 예산 건너뜀은 «커밋 전에 직접 돌린다» 를 함께 말한다 (2026-11-16 · [DD-RM-17]<!--r286005509756-->) —
             #    상태를 찍지 않아 미커밋이면 다음 회차가 다시 묻지만, 커밋하면 다시 묻지 않는다.
             hint = (f" — 커밋 전에 `check_surface.py --file {rel}` 로 직접 돌린다"
@@ -1127,6 +1132,24 @@ def repo_name(root: Path) -> str:
     return root.name
 
 
+def worktree_name(root: Path) -> str:
+    """떼어 낸 작업 폴더에서 돈 회차면 그 폴더 이름 — 원래 작업 폴더면 빈 값이다 (Q-484 · [DD-RM-72]<!--r405974970011-->).
+
+    🔴 `repo` 칸을 바꾸지 않는다 — 기록은 저장소별로 센다(`Q-408`). 이 값은 «어느 폴더의 회차인가» 만 가른다.
+       2026-11-19 측정: 작업자 넷이 떼어 낸 폴더 넷에서 함께 돌았는데 기록이 모두 같은 `repo` 로 남아 못 갈랐다.
+    hook 의 `_keep_hook_failure` 가 같은 판정을 한다. 어댑터를 못 읽으면 빈 값이다.
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+        import harness as _h
+        orig = _h.original_folder(root)
+        if orig is not None and orig.resolve() != root.resolve():
+            return root.name
+    except Exception:
+        pass
+    return ""
+
+
 def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
             log: str | None = None, sweep: bool = False,
             rules: Path | None = None, defer_state: bool = False,
@@ -1136,6 +1159,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})")
         return 0
     repo = repo_name(root) if log else root.name   # 기록하지 않으면 git 을 부르지 않는다
+    wt = worktree_name(root) if log else ""        # 떼어 낸 작업 폴더의 회차인가 (Q-484)
 
     # 🔴 «규칙» 은 엔진 위치에서 오고 «대상» 은 `--root` 다 (Phase 20 · 2026-09-01).
     #    종전에는 둘이 같아, `skills/` 가 없는 저장소에서 **예외로 죽었다**.
@@ -1146,7 +1170,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         # 🔴 조용히 지나가지 않는다 ([SR-45]) — 규칙이 없는 것은 «통과» 가 아니다.
         print(f"[표면] 판정 규칙을 찾지 못했다 — {skill} · "
               f"{rel} 이 «검토 없이» 지나갔다")
-        keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0, repo)
+        keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0, repo, worktree=wt)
         return 0
 
     # 🔴 읽기 실패는 «빈 상태» 가 아니다 (W18) — 이 회차는 전부 새것으로 묻되 상태를 쓰지 않는다.
@@ -1205,7 +1229,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         # 🔴 조용히 지나가지 않는다 ([SR-45]).
         print(f"[표면] 검토자가 설정되지 않았다 — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
         keep_failure(log, rel, rel, "검토자가 설정되지 않았다", len(prompt), len(fresh),
-                     repo)
+                     repo, worktree=wt)
         return 0
 
     # 🔴 검토자 «안» 의 hook 이면 부르지 않는다 (`Q-247` · 2026-09-13) — 사슬을 끊는다.
@@ -1215,14 +1239,14 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #       형제 프로세스가 각자 표지를 두므로 서로를 막게 된다. 겹침은 상태 쓰기 보호가 받는다.
     if not (sweep or sibling) and reviewing_now(root):
         keep_failure(log, rel, rel, f"{REVIEWING_WHY} — 검토자 안의 hook 일 수 있다",
-                     len(prompt), len(fresh), repo, key=SKIPPED_KEY)
+                     len(prompt), len(fresh), repo, key=SKIPPED_KEY, worktree=wt)
         return 0
     # 🔴 몫이 소진 중이면 부르지 않는다 (`Q-247`) — 부르면 Stop 마다 몇 분씩 막힌다.
     until = quota_until(cmd)
     if until:
         why = f"몫 소진 중 — 초기화 {hhmm(until)} 까지 부르지 않는다"
         print(f"[표면] {why} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
-        keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo)
+        keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo, worktree=wt)
         return 0
 
     with reviewing(root):
@@ -1233,7 +1257,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         if hint:
             print(hint)
         # 🔴 화면에만 두지 «않는다» — 나중에 실패율을 셀 수 있어야 한다([SR-45] · Phase 23)
-        keep_failure(log, rel, rel, out, len(prompt), len(fresh), repo)
+        keep_failure(log, rel, rel, out, len(prompt), len(fresh), repo, worktree=wt)
         return 0
 
     asked = re.findall(r"^([A-Z]\d)\s+\(", prompt, re.M)
@@ -1256,7 +1280,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
-    keep_answer(log, rel, rel, result, out, text, repo)
+    keep_answer(log, rel, rel, result, out, text, repo, worktree=wt)
     if defer_state:
         # 🔴 전수 fan-off 회차에서는 «부모가» 한 번에 쓴다 (2026-09-10).
         #    자식마다 상태를 통째로 쓰면 «마지막 하나만» 남는다 —
@@ -1270,7 +1294,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         why = update_state(root, [(rel, digest, answer_flagged(text, out))])
         if why:
             print(f"[표면] {why} — 상태를 쓰지 않았다. 다음 회차가 다시 묻는다")
-            keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo)
+            keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo, worktree=wt)
     return 0
 
 

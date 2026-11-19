@@ -19,6 +19,7 @@ tag: t147527759488
 | **고치지 않는 것** | 문서 B(doc_checker 의 Feature 계획서) · 문서 C(스킬 설계의 조정 절차 조각) — 장부가 겹침으로 읽지 않게 경로를 적지 않는다 · 사람 «A 가) · B 나) · C 가) (권장)» 로 안 나눈다 |
 | **변경 대상** | `scripts/check_docs.py` · `scripts/normalize_frontmatter.py`(문서 A · 머리 주석의 `050_format.md` 경로 중 옮긴 체계 §5.2 를 가리키는 것만 — 조정자 물음 5 가) · `relink_docs.py` 는 §5.10 만 가리켜 050 에 남으므로 고치지 않는다) |
 | **변경 대상** | `documents/Implementation/documentation_system/doc_rules/feature_task/`(문서 A 새 Phase — 번호는 장부) |
+| **변경 대상** | `documents/documentation_system/templates.md`(문서 A — `source:` 에 `053_frontmatter.md` 한 줄 · 체계 §5.2 를 13 번 가리킨다 · 조정자가 계획 밖으로 받아 더한 행) |
 | **변경 대상** | `documents/Implementation/documentation_system/doc_rules/feature_plan.md`(문서 A 변경이력 — 새 Phase 줄) |
 | **변경 대상** | `documents/Works/doc_split_q495/work_plan.md` · `documents/Works/doc_split_q495/work_task.md` · `documents/Works/doc_split_q495/walkthrough.md` |
 | **들이기 단계에서 생성기가 경로를 맞출 파일** | 나누면 — `gen_tags.py --sync-refs` 가 옮긴 절의 닻을 가리키는 열쇠 있는 링크의 경로를 바꾼다(`skills/` · `scripts/` 머리 주석 · 다른 체계 파일). 작업 단계에서 한 번 돌려 목록을 보고 되돌린다(777차 꼴) |
@@ -199,6 +200,8 @@ tag: t147527759488
 - 안 나누는 판정은 되돌릴 것이 없다.
 
 ## 변경이력
+
+- **2026-11-19 (층 승인)** — 머리글 «변경 대상» 에 `templates.md` 행을 더함 — 조정자 «Q-495 체계 나누기 — 승인» 이 계획 밖으로 받았다(Claude Opus 5.5).
 
 - **2026-11-19 (답 반영)** — 머리글 «변경 대상» 을 문서 A 몫만 남기고 머리 주석 두 파일을 더함 · B · C 는 «고치지 않는 것» 행으로 · 사슬 항목 · 판 올림 예측을 답에 맞춤 — 사람 «A 가) · B 나) · C 가) (권장)» · 조정자 물음 5 가)(Claude Opus 5.5).
 

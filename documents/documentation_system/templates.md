@@ -8,6 +8,7 @@ source:
   - documents/documentation_system/041_chain.md
   - documents/documentation_system/042_non_chain.md
   - documents/documentation_system/050_format.md
+  - documents/documentation_system/053_frontmatter.md
 ---
 
 # 문서 작성예시 — [체계 §4]<!--r854400251458--> 의 짝 문서

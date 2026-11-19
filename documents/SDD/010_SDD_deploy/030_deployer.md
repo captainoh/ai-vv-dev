@@ -186,7 +186,8 @@ MCP 서버 등록의 범위도 요구 [SR-29]<!--r499982228672--> 가 갖는다 
 | **directives** | merge-block `~/.claude/CLAUDE.md` | merge-block `~/.gemini/GEMINI.md` | merge-block `~/.codex/AGENTS.md` |
 
 - **표의 `junction` 은 `manifest.yaml` 의 방식 이름이다**(2026-09-18 기준) — 실제로 놓이는 링크는
-  Windows 에서 junction, macOS·Linux 에서 symbolic link 다. 판정은 배포기의 «0. 플랫폼 상수» 가 한다.
+  Windows 에서 junction, macOS·Linux 에서 symbolic link 다.
+  확인할 자리: `install.ps1` 의 «0. 플랫폼 상수» 절.
 - **Antigravity 에는 `agents/` 를 놓지 않는다** — 정적 에이전트 파일을 쓰지 않으므로(2026-06-14 기준 · `Reference/antigravity_structure.md` 에서 읽은 것이고 그 뒤 다시 재지 않았다).
 - **`agents/` 는 Codex 로더가 읽는 TOML 로 낸다** — 공식 규격이 그렇다 — 어기면 배포는 돼도 인식되지 않는다([ADR-0005](../../Decisions/0005_codex_agent_toml.md)<!--r855065486632-->).
 - **`~/.agents/skills` 하나로 합치지 않는다** — 개별 경로를 유지한다([ADR-0006](../../Decisions/0006_reject_shared_agents_path.md)<!--r473770034705--> · 2026-06-14 실구동 검증 뒤 기각 · 그 뒤 다시 재지 않았다).

@@ -302,6 +302,7 @@ tag: t489237488650
 | `check_scatter_q434` | [문서 검사를 프로세스 둘로 흩는다(`Q-434`)](check_scatter_q434/walkthrough.md)<!--r217659323012--> | 2026-11-14 |
 | `check_speed_w8` | [검사기 속도(묶음 `W8`)](check_speed_w8/walkthrough.md)<!--r986123312801--> | 2026-11-13 |
 | `checker_alignment` | [감시 층 검사기를 규범에 맞춘다(묶음 `W4`)](checker_alignment/walkthrough.md)<!--r578093245561--> | 2026-11-12 |
+| `checker_design_q498_q504` | [검사기 · 설계 잔여 한 묶음(`Q-498` · `Q-501` · `Q-503` · `Q-504`)](checker_design_q498_q504/walkthrough.md)<!--r921571712286--> | 2026-11-19 |
 | `circled_numeral_cleanup` | [원문자 표기 정정](circled_numeral_cleanup/walkthrough.md)<!--r631229681187--> | 2026-08-14 |
 | `closed_queue_row_widened` | [`검사 D23` 을 이행 완료 축까지 넓혔다](closed_queue_row_widened/walkthrough.md)<!--r249458649260--> | 2026-08-25 |
 | `closing_enforcement` | [마감 이행 감시](closing_enforcement/walkthrough.md)<!--r562391860545--> | 2026-08-14 |
@@ -320,6 +321,7 @@ tag: t489237488650
 | `config_key_enumeration` | [설정 열쇠를 «유도» 한다](config_key_enumeration/walkthrough.md)<!--r958038804792--> | 2026-09-07 |
 | `config_spec_alignment` | [설정 규정과 판별 기능을 맞춘다](config_spec_alignment/walkthrough.md)<!--r176318718429--> | 2026-09-02 |
 | `contract_dead_slot` | [계약의 죽은 자리](contract_dead_slot/walkthrough.md)<!--r575223482330--> | 2026-09-06 |
+| `coordinate_ledger_q496_q499_q505` | [조정 절차 · 장부(Q-496 · Q-499 · Q-505)](coordinate_ledger_q496_q499_q505/walkthrough.md)<!--r707599072114--> | 2026-11-19 |
 | `coordinate_overlap_q475` | [스킬 설계와 `doc-coordinate` 의 겹침을 어느 쪽에 둘지 정한다](coordinate_overlap_q475/walkthrough.md)<!--r331920033167--> | 2026-11-19 |
 | `coordination_env_cases` | [조정 규약을 Desktop 앱 하나에서 VSCode 까지 넓힌다](coordination_env_cases/walkthrough.md)<!--r244608036321--> | 2026-10-30 |
 | `coordination_log_commit_message` | [작업 문서가 없는 조정 지시의 기록](coordination_log_commit_message/walkthrough.md)<!--r733965454448--> | 2026-10-29 |
@@ -407,6 +409,7 @@ tag: t489237488650
 | `header_row_check` | [머리글 필수 행을 재는 자리](header_row_check/walkthrough.md)<!--r271657090754--> | 2026-08-17 |
 | `header_row_impl_family` | [계열 표는 두 벌이 아니라 «세 벌» 이었다](header_row_impl_family/walkthrough.md)<!--r582659611838--> | 2026-08-30 |
 | `helper_layer` | [helper 층 세우기](helper_layer/walkthrough.md)<!--r447445888979--> | 2026-08-09 |
+| `hook_h12_answer_log_q493` | [hook H12 의 실패 열림 · 답변 기록의 작업 폴더 칸(Q-493 · Q-494)](hook_h12_answer_log_q493/walkthrough.md)<!--r794887411452--> | 2026-11-19 |
 | `hook_interpreter_q325` | [hook 이 `python3` 만 있는 장치에서도 돌게 한다(`Q-325`)](hook_interpreter_q325/walkthrough.md)<!--r263194487073--> | 2026-11-17 |
 | `hook_log_home` | [hook 기록의 자리와 내용 손질(묶음 W2)](hook_log_home/walkthrough.md)<!--r738410821912--> | 2026-11-12 |
 | `hook_surface_tools_q480` | [hook 진입점 예외 · 표면 검토 도구 다듬기(Q-480 · Q-483 ~ Q-486 · Q-492)](hook_surface_tools_q480/walkthrough.md)<!--r578987337330--> | 2026-11-19 |

@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-301",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261119-i",
+  "issued_at": "2026-11-19T18:18:12",
+  "by": "local_c73eac98-153a-40e5-80db-7012cc14184f",
+  "purpose": "Q-496 장부가 시험 항목 번호를 받는다"
+}

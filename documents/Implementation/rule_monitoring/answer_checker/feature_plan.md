@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-15
+updated: 2026-11-19
 status: draft
 tag: t768323328709
 implements: [DD-RM-03, DD-RM-72]
@@ -43,6 +43,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-19 (`Q-494`)** — [Phase 86](feature_task/phase_86.md)<!--r765438623786--> 을 열고 닫았다(완료 780차) — 답변 기록 행에 `repo`(원래 작업 폴더 이름) · `worktree`(떼어 낸 폴더에서만) 칸 · 감시 설계 [DD-RM-72]<!--r405974970011--> 를 따른다(Claude Opus 5.5).
 
 - **2026-11-15** — `implements` 에 [DD-RM-72]<!--r405974970011--> 를 이었다 — [Phase 83](feature_task/phase_83.md)<!--r791215390264--> 이 이행했는데 빠져 있어 `검사 D25` 에 남았다(`Q-440` · 짝 `hooks` · `surface_checker` 계획서도 같이)(Claude Opus 5.5).
 

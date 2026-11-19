@@ -53,11 +53,33 @@ class TopLevelException(unittest.TestCase):
         self._check(code, err)
 
     def test_h12_stdin_guard_after_judgement(self):
-        """판정 «뒤» 의 harness 부르기 — 종전에는 `try` 밖이었다."""
+        """판정이 «막는다» 로 정한 «뒤» 의 예외는 막는다 (Q-493 · 사람 «다) 갈래별» · 2026-11-19).
+
+        🔴 종전(Q-480)에는 `0` 으로 지나갔다 — 이미 막기로 정한 `python -` 이 돌아 셸이 멈춘다.
+        """
         payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": "python -"}})
         with mock.patch.object(harness, "feedback", side_effect=RuntimeError("boom")):
             code, _, err = _call(G.main, payload)
-        self._check(code, err)
+        self.assertEqual(code, 2, "막기로 정한 뒤의 예외는 막는다")
+        self.assertNotIn("Traceback", err)
+        self.assertIn("[H12]", err)
+        self.assertIn("boom", err, "까닭 한 줄을 남긴다")
+
+    def test_h12_blocks_when_harness_cannot_load(self):
+        """harness 를 못 읽어도 막는다 — 막는 꼴은 harness 없이 낸다 (Q-493)."""
+        payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": "python -"}})
+        with mock.patch.dict(sys.modules, {"harness": None}):
+            code, _, err = _call(G.main, payload)
+        self.assertEqual(code, 2)
+        self.assertIn("[H12]", err)
+
+    def test_h12_judgement_exception_passes(self):
+        """대조군 — 판정 «중» 예외는 지나간다 (Q-493 (ㄱ) · 감시 설계 [DD-RM-70])."""
+        payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": "python -"}})
+        with mock.patch.object(G, "judge", side_effect=RuntimeError("boom")):
+            code, _, err = _call(G.main, payload)
+        self.assertEqual(code, 0)
+        self.assertNotIn("Traceback", err)
 
     def test_h12_still_blocks_when_nothing_breaks(self):
         """대조군 — 예외가 없으면 막는 동작은 그대로다."""

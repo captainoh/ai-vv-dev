@@ -89,6 +89,12 @@ class TestOutOfListIsReported(unittest.TestCase):
                 json.dumps({"src_dirs": ["scripts", "app"]}).encode("utf-8"))
             self.assertEqual(C.check_src_coverage(root), [])
 
+    def test_name_list_without_git(self):
+        """git 밖이면 이름 목록(`build` 등)으로 물러선다 — 물러서기 짝 (`Q-501`)."""
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN + 5, extra="build")
+            self.assertEqual(C.check_src_coverage(root), [])
+
     def test_tests_and_documents_do_not_count(self):
         """`tests/` 는 `R4` 가 이미 보고 `documents/` 는 소스가 아니다."""
         with tempfile.TemporaryDirectory() as d:
@@ -124,6 +130,28 @@ class TestGitIgnoredIsNotSource(unittest.TestCase):
             out = C.check_src_coverage(root)
         self.assertEqual([f.code for f in out], ["R6"])
         self.assertIn("app/", out[0].message)
+
+    def test_tracked_name_list_folder_is_counted(self):
+        """git 이 보는 `build/` 는 이름 목록에 있어도 센다 (2026-11-19 · `Q-501` · `SDD` §5.4).
+
+        🔴 이름 목록은 git 이 없을 때만 값을 한다 — git 이 있으면 `.gitignore` 가 판정한다.
+        """
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN + 5, extra="build")
+            self._git(root, "init", "-q")
+            out = C.check_src_coverage(root)
+        self.assertEqual([f.code for f in out], ["R6"])
+        self.assertIn("build/", out[0].message)
+
+    def test_tracked_documents_scripts_are_silent(self):
+        """문서 폴더는 git 과 무관하게 건너뛴다 — 추적되는 측정 스크립트는 소스가 아니다.
+
+        실측(2026-11-19): 이 저장소에서 문서 폴더까지 세면 목록 밖이 7 → 24 로 문턱을 넘었다.
+        """
+        with tempfile.TemporaryDirectory() as d:
+            root = _repo(d, ["scripts"], n=C.OUT_OF_LIST_MIN + 5, extra="documents/Works/x")
+            self._git(root, "init", "-q")
+            self.assertEqual(C.check_src_coverage(root), [])
 
     def test_prescription_points_at_gitignore(self):
         """처방이 산출물을 `src_dirs` 로 이끌지 않게 — `.gitignore` 갈래를 함께 낸다."""

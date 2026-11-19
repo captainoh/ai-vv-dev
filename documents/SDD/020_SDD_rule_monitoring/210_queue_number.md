@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-16
+updated: 2026-11-19
 status: reviewed
 tag: t380052670397
 source: [scripts/gen_tags.py, scripts/check_docs.py, hooks/doc_check_notice.py]
@@ -26,7 +26,7 @@ source: [scripts/gen_tags.py, scripts/check_docs.py, hooks/doc_check_notice.py]
 | 입구 | 누가 부르나 | 무엇을 하나 |
 |---|---|---|
 | **조회** | 사람·AI 가 새 항목을 낼 때 | 다음 번호를 알려 준다 |
-| **검사** | **미정**(아래) — 새로 쓴 줄 | 그 번호가 아니면 알린다 |
+| **검사** | 표 아래 «미정» 문단이 정한다 — 새로 쓴 줄 | 그 번호가 아니면 알린다 |
 
 **미정**(2026-09-17) — 검사 입구를 `hook H2` 로 적었다 · 지금 동작(2026-11-08): `hook H2` 가 부르는 한 파일 검사에 `검사 D55` 가 없다 — 전체 실행에서만 돈다.
 갈림: 의도라면 한 파일 검사에 잇는다(`검사 D22` 가 같은 길을 밟았다) / 아니면 표 칸과 `source:` 를 고친다.

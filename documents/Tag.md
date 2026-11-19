@@ -402,7 +402,7 @@ tag: t299259570106
 | DD-TM-07 | `284570143940` | DD-TM-07 |  | 수동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | 14. 공개본 내보내기 — 정리한 사본을 비공개 스테이징에 … | 14 |
 | DD-TM-08 | `461320478885` | DD-TM-08 |  | 수동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | 14.8 공개 전 비공개 요소 검토 —~ 이행 (DD-TM-… | 17 |
 | DD-TM-09 | `476096065390` | DD-TM-09 |  | 수동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | 14.9 출력에만 남기지 않는다 — 보낸 기록 · 규칙 사본… | 21 |
-| DD-TM-10 | `500991567046` | DD-TM-10 |  | 수동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | 14.10 출력을 지우는 길과 출력의 자리 — `--clea… | 21 |
+| DD-TM-10 | `500991567046` | DD-TM-10 |  | 수동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | 14.10 출력을 지우는 길과 출력의 자리 — `--clea… | 22 |
 | DD-TM-11 | `106299657131` | DD-TM-11 |  | 수동 | [130_applicator.md](SDD/010_SDD_deploy/130_applicator.md) | 13.8 저장소마다 꾸러미를 켠다 — 꾸러미 켜기 실행 경로… | 16 |
 | DD-TM-12 | `938986521241` | DD-TM-12 |  | 수동 | [130_applicator.md](SDD/010_SDD_deploy/130_applicator.md) | 13.9 규격 저장소의 떼어 낸 작업 폴더를 준비한다 — 작… | 24 |
 | DD-TM-13 | `820958177023` | DD-TM-13 |  | 수동 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md) | 3.1 Claude 가 아닌 CLI 의 저장소 길 — 전역 … | 8 |
@@ -781,12 +781,12 @@ tag: t299259570106
 | Q-469 | `413070957286` | Q-469 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-470 | `177708922605` | Q-470 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
 | Q-471 | `851098005451` | Q-471 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
-| Q-472 | `293657726300` | Q-472 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
+| Q-472 | `293657726300` | Q-472 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | Q-473 | `466613743511` | Q-473 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-474 | `208693194532` | Q-474 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-475 | `213942617012` | Q-475 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-476 | `741924657627` | Q-476 |  | 수동 | [entry_2026-11-19_q476_ledger_form.md](Project_Task/completed_751_780/entry_2026-11-19_q476_ledger_form.md) | (파일) | 3 |
-| Q-477 | `891207314702` | Q-477 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
+| Q-477 | `891207314702` | Q-477 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-478 | `282100914142` | Q-478 |  | 수동 | [entry_2026-11-19_q478_sdd_head_sentence.md](Project_Task/completed_751_780/entry_2026-11-19_q478_sdd_head_sentence.md) | (파일) | 2 |
 | Q-479 | `799758669763` | Q-479 |  | 수동 | [entry_2026-11-19_q479_validate_exit_code.md](Project_Task/completed_751_780/entry_2026-11-19_q479_validate_exit_code.md) | (파일) | 7 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 52 |
@@ -938,7 +938,7 @@ tag: t299259570106
 | SR-135 | `981985207597` | SR-135 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-135 · 공개본은 작업 저장소의 커밋을 하나도 빼지 … | 8 |
 | SR-136 | `283057796325` | SR-136 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-136 · 공개본에서 옛 커밋 표기를 새 커밋으로 풀 … | 4 |
 | SR-137 | `527967190321` | SR-137 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-137 · 같은 상태에서 만들면 같은 공개본 이력이 나… | 8 |
-| SR-138 | `497011963933` | SR-138 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-138 · 공개본에서 뺀 문서를 가리키는 참조가 «끊긴… | 12 |
+| SR-138 | `497011963933` | SR-138 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-138 · 공개본에서 뺀 문서를 가리키는 참조가 «끊긴… | 14 |
 | SR-139 | `473781334833` | SR-139 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-139 · 공개본은 받은 그대로 설치되고 검사와 시험이… | 18 |
 | SR-14 | `561515173240` | SR-14 |  | 수동 | [020_quality.md](SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-14 · 선언 파일에도 장치 종속 값을 적지 않는다 | 27 |
 | SR-140 | `155033329635` | SR-140 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-140 · 검사가 다른 언어로 옮긴 본문을 받아들인다 | 6 |
@@ -1006,7 +1006,7 @@ tag: t299259570106
 | SR-197 | `828456343667` | SR-197 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-197 · 규격 저장소의 작업이 따르는 저장소의 생성기… | 27 |
 | SR-198 | `550141757537` | SR-198 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-198 · 시험 계획의 항목 표가 받는 요구가 머리글 … | 12 |
 | SR-199 | `672352014415` | SR-199 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-199 · 떼어 낸 작업 폴더의 세션도 원래 작업 폴더… | 22 |
-| SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 36 |
+| SR-20 | `974458169538` | SR-20 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-20 · CLI 설정 파일 전체 동기화 | 35 |
 | SR-200 | `590622385998` | SR-200 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-200 · 나뉜 문서의 조각이 진입 파일의 지도에 없으… | 9 |
 | SR-201 | `764669897629` | SR-201 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-201 · 설계가 둔 Feature 표에 그 Unit … | 7 |
 | SR-202 | `483518776005` | SR-202 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-202 · skill 의 본문이 AI 가 한 번에 읽는… | 12 |
@@ -1036,7 +1036,7 @@ tag: t299259570106
 | SR-26 | `363013313210` | SR-26 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-26 · 프로젝트 소스 코드 이식 | 20 |
 | SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 82 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 231 |
-| SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 12 |
+| SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 13 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 87 |
 | SR-31 | `987475076542` | SR-31 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-31 · 코드가 바뀌었으니 «관련 문서를 검토하라» 고… | 101 |
 | SR-32 | `561898453301` | SR-32 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 173 |
@@ -2975,8 +2975,8 @@ tag: t299259570106
 | repo_instruction_file_trap_promotion | `369044059208` |  |  | 수동 | [repo_instruction_file_trap_promotion.md](Analysis/repo_instruction_file_trap_promotion.md) | (파일) | 4 |
 | repo_procedure_skill_need | `384591161051` |  |  | 수동 | [repo_procedure_skill_need.md](Analysis/repo_procedure_skill_need.md) | (파일) | 1 |
 | sdd_code_map_snapshot_design | `531468561613` |  |  | 수동 | [sdd_code_map_snapshot_design.md](Analysis/sdd_code_map_snapshot_design.md) | (파일) | 14 |
-| sdd_code_redundancy_2026-11-19 | `889006107334` |  |  | 수동 | [sdd_code_redundancy_2026-11-19.md](Analysis/sdd_code_redundancy_2026-11-19.md) | (파일) | 15 |
-| sdd_code_redundancy_2026-11-19_appendix | `731297035815` |  |  | 수동 | [sdd_code_redundancy_2026-11-19_appendix.md](Analysis/sdd_code_redundancy_2026-11-19_appendix.md) | (파일) | 7 |
+| sdd_code_redundancy_2026-11-19 | `889006107334` |  |  | 수동 | [sdd_code_redundancy_2026-11-19.md](Analysis/sdd_code_redundancy_2026-11-19.md) | (파일) | 17 |
+| sdd_code_redundancy_2026-11-19_appendix | `731297035815` |  |  | 수동 | [sdd_code_redundancy_2026-11-19_appendix.md](Analysis/sdd_code_redundancy_2026-11-19_appendix.md) | (파일) | 9 |
 | sdd_normative_criteria | `232512841295` |  |  | 수동 | [sdd_normative_criteria.md](Analysis/sdd_normative_criteria.md) | (파일) | 13 |
 | sdd_normative_restructure | `793968203108` |  |  | 수동 | [sdd_normative_restructure.md](Analysis/sdd_normative_restructure.md) | (파일) | 10 |
 | sdd_rule_monitoring_split 계획서 §7 | `564994713743` | sdd_rule_monitoring_split 계획서 |  | 자동 | [work_plan.md](Works/sdd_rule_monitoring_split/work_plan.md) | 7. 2단계 — 파일 분할 (2026-08-06 착수) | 0 |
@@ -3305,6 +3305,7 @@ tag: t299259570106
 | walkthrough | `582659611838` |  |  | 수동 | [walkthrough.md](Works/header_row_impl_family/walkthrough.md) | (파일) | 8 |
 | walkthrough | `583292119395` |  |  | 수동 | [walkthrough.md](Works/surface_answer_keep_w13/walkthrough.md) | (파일) | 5 |
 | walkthrough | `583493771503` |  |  | 수동 | [walkthrough.md](Works/tool_parser_fixes_q452_q453/walkthrough.md) | (파일) | 6 |
+| walkthrough | `591161136647` |  |  | 수동 | [walkthrough.md](Works/sdd_redundancy_unit_000_010/walkthrough.md) | (파일) | 3 |
 | walkthrough | `593827407642` |  |  | 수동 | [walkthrough.md](Works/test_runner_of_record/walkthrough.md) | (파일) | 6 |
 | walkthrough | `598075761715` |  |  | 수동 | [walkthrough.md](Works/antigravity_alignment/walkthrough.md) | (파일) | 4 |
 | walkthrough | `599550665349` |  |  | 수동 | [walkthrough.md](Works/skill_section_sync/walkthrough.md) | (파일) | 5 |
@@ -3904,6 +3905,7 @@ tag: t299259570106
 | work_plan | `907024691825` |  |  | 수동 | [work_plan.md](Works/record_row_key/work_plan.md) | (파일) | 7 |
 | work_plan | `911587891842` |  |  | 수동 | [work_plan.md](Works/index_doc_type/work_plan.md) | (파일) | 2 |
 | work_plan | `915822857416` |  |  | 수동 | [work_plan.md](Works/fence_mask_unification/work_plan.md) | (파일) | 5 |
+| work_plan | `918342184350` |  |  | 수동 | [work_plan.md](Works/sdd_redundancy_unit_000_010/work_plan.md) | (파일) | 4 |
 | work_plan | `918808340074` |  |  | 수동 | [work_plan.md](Works/design_item_visibility/work_plan.md) | (파일) | 3 |
 | work_plan | `920077420466` |  |  | 수동 | [work_plan.md](Works/generated_doc_updated_field/work_plan.md) | (파일) | 6 |
 | work_plan | `922081452252` |  |  | 수동 | [work_plan.md](Works/queue_purpose_review/work_plan.md) | (파일) | 0 |
@@ -4085,6 +4087,7 @@ tag: t299259570106
 | work_task | `361616660037` |  |  | 수동 | [work_task.md](Works/antigravity_alignment/work_task.md) | (파일) | 3 |
 | work_task | `361621244698` |  |  | 수동 | [work_task.md](Works/design_item_visibility/work_task.md) | (파일) | 2 |
 | work_task | `361907390225` |  |  | 수동 | [work_task.md](Works/chain_review_units/work_task.md) | (파일) | 4 |
+| work_task | `363864528883` |  |  | 수동 | [work_task.md](Works/sdd_redundancy_unit_000_010/work_task.md) | (파일) | 1 |
 | work_task | `363947971173` |  |  | 수동 | [work_task.md](Works/measured_requirement_declared/work_task.md) | (파일) | 1 |
 | work_task | `365707725053` |  |  | 수동 | [work_task.md](Works/chain_one_step_up/work_task.md) | (파일) | 1 |
 | work_task | `366005821628` |  |  | 수동 | [work_task.md](Works/profile_layer_upstream/work_task.md) | (파일) | 0 |

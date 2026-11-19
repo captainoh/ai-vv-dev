@@ -132,7 +132,7 @@
   },
   "documents/Implementation/rule_monitoring/regression_tests/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring.md": "90a693588e13508fd044e9239625cc464f08459d97120f14e8d9fbe089fe42c8",
-    "documents/SDD/020_SDD_rule_monitoring/": "90e2553cc99f99540891079005486580af0c0328f8a93f4348ae1a743e2f8204"
+    "documents/SDD/020_SDD_rule_monitoring/": "6c84689ede1d92b425f43898469d0b533812e3d3567344c6e0aebaacc1b833f6"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/040_relation.md": "a8e7acb3689a4eaca458223084eea889bc0ea18ef0c4bddaef4e2d22f2a26cf3",
@@ -140,7 +140,7 @@
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring.md": "90a693588e13508fd044e9239625cc464f08459d97120f14e8d9fbe089fe42c8",
-    "documents/SDD/020_SDD_rule_monitoring/": "90e2553cc99f99540891079005486580af0c0328f8a93f4348ae1a743e2f8204"
+    "documents/SDD/020_SDD_rule_monitoring/": "6c84689ede1d92b425f43898469d0b533812e3d3567344c6e0aebaacc1b833f6"
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/010_categories.md": "1d0a54b5ff61b6fa98481ac94b5bee42930db320547b99bcf1abebebc402d4d1",
@@ -479,7 +479,7 @@
     "scripts/spec_worktree.py": "4ef7e31426e49da18ce87fc247fd00f32a3a07358ad38a1d15bfc08bbc358c7d"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "73e27d0d0ce18392e92ce11e1b39da8e2b3928fcb0561393cb0d575500adc32a"
+    "documents/SDD/": "437cbaa1e425623d1874579fd128385bbad9c9de83c6dc5b76abf279009ebefd"
   },
   "documents/SDD/040_SDD_documentation_system/036_code_map_undecided.md": {
     "scripts/gen_code_map_index.py": "59080094d3d92bb23839bd324a002c384c082c29c2fb56adbd78559b6677da49",

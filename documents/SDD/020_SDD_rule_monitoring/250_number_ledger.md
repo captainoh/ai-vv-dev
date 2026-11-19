@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-18
+updated: 2026-11-19
 status: draft
 tag: t935181856821
 source: [scripts/number_ledger.py, scripts/gen_tags.py, scripts/check_all.py, scripts/check_docs.py, hooks/session_handoff_notice.py, scripts/device_config.py, scripts/gen_work_task_index.py]
@@ -23,6 +23,8 @@ source: [scripts/number_ledger.py, scripts/gen_tags.py, scripts/check_all.py, sc
 
 **스크립트는 `scripts/number_ledger.py` 하나다** — 조정자 AI 세션이 부르는 명령과 들이기 검사가 한 파일에 있다. 장부 · 원래 작업 폴더 찾기 · 발급 최대 세기를 한 벌로 쓰기 위해서다.
 
+**이 표는 승인된 꼴이다** — 코드보다 먼저 써 사람이 승인했다(2026-11-14 · 원문은 [변경이력](CHANGELOG.md)<!--r720285140289-->). 명령 이름 · 누가 · 하는 일을 바꾸려면 이 표를 먼저 고쳐야 한다 — 왜: 조정자 · 작업자 AI 세션과 `doc-coordinate` skill 이 이 이름으로 부른다(추정) — 어기면: 코드만 바뀌어 부르는 쪽이 없는 명령을 부른다(추정).
+
 | 명령 | 누가 | 하는 일 |
 |---|---|---|
 | `claim` · `claim --takeover` | 조정자 AI 세션 | 주인 조정자를 적는다 · 넘겨받을 때 옛 주인을 남긴다 |
@@ -38,6 +40,8 @@ source: [scripts/number_ledger.py, scripts/gen_tags.py, scripts/check_all.py, sc
 | `check` | `check_all` 새 단계 | 들이기 검사(아래) · 계획 밖 파일([DD-RM-82]<!--r185256378122-->) — 조정자 AI 세션이 작업 중인 가지의 작업 폴더를 `--root` 로 주어 불러도 같다 |
 
 ### 25.1 장부의 꼴
+
+**이 나무는 승인된 꼴이다** — 코드보다 먼저 써 사람이 승인했다(2026-11-14 · 구현 중 고친 `pending/` 묶음 포함 · 원문은 [변경이력](CHANGELOG.md)<!--r720285140289-->). 자리 이름을 바꾸려면 이 나무를 먼저 고쳐야 한다 — 왜: 들이기 검사 · 무시 규칙 · 다른 작업 폴더가 이 자리를 읽는다(추정) — 어기면: 코드만 바뀌어 옛 자리를 읽는 쪽이 장부를 못 찾는다(추정).
 
 ```text
 .ledger/                                 저장소 루트 — 문서 폴더 밖

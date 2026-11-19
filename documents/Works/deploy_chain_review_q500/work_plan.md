@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-20
-status: draft
+status: closed
+tag: t195818871895
 ---
 
 # Chain Review 플러그인 보관함 배포 — Q-500 계획
@@ -9,7 +10,7 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-500]<!--r768001321457--> Chain Review 플러그인을 Obsidian 보관함에 배포한다 |
+| **대기열** | [Q-500](../../Project_Task/completed_781_810/entry_2026-11-20_q500_chain_review_deploy.md)<!--r768001321457--> Chain Review 플러그인을 Obsidian 보관함에 배포한다 |
 | **상위** | [DD-SK-13]<!--r437301324414--> — 설계가 정한 보관함 배포(`install/deploy_obsidian_plugin.ps1`)를 이 장치의 보관함에 처음 실행한다 · 설계는 고치지 않는다 |
 | **변경 대상** | `documents/Works/deploy_chain_review_q500/work_plan.md` · `documents/Works/deploy_chain_review_q500/work_task.md` · `documents/Works/deploy_chain_review_q500/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(Q-500 행을 «예정» 에서 걷음) · `documents/Project_Task/completed_781_810.md` · `documents/Project_Task/completed_781_810/`(완료 항목 — 차수는 조정자가 장부로) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` · `.ledger/root/`(장부 커밋본 — `land`) — 생성기가 손대는 만큼만 |
@@ -19,7 +20,8 @@ status: draft
 | **사슬 항목** | 없음 — 사슬 문서를 고치지 않는다 |
 | **판 올림 예측** | 안 올림 — 규격 · 검사기 · hook 을 고치지 않는다(작업 문서와 대기열 닫기뿐) |
 | **검사 무게** | 가벼움 — 문서만 고쳐 회귀(13단계)는 건너뛴다 · 플러그인 `npm test` 를 짓기 전에 한 번 돈다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **재료** | [skills 묶음 결과 보고](../skills_bundle_q482_q487_q490/walkthrough.md)<!--r613244616409--> 2 절 · 앞 회차 [777차](../../Project_Task/completed_751_780/entry_2026-11-19_q482_q487_q490_skills_bundle.md)<!--r130712079383--> — 대기열 칸이 가리키던 것 |
+| **진척** | [work_task.md](work_task.md)<!--r570580539277--> · 결과는 [walkthrough](walkthrough.md)<!--r518370772411--> |
 | **결정** | 사람 «(1) Q-500 관련해서 <data>\docs_vault 에 plugin을 배포해줘.» · 답 «-Vault 로만 (권장)» · 위임 «위임 — 사슬 승인 포함 (권장)»(2026-11-20 · 조정자 전달) — `local.config.yaml` 은 만들지도 고치지도 않는다 |
 
 **최종 업데이트:** 2026-11-20 · **작성자:** Claude (Opus 5.5)

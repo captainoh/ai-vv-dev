@@ -739,6 +739,22 @@ def timeout_hint(why: str, log_arg: str | None) -> str | None:
             "`.surface_check.json` 에 검토자의 로그 인자(`log_file_arg`)를 두면 곧바로 알아챈다")
 
 
+RERUN_TIMEOUT = 900   # 다시 돌릴 때 권하는 검토자 제한의 바닥 — 2026-11-19 직접 회차가 이 값으로 끝났다
+
+
+def rerun_hint(root: Path, rel: str, timeout: int) -> str:
+    """시간 초과로 끊긴 회차가 «지적 0» 으로 읽히지 않게 한다 (Q-486 · [DD-RM-51]<!--r518019415053-->).
+
+    🔴 큰 문서 때문이 아니었다 — 2026-11-19 에 끊긴 문서는 10KB 였고 시간 초과 행의 크기가 제각각이었다.
+       상한은 그대로 두고, 끊긴 회차는 «검토 없음» 이라고 밝히며 다시 돌릴 명령을 준다.
+    🔴 기록의 까닭은 건드리지 않는다 — 실패율을 까닭별로 센다(`timeout_hint` 와 같은 선).
+    """
+    longer = max(2 * timeout, RERUN_TIMEOUT)
+    return (f"[표면] 검토 없음 — 지적 0 이 아니다. 직접 회차로 다시 돌린다: "
+            f"python {Path(__file__).resolve().as_posix()} --root {root.as_posix()} "
+            f"--file {rel} --timeout {longer}")
+
+
 def _judge_output(code: int, stdout: str, stderr: str) -> tuple[bool, str]:
     if code != 0:
         return False, f"검토자가 실패했다 — exit {code}"
@@ -1257,6 +1273,8 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         ok, out = run_external(cmd.split(), prompt, timeout, cwd=root, log_arg=log_arg)
     if not ok:
         print(f"[표면] {out} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
+        if out.startswith("시간 초과"):
+            print(rerun_hint(root, rel, timeout))
         hint = timeout_hint(out, log_arg)
         if hint:
             print(hint)

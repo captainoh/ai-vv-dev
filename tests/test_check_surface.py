@@ -342,6 +342,37 @@ class TestPortableRules(unittest.TestCase):
             for l in out[1:]:
                 self.assertFalse(l.startswith("[표면]"), out)
 
+    def _once(self, ret: tuple[bool, str]) -> list[str]:
+        import io, tempfile
+        from contextlib import redirect_stdout
+        from unittest import mock
+        import check_surface as S
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d)
+            buf = io.StringIO()
+            with mock.patch.object(S, "run_external", lambda *a, **k: ret), \
+                    mock.patch.object(S, "reviewing_now", lambda r: False), \
+                    mock.patch.object(S, "quota_until", lambda c: 0), \
+                    redirect_stdout(buf):
+                S.run_one(root, self.CHAIN, "echo", 30, False)
+        return [l for l in buf.getvalue().splitlines() if l.strip()]
+
+    def test_시간_초과는_검토_없음을_밝힌다(self):
+        """Q-486 — 끊긴 회차가 «지적 0» 으로 읽히지 않게 «검토 없음» 과 직접 회차 명령을 붙인다."""
+        out = self._once((False, "시간 초과 — 30초에 끊었다"))
+        text = "\n".join(out)
+        self.assertIn("검토 없음", text)
+        self.assertIn("지적 0 이 아니다", text)
+        self.assertIn("check_surface.py", text)
+        self.assertIn(f"--file {self.CHAIN}", text)
+        self.assertIn("--timeout", text)
+        self.assertNotRegex(text, r"물음 \d+ · 지적", "요약 줄을 찍지 않는다 — 검토가 돌지 않았다")
+
+    def test_다른_실패는_시간_초과_안내를_안_붙인다(self):
+        """대조군 — 검토자 실패에는 다시 돌리라는 «시간» 안내를 붙이지 않는다."""
+        out = self._once((False, "검토자가 실패했다 — exit 1"))
+        self.assertNotIn("--timeout", "\n".join(out))
+
 
 
 if __name__ == "__main__":

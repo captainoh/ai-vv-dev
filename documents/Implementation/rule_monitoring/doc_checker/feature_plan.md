@@ -640,6 +640,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-11-19 (`R6` 이름 목록)** — [Phase 300](feature_task/phase_300.md) 을 열었다 — `검사 R6` 이 git 이 있을 때 이름 목록 대신 시험 · 문서 폴더만 건너뛴다(감시 설계 [DD-RM-25]<!--r159520905471-->). 경위: [계획서](../../../Works/checker_design_q498_q504/work_plan.md)(Claude Opus 5.5).
+
 - **2026-11-19 (`Q-483` 의 일부)** — [Phase 298](feature_task/phase_298.md)<!--r579083888344--> 을 열었다 — `TRACE_ID` 주석을 코드에 맞추고 쓰이지 않는 DEFAULT_GRADE 를 걷었다(Claude Opus 5.5).
 
 - **2026-11-19 (장부 폴더 대상)** — [Phase 299](feature_task/phase_299.md)<!--r700831351681--> 를 열었다 — 장부가 계획서 «변경 대상» 의 «/» 로 끝나는 백틱을 폴더 대상으로 읽어, 그 아래 경로와 겹치고 계획 밖 판정에서 그 아래 파일을 품는다(감시 설계 [DD-RM-80]<!--r507461917199--> · [DD-RM-82]<!--r185256378122-->). 경위: [계획서](../../../Works/ledger_phase_folder_q491/work_plan.md)<!--r783983084458-->(Claude Opus 5.5).

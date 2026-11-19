@@ -8571,8 +8571,11 @@ def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
     if docs != "documents":
         return []                       # 축마다 재면 같은 지적이 세 번 뜬다
     known = set(src_dirs(root))
-    skip = SRC_SKIP + testing_dirs(root)   # 🔴 시험 폴더는 목록 밖이 아니다 (2026-09-15 · Q-262) — 설정의 목록을 함께 건너뛴다
     visible = _git_visible(root)           # 🔴 git 이 무시하는 파일은 세지 않는다 (2026-10-28 · Q-321) — git 밖이면 None
+    # 🔴 이름 목록(`SRC_SKIP`)은 git 밖일 때만 쓴다 (2026-11-19 · Q-501 · [SDD_RM §5.4]<!--r159520905471-->) —
+    #    git 이 보면 `.gitignore` 가 판정한다. 시험 폴더(2026-09-15 · Q-262)와 문서 폴더는 git 과 무관하게 건너뛴다 —
+    #    문서 폴더의 추적되는 측정 스크립트를 세면 이 저장소가 7 → 24 로 문턱을 넘었다(2026-11-19 실측).
+    skip = (SRC_SKIP if visible is None else (docs,)) + testing_dirs(root)
     seen: dict = {}
     for f in root.rglob("*"):
         if not f.is_file() or f.suffix not in LANG_EXTS:

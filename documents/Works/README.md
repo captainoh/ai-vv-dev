@@ -302,6 +302,7 @@ tag: t489237488650
 | `check_scatter_q434` | [문서 검사를 프로세스 둘로 흩는다(`Q-434`)](check_scatter_q434/walkthrough.md)<!--r217659323012--> | 2026-11-14 |
 | `check_speed_w8` | [검사기 속도(묶음 `W8`)](check_speed_w8/walkthrough.md)<!--r986123312801--> | 2026-11-13 |
 | `checker_alignment` | [감시 층 검사기를 규범에 맞춘다(묶음 `W4`)](checker_alignment/walkthrough.md)<!--r578093245561--> | 2026-11-12 |
+| `checker_design_q498_q504` | [검사기 · 설계 잔여 한 묶음(`Q-498` · `Q-501` · `Q-503` · `Q-504`)](checker_design_q498_q504/walkthrough.md)<!--r921571712286--> | 2026-11-19 |
 | `circled_numeral_cleanup` | [원문자 표기 정정](circled_numeral_cleanup/walkthrough.md)<!--r631229681187--> | 2026-08-14 |
 | `closed_queue_row_widened` | [`검사 D23` 을 이행 완료 축까지 넓혔다](closed_queue_row_widened/walkthrough.md)<!--r249458649260--> | 2026-08-25 |
 | `closing_enforcement` | [마감 이행 감시](closing_enforcement/walkthrough.md)<!--r562391860545--> | 2026-08-14 |

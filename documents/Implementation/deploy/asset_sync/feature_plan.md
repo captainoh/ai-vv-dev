@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-19
+updated: 2026-11-20
 status: draft
 tag: t709545326309
 implements: [DD-TM-01, DD-TM-03, DD-TM-05, DD-TM-13, DD-RM-34, DD-RM-36]
@@ -103,6 +103,8 @@ manifest.yaml                    무엇을 어디로 보낼지의 선언
 ---
 
 ## 변경이력
+
+- **2026-11-20 (Q-507)** — [Phase 12](feature_task/phase_12.md) — 미등록 자산 걷기가 «장치가 남기는 이름»(`.DS_Store` · `._*` · `Thumbs.db` · `desktop.ini`)과 숨김 속성만 건너뛰고 그 밖의 점 이름은 센다(설계 DD-TM-01 · 시험 `tests/test_validate_exit_code.py`) · 계획은 [Q-507 계획서](../../../Works/deploy_dotname_q507/work_plan.md).
 
 - **2026-11-19 (Q-497)** — [Phase 11](feature_task/phase_11.md)<!--r490799480535--> 을 열고 닫았다(완료 781차) — 미등록 자산 걷기가 숨김 파일(점 이름 마디 · 숨김 속성)을 세지 않는다(설계 DD-TM-01 · 시험 `tests/test_validate_exit_code.py`) · 조율은 [묶음 2 계획서](../../../Works/deploy_codex_q497_q502/work_plan.md)<!--r248732924534-->.
 

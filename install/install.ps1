@@ -440,9 +440,12 @@ if ($Validate) {
   #    🔴 mode: none 도 규칙이다 — 그 아래는 결손이 아니다([DD-TM-03]<!--r471504244070--> 의 none 문단).
   #    🔴 자산 폴더 목록을 따로 두지 않는다 — 선언의 src 에서 뽑는다. 따로 두면 두 번째 «등록» 이 되어 같은 잊음이 옮겨 갈 뿐이다.
   #    🔴 git 에 기대지 않는다 — 시험의 임시 저장소는 git 저장소가 아니다. 파일 시스템을 읽는다.
-  #    🔴 숨김 파일(점으로 시작하는 마디 · 숨김 속성)은 세지 않는다(Q-497) — 탐색기 · Finder 가 남기는 파일이
-  #       장치마다 결손이 되면 같은 저장소가 한 장치에서 통과하고 다른 장치에서 실패한다. 점 이름은 속성과 따로 본다 —
-  #       다른 장치에서 옮겨 온 .DS_Store 는 Windows 에서 숨김 속성이 없다.
+  #    🔴 장치가 스스로 남기는 파일(탐색기 · Finder 가 정한 이름 · 숨김 속성)은 세지 않는다(Q-497 · Q-507) — 그런 파일이
+  #       장치마다 결손이 되면 같은 저장소가 한 장치에서 통과하고 다른 장치에서 실패한다. 이름은 속성과 따로 본다 —
+  #       다른 장치에서 옮겨 온 .DS_Store · Thumbs.db 는 숨김 속성이 없다.
+  #    🔴 그 밖의 점 이름은 센다(Q-507) — 점 이름 전부를 건너뛰면 규칙을 잊은 점 이름 자산이 «통과» 로 읽힌다.
+  #       이 목록이 낡으면 빠진 이름은 «미등록 자산» 으로 소리 나게 뜬다 — 조용히 놓치는 쪽보다 낫다.
+  $deviceNames = '^(\.DS_Store|\._.*|Thumbs\.db|desktop\.ini)$'   # -match 는 대소문자를 가리지 않는다
   $covered = @(foreach ($rule in $manifest.rules) {   # 인덱싱 접근 — overlay 가 없는 규칙의 StrictMode 크래시 방지
     ([string]$rule['src']).TrimEnd('/')
     if ($rule['overlay']) { foreach ($v in $rule['overlay'].Values) { ([string]$v).TrimEnd('/') } }
@@ -453,7 +456,7 @@ if ($Validate) {
     if (-not (Test-Path -LiteralPath $topPath -PathType Container)) { continue }   # 없는 자산 폴더는 결손이 아니다
     foreach ($af in @(Get-ChildItem -LiteralPath $topPath -Recurse -File -Force -ErrorAction SilentlyContinue)) {
       $rel = $af.FullName.Substring($RepoRoot.Length).TrimStart('\', '/') -replace '\\', '/'
-      if (@($rel -split '/' | Where-Object { $_.StartsWith('.') }).Count) { continue }   # 점 이름 마디
+      if (@($rel -split '/' | Where-Object { $_ -match $deviceNames }).Count) { continue }   # 장치가 남기는 이름의 마디
       $hidden = $false
       for ($it = $af; $it -and $it.FullName.Length -gt $topPath.Length; $it = $(if ($it -is [System.IO.FileInfo]) { $it.Directory } else { $it.Parent })) {
         if ($it.Attributes -band [System.IO.FileAttributes]::Hidden) { $hidden = $true; break }   # 파일이나 자산 폴더 아래 조상의 숨김 속성

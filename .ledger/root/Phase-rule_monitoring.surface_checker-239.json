@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.surface_checker-239",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261119-4",
+  "issued_at": "2026-11-19T12:18:24",
+  "by": "local_c73eac98-153a-40e5-80db-7012cc14184f",
+  "purpose": "Q-472 B72 H10 재진입에서 검사기를 못 부른 두 갈래를 기록만"
+}

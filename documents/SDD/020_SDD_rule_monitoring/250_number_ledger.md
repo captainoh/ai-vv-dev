@@ -1,7 +1,7 @@
 ---
 type: sdd
 updated: 2026-11-19
-status: draft
+status: reviewed
 tag: t935181856821
 source: [scripts/number_ledger.py, scripts/gen_tags.py, scripts/check_all.py, scripts/check_docs.py, hooks/session_handoff_notice.py, scripts/device_config.py, scripts/gen_work_task_index.py]
 ---
@@ -85,7 +85,7 @@ source: [scripts/number_ledger.py, scripts/gen_tags.py, scripts/check_all.py, sc
   **— `--root` 의 가지가 그 가지가 아니면 쓰지 않고 거부하며, 그 가지가 꺼내진 작업 폴더를 찍어야 한다**
   - 왜: 원래 작업 폴더에 쓰면 커밋본이 거기 추적 안 된 파일로 생긴다.
     들이는 가지가 같은 경로를 커밋한 뒤 앞으로 감기가 «untracked would be overwritten» 으로 멈춘다
-    (2026-11-17 — `triangle_game` 묶음 나 · 이 저장소 묶음 가(완료 734차 · «Ledger» 커밋 `0b55b4c0`)가 손으로 옮겨 풀었다 · 대기열 `Q-459`).
+    (2026-11-17 — `triangle_game` 의 묶음 하나와 이 저장소의 묶음 하나가 파일을 손으로 옮겨 풀었다).
   - 어기면: 들이기가 멈추고, 풀려고 원래 작업 폴더의 파일을 손으로 옮기게 된다.
   - 커밋 전 발급은 `land` 가 지우지 않는다 — 앞으로 감기 뒤 원래 작업 폴더에 커밋본이 생기면 `close-branch` 가 지운다.
     그 사이 `list` 의 «정리할 것» 줄은 그 명령을 가리킨다 — 중간 상태가 잘못으로 읽히지 않게

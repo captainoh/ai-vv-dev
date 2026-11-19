@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.hooks-173",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261119-h",
+  "issued_at": "2026-11-19T18:00:24",
+  "by": "local_c73eac98-153a-40e5-80db-7012cc14184f",
+  "purpose": "Q-502 변환 handler 가 공백 경로면 생성물을 쓰지 않고 멈춤 (DD-RM-44)"
+}

@@ -54,19 +54,22 @@ source:
 각 규칙은 경로와 `mode` · handler · 조건 · 필드 정책을 선언한다 · 새 CLI 를 붙여도 스키마를 고치지 않는다 · 배포하지 않는 자산은 `mode: none` 으로 밝힌다([ADR-0003](../../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933--> 결정 3).
 
 ### 배포 모드 정의
-| mode | 동작 | 사용 자산 | 권한 |
-|---|---|---|---|
-| `junction` | repo→글로벌 디렉터리 링크(즉시 반영) | codex skills/commands | 불필요 |
-| `copy` | per-item 실폴더 복사(+옵션 `skill_fm.strip`) | gemini skills(symlink 미추적 회피) | 불필요 |
-| `copy-file` | 단일 파일 복사 | gemini plugin.json | 불필요 |
-| `merge-block` | 마커 사이 블록만 갱신(복사·공존) | directives/룰 파일 | 불필요 |
-| `transform` | handler 호출로 포맷 변환 후 산출(단방향·생성만) | agent→codex TOML | 불필요 |
-| **`none`** | **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** | `profiles/`(적용기가 따로 처리 — **[DD-TM-02]<!--r924630875732-->**) | 불필요 |
+| mode | 동작 | 권한 |
+|---|---|---|
+| `junction` | repo→글로벌 디렉터리 링크(즉시 반영) | 불필요 |
+| `copy` | per-item 실폴더 복사(+옵션 `skill_fm.strip`) | 불필요 |
+| `copy-file` | 단일 파일 복사 | 불필요 |
+| `merge-block` | 마커 사이 블록만 갱신(복사·공존) | 불필요 |
+| `transform` | handler 호출로 포맷 변환 후 산출(단방향·생성만) | 불필요 |
+| **`none`** | **아무것도 하지 않는다** — 배포기가 선언을 읽고 **지나친다** · 그 자산은 적용기(**[DD-TM-02]<!--r924630875732-->**)가 받는다 | 불필요 |
+
+어느 자산이 어느 mode 인지는 `manifest.yaml` 이 갖는다 — CLI 마다의 결과는 [배포매트릭스]<!--r759838578601--> 가 보인다.
 
 > **`none` 은 «선언하지 않은 것» 과 다르다.**
 > 선언에서 빼면 *"등록을 잊었나"* 와 구별되지 않는다.
 > `mode: none` 은 **«배포하지 않기로 결정했다»** 를 기계가 읽을 수 있게 남긴 것이다 —
-> `-Validate` 가 미등록 자산을 찾을 때 이 항목을 **누락으로 오탐하지 않는** 근거가 된다.
+> 미등록 자산을 찾는 검사가 생기면 이 항목을 **누락으로 오탐하지 않는** 근거가 된다 —
+> 배포기 `-Validate` 에는 그 검사가 아직 없다(2026-11-19 코드 대조).
 
 ---
 
@@ -99,7 +102,7 @@ source:
 
 | 새 CLI 가 | 설계상 필요한 것 |
 |---|---|
-| `SKILL.md` 표준을 따른다 | 기존 rule 의 `map` 에 **한 줄 추가로 끝난다** |
+| `SKILL.md` 표준을 따른다 | 그 CLI 의 `clis` 정의와 기존 rule 의 `map` 항목을 **더하는 것으로 끝난다** — `clis` 정의가 없으면 배포기가 그 CLI 를 비활성으로 건너뛴다 |
 | 포맷이 다르다 | `adapters/<handler>` + `transform` rule 1개 — **스키마는 바뀌지 않는다** |
 
 > **이것이 타입형 manifest 의 검증 기준이다.** 새 CLI 를 붙일 때
@@ -142,8 +145,7 @@ source:
 
 여기 다시 적지 않는다 — 2026-07-30 대조에서 이 절의 3항목이 **SR-20[SR-20]<!--r974458169538-->·22·25 와 전부 중복**임이 확인됐다.
 
-**MCP 서버 등록을 Claude 밖 CLI 로 넓히지 않는다 — 배포기에 CLI 별 분기를 두지 않는다 · 정본은 요구다**([SR-29]<!--r499982228672-->).
-`boundary` 라 이행 절이 생기지 않는다 — 그 분기가 곧 [SR-20]<!--r974458169538--> 이 막은 「설정 파일 동기화」로 되돌아간다.
+MCP 서버 등록의 범위도 요구 [SR-29]<!--r499982228672--> 가 갖는다 — `boundary` 라 이행 절이 생기지 않는다.
 어느 서버를 어느 CLI 에 넣는지는 [install §4.2](../../Guide/install.md)<!--r434246425512--> 가 목록으로 갖는다.
 
 > [SR-27]<!--r239583953602-->·[SR-28]<!--r760533883870--> 이 여기 없는 것도 같은 이유다 — 그 둘은 **감시 층**의 `boundary` 라
@@ -186,7 +188,8 @@ source:
 | **directives** | merge-block `~/.claude/CLAUDE.md` | merge-block `~/.gemini/GEMINI.md` | merge-block `~/.codex/AGENTS.md` |
 
 - **표의 `junction` 은 `manifest.yaml` 의 방식 이름이다**(2026-09-18 기준) — 실제로 놓이는 링크는
-  Windows 에서 junction, macOS·Linux 에서 symbolic link 다. 판정은 배포기의 «0. 플랫폼 상수» 가 한다.
+  Windows 에서 junction, macOS·Linux 에서 symbolic link 다.
+  확인할 자리: `install.ps1` 의 «0. 플랫폼 상수» 절.
 - **Antigravity 에는 `agents/` 를 놓지 않는다** — 정적 에이전트 파일을 쓰지 않으므로(2026-06-14 기준 · `Reference/antigravity_structure.md` 에서 읽은 것이고 그 뒤 다시 재지 않았다).
 - **`agents/` 는 Codex 로더가 읽는 TOML 로 낸다** — 공식 규격이 그렇다 — 어기면 배포는 돼도 인식되지 않는다([ADR-0005](../../Decisions/0005_codex_agent_toml.md)<!--r855065486632-->).
 - **`~/.agents/skills` 하나로 합치지 않는다** — 개별 경로를 유지한다([ADR-0006](../../Decisions/0006_reject_shared_agents_path.md)<!--r473770034705--> · 2026-06-14 실구동 검증 뒤 기각 · 그 뒤 다시 재지 않았다).

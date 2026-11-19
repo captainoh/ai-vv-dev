@@ -334,7 +334,8 @@ class TestHookReentry(unittest.TestCase):
     🔴 되풀이 고리는 그대로 막힌다 — 건너뜀 · 실패 줄을 말하지 않는다(2026-09-13 실측의 고리).
     """
 
-    def _main(self, payload: dict, stdout: str = "", rc: int = 0) -> tuple[int, list, list, str]:
+    def _main(self, payload: dict, stdout: str = "", rc: int = 0,
+              raise_: Exception | None = None) -> tuple[int, list, list, str]:
         import io
         import subprocess as sp
         sys.path.insert(0, str(ROOT / "hooks"))
@@ -343,6 +344,8 @@ class TestHookReentry(unittest.TestCase):
 
         def fake_run(cmd, **k):
             cmds.append(cmd)
+            if raise_ is not None:
+                raise raise_
             return sp.CompletedProcess(cmd, rc, stdout, "boom" if rc else "")
 
         out = io.StringIO()
@@ -380,6 +383,20 @@ class TestHookReentry(unittest.TestCase):
         _, _, cmds, said = self._main({"stop_hook_active": True, "cwd": str(ROOT)}, rc=1)
         self.assertNotIn("검사기가 실패했다", said)
         self.assertTrue(any(c[0] == "kept" for c in cmds))
+
+    def test_reentered_cannot_call_is_kept_not_said(self):
+        """검사기를 «부르지도» 못한 갈래(`OSError` · 시간 초과)도 재진입에서는 기록만 (2026-11-19 · 분석 `B72`)."""
+        import subprocess as sp
+        for err in (OSError("no exe"), sp.TimeoutExpired("x", 1)):
+            _, _, cmds, said = self._main({"stop_hook_active": True, "cwd": str(ROOT)}, raise_=err)
+            self.assertNotIn("부르지 못했다", said, f"{type(err).__name__} 를 재진입에서 말했다")
+            self.assertTrue(any(c[0] == "kept" for c in cmds), f"{type(err).__name__} 를 기록하지 않았다")
+
+    def test_first_stop_says_cannot_call(self):
+        """대조군 — 첫 Stop 은 «부르지 못했다» 를 말한다."""
+        _, _, cmds, said = self._main({"stop_hook_active": False, "cwd": str(ROOT)}, raise_=OSError("no exe"))
+        self.assertIn("부르지 못했다", said)
+        self.assertFalse(any(c[0] == "kept" for c in cmds))
 
     def test_first_stop_says_skips_as_before(self):
         """대조군 — 첫 Stop 은 종전대로 건너뜀도 말한다."""

@@ -338,6 +338,7 @@ tag: t489237488650
 | `deploy_chain` | [배포 층 사슬 잇기](deploy_chain/walkthrough.md)<!--r526027968301--> | 2026-08-17 |
 | `deploy_chain_review_q500` | [Chain Review 플러그인 보관함 배포(`Q-500`)](deploy_chain_review_q500/walkthrough.md)<!--r518370772411--> | 2026-11-20 |
 | `deploy_codex_q497_q502` | [묶음 2 배포 · Codex(`Q-497` · `Q-502`)](deploy_codex_q497_q502/walkthrough.md)<!--r895995405505--> | 2026-11-19 |
+| `deploy_dotname_q507` | [배포기 점 이름 자산(`Q-507`)](deploy_dotname_q507/walkthrough.md)<!--r145529913242--> | 2026-11-20 |
 | `deploy_export_q481_q488` | [묶음 2 배포 · 공개(`Q-481` · `Q-488`)](deploy_export_q481_q488/walkthrough.md)<!--r765600356730--> | 2026-11-19 |
 | `deployed_asset_reach` | [배포 자산의 «열쇠 없는» 문서 지목](deployed_asset_reach/walkthrough.md)<!--r957257166187--> | 2026-09-09 |
 | `design_entry_perishables` | [감시 층 진입점에서 낡을 것을 걷어낸다](design_entry_perishables/walkthrough.md)<!--r679562722097--> | 2026-08-27 |

@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t796166340703
 ---
 
 # hook H12 의 실패 열림 · 답변 기록의 작업 폴더 칸(Q-493 · Q-494) — 계획
@@ -9,7 +10,7 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-493](../../Project_Task.md)<!--r751463114757--> · [Q-494](../../Project_Task.md)<!--r541284446182--> — 둘 다 «전체» 를 다룬다 |
+| **대기열** | [Q-493](../../Project_Task/completed_751_780/entry_2026-11-19_q493_q494_hook_h12_answer_log.md)<!--r751463114757--> · [Q-494](../../Project_Task/completed_751_780/entry_2026-11-19_q493_q494_hook_h12_answer_log.md)<!--r541284446182--> — 둘 다 «전체» 를 다룬다 |
 | **묶음** | 조정자 AI 세션 조정자_2026-11-19 의 묶음 (1) hook · 작업자 `aas-worker-20261119-g` · 시작 `main` `c8e5de9a` · 판 v8.309 |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md`(«어디서 도나» 의 «판정 중 예외» 항목 — Q-493 · 안 다) 기준) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(«예외 처리는 이 축과 별개다» 에 `H12` 예외 한 구절 — Q-493 · 안 다) 기준) |
@@ -192,9 +193,13 @@ status: draft
 
 ## 10. 결과
 
-(마감 때 채운다)
+완료 780차로 두 칸을 닫았다(2026-11-19) — 커밋은 진척의 최종 평가 2 행 · 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r794887411452--> 1 절.
+- 판 올림: **안 올림** — 마감 때 다시 판정했다 · 규격(`documents/documentation_system/`)과 문서 검사 규칙을 고치지 않았다(`doc-edition`).
+- 계획 밖 `Guide/system_internals.md` 한 줄은 조정자 «물음 가)» 로 «변경 대상» 에 행을 더해 들였다.
 
 ## 변경이력
+
+- **2026-11-19 (4차)** — 10 절 결과 · 닫음(Claude Opus 5.5).
 
 - **2026-11-19 (3차)** — Phase 번호 · 판 올림 예측 칸 · 9.3 절 · 변경 대상에 `Guide` 행(Claude Opus 5.5).
 

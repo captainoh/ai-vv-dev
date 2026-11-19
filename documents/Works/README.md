@@ -409,6 +409,7 @@ tag: t489237488650
 | `header_row_check` | [머리글 필수 행을 재는 자리](header_row_check/walkthrough.md)<!--r271657090754--> | 2026-08-17 |
 | `header_row_impl_family` | [계열 표는 두 벌이 아니라 «세 벌» 이었다](header_row_impl_family/walkthrough.md)<!--r582659611838--> | 2026-08-30 |
 | `helper_layer` | [helper 층 세우기](helper_layer/walkthrough.md)<!--r447445888979--> | 2026-08-09 |
+| `hook_h12_answer_log_q493` | [hook H12 의 실패 열림 · 답변 기록의 작업 폴더 칸(Q-493 · Q-494)](hook_h12_answer_log_q493/walkthrough.md)<!--r794887411452--> | 2026-11-19 |
 | `hook_interpreter_q325` | [hook 이 `python3` 만 있는 장치에서도 돌게 한다(`Q-325`)](hook_interpreter_q325/walkthrough.md)<!--r263194487073--> | 2026-11-17 |
 | `hook_log_home` | [hook 기록의 자리와 내용 손질(묶음 W2)](hook_log_home/walkthrough.md)<!--r738410821912--> | 2026-11-12 |
 | `hook_surface_tools_q480` | [hook 진입점 예외 · 표면 검토 도구 다듬기(Q-480 · Q-483 ~ Q-486 · Q-492)](hook_surface_tools_q480/walkthrough.md)<!--r578987337330--> | 2026-11-19 |

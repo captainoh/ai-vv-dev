@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-13
+updated: 2026-11-19
 status: draft
 entrypoint: directory
 tag: t717772834647
@@ -33,6 +33,7 @@ tag: t717772834647
 | 83 | [답변 기록의 자리를 공용 함수로 (2026-11-12)](feature_task/phase_83.md)<!--r791215390264--> | 🟢 |
 | 84 | [답변 측정의 폭 초과도 표 행을 «넘친 줄» 로 세지 않는다 (2026-11-12)](feature_task/phase_84.md)<!--r643479392054--> | 🟢 |
 | 85 | [답변 측정이 다른 harness(Antigravity)에서 침묵하지 않게 한다 (2026-11-13)](feature_task/phase_85.md)<!--r895393496382--> | 🟢 |
+| 86 | [Phase 86 ✅ — 답변 기록 행에 저장소 · 떼어 낸 작업 폴더 칸 (2026-11-19)](feature_task/phase_86.md)<!--r765438623786--> | 🟢 |
 
 ## 변경이력
 

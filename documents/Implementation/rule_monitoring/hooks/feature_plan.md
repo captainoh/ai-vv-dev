@@ -246,7 +246,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-19 (`Q-493`)** — [Phase 172](feature_task/phase_172.md) 를 열었다 — `hook H12` 가 막기로 정한 뒤 알리는 길의 예외에서 막는다(stderr 한 줄 · `exit 2` · harness 없이) · 판정 중 예외는 그대로 지나간다(Claude Opus 5.5).
+- **2026-11-19 (`Q-493`)** — [Phase 172](feature_task/phase_172.md)<!--r330659944934--> 를 열고 닫았다(완료 780차) — `hook H12` 가 막기로 정한 뒤 알리는 길의 예외에서 막는다(stderr 한 줄 · `exit 2` · harness 없이) · 판정 중 예외는 그대로 지나간다(Claude Opus 5.5).
 
 - **2026-11-19 (`Q-480` · `Q-483` 의 일부)** — [Phase 171](feature_task/phase_171.md)<!--r555431140898--> 을 열었다 — `hook H5` · `H10` · `H12` 진입점에 최상위 예외 받기(stderr 한 줄 · «조용함» 꼴 · `exit 0`) · handoff 안내의 회수된 낱말 «session» 을 뺐다(Claude Opus 5.5).
 

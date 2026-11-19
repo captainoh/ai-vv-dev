@@ -72,7 +72,8 @@ hook 의 성질(「검사기」·「껍데기」·「제시기」·「외부 검
   확인할 자리: `hooks/harness.py` 의 `reentered` · `hooks/session_close_notice.py` 의 `mode_stop`
 - **예외 처리는 이 축과 별개다** — 어느 hook 이든 **스스로 죽을 때는 `exit 0`** 으로 빠진다.
   판정 결과로서의 종료 코드와 혼동하지 않는다.
-  어긋남(2026-11-19 코드 대조): `H5` · `H10` · `H12` 는 진입점에 최상위 예외 받기가 없어, 판정 밖 예외(설정 읽기 · 판정 뒤 harness 부르기 등)가 나면 traceback 과 0 아닌 종료 코드로 끝난다 — `H2` 는 받는다.
+  빠질 때는 까닭을 stderr 한 줄로 남기고, 그 harness 가 «조용함» 도 JSON 으로 받으면 그 꼴로 빠진다(2026-11-19 · `Q-480`).
+  확인할 자리: `hooks/doc_check_notice.py`(`H2`) · `scripts/check_answer.py`(`H5`) · `hooks/surface_check_notice.py`(`H10`) · `hooks/stdin_python_guard.py`(`H12`) 의 진입점 · 시험 `tests/test_hook_top_level_exception.py`
 
 ### 2.1 보는 단위가 다르다 — 이것이 층을 가른다 [보는단위]<!--t627927397719-->
 

@@ -389,7 +389,7 @@ tag: t185390181258
 | DD-SK-02 | `519361379610` | DD-SK-02 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.1 메시지 꼴 넷 ( · · · DD-SK-02) | 17 |
 | DD-SK-03 | `486446433449` | DD-SK-03 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.2 지시서 칸 ( · · · DD-SK-03) | 29 |
 | DD-SK-04 | `425165600321` | DD-SK-04 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.3 조정 기록 칸 ( · · DD-SK-04) | 31 |
-| DD-SK-05 | `682768128807` | DD-SK-05 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.4 작업자 AI 세션 띄우기 ( · · · · · D… | 131 |
+| DD-SK-05 | `682768128807` | DD-SK-05 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.4 작업자 AI 세션 띄우기 ( · · · · · D… | 132 |
 | DD-SK-06 | `884060901285` | DD-SK-06 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.5 결정 묶기 ( · DD-SK-06) | 17 |
 | DD-SK-07 | `810316584678` | DD-SK-07 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.6 멈춤마다 내용 검토 ( · · DD-SK-07) | 50 |
 | DD-SK-08 | `908112173309` | DD-SK-08 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.7 AI 세션 무리 교대 ( · · · · DD-SK… | 30 |
@@ -808,6 +808,19 @@ tag: t185390181258
 | Q-490 | `968068838919` | Q-490 |  | 수동 | [entry_2026-11-19_q482_q487_q490_skills_bundle.md](../Project_Task/completed_751_780/entry_2026-11-19_q482_q487_q490_skills_bundle.md) | 777차 · 2026-11-19 — Chain Review … | 1 |
 | Q-491 | `350632849885` | Q-491 |  | 수동 | [entry_2026-11-19_q491_ledger_folder_target.md](../Project_Task/completed_751_780/entry_2026-11-19_q491_ledger_folder_target.md) | (파일) | 1 |
 | Q-492 | `199298491539` | Q-492 |  | 수동 | [entry_2026-11-19_q480_hook_surface_tools.md](../Project_Task/completed_751_780/entry_2026-11-19_q480_hook_surface_tools.md) | 776차 · 2026-11-19 — hook 진입점이 예외에… | 0 |
+| Q-493 | `751463114757` | Q-493 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-494 | `541284446182` | Q-494 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-495 | `330672670317` | Q-495 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-496 | `976027099674` | Q-496 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-497 | `681933940977` | Q-497 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-498 | `217927126441` | Q-498 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-499 | `827620986665` | Q-499 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-500 | `768001321457` | Q-500 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-501 | `577234740430` | Q-501 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-502 | `835232317193` | Q-502 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-503 | `290276316533` | Q-503 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-504 | `434053337638` | Q-504 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-505 | `140524526373` | Q-505 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |
@@ -3200,7 +3213,7 @@ tag: t185390181258
 | walkthrough | `303804235085` |  |  | 수동 | [walkthrough.md](../Works/sdd_pilot_feedback/walkthrough.md) | (파일) | 6 |
 | walkthrough | `305868868152` |  |  | 수동 | [walkthrough.md](../Works/monitoring_design_cleanup_q442_q440/walkthrough.md) | (파일) | 6 |
 | walkthrough | `308167603464` |  |  | 수동 | [walkthrough.md](../Works/multi_anchor_rule/walkthrough.md) | (파일) | 3 |
-| walkthrough | `308615578366` |  |  | 수동 | [walkthrough.md](../Works/ledger_phase_folder_q491/walkthrough.md) | (파일) | 4 |
+| walkthrough | `308615578366` |  |  | 수동 | [walkthrough.md](../Works/ledger_phase_folder_q491/walkthrough.md) | (파일) | 6 |
 | walkthrough | `310884667675` |  |  | 수동 | [walkthrough.md](../Works/chain_docs_no_queue_pointers/walkthrough.md) | (파일) | 8 |
 | walkthrough | `318702495743` |  |  | 수동 | [walkthrough.md](../Works/source_excludes_progress/walkthrough.md) | (파일) | 7 |
 | walkthrough | `319937351744` |  |  | 수동 | [walkthrough.md](../Works/alias_uniqueness_retraction/walkthrough.md) | (파일) | 6 |
@@ -3340,7 +3353,7 @@ tag: t185390181258
 | walkthrough | `575223482330` |  |  | 수동 | [walkthrough.md](../Works/contract_dead_slot/walkthrough.md) | (파일) | 4 |
 | walkthrough | `576540220932` |  |  | 수동 | [walkthrough.md](../Works/plain_section_key_widening/walkthrough.md) | (파일) | 6 |
 | walkthrough | `578093245561` |  |  | 수동 | [walkthrough.md](../Works/checker_alignment/walkthrough.md) | (파일) | 5 |
-| walkthrough | `578987337330` |  |  | 수동 | [walkthrough.md](../Works/hook_surface_tools_q480/walkthrough.md) | (파일) | 5 |
+| walkthrough | `578987337330` |  |  | 수동 | [walkthrough.md](../Works/hook_surface_tools_q480/walkthrough.md) | (파일) | 8 |
 | walkthrough | `580180511327` |  |  | 수동 | [walkthrough.md](../Works/repo_session_entry_w16/walkthrough.md) | (파일) | 5 |
 | walkthrough | `580353892280` |  |  | 수동 | [walkthrough.md](../Works/syrs_item_sections/walkthrough.md) | (파일) | 7 |
 | walkthrough | `582142031823` |  |  | 수동 | [walkthrough.md](../Works/doc_system_requirement/walkthrough.md) | (파일) | 6 |
@@ -3358,13 +3371,13 @@ tag: t185390181258
 | walkthrough | `610697760920` |  |  | 수동 | [walkthrough.md](../Works/mapping_table_parse/walkthrough.md) | (파일) | 6 |
 | walkthrough | `611514891188` |  |  | 수동 | [walkthrough.md](../Works/subtree_split_fallback/walkthrough.md) | (파일) | 4 |
 | walkthrough | `612103750557` |  |  | 수동 | [walkthrough.md](../Works/project_task_changelog_split/walkthrough.md) | (파일) | 6 |
-| walkthrough | `613244616409` |  |  | 수동 | [walkthrough.md](../Works/skills_bundle_q482_q487_q490/walkthrough.md) | (파일) | 7 |
+| walkthrough | `613244616409` |  |  | 수동 | [walkthrough.md](../Works/skills_bundle_q482_q487_q490/walkthrough.md) | (파일) | 11 |
 | walkthrough | `613345222229` |  |  | 수동 | [walkthrough.md](../Works/external_alias_sync/walkthrough.md) | (파일) | 6 |
 | walkthrough | `613952877213` |  |  | 수동 | [walkthrough.md](../Works/handoff_stale_knob/walkthrough.md) | (파일) | 6 |
 | walkthrough | `617690113714` |  |  | 수동 | [walkthrough.md](../Works/rename_mode_absorb/walkthrough.md) | (파일) | 6 |
 | walkthrough | `619071600243` |  |  | 수동 | [walkthrough.md](../Works/section_ref_correction/walkthrough.md) | (파일) | 6 |
 | walkthrough | `621662618731` |  |  | 수동 | [walkthrough.md](../Works/module_field_spec/walkthrough.md) | (파일) | 4 |
-| walkthrough | `622060593657` |  |  | 수동 | [walkthrough.md](../Works/sdd_remainder_q489/walkthrough.md) | (파일) | 5 |
+| walkthrough | `622060593657` |  |  | 수동 | [walkthrough.md](../Works/sdd_remainder_q489/walkthrough.md) | (파일) | 9 |
 | walkthrough | `623790629797` |  |  | 수동 | [walkthrough.md](../Works/spec_repo_link/walkthrough.md) | (파일) | 7 |
 | walkthrough | `625579830458` |  |  | 수동 | [walkthrough.md](../Works/syrs_means_and_verification/walkthrough.md) | (파일) | 6 |
 | walkthrough | `628951341828` |  |  | 수동 | [walkthrough.md](../Works/staleness_dedup/walkthrough.md) | (파일) | 8 |
@@ -3431,7 +3444,7 @@ tag: t185390181258
 | walkthrough | `752262232259` |  |  | 수동 | [walkthrough.md](../Works/version_entry_check/walkthrough.md) | (파일) | 6 |
 | walkthrough | `755058214479` |  |  | 수동 | [walkthrough.md](../Works/skill_when_to_call/walkthrough.md) | (파일) | 5 |
 | walkthrough | `757766502670` |  |  | 수동 | [walkthrough.md](../Works/subtree_split_skip/walkthrough.md) | (파일) | 6 |
-| walkthrough | `765600356730` |  |  | 수동 | [walkthrough.md](../Works/deploy_export_q481_q488/walkthrough.md) | (파일) | 6 |
+| walkthrough | `765600356730` |  |  | 수동 | [walkthrough.md](../Works/deploy_export_q481_q488/walkthrough.md) | (파일) | 8 |
 | walkthrough | `769471935945` |  |  | 수동 | [walkthrough.md](../Works/tag_alias_bulk/walkthrough.md) | (파일) | 5 |
 | walkthrough | `772884892354` |  |  | 수동 | [walkthrough.md](../Works/chain_skills_alignment/walkthrough.md) | (파일) | 7 |
 | walkthrough | `775007572991` |  |  | 수동 | [walkthrough.md](../Works/project_task_split/walkthrough.md) | (파일) | 7 |

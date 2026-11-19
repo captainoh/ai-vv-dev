@@ -76,7 +76,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-19** — [Phase 15](feature_task/phase_15.md) 를 열었다 — `Guide/public_export.md` 5.1 절에 1겹 Claude Code 회차를 사람 절차로 두고, 설계 `140` 의 14.7 절 1겹 행 칸에서 그 차례를 걷었다(대기열 `Q-488`) · 조율은 [묶음 2 계획서](../../../Works/deploy_export_q481_q488/work_plan.md).
+- **2026-11-19** — [Phase 15](feature_task/phase_15.md)<!--r303479879259--> 를 열었다 — `Guide/public_export.md` 5.1 절에 1겹 Claude Code 회차를 사람 절차로 두고, 설계 `140` 의 14.7 절 1겹 행 칸에서 그 차례를 걷었다(대기열 `Q-488`) · 조율은 [묶음 2 계획서](../../../Works/deploy_export_q481_q488/work_plan.md)<!--r472629281830-->.
 
 - **2026-10-30** — [Phase 14](feature_task/phase_14.md)<!--r105468085524--> 를 열고 닫았다.
   `history-map` 에 뺀 문서의 닻 번호 목록(`excluded_anchors.txt`)을 대응표와 함께 낸다.

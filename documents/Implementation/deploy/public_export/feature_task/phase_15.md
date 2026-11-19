@@ -1,7 +1,8 @@
 ---
 type: phase
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t303479879259
 ---
 
 ## Phase 15 — 공개 안내에 1겹 Claude Code 회차를 사람 절차로 둔다 (2026-11-19)
@@ -9,16 +10,16 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r842516628623--> · 앞 Phase [14](phase_14.md)<!--r105468085524--> · 조율 [묶음 2 계획서](../../../../Works/deploy_export_q481_q488/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r842516628623--> · 앞 Phase [14](phase_14.md)<!--r105468085524--> · 조율 [묶음 2 계획서](../../../../Works/deploy_export_q481_q488/work_plan.md)<!--r472629281830--> |
 | **대기열** | [Q-488]<!--r615642740954--> |
 | **이행** | 설계 [SDD_deploy §14.7]<!--r153899241775--> 의 1겹 행 — 요구 [SR-139]<!--r473781334833--> |
 | **변경 대상** | `documents/Guide/public_export.md`(5.1 절) · `documents/SDD/010_SDD_deploy/140_exporter.md`(14.7 절 칸 — 설계 층 커밋 `bb572f0a`) |
-| **상태** | 진행 중 — 들이기 때 닫는다 |
+| **상태** | 닫았다(2026-11-19) — 판 그대로 · 완료 774차 |
 | **작성자** | Claude (Opus 5.5) · `aas-worker-20261119-b` |
 
 ### 조정 기록
 
-조정 기록과 최종 평가 목록은 조율의 [진척](../../../../Works/deploy_export_q481_q488/work_task.md) 이 갖는다.
+조정 기록과 최종 평가 목록은 조율의 [진척](../../../../Works/deploy_export_q481_q488/work_task.md)<!--r414199790334--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -31,4 +32,4 @@ status: draft
 
 ### 변경이력
 
-- **2026-11-19** — 작성(Claude Opus 5.5).
+- **2026-11-19** — 작성 · 닫음(Claude Opus 5.5).

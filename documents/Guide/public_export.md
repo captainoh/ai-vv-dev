@@ -134,7 +134,7 @@ git diff --name-only $old HEAD
 | 차례 | 할 일 | 통과 |
 |:-:|---|---|
 | 1 | 빈 폴더를 하나 만들고, 환경변수 `CLAUDE_CONFIG_DIR` 를 그 폴더로 준 셸에서 `claude plugin list` 를 먼저 돈다 | «plugin 없음» — 이 장치의 plugin · hook 이 섞이지 않는다 · 실제 설정은 그대로 |
-| 2 | 같은 셸에서 Claude Code 새 세션을 연다 → 받은 사본을 marketplace 로 더하고 plugin 을 깐다 — 명령은 [설치 안내 §3]<!--r927160511843--> · 경로만 받은 사본으로 → skill 하나를 부른다 | skill 이 불린다 · hook 이 오류 없이 돈다 |
+| 2 | 같은 셸에서 Claude Code 새 세션을 연다 → 받은 사본을 marketplace 로 더하고 plugin 을 깐다 — 명령은 [install §3]<!--r927160511843--> · 경로만 받은 사본으로 → skill 하나를 부른다 | skill 이 불린다 · hook 이 오류 없이 돈다 |
 | 3 | 저장소 밖에 빈 git 저장소를 만들고 그 세션에서 채택한다 — `doc-adopt` → `doc-seed` → 본문 언어 맞추기(`doc-language`) | `check_all` 오류 0 |
 | 4 | 그 저장소에서 `doc-work` 로 작업 하나를 시작하고 마감한 뒤 커밋한다 | 마감 환기가 뜬다 · `check_all` 오류 0 · 커밋이 선다 |
 | 5 | 지적을 모아 작업 저장소의 진척에 옮긴다 | 지적마다 코드 · 규격과 맞대 «결함 · 안내 빠짐 · 결함 아님» 으로 가른다 |
@@ -219,7 +219,7 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 
 ## 변경이력
 
-- **2026-11-19** — §5.1 «Claude Code 회차 — 사람이 돈다» 를 더했다 — 빈 설정 폴더 · 받은 사본으로 plugin 설치 · 채택 · 작업 하나 시작 · 마감 · 커밋. 설계 `140` 의 SDD §14.7 1겹 행 칸에 있던 사람 절차를 이리로 옮겼다(대기열 `Q-488` · Claude Opus 5.5). 경위: [묶음 2 계획서](../Works/deploy_export_q481_q488/work_plan.md)
+- **2026-11-19** — §5.1 «Claude Code 회차 — 사람이 돈다» 를 더했다 — 빈 설정 폴더 · 받은 사본으로 plugin 설치 · 채택 · 작업 하나 시작 · 마감 · 커밋. 설계 `140` 의 SDD §14.7 1겹 행 칸에 있던 사람 절차를 이리로 옮겼다(대기열 `Q-488` · Claude Opus 5.5). 경위: [묶음 2 계획서](../Works/deploy_export_q481_q488/work_plan.md)<!--r472629281830-->
 
 - **2026-10-30 (2차)** — §6 에 «뺀 닻 목록»(`history-map` 의 `excluded_anchors.txt`)과 옛 tag 를 싣는 쪽이 읽는 커밋 · 결과 줄의 `· 뺀 닻 <n>` 을 더했다. 경위: [Phase 14](../Implementation/deploy/public_export/feature_task/phase_14.md)<!--r105468085524--> · 대기열 `Q-324`
 

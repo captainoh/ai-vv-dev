@@ -244,7 +244,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 
 ## 변경이력
 
-- **2026-11-19** — [IT-45]<!--r399958674641--> 신설 — 배포기 `-Validate` 의 미등록 자산 검사(설계 [DD-TM-01]<!--r504749541962-->) · `deploy/asset_sync` 의 `-Validate` 행들(`IT-03` ~ `05`) 곁에 둔다 · 요구 `SR-13` 은 이미 `verifies` 에 있다. 번호는 장부가 `IT` 를 받지 않아 조정자 AI 세션이 정했다 — 원래 작업 폴더 `main`(`0ddc4c28`)의 가장 큰 `IT-44` 다음이고, 열린 병렬 가지 가운데 시험 계획을 고치는 것은 이 묶음뿐이다(대기열 `Q-481` · Claude Opus 5.5). 경위: [묶음 2 계획서](../Works/deploy_export_q481_q488/work_plan.md).
+- **2026-11-19** — [IT-45]<!--r399958674641--> 신설 — 배포기 `-Validate` 의 미등록 자산 검사(설계 [DD-TM-01]<!--r504749541962-->) · `deploy/asset_sync` 의 `-Validate` 행들(`IT-03` ~ `05`) 곁에 둔다 · 요구 `SR-13` 은 이미 `verifies` 에 있다. 번호는 장부가 `IT` 를 받지 않아 조정자 AI 세션이 정했다 — 원래 작업 폴더 `main`(`0ddc4c28`)의 가장 큰 `IT-44` 다음이고, 열린 병렬 가지 가운데 시험 계획을 고치는 것은 이 묶음뿐이다(대기열 `Q-481` · Claude Opus 5.5). 경위: [묶음 2 계획서](../Works/deploy_export_q481_q488/work_plan.md)<!--r472629281830-->.
 
 - **2026-11-17** — [IT-44]<!--r338620369128--> 신설 — 작업공간 `GEMINI.md` 가 Antigravity 적재 상한 안인가 · 템플릿이 예산(상한 − 꼬리 예비분) 안인가 · 적용기와 시험의 상한 값이 같은가 · 적용기의 알림과 `-Validate` 실패([SR-219]<!--r893163211999--> · 설계 [DD-TM-06]<!--r216361529123--> 곁 크기 규범) · `verifies` 에 `SR-219` · §4 에 상한 값의 대화형 확인 한 행. 번호는 이 계획과 `origin/main`(`14073942`)의 가장 큰 `IT-43` 다음이다(대기열 `Q-376` · Claude Opus 5.5). 경위: [계획서](../Works/workspace_principles_load_margin/work_plan.md)<!--r590999144281-->.
 

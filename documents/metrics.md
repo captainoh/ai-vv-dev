@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 64건 · 가장 오래된 것 159일** (기준일 2026-11-19)
+**미정 66건 · 가장 오래된 것 159일** (기준일 2026-11-19)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -86,12 +86,14 @@ source:
 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> · 판정 단위는 «바뀐 파일» 이다 | 2026-10-15 | 35 |
 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · 10.10 선언 «절» 칸의 보이는 번호가 열쇠와 갈리면 그 자리에서 잡는다 — `검사 D56` (2026-10-23) | 2026-10-23 | 27 |
 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md)<!--r380692935483--> · DD-RM-60 | 2026-10-26 | 24 |
+| [130_applicator.md](SDD/010_SDD_deploy/130_applicator.md)<!--r265661258160--> · 13.8 저장소마다 꾸러미를 켠다 — 꾸러미 켜기 실행 경로 ( · · DD-TM-11) | 2026-11-11 | 8 |
 | [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md)<!--r438441711682--> · 다른 harness | 2026-11-12 | 7 |
 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · 등급 — 늘었을 때만 `exit 1` | 2026-11-12 | 7 |
 | [030_SDD_skills.md](SDD/030_SDD_skills.md)<!--r455557823047--> · 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( · · DD-SK-12) | 2026-11-12 | 7 |
 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · `검사 D65` — 저장소에 세션이 저절로 읽는 파일이 없거나 그 안의 길이 끊겼다 ( · DD-RM-76) | 2026-11-13 | 6 |
 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821--> · 25.5 알리기 — 새 AI 세션 무리가 사람 없이 알아차린다 | 2026-11-14 | 5 |
 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821--> · DD-RM-81 | 2026-11-14 | 5 |
+| [130_applicator.md](SDD/010_SDD_deploy/130_applicator.md)<!--r265661258160--> · 13.3.1 Codex 에는 저장소마다 — 작업공간 층을 저장소 폴더로 내린다 ( · · DD-TM-06) | 2026-11-17 | 2 |
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-85 | 2026-11-17 | 2 |
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-85 | 2026-11-17 | 2 |
 

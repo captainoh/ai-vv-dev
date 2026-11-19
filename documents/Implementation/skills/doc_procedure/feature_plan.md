@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-17
+updated: 2026-11-19
 status: draft
 tag: t682138365086
 source:
@@ -168,6 +168,10 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-19 (`Q-475`)** — [Phase 268](feature_task/phase_268.md)<!--r675430133713--> 을 열고 닫았다 — `doc-coordinate` 가 설계 조정절차의 규범 표(지시서 칸 · 메시지 꼴 · 최종 평가 목록 열)를 옮겨 적지 않고 가리킨다 · 함정 · 경험 자리는 그대로(Claude Opus 5.5).
+
+- **2026-11-19 (`Q-478`)** — [Phase 267](feature_task/phase_267.md)<!--r701263504965--> 을 열고 닫았다 — `doc-sdd` 9 절이 머리 문장의 이름 · 수를 묻는다(체계 `v8.308`) · 이 줄은 `Q-475` 들이기에서 늦게 더했다(Claude Opus 5.5).
 
 - **2026-11-17 (`Q-467`)** — [Phase 266](feature_task/phase_266.md)<!--r669747104243--> 를 열었다 — 검토 화면의 새 창에 빈 탭이 생기는 결함 — 새 창에서만 «지금 탭으로 쓸 수 있는 탭»(`navigation` 접근자 · 창은 `getContainer` 로 부를 때마다) · 흔적 줄도 같은 가름(설계 [DD-SK-13]<!--r437301324414--> 8차 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_newtab/work_plan.md)<!--r221500495826-->(Claude Opus 5.5).
 

@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-14
+updated: 2026-11-19
 status: reviewed
 tag: t380692935483
 source: [scripts/check_docs.py, scripts/gen_completed_index.py, scripts/struct_words.py]
@@ -54,7 +54,7 @@ source: [scripts/check_docs.py, scripts/gen_completed_index.py, scripts/struct_w
 
 ### 22.2 자리 — 낱말 그대로 찾던 곳 [SDD_RM §22.2]<!--t703774025230-->
 
-- **번호 없는 `##` 절 경계(`Project_Task`)는 자리가 아니었다** — 낱말과 무관하게 `## ` 로 닫는다(2026-10-26 코드 읽기).
+- **번호 없는 `##` 절 경계(`Project_Task`)는 자리가 아니었다** — 그때의 코드 읽기는 [박제 지도](../../Analysis/code_map/020_rule_monitoring/checks_2026-11-08.md)<!--r676488795941--> 22.2 절이 갖는다.
 - **자리의 목록(박제 지도)이 전부라고 단정하지 않는다** — 시험은 seed 가 심는 문서 종류만 다룬다.
   나머지 자리는 관문 시험([SDD_RM §22.3]<!--r742560378218-->)이 드러낸다.
 - `seed_docs.py` 의 한국어 낱말 고침(`| **제외** |` · `| **상위** |` · 변경이력 제목)은 **바꾸지 않는다**.

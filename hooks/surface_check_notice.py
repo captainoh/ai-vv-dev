@@ -420,16 +420,27 @@ def main() -> int:
         if mine is not None and len(said) > before and _norm(root / rel) not in mine:
             said.append(FOREIGN)
 
+    def cannot_call(rel: str, e: Exception) -> None:
+        """검사기를 «부르지도» 못했다 — `judge` 의 실패 갈래와 같은 규칙이다.
+
+        🔴 재진입에서는 말하지 않고 기록만 남긴다(위 5) — 종전에는 이 갈래만 재진입에서도 말하고
+           기록을 남기지 않았다(2026-11-19 코드 대조 · [DD-RM-51]<!--r518019415053--> 표 5행).
+        """
+        if reentry:
+            _keep_reentry_failure(root, rel, f"검사기를 부르지 못했다 — {type(e).__name__}")
+            return
+        said.append(f"[표면] {rel} — 검사기를 부르지 못했다. 검토 없이 지나갔다")
+        if mine is not None and _norm(root / rel) not in mine:
+            said.append(FOREIGN)
+
     if len(docs) == 1:
         rel = docs[0]
         cmd = [*base, "--file", rel] + (["--defer-state"] if held_docs else [])
         try:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=doc_limit,
                                encoding="utf-8", errors="replace")
-        except (OSError, subprocess.TimeoutExpired):
-            said.append(f"[표면] {rel} — 검사기를 부르지 못했다. 검토 없이 지나갔다")
-            if mine is not None and _norm(root / rel) not in mine:
-                said.append(FOREIGN)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            cannot_call(rel, e)
         else:
             judge(rel, r.returncode, r.stdout, r.stderr)
     else:
@@ -446,11 +457,9 @@ def main() -> int:
             r = subprocess.run(cmd, capture_output=True, text=True,
                                timeout=HOOK_LIMIT - HOOK_MARGIN,
                                encoding="utf-8", errors="replace")
-        except (OSError, subprocess.TimeoutExpired):
+        except (OSError, subprocess.TimeoutExpired) as e:
             for rel in docs:
-                said.append(f"[표면] {rel} — 검사기를 부르지 못했다. 검토 없이 지나갔다")
-                if mine is not None and _norm(root / rel) not in mine:
-                    said.append(FOREIGN)
+                cannot_call(rel, e)
         else:
             blocks = split_blocks(r.stdout)
             for rel in docs:

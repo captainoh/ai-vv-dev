@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-30
+updated: 2026-11-19
 status: draft
 tag: t172115493465
 source: [scripts/export_public.py]
@@ -123,6 +123,25 @@ git diff --name-only $old HEAD
 - MCP 등록은 건너뛴다 — 그 장치의 Claude 설정을 쓰기 때문이다.
 - A 등급이면 이어서 Mac 회차를 밟는다 — 위 «등급 판정» 절.
 
+### 5.1 Claude Code 회차 — 사람이 돈다
+
+**`--verify` 다음에 사람이 돈다.** 받은 사본을 plugin 으로 깐 Claude Code 새 세션이 작업 하나를 끝까지 도는지 본다 — 도구가 못 재는 자리다(skill 이 불리나 · hook 이 우나 · 안내만 보고 채택이 되나).
+
+**받은 사본** — `--verify` 가 잰 것과 같은 곳이다.
+첫 공개는 스테이징 원격의 clone, 공개 뒤에는 `--push` 없이 내보낸 사본이다.
+그 사본은 읽기 전용이다 — 이 회차의 세션은 사본에 커밋하지 않고 지적만 넘긴다. 지적은 작업 저장소에서 고친다.
+
+| 차례 | 할 일 | 통과 |
+|:-:|---|---|
+| 1 | 빈 폴더를 하나 만들고, 환경변수 `CLAUDE_CONFIG_DIR` 를 그 폴더로 준 셸에서 `claude plugin list` 를 먼저 돈다 | «plugin 없음» — 이 장치의 plugin · hook 이 섞이지 않는다 · 실제 설정은 그대로 |
+| 2 | 같은 셸에서 Claude Code 새 세션을 연다 → 받은 사본을 marketplace 로 더하고 plugin 을 깐다 — 명령은 [install §3]<!--r927160511843--> · 경로만 받은 사본으로 → skill 하나를 부른다 | skill 이 불린다 · hook 이 오류 없이 돈다 |
+| 3 | 저장소 밖에 빈 git 저장소를 만들고 그 세션에서 채택한다 — `doc-adopt` → `doc-seed` → 본문 언어 맞추기(`doc-language`) | `check_all` 오류 0 |
+| 4 | 그 저장소에서 `doc-work` 로 작업 하나를 시작하고 마감한 뒤 커밋한다 | 마감 환기가 뜬다 · `check_all` 오류 0 · 커밋이 선다 |
+| 5 | 지적을 모아 작업 저장소의 진척에 옮긴다 | 지적마다 코드 · 규격과 맞대 «결함 · 안내 빠짐 · 결함 아님» 으로 가른다 |
+
+- 설치기(`install.ps1`)는 `CLAUDE_CONFIG_DIR` 를 따르지 않는다 — 그 한계와 대응은 [지원 범위와 한계](support_and_limits.md)<!--r925536952542--> 의 «Claude 설정 폴더 바꾸기» 행이 갖는다.
+- 회차를 마치면 빈 설정 폴더와 시험용 저장소를 지운다 — 받은 사본과 작업 저장소는 지우지 않는다.
+
 ## 6. 보내기
 
 ```powershell
@@ -199,6 +218,8 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 - 하나라도 멈추면 끝 코드가 0 이 아니다 — 출력마다 «지움» 이나 «멈춤» 과 그 까닭이 한 줄씩 나온다.
 
 ## 변경이력
+
+- **2026-11-19** — §5.1 «Claude Code 회차 — 사람이 돈다» 를 더했다 — 빈 설정 폴더 · 받은 사본으로 plugin 설치 · 채택 · 작업 하나 시작 · 마감 · 커밋. 설계 `140` 의 SDD §14.7 1겹 행 칸에 있던 사람 절차를 이리로 옮겼다(대기열 `Q-488` · Claude Opus 5.5). 경위: [묶음 2 계획서](../Works/deploy_export_q481_q488/work_plan.md)<!--r472629281830-->
 
 - **2026-10-30 (2차)** — §6 에 «뺀 닻 목록»(`history-map` 의 `excluded_anchors.txt`)과 옛 tag 를 싣는 쪽이 읽는 커밋 · 결과 줄의 `· 뺀 닻 <n>` 을 더했다. 경위: [Phase 14](../Implementation/deploy/public_export/feature_task/phase_14.md)<!--r105468085524--> · 대기열 `Q-324`
 

@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 67건 · 가장 오래된 것 159일** (기준일 2026-11-19)
+**미정 68건 · 가장 오래된 것 159일** (기준일 2026-11-19)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -96,6 +96,7 @@ source:
 | [130_applicator.md](SDD/010_SDD_deploy/130_applicator.md)<!--r265661258160--> · 13.3.1 Codex 에는 저장소마다 — 작업공간 층을 저장소 폴더로 내린다 ( · · DD-TM-06) | 2026-11-17 | 2 |
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-85 | 2026-11-17 | 2 |
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-85 | 2026-11-17 | 2 |
+| [060_helper.md](SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> · 여기 없는 것 — 두 Unit 에 걸치는 것 | 2026-11-19 | 0 |
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-44 | 2026-11-19 | 0 |
 
 ## 용어 요약표

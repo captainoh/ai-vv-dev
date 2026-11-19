@@ -1,6 +1,6 @@
 ---
 type: traceability
-updated: 2026-11-17
+updated: 2026-11-19
 status: reviewed
 tag: t180225282494
 ---
@@ -30,7 +30,7 @@ tag: t180225282494
 | SyRS | 212 | 212 | 0 |
 | SDD | 158 | 158 | 0 |
 | Impl | 19 | 11 | 8 |
-| Test | 44 | — | — |
+| Test | 45 | — | — |
 
 ## 2. 끊긴 자리
 

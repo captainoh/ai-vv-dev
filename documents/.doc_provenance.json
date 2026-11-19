@@ -162,8 +162,8 @@
     "skills/doc-adopt/SKILL.md": "b6e060e929ad1bb67e0357818ce45969bea02c3c71db9ef68c3ad2e8bda994d7",
     "skills/doc-language/SKILL.md": "345fdae33f996d4ddbcfd0619036eb8c993d2e0e519c60331113bd5263eb3aab",
     "skills/doc-split/": "c0f4679eca23b940e6f9241e993433726228094bae11bf119d5b1716d0288a8a",
-    "skills/doc-coordinate/SKILL.md": "8b19c1046210b18563c0b7fe5ccf023e11cd8f015f8961fabea9a7eb16163b56",
-    "skills/doc-coordinate/references/handover.md": "17de594f79d66596a5cf6762c229bf0758ff7baa259f028cff0eb21cc31838e8",
+    "skills/doc-coordinate/SKILL.md": "f8484ed15ad036eb6617a797aef8a843aed069603ecb27d24a650613c588b19a",
+    "skills/doc-coordinate/references/handover.md": "e2690a673edfcfd170e0df4d64bc41f1d431cc13ade50fb20fe97d1c8a958b41",
     "skills/doc-coordinate/references/worker_names.md": "91ec5f610f8706d97e5f19b972627e043d4199cb07e5c13d871cd503a818e381",
     "skills/doc-work/references/skeleton.md": "893de9173dbae2691648d5c54de52421ba9d0536cf84db1caad64085b3bce2a5",
     "skills/doc-work/references/tag_generators.md": "b8aad72c4878aeb51e86d6fa0ffb117169c45c8785db7f4217a2eff1d587d045",
@@ -328,7 +328,7 @@
     ".doccheck.json": "21e96b046b296f6edd4ef039de9e188ab38b99161a032fbe4c29d2153be3074a"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "87c623cfb2a547311b6bccee857be673dbceb5ab7bf12be88a1f842997fe713b",
+    "skills/": "3ef39c5540cf87d789bd772aceaa64ed22020c9962853fcc84ffaca08bd2a7b1",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "obsidian/chain-review/src/": "861472b38fa9cca8fbd1d5d843f5529dc182f8d357028a794d1433e9b409ad1e",
     "install/deploy_obsidian_plugin.ps1": "7fcf5d97e486e97a6125f872e3e57b4d817c5c9abc500e92c76ab76ec40b1707"

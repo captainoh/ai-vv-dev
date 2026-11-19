@@ -104,5 +104,44 @@ class TestSurfaceRowNamesTheWorktree(unittest.TestCase):
         self.assertNotIn("worktree", row)
 
 
+class TestAnswerRowNamesTheWorktree(unittest.TestCase):
+    """답변 기록(`hook H5`)도 저장소와 떼어 낸 작업 폴더를 밝힌다 (Q-494 · [DD-RM-72] · 2026-11-19).
+
+    🔴 표면 검토 기록(`TestSurfaceRowNamesTheWorktree`)과 같은 꼴이다 — `repo` 는 원래 작업 폴더 이름,
+       `worktree` 는 떼어 낸 폴더에서만.
+    """
+
+    setUp = TestWorktreeWorkspace.setUp
+    tearDown = TestWorktreeWorkspace.tearDown
+
+    def _row(self, root: Path) -> dict:
+        import io
+        import json
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest import mock
+        import check_answer as A
+        t = Path(self._td.name) / "t.jsonl"
+        t.write_text("\n".join(json.dumps(e, ensure_ascii=False) for e in [
+            {"type": "user", "message": {"content": "물음"}},
+            {"type": "assistant", "message": {"content": [{"type": "text", "text": "답이다."}]}},
+        ]) + "\n", encoding="utf-8")
+        log = Path(self._td.name) / "answer.jsonl"
+        argv = ["check_answer.py", "--transcript", str(t), "--root", str(root), "--log", str(log), "--quiet"]
+        with mock.patch.object(sys, "argv", argv), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            A.main()
+        return json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
+
+    def test_worktree_row_names_the_folder(self):
+        row = self._row(self.wt)
+        self.assertEqual(row.get("repo"), "spec")
+        self.assertEqual(row.get("worktree"), "spec-wt")
+
+    def test_original_folder_row_has_no_key(self):
+        """대조군 — 원래 작업 폴더에서 돈 회차에는 `worktree` 키가 없다."""
+        row = self._row(self.main)
+        self.assertEqual(row.get("repo"), "spec")
+        self.assertNotIn("worktree", row)
+
+
 if __name__ == "__main__":
     unittest.main()

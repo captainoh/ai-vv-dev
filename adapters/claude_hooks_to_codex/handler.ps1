@@ -51,6 +51,7 @@ function Convert-Command([string]$cmd, [string]$root) {
 $srcFile = Join-Path $Src 'hooks.json'
 if (-not (Test-Path $srcFile)) { throw "SoT 를 찾지 못했다: $srcFile" }
 if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $Src '..')).Path }
+Assert-HookRepoRootNoSpace $RepoRoot   # 🔴 쓰기 «전» — 공백 경로면 생성물을 쓰지 않고 멈춘다(SDD §18.5)
 
 # 🔴 POSIX 칸의 해석기는 «이 장치» 에서 고른다 — 실행기(sh)는 생성물에 남기지 않는다.
 #    Windows 칸은 cmd.exe 라 실행기를 못 돌리고, 이름은 python 그대로 둔다([DD-RM-85]<!--r679743071955-->).

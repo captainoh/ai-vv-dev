@@ -7,7 +7,8 @@
 🔴 감시가 아니라 «실행 안전 장치» 다 — 문서 체계 표지의 문(DD-RM-68) 밖에 선다.
 🔴 판정(`judge`)은 껍데기(`main`)와 떼어 둔다 — 걸기 전에 지난 세션의 명령에 돌려
    거짓 막힘을 잴 수 있어야 한다([체계 §5.5.4]<!--r179541641369--> «훅부터 걸지 않는다»).
-🔴 막지 않을 때는 아무것도 내지 않는다 · 판정 중 예외가 나면 막지 않는다.
+🔴 막지 않을 때는 아무것도 내지 않는다 · 판정 중 예외가 나면 막지 않는다 ·
+   막기로 정한 뒤 알리는 길에서 예외가 나면 막는다(Q-493).
 """
 from __future__ import annotations
 
@@ -298,6 +299,7 @@ def main() -> int:
 
     🔴 종전에는 판정 «뒤» 의 harness 부르기가 `try` 밖이라 거기서 난 예외가 traceback 과
        0 아닌 종료 코드로 끝났다 — 판정기의 결함이 셸을 막는다. 까닭은 stderr 한 줄로 남긴다.
+    🔴 «막는다» 로 정한 뒤의 예외는 여기까지 오지 않는다 — `_main` 이 받아 막는다 (Q-493 · 2026-11-19).
     """
     try:
         return _main()
@@ -323,10 +325,17 @@ def _main() -> int:
         return 0
     if not why:
         return 0
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import harness  # noqa: E402  막기의 꼴은 harness 마다 다르다([SDD_RM §18]<!--r522656490288-->)
     text = f"[H12] 막았다 — 표준 입력으로 python 에 코드를 넘기는 명령이다: {why}. 아무것도 돌지 않았다. {HINT}"
-    return harness.feedback(text, block=True, payload=payload)
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import harness  # noqa: E402  막기의 꼴은 harness 마다 다르다([SDD_RM §18]<!--r522656490288-->)
+        return harness.feedback(text, block=True, payload=payload)
+    except Exception as e:                         # noqa: BLE001
+        # 🔴 막기로 정한 «뒤» 의 예외는 막는다 (Q-493 · 사람 «다) 갈래별» · 2026-11-19) —
+        #    지나가면 이미 막기로 정한 명령이 표준 입력을 기다리며 셸을 멈춘다.
+        #    harness 없이 Claude 의 막는 꼴(stderr + `2`)로 낸다 — 이 hook 은 Claude 에만 걸려 있다.
+        print(f"{text} (훅이 실패했으나 막는다: {e})", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

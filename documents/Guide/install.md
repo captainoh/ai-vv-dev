@@ -176,6 +176,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간>
 | **pwsh 7 이상** | `bootstrap_profile.ps1` 이 `ConvertFrom-Json -AsHashtable`(6.0+)를 쓴다 |
 | **powershell-yaml** | `manifest.yaml`·`local.config.yaml` 파싱 — 없으면 즉시 멈춘다 |
 | **`python` 이나 `python3` 가 PATH 에(3.9 이상)** | hook 은 실행기(`hooks/run_python.sh`)를 거쳐 `python` 을 먼저, 없으면 `python3` 를 고른다 — macOS 기본의 `python3` 만 있어도 돈다. 하나도 못 찾으면 «python 을 찾지 못했다» 한 줄을 내고 작업은 막지 않는다. Codex · Antigravity 의 hook 은 배포할 때 이 장치에서 이름을 골라 박으므로 해석기를 바꾸면 다시 배포한다 |
+| **저장소 경로에 공백이 없다** | Codex · Antigravity 의 hook 선언은 저장소 절대경로를 인용 없이 박는다 — 공백이 있으면 인자가 갈리므로 변환이 생성물을 쓰지 않고 배포를 멈춘다. 공백 없는 경로로 옮긴 뒤 다시 배포한다 |
 
 > **Codex hook 의 명령 꼴도 갈린다** — 어댑터는 `command` 에 **POSIX 꼴**을, `commandWindows` 에만
 > `cmd.exe /c` 꼴을 넣는다. 종전에는 둘 다 `cmd.exe` 라 **mac·linux 에서 hook 이 조용히 전부 죽었다**.
@@ -335,6 +336,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-11-19 (3차)** — §2.1 «그 장치에 필요한 것» 표에 «저장소 경로에 공백이 없다» 행을 더했다 — hook 변환이 공백 경로에서 멈춘다(대기열 Q-502 · 감시 설계 [DD-RM-44]<!--r836101048345--> · Claude Opus 5.5).
 
 - **2026-11-19 (2차)** — 배포기 옵션 표의 `-Validate` 행에 «미등록 자산» 을 더했다(대기열 Q-481 · 설계 [DD-TM-01]<!--r504749541962--> · Claude Opus 5.5).
 

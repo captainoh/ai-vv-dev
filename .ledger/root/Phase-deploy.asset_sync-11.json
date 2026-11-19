@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-deploy.asset_sync-11",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261119-h",
+  "issued_at": "2026-11-19T18:00:23",
+  "by": "local_c73eac98-153a-40e5-80db-7012cc14184f",
+  "purpose": "Q-497 미등록 자산 검사가 숨김 파일을 세지 않음 (DD-TM-01)"
+}

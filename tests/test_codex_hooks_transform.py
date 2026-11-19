@@ -152,3 +152,21 @@ def test_하나도_못_찾으면_python_을_두고_멈추지_않는다(tmp_path)
 def test_옛_꼴_python_명령도_고른_이름으로_바뀐다(tmp_path):
     h = build_with(tmp_path, 'python "${CLAUDE_PLUGIN_ROOT}/hooks/x.py"', {"python3": True})
     assert h["command"] == "python3 /repo/hooks/x.py", h
+
+
+def test_저장소_경로에_공백이_있으면_쓰지_않고_멈춘다(tmp_path):
+    """공백 든 저장소 경로는 인자가 갈린 깨진 선언이 된다 — 쓰지 않고 멈추고, 있던 생성물은 덮지 않는다(대기열 Q-502 · SDD §18.5)."""
+    out = tmp_path / "out"
+    out.mkdir()
+    before = '{"sentinel": true}\n'
+    (out / "hooks.json").write_text(before, encoding="utf-8", newline="\n")
+    q = lambda p: "'" + str(p).replace("'", "''") + "'"
+    # 🔴 오류 줄을 UTF-8 로 받으려면 -Command 로 출력 인코딩을 먼저 맞춘다(-File 은 장치 코드 페이지로 낸다)
+    r = subprocess.run(
+        [PWSH, "-NoProfile", "-NonInteractive", "-Command",
+         f"[Console]::OutputEncoding = [Text.Encoding]::UTF8; & {q(HANDLER)} -Src {q(ROOT / 'hooks')} "
+         f"-Dest {q(out)} -RepoRoot {q(tmp_path / 'a b' / 'repo')}"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace")
+    assert r.returncode != 0, r.stdout + r.stderr
+    assert "공백" in r.stdout + r.stderr, r.stdout + r.stderr
+    assert (out / "hooks.json").read_text(encoding="utf-8") == before

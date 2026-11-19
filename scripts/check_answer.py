@@ -241,28 +241,52 @@ def _outside_doc_system(where: str) -> bool:
         return False
 
 
-def _log_dir(root: Path) -> Path:
+_ASK = object()   # `_log_dir` 의 «아직 안 물었다» 표지 — `None` 은 «물었는데 모른다» 다
+
+
+def _log_dir(root: Path, orig=_ASK) -> Path:
     """hook 으로 불렸을 때 기록을 쌓을 폴더 — 그 저장소 원래 작업 폴더의 부모다([DD-RM-72]<!--r405974970011--> · [SDD_RM §3.2]<!--r198367223677-->).
 
     🔴 세션 폴더의 부모가 아니다 — 저장소 하위 폴더로 연 세션도 표지 문은 위로 올라가며 통과하므로,
        세션 폴더의 부모를 쓰면 기록이 저장소 «안» 에 생긴다(2026-11-12 · `Q-400`).
-    🔴 자리는 표면 검토 hook 과 같은 공용 함수(`harness.log_home`)가 정한다 — 사본을 만들지 않는다.
+    🔴 자리는 표면 검토 hook 과 같은 공용 함수(`harness.original_folder` 의 부모 = `harness.log_home`)가 정한다 — 사본을 만들지 않는다.
        종전의 «표지 루트의 부모» 는 module 루트에서 저장소 안, 떼어 낸 작업 폴더에서 그 모음 폴더였다(`Q-402` · `Q-408`).
        어댑터가 없으면 종전대로 «그 폴더의 부모» 다(`_outside_doc_system` 과 같은 물러섬).
+    🔴 `orig` 를 주면 git 을 다시 부르지 않는다 — 기록 행의 칸(`_folder_keys`)과 같은 답을 쓴다(Q-494).
     """
+    if orig is _ASK:
+        orig = _original_folder(root)
+    return orig.parent if orig is not None else root.parent
+
+
+def _original_folder(root: Path) -> Path | None:
+    """`root` 가 든 저장소의 원래 작업 폴더 — 공용 함수의 답이다([DD-RM-72]<!--r405974970011-->). 어댑터가 없으면 `None`."""
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
         import harness as _h
-        home = _h.log_home(root)
-        if home is not None:
-            return home
+        return _h.original_folder(root)
     except Exception:
+        return None
+
+
+def _folder_keys(root: Path, orig: Path | None) -> dict:
+    """기록 행이 밝히는 저장소 · 떼어 낸 작업 폴더 (Q-494 · [DD-RM-72]<!--r405974970011--> · 2026-11-19).
+
+    🔴 표면 검토 기록(`check_surface.repo_name` · `worktree_name`)과 같은 꼴이다 —
+       `repo` 는 원래 작업 폴더 이름, `worktree` 는 떼어 낸 폴더에서 돈 회차에만 둔다.
+       어댑터를 못 읽으면 `repo` 는 루트 이름이고 `worktree` 는 두지 않는다.
+    """
+    keys = {"repo": orig.name if orig is not None else root.name}
+    try:
+        if orig is not None and orig.resolve() != root.resolve():
+            keys["worktree"] = root.name
+    except OSError:
         pass
-    return root.parent
+    return keys
 
 
 def write_log(path: str, m: dict, feedback: list[str], notice: list[str],
-              harness: str = "") -> None:
+              harness: str = "", folder: dict | None = None) -> None:
     """측정값 한 줄을 JSONL 로 덧붙인다 — «사람이 나중에 재는» 자리다 ([SDD_RM §3.2]<!--r198367223677-->).
 
     🔴 통과한 턴도 남긴다. 발화율은 분모가 있어야 나오므로 걸린 것만 적으면 못 잰다.
@@ -277,6 +301,8 @@ def write_log(path: str, m: dict, feedback: list[str], notice: list[str],
         # 🔴 자리를 harness 마다 나누지 «않는다» — 조회할 곳이 둘이 되면
         #    사람이 「어디를 보나」를 매번 묻는다. 가르는 것은 «필드» 다 ([SDD_RM §18.6]<!--r291712787125-->).
         "harness": harness or "unknown",
+        # 🔴 어느 저장소 · 어느 떼어 낸 작업 폴더의 턴인가 (Q-494 · [DD-RM-72]<!--r405974970011-->) — `_folder_keys`
+        **(folder or {}),
         "lines": m["lines"],
         "bold_per10": round(m["bold_per10"], 2),
         "overflow_pct": round(m["overflow_pct"], 1),
@@ -380,15 +406,19 @@ def _run() -> tuple[int, dict]:
     m = measure(text, root)
     feedback, notice = judge(m, th)
 
+    if args.log or payload:
+        # 🔴 원래 작업 폴더는 한 번만 묻는다 — 기록 자리와 행의 칸이 같은 답을 쓴다(git 부르기가 늘지 않는다 · Q-494).
+        orig = _original_folder(root)
+        folder = _folder_keys(root, orig)
     if args.log:
         # 🔴 통과·미통과를 가리지 않고 남긴다. harness 는 «필드» 로 가른다([SDD_RM §18.6]<!--r291712787125-->)
         #    손으로 준 `--log` 는 그 경로가 이긴다 — 사람이 고른 자리다([SDD_RM §3.2]<!--r198367223677-->).
-        write_log(args.log, m, feedback, notice, harness=_harness(payload))
+        write_log(args.log, m, feedback, notice, harness=_harness(payload), folder=folder)
     elif payload:
         # 🔴 hook 은 경로를 넘기지 않는다 — 검사기가 «그 저장소 원래 작업 폴더의 부모» 로 정한다([DD-RM-72]<!--r405974970011--> · [SDD_RM §3.2]<!--r198367223677-->).
         #    harness 변수에 기대지 않아 harness 마다 같은 규칙 하나다.
-        write_log(str(_log_dir(root) / ".answer_metrics.jsonl"), m, feedback, notice,
-                  harness=_harness(payload))
+        write_log(str(_log_dir(root, orig) / ".answer_metrics.jsonl"), m, feedback, notice,
+                  harness=_harness(payload), folder=folder)
 
     if not feedback and not notice:
         if not args.quiet:

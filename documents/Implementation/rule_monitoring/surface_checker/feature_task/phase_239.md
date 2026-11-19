@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-19
 status: closed
+tag: t155337496497
 ---
 
 ## Phase 239 ✅ — 재진입 회차에서 검사기를 «부르지도» 못한 갈래도 기록만 남긴다 (2026-11-19)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [238](phase_238.md)<!--r303968054092--> · 경위: [`sdd_trim_020_front` 계획서](../../../../Works/sdd_trim_020_front/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [238](phase_238.md)<!--r303968054092--> · 경위: [`sdd_trim_020_front` 계획서](../../../../Works/sdd_trim_020_front/work_plan.md)<!--r242962469966--> |
 | **대기열** | `Q-472` 의 일부(분석 `B72`) |
 | **이행** | 감시 설계 [DD-RM-51]<!--r518019415053--> 표 5행 — «같은 Stop 흐름에 다시 들어오면 지적만 말한다 · 건너뜀 · 실패는 말하지 않고 기록만 남긴다» 를 검사기를 부르지 못한 두 갈래에서도 지킨다. 설계는 고치지 않았다 |
 | **변경 대상** | `hooks/surface_check_notice.py` · `tests/test_surface_reviewer_guard.py` |
@@ -18,7 +19,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/sdd_trim_020_front/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/sdd_trim_020_front/work_task.md)<!--r839129231101--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

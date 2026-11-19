@@ -543,6 +543,7 @@ tag: t489237488650
 | `sdd_redundancy_unit_000_010` | [설계 코드 되풀이 손질 · unit `000` · `010`](sdd_redundancy_unit_000_010/walkthrough.md)<!--r591161136647--> | 2026-11-19 |
 | `sdd_rule_monitoring_split` | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672--> | 2026-08-07 |
 | `sdd_spec_questions_w11` | [설계 규격 물음 넷(묶음 `W11`)](sdd_spec_questions_w11/walkthrough.md)<!--r277770916302--> | 2026-11-13 |
+| `sdd_trim_020_front` | [감시 설계 앞쪽(진입 · 갈래 · 개요 · hook)의 어긋남 · 꼴 · 코드 되풀이 걷기](sdd_trim_020_front/walkthrough.md)<!--r116754204487--> | 2026-11-19 |
 | `sdd_unit_placement` | [`SDD` 층 기준을 «`Unit`» 으로 옮겼다](sdd_unit_placement/walkthrough.md)<!--r889375625898--> | 2026-09-02 |
 | `section3_followup` | [§3 재번호의 파급 정리](section3_followup/walkthrough.md)<!--r367906119264--> | 2026-08-19 |
 | `section3_renumber` | [체계 §4 절 번호를 V-model 순서로](section3_renumber/walkthrough.md)<!--r385479704874--> | 2026-08-19 |

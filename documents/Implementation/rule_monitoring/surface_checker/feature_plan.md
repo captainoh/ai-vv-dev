@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-16
+updated: 2026-11-19
 status: draft
 tag: t914266666500
 implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51, DD-RM-72]
@@ -49,6 +49,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-19 (`Q-472` 의 일부)** — [Phase 239](feature_task/phase_239.md)<!--r155337496497--> 을 열고 닫았다 — `hook H10` 이 재진입 회차에서 검사기를 «부르지도» 못한 두 갈래(`OSError` · 시간 초과)도 말하지 않고 기록만 남긴다 · 설계 [DD-RM-51]<!--r518019415053--> 표 5행에 코드를 맞췄다. 새 설계 항목은 없다 — `implements` 는 그대로다. 경위: 묶음 `sdd_trim_020_front`(완료 769차).
 
 - **2026-11-17 (`Q-456`)** — [Phase 238](feature_task/phase_238.md)<!--r303968054092--> 을 열고 닫았다 — 상태 잠금 · 바꿔치기 · 읽기가 Windows 의 `PermissionError`(지우는 중인 잠금 · 열린 상태 파일)를 기다리거나 다시 해 보고, 끝내 안 되면 예외 대신 까닭을 남긴다 · 들쭉날쭉하던 경합 시험의 원인이었다. 경위: 조율형 `surface_state_lock_q456`.
 

@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-19
-status: draft
+status: closed
+tag: t242962469966
 ---
 
 # 감시 설계 앞쪽(진입 · 갈래 · 개요 · hook)의 어긋남 · 꼴 · 코드 되풀이 걷기 — 계획
@@ -23,6 +24,7 @@ status: draft
 | **변경 대상** | `hooks/surface_check_notice.py`(`B72` — 재진입에서 검사기를 못 부른 두 갈래) |
 | **변경 대상** | `tests/test_surface_reviewer_guard.py`(`B72` 시험) |
 | **변경 대상** | `documents/Implementation/rule_monitoring/surface_checker/feature_task/phase_239.md`(장부 `reserve` · 2026-11-19) |
+| **변경 대상** | `documents/Implementation/rule_monitoring/surface_checker/feature_plan.md`(변경이력 한 줄 · `updated` — 변경 계약 `phase-to-feature-plan` · 조정자 «020앞 들이기 — 가)» · 2026-11-19) |
 | **변경 대상** | `documents/Implementation/rule_monitoring/surface_checker/feature_task.md`(Phase 색인 — `gen_work_task_index.py` 생성물 · 이 Feature 를 맡은 작업자는 이 묶음뿐) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md` · 완료 색인 · Tag 사전 · Works 색인 · `documents/metrics.md`(«미정» 목록 생성물) · `documents/.doc_provenance.json`(신선도 기준선 — 판정은 작업 단계에서 진척에 적고 찍기는 들이기 때) — 생성기 · 도구로만 다시 만든다 · 손으로 고치지 않는다 |
 | **상위** | 없다 — 설계를 «고치는» 꼴 고침이다(아래 «사슬 항목») |
@@ -30,7 +32,7 @@ status: draft
 | **제공 · 필요** | 제공 없음 · 필요: 규격 [SDD칸갈래]<!--r215725026362--> «머리 문장» 문단(체계 `v8.308`) · «꼴 고침의 범위» 표(체계 `v8.300`) |
 | **판 올림 예측** | 판 그대로(추정) — 7 절 |
 | **검사 무게** | `check_all` 13단계(회귀)가 돈다 — `B72` 로 hook 하나와 시험 하나를 고친다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r839129231101--> · 결과는 [walkthrough](walkthrough.md)<!--r116754204487--> |
 | **멈춤** | `020앞 계획`(조정자 AI 세션이 승인했다 · 2026-11-19) → «작업 단계 시작» 을 기다림 → `020앞 SDD 층 1` → `020앞 SDD 층 2` → 들이기 — 6 절 |
 | **결정** | 위임 — 사람 «(1) 작업자가 새로 등록한 예정 항목에 대해서 너에게 결정 권한 위임을 하겠음. 예정항목에 대해서 작업을 진행해줘.» · 조정자 AI 세션이 승인한 자리는 진척의 «최종 평가 목록» 에 오른다 |
 
@@ -212,7 +214,16 @@ status: draft
 
 설계 파일의 줄과 변경이력 한 항목 · 작업 문서라 커밋을 되돌리면 원복된다. `B72` 코드 고침은 커밋이 따로 있어 그것만 되돌릴 수 있다.
 
+## 11. 결과
+
+- **답** — 9 절 물음 일곱을 조정자 AI 세션이 «020앞 계획 — 물음 1 은 설계 고침 · 나머지 권고대로» 로 정했다. 설계 층은 «020앞 SDD 층 1 — 승인 · F07 은 걷지 않음 · 공유 파일은 들이기 때» · «020앞 SDD 층 2 — 승인».
+- **계획대로 된 것** — K4 아홉 처리(`B72` 만 코드 고침 · [Phase 239](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_239.md)<!--r155337496497-->) · F 고침 · K5 걷을 몫을 «확인할 자리» 로 · K3 걷기와 접기 · 커밋 둘 단위 · 멈춤 둘 · 판 그대로.
+- **계획과 달라진 것** — `B07` 이 설계 고침이 됐다 · `F07` 은 걷지 않았다 · «변경 대상» 의 진입점 `020_SDD_rule_monitoring.md` 는 고칠 행이 없어 손대지 않았다 · Phase 색인을 생성기로 다시 지어 «변경 대상» 에 더했다. 까닭은 [결과 보고](walkthrough.md)<!--r116754204487--> 1 절이 갖는다.
+- **완료** — 769차(대기열 네 칸은 닫지 않았다 — «일부»).
+
 ## 변경이력
+
+- **2026-11-19 (4차)** — 11 절 «결과» — 닫음(Claude Opus 5.5).
 
 - **2026-11-19 (3차)** — 3.3 절 — K3 거름 기준(조정자 알림 · 네 unit 공통)(Claude Opus 5.5).
 

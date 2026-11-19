@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-19
-status: draft
+status: closed
 tag: t817484331802
 ---
 
@@ -10,9 +10,10 @@ tag: t817484331802
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-472]<!--r293657726300--> 의 일부 · [Q-477]<!--r891207314702--> 의 일부 · [Q-473]<!--r466613743511--> 의 일부 · [Q-474]<!--r208693194532--> 의 일부 — unit `030` 몫(몫 D) |
+| **대기열** | [Q-472](../../Project_Task/completed_751_780/entry_2026-11-19_sdd_redundancy_030.md)<!--r293657726300--> · [Q-477]<!--r891207314702--> · [Q-473]<!--r466613743511--> · [Q-474]<!--r208693194532--> — 닫음 — 마지막 unit(`030`) · 네 항목은 unit 다섯 몫으로 나눠 했다(완료 768 · 769 · 770 · 771 · 772차) |
 | **변경 대상** | `documents/SDD/030_SDD_skills.md`(본문과 그 안의 «변경이력» 절) |
 | **변경 대상** | `documents/Works/sdd_redundancy_030/work_plan.md` · `documents/Works/sdd_redundancy_030/work_task.md` · `documents/Works/sdd_redundancy_030/walkthrough.md` |
+| **변경 대상** | `documents/Works/sdd_redundancy_020_back/work_plan.md` · `documents/Works/sdd_trim_020_front/work_plan.md` · `documents/Works/validate_exit_code_q479/work_plan.md` · `documents/Works/validate_exit_code_q479/walkthrough.md` · `documents/SDD/010_SDD_deploy/CHANGELOG.md`(들이기 단계 — 네 칸의 닻이 완료 772차로 옮겨 가 생성기가 그 번호를 가리키던 참조에 새 경로를 붙였다 · 손으로 고치지 않았다) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md` · `documents/Project_Task/completed_751_780.md` · `documents/Project_Task/completed_751_780/`(완료 항목 — 차수는 들일 때) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` |
 | **제공 · 필요** | 제공 없음 · 필요 — 규격 [SDD칸갈래]<!--r215725026362--> 의 «머리 문장» 문단(체계 `v8.308`) · 박제 지도 자리 `documents/Analysis/code_map/` |
 | **사슬 항목** | 설계 `DD-SK-01` ~ `DD-SK-13` 가운데 손대는 항목(5 절 표) — 새 설계 항목 없음 |
@@ -20,7 +21,7 @@ tag: t817484331802
 | **검사 무게** | 가벼움 — 문서만 · 회귀는 돌지 않는다 |
 | **재료** | [SDD 코드 되풀이 분석](../../Analysis/sdd_code_redundancy_2026-11-19.md)<!--r889006107334--> 5.4 절 · [부록](../../Analysis/sdd_code_redundancy_2026-11-19_appendix.md)<!--r731297035815--> 4 절 «몫 D» |
 | **진척** | [work_task.md](work_task.md)<!--r229116457256--> · 결과는 [walkthrough](walkthrough.md)<!--r152130818791--> |
-| **멈춤** | `030 묶음 계획`(이 문서) · `030 SDD 층 1`(Q-472 · Q-477 을 쓴 뒤) · `030 SDD 층 2`(Q-473 · Q-474 를 쓴 뒤) · 들이기 |
+| **멈춤** | `030 묶음 계획` · `030 SDD 층 1` · `030 SDD 층 2` — 셋 다 조정자 AI 세션이 승인했다(2026-11-19) |
 | **결정** | 위임 — 사람 «새로 등록된 예정항목들에 대해서 조정자에게 결정권한을 위임 했음. …» · «unit별 병렬 — 작업자 넷 띄움» · «상한 5로»(2026-11-19) · 조정자 AI 세션이 승인한 자리는 진척의 «최종 평가 목록» 에 오른다 |
 
 **최종 업데이트:** 2026-11-19 · **작성자:** Claude (Opus 5.5)
@@ -127,7 +128,15 @@ tag: t817484331802
 
 설계 한 파일의 줄과 그 안의 변경이력이라 커밋을 되돌리면 원복된다 — 항목마다 커밋이 갈려 하나만 되돌릴 수도 있다.
 
+## 10. 결과
+
+- **답** — 8 절 물음 다섯을 조정자 AI 세션이 «030 묶음 계획 — 권고대로» 로 정했다(다섯 다 가). 층은 «030 SDD 층 1 — 승인» · «030 SDD 층 2 — 승인 · 5.4.1 의 (a) 근거만 맞대고 적음».
+- **계획대로 된 것** — 네 항목을 차례대로 · 항목마다 커밋(`5e04c113` · `91985618` · `8e2af44a` · `b5b16df8`) · 43 행은 걷지 않음 · 박제 지도 없음 · 판 그대로 · 마지막 unit 이라 네 칸을 닫음(완료 772차).
+- **계획과 달라진 것** — 설계 5.4.1 절의 남긴 칸은 «설계가 먼저 + 사람 승인» 이 아니라 «인터페이스» 로 남겼다(승인 원문을 찾지 못했다). 까닭은 [결과 보고](walkthrough.md)<!--r152130818791--> 1 절이 갖는다.
+
 ## 변경이력
+
+- **2026-11-19 (2차)** — 10 절 «결과» · 대기열 행 «닫음 — 마지막 unit» — 닫음(Claude Opus 5.5).
 
 - **2026-11-19** — 최초 작성 — 멈춤 `030 묶음 계획`(Claude Opus 5.5).
 

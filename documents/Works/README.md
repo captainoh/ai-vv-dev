@@ -541,6 +541,7 @@ tag: t489237488650
 | `sdd_pilot_feedback_round4` | [시범 되먹임 4차를 규격에 들인다](sdd_pilot_feedback_round4/walkthrough.md)<!--r636715843072--> | 2026-11-07 |
 | `sdd_readability_cells` | [SDD 규격에 «해당할 때만 쓰는 칸» 셋을 더한다](sdd_readability_cells/walkthrough.md)<!--r503404852705--> | 2026-10-14 |
 | `sdd_redundancy_020_back` | [감시 설계 `020` 뒤쪽의 어긋남 · F 표지 · 규칙 줄 이름 · 되풀이 표 열](sdd_redundancy_020_back/walkthrough.md)<!--r792664801536--> | 2026-11-19 |
+| `sdd_redundancy_030` | [스킬 설계(unit `030`)의 어긋남 · 꼴 · 규칙 줄 이름 · 코드 되풀이 표를 고친다](sdd_redundancy_030/walkthrough.md)<!--r152130818791--> | 2026-11-19 |
 | `sdd_redundancy_040_050` | [문서 체계 · Tag 도구 설계의 코드 되풀이 · 어긋남 · 꼴을 맞춘다(unit `040` · `050`)](sdd_redundancy_040_050/walkthrough.md)<!--r819178896403--> | 2026-11-19 |
 | `sdd_redundancy_unit_000_010` | [설계 코드 되풀이 손질 · unit `000` · `010`](sdd_redundancy_unit_000_010/walkthrough.md)<!--r591161136647--> | 2026-11-19 |
 | `sdd_rule_monitoring_split` | [감시 층 SDD 정리·분할](sdd_rule_monitoring_split/walkthrough.md)<!--r996738934672--> | 2026-08-07 |

@@ -1,0 +1,9 @@
+{
+  "alias": "SR-221",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261119-i",
+  "issued_at": "2026-11-19T17:53:03",
+  "by": "local_c73eac98-153a-40e5-80db-7012cc14184f",
+  "purpose": "Q-496 병렬로 연 가지가 들이는 새 시험 항목 번호도 장부에 그 가지 몫으로 적힌 것뿐이다 (SyRS 014_anchor_scope.md SR-209 뒤)"
+}

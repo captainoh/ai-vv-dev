@@ -63,10 +63,10 @@ mode_stop(g, payload, all_paths, transcript)
   │        └─ missing_upfront_doc(all_paths) 면 한 줄 더  ← «세션 전체» 범위
   │
   ├─ [H7]  unfollowed_placement(transcript)     ← «세션 전체» 범위
-  │        ├─ 「이 폴더의 첫 문서다」가 «줄 머리» 인 덩어리를 찾고
+  │        ├─ 표지 [H2:new_dir] 가 «줄 머리» 인 덩어리를 찾고(옛 한국어 문구도 받는다)
   │        ├─ 그 덩어리 «안»의 경로를 pending 에
   │        ├─ doc-place 호출은 «횟수» 만 센다   (비우지 않는다 · 2026-08-14)
-  │        ├─ 우리 자신의 H7 출력을 만나면 pending 을 비운다(재발화 방지)
+  │        ├─ 우리 자신의 H7 출력(표지 [H7:unfollowed_placement])을 만나면 pending 을 비운다
   │        └─ 남은 pending 에서 호출 횟수만큼 덜어 낸다
   │
   ├─ [H8]  by_repo(all_paths) 로 저장소별로 묶고, 그 루트 기준 상대경로가
@@ -220,9 +220,9 @@ _sibling_numbers           형제 루트에서 풀리나   D37·R3 ← 같은 �
 
 ```text
 new_doc_notice(rel, target)
-  ├─ 공통 3줄            "새 문서다 · 배치와 양식을 확인하라" + doc-place 지목
+  ├─ 공통 3줄            표지 [H2:new_doc] + «새 문서다 · 배치와 양식» 문장(사전) + doc-place 지목
   ├─ is_new_dir(target) ?
-  │     참  → "🔴 이 폴더의 첫 문서다 …"      ← 이 문자열을 H7 이 뒤에 읽는다
+  │     참  → "🔴 [H2:new_dir] …"          ← 이 «표지» 를 H7 이 뒤에 읽는다
   │     거짓 → "(제자리면 그대로 두면 된다)"
   └─ 아래에 run_one 결과를 이어 붙인다
 ```

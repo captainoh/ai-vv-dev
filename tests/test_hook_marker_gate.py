@@ -23,6 +23,9 @@ from pathlib import Path
 
 from helpers import REPO, edit_turn, user_turn, write_transcript
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
+
 HAS_GIT = shutil.which("git") is not None
 
 SDD_BODY = "# 설계\n\n새 줄 하나.\n"            # frontmatter 가 없다 — 체계 안이면 `H2` 가 `F1` 로 운다
@@ -126,7 +129,7 @@ class TestInsideStillSpeaks(unittest.TestCase):
         self.assertIn("[H3]", self._speaks("H3"))
 
     def test_h10_speaks_without_a_reviewer(self):
-        self.assertIn("[표면]", self._speaks("H10"))
+        self.assertTrue(MA.has_parts(self._speaks("H10"), "H10.no_reviewer"))
 
 
 @unittest.skipUnless(HAS_GIT, "git 이 없다")

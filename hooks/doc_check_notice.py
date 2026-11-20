@@ -45,11 +45,27 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 sys.path.insert(0, str(HERE))          # session_close_notice 를 재사용한다(SR-40)
 
+# 알림 문장은 표시 언어 사전에서 이름으로 꺼낸다([DD-RM-89]<!--r100471352443-->) — 그 루트의 차례는 main 이 bind 한다.
+# 🔴 사전을 못 읽어도 hook 은 멈추지 않는다 — 이름 자체를 낸다.
+try:
+    import display_language as DL  # noqa: E402
+except Exception:                                             # 사전이 없는 자리에서도 편집을 붙잡지 않는다
+    DL = None
+
+
+def _m(name: str, /, **values: object) -> str:
+    """알림 문장 — 못 꺼내면 이름 자체."""
+    try:
+        return DL.t(name, **values) if DL is not None else name
+    except Exception:
+        return name
+
+
 try:
     from check_docs import (LANG_EXTS, Thresholds, load, run_one, split_held,  # noqa: E402
                             source_file_keys, source_file_refs, src_dirs, testing_dirs)
 except Exception as e:                                        # 검사기를 못 찾으면 관여하지 않는다
-    print(f"[doc_check] 검사기를 불러오지 못했으나 넘어간다: {e}", file=sys.stderr)
+    print(_m("H2.engine_load_failed", error=e), file=sys.stderr)
     sys.exit(0)
 
 WATCHED_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
@@ -170,17 +186,17 @@ def source_notice(payload: dict, target: Path) -> int:
             found += source_file_keys(root, target, only=fresh)
         hits = new_line_refs(found, lines, old, SOURCE_REF_CODES)
     except Exception as e:                         # 🔴 어떤 이유로도 편집을 붙잡지 않는다
-        print(f"[doc_check] 소스 절 참조 판정이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        print(_m("H2.source_refs_failed", error=e), file=sys.stderr)
         return 0
     if not hits:
         return harness.silent(payload=payload)
     rel = target.relative_to(root).as_posix()
-    out = [f"[doc_check] {rel} — 방금 고친 소스의 절 참조에 손볼 것 {len(hits)}건"]
+    out = [_m("H2.source_refs_head", rel=rel, count=len(hits))]
     for f in hits:
         out.append(f"  [{f.code}] {rel}:{f.line} — {f.message}")
         if f.note:
             out.append(f"           {f.note}")
-    out.append("  (새로 쓴 줄만 낸다 — 옛 줄은 대량 이행이 맡는다 · 모아 보려면 doc-verify)")
+    out.append(_m("H2.source_refs_tail"))
     h = harness.which(payload)
     text = SEP.join(out)
     if h == harness.ANTIGRAVITY:
@@ -321,7 +337,9 @@ def is_closing(target: Path) -> bool:
     return bool(CLOSED_STATUS.search(fm))
 
 
-CLOSING_HEAD = "[마감] {rel} —"
+# 🔴 «이미 냈나» 는 표지로 찾는다 — 사람이 읽는 머리 문장은 사전에서 온다(설계 «남의 문자열 셋에 묶여 있다»).
+CLOSING_HEAD = harness.MARK_CLOSING + " {rel} —"
+CLOSING_HEAD_OLD = "[마감] {rel} —"                 # 표지를 달기 전의 대본(2026-11-20 전) — 그 세션이 다시 울지 않게
 
 
 def closing_said(payload: dict, rel: str) -> bool:
@@ -339,7 +357,8 @@ def closing_said(payload: dict, rel: str) -> bool:
         from session_close_notice import _said_before     # H7 의 재발화 방지와 같은 수법 — 우리가 쓴 줄은 안 센다
     except Exception:
         return False
-    return _said_before(Path(tp), CLOSING_HEAD.format(rel=rel))
+    return (_said_before(Path(tp), CLOSING_HEAD.format(rel=rel))
+            or _said_before(Path(tp), CLOSING_HEAD_OLD.format(rel=rel)))
 
 
 def closing_notice(rel: str) -> list[str]:
@@ -348,13 +367,13 @@ def closing_notice(rel: str) -> list[str]:
     🔴 **규칙 전문을 베끼지 않는다** — 넷은 «항목 이름» 이고 근거는 링크가 갖는다.
     🔴 **지적이 아니라 환기다** — 밟았으면 그대로 두면 된다(SR-28).
     """
-    return [CLOSING_HEAD.format(rel=rel) + " `doc-work` §2 를 밟았나.",
-            "  기계가 못 보는 넷이다 (<ai_agent_skills>/documents/Analysis/doc_work_uncheckable_rules.md)",
-            "  · §2 예정에서 끝난 항목은 «줄을 지운다»",
-            "  · §1 상태 칸은 «현재 현황» 만 — 끝난 것을 쌓지 않는다",
-            "  · 지운 번호를 재사용하지 않는다",
-            "  · 지우기 전 그 내용이 다른 곳에 있는지 확인한다",
-            "  (밟았으면 그대로 두면 된다 — «지적» 이 아니라 «환기» 다)"]
+    return [CLOSING_HEAD.format(rel=rel) + " " + _m("H2.closing"),
+            _m("H2.closing_four"),
+            _m("H2.closing_drop_done"),
+            _m("H2.closing_status_now"),
+            _m("H2.closing_no_reuse"),
+            _m("H2.closing_check_elsewhere"),
+            _m("H2.closing_exempt")]
 
 
 EDITION_RULES = ("spec-changed-edition-judgment", "code-changed-edition")
@@ -394,12 +413,12 @@ def edition_notice(root: Path) -> list[str]:
     if not hit:
         return []
     ids = " · ".join(r["id"] for r in hit)
-    return [f"[판올림] 규격이나 검사 코드를 고친 채 작업을 닫는다 — 판을 올릴지 «판정» 했나 ({ids})",
-            f"  · 밟는 절차는 `{EDITION_SKILL}` 이 갖는다 — «내는 쪽»(§A) 의 여덟 걸음과 함정 다섯.",
-            "  판정 기준은 체계 §13.2 의 네 갈래다 — «따르는 저장소에서 무엇이 달라지나».",
-            "  올린다면 §13.4 의 셋을 함께 — 변경로그 · 본문 판 표기 · 이행표 줄(마지막).",
-            "  «안 올린다» 도 판단이다(§13.5) — 작업 문서에 한 줄 남기면 이 물음이 닫힌다.",
-            "  · 근거와 목록은 `check_all` 1단계가 갖는다."]
+    return [_m("H2.edition_head", ids=ids),
+            _m("H2.edition_skill", skill=EDITION_SKILL),
+            _m("H2.edition_criteria"),
+            _m("H2.edition_if_bump"),
+            _m("H2.edition_not_bump"),
+            _m("H2.edition_basis")]
 
 
 def new_doc_notice(rel: str, target: Path) -> list[str]:
@@ -422,16 +441,17 @@ def new_doc_notice(rel: str, target: Path) -> list[str]:
     #    같은 출력에 되먹이고, 삼킨 경고는 아래 «모아 보려면 doc-verify» 가 이미 가리킨다.
     #    🔴 40회 발화하고 아무도 안 쓰는 줄은 소음이며, 그 옆의 doc-place 까지 함께 묻는다.
     #    「양식을 확인하라」는 남긴다 — 그것은 SR-40 의 정의이고, 검사 결과가 그 자리를 맡는다.
-    out = [f"[doc_check] {rel} — 새 문서다. **배치와 양식을 확인하라.**",
-           "  · 어디에 둘까 — `doc-place`  «내용» 이 위치를 정한다(폴더 이름이 아니라)",
-           "  · 양식은 아래 검사 결과가 말한다 — 없으면 규격은 통과한 것이다"]
+    # 🔴 머리는 표지다 — `H7` 이 대본에서 다시 찾는다(설계 «남의 문자열 셋에 묶여 있다»). 문장은 사전에서.
+    out = [f"{harness.MARK_NEW_DOC} {rel} — " + _m("H2.new_doc"),
+           _m("H2.new_doc_where"),
+           _m("H2.new_doc_form")]
     first_in_dir = is_new_dir(target)
     if first_in_dir:
-        out.append("  🔴 이 폴더의 첫 문서다 — `doc-place` 로 검토 목록을 밟아야 한다(체계 §2.1).")
-        out.append("     새 폴더든 하위 폴더만 있던 자리든, 그 자리에 둬도 되는지가 그 목록에 있다")
-        out.append("  (skill 로 확인한 «뒤» 제자리면 그대로 두면 된다 — 판정은 여전히 사람이 한다)")
+        out.append(f"  🔴 {harness.MARK_NEW_DIR} " + _m("H2.new_dir"))
+        out.append(_m("H2.new_dir_detail"))
+        out.append(_m("H2.new_dir_exempt"))
     else:
-        out.append("  (제자리라고 판단되면 그대로 두면 된다 — 이것은 «지적» 이 아니라 «환기» 다)")
+        out.append(_m("H2.new_doc_exempt"))
     return out
 
 
@@ -448,6 +468,11 @@ def main() -> int:
     if not paths:
         return harness.silent(payload=payload)
     fp = paths[0]                                  # 🔴 여럿이면 첫 것만 — 아래가 «한 파일» 검사다
+    try:                                           # 표시 언어 — 그 project 루트의 차례([DD-RM-88]<!--r640568254027-->)
+        if DL is not None:
+            DL.bind(Path(harness.project_root(payload) or os.getcwd()))
+    except Exception:
+        pass
 
     target = Path(fp)
     if not target.is_absolute():
@@ -477,7 +502,7 @@ def main() -> int:
         # 🔴 안 밟은 판의 규칙을 편집마다 조르지 않는다([SDD_RM §5.9]<!--r731524318750-->). 표지는 `check_all` · `check_docs` 가 낸다.
         findings = split_held(root, findings)[0]
     except Exception as e:
-        print(f"[doc_check] 검사가 실패했으나 넘어간다: {e}", file=sys.stderr)
+        print(_m("H2.check_failed", error=e), file=sys.stderr)
         findings = []                              # 🔴 환기는 검사와 «따로» 선다(SR-40)
 
     wanted = FEEDBACK_PREFIX + (NEW_DOC_EXTRA if is_new else ())
@@ -487,7 +512,7 @@ def main() -> int:
             hits += new_line_refs(findings, load(target, root).lines,
                                   committed_lines(root, target, tracked))
         except Exception as e:                     # 🔴 이 갈래가 실패해도 나머지 되먹임은 선다
-            print(f"[doc_check] 새로 쓴 줄 판정이 실패했으나 넘어간다: {e}", file=sys.stderr)
+            print(_m("H2.new_lines_failed", error=e), file=sys.stderr)
     rel = target.relative_to(root).as_posix()
     closing = is_closing(target) and not closing_said(payload, rel)    # 예정 38 — 파일당 1회
     if not hits and not is_new and not closing:
@@ -505,14 +530,13 @@ def main() -> int:
         for line in edition_notice(root):          # SR-110 — 판을 올릴지 정했나
             say(line)
     if hits:
-        say(f"[doc_check] {rel} — 방금 고친 문서에 손볼 것 {len(hits)}건")
+        say(_m("H2.fix_head", rel=rel, count=len(hits)))
         for f in hits:
             loc = f":{f.line}" if f.line else ""
             say(f"  [{f.code}] {rel}{loc} — {f.message}")
             if f.note:
                 say(f"           {f.note}")
-        rest = "밀도·폭·지칭어" if is_new else "밀도·폭·지칭어·표기"
-        say(f"  ({rest} 경고는 여기서 내지 않는다 — 모아 보려면 doc-verify)")
+        say(_m("H2.not_here_new" if is_new else "H2.not_here"))
 
     h = harness.which(payload)
     text = SEP.join(lines)
@@ -526,5 +550,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as e:                          # 🔴 어떤 이유로도 작업을 멈추지 않는다
-        print(f"[doc_check] 훅이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        print(_m("H2.hook_failed", error=e), file=sys.stderr)
         sys.exit(0)

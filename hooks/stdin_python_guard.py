@@ -30,8 +30,33 @@ PY_PASS_LONG = frozenset({"--version", "--help", "--help-all", "--help-env", "--
 HEREDOC = re.compile(r"<<(-?)\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\2")
 PS_HERE_OPEN = re.compile(r"@(['\"])\s*$")
 
-HINT = ("여러 줄 코드는 `.py` 파일로 쓰고(스크래치 폴더 등) `python <그 파일>` 로 부른다 — "
-        "한 줄이면 `python -c \"…\"` 를 쓴다.")
+# 알림 문장은 표시 언어 사전에서 이름으로 꺼낸다([DD-RM-89]<!--r100471352443-->) — 막는 까닭 · 막았다는 알림 · 실패 한 줄.
+# 🔴 사전은 «말할 때만» 읽는다 — 이 hook 은 셸 명령마다 돈다. 지나가는 명령은 사전도 설정도 읽지 않는다.
+_payload: dict = {}            # `_main` 이 받은 payload — 표시 언어를 고를 project 루트를 준다
+_bound = False
+
+
+def _m(name: str, /, **values: object) -> str:
+    """알림 문장 — 처음 부를 때 그 project 루트로 표시 언어를 고른다. 못 꺼내면 이름 자체."""
+    global _bound
+    try:
+        here = Path(__file__).resolve().parent
+        if str(here.parent / "scripts") not in sys.path:
+            sys.path.insert(0, str(here.parent / "scripts"))
+        import display_language as DL  # noqa: PLC0415 — 말할 때만 읽는다
+        if not _bound:
+            _bound = True
+            root = ""
+            try:
+                sys.path.insert(0, str(here))
+                import harness  # noqa: PLC0415
+                root = harness.project_root(_payload)
+            except Exception:                      # noqa: BLE001 — harness 를 못 읽어도 막는 말은 낸다
+                root = ""
+            DL.bind(Path(root) if root else Path.cwd())
+        return DL.t(name, **values)
+    except Exception:                              # noqa: BLE001 — 사전을 못 읽어도 hook 은 멈추지 않는다
+        return name
 
 
 # ── 1. heredoc · here-string 본문을 뺀다 ─────────────────────────────
@@ -250,7 +275,7 @@ def _script_slot(name: str, args: list[str]) -> str | None:
     while i < len(args):
         a = args[i]
         if a == "-":
-            return f"`{name} -` — 스크립트 자리가 표준 입력이다"
+            return _m("H12.why_stdin_dash", name=name)
         if a == "--":
             i += 1
             break
@@ -277,8 +302,8 @@ def _script_slot(name: str, args: list[str]) -> str | None:
             continue
         return None                                # 스크립트 파일
     if i < len(args):
-        return None if args[i] != "-" else f"`{name} -` — 스크립트 자리가 표준 입력이다"
-    return f"`{name}` — 스크립트 자리가 비어 표준 입력에서 코드를 읽는다"
+        return None if args[i] != "-" else _m("H12.why_stdin_dash", name=name)
+    return _m("H12.why_stdin_empty", name=name)
 
 
 def judge(cmd: str) -> str | None:
@@ -304,7 +329,7 @@ def main() -> int:
     try:
         return _main()
     except Exception as e:                         # noqa: BLE001
-        print(f"[H12] 훅이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        print(_m("H12.hook_failed", error=e), file=sys.stderr)
         try:
             sys.path.insert(0, str(Path(__file__).resolve().parent))
             import harness  # noqa: E402
@@ -315,8 +340,10 @@ def main() -> int:
 
 
 def _main() -> int:
+    global _payload
     try:
         payload = json.loads(sys.stdin.read() or "{}")
+        _payload = payload if isinstance(payload, dict) else {}
         if payload.get("tool_name") not in SHELL_TOOLS:
             return 0
         cmd = (payload.get("tool_input") or {}).get("command") or ""
@@ -325,7 +352,7 @@ def _main() -> int:
         return 0
     if not why:
         return 0
-    text = f"[H12] 막았다 — 표준 입력으로 python 에 코드를 넘기는 명령이다: {why}. 아무것도 돌지 않았다. {HINT}"
+    text = _m("H12.blocked", why=why)
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import harness  # noqa: E402  막기의 꼴은 harness 마다 다르다([SDD_RM §18]<!--r522656490288-->)
@@ -334,7 +361,7 @@ def _main() -> int:
         # 🔴 막기로 정한 «뒤» 의 예외는 막는다 (Q-493 · 사람 «다) 갈래별» · 2026-11-19) —
         #    지나가면 이미 막기로 정한 명령이 표준 입력을 기다리며 셸을 멈춘다.
         #    harness 없이 Claude 의 막는 꼴(stderr + `2`)로 낸다 — 이 hook 은 Claude 에만 걸려 있다.
-        print(f"{text} (훅이 실패했으나 막는다: {e})", file=sys.stderr)
+        print(_m("H12.block_failed", text=text, error=e), file=sys.stderr)
         return 2
 
 

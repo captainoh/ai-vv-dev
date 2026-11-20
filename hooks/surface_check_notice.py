@@ -45,16 +45,30 @@ from datetime import datetime
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 [SDD_RM §18.3]<!--r684526218737--> 이 갖는다
+
+# 알림 문장은 표시 언어 사전에서 이름으로 꺼낸다([DD-RM-89]<!--r100471352443-->) — 그 루트의 차례는 `_main` 이 bind 한다.
+# 🔴 사전을 못 읽어도 막지 않는다([SR-27]) — 이름 자체를 낸다.
+try:
+    import display_language as DL  # noqa: E402
+except Exception:                                             # noqa: BLE001
+    DL = None
+
+
+def _m(name: str, /, **values: object) -> str:
+    """알림 문장 — 못 꺼내면 이름 자체."""
+    try:
+        return DL.t(name, **values) if DL is not None else name
+    except Exception:                                         # noqa: BLE001
+        return name
+
 
 NL = chr(10)                   # 줄 잇기 — 소스에 «진짜 개행» 을 넣지 않는다
 
 CONFIG = ".surface_check.json"
-FOREIGN = "  ⚠ 위는 «이 세션이 고친 것이 아니다» — 다른 작업의 미커밋 변경이다 ([SR-74])"
-LEAVE_REPO = ("[표면] 이 세션은 조정자 AI 세션인데 작업 폴더가 저장소 안이다 — "
-              "이 세션이 고치지 않은 문서의 «본 줄» 을 남기지 않았다. "
-              "저장소 밖으로 나온다 — 읽을 때는 `git -C` · 절대경로 (DD-SK-09)")
+# 남의 편집 표시(`H10.foreign`) · 조정자 AI 세션이 저장소 안이라는 알림(`H10.leave_repo`)은 사전에 있다.
 STATE_MARK = "[표면:물었다]"       # `check_surface.STATE_MARK` 와 같아야 한다 — 시험이 잰다
 DOC_MARK = "[표면:문서끝]"         # `check_surface.DOC_MARK` 와 같아야 한다 — 여러 문서 회차의 경계
 # 🔴 도구가 명령 hook 을 끊는 초 — `hooks.json` 의 이 hook 줄 `timeout` 과 같은 값이어야 한다(시험이 맞댄다).
@@ -250,8 +264,7 @@ def load_config(root: Path) -> dict:
     try:
         return json.loads(p.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
-        raise ValueError(f"{CONFIG} 를 읽지 못했다 — {e}. "
-                         "Windows 경로는 «정슬래시» 로 적거나 역슬래시를 두 번 쓴다") from e
+        raise ValueError(str(e)) from e            # 사람에게 낼 문장은 `_main` 이 사전에서 꺼낸다(`H10.config_broken`)
 
 
 def changed_chain_docs(root: Path) -> list[str]:
@@ -358,7 +371,7 @@ def main() -> int:
     try:
         return _main()
     except Exception as e:                 # noqa: BLE001
-        print(f"[표면] 훅이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        print(_m("H10.hook_failed", error=e), file=sys.stderr)
         try:
             harness.silent()               # Codex · Antigravity 는 «조용함» 도 JSON 이다
         except Exception:                  # noqa: BLE001
@@ -390,11 +403,16 @@ def _main() -> int:
     # 🔴 `documents/` 이름만으로는 남의 project 를 체계 안으로 읽는다 — 표지를 함께 묻는다([DD-RM-68]<!--r529845604762-->)
     if root is None or harness.doc_system_root(root) is None:
         return harness.silent(harness=h, payload=payload)
+    try:                                           # 표시 언어 — 그 project 루트의 차례([DD-RM-88]<!--r640568254027-->)
+        if DL is not None:
+            DL.bind(root)
+    except Exception:                              # noqa: BLE001
+        pass
     try:
         cfg = load_config(root)
     except ValueError as e:
         # 깨진 설정은 «없음» 이 아니다 — 알린다
-        return harness.feedback(f"[표면] {e}", block=True, harness=h, payload=payload)
+        return harness.feedback(_m("H10.config_broken", config=CONFIG, error=e), block=True, harness=h, payload=payload)
     docs = changed_chain_docs(root)
     if not docs:
         return harness.silent(harness=h, payload=payload)   # 사슬을 안 고쳤다 — 조용한 것이 맞다
@@ -404,9 +422,8 @@ def _main() -> int:
         # 🔴 화면에만 두지 않는다 (Q-480 `B60`) — 문서마다 실패 행을 남겨 «돌지 못한 회차» 로 센다.
         for rel in docs:
             _keep_hook_failure(root, rel, "검토자가 설정되지 않았다", reentry=reentry)
-        return harness.feedback(
-            f"[표면] 검토자가 설정되지 않았다 — 사슬 문서 {len(docs)}건이 «검토 없이» 지나간다. "
-            f"`{CONFIG}` 에 `cmd` 를 둔다", block=True, harness=h, payload=payload)
+        return harness.feedback(_m("H10.no_reviewer", count=len(docs), config=CONFIG),
+                                block=True, harness=h, payload=payload)
 
     here = Path(__file__).resolve().parent.parent / "scripts" / "check_surface.py"
     mine = session_edits(payload)          # `None` 이면 귀속을 판정하지 않는다([SR-74])
@@ -447,21 +464,21 @@ def _main() -> int:
         #    설정을 둔 사용자에게는 「검토를 통과했다」와 구별되지 않는다([SR-45]).
         #    까닭은 `stderr` 끝줄이 갖는다. 막지는 않는다([SR-27]).
         if code != 0 and not lines:
-            tail = (err or "").strip().splitlines()[-1:] or ["까닭이 없다"]
-            if reentry:                    # 🔴 재진입에서는 말하지 않는다 — 기록만(위 5)
-                _keep_reentry_failure(root, rel, f"검사기가 실패했다(exit {code}) — {tail[0][:120]}")
+            last = (err or "").strip().splitlines()[-1:]
+            if reentry:                    # 🔴 재진입에서는 말하지 않는다 — 기록만(위 5) · 기록 행은 문서 언어(묶음 3)
+                _keep_reentry_failure(root, rel, f"검사기가 실패했다(exit {code}) — {(last or ['까닭이 없다'])[0][:120]}")
                 return
-            said.append(f"[표면] {rel} — 검사기가 실패했다(exit {code}) "
-                        f"— {tail[0][:120]}. 검토 없이 지나갔다")
+            reason = (last[0] if last else _m("H10.no_reason"))[:120]
+            said.append(_m("H10.checker_failed", doc=rel, code=code, reason=reason))
             if mine is not None and _norm(root / rel) not in mine:
-                said.append(FOREIGN)
+                said.append(_m("H10.foreign"))
             return
         if reentry and not any(FINDING.search(l) for l in lines):
             return                         # 🔴 재진입 — 지적이 아니면 말하지 않는다(검사기가 기록을 남겼다)
         said.extend(lines)
         # 🔴 «거르지» 않고 표시만 붙인다 ([SDD_RM §3.12]<!--r249948547057-->) — 위 검사는 이미 전부 돌았다.
         if mine is not None and len(said) > before and _norm(root / rel) not in mine:
-            said.append(FOREIGN)
+            said.append(_m("H10.foreign"))
 
     def cannot_call(rel: str, e: Exception) -> None:
         """검사기를 «부르지도» 못했다 — `judge` 의 실패 갈래와 같은 규칙이다.
@@ -472,9 +489,9 @@ def _main() -> int:
         if reentry:
             _keep_reentry_failure(root, rel, f"검사기를 부르지 못했다 — {type(e).__name__}")
             return
-        said.append(f"[표면] {rel} — 검사기를 부르지 못했다. 검토 없이 지나갔다")
+        said.append(_m("H10.checker_uncallable", doc=rel))
         if mine is not None and _norm(root / rel) not in mine:
-            said.append(FOREIGN)
+            said.append(_m("H10.foreign"))
 
     if len(docs) == 1:
         rel = docs[0]
@@ -515,7 +532,7 @@ def _main() -> int:
 
     if said:
         if held:
-            said.append(LEAVE_REPO)
+            said.append(_m("H10.leave_repo"))
         # 🔴 되먹임 «꼴» 이 harness 마다 다르다([SDD_RM §18.3]<!--r684526218737-->) — 직접 찍지 않는다.
         return harness.feedback(NL.join(said), block=True, harness=h, payload=payload)
     return harness.silent(harness=h, payload=payload)

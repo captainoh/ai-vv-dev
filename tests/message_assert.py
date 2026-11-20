@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import display_language as DL  # noqa: E402
 
 
-def rendered(name: str, lang: str = DL.DEFAULT_LANGUAGE, **values: object) -> str:
+def rendered(name: str, lang: str = DL.DEFAULT_LANGUAGE, /, **values: object) -> str:
     """그 언어 사전에서 꺼낸 문장 — 출력하는 자리가 내는 것과 같다."""
     return DL.message(name, lang, **values)
 

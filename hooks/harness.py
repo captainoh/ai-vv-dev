@@ -32,6 +32,17 @@ OK = "ok"
 UNSUPPORTED = "unsupported"
 
 
+# ── 다시 찾는 표지 — 언어와 무관한 고정 표지(사전 밖) ─────────────────────────
+# 🔴 hook 이 대본에서 자기 · 남의 알림을 다시 찾을 때는 문장이 아니라 이 표지로 찾는다
+#    (설계 «남의 문자열 셋에 묶여 있다» · 사람 «권고대로 모두 가»). 문장은 표시 언어 사전에서 오므로
+#    문장으로 찾으면 언어가 바뀌는 순간 판정이 조용히 꺼진다. 표지는 «충분히 길게» — 식별자 + 갈래.
+MARK_NEW_DOC = "[H2:new_doc]"                 # H2 — 새 문서 알림의 머리
+MARK_NEW_DIR = "[H2:new_dir]"                 # H2 — 폴더 첫 문서 환기의 머리 → H7 이 읽는다
+MARK_CLOSING = "[H2:closing]"                 # H2 — 마감 환기의 머리(파일당 1회)
+MARK_H7 = "[H7:unfollowed_placement]"         # H7 자기 출력의 머리
+MARK_H11 = "[H11:no_completion_entry]"        # H11 자기 출력의 머리
+
+
 def which(payload: dict | None = None) -> str:
     """어느 harness 인가 — 환경 · payload · 전사 경로 순으로 본다.
 

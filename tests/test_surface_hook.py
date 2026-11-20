@@ -22,6 +22,7 @@ from pathlib import Path
 import helpers  # noqa: F401 — `hooks/` 를 sys.path 에 넣는다
 
 import surface_check_notice as H
+import message_assert as MA  # noqa: E402 — `tests/` 는 helpers 와 같은 자리다
 
 
 # Windows 경로의 역슬래시 — 잘못된 escape 라 JSON 이 깨진다.
@@ -134,7 +135,7 @@ class TestCheckerFailureIsSaid(unittest.TestCase):
     def test_nonzero_exit_is_reported(self):
         rc, said = self._run(1, "", "Traceback…\nFileNotFoundError: SKILL.md")
         self.assertEqual(rc, 2)                     # 되먹인다 — 막지 않는다([SR-27])
-        self.assertIn("검사기가 실패했다", said)
+        self.assertTrue(MA.has_parts(said, "H10.checker_failed"), said)
         self.assertIn("FileNotFoundError", said)    # 까닭이 따라온다
 
     def test_clean_run_is_quiet(self):
@@ -154,7 +155,7 @@ class TestSessionAttribution(unittest.TestCase):
     """
 
     REL = "documents/SDD/000_SDD_ai_agent_skills.md"
-    MARK = "이 세션이 고친 것이 아니다"
+    MARK = MA.rendered("H10.foreign")
 
     def _run(self, tmp, edited):
         """`edited` 가 `None` 이면 기록을 주지 않는다 — 판정할 수 없는 회차다."""
@@ -332,15 +333,15 @@ class TestCoordinatorSeenLines(unittest.TestCase):
     def assert_held(self, got):
         args, said, rc = got
         self.assertIn(self.FLAG, args)
-        self.assertIn(H.LEAVE_REPO, said)
-        self.assertEqual(said.count(H.LEAVE_REPO), 1)
+        self.assertIn(MA.rendered("H10.leave_repo"), said)
+        self.assertEqual(said.count(MA.rendered("H10.leave_repo")), 1)
         self.assertIn("물음 2", said)              # 🔴 검토는 그대로 돌았고 결과도 간다
         self.assertEqual(rc, 2)
 
     def assert_as_before(self, got):
         args, said, _ = got
         self.assertNotIn(self.FLAG, args)
-        self.assertNotIn(H.LEAVE_REPO, said)
+        self.assertNotIn(MA.rendered("H10.leave_repo"), said)
 
     def test_skill_tool_call_holds(self):
         for name in ("ai-vv-dev:doc-coordinate", "doc-coordinate"):
@@ -458,7 +459,7 @@ class TestCoordinatorEndToEnd(unittest.TestCase):
             r, state = self._run_hook(d, rows)
         self.assertFalse(state)
         self.assertEqual(r.returncode, 2)
-        self.assertIn(H.LEAVE_REPO, r.stderr)
+        self.assertIn(MA.rendered("H10.leave_repo"), r.stderr)
         self.assertIn("[표면] ", r.stderr)
         self.assertNotIn(H.STATE_MARK, r.stderr)
 
@@ -468,7 +469,7 @@ class TestCoordinatorEndToEnd(unittest.TestCase):
             r, state = self._run_hook(d, [{"type": "assistant", "message": {"content": []}}])
         self.assertTrue(state)
         self.assertEqual(r.returncode, 2)
-        self.assertNotIn(H.LEAVE_REPO, r.stderr)
+        self.assertNotIn(MA.rendered("H10.leave_repo"), r.stderr)
 
 
 class TestNoReviewerIsKept(unittest.TestCase):
@@ -495,7 +496,7 @@ class TestNoReviewerIsKept(unittest.TestCase):
                 code = H.main()
             rows = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
         self.assertEqual(code, 2)                               # 사람에게 말하는 것은 그대로다
-        self.assertIn("검토자가 설정되지 않았다", err.getvalue())
+        self.assertIn(MA.rendered("H10.no_reviewer", count=len(self.DOCS), config=H.CONFIG), err.getvalue())
         self.assertEqual([r["source"] for r in rows], self.DOCS, "문서마다 실패 행이 없다")
         self.assertTrue(all("검토자가 설정되지 않았다" in r["failure"] for r in rows))
         self.assertTrue(all(r.get("via") == "hook" for r in rows))

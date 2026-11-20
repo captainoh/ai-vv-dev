@@ -30,6 +30,8 @@ import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
 import check_surface as S
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 
 # 2026-09-13 18:57 실제 `agy` 로그의 한 줄 — 몫 소진이 «이렇게» 찍힌다
@@ -387,7 +389,7 @@ class TestHookReentry(unittest.TestCase):
 
     def test_reentered_crash_is_kept_not_said(self):
         _, _, cmds, said = self._main({"stop_hook_active": True, "cwd": str(ROOT)}, rc=1)
-        self.assertNotIn("검사기가 실패했다", said)
+        self.assertFalse(MA.has_parts(said, "H10.checker_failed"), said)
         self.assertTrue(any(c[0] == "kept" for c in cmds))
 
     def test_reentered_cannot_call_is_kept_not_said(self):
@@ -395,7 +397,7 @@ class TestHookReentry(unittest.TestCase):
         import subprocess as sp
         for err in (OSError("no exe"), sp.TimeoutExpired("x", 1)):
             _, _, cmds, said = self._main({"stop_hook_active": True, "cwd": str(ROOT)}, raise_=err)
-            self.assertNotIn("부르지 못했다", said, f"{type(err).__name__} 를 재진입에서 말했다")
+            self.assertFalse(MA.has_parts(said, "H10.checker_uncallable"), f"{type(err).__name__} 를 재진입에서 말했다")
             self.assertTrue(any(c[0] == "kept" for c in cmds), f"{type(err).__name__} 를 기록하지 않았다")
 
     def test_first_stop_says_cannot_call(self):

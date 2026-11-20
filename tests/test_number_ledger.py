@@ -364,8 +364,9 @@ class D55AndHook(Base):
         run("--root", self.root(), "claim")
         run("--root", self.root(), "open-branch", "main", "--allow-unscheduled", "시험")
         lines = H.ledger_lines(self.repo.orig)
-        self.assertIn("주인 조정자 local_coord", lines[0])
-        self.assertIn("병렬 가지다", lines[1])
+        self.assertTrue(MA.has_parts(lines[0], "H1.ledger_head"), lines[0])
+        self.assertIn("local_coord", lines[0])
+        self.assertTrue(MA.has_parts(lines[1], "H1.ledger_branch_parallel"), lines[1])
 
 
 PLAN = """---
@@ -540,7 +541,7 @@ class ScheduleOpenBranch(W21Base):
         self.assertEqual(rc, 0, out)
         self.sched(self.e)                                                  # 열린 가지를 넘기지 않아도
         text = "\n".join(H.ledger_lines(self.repo.orig))
-        self.assertIn("들이기 순서 2/3", text)                              # a(w_open) → b(main) → e
+        self.assertIn(MA.rendered("H1.ledger_wave", wave=1, pos=2, total=3), text)   # a(w_open) → b(main) → e
 
 
 class ScheduleEmptyWaveOne(W21Base):
@@ -690,9 +691,11 @@ class HookW21(W21Base):
         run("--root", self.root(), "schedule", "--plan", rel)
         run("--root", self.root(), "open-branch", "main", "--plan", rel)
         text = "\n".join(H.ledger_lines(self.repo.orig))
-        self.assertIn("상한 9", text)
-        self.assertIn("limit --set", text)
-        self.assertIn("물결 1", text)
+        lim = L.read_limit(self.repo.orig)
+        self.assertEqual(lim["value"], 9)
+        self.assertIn(MA.rendered("H1.ledger_limit_set", open=1, limit=9, at=lim.get("at"), by=lim.get("by"),
+                                  path=L.config_path(self.repo.orig)), text)
+        self.assertIn(MA.rendered("H1.ledger_wave", wave=1, pos=1, total=1), text)
 
 
 class RealIssued(unittest.TestCase):

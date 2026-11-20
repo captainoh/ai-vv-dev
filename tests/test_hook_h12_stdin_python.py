@@ -22,6 +22,8 @@ from helpers import REPO
 
 sys.path.insert(0, str(REPO / "hooks"))
 import stdin_python_guard as G  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
 
 HOOK = REPO / "hooks" / "stdin_python_guard.py"
 
@@ -112,8 +114,7 @@ class HookProcessTest(unittest.TestCase):
                             with self.subTest(where=where.name, tool=tool, agent=agent, cmd=cmd):
                                 r = self._run(where, self._payload(tool, cmd, where, agent))
                                 self.assertEqual(r.returncode, 2)
-                                self.assertIn("[H12]", r.stderr)
-                                self.assertIn(".py", r.stderr)
+                                self.assertTrue(MA.has_parts(r.stderr, "H12.blocked"), r.stderr)
                         for cmd in PASS:
                             with self.subTest(where=where.name, tool=tool, agent=agent, cmd=cmd):
                                 r = self._run(where, self._payload(tool, cmd, where, agent))

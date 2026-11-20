@@ -215,7 +215,7 @@ class TestNoRefire(_Base):
 
     def test_own_output_clears(self):
         err = self._fire(new_dir_notice_turn(REL))
-        self.assertIn("[H7]", err)                      # 발화는 했다
+        self.assertIn("[H7:unfollowed_placement]", err)                      # 발화는 했다
         with self.transcript(new_dir_notice_turn(REL), tool_result_turn(err)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])
 
@@ -261,7 +261,7 @@ class TestIndependentOfH3(_Base):
         with self.transcript(new_dir_notice_turn(REL)) as tp:
             rc, err = self.stop(tp, n_other=0)          # H3 문턱 미만
         self.assertEqual(rc, 2)
-        self.assertIn("[H7]", err)
+        self.assertIn("[H7:unfollowed_placement]", err)
         self.assertNotIn("[H3]", err)
 
     def test_both_can_fire(self):
@@ -269,7 +269,7 @@ class TestIndependentOfH3(_Base):
             rc, err = self.stop(tp, n_other=3)
         self.assertEqual(rc, 2)
         self.assertIn("[H3]", err)
-        self.assertIn("[H7]", err)
+        self.assertIn("[H7:unfollowed_placement]", err)
 
     def test_silent_when_neither(self):
         with self.transcript(user_turn()) as tp:

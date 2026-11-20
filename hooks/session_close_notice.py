@@ -44,23 +44,45 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness  # noqa: E402  harness 어댑터 — 되먹임 사상은 [SDD_RM §18.3]<!--r684526218737--> 이 갖는다
 
+# 알림 문장은 표시 언어 사전에서 이름으로 꺼낸다([DD-RM-89]<!--r100471352443-->) — 그 루트의 차례는 main 이 bind 한다.
+# 🔴 사전을 못 읽어도 hook 은 멈추지 않는다 — 이름 자체를 낸다.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+try:
+    import display_language as DL  # noqa: E402
+except Exception:
+    DL = None
+
+
+def _m(name: str, /, **values: object) -> str:
+    """알림 문장 — 못 꺼내면 이름 자체."""
+    try:
+        return DL.t(name, **values) if DL is not None else name
+    except Exception:
+        return name
+
+
 EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 
 # ── H7 (SR-41) — 폴더 신설 환기의 «이행» 을 되짚는 표지들 ─────────────────────
 #    🔴 세 문자열 모두 «다른 파일» 이 내는 것을 여기서 읽는다. 결합이 생기는 자리다 —
 #       doc_check_notice.new_doc_notice() 의 문구가 바뀌면 여기도 바뀌어야 한다.
 #       변경 계약에 걸어 둘 짝이다(2026-08-06 의 `검사 W9` 가 문구 결합으로 조용히 깨졌다).
-NEW_DIR_MARK = "이 폴더의 첫 문서다"            # ← doc_check_notice.new_doc_notice()
+# 🔴 다시 찾기는 «표지» 로 한다(설계 «남의 문자열 셋에 묶여 있다») — 표지는 harness 한 자리에 있다.
+#    `*_OLD` 는 표지를 달기 전(2026-11-20 전)의 한국어 머리다 — 그때 쓴 대본이 있는 세션이 다시 울지 않게 함께 받는다.
+NEW_DIR_MARK = harness.MARK_NEW_DIR              # ← doc_check_notice.new_doc_notice()
+NEW_DIR_MARK_OLD = "이 폴더의 첫 문서다"
 # 🔴 실물은 «줄 머리» 에 온다 — 인용은 문장 «중간» 이다 (2026-08-13 실오탐).
 #    문서 본문에 이 문구를 인용했더니 검사 W9 가 그 줄을 뽑아 hook 출력에 실었고,
 #    같은 항목 안에 있던 «다른» 문서의 [doc_check] 알림과 잘못 짝지어졌다.
 #    싼 선별은 위 문자열로 하고, 판정은 아래 정규식이 «줄 머리» 로 확인한다.
-NEW_DIR_LINE = re.compile(r"^\s*🔴 " + NEW_DIR_MARK, re.M)
+NEW_DIR_LINE = re.compile(r"^\s*🔴 (?:" + re.escape(NEW_DIR_MARK) + "|" + NEW_DIR_MARK_OLD + ")", re.M)
 SKILL_MARK = "ai-vv-dev:doc-place"        # ← Skill 도구 호출
-H7_HEAD = "[H7] 폴더의 첫 문서를 두고 `doc-place` 를 부르지 않았다"   # ← 우리 자신의 출력
+H7_HEAD = harness.MARK_H7                          # ← 우리 자신의 출력 — 사람이 읽는 문장은 사전(H7.unfollowed)
+H7_HEAD_OLD = "[H7] 폴더의 첫 문서를 두고 `doc-place` 를 부르지 않았다"
 #   ↑ 🔴 «폴더를 새로 만들었다» 로 말하지 않는다 — 판정이 «첫 `.md`» 라 하위 폴더만 있던 자리도 든다
 #     (2026-11-12 · `Q-401` · [H7이행되짚기]<!--r499634772542-->). 이 문자열을 글자로 다시 적지 않는다 — 재발화 방지가 이 상수로 찾는다
-H11_HEAD = "[H11] 작업을 닫았는데 완료 등재가 없다"        # ← 우리 자신의 출력 (SR-47)
+H11_HEAD = harness.MARK_H11                        # ← 우리 자신의 출력 (SR-47) — 문장은 사전(H11.no_entry)
+H11_HEAD_OLD = "[H11] 작업을 닫았는데 완료 등재가 없다"
 CLOSING_UNIT = re.compile(r"(?:work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$")
 #   ↑ 🔴 `check_docs.CLOSING_UNIT` 과 «같은 것» 이다. import 하지 않은 이유는 그 모듈이
 #     무겁고 Stop 은 턴마다 도는 자리이기 때문이다(`is_real_user_turn` 과 같은 판단).
@@ -69,7 +91,8 @@ CLOSING_UNIT = re.compile(r"(?:work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$
 #    이 hook 의 «소스 코드» 에 `f"[doc_check] {rel} — 새 문서다"` 가 있어,
 #    그 파일을 고친 세션에서 「{rel}」이 문서 경로로 잡혔다.
 #    합성 시험은 못 잡는다 — fixture 가 실물 형식만 흉내 내고 «주변 소음» 은 담지 않기 때문이다.
-NOTICE_RE = re.compile(r"\[doc_check\] (\S+?\.md) — 새 문서다")
+NOTICE_RE = re.compile(re.escape(harness.MARK_NEW_DOC) + r" (\S+?\.md) —")
+NOTICE_RE_OLD = re.compile(r"\[doc_check\] (\S+?\.md) — 새 문서다")
 # 🔴 «Bash 로 스크립트를 돌려 고친 파일» 은 여기 안 잡힌다([SDD_RM §3.1]<!--r538582104184--> 사각지대 2 · [SDD_RM §3.4]<!--r656240867854-->).
 #    실측 2026-08-04 — 문서 94개가 바뀐 날 이 집합이 본 것은 8개였다.
 #    Bash 를 더할 수 없다: 그 도구는 «명령 문자열» 만 주고 대상 파일을 말하지 않으며,
@@ -386,7 +409,7 @@ def unfollowed_placement(transcript: Path) -> list[str]:
     calls = 0                                      # 이 «세션» 의 skill 호출 «횟수»
     for line in _iter_lines(transcript):
         # 값싼 선별 — 셋 중 아무것도 없는 줄은 파싱하지 않는다
-        if NEW_DIR_MARK not in line and SKILL_MARK not in line and H7_HEAD not in line:
+        if not any(m in line for m in (NEW_DIR_MARK, NEW_DIR_MARK_OLD, SKILL_MARK, H7_HEAD, H7_HEAD_OLD)):
             continue
         try:
             d = json.loads(line)
@@ -395,9 +418,9 @@ def unfollowed_placement(transcript: Path) -> list[str]:
         t = d.get("type")
         if _called_skill(d):
             calls += 1                             # 🔴 «세었다» — 앞엣것을 지우지 않는다(아래)
-        elif H7_HEAD in line and t != "assistant":
+        elif (H7_HEAD in line or H7_HEAD_OLD in line) and t != "assistant":
             pending.clear()                        # 이미 말했다
-        if NEW_DIR_MARK in line and t != "assistant":
+        if (NEW_DIR_MARK in line or NEW_DIR_MARK_OLD in line) and t != "assistant":
             cwd = d.get("cwd")
             # 🔴 «그 문구가 줄 머리에 있는 덩어리» 안에서만 경로를 뽑는다.
             #    한 항목에 여러 덩어리가 섞이므로(hook 출력 + 검사기 인용)
@@ -405,7 +428,7 @@ def unfollowed_placement(transcript: Path) -> list[str]:
             for text in _texts(d):
                 if not NEW_DIR_LINE.search(text):
                     continue
-                for rel in NOTICE_RE.findall(text):
+                for rel in NOTICE_RE.findall(text) + NOTICE_RE_OLD.findall(text):
                     if _exists(rel, cwd):
                         pending[rel] = None
     # 🔴 «개수» 로 가른다 (2026-08-14) — 종전에는 «세션에 한 번이라도» 부르면 전부 해소했다.
@@ -731,27 +754,27 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
     n = len(g["other"])
     if n >= MIN_NONDOC_EDITS:
         said = True
-        say(f"[H3] 이번 흐름에서 문서가 아닌 파일 {n}건을 고쳤다 — 관련 문서를 검토할 때다.")
-        say("  어느 문서인지는 기계가 고르지 않는다(SR-28). 찾는 것도 판단도 AI 의 몫이다.")
+        say(_m("H3.head", count=n))
+        say(_m("H3.not_machine"))
         # 🔴 «찾는 방법» 은 준다 (2026-08-08 · SR-36). 실측에서 이 알림이 90회 발화하는 동안
         #    doc-trace 호출은 1회였다 — 이름이 없어 «떠오를 수가 없었다».
         #    이것은 SR-28 을 넘지 않는다: 주는 것은 «절차» 이지 «어느 문서» 가 아니다.
-        say("  · 찾는 절차는 `doc-trace` 가 갖는다 — 역인덱스 · 변경 계약 · grep 세 갈래.")
-        say("  🔴 「고칠 것 없음」도 정상이다 — 이것은 지적이 아니라 환기다.")
+        say(_m("H3.procedure"))
+        say(_m("H3.nothing_ok"))
         # SR-33 — 순서는 «세션 전체» 로 본다. 어긋났으면 한 줄만 덧붙인다([SDD_RM §3.3]<!--r164206202099-->)
         if all_paths and missing_upfront_doc(all_paths):
             # 🔴 「시작했다」로 쓰지 않는다 — 순서를 버렸으므로 그 낱말은 이제 사실이 아니다
-            say("  · 이 세션에 «앞 문서화» 가 하나도 없다 — 작업 원칙 WP-27 (1).")
+            say(_m("H3.no_upfront_doc"))
 
     # H7 — 폴더의 첫 문서 환기를 받고 skill 을 부르지 않았나 (« 세션 전체»)
     if transcript is not None:
         left = unfollowed_placement(transcript)
         if left:
             said = True
-            head = ", ".join(left[:3]) + (" 외" if len(left) > 3 else "")
-            say(f"{H7_HEAD} — {head}")
-            say("  체계 §2.1 이 «그 자리에 둬도 되는지» 를 정한다 — 새 폴더든 하위 폴더만 있던 자리든. 그 판정이 아직 없다.")
-            say("  🔴 「제자리였다」로 끝나도 정상이다 — 묻는 것은 결론이 아니라 «밟았는가» 다.")
+            head = ", ".join(left[:3]) + (" " + _m("H7.and_more") if len(left) > 3 else "")
+            say(f"{H7_HEAD} " + _m("H7.unfollowed", docs=head))
+            say(_m("H7.scope"))
+            say(_m("H7.in_place_ok"))
 
     # H8 — 마감 규격이 «기준선보다 늘었나» (« 세션 전체»)
     #    🔴 문턱은 «이 세션에 Project_Task 계열을 고쳤나» 다. 안 고쳤으면 볼 이유가 없다.
@@ -764,38 +787,38 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
         grew = queue_regressions(root)
         if grew:
             said = True
-            say(f"[H8] `Project_Task` 규격이 이번에 늘었다 — {' · '.join(grew)}")
-            say("  🔴 «지금» 이 가장 싸다 — 마감 시점이라 한 문장 다듬기로 끝난다.")
-            say("     지나가면 커밋되고, 완료 아카이브는 박제라 되돌릴 수 없다.")
-            say("  · 마감 절차는 `doc-work` §2 가 갖는다 — 양식·이동·상태 전환.")
+            say(_m("H8.head", grew=' · '.join(grew)))
+            say(_m("H8.now_cheapest"))
+            say(_m("H8.after_commit"))
+            say(_m("H8.procedure"))
     # H9 — 저장소 단위 검사가 «기준선보다 늘었나» ([SDD_RM §3.10]<!--r376157824924-->)
     #    🔴 문턱은 «이 턴에 .md 를 고쳤나» 다. 소스 참조가 죽는 계기가 절 이동이기 때문이다.
     for root in (by_root if g["docs"] else {}):
         grew_repo = repo_regressions(root)
         if grew_repo:
             said = True
-            say(f"[H9] 저장소 단위 검사가 이번에 늘었다 — {' · '.join(grew_repo)}")
-            say("  «지금» 이 가장 싸다 — 커밋 전이라 절 번호 한 줄로 끝난다.")
-            say("  · 목록은 `check_all` 3단계가 갖는다. 여기서는 코드와 증감만 낸다.")
+            say(_m("H9.head", grew=' · '.join(grew_repo)))
+            say(_m("H9.now_cheapest"))
+            say(_m("H9.list"))
     # H11 — 닫았는데 완료 등재가 없나 (SR-47 · [SDD_RM §3.13]<!--r768867648912--> · « 세션 전체»)
     #    🔴 문턱이 H8 과 «독립» 이다 — 저쪽은 「Project_Task 를 고쳤나」라
     #       등재를 안 하면 애초에 돌지 않는다. 잡아야 할 쪽에서 침묵하는 것이 신설 근거다.
     for root, ps in (by_root.items() if (all_paths and transcript is not None) else []):
         gone = unregistered_closures(root, ps)
-        if gone and not _said_before(transcript, H11_HEAD):
+        if gone and not (_said_before(transcript, H11_HEAD) or _said_before(transcript, H11_HEAD_OLD)):
             said = True
-            head = " · ".join(gone[:3]) + (" 외" if len(gone) > 3 else "")
-            say(f"{H11_HEAD} — {head}")
-            say("  진행 중에서 뺐는데 완료 아카이브에도 없다 — 그 작업이 «사라졌다».")
-            say("  · 마감 절차는 `doc-work` §2.3 이 갖는다 — 등재 · 닻 승계 · 구간 판정.")
-            say("  🔴 «아직 안 끝났다» 면 진행 중에 되돌린다 — 닫힌 채 목록 밖인 것이 문제다.")
+            head = " · ".join(gone[:3]) + (" " + _m("H7.and_more") if len(gone) > 3 else "")
+            say(f"{H11_HEAD} " + _m("H11.no_entry", docs=head))
+            say(_m("H11.gone"))
+            say(_m("H11.procedure"))
+            say(_m("H11.not_done_yet"))
 
     # 🔴 기록을 다 못 읽었으면 그 사실을 남긴다 (Phase 150) — «조용한 실패» 를 없앤다.
     #    H3 은 «이 턴» 범위라 tail 로 완전하지만, H7 은 «세션 전체» 라 부분 판정이 된다.
     #    🔴 조용한 턴은 깨뜨리지 않는다 — 이미 말하는 김에 덧붙인다. 60MB 초과 세션에서
     #       매 턴 뜨면 그것이 곧 소음이고, 소음이 되면 통째로 무시된다([체계 §5.6.3]<!--r384691331686-->).
     if said and transcript is not None and is_truncated(transcript):
-        say("  · 기록이 커서 «뒤쪽만» 읽었다 — 세션 전체를 보는 판정(H7)은 부분이다.")
+        say(_m("session.truncated_partial"))
 
     # 되먹임 — 턴을 끝내지 않고 판단하게 한다.
     # 🔴 Codex 는 «말하지 않을 때도» 유효 JSON 을 내야 한다 — `silent()` 가 그 자리다.
@@ -820,26 +843,21 @@ def mode_end(g: dict, today: str | None = None, truncated: bool = False) -> None
     if truncated:
         # 🔴 세션당 «한 번» 도는 자리라 조건을 걸지 않는다 — 여기서 안 알리면
         #    「편집이 없었다」와 「못 읽었다」가 구별되지 않는다(Phase 150).
-        print("[session] 🔴 기록이 커서 «뒤쪽만» 읽었다 — 아래 집계는 세션 «일부» 다.")
+        print(_m("session.truncated"))
     if not (n_doc or n_other or n_ho):
         return                                     # 아무것도 안 고쳤다 — 물을 것이 없다
-    print(f"[session] 이번 세션 편집 — 문서 {n_doc}건 · 문서 아닌 것 {n_other}건 · handoff {n_ho}건")
+    print(_m("session.edits", docs=n_doc, other=n_other, handoff=n_ho))
     if n_ho:
         if handoff_is_new(g["handoff"], today or _dt.date.today().isoformat()):
-            print("  handoff 를 새로 썼다. 체계 §2.4 규격(status·done/)을 지켰는지만 확인하면 된다.")
+            print(_m("session.handoff_new"))
             return
-        print("  🔴 «기존» handoff 를 갱신했다 — 새로 쓴 것이 아니다(체계 §2.4 v8.47).")
-        print("    [이었다]     그 작업의 연장이면 덧붙이는 것이 맞다")
-        print("    [다른 작업]  기존을 먼저 판정하고, 못 닫으면 «둘째 파일» 을 만든다")
-        print("  🔴 닫기 전에 미완 항목을 Project_Task.md §2 로 «승격» 한다.")
-        print("     못 올리는 것이면 그 파일은 닫히지 않는다 — 완료와 진행 중이 그렇게 섞인다.")
+        for key in ("handoff_updated", "handoff_continued", "handoff_other_work",
+                    "handoff_promote", "handoff_cannot_close"):
+            print(_m("session." + key))
         return
-    print("  체계 §2.4 (2) — «두 열을 대조» 한다. 프로젝트마다 하나씩 쓴다.")
-    print("    [쓴다]    미완료 작업 · 막힌 지점/결정 대기 · 미커밋 · 맥락 없이는 못 이어감")
-    print("    [안 쓴다] 다음 할 일이 Project_Task 에 있음 · 작업 완결 · 상태 깨끗 · 문서만으로 이어감")
-    print("  🔴 왼쪽이 켜져도 «오른쪽이 켜져 있으면 만들지 않는다».")
-    print("     «미완료» 는 거의 늘 남는다 — 왼쪽만 보면 handoff 가 «항상 필요» 해진다.")
-    print("  하나도 아니면 만들지 않는다 — 빈 문서는 체계를 지키는 것이 아니라 흉내다.")
+    for key in ("handoff_compare", "handoff_write_when", "handoff_skip_when", "handoff_right_wins",
+                "handoff_unfinished", "handoff_none_empty"):
+        print(_m("session." + key))
 
 
 def main() -> int:
@@ -855,6 +873,11 @@ def main() -> int:
     tp = harness.transcript_path(payload)
     if not tp:
         return 0
+    try:                                           # 표시 언어 — 그 project 루트의 차례([DD-RM-88]<!--r640568254027-->)
+        if DL is not None:
+            DL.bind(Path(harness.project_root(payload) or os.getcwd()))
+    except Exception:
+        pass
 
     # 🔴 범위가 모드마다 다르다 — H3 발화는 «이 턴», H4 와 순서 판정은 «이 세션»
     #    ([SDD_RM §3.4]<!--r656240867854--> 「반복」 · [SDD_RM §3.3]<!--r164206202099--> 「보는 범위」)
@@ -874,7 +897,7 @@ def main() -> int:
         # 🔴 «못 읽었다» 를 «편집이 없었다» 로 삼키지 않는다([SDD_RM §18.4.1]<!--r309114811332-->).
         #    삼키면 그 harness 에서 감시가 «조용히» 꺼진다 — [SR-45] 가 막는 자리다.
         return harness.feedback(
-            "[harness] 이 harness 의 전사를 아직 못 읽는다 — 문서 검토 환기가 꺼져 있다.",
+            _m("session.harness_unread"),
             block=False, harness=h, payload=payload)
     g = classify(paths)
     if args.mode == "stop":
@@ -888,5 +911,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as e:                          # 🔴 세션 마무리를 어떤 이유로도 막지 않는다
-        print(f"[session] 훅이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        print(_m("session.hook_failed", error=e), file=sys.stderr)
         sys.exit(0)

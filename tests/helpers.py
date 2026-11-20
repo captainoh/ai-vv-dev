@@ -50,6 +50,23 @@ def new_dir_notice_turn(rel: str) -> dict:
     )
 
 
+def marked_new_dir_notice_turn(rel: str, lang: str) -> dict:
+    """표지를 단 «폴더 첫 문서» 환기 — 그 언어 사전의 문장으로 (설계 «남의 문자열 셋에 묶여 있다»).
+
+    위 `new_dir_notice_turn` 은 표지를 달기 전(2026-11-20 전)의 대본 꼴로 남긴다 — 그 꼴도 받는지 잰다.
+    """
+    import sys as _sys
+    _sys.path.insert(0, str(REPO / "scripts"))
+    _sys.path.insert(0, str(REPO / "hooks"))
+    import display_language as DL  # noqa: PLC0415
+    import harness  # noqa: PLC0415
+    return tool_result_turn(
+        f"{harness.MARK_NEW_DOC} {rel} — " + DL.message("H2.new_doc", lang) + "\n"
+        + DL.message("H2.new_doc_where", lang) + "\n"
+        + f"  🔴 {harness.MARK_NEW_DIR} " + DL.message("H2.new_dir", lang)
+    )
+
+
 def hook_attachment_turn(rel: str) -> dict:
     """🔴 hook stderr 의 «실물» 기록 형식 (2026-08-08 실전 확인에서 알아냈다).
 

@@ -29,6 +29,8 @@ import helpers  # noqa: F401 — `scripts/` · `hooks/` 를 sys.path 에 넣는�
 
 import check_surface as S
 import surface_check_notice as H
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
 
 SCRIPTS = Path(S.__file__).resolve().parent
 FILES = ["documents/OCD/000_OCD_x.md", "documents/SyRS/000_SyRS_x.md", "documents/SDD/000_SDD_x.md"]
@@ -358,7 +360,7 @@ class TestHookSendsOnce(unittest.TestCase):
              mock.patch.object(H.subprocess, "run", return_value=done), \
              redirect_stderr(buf):
             H.main()
-        self.assertIn(f"{FILES[1]} — 검사기가 실패했다", buf.getvalue())
+        self.assertIn(MA.rendered("H10.checker_failed", doc=FILES[1], code=1, reason="Boom"), buf.getvalue())
 
 
 class TestCheckerMain(unittest.TestCase):

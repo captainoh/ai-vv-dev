@@ -14,11 +14,28 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness  # noqa: E402
+
+# 알림 문장은 표시 언어 사전에서 이름으로 꺼낸다([DD-RM-89]<!--r100471352443-->) — 그 루트의 차례는 main 이 bind 한다.
+# 🔴 사전을 못 읽어도 작업을 멈추지 않는다 — 이름 자체를 낸다.
+try:
+    import display_language as DL  # noqa: E402
+except Exception:                                   # noqa: BLE001
+    DL = None
+
+
+def _m(name: str, /, **values: object) -> str:
+    """알림 문장 — 못 꺼내면 이름 자체."""
+    try:
+        return DL.t(name, **values) if DL is not None else name
+    except Exception:                               # noqa: BLE001
+        return name
 
 
 def main() -> int:
@@ -27,6 +44,11 @@ def main() -> int:
         payload = json.loads(raw) if raw.strip() else {}
     except Exception:                               # noqa: BLE001
         payload = {}
+    try:                                            # 표시 언어 — 그 project 루트의 차례([DD-RM-88]<!--r640568254027-->)
+        if DL is not None:
+            DL.bind(Path(harness.project_root(payload) or os.getcwd()))
+    except Exception:                               # noqa: BLE001
+        pass
     return harness.feedback(harness.drain(payload), payload=payload,
                             harness=harness.ANTIGRAVITY)
 
@@ -36,5 +58,5 @@ if __name__ == "__main__":
         sys.exit(main())
     except Exception as e:                          # noqa: BLE001 — 작업을 멈추지 않는다
         sys.stdout.write("{}")
-        print(f"[agy_drain] 훅이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        print(_m("agy_drain.hook_failed", error=e), file=sys.stderr)
         sys.exit(0)

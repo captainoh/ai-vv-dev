@@ -453,6 +453,7 @@ tag: t489237488650
 | `multi_anchor_rule` | [다중 닻과 접기](multi_anchor_rule/walkthrough.md)<!--r308167603464--> | 2026-09-04 |
 | `multi_session_coordination` | [사람 · 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션) 다중 세션 작업 방식](multi_session_coordination/walkthrough.md)<!--r128612118910--> | 2026-10-29 |
 | `multilingual_catalog_base` | [표시 언어의 바탕(Q-509 구현 묶음 2-1)](multilingual_catalog_base/walkthrough.md)<!--r690325845710--> | 2026-11-20 |
+| `multilingual_checker_notices` | [검사 지적 · 표면 검사기 · 답변 측정의 알림(Q-509 구현 묶음 2-4)](multilingual_checker_notices/walkthrough.md)<!--r776116874121--> | 2026-11-20 |
 | `multilingual_display_lang` | [다국어 지원의 표시 언어(Q-509 묶음 2 · 사슬 층)](multilingual_display_lang/walkthrough.md)<!--r689564371198--> | 2026-11-20 |
 | `multilingual_hook_notices` | [hook 의 알림 · 다시 찾는 표지(Q-509 구현 묶음 2-3a)](multilingual_hook_notices/walkthrough.md)<!--r655397110772--> | 2026-11-20 |
 | `multilingual_installer_language` | [설치 안내의 언어(Q-509 구현 묶음 2-2)](multilingual_installer_language/walkthrough.md)<!--r372618558837--> | 2026-11-20 |

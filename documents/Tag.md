@@ -394,8 +394,8 @@ tag: t299259570106
 | DD-RM-85 | `679743071955` | DD-RM-85 |  | 수동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.5.5 hook 이 부르는 python 은 «장치에서»… | 25 |
 | DD-RM-86 | `252669589737` | DD-RM-86 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | `검사 D69` — 고쳐 나가는 문서가 나눌 만큼 커졌다 (… | 13 |
 | DD-RM-87 | `448901216770` | DD-RM-87 |  | 수동 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md) | 10.14 `OCD` 도 «진입 파일 + 조각» 으로 읽는다… | 12 |
-| DD-RM-88 | `640568254027` | DD-RM-88 |  | 수동 | [260_display_language.md](SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.1 표시 언어를 고르는 차례 — 이행 (DD-RM-88) | 26 |
-| DD-RM-89 | `100471352443` | DD-RM-89 |  | 수동 | [260_display_language.md](SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.2 알림 사전과 알림 이름 — · 이행 (DD-RM-8… | 19 |
+| DD-RM-88 | `640568254027` | DD-RM-88 |  | 수동 | [260_display_language.md](SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.1 표시 언어를 고르는 차례 — 이행 (DD-RM-88) | 27 |
+| DD-RM-89 | `100471352443` | DD-RM-89 |  | 수동 | [260_display_language.md](SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.2 알림 사전과 알림 이름 — · 이행 (DD-RM-8… | 23 |
 | DD-RM-90 | `368846094551` | DD-RM-90 |  | 수동 | [260_display_language.md](SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.3 사전 대조와 이름 단언 — 이행 (DD-RM-90) | 17 |
 | DD-SK-01 | `359949656133` | DD-SK-01 |  | 수동 | [050_procedures.md](SDD/030_SDD_skills/050_procedures.md) | 5.4.1 나눈 뒤 확인 도구 ( · · · DD-SK-01) | 26 |
 | DD-SK-02 | `519361379610` | DD-SK-02 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.1 메시지 꼴 넷 ( · · · DD-SK-02) | 17 |
@@ -3548,6 +3548,7 @@ tag: t299259570106
 | walkthrough | `772884892354` |  |  | 수동 | [walkthrough.md](Works/chain_skills_alignment/walkthrough.md) | (파일) | 7 |
 | walkthrough | `775007572991` |  |  | 수동 | [walkthrough.md](Works/project_task_split/walkthrough.md) | (파일) | 7 |
 | walkthrough | `775299488357` |  |  | 수동 | [walkthrough.md](Works/adr_section_marker/walkthrough.md) | (파일) | 4 |
+| walkthrough | `776116874121` |  |  | 수동 | [walkthrough.md](Works/multilingual_checker_notices/walkthrough.md) | (파일) | 1 |
 | walkthrough | `777515044092` |  |  | 수동 | [walkthrough.md](Works/ocd_chain_checks/walkthrough.md) | (파일) | 10 |
 | walkthrough | `778935818186` |  |  | 수동 | [walkthrough.md](Works/landing_words_q514_q516/walkthrough.md) | (파일) | 5 |
 | walkthrough | `784065687805` |  |  | 수동 | [walkthrough.md](Works/completed_entry_checks/walkthrough.md) | (파일) | 5 |
@@ -4035,6 +4036,7 @@ tag: t299259570106
 | work_plan | `796166340703` |  |  | 수동 | [work_plan.md](Works/hook_h12_answer_log_q493/work_plan.md) | (파일) | 7 |
 | work_plan | `796295916258` |  |  | 수동 | [work_plan.md](Works/chain_entry_rename/work_plan.md) | (파일) | 7 |
 | work_plan | `797268351384` |  |  | 수동 | [work_plan.md](Works/surface_repeat_verdict/work_plan.md) | (파일) | 0 |
+| work_plan | `797597550677` |  |  | 수동 | [work_plan.md](Works/multilingual_checker_notices/work_plan.md) | (파일) | 0 |
 | work_plan | `802616511092` |  |  | 수동 | [work_plan.md](Works/entrypoint_declaration/work_plan.md) | (파일) | 18 |
 | work_plan | `805624097947` |  |  | 수동 | [work_plan.md](Works/comment_sweep_2026-11_r5/work_plan.md) | (파일) | 4 |
 | work_plan | `805788696882` |  |  | 수동 | [work_plan.md](Works/surface_budget_q445/work_plan.md) | (파일) | 4 |
@@ -4502,6 +4504,7 @@ tag: t299259570106
 | work_task | `751971315981` |  |  | 수동 | [work_task.md](Works/worktree_principles_loading/work_task.md) | (파일) | 3 |
 | work_task | `752824551674` |  |  | 수동 | [work_task.md](Works/doc_system_split/work_task.md) | (파일) | 2 |
 | work_task | `761455471639` |  |  | 수동 | [work_task.md](Works/tag_notation_by_position/work_task.md) | (파일) | 3 |
+| work_task | `762181817955` |  |  | 수동 | [work_task.md](Works/multilingual_checker_notices/work_task.md) | (파일) | 0 |
 | work_task | `764064246879` |  |  | 수동 | [work_task.md](Works/header_row_impl_family/work_task.md) | (파일) | 2 |
 | work_task | `768547238858` |  |  | 수동 | [work_task.md](Works/append_region_exemption/work_task.md) | (파일) | 1 |
 | work_task | `769169086280` |  |  | 수동 | [work_task.md](Works/queue_tag_anchor/work_task.md) | (파일) | 2 |
@@ -4827,7 +4830,7 @@ tag: t299259570106
 | 체계 §5.5.3 | `378925760456` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.5.3 갱신 트리거 — 정본도 낡는다 | 14 |
 | 체계 §5.5.4 | `179541641369` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.5.4 전 프로젝트 확대 — 규약은 공통, 생성기는 개별 | 32 |
 | 체계 §5.5.5 | `569348331303` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.5.5 생성기를 만들 때 — 지켜야 할 것 | 64 |
-| 체계 §5.6 | `111260224460` | 체계 |  | 자동 | [051_checks.md](documentation_system/051_checks.md) | 5.6 서식 검사 | 239 |
+| 체계 §5.6 | `111260224460` | 체계 |  | 자동 | [051_checks.md](documentation_system/051_checks.md) | 5.6 서식 검사 | 240 |
 | 체계 §5.6.1 | `337233200915` | 체계 |  | 자동 | [051_checks.md](documentation_system/051_checks.md) | 5.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 63 |
 | 체계 §5.7 | `329403770371` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.7 네이밍 | 10 |
 | 체계 §5.7.1 | `674405830696` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.7.1 파일명은 영문으로 쓴다 (v8.1) | 26 |

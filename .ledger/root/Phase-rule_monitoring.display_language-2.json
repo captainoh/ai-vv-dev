@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.display_language-2",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261120-e",
+  "issued_at": "2026-11-20T16:10:47",
+  "by": "local_80d18fa5-6ed5-45c0-bd80-af4be2119186",
+  "purpose": "Q-509 2-3b 장부·생성기·도구 알림"
+}

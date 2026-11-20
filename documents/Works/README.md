@@ -454,8 +454,10 @@ tag: t489237488650
 | `multi_session_coordination` | [사람 · 조정자(조정자 AI 세션) · 작업자(작업자 AI 세션) 다중 세션 작업 방식](multi_session_coordination/walkthrough.md)<!--r128612118910--> | 2026-10-29 |
 | `multilingual_catalog_base` | [표시 언어의 바탕(Q-509 구현 묶음 2-1)](multilingual_catalog_base/walkthrough.md)<!--r690325845710--> | 2026-11-20 |
 | `multilingual_display_lang` | [다국어 지원의 표시 언어(Q-509 묶음 2 · 사슬 층)](multilingual_display_lang/walkthrough.md)<!--r689564371198--> | 2026-11-20 |
+| `multilingual_hook_notices` | [hook 의 알림 · 다시 찾는 표지(Q-509 구현 묶음 2-3a)](multilingual_hook_notices/walkthrough.md)<!--r655397110772--> | 2026-11-20 |
 | `multilingual_installer_language` | [설치 안내의 언어(Q-509 구현 묶음 2-2)](multilingual_installer_language/walkthrough.md)<!--r372618558837--> | 2026-11-20 |
 | `multilingual_pre_public` | [다국어 지원의 공개 전 몫(Q-509 묶음 1)](multilingual_pre_public/walkthrough.md)<!--r505030756244--> | 2026-11-20 |
+| `multilingual_tool_notices` | [장부 · 생성기 · 도구의 화면 알림(Q-509 구현 묶음 2-3b)](multilingual_tool_notices/walkthrough.md)<!--r276915383342--> | 2026-11-20 |
 | `naming_rule_and_rename` | [이름 규칙 확정과 개명](naming_rule_and_rename/walkthrough.md)<!--r389253167992--> | 2026-09-03 |
 | `narrow_start_spec` | [규격이 없어 42자리가 같은 곳을 잘못 가리켰다](narrow_start_spec/walkthrough.md)<!--r907149699243--> | 2026-08-30 |
 | `new_alarm_checks_w10` | [새로 알리는 검사 둘(묶음 `W10`)](new_alarm_checks_w10/walkthrough.md)<!--r918697266726--> | 2026-11-13 |

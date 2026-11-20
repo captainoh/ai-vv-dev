@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-documentation_system.doc_rules-207",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261120-e",
+  "issued_at": "2026-11-20T13:47:15",
+  "by": "local_80d18fa5-6ed5-45c0-bd80-af4be2119186",
+  "purpose": "Q-509 2-1 규격 표 display_language"
+}

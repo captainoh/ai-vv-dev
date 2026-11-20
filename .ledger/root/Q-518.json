@@ -1,0 +1,9 @@
+{
+  "alias": "Q-518",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261120-e",
+  "issued_at": "2026-11-20T14:14:16",
+  "by": "local_80d18fa5-6ed5-45c0-bd80-af4be2119186",
+  "purpose": "number_ledger reserve 가 새 Feature 첫 Phase 를 발급 못함"
+}

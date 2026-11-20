@@ -2,6 +2,7 @@
 type: guide
 updated: 2026-11-20
 status: reviewed
+tag: t843647099196
 source:
   - scripts/check_change_contract.py
   - scripts/check_doc_staleness.py

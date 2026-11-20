@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 796 | 2026-11-20 | [개발자용 안내서의 «깊이 보기» 여섯 절을 짝 폴더의 세 파일로 뗐다(`Q-517`) · 판 그대로](completed_781_810/entry_2026-11-20_q517_system_internals_split.md)<!--r978052838792--> | — |
 | 795 | 2026-11-20 | [다국어 지원의 설치 안내 언어를 들였다 — 배포기 · 동기화 · 적용기 · 변환 어댑터에 `-Language`(없으면 영어) · `install.sh` 는 영어 진입 몇 줄(`Q-509` 의 일부) · 판 그대로](completed_781_810/entry_2026-11-20_q509_installer_language.md) | — |
 | 794 | 2026-11-20 | [번호 장부가 계획서 «변경 대상» 에 적힌 새 Feature 의 첫 Phase 를 발급한다(`Q-518`) · `v8.318`](completed_781_810/entry_2026-11-20_q518_ledger_new_feature.md)<!--r981854147632--> | — |
 | 793 | 2026-11-20 | [다국어 지원의 표시 언어 바탕을 들였다 — 고르는 함수 하나 · 알림 사전 틀(ko · en) · 사전 대조와 이름 단언 시험 · 설정 열쇠 `display_language`(`Q-509` 의 일부) · `v8.317`](completed_781_810/entry_2026-11-20_q509_display_language_base.md) | — |

@@ -1,7 +1,8 @@
 ---
 type: walkthrough
 updated: 2026-11-20
-status: draft
+status: closed
+tag: t660217885295
 ---
 
 # 결과 보고 — 개발자용 안내서 나누기(Q-517)
@@ -10,7 +11,7 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | 무엇을 했나 | `Guide/system_internals.md` 의 «깊이 보기» 여섯 절을 짝 폴더 `Guide/system_internals/` 의 세 파일로 뗐다 — 문장 · 절 번호 그대로 |
-| 결과 | 진입 파일 102,928 B → 약 67 KB(2026-11-20 · 그날의 셈) · `041_hook_deep_dive` · `042_checker_deep_dive` · `043_generator_deep_dive` · 판 안 올림 · Phase 없음 |
+| 결과 | 진입 파일 102,928 B → 약 67 KB(2026-11-20 · 그날의 셈) · `041_hook_deep_dive` · `042_checker_deep_dive` · `043_generator_deep_dive` · 판 안 올림 · Phase 없음 · 완료 796차 |
 | 계획 | [work_plan.md](work_plan.md) |
 
 ---
@@ -41,6 +42,8 @@ status: draft
 - Q-509 구현 묶음 2-3a 가 고칠 H2 · H7 · H11 결합 설명은 이제 `041_hook_deep_dive.md`(옛 473 · 632 행 — `§4.6` · `§4.7`)와 진입 파일 `§4.2`(옛 375 행 — 행 번호 그대로)에 있다 — 2-3a 계획의 행 번호는 바뀐다.
 
 ## 변경이력
+
+- **2026-11-20 (3차)** — 들이기 — 완료 796차 · 닫음.
 
 - **2026-11-20 (2차)** — 작업 단계 결과(1 · 2 · 3 절).
 

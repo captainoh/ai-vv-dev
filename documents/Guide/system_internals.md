@@ -436,9 +436,9 @@ doc-work §2 종료 모드
 
 | 절 | 무엇 | 파일 |
 |---|---|---|
-| §4.6 · §4.7 | hook 깊이 보기 — `session_close_notice.py` 한 파일 · `doc_check_notice.py` 와 `check_docs.run_one()` | [041_hook_deep_dive](system_internals/041_hook_deep_dive.md) |
-| §4.8 · §4.9 · §4.10 | 검사기 깊이 보기 — `check_change_contract.py` · `check_doc_staleness.py` · `check_answer.py` | [042_checker_deep_dive](system_internals/042_checker_deep_dive.md) |
-| §4.11 | 생성기 깊이 보기 — 색인 · 발췌 · 절 이름 사전과 참조 동기화 | [043_generator_deep_dive](system_internals/043_generator_deep_dive.md) |
+| §4.6 · §4.7 | hook 깊이 보기 — `session_close_notice.py` 한 파일 · `doc_check_notice.py` 와 `check_docs.run_one()` | [041_hook_deep_dive](system_internals/041_hook_deep_dive.md)<!--r728719028696--> |
+| §4.8 · §4.9 · §4.10 | 검사기 깊이 보기 — `check_change_contract.py` · `check_doc_staleness.py` · `check_answer.py` | [042_checker_deep_dive](system_internals/042_checker_deep_dive.md)<!--r843647099196--> |
+| §4.11 | 생성기 깊이 보기 — 색인 · 발췌 · 절 이름 사전과 참조 동기화 | [043_generator_deep_dive](system_internals/043_generator_deep_dive.md)<!--r104119580843--> |
 
 ---
 
@@ -637,7 +637,7 @@ python scripts/check_docs.py --root <루트> --print-config
 
 ## 변경이력
 
-- **2026-11-20 (2차)** — 호출 순서의 «깊이 보기» 여섯 절(§4.6 ~ §4.11)을 짝 폴더 `system_internals/` 의 세 파일로 뗐다 — 문장은 그대로 · 절 번호도 그대로 · 그 자리에 «깊이 보기 — 어느 파일에 있나» 대응표(`Q-517`). 경위: [Q-517 계획서](../Works/system_internals_split_q517/work_plan.md)
+- **2026-11-20 (2차)** — 호출 순서의 «깊이 보기» 여섯 절(§4.6 ~ §4.11)을 짝 폴더 `system_internals/` 의 세 파일로 뗐다 — 문장은 그대로 · 절 번호도 그대로 · 그 자리에 «깊이 보기 — 어느 파일에 있나» 대응표(`Q-517`). 경위: [Q-517 계획서](../Works/system_internals_split_q517/work_plan.md)<!--r376690942512-->
 
 - **2026-11-20** — `then.has` 문단에 목록 꼴 한 줄(`Q-510`).
 

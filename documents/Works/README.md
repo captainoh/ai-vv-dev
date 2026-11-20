@@ -655,6 +655,7 @@ tag: t489237488650
 | `syrs_rationale_extract` | [`SyRS` 본문의 «판단 경위» 를 걷었다](syrs_rationale_extract/walkthrough.md)<!--r332896180787--> | 2026-08-26 |
 | `syrs_split` | [SyRS 를 «폴더가 된 문서» 로 나눈다](syrs_split/walkthrough.md)<!--r564146302396--> | 2026-10-22 |
 | `syrs_trigger_ssot` | [여섯 번 울린 종을 아무도 못 들었다](syrs_trigger_ssot/walkthrough.md)<!--r221122372840--> | 2026-08-30 |
+| `system_internals_split_q517` | [개발자용 안내서 나누기(Q-517)](system_internals_split_q517/walkthrough.md)<!--r660217885295--> | 2026-11-20 |
 | `table_pipe_repeat` | [`검사 W1` 이 원인을 말하게 한다 (301차)](table_pipe_repeat/walkthrough.md)<!--r409229800197--> | 2026-08-26 |
 | `tag_alias_bulk` | [`SDD` 정합 + 체계 절 별명 51개](tag_alias_bulk/walkthrough.md)<!--r769471935945--> | 2026-08-18 |
 | `tag_alias_derivation` | [별명을 «사전에서만» 파생시킨다](tag_alias_derivation/walkthrough.md)<!--r184424068495--> | 2026-09-09 |

@@ -2,6 +2,7 @@
 type: guide
 updated: 2026-11-20
 status: reviewed
+tag: t728719028696
 source:
   - hooks/session_close_notice.py
   - hooks/doc_check_notice.py

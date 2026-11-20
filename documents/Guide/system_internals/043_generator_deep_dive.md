@@ -2,6 +2,7 @@
 type: guide
 updated: 2026-11-20
 status: reviewed
+tag: t104119580843
 source:
   - scripts/gen_common.py
   - scripts/gen_tags.py

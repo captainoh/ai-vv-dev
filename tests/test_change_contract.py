@@ -481,8 +481,13 @@ class PhaseToFeaturePlan(unittest.TestCase):
     # ── 엔진 0.4.0 — 대상을 «트리거에서» 끌어내고 «가리키나» 를 본다 (2026-09-26 · Phase 226)
     #  🔴 종전 시험 `test_plan_edited_together_clears` 는 계획서에 «아무 줄» 을 더해도 접히는 것을
     #     «이행» 으로 굳혔다 — 그 성질이 곧 Phase 4건이 샌 구멍이라 V2 로 바꿨다.
+    #  🔴 2026-11-20(Q-513 · ADR-DS-0033) — 링크 항목의 대상이 계획서에서 Phase 색인으로 옮겼다.
+    #     Phase 를 닫을 때 계획서 변경이력에 Phase 줄을 쓰지 않는다 — 색인 행이 그 링크를 갖는다.
     LINK = "- [Phase 99](feature_task/phase_99.md) — 무언가\n"
+    ROW = "| 99 | [무언가 ✅ (2026-11-20)](feature_task/phase_99.md) | 🟢 |\n"
+    INDEX = "documents/Implementation/rule_monitoring/doc_checker/feature_task.md"
     OTHER_PLAN = "documents/Implementation/rule_monitoring/hooks/feature_plan.md"
+    OTHER_INDEX = "documents/Implementation/rule_monitoring/hooks/feature_task.md"
     OTHER_PHASE = "documents/Implementation/rule_monitoring/hooks/feature_task/phase_7.md"
 
     def _items(self, r: "_Repo", link: bool) -> list[dict]:
@@ -502,24 +507,35 @@ class PhaseToFeaturePlan(unittest.TestCase):
             self.assertEqual([i["state"] for i in link], ["todo"])
             self.assertEqual(link[0]["needle"], "feature_task/phase_99.md")
 
-    def test_V2_plan_with_link_clears(self):
-        """이행 — 그 계획서에 이 Phase 링크 한 줄을 더하면 **둘 다 접힌다**."""
+    def test_V2_index_row_and_plan_edit_clear(self):
+        """이행 — 색인을 다시 지어 그 행이 서고 계획서 frontmatter 를 고치면 **둘 다 접힌다**."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.PHASE, "## Phase 99 — 무언가\n")
+            r.write(self.INDEX, "# 진척\n\n" + self.ROW)
+            r.write(self.PLAN, "---\nupdated: 2026-11-20\n---\n# 계획\n\n본문.\n")
+            self.assertNotIn(self.RULE, r.pending(), "색인 행과 계획서를 고쳤는데도 지적이 남았다")
+
+    def test_V2b_plan_link_no_longer_clears(self):
+        """🔴 Q-513 — 계획서 변경이력에 Phase 줄을 써도 **링크 항목은 접히지 않는다** — 대상이 색인이다."""
         with _Repo() as r:
             self._seed(r)
             r.write(self.PHASE, "## Phase 99 — 무언가\n")
             r.write(self.PLAN, "# 계획\n\n본문.\n\n## 변경이력\n\n" + self.LINK)
-            self.assertNotIn(self.RULE, r.pending(), "링크 한 줄을 더했는데도 지적이 남았다")
+            link = self._items(r, link=True)
+            self.assertEqual([i["path"] for i in link], [self.INDEX])
+            self.assertEqual([i["state"] for i in link], ["todo"])
 
-    def test_V3_other_feature_plan_does_not_clear(self):
-        """🔴 남의 계획서 — 다른 Feature 계획서만 고치면 **안 접힌다**(종전 글로브는 접혔다)."""
+    def test_V3_other_feature_index_does_not_clear(self):
+        """🔴 남의 색인 — 다른 Feature 의 색인만 그 링크를 가져도 **안 접힌다**."""
         with _Repo() as r:
             self._seed(r)
-            r.write(self.OTHER_PLAN, "# 남의 계획\n\n" + self.LINK)
+            r.write(self.OTHER_INDEX, "# 남의 진척\n\n" + self.ROW)
             r.commit()
             r.write(self.PHASE, "## Phase 99 — 무언가\n")
-            r.write(self.OTHER_PLAN, "# 남의 계획\n\n" + self.LINK + "- 한 줄 더\n")
+            r.write(self.OTHER_INDEX, "# 남의 진척\n\n" + self.ROW + "| 1 | 한 줄 더 | 🟢 |\n")
             link = self._items(r, link=True)
-            self.assertEqual([i["path"] for i in link], [self.PLAN], "끌어낸 대상이 그 Feature 계획서가 아니다")
+            self.assertEqual([i["path"] for i in link], [self.INDEX], "끌어낸 대상이 그 Feature 색인이 아니다")
             self.assertEqual([i["state"] for i in link], ["todo"])
             self.assertIn(self.RULE, r.pending())
 
@@ -529,7 +545,8 @@ class PhaseToFeaturePlan(unittest.TestCase):
         «고쳤나»(frontmatter) 항목은 종전처럼 묻는다 — 그 계획서를 안 고쳤기 때문이다.
         """
         with _Repo() as r:
-            r.write(self.PLAN, "# 계획\n\n## 변경이력\n\n" + self.LINK)
+            r.write(self.PLAN, "# 계획\n")
+            r.write(self.INDEX, "# 진척\n\n" + self.ROW)
             r.write(self.PHASE, "## Phase 99 — 무언가\n")
             r.commit()
             r.write(self.PHASE, "## Phase 99 — 무언가 (오타 고침)\n")
@@ -537,26 +554,27 @@ class PhaseToFeaturePlan(unittest.TestCase):
             self.assertEqual([i["state"] for i in self._items(r, link=False)], ["todo"])
 
     def test_V5_items_per_trigger(self):
-        """두 Feature 에 새 Phase 하나씩 — 항목이 **트리거마다** 서고 각자 자기 계획서를 본다."""
+        """두 Feature 에 새 Phase 하나씩 — 항목이 **트리거마다** 서고 각자 자기 Phase 색인을 본다."""
         with _Repo() as r:
             self._seed(r)
             r.write(self.OTHER_PLAN, "# 남의 계획\n")
             r.commit()
             r.write(self.PHASE, "## Phase 99 — 무언가\n")
             r.write(self.OTHER_PHASE, "## Phase 7 — 다른 것\n")
-            r.write(self.PLAN, "# 계획\n\n" + self.LINK)       # 한쪽만 가리킨다
+            r.write(self.INDEX, "# 진척\n\n" + self.ROW)       # 한쪽만 가리킨다
             link = {i["trigger"]: i for i in self._items(r, link=True)}
             self.assertEqual(set(link), {self.PHASE, self.OTHER_PHASE})
-            self.assertEqual(link[self.PHASE]["path"], self.PLAN)
+            self.assertEqual(link[self.PHASE]["path"], self.INDEX)
             self.assertEqual(link[self.PHASE]["state"], "done_has")
-            self.assertEqual(link[self.OTHER_PHASE]["path"], self.OTHER_PLAN)
+            self.assertEqual(link[self.OTHER_PHASE]["path"], self.OTHER_INDEX)
             self.assertEqual(link[self.OTHER_PHASE]["state"], "todo")
 
-    # ── 짝 파일 — 변경이력을 같은 폴더 CHANGELOG.md 로 옮긴 계획서 (2026-11-20 · Q-510 · ADR-DS-0032)
+    # ── 짝 파일 — 변경이력을 같은 폴더 CHANGELOG.md 로 옮긴 계획서 (Q-510 · ADR-DS-0032)
+    #    2026-11-20(Q-513) 부터 짝 파일도 링크 항목의 대상이 아니다.
     CHANGELOG = "documents/Implementation/rule_monitoring/doc_checker/CHANGELOG.md"
 
-    def test_V6_changelog_sibling_link_clears(self):
-        """이행 — 계획서가 아니라 짝 `CHANGELOG.md` 가 가리켜도 **링크 항목이 접힌다**."""
+    def test_V6_changelog_sibling_link_no_longer_clears(self):
+        """🔴 Q-513 — 짝 `CHANGELOG.md` 가 가리켜도 **링크 항목은 접히지 않는다** — 보고는 색인으로."""
         with _Repo() as r:
             self._seed(r)
             r.write(self.CHANGELOG, "# 변경이력\n\n")
@@ -564,19 +582,8 @@ class PhaseToFeaturePlan(unittest.TestCase):
             r.write(self.PHASE, "## Phase 99 — 무언가\n")
             r.write(self.CHANGELOG, "# 변경이력\n\n" + self.LINK)
             link = self._items(r, link=True)
-            self.assertEqual([i["state"] for i in link], ["done_has"])
-            self.assertEqual(link[0]["path"], self.CHANGELOG)
-
-    def test_V7_neither_points_reports_plan(self):
-        """🔴 짝 파일이 있어도 둘 다 안 가리키면 **운다** — 보고는 첫 대상(계획서)으로."""
-        with _Repo() as r:
-            self._seed(r)
-            r.write(self.CHANGELOG, "# 변경이력\n\n- 다른 줄\n")
-            r.commit()
-            r.write(self.PHASE, "## Phase 99 — 무언가\n")
-            link = self._items(r, link=True)
             self.assertEqual([i["state"] for i in link], ["todo"])
-            self.assertEqual(link[0]["path"], self.PLAN)
+            self.assertEqual(link[0]["path"], self.INDEX)
 
 
 @unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «사라진 것» 을 diff 로 판정한다")

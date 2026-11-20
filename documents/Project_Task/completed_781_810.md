@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 790 | 2026-11-20 | [Phase 를 닫을 때 Feature 계획서 변경이력에 Phase 줄을 쓰지 않는다 — Phase 색인이 그 몫이다(`Q-513`) · `v8.316`](completed_781_810/entry_2026-11-20_q513_feature_plan_no_phase_lines.md) | — |
 | 789 | 2026-11-20 | [다국어 지원의 공개 전 몫을 들였다 — 응답 언어 줄을 «사용자의 언어로» · `README` · `Guide` 영어 진입 · skill description 영어 «When to use»(`Q-509` 의 일부) · 판 그대로](completed_781_810/entry_2026-11-20_q509_multilingual_bundle1.md)<!--r816781573570--> | — |
 | 788 | 2026-11-20 | [fast-forward 와 들이기의 표기를 하나로 맞췄다 — fast-forward 는 영어 그대로 · 들이기는 «들이기 단계(landing)»(`Q-511`) · 판 그대로](completed_781_810/entry_2026-11-20_q511_ff_landing_terms.md) | — |
 | 787 | 2026-11-20 | [문턱을 넘은 Feature 계획서의 변경이력을 같은 폴더 `CHANGELOG.md` 로 뗐다 — `doc_checker` 계획서가 첫 대상(`Q-510`) · `v8.315`](completed_781_810/entry_2026-11-20_q510_feature_changelog_split.md) | — |

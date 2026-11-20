@@ -64,6 +64,7 @@ tag: t766860068899
 | 234 | [신선도 `--source` 는 어느 모드든 `--file` 과 함께다 (2026-11-12)](feature_task/phase_234.md)<!--r336724388657--> | 🟢 |
 | 235 | [신선도 «근거 하나로 모아 찍기» — `--source <근거> --all-users` (2026-11-14)](feature_task/phase_235.md)<!--r344495083498--> | 🟢 |
 | 236 | [계약의 `from_trigger` 가 `has` 와 함께면 목록을 받는다 `Q-510` (2026-11-20)](feature_task/phase_236.md)<!--r802208338995--> | 🟢 |
+| 237 | [계약 `phase-to-feature-plan` 의 링크 항목이 Phase 색인을 본다 `Q-513` (2026-11-20)](feature_task/phase_237.md)<!--r883285126725--> | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

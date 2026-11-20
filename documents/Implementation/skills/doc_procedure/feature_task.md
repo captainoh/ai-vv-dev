@@ -161,6 +161,7 @@ tag: t662879854391
 | 274 | [Phase 274 ✅ — 나눈 뒤 확인 도구가 번호 형제 파일 꼴을 좁게 읽는다 `Q-508` (2026-11-20)](feature_task/phase_274.md)<!--r964639669270--> | 🟢 |
 | 275 | [`doc-impl` 차례 3 이 짝 `CHANGELOG.md` 를 안다 `Q-510` (2026-11-20)](feature_task/phase_275.md)<!--r255517596047--> | 🟢 |
 | 276 | [skill description 에 영어 «When to use» 를 더한다 `Q-509` 묶음 1 (2026-11-20)](feature_task/phase_276.md)<!--r498667420045--> | 🟢 |
+| 277 | [`doc-impl` «Phase 를 닫을 때» 가 계획서에 Phase 줄을 쓰지 않는다 `Q-513` (2026-11-20)](feature_task/phase_277.md)<!--r607303008244--> | 🟢 |
 
 ## 관찰 기록
 

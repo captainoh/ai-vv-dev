@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-20
-status: draft
+status: closed
+tag: t575827054976
 ---
 
 # 번호 장부가 새 Feature 의 첫 Phase 를 발급한다 — 계획
@@ -9,7 +10,7 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-518](../../Project_Task.md)<!--r981854147632--> |
+| **대기열** | [Q-518](../../Project_Task/completed_781_810/entry_2026-11-20_q518_ledger_new_feature.md)<!--r981854147632--> |
 | **이 가지** | `aas-worker-20261120-j` · 바탕 `main` `b70ff907` · 판 `v8.317` · Q-509 구현 묶음 2-2 와 병렬(조정자 AI 세션 조정자_2026-11-20) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md`(감시 설계 25.4 절 [DD-RM-79]<!--r220421373998--> 의 `reserve Phase` 불릿 하나 — 아래 4 절) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(새 항목 하나) |
@@ -26,7 +27,7 @@ status: draft
 | **필요한 번호** | Phase 1(Feature `rule_monitoring/doc_checker`) · 대기열 0 · 요구 0 · 시나리오 0 · 설계 항목 0 · 시험 항목 0 · 완료 차수 1 은 들이기 단계 — 받지 않았다(조정자 AI 세션이 장부로 준다) |
 | **결정** | 위임 — 사람 «Q-518를 병렬로 진행가능한가?» · 고른 답 «지금 병렬로 (권장)» · «위임 — 사슬 승인 포함 (권장)»(2026-11-20 · 조정자 AI 세션이 전함) — 계획 승인 · `SDD` 층 승인 · 판 올림 판정 · 커밋 · push 는 조정자 AI 세션이 한다 · 끝에 사람의 최종 평가 |
 | **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 Feature `rule_monitoring/doc_checker` 에 Phase 하나(장부를 고친 앞 Phase 들과 같은 자리) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r153986796935--> · 결과는 [walkthrough](walkthrough.md)<!--r120211597685--> |
 | **작성** | 2026-11-20 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261120-j` · 떼어 낸 작업 폴더 · 바탕 `b70ff907`) |
 
 **최종 업데이트:** 2026-11-20 · **작성자:** Claude (Opus 5.5)
@@ -186,9 +187,18 @@ status: draft
 
 ## 11. 결과
 
-(마감 때 채운다)
+| 걸음 | 결과 |
+|---|---|
+| 계획 | 조정자 «Q-518 계획 — 권고대로»(안 (가) · Phase 자리 doc_checker · 판 올림 · 이행 없음) |
+| `SDD` 층 | 감시 설계 `250` 25.4 절 [DD-RM-79]<!--r220421373998--> 불릿 · 변경이력 — 표면 물음 2 · 지적 0 · 조정자 승인 · 커밋 `f6c3d3e0` |
+| 코드 · 시험 | `cmd_reserve` · 새 `planned_feature` · 시험 `NewFeature` 여섯(고치기 전 5 실패 · 1 지킴) · [Phase 304](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_304.md)<!--r984219036664--> · 커밋 `6361cd30` |
+| 들이기 | 판 `v8.318`(이행 없음) · 완료 794차 · `Q-518` 칸 지움 |
+
+계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r120211597685--> 가 갖는다.
 
 ## 변경이력
+
+- **2026-11-20 (들이기)** — 결과 절 · `status: closed`(작업자 AI 세션 `aas-worker-20261120-j`).
 
 - **2026-11-20** — 계획 단계 첫 판(작업자 AI 세션 `aas-worker-20261120-j`).
 

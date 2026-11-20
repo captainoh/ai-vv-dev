@@ -1,7 +1,8 @@
 ---
 type: phase
 updated: 2026-11-20
-status: draft
+status: closed
+tag: t984219036664
 ---
 
 ## Phase 304 — 장부가 계획서 «변경 대상» 에 적힌 새 Feature 의 첫 Phase 를 발급한다 (2026-11-20)
@@ -9,16 +10,16 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [303](phase_303.md)<!--r778386650581--> · 경위: 조율형 — [Q-518 계획서](../../../../Works/ledger_new_feature_q518/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [303](phase_303.md)<!--r778386650581--> · 경위: 조율형 — [Q-518 계획서](../../../../Works/ledger_new_feature_q518/work_plan.md)<!--r575827054976--> |
 | **대기열** | `Q-518` |
 | **이행** | 감시 설계 [DD-RM-79]<!--r220421373998-->(`reserve Phase` 는 두 마디 꼴만 받고, 원래 작업 폴더에 있거나 계획서 «변경 대상» 에 적힌 Feature 를 받는다) |
 | **변경 대상** | `scripts/number_ledger.py`(`cmd_reserve` 의 Phase 갈래 · 새 `planned_feature`) · 시험 `tests/test_number_ledger.py`(`NewFeature`) |
-| **상태** | 작업 단계(2026-11-20) — 들이기 단계에서 닫는다 |
+| **상태** | 닫았다(2026-11-20) — 완료 794차 · 판 `v8.318` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261120-j` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/ledger_new_feature_q518/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/ledger_new_feature_q518/work_task.md)<!--r153986796935--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -43,9 +44,11 @@ status: draft
 
 ### 3. 계획대로 되지 않은 것
 
-- 없다(작업 단계 기준) — 들이기 단계에서 달라지면 여기에 더한다.
+- 없다 — 코드 · 시험은 계획서 4 · 6 절 그대로 갔다. 들이기에서 달라진 것은 [결과 보고](../../../../Works/ledger_new_feature_q518/walkthrough.md)<!--r120211597685--> 가 갖는다.
 
 ## 변경이력
+
+- **2026-11-20 (들이기)** — 닫았다 · 완료 794차 · `v8.318`(Claude Opus 5.5).
 
 - **2026-11-20** — 작업 단계(Claude Opus 5.5).
 

@@ -1,6 +1,6 @@
 ---
 type: moc
-updated: 2026-11-04
+updated: 2026-11-20
 status: reviewed
 entrypoint: file
 tag: t230848911510
@@ -42,7 +42,7 @@ tag: t230848911510
 | **어디서 도나 · 알고 쓸 한계는** | [Guide/support_and_limits.md](Guide/support_and_limits.md)<!--r925536952542--> — 지원 범위 · 알려진 한계 · 문서 속 커밋 번호를 대응표로 푸는 법 |
 | **공개본을 어떻게 내보내나** | [Guide/public_export.md](Guide/public_export.md)<!--r172115493465--> — 관문 · 공개 전 검토(AI 판독 · 사람 판정) · 보내기 |
 | **어느 층에서 무엇이 정해지나** | [Guide/application_scope.md](Guide/application_scope.md)<!--r389222983588--> — 전역·작업공간·project |
-| 작업자의 커밋이 `main` 에 어떻게 들어가나 | [Guide/landing_and_fast_forward.md](Guide/landing_and_fast_forward.md)<!--r864898470914--> — 들이기 · fast-forward 의 그림과 까닭 |
+| 작업자의 커밋이 `main` 에 어떻게 들어가나 | [Guide/landing_and_fast_forward.md](Guide/landing_and_fast_forward.md)<!--r864898470914--> — 들이기 단계(landing) · fast-forward 의 그림과 까닭 |
 | 비기능 작업의 산물 | [Works/](Works/) |
 | 이 용어가 무슨 뜻인가 | [glossary.md](glossary.md)<!--r181968203246--> |
 | 설계 문서에 정할 일(«미정»)이 몇 개 남았나 | [metrics.md](metrics.md)<!--r936065561637--> — 생성물(`gen_undecided.py`) · 문서 루트마다 제 목록 |

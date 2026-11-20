@@ -30,7 +30,7 @@
 
 🔴 호출자 확인은 실수 방지이지 인증이 아니다([SR-210]<!--r216233988305-->).
 🔴 막는 것은 «등록된 병렬 가지» 뿐이다 — 핑퐁 가지 · 따르는 저장소 · 기준 가지(원래 작업 폴더가 꺼낸 가지 · DD-RM-79)는 해당 없음이다.
-🔴 `land` 는 들이는 가지가 꺼내진 작업 폴더에만 쓴다 — 원래 작업 폴더에 쓰면 앞으로 감기가 멈춘다(Q-459).
+🔴 `land` 는 들이는 가지가 꺼내진 작업 폴더에만 쓴다 — 원래 작업 폴더에 쓰면 fast-forward 가 멈춘다(Q-459).
 """
 from __future__ import annotations
 
@@ -799,7 +799,7 @@ def cmd_close_branch(orig: Path, a) -> int:
             and not (orig / LEDGER / f.parent.name / f.name).is_file()]
     if left:
         print(f"[장부] 거부 — 커밋본이 원래 작업 폴더에 아직 없는 발급: {', '.join(left)}. "
-              f"들였으면 들이는 작업자가 land → «Ledger: …» 커밋 → 앞으로 감기 · 쓰지 않을 것이면 release")
+              f"들였으면 들이는 작업자가 land → «Ledger: …» 커밋 → fast-forward · 쓰지 않을 것이면 release")
         return EXIT_REFUSE
     d = read_json(bf)
     lim = read_limit(orig)
@@ -897,7 +897,7 @@ def cmd_list(orig: Path, a) -> int:
 def cmd_land(root: Path, orig: Path, a) -> int:
     b = a.branch or current_branch(root)
     # 🔴 들이는 가지가 꺼내진 작업 폴더에만 쓴다 — 원래 작업 폴더에 쓰면 커밋본이 추적 안 된 파일로 남아
-    #    앞으로 감기가 «untracked would be overwritten» 으로 멈춘다(DD-RM-79 · Q-459 · 2026-11-17)
+    #    fast-forward 가 «untracked would be overwritten» 으로 멈춘다(DD-RM-79 · Q-459 · 2026-11-17)
     here = current_branch(root)
     if here != b:
         wt = branch_worktree(orig, b)

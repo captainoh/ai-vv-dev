@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-19
+updated: 2026-11-20
 status: draft
 tag: t682138365086
 source:
@@ -168,6 +168,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-20 (`Q-511`)** — `doc-coordinate` · `worker_side` · `handover` 의 낱말만 맞췄다 — 들이기 단계 첫 등장에 `landing` 병기 · 들이기 뜻 맨 동사를 «넣는다» · «들이기 단계를 마친 …» 으로 · «앞으로 감기» 를 `fast-forward` 와 그 풀이로. 동작이 그대로라 Phase 를 열지 않았다(조정자 «물음 3 가»). 경위: [Q-511 계획서](../../../Works/term_ff_landing_q511/work_plan.md)(Claude Opus 5.5).
 
 - **2026-11-20 (`Q-508`)** — [Phase 274](feature_task/phase_274.md)<!--r964639669270--> 을 열고 닫았다 — 나눈 뒤 확인 도구가 번호 형제 파일 꼴을 `--parts` 로 좁게 읽고 근거 밖 줄에 가리킴 수를 단다(설계 [DD-SK-01]<!--r359949656133-->)(Claude Opus 5.5).
 

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-19
+updated: 2026-11-20
 status: draft
 tag: t172115493465
 source: [scripts/export_public.py]
@@ -148,7 +148,7 @@ git diff --name-only $old HEAD
 python scripts/export_public.py --push
 ```
 
-- 관문을 «다» 지나야 보낸다 — `main` 은 fast-forward 로만, 대응표 · 뺀 닻 목록은 `history-map` 가지에 커밋 하나로.
+- 관문을 «다» 지나야 보낸다 — `main` 은 fast-forward(앞선 가지의 커밋을 그대로 이어 붙여 합침 커밋을 만들지 않는 합침)로만, 대응표 · 뺀 닻 목록은 `history-map` 가지에 커밋 하나로.
 - **뺀 닻 목록**(`excluded_anchors.txt`)은 뺀 문서에 있던 닻 번호를 한 줄에 하나씩 싣는다 — 받는 쪽(사이트)이 «대상 없음» 참조를 의도된 부재와 끊긴 참조로 가른다. 번호만 싣고, 뺄 것이 없어도 빈 파일로 간다.
   - 옛 tag 를 싣는 쪽은 가지 끝이 아니라 메시지가 `commit map for main <그 tag 의 공개8>` 인 `history-map` 커밋에서 읽는다 — 목록은 내보낼 때마다 다시 지어진다.
 - 공개용 원격을 «공개» 로 바꾸는 것은 도구가 하지 않는다 — 사람이 그 자리에서 정한다.
@@ -163,10 +163,10 @@ clone 이 없으면 7.1 은 건너뛴다 — 7.2 의 tag 는 릴리스마다 달
 
 | 누가 | clone 에 하는 일 |
 |---|---|
-| 내보낸 세션 — 작업 저장소에서 `--push` 를 돌린 세션 | **clone 을 움직이는 유일한 쪽**이다 — 빨리감기(7.1) · tag(7.2) |
+| 내보낸 세션 — 작업 저장소에서 `--push` 를 돌린 세션 | **clone 을 움직이는 유일한 쪽**이다 — fast-forward(7.1) · tag(7.2) |
 | 그 밖의 세션 · 도구 — plugin 원본으로 쓰는 세션 · `--source` 로 읽는 도구 | 읽기만 한다 — clone 에서 커밋 · pull · tag 를 하지 않는다 |
 
-### 7.1 보낼 때마다 — 빨리감기
+### 7.1 보낼 때마다 — fast-forward
 
 ```powershell
 git -C <공개 사본 clone> pull --ff-only
@@ -174,7 +174,7 @@ git -C <공개 사본 clone> rev-parse HEAD   # 보내기 출력의 «main <SHA>
 ```
 
 - `pull --ff-only` 가 실패하면(clone 에 원격에 없는 커밋이 있다) 멈추고 사람에게 묻는다 — clone 을 되돌리거나 덮어쓰지 않는다.
-- clone 을 plugin 원본(directory)으로 읽는 Claude 세션이 열려 있으면, 빨리감기 뒤 그 세션에서 `/reload-plugins` 를 한다.
+- clone 을 plugin 원본(directory)으로 읽는 Claude 세션이 열려 있으면, fast-forward 뒤 그 세션에서 `/reload-plugins` 를 한다.
 
 ### 7.2 릴리스마다 — tag
 
@@ -219,6 +219,8 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 
 ## 변경이력
 
+- **2026-11-20** — 낱말을 맞췄다(대기열 `Q-511` · Claude Opus 5.5) — «빨리감기» → `fast-forward`(첫 등장에 풀이 · §7.1 제목 · 용어 요약표 행 이름). 사람의 원문(2026-11-20 · 조정자 전달) «낱말별 판단 에서 권고안을 수용 함.».
+
 - **2026-11-19** — §5.1 «Claude Code 회차 — 사람이 돈다» 를 더했다 — 빈 설정 폴더 · 받은 사본으로 plugin 설치 · 채택 · 작업 하나 시작 · 마감 · 커밋. 설계 `140` 의 SDD §14.7 1겹 행 칸에 있던 사람 절차를 이리로 옮겼다(대기열 `Q-488` · Claude Opus 5.5). 경위: [묶음 2 계획서](../Works/deploy_export_q481_q488/work_plan.md)<!--r472629281830-->
 
 - **2026-10-30 (2차)** — §6 에 «뺀 닻 목록»(`history-map` 의 `excluded_anchors.txt`)과 옛 tag 를 싣는 쪽이 읽는 커밋 · 결과 줄의 `· 뺀 닻 <n>` 을 더했다. 경위: [Phase 14](../Implementation/deploy/public_export/feature_task/phase_14.md)<!--r105468085524--> · 대기열 `Q-324`
@@ -256,7 +258,7 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 | 판독 · 권고 · 판정 | AI 가 읽고 적는 것 · AI 의 제안 · 사람이 정한 것 |
 | 내용 해시 | 줄의 글자로 지은 번호 — 판정을 다시 묻지 않는 열쇠 |
 | 공개 사본 clone | 공개용 원격을 같은 장치에 받아 둔 것 — 작업 저장소와 커밋 번호가 다르다 |
-| 빨리감기(fast-forward) | 내 쪽에 새 커밋이 없을 때 원격의 끝으로 그대로 옮겨 가는 것 |
+| fast-forward | 앞선 가지의 커밋을 그대로 이어 붙여 합침 커밋을 만들지 않는 합침 — 내 쪽에 새 커밋이 없을 때 원격의 끝으로 그대로 옮겨 가는 것 |
 | 원본 커밋 | 정리하기 전 작업 저장소의 커밋 — 출력이 사라져도 작업 저장소에서 풀린다 |
 | 규칙 사본 · 보낸 기록 표 | 보낸 판의 정리 규칙(이 장치에만) · 보낼 때마다 공개 SHA · 원본 SHA · 규칙 지문을 쌓는 표 |
 | 출력 표지 | 그 폴더가 어떤 출력인지 가르는 하위 폴더 — `work/` · `copy/`(내보내기) · `verify/`(검증) |

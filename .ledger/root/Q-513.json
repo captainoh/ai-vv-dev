@@ -1,0 +1,9 @@
+{
+  "alias": "Q-513",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261120-e",
+  "issued_at": "2026-11-20T11:28:14",
+  "by": "local_80d18fa5-6ed5-45c0-bd80-af4be2119186",
+  "purpose": "Feature 계획서 Phase 줄을 색인에만(다안 · Q-510 남은 것)"
+}

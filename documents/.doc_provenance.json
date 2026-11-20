@@ -536,5 +536,10 @@
   "documents/SDD/030_SDD_skills/0512_chain_review.md": {
     "obsidian/chain-review/src/": "b362ce76256e59de868bcb78bcd813910e1e8a0e33442be324b0fd58f02e7eeb",
     "install/deploy_obsidian_plugin.ps1": "7fcf5d97e486e97a6125f872e3e57b4d817c5c9abc500e92c76ab76ec40b1707"
+  },
+  "documents/Guide/landing_and_fast_forward.md": {
+    "skills/doc-coordinate/SKILL.md": "3108ce5d4eb1d8dea0f79030ee3d8be7cf3ef0df541fb4929b41913c9bc99248",
+    "skills/doc-work/references/worker_side.md": "4f1bdf3a0ffbf4d4f5baae3ac7c34efe0e86aa0b7d6dd3235bade3ba2c3a4498",
+    "scripts/number_ledger.py": "00dcf8b031e96ee06387cc929256faf06760c24cb89bd2daf0c4287e91f5d6a7"
   }
 }

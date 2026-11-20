@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-20
-status: draft
+status: closed
+tag: t940224524584
 ---
 
 # Feature 계획서 변경이력의 자리 — Q-510 계획
@@ -9,7 +10,7 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-510](../../Project_Task.md)<!--r181964704596--> `doc_checker` 의 Feature 계획서를 나눌지 · 어떻게 나눌지 정한다 |
+| **대기열** | [Q-510](../../Project_Task/completed_781_810/entry_2026-11-20_q510_feature_changelog_split.md)<!--r181964704596--> `doc_checker` 의 Feature 계획서를 나눌지 · 어떻게 나눌지 정한다 |
 | **왜 지금** | 트리거(«그 계획서를 다음에 고칠 때»)는 아직 오지 않았다 — 사람이 알고 연다(2026-11-20 «Q-510, Q-511 을 묶음 또는 병렬로 진행 하고자 함.») |
 | **정한 안** | **가) 같은 폴더 짝 파일로 «분리만» · i) `D69` 가 운 계획서만** — 사람 «가) 같은 폴더 짝 파일 (권장)» · «i) 문턱 넘은 것만 (권장)»(2026-11-20 · 조정자 전달) |
 | **변경 대상** | `documents/documentation_system/050_format.md`([체계 §5.1]<!--r682374265893--> «변경이력 분리» 예외 — 100 행 «대상» 칸에 셋째 대상 한 마디 · 113 행 «분리만» 표 예에 Feature 계획서 한 마디 · 119 행 «단일 파일에서는 여전히 금지다» 아래 조건 한두 줄(`D69` 가 울 때 · 같은 폴더 · 계획서에 가리킴 한 줄) — 그 밖의 절은 고치지 않는다) |
@@ -21,7 +22,7 @@ status: draft
 | **변경 대상** | `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(변경이력 구역을 짝 파일로 옮기고 그 자리에 가리킴 한 줄) · `documents/Implementation/rule_monitoring/doc_checker/CHANGELOG.md`(새 파일 — 이름은 다른 계열이 쓰는 `CHANGELOG.md`) |
 | **변경 대상** | `documents/Implementation/rule_monitoring/doc_checker/feature_task/`(새 Phase — 검사기 · 나누기) · `documents/Implementation/rule_monitoring/relation_checkers/feature_task/`(새 Phase — 계약 엔진) · `documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md`(변경이력 한 줄) · `documents/Implementation/documentation_system/doc_rules/feature_task/`(새 Phase — 규격) · `documents/Implementation/documentation_system/doc_rules/feature_plan.md`(**변경이력 맨 위 한 줄뿐** — 새 Phase 링크 · 계약 `has` 몫 · 본문 · frontmatter 의 `implements` 는 안 고친다) · `documents/Implementation/skills/doc_procedure/feature_task/`(새 Phase — skill) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(**변경이력 맨 위 한 줄뿐** — 같은 까닭 · `updated` 날짜만 함께) — Phase 번호는 장부 |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/040_relation.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(계약 엔진 설계 [DD-RM-05]<!--r442485736559--> — `8a15ae09` 로 커밋) |
-| **계획 밖 후보 — 멈춰 물음** | `documents/Reference/change_contract_internals.md` · `documents/Guide/system_internals.md` — 계약 엔진의 `from_trigger` · `has` 를 설명하는 안내서(계획 점검 물음 1). 목록 꼴 한 마디를 더할지 조정자 AI 세션에게 묻는다 |
+| **변경 대상** | `documents/Reference/change_contract_internals.md` · `documents/Guide/system_internals.md`(**계획 밖 · 들이기 전 더함** — 계약 엔진의 `from_trigger` · `has` 를 설명하는 안내서에 목록 꼴 한 마디 · 조정자 «Q-510 계획 밖 안내서 — 고침» 2026-11-20) |
 | **변경 대상** | `documents/documentation_system/Changelog/` · `documents/documentation_system/migration_table.md` · `.doccheck.json`(판 올림 차례 — 판 번호는 들일 때) |
 | **변경 대상** | `documents/Works/feature_plan_changelog_q510/work_plan.md` · `documents/Works/feature_plan_changelog_q510/work_task.md` · `documents/Works/feature_plan_changelog_q510/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md` · `documents/Project_Task/completed_*`(완료 항목 — 차수는 들일 때) · `documents/documentation_system/CHANGELOG.md`(생성물) · 각 Feature `feature_task.md`(Phase 색인 — 생성물) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Traceability.md` · `documents/metrics.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` · `.doc_warnings.json`(`D69` 한 건이 준다) · `.ledger/root/` |
@@ -30,7 +31,7 @@ status: draft
 | **판 올림 예측** | 올림 — 규격 문장 · 검사기 · 계약이 바뀐다 · 범위 i 라 따르는 저장소의 이행은 없다(이행표 «문턱을 넘으면 뗀다» 한 줄) |
 | **검사 무게** | 보통 — `check_all` · 회귀(계약 · 검사기 시험) · 나눈 계획서는 `split_verify.py` 대신 링크 · `검사 R2` 로 맞댄다 |
 | **재료** | [문서 나누기 결과 보고](../doc_split_q495/walkthrough.md)<!--r992408017227--> «남은 것» · [Q-495 계획서](../doc_split_q495/work_plan.md)<!--r147527759488--> 3.2 · 4.2 절(문서 B 분석) · [ADR-DS-0007](../../documentation_system/Decisions/ADR-DS-0007_changelog_placement.md)<!--r219697160942--> |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r969690755984--> · 결과는 [walkthrough](walkthrough.md)<!--r198389385008--> |
 | **결정** | 위임 — 사람 «Q-510, Q-511 을 묶음 또는 병렬로 진행 하고자 함.» · 고른 답 «두 묶음 병렬 (권장)» · «위임 · Q-510 방식만 사람 (권장)»(2026-11-20 · 조정자 전달) — **«변경이력을 어디 두나 · 어떻게 나누나» 는 사람이 정한다** · 그 밖은 조정자 AI 세션이 정하고 진척의 «최종 평가 목록» 에 오른다 |
 
 **최종 업데이트:** 2026-11-20 · **작성자:** Claude (Opus 5.5)
@@ -170,7 +171,14 @@ Q-495 계획서 3.2 절이 넷을 찾았다. 이번에 열어 다시 확인하�
 > 가 · 나 · 다는 판을 올립니다 — i 면 따르는 저장소는 할 일이 없습니다.
 > 답 예시: «Q-510 계획 — 가) · i)»
 
+## 7. 결과
+
+- 사람이 가 · i 를 골랐고(«가) 같은 폴더 짝 파일 (권장)» · «i) 문턱 넘은 것만 (권장)»), 그대로 들였다 — 완료 787차 · `v8.315`.
+- 계획과 달라진 것과 남은 것은 [결과 보고](walkthrough.md)<!--r198389385008--> 가 갖는다.
+
 ## 변경이력
+
+- **2026-11-20** — 마감 — 결과 절 · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-20** — 착수 — 계획서(Claude Opus 5.5).
 

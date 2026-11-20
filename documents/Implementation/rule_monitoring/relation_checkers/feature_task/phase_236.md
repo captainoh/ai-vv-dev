@@ -1,7 +1,8 @@
 ---
 type: phase
 updated: 2026-11-20
-status: draft
+status: closed
+tag: t802208338995
 ---
 
 ## Phase 236 — 계약의 `from_trigger` 가 `has` 와 함께면 목록을 받는다 `Q-510` (2026-11-20)
@@ -9,16 +10,16 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r391690730822--> · 앞 Phase [235](phase_235.md)<!--r344495083498--> · 경위: 조율형 — [Q-510 계획서](../../../../Works/feature_plan_changelog_q510/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r391690730822--> · 앞 Phase [235](phase_235.md)<!--r344495083498--> · 경위: 조율형 — [Q-510 계획서](../../../../Works/feature_plan_changelog_q510/work_plan.md)<!--r940224524584--> |
 | **대기열** | `Q-510` |
 | **이행** | 감시 설계 [DD-RM-05]<!--r442485736559-->(「대상을 트리거에서 끌어낸다」 — 목록은 `has` 와 함께만) |
 | **변경 대상** | `scripts/check_change_contract.py`(`_templates` · `_trigger_items` · `contract_health`) · `documents/change_contract.common.yaml`(`phase-to-feature-plan`) · 시험 `tests/test_change_contract.py` |
-| **상태** | 작업 단계(2026-11-20) — 들일 때 닫는다 |
+| **상태** | 닫았다(2026-11-20) — 완료 787차 · `v8.315` · 배포(`sync_all`)는 원래 작업 폴더에서 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261120-f` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/feature_plan_changelog_q510/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/feature_plan_changelog_q510/work_task.md)<!--r969690755984--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -28,6 +29,7 @@ status: draft
   종전처럼 `str()` 로 보면 목록의 대괄호를 글로브로 읽어 멀쩡한 규칙이 울었을 것이다.
 - **공통 계약 `phase-to-feature-plan`** 의 링크 항목이 `["{dir}/../feature_plan.md", "{dir}/../CHANGELOG.md"]` 를 본다.
 - 엔진 판 번호(`ENGINE_VERSION`)는 올리지 않았다 — 키를 늘리지 않고 값의 꼴만 넓혔다.
+- 안내서 둘에 목록 꼴 한 마디 — `documents/Reference/change_contract_internals.md`(흐름도 · 완료 판정 표 · 예시) · `documents/Guide/system_internals.md`(완료 판정 문단). 계획 밖이었고 조정자 «Q-510 계획 밖 안내서 — 고침» 으로 들이기 전에 더했다.
 
 ### 2. 시험
 
@@ -42,6 +44,8 @@ status: draft
 고친 뒤 — 계약 시험 82 통과 · 1 기대된 실패(2026-11-20 · 작업 단계).
 
 ## 변경이력
+
+- **2026-11-20 (닫음)** — 들이기 · 완료 787차 · `v8.315`(Claude Opus 5.5).
 
 - **2026-11-20** — 작업 단계(Claude Opus 5.5).
 

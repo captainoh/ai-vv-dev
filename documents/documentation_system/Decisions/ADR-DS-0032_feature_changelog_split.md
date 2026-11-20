@@ -3,6 +3,7 @@ type: decision
 id: ADR-DS-0032
 updated: 2026-11-20
 status: accepted
+tag: t478453053325
 supersedes: []
 relates: [ADR-DS-0007]
 ---
@@ -79,11 +80,11 @@ relates: [ADR-DS-0007]
 - 검사기: `Implementation` 폴더가 `changelog` 를 받는다.
 - 변경 계약: 공통 계약 «Phase 를 계획서가 가리키나» 가 계획서와 짝 파일 둘 중 한 곳을 본다 — 설계는 [DD-RM-05]<!--r442485736559--> 가 갖는다.
 - skill: `doc-impl` 차례 3 이 짝 파일이 있으면 그쪽에 쓴다.
-- 경위: [계획서](../../Works/feature_plan_changelog_q510/work_plan.md)
+- 경위: [계획서](../../Works/feature_plan_changelog_q510/work_plan.md)<!--r940224524584-->
 
 ## 변경이력
 
-- **2026-11-20** — 최초 작성(Claude Opus 5.5 · 작업자 AI 세션). 사용자 결정(2026-11-20)을 기록했다 — 번호는 들일 때 `main` 의 다음 번호로 맞춘다.
+- **2026-11-20** — 최초 작성(Claude Opus 5.5 · 작업자 AI 세션). 사용자 결정(2026-11-20)을 기록했다 — 번호는 들일 때 `main` 의 다음 번호인 것을 확인했다 · 체계 `v8.315`.
 
 ## 용어 요약표
 

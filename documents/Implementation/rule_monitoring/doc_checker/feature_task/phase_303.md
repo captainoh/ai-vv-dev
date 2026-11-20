@@ -1,7 +1,8 @@
 ---
 type: phase
 updated: 2026-11-20
-status: draft
+status: closed
+tag: t778386650581
 ---
 
 ## Phase 303 — 계획서 변경이력을 같은 폴더 `CHANGELOG.md` 로 옮겼다 `Q-510` (2026-11-20)
@@ -9,16 +10,16 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [302](phase_302.md)<!--r758683236252--> · 경위: 조율형 — [Q-510 계획서](../../../../Works/feature_plan_changelog_q510/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [302](phase_302.md)<!--r758683236252--> · 경위: 조율형 — [Q-510 계획서](../../../../Works/feature_plan_changelog_q510/work_plan.md)<!--r940224524584--> |
 | **대기열** | `Q-510` |
-| **이행** | 규격 [체계 §5.1]<!--r682374265893--> 셋째 대상(변경이력이 몸집인 Feature 계획서) · [ADR-DS-0032](../../../../documentation_system/Decisions/ADR-DS-0032_feature_changelog_split.md) |
+| **이행** | 규격 [체계 §5.1]<!--r682374265893--> 셋째 대상(변경이력이 몸집인 Feature 계획서) · [ADR-DS-0032](../../../../documentation_system/Decisions/ADR-DS-0032_feature_changelog_split.md)<!--r478453053325--> |
 | **변경 대상** | `feature_plan.md`(변경이력 구역 → 가리킴 한 줄) · `CHANGELOG.md`(새 파일 — 옮긴 819 줄) |
-| **상태** | 작업 단계(2026-11-20) — 들일 때 닫는다 |
+| **상태** | 닫았다(2026-11-20) — 완료 787차 · `v8.315` · 배포(`sync_all`)는 원래 작업 폴더에서 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261120-f` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/feature_plan_changelog_q510/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/feature_plan_changelog_q510/work_task.md)<!--r969690755984--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -35,6 +36,8 @@ status: draft
 | 크기 | 계획서 134,399 B → 40,014 B · `CHANGELOG.md` 95,524 B(누적이라 `검사 D69` 대상 밖) |
 
 ## 변경이력
+
+- **2026-11-20 (닫음)** — 들이기 · 완료 787차 · `v8.315`(Claude Opus 5.5).
 
 - **2026-11-20** — 작업 단계(Claude Opus 5.5).
 

@@ -640,7 +640,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-**이 계획서의 변경이력은 같은 폴더 [`CHANGELOG.md`](CHANGELOG.md) 가 갖는다** — 새 줄은 그 파일 맨 위에 쓴다.
+**이 계획서의 변경이력은 같은 폴더 [`CHANGELOG.md`](CHANGELOG.md)<!--r816159677606--> 가 갖는다** — 새 줄은 그 파일 맨 위에 쓴다.
 2026-11-20 에 문턱(`검사 D69`)을 넘어 문장 그대로 옮겼다([체계 §5.1]<!--r682374265893-->).
 
 ## 용어 요약표 ([WP-17]<!--r615032407641-->)

@@ -290,7 +290,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
-- **2026-11-20 (`Q-510`)** — [Phase 236](feature_task/phase_236.md) 을 열었다 — 계약의 `from_trigger` 가 `has` 와 함께면 목록을 받는다 · 공통 계약 `phase-to-feature-plan` 이 짝 `CHANGELOG.md` 도 본다(감시 설계 [DD-RM-05]<!--r442485736559-->). 경위: [Q-510 계획서](../../../Works/feature_plan_changelog_q510/work_plan.md)(Claude Opus 5.5).
+- **2026-11-20 (`Q-510` 닫음)** — [Phase 236](feature_task/phase_236.md)<!--r802208338995--> 을 열고 닫았다(완료 787차 · `v8.315`) — 계약의 `from_trigger` 가 `has` 와 함께면 목록을 받는다 · 공통 계약 `phase-to-feature-plan` 이 짝 `CHANGELOG.md` 도 본다(감시 설계 [DD-RM-05]<!--r442485736559-->). 경위: [Q-510 계획서](../../../Works/feature_plan_changelog_q510/work_plan.md)<!--r940224524584-->(Claude Opus 5.5).
 
 - **2026-11-14 (`Q-365` 닫음)** — [Phase 235](feature_task/phase_235.md)<!--r344495083498--> 을 열고 닫았다(완료 714차 · 판 그대로) — 신선도 «근거 하나로 모아 찍기»(`--source <근거> --all-users` · 감시 설계 [DD-RM-06]<!--r317732756789-->) · 첫 병렬 시범 · 번호는 조정자의 장부 발급(Claude Opus 5.5).
 

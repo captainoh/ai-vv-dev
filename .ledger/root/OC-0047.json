@@ -1,0 +1,9 @@
+{
+  "alias": "OC-0047",
+  "kind": "OC",
+  "space": "root",
+  "branch": "aas-worker-20261120-e",
+  "issued_at": "2026-11-20T12:50:47",
+  "by": "local_80d18fa5-6ed5-45c0-bd80-af4be2119186",
+  "purpose": "Q-509 묶음 2 project 표시 언어 + 개인 덮어쓰기"
+}

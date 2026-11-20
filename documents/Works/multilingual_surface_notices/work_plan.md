@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-20
-status: draft
+status: closed
 tag: t269014180164
 ---
 
@@ -14,8 +14,8 @@ tag: t269014180164
 | **변경 대상** | `scripts/check_surface.py`(화면 알림 · 회차 줄과 건너뜀 줄에 표지) |
 | **변경 대상** | `hooks/surface_check_notice.py`(«건너뛴다» 거르기 · `FINDING` 을 표지로) · `scripts/measure/count_c2_target.py`(`SUMMARY` 를 표지로) |
 | **변경 대상** | `scripts/check_answer.py`(화면 알림 일곱만 — 물음 3 가) |
-| **변경 대상** | `scripts/messages/ko.json` · `scripts/messages/en.json`(이름 `surface.*` · `answer.*` — en 도 이 묶음) |
-| **변경 대상** | 위 도구의 시험 — 자기 출력을 단언하던 줄을 이름 단언으로(`tests/message_assert.py`) |
+| **변경 대상** | `scripts/messages/ko.json` · `scripts/messages/en.json`(이름 `check_surface.*` · `check_answer.*` — en 도 이 묶음) |
+| **변경 대상** | 위 도구의 시험 — 자기 출력을 단언하던 줄을 이름 단언으로(`tests/message_assert.py`) · `tests/test_check_surface.py` · `tests/test_surface_fanout.py` · `tests/test_surface_reviewer_guard.py` · `tests/test_surface_coord_shape.py` · `tests/test_surface_log_judged.py` · `tests/test_surface_log_recheck.py` · 새 `tests/test_surface_refind_markers.py` |
 | **변경 대상** | `documents/Implementation/rule_monitoring/display_language/feature_task/`(새 Phase 한 편 — 번호는 작업 단계에서 장부) · `documents/Implementation/rule_monitoring/display_language/feature_plan.md`(만드는 차례 2 의 진행) |
 | **변경 대상** | `documents/Works/multilingual_surface_notices/work_plan.md` · `documents/Works/multilingual_surface_notices/work_task.md` · `documents/Works/multilingual_surface_notices/walkthrough.md` |
 | **고치지 않는 것** | `scripts/check_docs.py` · `scripts/check_all.py`(2-4a) · 설계 문서(규범은 2-4a 가 세운다 — 이 묶음은 따른다) · 답변 «형식 규칙»(대기열 새 항목 — 짝 계획서 «대기열에 등록할 후보» 절) · 표면 검토자에게 보내는 물음(`gen_surface_prompt.py` · `surface_candidates.py` — 물음 4 가 · 묶음 3) · 표면 검토 기록 파일에 쓰는 실패 문장과 등급 값(파일 내용 — 묶음 3) · `argparse` 도움말(2-5) |
@@ -26,7 +26,7 @@ tag: t269014180164
 | **제공 · 필요** | 제공 — 표면 검사기 · 답변 측정의 화면 알림이 표시 언어로 · 도구 사이 결합 셋이 표지로 · 필요 — 2-4a 의 규범 · 묶음 2-1 의 `display_language.bind` · `t` · `tests/message_assert.py` |
 | **사슬 항목** | 없음 — 설계 `DD-RM-88` ~ `90` 을 Feature `rule_monitoring/display_language` 가 이미 받는다 · 설계 · 시험 계획을 고치지 않는다 |
 | **새 Feature** | 없음 |
-| **판 올림 예측** | 안 올림(추정) — 검사가 짚는 대상 · 문턱 · 설정 열쇠가 그대로다 |
+| **판 올림 예측** | 안 올림(추정) — 검사가 짚는 대상 · 문턱 · 설정 열쇠가 그대로다 · **결과(2026-11-21 들이기)**: 안 올렸다 — 규격 · 검사 판정 · 설정 열쇠 · 기계용 출력 칸이 그대로다(화면 줄 끝에 표지가 붙었을 뿐 · `check_surface` 에는 `--json` 이 없다) |
 | **검사 무게** | 중간 — `check_surface` 화면 알림 19 · `check_answer` 7 · 결합 셋 · 표면 시험(20 파일 남짓 · 2026-11-20 `grep`) · 회귀 전체 · `check_all` |
 
 ---
@@ -101,6 +101,7 @@ tag: t269014180164
 |---|---|---|
 | 2026-11-20 | 사람의 원문(조정자 창 · 조정자가 전함) «2-4 물음 1 가 (권장)» · «2-4 물음 2 가 (권장)» · «2-4 물음 3 가 (권장)» · «2-4 물음 4 가 (권장)» | 2-4 계획에서 이 계획서를 나눠 썼다 · 작업 단계는 사람이 다시 연다 |
 | 2026-11-20 | 사람의 원문(조정자 창 · 조정자가 전함) «2-4b 열기» · 조정자 «작업 단계 시작» · 장부 발급 `Phase-rule_monitoring.display_language-5` | 계획을 2-4a 들인 결과(`v8.319` · 알림 이름 꼴 · 표지 꼴 · 사전 이름)와 맞댔다 — 어긋남 없음 · 이름은 `check_surface.*` · `check_answer.*`(2-4a 의 `check_docs.*` 와 같은 도구 이름 꼴) · 작업 단계를 열었다 |
+| 2026-11-21 | 사람의 원문(조정자 창 · 조정자가 전함) «2-4b 물음 1 가» · 조정자 «들이기 단계 시작(재개)» | 설계 `031` 은 고치지 않고 신선도 쌍 둘을 «고칠 것 없음» 으로 찍었다 · «변경 대상» 에 시험 파일 이름을 더했다 · Phase 5 닫음 · 완료 800차 · 판 그대로(`v8.319`) |
 
 ## 결정
 
@@ -110,10 +111,14 @@ tag: t269014180164
 | 2026-11-20 | «2-4 물음 3 가 (권장)» | `check_answer` 는 알림만 옮긴다 · 언어별 형식 규칙은 대기열 새 항목 |
 | 2026-11-20 | «2-4 물음 4 가 (권장)» | 표면 검토자에게 보내는 물음은 이 묶음 밖 — 묶음 3 과 함께 |
 | 2026-11-20 | «2-4b 열기»(조정자 창) | 2-4b 작업 단계를 연다 — 조정자 물음 «다음은 무엇을 열까요?»(선택지 «2-4b 열기» · «v8.319 따라가기») 에 대한 답 · 조정자는 «작업 단계를 연다» 로 읽었다 |
+| 2026-11-21 | «2-4b 물음 1 가»(조정자 창) | 설계 `031_hook_doc` 723 · 725줄의 «건너뛴다 줄» 문구는 그대로 둔다 — 그 줄의 이름으로 읽는다 · 신선도 쌍 둘을 판정해 찍는다(사슬 멈춤 없음) |
+| 2026-11-20 | «오늘은 진행중인 작업이 마무리 되면 여기서 마무리하고, 내일 재개한다.» | 작업 커밋 · 들이기 전 보고에서 멈추고 들이기는 다음 날 |
 
 물음 2 의 결정(설계 한 행)은 2-4a 의 것이라 [짝 계획서](../multilingual_checker_notices/work_plan.md)<!--r797597550677--> 가 갖는다.
 
 ## 변경이력
+
+- **2026-11-21** — 들이기 — 사람 결정 · 판 결과를 적고 닫았다(Claude Opus 5.5).
 
 - **2026-11-20** — 최초 작성 — 2-4 계획에서 나눴다(계획 단계 · Claude Opus 5.5).
 

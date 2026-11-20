@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-11-20
+updated: 2026-11-21
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -458,7 +458,7 @@ tag: t489237488650
 | `multilingual_hook_notices` | [hook 의 알림 · 다시 찾는 표지(Q-509 구현 묶음 2-3a)](multilingual_hook_notices/walkthrough.md)<!--r655397110772--> | 2026-11-20 |
 | `multilingual_installer_language` | [설치 안내의 언어(Q-509 구현 묶음 2-2)](multilingual_installer_language/walkthrough.md)<!--r372618558837--> | 2026-11-20 |
 | `multilingual_pre_public` | [다국어 지원의 공개 전 몫(Q-509 묶음 1)](multilingual_pre_public/walkthrough.md)<!--r505030756244--> | 2026-11-20 |
-| `multilingual_surface_notices` | [표면 검사기 · 답변 측정의 알림(Q-509 구현 묶음 2-4b)](multilingual_surface_notices/walkthrough.md)<!--r588542967270--> | 2026-11-20 |
+| `multilingual_surface_notices` | [표면 검사기 · 답변 측정의 알림(Q-509 구현 묶음 2-4b)](multilingual_surface_notices/walkthrough.md)<!--r588542967270--> | 2026-11-21 |
 | `multilingual_tool_notices` | [장부 · 생성기 · 도구의 화면 알림(Q-509 구현 묶음 2-3b)](multilingual_tool_notices/walkthrough.md)<!--r276915383342--> | 2026-11-20 |
 | `naming_rule_and_rename` | [이름 규칙 확정과 개명](naming_rule_and_rename/walkthrough.md)<!--r389253167992--> | 2026-09-03 |
 | `narrow_start_spec` | [규격이 없어 42자리가 같은 곳을 잘못 가리켰다](narrow_start_spec/walkthrough.md)<!--r907149699243--> | 2026-08-30 |

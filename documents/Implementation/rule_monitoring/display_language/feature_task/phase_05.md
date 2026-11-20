@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-20
-status: draft
+status: closed
 tag: t599926595203
 ---
 
@@ -14,7 +14,7 @@ tag: t599926595203
 | **대기열** | `Q-509 의 일부` |
 | **이행** | 설계 [DD-RM-88]<!--r640568254027--> · [DD-RM-89]<!--r100471352443--> · [DD-RM-90]<!--r368846094551--> — 요구 [SR-222]<!--r381887520336--> · [SR-223]<!--r691588210526--> · [SR-225]<!--r303428930019--> |
 | **변경 대상** | `scripts/check_surface.py` · `hooks/surface_check_notice.py` · `scripts/measure/count_c2_target.py` · `scripts/check_answer.py` · `scripts/messages/ko.json` · `scripts/messages/en.json`(이름 `check_surface.*` · `check_answer.*`) · 그 시험 |
-| **상태** | 진행 중(2026-11-20) |
+| **상태** | 닫았다(2026-11-21) — 완료 800차 · 판 그대로(`v8.319`) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261120-e` |
 
 ### 조정 기록
@@ -30,8 +30,13 @@ tag: t599926595203
 
 ### 2. 결과
 
-(작업 뒤 채운다)
+- `check_surface` 의 화면 알림을 사전으로(이름 `check_surface.*` 24 · 한국어 글자 그대로 · 영어도 이 묶음) — 표시 언어는 `main` 에서 그 루트로 묶는다.
+- 결합 셋을 표지로 — 회차 줄에 `[check_surface:round doc= asked= findings=]` · 건너뛴 줄 셋에 `[check_surface:skip]`. 계측 `measure/count_c2_target` 은 `ROUND` 표지로 · hook `H10` 은 `SKIP_TAG` · `FINDING` 표지로 찾고 옛 한국어 줄도 받는다.
+- `check_answer` 의 화면 알림 여섯을 사전으로 — 첫 알림 전에 묶는다 · 측정 규칙의 낱말은 `Q-519` 몫으로 그대로.
+- 시험 — 새 `test_surface_refind_markers`(두 언어 · 옛 줄) · 화면 문장 단언을 이름 · 표지로 · 회귀 전체 통과 · 영어 저장소에서 두 도구의 화면이 영어(2026-11-20).
 
 ### 변경이력
+
+- **2026-11-21** — 결과를 채우고 닫았다 · 완료 800차(Claude Opus 5.5).
 
 - **2026-11-20** — 열었다 — 장부 발급 `Phase-rule_monitoring.display_language-5`(Claude Opus 5.5).

@@ -207,7 +207,7 @@ class TestFanOutGates(unittest.TestCase):
     def test_over_budget_launches_nothing(self):
         rc, calls, kept, shown = self._run(budget=-1)
         self.assertEqual((rc, calls, kept), (0, 0, len(FILES)))
-        self.assertEqual(shown.count("«검토 없이» 지나갔다"), len(FILES))
+        self.assertEqual(shown.count(MA.message_parts("check_surface.passed_unreviewed")[-1]), len(FILES))
 
     def test_budget_skip_says_run_directly_before_commit(self):
         """🔴 예산 건너뜀 줄은 «커밋 전에 직접 돌린다» 를 문서마다 함께 말한다 (2026-11-16 · [DD-RM-17]).
@@ -217,10 +217,10 @@ class TestFanOutGates(unittest.TestCase):
         """
         _, _, _, shown = self._run(budget=-1)
         for rel in FILES:
-            self.assertIn(f"커밋 전에 `check_surface.py --file {rel}` 로 직접 돌린다", shown)
+            self.assertIn(MA.rendered("check_surface.budget_hint", rel=rel), shown)
         with mock.patch.object(S, "quota_until", return_value=time.time() + 600):
             _, _, _, shown = self._run()
-        self.assertNotIn("커밋 전에", shown)
+        self.assertFalse(MA.has_parts(shown, "check_surface.budget_hint"), shown)
 
     def test_quota_launches_nothing(self):
         with mock.patch.object(S, "quota_until", return_value=time.time() + 600):

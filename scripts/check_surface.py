@@ -43,6 +43,7 @@ from gen_surface_prompt import (                       # noqa: E402
     build as build_prompt, rules_root, skill_file,
 )
 from surface_candidates import candidates, live_lines  # noqa: E402
+import display_language as DL                          # noqa: E402 — 화면 문장은 사전에서 꺼낸다(DD-RM-89)
 
 STATE = "documents/.surface_state.json"
 # 🔴 전수 fan-out 에서 자식이 «물었다» 를 부모에게 알리는 표지 (2026-09-10).
@@ -51,6 +52,11 @@ STATE_MARK = "[표면:물었다]"
 # 🔴 hook 이 여러 문서를 «한 번에» 넘긴 회차의 문서 경계 표지 (W18 · [DD-RM-17]<!--r286005509756-->) —
 #    문서마다 «남이 고쳤나» · 재진입 · 실패를 따로 가르려면 출력을 문서별로 나눠야 한다. 사람에게 내지 않는다.
 DOC_MARK = "[표면:문서끝]"
+# 🔴 다른 도구 · hook 이 다시 읽는 줄의 언어와 무관한 표지 ([DD-RM-89]<!--r100471352443--> «다시 찾는 표지» · 2026-11-20).
+#    문장은 표시 언어를 따라 바뀐다 — 회차 줄은 계측(`measure/count_c2_target`)과 hook `H10` 의 «지적 N» 이,
+#    건너뛴 줄은 hook `H10` 의 거르기가 읽는다. 값(문서 · 물음 수 · 지적 수)도 표지가 싣는다. 바꾸면 읽는 쪽을 함께 고친다.
+ROUND_TAG = "[check_surface:round doc={doc} asked={asked} findings={found}]"
+SKIP_TAG = "[check_surface:skip]"
 # 🔴 검토자 제한의 기본값 (W18 · 2026-11-14) — 끝난 검토의 최대가 순차 260초 · 동시 4 에서 277초였다.
 #    hook 의 문서별 제한은 이것에 30초를 더한 값이다(hook 쪽 `DOC_SLACK`).
 REVIEW_TIMEOUT = 360
@@ -355,10 +361,10 @@ def left_note(text: str, e: dict, digest: str, deleted: bool = False) -> str:
     parts = []
     left = len(still_flagged(text, e, digest))
     if left:
-        parts.append(f"앞서 지적한 줄 {left} 이 그대로다")
+        parts.append(DL.t("check_surface.left_lines", lines=left))
     gone = deleted_count(text, e, digest) if deleted else 0
     if gone:
-        parts.append(f"지운 줄 {gone} 은 표면 검토가 안 본다")
+        parts.append(DL.t("check_surface.deleted_lines", lines=gone))
     return "".join(f" · {p}" for p in parts)
 
 
@@ -442,9 +448,15 @@ SCREEN_LABEL = {
 }
 
 
+SCREEN_LABEL_NAME = {"위반": "check_surface.label_violation", "위반·후보밖": "check_surface.label_off_candidate",
+                     "오류": "check_surface.label_error"}
+
+
 def screen_label(grade: str) -> str:
     """내부 등급 → 화면 낱말. 모르는 값은 그대로 보인다(숨기지 않는다)."""
-    return SCREEN_LABEL.get(grade, grade)
+    label = SCREEN_LABEL.get(grade, grade)
+    name = SCREEN_LABEL_NAME.get(label)
+    return DL.t(name) if name else label
 
 # ── 접어 보이기 — 판정은 «줄», 화면은 «절» (2026-08-28 · 334차) ──────────
 #   🔴 판정을 바꾸지 «않는다». 332차 실측: 같은 답을 절로 접어 읽으면
@@ -740,8 +752,7 @@ def timeout_hint(why: str, log_arg: str | None) -> str | None:
     """
     if log_arg or not why.startswith("시간 초과"):
         return None
-    return ("[표면] 까닭이 몫 소진인지 느린 것인지 가를 수 없다 — "
-            "`.surface_check.json` 에 검토자의 로그 인자(`log_file_arg`)를 두면 곧바로 알아챈다")
+    return DL.t("check_surface.timeout_hint")
 
 
 RERUN_TIMEOUT = 900   # 다시 돌릴 때 권하는 검토자 제한의 바닥 — 2026-11-19 직접 회차가 이 값으로 끝났다
@@ -755,9 +766,8 @@ def rerun_hint(root: Path, rel: str, timeout: int) -> str:
     🔴 기록의 까닭은 건드리지 않는다 — 실패율을 까닭별로 센다(`timeout_hint` 와 같은 선).
     """
     longer = max(2 * timeout, RERUN_TIMEOUT)
-    return (f"[표면] 검토 없음 — 지적 0 이 아니다. 직접 회차로 다시 돌린다: "
-            f"python {Path(__file__).resolve().as_posix()} --root {root.as_posix()} "
-            f"--file {rel} --timeout {longer}")
+    return DL.t("check_surface.rerun_hint", script=Path(__file__).resolve().as_posix(),
+                root=root.as_posix(), rel=rel, timeout=longer)
 
 
 def asked_heads(prompt: str) -> str:
@@ -1077,9 +1087,9 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
                          worktree=worktree_name(root) if a.log else "")
             # 🔴 예산 건너뜀은 «커밋 전에 직접 돌린다» 를 함께 말한다 (2026-11-16 · [DD-RM-17]<!--r286005509756-->) —
             #    상태를 찍지 않아 미커밋이면 다음 회차가 다시 묻지만, 커밋하면 다시 묻지 않는다.
-            hint = (f" — 커밋 전에 `check_surface.py --file {rel}` 로 직접 돌린다"
+            hint = (DL.t("check_surface.budget_hint", rel=rel)
                     if why.startswith("시간 예산") else "")
-            return rel, 0, f"[표면] {why} — {rel} 이 «검토 없이» 지나갔다{hint}", None
+            return rel, 0, DL.t("check_surface.passed_unreviewed", why=why, rel=rel) + hint, None
         cmd = [*base, "--file", rel]
         part = f"{a.log}.part{i:03d}" if a.log else None
         # 🔴 부모가 기록하지 않으면 자식도 안 한다 — 자식은 `--log` 가 없으면 기본 자리에 바로 쓴다(`Q-397`)
@@ -1089,7 +1099,7 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
         return rel, p.returncode, (p.stdout or "") + (p.stderr or ""), part
 
     jobs = max(1, min(len(files), a.jobs))
-    print(f"[표면] 동시 {jobs}건씩 흩는다")
+    print(DL.t("check_surface.scatter", jobs=jobs))
     with ThreadPoolExecutor(max_workers=jobs) as ex:
         got = list(ex.map(one, enumerate(files)))
 
@@ -1122,8 +1132,8 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
             todo.append((rel, item_digest(a.rules_root or rules_root(), layer), flagged))
     if todo:
         why = update_state(root, todo)
-        print(f"[표면] {why} — 상태를 쓰지 않았다. 다음 회차가 다시 묻는다" if why
-              else f"[표면] 상태 갱신 {len(todo)}건")
+        print(DL.t("check_surface.state_not_written", why=why) if why
+              else DL.t("check_surface.state_updated", count=len(todo)))
 
     # 🔴 로그 조각을 «차례대로» 이어 붙인다 — 조각을 남기면 다음 회차가 헷갈린다.
     if a.log:
@@ -1195,7 +1205,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
             log_arg: str | None = None, sibling: bool = False) -> int:
     layer = resolve_layer(rel, root)
     if not layer:
-        print(f"[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})")
+        print(DL.t("check_surface.not_chain", rel=rel) + "  " + SKIP_TAG)
         return 0
     repo = repo_name(root) if log else root.name   # 기록하지 않으면 git 을 부르지 않는다
     wt = worktree_name(root) if log else ""        # 떼어 낸 작업 폴더의 회차인가 (Q-484)
@@ -1207,8 +1217,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     skill = skill_file(rules, layer)
     if not skill.is_file():
         # 🔴 조용히 지나가지 않는다 ([SR-45]) — 규칙이 없는 것은 «통과» 가 아니다.
-        print(f"[표면] 판정 규칙을 찾지 못했다 — {skill} · "
-              f"{rel} 이 «검토 없이» 지나갔다")
+        print(DL.t("check_surface.no_rules", skill=skill, rel=rel))
         keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0, repo, worktree=wt)
         return 0
 
@@ -1217,14 +1226,14 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         state, unreadable = load_state(root), None
     except StateReadError as e:
         state, unreadable = {}, str(e)
-        print(f"[표면] {e} — {rel} 은 전부 새것으로 묻고 상태는 쓰지 않는다")
+        print(DL.t("check_surface.state_unreadable_all_new", error=e, rel=rel))
     digest = item_digest(rules, layer)
     fresh = new_lines(root, rel, state, digest)
     entry = _entry(state, rel)
     if not fresh:
         body = (root / rel).read_text(encoding="utf-8", errors="replace")
-        print(f"[표면] 새로 볼 줄이 없다 — 건너뛴다 ({rel})"
-              + left_note(body, entry, digest, deleted=True))
+        print(DL.t("check_surface.nothing_new", rel=rel)
+              + left_note(body, entry, digest, deleted=True) + "  " + SKIP_TAG)
         return 0
 
     # 🔴 「바뀐 자리」는 «좌표와 무관하게» 보낸다 (Phase 14 · 2026-08-28).
@@ -1266,7 +1275,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         return 0
     if not cmd:
         # 🔴 조용히 지나가지 않는다 ([SR-45]).
-        print(f"[표면] 검토자가 설정되지 않았다 — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
+        print(DL.t("check_surface.no_reviewer", rel=rel, count=len(fresh)))
         keep_failure(log, rel, rel, "검토자가 설정되지 않았다", len(prompt), len(fresh),
                      repo, worktree=wt)
         return 0
@@ -1282,20 +1291,20 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if not (sweep or sibling) and reviewing_now(root):
         keep_failure(log, rel, rel, f"{REVIEWING_WHY} — 검토자 안의 hook 일 수 있다",
                      len(prompt), len(fresh), repo, key=SKIPPED_KEY, worktree=wt)
-        print(f"[표면] {REVIEWING_WHY} — 건너뛴다 ({rel}) · 상태를 쓰지 않았다. 다음 회차가 다시 묻는다")
+        print(DL.t("check_surface.reviewing_skip", rel=rel) + "  " + SKIP_TAG)
         return 0
     # 🔴 몫이 소진 중이면 부르지 않는다 (`Q-247`) — 부르면 Stop 마다 몇 분씩 막힌다.
     until = quota_until(cmd)
     if until:
         why = f"몫 소진 중 — 초기화 {hhmm(until)} 까지 부르지 않는다"
-        print(f"[표면] {why} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
+        print(DL.t("check_surface.lines_unreviewed", why=why, rel=rel, count=len(fresh)))
         keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo, worktree=wt)
         return 0
 
     with reviewing(root):
         ok, out = run_external(cmd.split(), prompt, timeout, cwd=root, log_arg=log_arg)
     if not ok:
-        print(f"[표면] {out} — {rel} 의 {len(fresh)}줄이 «검토 없이» 지나갔다")
+        print(DL.t("check_surface.lines_unreviewed", why=out, rel=rel, count=len(fresh)))
         if out.startswith("시간 초과"):
             print(rerun_hint(root, rel, timeout))
         hint = timeout_hint(out, log_arg)
@@ -1320,11 +1329,12 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    읽는 시점에 어느 파일인지 알 수 없었다. 회차가 여럿 이어지면 지적과 파일이 섞인다
     #    (실측 2026-09-05: 네 회차가 한 화면에 나와 좌표를 «판정 대상» 기준으로 오독했다).
     #    🔴 정보가 없던 것이 아니라 «늦게» 왔다 — 순서만 바꾼다.
-    print(f"[표면] {where} — 물음 {len(asked)} · 지적 {len(bad) + len(yes)}"
-          + left_note(text, entry, digest))
+    found = len(bad) + len(yes)
+    print(DL.t("check_surface.round", where=where, asked=len(asked), found=found)
+          + left_note(text, entry, digest) + "  " + ROUND_TAG.format(doc=rel, asked=len(asked), found=found))
     asks = asked_head_map(prompt)
     if asks:                               # 🔴 무엇을 물었나 — 요약 줄 «바로 아래» 한 줄 (Q-492)
-        print(f"  물음: {asked_heads(prompt)}")
+        print(DL.t("check_surface.asked", heads=asked_heads(prompt)))
     for item, grade, why in bad + yes:
         at = fold_sections(out, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
@@ -1337,11 +1347,11 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         keys = " ".join(sorted(answer_flagged(text, out)))
         print(f"{STATE_MARK} {rel}" + (f"\t{keys}" if keys else ""))
     elif unreadable:
-        print(f"[표면] {unreadable} — 상태를 쓰지 않았다. 다음 회차가 다시 묻는다")
+        print(DL.t("check_surface.state_not_written", why=unreadable))
     else:
         why = update_state(root, [(rel, digest, answer_flagged(text, out))])
         if why:
-            print(f"[표면] {why} — 상태를 쓰지 않았다. 다음 회차가 다시 묻는다")
+            print(DL.t("check_surface.state_not_written", why=why))
             keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo, worktree=wt)
     return 0
 
@@ -1410,6 +1420,7 @@ def main() -> int:
                     help="같은 Stop 흐름에 다시 들어온 hook 의 회차다 — 기록 행에 표지를 적는다([DD-RM-51] 5)")
     a = ap.parse_args()
     root = a.root.resolve()
+    DL.bind(root)                          # 화면 문장의 표시 언어 — 그 루트의 차례로 한 번 고른다(DD-RM-88)
     global _REENTRY, _VIA
     _REENTRY = a.reentry
     _VIA = a.via
@@ -1428,7 +1439,7 @@ def main() -> int:
         try:
             cfg = reviewer_config(root)
         except ValueError as e:
-            print(f"[표면] {e}")
+            print(DL.t("check_surface.error", error=e))
             return 2
         a.cmd = cfg.get("cmd") or None
         if not a.log_file_arg and cfg.get("log_file_arg"):
@@ -1443,7 +1454,7 @@ def main() -> int:
         #    지금은 조각을 각자 읽으므로 열네 번이 «다른 것» 을 묻는 것이라 되풀이가 아니다.
         #    접은 채로 두면 폴더가 된 설계의 조각 4,980줄이 전수에서 통째로 빠진다.
         files = chain_docs(root)
-        print(f"[표면] 전수 — 사슬 파일 {len(files)}건")
+        print(DL.t("check_surface.sweep", count=len(files)))
         # 🔴 «순차» 로 남기는 자리가 둘이다 (2026-09-10) — `--dry-run` 은 프롬프트를
         #    차례로 읽어야 하고, 파일이 하나면 흩을 것이 없다. `--serial` 은 대조용이다.
         if a.serial or a.dry_run or len(files) < 2:
@@ -1455,7 +1466,7 @@ def main() -> int:
         return sweep_parallel(root, files, a)
 
     if not a.file:
-        print("--file 또는 --all 이 필요하다")
+        print(DL.t("check_surface.need_file"))
         return 2
     # 🔴 문서가 둘 이상이면 흩는다 (W18 · [DD-RM-17]<!--r286005509756-->) — 전수와 한 장치다.
     #    프롬프트만 내는 `--dry-run` 과 대조용 `--serial` 은 차례로 돈다.

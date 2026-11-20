@@ -287,8 +287,14 @@ def changed_chain_docs(root: Path) -> list[str]:
     return out
 
 
-# 지적이 있다는 표지 — 회차 줄의 «지적 N»(N ≥ 1). 건너뜀 · 실패 · 새 줄 없음 줄에는 없다.
-FINDING = re.compile(r"지적 [1-9]")
+# 지적이 있다는 표지 — 회차 줄의 언어와 무관한 표지 `findings=N`(N ≥ 1). 건너뜀 · 실패 · 새 줄 없음 줄에는 없다.
+# 🔴 문장(«지적 N») 이 아니라 표지로 찾는다 — 문장은 표시 언어를 따라 바뀐다([DD-RM-89]<!--r100471352443--> «다시 찾는 표지»).
+#    표지를 달기 전의 한국어 줄도 받는다(`FINDING_OLD`) · 표지 꼴은 `check_surface.ROUND_TAG` 가 정본이다.
+FINDING = re.compile(r"\[check_surface:round [^\]]*findings=[1-9]")
+FINDING_OLD = re.compile(r"지적 [1-9]")
+# 건너뛴 줄의 표지 — `check_surface.SKIP_TAG` · 옛 줄은 «건너뛴다» 낱말로 받는다.
+SKIP_TAG = "[check_surface:skip]"
+SKIP_OLD = "건너뛴다"
 
 
 LOG_NAME = ".surface_answers.jsonl"
@@ -457,7 +463,7 @@ def _main() -> int:
         before = len(said)
         # `--defer-state` 의 표지는 전수 fan-out 부모가 읽는 줄이다 — 사람에게 보낼 말이 아니다.
         lines = [l for l in out.splitlines()
-                 if l.strip() and "건너뛴다" not in l and not l.startswith(STATE_MARK)
+                 if l.strip() and SKIP_TAG not in l and SKIP_OLD not in l and not l.startswith(STATE_MARK)
                  and not l.startswith(DOC_MARK)]
         # 🔴 «비정상 종료» 를 삼키지 않는다 (Phase 20 · 2026-09-01).
         #    종전에는 `stdout` 만 읽어, 검사기가 예외로 죽으면 **아무 말이 없었다** —
@@ -473,7 +479,7 @@ def _main() -> int:
             if mine is not None and _norm(root / rel) not in mine:
                 said.append(_m("H10.foreign"))
             return
-        if reentry and not any(FINDING.search(l) for l in lines):
+        if reentry and not any(FINDING.search(l) or FINDING_OLD.search(l) for l in lines):
             return                         # 🔴 재진입 — 지적이 아니면 말하지 않는다(검사기가 기록을 남겼다)
         said.extend(lines)
         # 🔴 «거르지» 않고 표시만 붙인다 ([SDD_RM §3.12]<!--r249948547057-->) — 위 검사는 이미 전부 돌았다.

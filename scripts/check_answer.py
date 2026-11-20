@@ -52,6 +52,7 @@ from check_docs import (          # noqa: E402  — 지표 정의의 정본은 �
     LOOKBACK, Thresholds, count_cells, display_width, fence_mask, strip_quote, strip_tags,
     keyed_alias_view, mask_spans,
 )
+import display_language as DL  # noqa: E402 — 화면 알림은 사전에서 꺼낸다(DD-RM-89) · 측정 규칙의 낱말은 Q-519 몫
 
 
 def is_real_user_turn(entry: dict) -> bool:
@@ -384,14 +385,16 @@ def _run() -> tuple[int, dict]:
     if payload and _outside_doc_system(args.root or payload_root(payload) or "."):
         return 0, payload
 
+    # 화면 알림의 표시 언어 — 그 루트의 차례로 한 번 고른다(DD-RM-88). 루트를 고르는 길은 아래 측정과 같다.
+    DL.bind(Path(args.root or payload_root(payload) or ".").resolve())
     path = args.transcript or payload_transcript(payload)
     if not path:
-        print("[check_answer] 대화 기록 경로가 없다 (--transcript 또는 stdin JSON)", file=sys.stderr)
+        print(DL.t("check_answer.no_transcript_path"), file=sys.stderr)
         return 0, payload                          # 🔴 알 수 없으면 조용히 통과한다. 막지 않는다
 
     p = Path(path)
     if not p.is_file():
-        print(f"[check_answer] 대화 기록을 찾지 못했다: {p}", file=sys.stderr)
+        print(DL.t("check_answer.transcript_missing", path=p), file=sys.stderr)
         return 0, payload
 
     text = last_turn_text(p)
@@ -422,8 +425,8 @@ def _run() -> tuple[int, dict]:
 
     if not feedback and not notice:
         if not args.quiet:
-            print(f"[check_answer] 통과 — {m['lines']}줄 · 볼드 {m['bold_per10']:.1f}/10줄 · "
-                  f"폭초과 {m['overflow_pct']:.1f}% · 표 {m['max_cols']}열", file=_OUT)
+            print(DL.t("check_answer.pass", lines=m["lines"], bold=f"{m['bold_per10']:.1f}",
+                       overflow=f"{m['overflow_pct']:.1f}", cols=m["max_cols"]), file=_OUT)
         return 0, payload
 
     # 🔴 --strict 여도 되먹임 등급이 «비어 있으면» 막지 않는다.
@@ -431,13 +434,13 @@ def _run() -> tuple[int, dict]:
     blocking = bool(args.strict and feedback)
     where = sys.stderr if blocking else _OUT
 
-    print(f"[check_answer] 답변 {m['lines']}줄 — 손볼 것 {len(feedback) + len(notice)}건", file=where)
+    print(DL.t("check_answer.head", lines=m["lines"], count=len(feedback) + len(notice)), file=where)
     for s in feedback:
         print(f"  {s}", file=where)
     for s in notice:
         print(f"  {s}", file=where)
     if blocking:
-        print("  ↑ 표지를 붙여 다시 답한다 — 밀도·폭·열은 이번에 고치지 않아도 된다", file=where)
+        print(DL.t("check_answer.redo_hint"), file=where)
     return (2 if blocking else 0), payload
 
 
@@ -469,7 +472,7 @@ def main() -> int:
     except Exception as e:                                  # noqa: BLE001
         # 🔴 스스로 죽을 때는 `exit 0` 으로 빠진다 (Q-480 `B09` · [DD-RM-01]<!--r711883871262-->) —
         #    판정 밖 예외가 traceback 과 0 아닌 종료 코드로 끝나 작업을 멈췄다. 까닭은 stderr 한 줄.
-        print(f"[check_answer] 훅이 실패했으나 넘어간다: {e}", file=sys.stderr)
+        print(DL.t("check_answer.hook_failed", error=e), file=sys.stderr)
         return _quiet_exit()
     if _H in ("codex", "antigravity"):
         try:

@@ -24,6 +24,8 @@ import unittest
 from pathlib import Path
 
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
 
 from check_surface import (chain_docs, item_digest, keep_answer, keep_failure, mark_seen,
                            new_lines, resolve_layer, run_external,
@@ -316,8 +318,7 @@ class TestPortableRules(unittest.TestCase):
             with redirect_stdout(buf):
                 rc = run_one(root, self.CHAIN, None, 30, False, rules=root)
             self.assertEqual(rc, 0)                    # 막지 않는다([SR-27])
-            self.assertIn("판정 규칙을 찾지 못했다", buf.getvalue())
-            self.assertIn("검토 없이", buf.getvalue())
+            self.assertTrue(MA.has_parts(buf.getvalue(), "check_surface.no_rules"), buf.getvalue())
 
     def test_요약이_지적보다_먼저_나온다(self):
         """`Q-210` — 지적의 절 좌표는 «깨운 파일» 기준이라 그 이름이 먼저 와야 한다."""
@@ -336,11 +337,12 @@ class TestPortableRules(unittest.TestCase):
             out = [l for l in buf.getvalue().splitlines() if l.strip()]
             self.assertTrue(out, buf.getvalue())
             # 🔴 첫 줄이 «어느 파일인가» 여야 한다
-            self.assertTrue(out[0].startswith("[표면]"), out)
+            self.assertIn("[check_surface:round doc=", out[0], out)
+            self.assertTrue(MA.has_parts(out[0], "check_surface.round"), out)
             self.assertIn(self.CHAIN, out[0])
             # 지적은 그 «뒤» 에 온다 — 있으면
             for l in out[1:]:
-                self.assertFalse(l.startswith("[표면]"), out)
+                self.assertNotIn("[check_surface:round", l, out)
 
     def _once(self, ret: tuple[bool, str]) -> list[str]:
         import io, tempfile
@@ -360,8 +362,9 @@ class TestPortableRules(unittest.TestCase):
     def test_물음_내용을_요약_줄_아래_한_줄로(self):
         """Q-492 — «물음 2» 만으로는 무엇을 물었는지 모른다. 물음 머리 구절을 한 줄로 찍는다."""
         out = self._once((True, "ITEM C1 JUDGE No LINES -\nITEM C2 JUDGE No LINES -"))
-        self.assertRegex(out[0], r"물음 \d+ · 지적 \d+")
-        self.assertTrue(out[1].startswith("  물음: C1 "), out)
+        self.assertRegex(out[0], r"\[check_surface:round doc=\S+ asked=\d+ findings=\d+\]")
+        self.assertTrue(MA.has_parts(out[0], "check_surface.round"), out)
+        self.assertTrue(out[1].startswith(MA.rendered("check_surface.asked", heads="C1 ")), out)
         self.assertIn(" · C2 ", out[1])
         self.assertNotIn("(줄 범위)", out[1], "머리 구절만 — 물음 줄의 꼴 표지는 싣지 않는다")
         self.assertNotRegex(out[1], r"지적 [1-9]", "hook 의 지적 판독(`FINDING`)에 걸리면 안 된다")
@@ -392,12 +395,12 @@ class TestPortableRules(unittest.TestCase):
         """Q-486 — 끊긴 회차가 «지적 0» 으로 읽히지 않게 «검토 없음» 과 직접 회차 명령을 붙인다."""
         out = self._once((False, "시간 초과 — 30초에 끊었다"))
         text = "\n".join(out)
-        self.assertIn("검토 없음", text)
-        self.assertIn("지적 0 이 아니다", text)
+        self.assertTrue(MA.has_parts(text, "check_surface.rerun_hint"), text)
         self.assertIn("check_surface.py", text)
         self.assertIn(f"--file {self.CHAIN}", text)
         self.assertIn("--timeout", text)
-        self.assertNotRegex(text, r"물음 \d+ · 지적", "요약 줄을 찍지 않는다 — 검토가 돌지 않았다")
+        self.assertNotIn("[check_surface:round", text, "요약 줄을 찍지 않는다 — 검토가 돌지 않았다")
+        self.assertFalse(MA.has_parts(text, "check_surface.round"), text)
 
     def test_다른_실패는_시간_초과_안내를_안_붙인다(self):
         """대조군 — 검토자 실패에는 다시 돌리라는 «시간» 안내를 붙이지 않는다."""

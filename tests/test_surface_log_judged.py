@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import re
 import sys
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -23,6 +24,9 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import check_surface as S  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
 
 TOP = "documents/SDD/000_SDD_x.md"
 SINGLE = "documents/SDD/050_SDD_match.md"
@@ -77,7 +81,10 @@ def test_folder_piece_is_judged_as_itself_with_its_coordinate(tmp_path: Path) ->
     root = _repo(tmp_path)
     out, row = _review(root, PIECE, tmp_path / "a.jsonl")
     assert row["judged"] == row["source"] == PIECE
-    assert out[0].startswith(f"[표면] {PIECE} (SDD §2) —"), out[0]
+    m = re.search(r"\[check_surface:round doc=(\S+) asked=(\d+) findings=(\d+)\]", out[0])
+    assert m and m[1] == PIECE, out[0]
+    want = MA.rendered("check_surface.round", where=f"{PIECE} (SDD §2)", asked=int(m[2]), found=int(m[3]))
+    assert out[0].startswith(want), out[0]
 
 
 def test_digest_comes_from_the_judged_file(tmp_path: Path) -> None:

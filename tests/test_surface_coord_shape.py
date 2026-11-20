@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import io
+import re
 import sys
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -22,6 +23,9 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
 import check_surface as S  # noqa: E402
+
+sys.path.insert(0, str(REPO / "tests"))
+import message_assert as MA  # noqa: E402
 
 BODY = "".join(f"본문 {i} 줄.\n" for i in range(1, 13))
 
@@ -82,7 +86,14 @@ def _screen(root: Path, rel: str) -> str:
                            lambda *a, **k: (True, "ITEM C1 JUDGE Yes LINES L9")):
         with redirect_stdout(buf):
             S.run_one(root, rel, "echo", 30, False)
-    return next(l for l in buf.getvalue().splitlines() if l.startswith("[표면]"))
+    return next(l for l in buf.getvalue().splitlines() if "[check_surface:round doc=" in l)
+
+
+def _round_head(line: str, where: str) -> str:
+    """요약 줄의 표지에서 수를 읽어 그 줄이 내야 할 사전 문장을 만든다."""
+    m = re.search(r"\[check_surface:round doc=\S+ asked=(\d+) findings=(\d+)\]", line)
+    assert m, line
+    return MA.rendered("check_surface.round", where=where, asked=int(m[1]), found=int(m[2]))
 
 
 def test_prompt_head_carries_only_the_coordinate(tmp_path: Path) -> None:
@@ -96,5 +107,7 @@ def test_prompt_head_carries_only_the_coordinate(tmp_path: Path) -> None:
 def test_screen_summary_carries_only_the_coordinate(tmp_path: Path) -> None:
     tail = _doc(tmp_path, "documents/SDD/d/tail.md", "`SDD §9` — [SR-17] 을 이행한다")
     entry = _doc(tmp_path, "documents/SDD/d/entry.md", "**진입점이다** — 본문은 폴더가 갖는다")
-    assert _screen(tmp_path, tail).startswith(f"[표면] {tail} (SDD §9) —")
-    assert _screen(tmp_path, entry).startswith(f"[표면] {entry} —")
+    line = _screen(tmp_path, tail)
+    assert line.startswith(_round_head(line, f"{tail} (SDD §9)")), line
+    line = _screen(tmp_path, entry)
+    assert line.startswith(_round_head(line, entry)), line

@@ -112,6 +112,9 @@ def restore(root: Path, rel: str, want: set[str]) -> dict[str, list[str]]:
     return out
 
 
+# 🔴 회차 줄은 언어와 무관한 표지로 읽는다 — 문장은 표시 언어를 따라 바뀐다([DD-RM-89]<!--r100471352443--> «다시 찾는 표지»).
+#    표지 꼴은 `check_surface.ROUND_TAG` 가 정본이다 · 표지를 달기 전의 기록(옛 한국어 줄)은 `SUMMARY` 로 읽는다.
+ROUND = re.compile(r"\[check_surface:round doc=(\S+) asked=(\d+) findings=(\d+)\]")
 SUMMARY = re.compile(r"^\[표면\]\s+(\S+?)(?:\s+→\s+(\S+))?\s+—\s+물음\s+(\d+)\s+·\s+지적\s+(\d+)")
 FINDING = re.compile(r"^\s+\[[^\]]+\]\s+([A-Z]\d)")
 
@@ -131,14 +134,16 @@ def rounds(paths: list[Path], item: str) -> tuple[collections.Counter, list]:
             if f:
                 held.append(f.group(1))
                 continue
-            m = SUMMARY.match(line)
-            if not m:
+            t = ROUND.search(line)
+            m = None if t else SUMMARY.match(line)
+            if not t and not m:
                 continue
-            doc = m.group(2) or m.group(1)
+            doc = t.group(1) if t else (m.group(2) or m.group(1))
+            n_asked = int(t.group(2) if t else m.group(3))
             seen[doc] += 1
             hit = item in held
             fire[doc] += hit
-            rows.append((path.name, doc, "Yes" if hit else "No", int(m.group(3))))
+            rows.append((path.name, doc, "Yes" if hit else "No", n_asked))
             held = []
     return fire, rows, seen
 

@@ -270,9 +270,8 @@ class TestRunOneGuards(_Guarded):
         # 🔴 화면에 «건너뛴다» 한 줄을 찍는다 (Q-485 · 2026-11-19) — 직접 회차에서 «건너뜀» 과 «돌지 않음» 을 가른다.
         #    hook 은 «건너뛴다» 가 든 줄을 말하지 않으므로 검토자 쪽 턴은 늘지 않는다(아래 `TestHookReentry`).
         said = buf.getvalue().strip()
-        self.assertTrue(said.startswith("[표면] "), said)
-        self.assertIn("다른 검토가 도는 중", said)
-        self.assertIn("건너뛴다", said)
+        self.assertIn(MA.rendered("check_surface.reviewing_skip", rel=CHAIN), said)
+        self.assertTrue(said.endswith(S.SKIP_TAG), said)
         self.assertEqual(len(said.splitlines()), 1)
         rows = self._rows(log)
         self.assertEqual(len(rows), 1)
@@ -305,7 +304,7 @@ class TestRunOneGuards(_Guarded):
                 rc = S.run_one(root, CHAIN, "agy --x", 30, False, log=str(log))
         self.assertEqual(rc, 0)
         self.assertIn("몫 소진 중", buf.getvalue())
-        self.assertIn("검토 없이", buf.getvalue())
+        self.assertTrue(MA.has_parts(buf.getvalue(), "check_surface.lines_unreviewed"), buf.getvalue())
         self.assertIn("몫 소진 중", self._rows(log)[0]["failure"])
 
     def test_lock_is_held_during_call(self):

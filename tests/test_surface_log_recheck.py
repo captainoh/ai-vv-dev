@@ -25,6 +25,7 @@ from unittest import mock
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
 import check_surface as S
+import message_assert as MA  # noqa: E402
 
 REL = "documents/SyRS/000_SyRS_x.md"
 HEAD = "---\ntype: syrs\nentrypoint: file\nupdated: 2026-11-07\nstatus: reviewed\n---\n\n# 시험\n\n"
@@ -334,7 +335,7 @@ class DeletedLines(Base):
 
     def test_nothing_to_say_is_the_old_line(self):
         out, _ = self.run_once(ANS_NO)
-        self.assertEqual(out.strip(), f"[표면] 새로 볼 줄이 없다 — 건너뛴다 ({REL})")
+        self.assertEqual(out.strip(), MA.rendered("check_surface.nothing_new", rel=REL) + "  " + S.SKIP_TAG)
 
 
 if __name__ == "__main__":

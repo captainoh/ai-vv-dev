@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-19
+updated: 2026-11-20
 status: draft
 tag: t682138365086
 source:
@@ -168,6 +168,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-20 (`Q-510`)** — [Phase 275](feature_task/phase_275.md) 을 열었다 — `doc-impl` 차례 3 이 변경이력을 옮긴 Feature 의 짝 `CHANGELOG.md` 를 안다([체계 §5.1]<!--r682374265893-->). 경위: [Q-510 계획서](../../../Works/feature_plan_changelog_q510/work_plan.md)(Claude Opus 5.5).
 
 - **2026-11-20 (`Q-508`)** — [Phase 274](feature_task/phase_274.md)<!--r964639669270--> 을 열고 닫았다 — 나눈 뒤 확인 도구가 번호 형제 파일 꼴을 `--parts` 로 좁게 읽고 근거 밖 줄에 가리킴 수를 단다(설계 [DD-SK-01]<!--r359949656133-->)(Claude Opus 5.5).
 

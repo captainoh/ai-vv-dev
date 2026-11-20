@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-20
-status: draft
+status: closed
 tag: t986129979563
 ---
 
@@ -14,7 +14,7 @@ tag: t986129979563
 | **대기열** | `Q-509 의 일부` |
 | **이행** | 설계 [DD-TM-14]<!--r171647537070--> — 요구 [SR-226]<!--r269511672715--> |
 | **변경 대상** | `adapters/agent_md_to_codex_toml/handler.ps1` · `adapters/claude_hooks_to_codex/handler.ps1` · `adapters/claude_hooks_to_antigravity/handler.ps1` · `adapters/lib/hook_python.ps1` · `tests/test_codex_hooks_transform.py` · `tests/test_antigravity_hooks_transform.py` |
-| **상태** | 진행 중(2026-11-20) |
+| **상태** | 닫았다(2026-11-20) — 완료 795차 · 판 그대로(`v8.318`) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261120-e` |
 
 ### 조정 기록
@@ -28,8 +28,12 @@ tag: t986129979563
 
 ### 2. 결과
 
-(작업 뒤 채운다)
+- 변환 어댑터 셋이 `-Language` 를 받아 같은 사전 읽기 함수로 안내를 낸다 — 배포기가 고른 언어를 그대로 쓴다(사람 «가) 인자로 받기» · 설계 문장 고침 승인 «사슬 두 곳 승인 · ADR 가»).
+- 공용 파일 `hook_python.ps1` 의 알림도 사전으로 옮겼다 · 생성물(변환 결과 파일)의 내용은 그대로다.
+- 변환 시험 둘의 «공백» 단언을 이름 단언으로 바꿨다 — 종전 단언은 오류 출력에 우연히 섞인 한국어로 통과하고 있었다(2026-11-20).
 
 ### 변경이력
+
+- **2026-11-20 (2차)** — 결과를 채우고 닫았다 · 완료 795차(Claude Opus 5.5).
 
 - **2026-11-20** — 열었다(Claude Opus 5.5).

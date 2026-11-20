@@ -171,6 +171,8 @@ skills/
 
 - **2026-11-20 (`Q-511`)** — `doc-coordinate` · `worker_side` · `handover` 의 낱말만 맞췄다 — 들이기 단계 첫 등장에 `landing` 병기 · 들이기 뜻 맨 동사를 «넣는다» · «들이기 단계를 마친 …» 으로 · «앞으로 감기» 를 `fast-forward` 와 그 풀이로. 동작이 그대로라 Phase 를 열지 않았다(조정자 «물음 3 가»). 경위: [Q-511 계획서](../../../Works/term_ff_landing_q511/work_plan.md)(Claude Opus 5.5).
 
+- **2026-11-20 (`Q-510` 닫음)** — [Phase 275](feature_task/phase_275.md)<!--r255517596047--> 을 열고 닫았다(완료 787차 · `v8.315`) — `doc-impl` 차례 3 이 변경이력을 옮긴 Feature 의 짝 `CHANGELOG.md` 를 안다([체계 §5.1]<!--r682374265893-->). 경위: [Q-510 계획서](../../../Works/feature_plan_changelog_q510/work_plan.md)<!--r940224524584-->(Claude Opus 5.5).
+
 - **2026-11-20 (`Q-508`)** — [Phase 274](feature_task/phase_274.md)<!--r964639669270--> 을 열고 닫았다 — 나눈 뒤 확인 도구가 번호 형제 파일 꼴을 `--parts` 로 좁게 읽고 근거 밖 줄에 가리킴 수를 단다(설계 [DD-SK-01]<!--r359949656133-->)(Claude Opus 5.5).
 
 - **2026-11-19 (`Q-499` · `Q-505`)** — [Phase 272](feature_task/phase_272.md)<!--r416340357215--> · [Phase 273](feature_task/phase_273.md)<!--r950865017456--> 을 열었다 — `doc-coordinate` 4 절 «들이기 단계는 하나» 불릿의 설계 사본을 가리킴으로 줄임 · 도구를 바꾸는 묶음을 같은 회차 들이기에서 앞세움(설계 [DD-SK-05]<!--r682768128807-->). 경위: [묶음 계획서](../../../Works/coordinate_ledger_q496_q499_q505/work_plan.md)<!--r439967225456-->(Claude Opus 5.5).

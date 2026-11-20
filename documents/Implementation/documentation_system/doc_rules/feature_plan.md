@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-19
+updated: 2026-11-20
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29]
@@ -69,6 +69,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-20 (`Q-510` 닫음)** — [Phase 205](feature_task/phase_205.md)<!--r105530349869--> 을 열고 닫았다(완료 787차 · `v8.315`) — [체계 §5.1]<!--r682374265893--> «변경이력 분리» 예외에 셋째 대상(변경이력이 몸집인 Feature 계획서)을 더하고 ADR 한 편을 냈다. 경위: [Q-510 계획서](../../../Works/feature_plan_changelog_q510/work_plan.md)<!--r940224524584-->(Claude Opus 5.5).
 
 - **2026-11-19 (`Q-495` 닫음)** — [Phase 204](feature_task/phase_204.md)<!--r987259023023--> 을 열고 닫았다(완료 782차 · `v8.312`) — 체계 §5.2 frontmatter 규격을 `053_frontmatter.md` 로 뗐다 · 경위: [묶음 (5) 계획서](../../../Works/doc_split_q495/work_plan.md)<!--r147527759488-->.
 

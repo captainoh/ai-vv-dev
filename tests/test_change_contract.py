@@ -552,6 +552,32 @@ class PhaseToFeaturePlan(unittest.TestCase):
             self.assertEqual(link[self.OTHER_PHASE]["path"], self.OTHER_PLAN)
             self.assertEqual(link[self.OTHER_PHASE]["state"], "todo")
 
+    # ── 짝 파일 — 변경이력을 같은 폴더 CHANGELOG.md 로 옮긴 계획서 (2026-11-20 · Q-510 · ADR-DS-0032)
+    CHANGELOG = "documents/Implementation/rule_monitoring/doc_checker/CHANGELOG.md"
+
+    def test_V6_changelog_sibling_link_clears(self):
+        """이행 — 계획서가 아니라 짝 `CHANGELOG.md` 가 가리켜도 **링크 항목이 접힌다**."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.CHANGELOG, "# 변경이력\n\n")
+            r.commit()
+            r.write(self.PHASE, "## Phase 99 — 무언가\n")
+            r.write(self.CHANGELOG, "# 변경이력\n\n" + self.LINK)
+            link = self._items(r, link=True)
+            self.assertEqual([i["state"] for i in link], ["done_has"])
+            self.assertEqual(link[0]["path"], self.CHANGELOG)
+
+    def test_V7_neither_points_reports_plan(self):
+        """🔴 짝 파일이 있어도 둘 다 안 가리키면 **운다** — 보고는 첫 대상(계획서)으로."""
+        with _Repo() as r:
+            self._seed(r)
+            r.write(self.CHANGELOG, "# 변경이력\n\n- 다른 줄\n")
+            r.commit()
+            r.write(self.PHASE, "## Phase 99 — 무언가\n")
+            link = self._items(r, link=True)
+            self.assertEqual([i["state"] for i in link], ["todo"])
+            self.assertEqual(link[0]["path"], self.PLAN)
+
 
 @unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «사라진 것» 을 diff 로 판정한다")
 class QueueItemClosed(unittest.TestCase):
@@ -662,6 +688,26 @@ class ContractHealth(unittest.TestCase):
 
     def test_from_trigger_글로브를_잡는다(self):
         out = self._probe(common=self._then('      - from_trigger: "{dir}/../*_plan.md"'))
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("글로브", out[0])
+
+    # ── from_trigger 목록 — has 와 함께만 (2026-11-20 · 설계 DD-RM-05 · Q-510) ──────────
+    def test_from_trigger_목록과_has_는_안_잡는다(self):
+        """🔴 짝 — 목록의 대괄호를 글로브로 읽으면 멀쩡한 공통 계약이 운다."""
+        out = self._probe(common=self._then(
+            '      - from_trigger: ["{dir}/../feature_plan.md", "{dir}/../CHANGELOG.md"]\n'
+            '        has: "feature_task/{name}"'))
+        self.assertEqual(out, [])
+
+    def test_from_trigger_목록에_has_가_없으면_잡는다(self):
+        out = self._probe(common=self._then(
+            '      - from_trigger: ["{dir}/a.md", "{dir}/b.md"]'))
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("목록인데 has 가 없다", out[0])
+
+    def test_from_trigger_목록_안의_글로브를_잡는다(self):
+        out = self._probe(common=self._then(
+            '      - from_trigger: ["{dir}/a.md", "{dir}/*.md"]\n        has: "x"'))
         self.assertEqual(len(out), 1, out)
         self.assertIn("글로브", out[0])
 

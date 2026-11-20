@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-19
+updated: 2026-11-20
 status: draft
 entrypoint: directory
 tag: t208720507971
@@ -162,6 +162,7 @@ tag: t208720507971
 | 202 | [따르는 저장소가 규격 저장소를 찾는 작업공간은 원래 작업 폴더의 부모 (2026-11-17)](feature_task/phase_202.md)<!--r649578134185--> | 🟢 |
 | 203 | [규범형 머리 문장에 코드 안쪽의 이름 · 수를 박지 않는다 `Q-478` (2026-11-19)](feature_task/phase_203.md)<!--r320727745733--> | 🟢 |
 | 204 | [체계 §5.2 frontmatter 규격을 `053_frontmatter.md` 로 뗀다 `Q-495` (2026-11-19)](feature_task/phase_204.md)<!--r987259023023--> | 🟢 |
+| 205 | [Feature 계획서 변경이력의 «분리만» 을 규격에 더했다 `Q-510` (2026-11-20)](feature_task/phase_205.md)<!--r105530349869--> | 🟢 |
 
 ## 앞으로 — 사건 구동
 

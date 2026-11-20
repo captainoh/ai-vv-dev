@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-11-13
+updated: 2026-11-20
 status: reviewed
 tag: t259437139087
 source: [scripts/check_change_contract.py, documents/change_contract.common.yaml, skills/change-contract/templates/change_contract.yaml]
@@ -55,6 +55,7 @@ when.answered_by — 다른 파일에 «답» 이 적혔나 (선택)
     ↓  (3b) 적혔으면 여기서 침묵 — 거부권이다
 then 의 각 경로가 이번 변경에 포함됐나?
     │   from_trigger 면 트리거마다 대상을 짓고, has 면 그 대상의 «지금 내용» 을 본다(0.4.0)
+    │   has 와 함께면 from_trigger 가 목록이어도 된다 — 하나라도 가리키면 접힌다(2026-11-20)
     ↓  (4) 완료 판정 5상태
 출력 — 안 한 것만 펼치고, 한 것은 접는다
 ```
@@ -151,7 +152,7 @@ git 은 이 문제를 위해 hunk 헤더에 **감싸는 함수**를 적어 준�
 | 2 | `manual` | 경로가 특정되지 않음(`(해당 문서)` 등) · **글로브인데 이번 변경에 안 걸림** | ⬜ (사람 판단) |
 | 3 | `todo` | **대상 파일이 없음** · 추적 중인데 안 바뀜 → 진짜 미완료 | ⬜ |
 | 4 | `done_guess` / `todo` | **git 이 못 보는 경로**(무시 규칙 대상) — 수정 시각이 트리거보다 뒤면 `done_guess`, 아니면 `todo` | ✅ (추정임을 명시) / ⬜ |
-| 따로 | `done_has` / `todo` | `then.has` 항목 — 대상의 **지금 내용**이 그 글자를 가리키면 `done_has`(엔진 `0.4.0`) | ✅ / ⬜ |
+| 따로 | `done_has` / `todo` | `then.has` 항목 — 대상의 **지금 내용**이 그 글자를 가리키면 `done_has`(엔진 `0.4.0`) · 대상이 목록이면 하나라도 가리킬 때(없는 파일은 건너뜀 · 2026-11-20) | ✅ / ⬜ |
 
 > **`done` 의 한계 — 「파일」이지 「그 줄」이 아니다 (2026-08-07 · 실사고로 명시)**
 >
@@ -206,7 +207,8 @@ rules:
         what: 카탈로그 행 + 라벨 번역 추가        # ⚠ 없으면 못 따른다
         guard: tests/test_catalog.py::test_covers_every_key
       # 엔진 0.4.0 — path 대신 «트리거마다» 대상을 짓는다. 자리표시는 {dir} · {name} 둘뿐이다
-      - from_trigger: "{dir}/../feature_plan.md"   # 트리거의 폴더 기준 · .. 은 접는다
+      - from_trigger: ["{dir}/../feature_plan.md", "{dir}/../CHANGELOG.md"]   # 트리거의 폴더 기준 · .. 은 접는다
+                                                 # 목록은 has 와 함께만 — 하나라도 가리키면 접힌다(2026-11-20)
         has: "feature_task/{name}"               # 선택 — 대상의 «지금 내용» 에 있으면 접힌다
         what: 그 계획서가 이 Phase 를 가리키나
     note: |
@@ -323,6 +325,8 @@ for leaked in ("agent1_build_timeline", "conti_model", "subtitle"):
 ---
 
 ## 변경이력
+
+- **2026-11-20** — `from_trigger` 가 `has` 와 함께면 목록을 받는다 — 흐름도 한 줄 · 완료 판정 표 `done_has` 행 · 예시의 `phase-to-feature-plan` 을 지금 공통 계약(짝 `CHANGELOG.md` 포함)에 맞췄다(대기열 `Q-510` · 설계 [DD-RM-05]<!--r442485736559-->).
 
 - **2026-11-13** — §2.4 제목과 표를 설계 [DD-RM-05]<!--r442485736559--> 의 «경로 판정 네 갈래 + `has` 하나» 와 맞췄다 — 상태 이름은 다섯 그대로다.
   빠져 있던 두 갈래(글로브인데 안 걸림 → `manual` · 대상 파일 없음 → `todo`)와 `has` 의 `todo` 를 더했다(`Q-393` 3 · 묶음 `W5`).

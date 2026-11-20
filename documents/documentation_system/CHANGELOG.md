@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-11-19
+updated: 2026-11-20
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-20 | `v8.315` | [문턱을 넘은 Feature 계획서의 변경이력을 같은 폴더 `CHANGELOG.md` 로 뗀다](Changelog/change_log_2026-11-20_v8.315_feature_changelog_split.md)<!--r977628965824--> | [체계 §5.1]<!--r682374265893--> «변경이력 분리» 예외 — 셋째 대상 · [ADR-DS-0032](../Decisions/ADR-DS-0032_feature_changelog_split.md) |
 | 2026-11-19 | `v8.314` | [결과 보고의 후보는 문턱을 넘어야 대기열에 오른다](Changelog/change_log_2026-11-19_v8.314_queue_threshold.md)<!--r562719675973--> | [대기열문턱]<!--r404547156753--> — `042_non_chain.md` 체계 §4.13.1 의 새 소절 · `templates.md` 결과 보고 틀 «남은 것» |
 | 2026-11-19 | `v8.313` | [계획서 «변경 대상» 행은 이름이 정확해야 장부가 읽는다](Changelog/change_log_2026-11-19_v8.313_change_target_row_name.md)<!--r246938053137--> | [체계 §5.9]<!--r333758366061--> 의 «묶음을 함께 열 계획서» 소절 — `050_format.md` |
 | 2026-11-19 | `v8.312` | [frontmatter 규격을 새 파일로 뗐다](Changelog/change_log_2026-11-19_v8.312_frontmatter_split.md)<!--r560963450706--> | [체계 §5.2]<!--r703342184161--> 묶음 전체(5.2.0 ~ 5.2.5) — `050_format.md` → `053_frontmatter.md` |

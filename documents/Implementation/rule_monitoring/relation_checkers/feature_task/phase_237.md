@@ -1,7 +1,8 @@
 ---
 type: phase
 updated: 2026-11-20
-status: draft
+status: closed
+tag: t883285126725
 ---
 
 ## Phase 237 — 계약 `phase-to-feature-plan` 의 링크 항목이 Phase 색인을 본다 `Q-513` (2026-11-20)
@@ -9,16 +10,16 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r391690730822--> · 앞 Phase [236](phase_236.md)<!--r802208338995--> · 경위: 조율형 — [Q-513 계획서](../../../../Works/feature_plan_phase_lines_q513/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r391690730822--> · 앞 Phase [236](phase_236.md)<!--r802208338995--> · 경위: 조율형 — [Q-513 계획서](../../../../Works/feature_plan_phase_lines_q513/work_plan.md)<!--r618721517033--> |
 | **대기열** | `Q-513` |
 | **이행** | 감시 설계 [DD-RM-05]<!--r442485736559-->(「대상을 트리거에서 끌어낸다」 — 예의 대상이 Phase 색인) |
 | **변경 대상** | `documents/change_contract.common.yaml`(`phase-to-feature-plan`) · 시험 `tests/test_change_contract.py`(`PhaseToFeaturePlan`) · 안내서 `Reference/change_contract_internals.md` |
-| **상태** | 작업 단계 — 들일 때 닫는다 |
+| **상태** | 닫았다(2026-11-20) — 완료 790차 · `v8.316` · 배포(`sync_all`)는 원래 작업 폴더에서 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261120-i` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/feature_plan_phase_lines_q513/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/feature_plan_phase_lines_q513/work_task.md)<!--r136178743921--> 이 갖는다.
 
 ### 1. 무엇을 했나
 
@@ -31,6 +32,8 @@ status: draft
   `Guide/system_internals.md` 는 고치지 않았다 — 한 줄을 더하자 `검사 D69` 문턱(103,000 B)을 214 B 넘었고, 그 문단(«대상이 목록이면 하나라도 가리킬 때 접힌다» · 2026-09-26 경위)은 엔진 사실이라 지금도 참이다.
 
 ## 변경이력
+
+- **2026-11-20 (닫음)** — 들이기 · 완료 790차 · `v8.316`(Claude Opus 5.5).
 
 - **2026-11-20** — 작업 단계(Claude Opus 5.5).
 

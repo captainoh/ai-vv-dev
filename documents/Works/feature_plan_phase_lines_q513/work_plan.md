@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-20
-status: draft
+status: closed
+tag: t618721517033
 ---
 
 # Feature 계획서 변경이력의 Phase 줄 — Q-513 계획
@@ -9,7 +10,7 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-513](../../Project_Task.md)<!--r182875816246--> Feature 계획서의 Phase 줄을 계획서 변경이력에 쓰지 않고 Phase 색인에 맡긴다 |
+| **대기열** | [Q-513](../../Project_Task/completed_781_810/entry_2026-11-20_q513_feature_plan_no_phase_lines.md)<!--r182875816246--> Feature 계획서의 Phase 줄을 계획서 변경이력에 쓰지 않고 Phase 색인에 맡긴다 |
 | **왜 지금** | 트리거(«둘째 Feature 계획서가 `검사 D69` 문턱을 넘을 때»)는 아직 오지 않았다 — 사람이 알고 연다(2026-11-20 «Q-512 부터 Q-516 을 묶음으로 병렬 진행하고자 함.») |
 | **정한 안** | **가) 모든 Feature 계획서에서 앞으로 Phase 줄을 쓰지 않는다 · 옛 줄은 그대로** — 사람 «가) 모든 계획서에서 안 씀 (권장)»(2026-11-20 · 조정자 전달) · 계약 대상은 Phase 색인 · 판 올림(조정자 판단 · 위임 범위) |
 | **변경 대상** | `skills/doc-impl/SKILL.md`(«Phase 를 닫을 때» 절 차례 3 과 그 아래 알림 둘 — 129~160 행 근처) |
@@ -28,7 +29,7 @@ status: draft
 | **판 올림 예측** | 올림 — skill 차례 · 공통 계약 · 규격 문장이 바뀐다 · 따르는 저장소의 이행은 **없음**(옛 줄은 그대로 · 새 Phase 부터 안 쓴다 — 이행표 «이행 없음» 한 줄) |
 | **검사 무게** | 보통 — `check_all` · 회귀(계약 시험) · 생성기 `gen_work_task_index.py --check` |
 | **재료** | [Q-510 결과 보고](../feature_plan_changelog_q510/walkthrough.md)<!--r198389385008--> «남은 것» · [Q-510 계획서](../feature_plan_changelog_q510/work_plan.md)<!--r940224524584--> 4 절 다안 · [ADR-DS-0032](../../documentation_system/Decisions/ADR-DS-0032_feature_changelog_split.md)<!--r478453053325--> · `Analysis/feature_plan_coverage.md`(2026-08-15 사고) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r136178743921--> · 결과는 [walkthrough](walkthrough.md)<!--r123849311354--> |
 | **결정** | 위임 — 사람 «Q-512 부터 Q-516 을 묶음으로 병렬 진행하고자 함.» · 고른 답 «둘 묶음 · Q-512 보류 (권장)» · «위임 · Q-513 방식만 사람 (권장)»(2026-11-20 · 조정자 전달) — **«Phase 줄을 어디에 두나» 는 사람이 정한다** · 그 밖은 조정자 AI 세션이 정하고 진척의 «최종 평가 목록» 에 오른다 |
 
 **최종 업데이트:** 2026-11-20 · **작성자:** Claude (Opus 5.5)
@@ -161,7 +162,14 @@ status: draft
 > 가 · 나는 판을 올립니다 — 따르는 저장소는 할 일이 없습니다(새 Phase 부터 안 씀).
 > 답 예시: «Q-513 계획 — 가)»
 
+## 8. 결과
+
+- 사람이 가안을 골랐고(«가) 모든 계획서에서 안 씀 (권장)»), 그대로 들였다 — 완료 790차 · `v8.316`.
+- 계획과 달라진 것(`Guide/system_internals.md` 를 고치지 않음 등)과 남은 것은 [결과 보고](walkthrough.md)<!--r123849311354--> 가 갖는다.
+
 ## 변경이력
+
+- **2026-11-20** — 마감 — 결과 절 · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-20** — 가안 확정 — «정한 안» · «판 올림 예측» · Phase 셋 번호(장부)(Claude Opus 5.5).
 

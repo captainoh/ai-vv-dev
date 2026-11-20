@@ -3,6 +3,7 @@ type: decision
 id: ADR-DS-0033
 updated: 2026-11-20
 status: accepted
+tag: t683780466469
 supersedes: []
 relates: [ADR-DS-0032, ADR-DS-0007]
 ---
@@ -71,11 +72,11 @@ relates: [ADR-DS-0032, ADR-DS-0007]
 - 규격: [체계 §5.1]<!--r682374265893--> 셋째 대상 문단에 한 줄.
 - 변경 계약: 공통 계약 `phase-to-feature-plan` 이 Phase 색인을 본다.
 - skill: `doc-impl` «Phase 를 닫을 때» 차례 3 이 «Phase 색인을 다시 짓는다» 가 된다.
-- 경위: [계획서](../../Works/feature_plan_phase_lines_q513/work_plan.md)
+- 경위: [계획서](../../Works/feature_plan_phase_lines_q513/work_plan.md)<!--r618721517033-->
 
 ## 변경이력
 
-- **2026-11-20** — 최초 작성(Claude Opus 5.5 · 작업자 AI 세션). 사용자 결정(2026-11-20)을 기록했다 — 번호는 들일 때 `main` 의 다음 번호로 확인한다.
+- **2026-11-20** — 최초 작성(Claude Opus 5.5 · 작업자 AI 세션). 사용자 결정(2026-11-20)을 기록했다 — 번호는 들일 때 `main` 의 다음 번호인 것을 확인했다 · 체계 `v8.316`.
 
 ## 용어 요약표
 

@@ -386,6 +386,7 @@ tag: t489237488650
 | `family_table_copies` | [사본을 없애는 것이 언제나 옳지는 않다](family_table_copies/walkthrough.md)<!--r400439845726--> | 2026-08-30 |
 | `feature_plan_changelog_q510` | [Feature 계획서 변경이력의 자리(Q-510)](feature_plan_changelog_q510/walkthrough.md)<!--r198389385008--> | 2026-11-20 |
 | `feature_plan_drift` | [Phase → Feature 계획서 방향](feature_plan_drift/walkthrough.md)<!--r248890724964--> | 2026-08-15 |
+| `feature_plan_phase_lines_q513` | [Feature 계획서 변경이력의 Phase 줄(Q-513)](feature_plan_phase_lines_q513/walkthrough.md)<!--r123849311354--> | 2026-11-20 |
 | `fence_mask_unification` | [펜스 판정을 함수 하나로 모았다](fence_mask_unification/walkthrough.md)<!--r673028082474--> | 2026-08-22 |
 | `foldered_doc_spec` | [폴더가 된 문서 규격화](foldered_doc_spec/walkthrough.md)<!--r934678701839--> | 2026-08-06 |
 | `foldered_doc_spec_relocate` | [폴더가 된 문서 규격을 체계 §4 으로 옮긴다](foldered_doc_spec_relocate/walkthrough.md)<!--r903452242635--> | 2026-08-06 |

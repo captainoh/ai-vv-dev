@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-deploy.profile_bootstrap-23",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261120-e",
+  "issued_at": "2026-11-20T14:46:34",
+  "by": "local_80d18fa5-6ed5-45c0-bd80-af4be2119186",
+  "purpose": "Q-509 2-2 설치 언어"
+}

@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-20 | `v8.318` | [번호 장부가 계획서에 적힌 새 Feature 의 첫 Phase 를 발급한다](Changelog/change_log_2026-11-20_v8.318_ledger_new_feature.md)<!--r408562067484--> | `scripts/number_ledger.py`(`reserve Phase`) · 감시 설계 [DD-RM-79]<!--r220421373998--> |
 | 2026-11-20 | `v8.317` | [설정 열쇠 `display_language` 를 규격 표에 더한다](Changelog/change_log_2026-11-20_v8.317_display_language.md)<!--r111126116923--> | [체계 §4.12.1]<!--r989667223799--> «본문 언어와 번역어 구역» 표 — `display_language` 행 신설 · `doc_language` 행의 읽는 쪽 칸 |
 | 2026-11-20 | `v8.316` | [Phase 를 닫을 때 Feature 계획서 변경이력에 Phase 줄을 쓰지 않는다](Changelog/change_log_2026-11-20_v8.316_feature_plan_no_phase_lines.md)<!--r773734623924--> | [체계 §5.1]<!--r682374265893--> «변경이력 분리» 예외 — 셋째 대상 문단 · `ADR-DS-0033` |
 | 2026-11-20 | `v8.315` | [문턱을 넘은 Feature 계획서의 변경이력을 같은 폴더 `CHANGELOG.md` 로 뗀다](Changelog/change_log_2026-11-20_v8.315_feature_changelog_split.md)<!--r977628965824--> | [체계 §5.1]<!--r682374265893--> «변경이력 분리» 예외 — 셋째 대상 · `ADR-DS-0032` |

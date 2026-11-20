@@ -428,6 +428,7 @@ tag: t489237488650
 | `landing_words_q514_q516` | [들이기 낱말 정리 셋(`Q-514` · `Q-515` · `Q-516`)](landing_words_q514_q516/walkthrough.md)<!--r778935818186--> | 2026-11-20 |
 | `ledger_chain_test_items_q506` | [장부 스케줄의 «사슬 항목» 이 시험 항목을 안다(Q-506)](ledger_chain_test_items_q506/walkthrough.md)<!--r979268805813--> | 2026-11-20 |
 | `ledger_form_q476` | [장부 설계의 명령 표 · 장부 나무가 «승인된 꼴» 인지 정한다](ledger_form_q476/walkthrough.md)<!--r811041459573--> | 2026-11-19 |
+| `ledger_new_feature_q518` | [번호 장부가 새 Feature 의 첫 Phase 를 발급한다](ledger_new_feature_q518/walkthrough.md)<!--r120211597685--> | 2026-11-20 |
 | `ledger_phase_folder_q491` | [묶음 계획서 «변경 대상» 에 번호 받을 Phase 를 폴더로 적는다](ledger_phase_folder_q491/walkthrough.md)<!--r308615578366--> | 2026-11-19 |
 | `ledger_plan_gaps` | [장부 «계획 밖» 판정 틈 넷 보완](ledger_plan_gaps/walkthrough.md)<!--r361012274772--> | 2026-11-18 |
 | `ledger_schedule_d55_q447_q449` | [장부 스케줄의 열린 가지 · 검사 D55 의 장부 번호(대기열 `Q-447` · `Q-449`)](ledger_schedule_d55_q447_q449/walkthrough.md)<!--r210978716927--> | 2026-11-16 |

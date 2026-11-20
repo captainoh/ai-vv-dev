@@ -34,6 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import repo_plugin as RP  # noqa: E402  꾸러미 켜짐 판정 — SSOT
+import display_language as DL  # noqa: E402
 
 ENGINE = Path(__file__).resolve().parent.parent
 COPIED = (Path(".claude") / "settings.local.json", Path(".surface_check.json"))
@@ -53,7 +54,7 @@ def _git(repo: Path, *args: str) -> subprocess.CompletedProcess:
 
 
 def _refuse(msg: str) -> int:
-    print(f"[worktree] 🔴 {msg}")
+    print(DL.t("spec_worktree.refuse", msg=msg))
     return 1
 
 
@@ -113,14 +114,15 @@ def check(path: Path, *, user: Path | None = None, engine: Path = ENGINE) -> lis
     try:
         pid = RP.plugin_id(engine)
     except (OSError, ValueError, KeyError):
-        bad.append("꾸러미 선언을 못 읽었다")
+        bad.append(DL.t("spec_worktree.no_plugin_decl"))
     else:
         on, where = RP.layered(path, pid, user)
         if not on:
-            bad.append(f"꾸러미가 꺼져 있다 — {where + ' 층이 끈다' if where else '어느 층에도 켜짐이 없다'}")
+            bad.append(DL.t("spec_worktree.plugin_off_layer", layer=where) if where
+                       else DL.t("spec_worktree.plugin_off_none"))
     cfg = RP._read_json(path / SURFACE)  # noqa: SLF001 — 같은 읽기 규칙을 쓴다
     if not cfg or not cfg.get("cmd"):
-        bad.append(f"표면 검토자 설정(`{SURFACE}` 의 `cmd`)이 없다")
+        bad.append(DL.t("spec_worktree.no_reviewer", file=SURFACE))
     return bad
 
 
@@ -137,14 +139,14 @@ def principle_copies(repo: Path, path: Path) -> list[tuple[Path, Path]]:
     out: list[tuple[Path, Path]] = []
     for src, dst in pairs:
         if not src.is_file():
-            print(f"[worktree] 작업 원칙 `{src.name}` — 원본이 없다({src.parent}) · 놓지 않는다(실패가 아니다)")
+            print(DL.t("spec_worktree.principle_no_source", principle=src.name, folder=src.parent))
         elif not dst.is_file():
-            print(f"[worktree] 작업 원칙 `{src.name}` — 바이트 그대로 놓는다: {dst}")
+            print(DL.t("spec_worktree.principle_place", principle=src.name, dst=dst))
             out.append((src, dst))
         elif dst.read_bytes() == src.read_bytes():
-            print(f"[worktree] 작업 원칙 `{src.name}` — 같다 · 바꾸지 않는다")
+            print(DL.t("spec_worktree.principle_same", principle=src.name))
         else:
-            print(f"[worktree] 작업 원칙 `{src.name}` — 원본과 다르다 · 새로 쓴다: {dst}")
+            print(DL.t("spec_worktree.principle_rewrite", principle=src.name, dst=dst))
             out.append((src, dst))
     return out
 
@@ -159,70 +161,70 @@ def prepare(repo: Path, path: Path | None = None, *, branch: str = "", dry_run: 
     repo = repo.resolve()
     top = _git(repo, "rev-parse", "--show-toplevel")
     if top.returncode != 0 or not _same(Path(top.stdout.strip()), repo):
-        return _refuse(f"원래 작업 폴더가 git 저장소의 루트가 아니다: {repo}")
+        return _refuse(DL.t("spec_worktree.not_toplevel", repo=repo))
     if path is None:
         branch = branch or default_branch(repo, names=names)
         if not branch:
-            return _refuse("저장소 약자를 약자 표에서 못 찾았다 — `--branch` 나 `--path` 를 준다")
+            return _refuse(DL.t("spec_worktree.no_abbr_path"))
         path = default_path(repo, branch)
-        print(f"[worktree] 자리를 안 줬다 — 기본 자리를 쓴다: {path}")
+        print(DL.t("spec_worktree.default_place", path=path))
     path = path.resolve()
     if _inside(path, repo):
-        return _refuse(f"자리가 원래 작업 폴더 안이다 — 저장소 밖에 둔다: {path}")
+        return _refuse(DL.t("spec_worktree.inside_repo", path=path))
     if _inside(path, repo.parent):
-        return _refuse(f"자리가 작업공간({repo.parent}) 안이다 — 따르는 저장소가 형제 저장소로 센다 · "
-                       f"작업공간 밖에 둔다(기본: {default_path(repo, '<가지>')}): {path}")
+        return _refuse(DL.t("spec_worktree.inside_workspace", workspace=repo.parent,
+                            default=default_path(repo, DL.t("spec_worktree.branch_placeholder")), path=path))
     wts = worktrees(repo)
     for src in COPIED:
         if not (repo / src).is_file():
-            return _refuse(f"원래 작업 폴더에 `{src.as_posix()}` 이 없다 — 복사할 것이 없어 확인 걸음이 실패한다")
+            return _refuse(DL.t("spec_worktree.missing_copied", file=src.as_posix()))
 
     exists = path in wts
     if exists:
         branch = wts[path]
-        print(f"[worktree] 이미 이 저장소의 worktree 다 — 가지 `{branch or '(떨어진 HEAD)'}` · 만들지 않는다")
+        print(DL.t("spec_worktree.already_worktree", branch=branch or DL.t("spec_worktree.detached_head")))
     elif path.exists():
-        return _refuse(f"이미 있는 폴더이고 이 저장소의 worktree 가 아니다: {path}")
+        return _refuse(DL.t("spec_worktree.folder_exists", path=path))
     else:
         branch = branch or default_branch(repo, names=names)
         if not branch:
-            return _refuse("저장소 약자를 약자 표에서 못 찾았다 — `--branch` 로 가지 이름을 준다")
+            return _refuse(DL.t("spec_worktree.no_abbr_branch"))
         if _git(repo, "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}").returncode == 0:
-            return _refuse(f"가지 `{branch}` 가 이미 있다 — 다른 이름을 준다")
-        print(f"[worktree] 만든다 — {path} · 새 가지 `{branch}`(지금 HEAD 에서)")
+            return _refuse(DL.t("spec_worktree.branch_exists", branch=branch))
+        print(DL.t("spec_worktree.creating", path=path, branch=branch))
 
     plans: list[tuple[Path, Path]] = []
     for rel in COPIED:
         src, dst = repo / rel, path / rel
         if dst.is_file():
             if dst.read_bytes() == src.read_bytes():
-                print(f"[worktree] `{rel.as_posix()}` — 같다 · 바꾸지 않는다")
+                print(DL.t("spec_worktree.copy_same", file=rel.as_posix()))
             else:
-                print(f"[worktree] `{rel.as_posix()}` — 원래 폴더와 다르다 · 고쳐 쓰지 않고 둔다(SR-03)")
+                print(DL.t("spec_worktree.copy_differs_sr03", file=rel.as_posix()))
         else:
-            print(f"[worktree] `{rel.as_posix()}` — 바이트 그대로 복사한다")
+            print(DL.t("spec_worktree.copy_bytes", file=rel.as_posix()))
             plans.append((src, dst))
     for rel in OPTIONAL:
         src, dst = repo / rel, path / rel
         if not src.is_file():
-            print(f"[worktree] `{rel.as_posix()}` — 원래 폴더에 없다 · 복사하지 않는다(실패가 아니다 — 밖 참조는 캐시 없이 판정한다)")
+            print(DL.t("spec_worktree.optional_missing", file=rel.as_posix()))
         elif dst.is_file():
             same = dst.read_bytes() == src.read_bytes()
-            print(f"[worktree] `{rel.as_posix()}` — {'같다 · 바꾸지 않는다' if same else '원래 폴더와 다르다 · 고쳐 쓰지 않고 둔다'}")
+            print(DL.t("spec_worktree.copy_same" if same else "spec_worktree.copy_differs", file=rel.as_posix()))
         else:
-            print(f"[worktree] `{rel.as_posix()}` — 바이트 그대로 복사한다")
+            print(DL.t("spec_worktree.copy_bytes", file=rel.as_posix()))
             plans.append((src, dst))
 
     principles = principle_copies(repo, path)
 
     if dry_run:
-        print("[worktree] 미리보기 — 아무것도 쓰지 않았다")
+        print(DL.t("spec_worktree.preview_wrote_nothing"))
         return 0
 
     if not exists:
         r = _git(repo, "worktree", "add", "-b", branch, str(path), "HEAD")
         if r.returncode != 0:
-            return _refuse(f"worktree 를 만들지 못했다 — {r.stderr.strip()}")
+            return _refuse(DL.t("spec_worktree.add_failed", error=r.stderr.strip()))
     for src, dst in plans + principles:
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(src.read_bytes())
@@ -230,34 +232,33 @@ def prepare(repo: Path, path: Path | None = None, *, branch: str = "", dry_run: 
     bad = check(path, user=user, engine=engine)
     if bad:
         for b in bad:
-            print(f"[worktree] 🔴 확인 실패 — {b}")
-        print("[worktree] 🔴 이 폴더에서 일을 시작하지 않는다 — 표면 검토가 소리 없이 건너뛴다(SR-45)")
+            print(DL.t("spec_worktree.check_failed", problem=b))
+        print(DL.t("spec_worktree.do_not_start"))
         return 1
-    print(f"[worktree] 준비됐다 — {path} · 꾸러미 켜짐 · 검토자 설정 확인")
+    print(DL.t("spec_worktree.ready", path=path))
     return 0
 
 
 def remove(repo: Path, path: Path, *, dry_run: bool = False) -> int:
     repo, path = repo.resolve(), path.resolve()
     if _same(path, repo):
-        return _refuse("원래 작업 폴더는 지우지 않는다")
+        return _refuse(DL.t("spec_worktree.keep_original"))
     wts = worktrees(repo)
     if path not in wts:
-        return _refuse(f"`git worktree list` 에 없는 경로다 — 지우지 않는다: {path}")
+        return _refuse(DL.t("spec_worktree.not_listed", path=path))
     branch = wts[path]
-    print(f"[worktree] 지운다 — {path} · 가지 `{branch or '(떨어진 HEAD)'}` 는 남긴다(지우기는 사람에게 묻는다)")
+    print(DL.t("spec_worktree.removing", path=path, branch=branch or DL.t("spec_worktree.detached_head")))
     if dry_run:
-        print("[worktree] 미리보기 — 아무것도 지우지 않았다")
+        print(DL.t("spec_worktree.preview_removed_nothing"))
         return 0
     r = _git(repo, "worktree", "remove", str(path))
     if r.returncode != 0:
-        why = r.stderr.strip() or "까닭이 없다"
+        why = r.stderr.strip() or DL.t("spec_worktree.no_reason")
         if path not in worktrees(repo) and path.exists():
             # 🔴 `Q-407` — 등록은 지워졌는데 폴더가 남았다. «미커밋» 이 까닭이 아니다(2026-11-12 실측).
-            return _refuse(f"등록은 지웠으나 폴더가 남았다 — 다른 프로세스(세션)가 그 폴더를 쓰고 있을 수 있다 · "
-                           f"git: {why}")
-        return _refuse(f"지우지 못했다 — git: {why}")
-    print("[worktree] 지웠다")
+            return _refuse(DL.t("spec_worktree.folder_left", why=why))
+        return _refuse(DL.t("spec_worktree.remove_failed", why=why))
+    print(DL.t("spec_worktree.removed"))
     return 0
 
 
@@ -271,9 +272,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="할 것만 보이고 쓰지 않는다")
     ap.add_argument("--user-settings", help="사용자 설정 파일 — 시험이 쓴다")
     a = ap.parse_args(argv)
+    DL.bind(Path(a.repo))
     if a.action == "remove":
         if not a.path:
-            return _refuse("지우기에는 `--path` 를 준다 — 기본 자리를 짐작해 지우지 않는다")
+            return _refuse(DL.t("spec_worktree.remove_needs_path"))
         return remove(Path(a.repo), Path(a.path), dry_run=a.dry_run)
     user = Path(a.user_settings) if a.user_settings else None
     return prepare(Path(a.repo), Path(a.path) if a.path else None, branch=a.branch,

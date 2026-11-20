@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import display_language as DL              # noqa: E402  화면 문장은 사전에서 꺼낸다
 import gen_migration_table as M            # noqa: E402  구간·이행표 — SSOT
 from check_docs import (CONFIG_NAME, EDITION_KEY, _config_data,   # noqa: E402
                         doc_roots_or_self)
@@ -108,15 +109,16 @@ def print_roots(root: Path, others: list[tuple[Path, str, int]]) -> None:
         return
     behind = _behind(others)
     n = len(others) + 1
-    print(f"  🔴 문서 루트 {n}개 — 루트마다 «따로» 밟는다" if behind
-          else f"  문서 루트 {n}개 — 전부 최신이다")
+    print(DL.t("edition.roots_behind" if behind else "edition.roots_current", count=n))
     for r, v, rest in others:
         try:
             name = str(r.relative_to(root))
         except ValueError:
             name = r.name
-        mark = f"   ← 남은 판 {rest}개" if rest else ("   ← 🔴 모름" if not v else "")
-        print(f"     {name:<12} {v or '(없다)'}{mark}")
+        mark = (DL.t("edition.root_mark_rest", count=rest) if rest
+                else (DL.t("edition.root_mark_unknown") if not v else ""))
+        shown = v or DL.t("edition.root_none")
+        print(f"     {name:<12} {shown}{mark}")
 
 def procedure(version: str) -> str:
     """이행표에서 그 판의 실행 절차 칸."""
@@ -125,26 +127,26 @@ def procedure(version: str) -> str:
 
 def show(root: Path) -> int:
     cur = stored(root)
-    print(f"[edition] 대상 {root.name}")
+    print(DL.t("edition.target", repo=root.name))
     if not cur:
-        print(f"  🔴 규격버전이 없다 — `{CONFIG_NAME}` 의 `{EDITION_KEY}` 를 적는다")
-        print("     없는 것은 «최신» 이 아니라 «모름» 이다 — 밟을 구간을 뽑을 수 없다")
+        print(DL.t("edition.no_edition", config=CONFIG_NAME, key=EDITION_KEY))
+        print(DL.t("edition.no_edition_why"))
         return 1
     rest = remaining(root)
     others = other_roots(root)
-    print(f"  저장된 규격버전  {cur}")
+    print(DL.t("edition.stored", version=cur))
     # 🔴 「최신이다」는 «모든 루트» 가 최신일 때만 말한다 — 주 루트만 보고 끝냈다가
     #    subtree 둘이 열두 판 밀린 채 남은 적이 있다(2026-09-10 · `triangle_game`).
     if rest:
-        tail = f" — 다음은 {rest[0]}"
+        print(DL.t("edition.remaining_next", count=len(rest), next=rest[0]))
     elif _behind(others):
-        tail = " — 🔴 그러나 «이 루트만» 이다"
+        print(DL.t("edition.remaining_only_this", count=len(rest)))
     else:
-        tail = " (최신이다)"
-    print(f"  남은 판          {len(rest)}개" + tail)
+        print(DL.t("edition.remaining_latest", count=len(rest)))
     d = dirty(root)
-    print("  작업 트리        " + ("(git 을 못 읽었다)" if d is None
-                                   else "깨끗하다" if not d else f"미커밋 {len(d)}건"))
+    print(DL.t("edition.tree_unreadable") if d is None
+          else DL.t("edition.tree_clean") if not d
+          else DL.t("edition.tree_dirty", count=len(d)))
     print_roots(root, others)
     return 0
 
@@ -153,7 +155,7 @@ def warn_other_roots(root: Path) -> None:
     """다른 루트가 밀렸으면 한 줄 알린다 — 막지 «않는다»([SR-27])."""
     behind = _behind(other_roots(root))
     if behind:
-        print(f"  🔴 다른 문서 루트 {len(behind)}개가 밀렸다 — `--root` 로 «따로» 밟는다 · module 을 먼저, 위 루트를 마지막에")
+        print(DL.t("edition.others_behind", count=len(behind)))
 
 def nxt(root: Path) -> int:
     cur = stored(root)
@@ -161,20 +163,20 @@ def nxt(root: Path) -> int:
         return show(root)
     d = dirty(root)
     if d:
-        print(f"[edition] 🔴 작업 트리가 더럽다 — 미커밋 {len(d)}건")
-        print("  되돌림이 «사람의 미커밋 작업» 까지 지운다 — 먼저 커밋하거나 치운다")
+        print(DL.t("edition.dirty", count=len(d)))
+        print(DL.t("edition.dirty_why"))
         return 1
     rest = remaining(root)
     if not rest:
-        print(f"[edition] 밟을 것이 없다 — 이미 최신이다 ({cur})")
+        print(DL.t("edition.nothing", version=cur))
         warn_other_roots(root)
         return 0
     v = rest[0]                              # 🔴 «하나만» 낸다 — 몰아 밟으면 한 커밋이 커진다
-    print(f"[edition] 다음 판 {v}   (남은 {len(rest)}개 중 하나)")
+    print(DL.t("edition.next", version=v, count=len(rest)))
     proc = procedure(v)
-    print(f"  실행 절차: {proc}" if proc else
-          "  🔴 실행 절차 칸이 비었다 — 이행표를 먼저 채운다")
-    print(f"  마치면:    edition_step.py --root {root} --done {v}   → 그 다음 check_all.py --root {root}")
+    print(DL.t("edition.procedure", procedure=proc) if proc else
+          DL.t("edition.procedure_empty"))
+    print(DL.t("edition.when_done", root=root, version=v))
     warn_other_roots(root)
     return 0
 
@@ -182,17 +184,17 @@ def nxt(root: Path) -> int:
 def done(root: Path, version: str) -> int:
     known = {M.fmt(v) for v in M.versions(spec_root())}
     if version not in known:
-        print(f"[edition] 🔴 그런 판이 없다: {version}", file=sys.stderr)
+        print(DL.t("edition.unknown_version", version=version), file=sys.stderr)
         return 2
     record(root, version)
-    print(f"[edition] 규격버전을 적었다: {version} → {CONFIG_NAME}")
+    print(DL.t("edition.recorded", version=version, config=CONFIG_NAME))
     rest = remaining(root)
-    print(f"  남은 판 {len(rest)}개" + (f" — 다음은 {rest[0]}" if rest else " (최신이다)"))
+    print(DL.t("edition.done_remaining_next", count=len(rest), next=rest[0]) if rest
+          else DL.t("edition.done_remaining_latest", count=len(rest)))
     warn_other_roots(root)
     # 🔴 «지금이 커밋할 때다» 를 걷었다 — 판을 적은 «뒤» 라야 그 판의 검사가 선다([SDD_RM §5.9]<!--r731524318750-->).
-    print(f"  🔴 다음은 check_all.py --root {root} 다 — 이 판의 검사가 이제 선다. "
-          "그 뒤 --sync-refs · 절차·버전 기록·검사가 «한 커밋» 에 든다(SR-94)")
-    print("  «판 거름» 이 뜨면 통과가 아니다 — 아직 밟지 않은 판이나 낮은 루트의 지적이다")
+    print(DL.t("edition.after_done", root=root))
+    print(DL.t("edition.held_is_not_pass"))
     return 0
 
 
@@ -203,6 +205,7 @@ def main() -> int:
     ap.add_argument("--done", metavar="vN.N")
     a = ap.parse_args()
     root = Path(a.root).resolve()
+    DL.bind(root)
     if a.done:
         return done(root, a.done)
     return nxt(root) if a.nxt else show(root)

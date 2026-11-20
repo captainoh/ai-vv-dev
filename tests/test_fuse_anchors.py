@@ -15,6 +15,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import gen_tags as G  # noqa: E402
@@ -187,7 +190,7 @@ class TestFuseLeavesOtherDisplay(unittest.TestCase):
         said = step("--fuse-anchors").stdout
         step("--sync-refs")
         step()
-        self.assertIn("안 접었다", said)
+        self.assertTrue(MA.has_parts(said, "gen_tags.fuse_held"), said)
         self.assertIn(entry_line, entry.read_text(encoding="utf-8"), "항목 칸이 비었다")
         self.assertIn("[Q-341]<!--r111111111111-->", old.read_text(encoding="utf-8"), "옛 칸 글이 바뀌었다")
         tag = (self.tmp / "documents" / "Tag.md").read_text(encoding="utf-8")

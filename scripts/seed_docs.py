@@ -31,6 +31,7 @@ HERE = Path(__file__).resolve().parent
 # 🔴 이름 꼴은 검사기가 정본이다 — 여기서 다시 적으면 «둘이 갈린다»([체계 §5.7.3]<!--r884230376688-->).
 sys.path.insert(0, str(HERE))
 from check_docs import NAME_SHAPE, implementation_units  # noqa: E402
+import display_language as DL  # noqa: E402
 
 TEMPLATES = HERE.parent / "documents" / "documentation_system" / "templates.md"
 
@@ -39,7 +40,7 @@ TEMPLATES = HERE.parent / "documents" / "documentation_system" / "templates.md"
 #    표가 바뀌면 여기도 바뀐다. 판단의 정본은 그 절이다.
 TYPES = {
     "product": {
-        "label": "제품형 — 최종 사용자를 위한 기능. 요구→설계→구현→검증이 돈다",
+        "label": "seed.label_product",          # 화면 문장의 이름 — 사전에서 꺼낸다
         # 🔴 `{project}` 는 «심는 저장소» 이름으로 치환된다 — 여기 박으면 남의 이름이 따라간다.
         #    이름 규격은 [체계 §5.7.5]<!--r374691477882--> — 진입점은 `000_<종류>_<project>.md` 다.
         "skeletons": [("MRS/000_MRS_{project}.md", "mrs"),
@@ -50,13 +51,13 @@ TYPES = {
                  "Reference", "Guide"],
     },
     "module": {
-        "label": "module형 — 제품의 한 Unit 이면서 subtree 로 흡수돼 push-back 된다",
+        "label": "seed.label_module",
         # MRS·OCD·SyRS·SDD 진입점은 «대상이 제품이라» 없다([체계 §2.3]<!--r639647583761-->)
         "skeletons": [],
         "dirs": ["SDD", "Implementation", "Decisions", "Analysis", "Reference", "Guide"],
     },
     "tool": {
-        "label": "도구형 — 개발자 자신이 쓰는 도구·설정·규약",
+        "label": "seed.label_tool",
         # OCD 는 «필수»([체계 §2.1]<!--r675127520621--> · v8.124) · SyRS·SDD 는 조건부라 심지 않는다
         "skeletons": [("OCD/000_OCD_{project}.md", "ocd")],
         "dirs": ["Decisions", "Analysis", "Reference", "Guide"],
@@ -78,10 +79,9 @@ CONDITIONAL = {"module": {"Project_Task.md"}}
 
 # 조건부라 «안 심고 말로만» 알리는 것 — 유형별로 다르다([체계 §2.3]<!--r639647583761-->).
 HAND_PLACED = {
-    "module": (
-        "Project_Task.md   — 그 module 을 «단독으로» 개발할 때만 둔다 (체계 §2.3)",
-        "module_task.md    — 단독 저장소로도 «살» 때. 진입점은 «사람이» 쓴다 —"
-        " 생성물은 module_task/ 아래뿐이다 (체계 v8.166)",
+    "module": (                                 # 화면 문장의 이름 — 사전에서 꺼낸다
+        "seed.hand_module_project_task",
+        "seed.hand_module_task",
     ),
 }
 
@@ -485,11 +485,16 @@ def next_queue(root: Path) -> int:
                            encoding="utf-8", errors="replace", timeout=60)
     except (OSError, subprocess.TimeoutExpired):
         r = None
-    m = re.search(r"다음 번호 Q-(\d+)", r.stdout) if r else None
+    # 🔴 그 도구의 문장을 «글자로» 박지 않는다 — 대상 루트의 표시 언어로 같은 사전 이름에서 꼴을 짓는다.
+    #    그 도구도 같은 루트로 언어를 고르므로(DD-RM-88) 어느 언어로 나와도 읽힌다.
+    lang = DL.resolve(root)
+    shape = re.escape(DL.message("gen_tags.queue_next", lang, top="\0TOP\0", next="\0NEXT\0"))
+    shape = shape.replace(re.escape("\0TOP\0"), r"\d+").replace(re.escape("\0NEXT\0"), r"(\d+)")
+    m = re.search(shape, r.stdout) if r else None
     if m:
         return int(m.group(1))
-    if r is None or "대기열 닻이 하나도 없다" not in r.stdout:
-        print("  🔴 다음 대기열 번호를 못 받아 1 부터 매긴다 — `gen_tags.py --next-queue` 로 확인한다.")
+    if r is None or DL.message("gen_tags.queue_none", lang) not in r.stdout:
+        print(DL.t("seed.no_next_queue"))
     return 1
 
 
@@ -584,23 +589,23 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
     """
     parts = spec.split("/")
     if len(parts) > 2 or not all(parts):
-        print("[seed] `<Feature>` 나 `<Unit>/<Feature>` 꼴로 준다.")
+        print(DL.t("seed.feature_shape"))
         return 2
     unit, feat = (None, parts[0]) if len(parts) == 1 else parts
     if not NAME_SHAPE.match(feat):
-        print(f"[seed] Feature 이름 «{feat}» 은 규격 밖이다 — 소문자 + 밑줄이다(체계 §5.7.4).")
-        print("  🔴 신설 직후가 이름을 고치기 가장 싼 시점이다 — 여기서 멈춘다.")
-        print("  약어를 대문자로 써야 하면 `<root>/.doccheck.json` 의 `names.abbr` 에 (체계 §5.7.6).")
+        print(DL.t("seed.feature_name_bad", feat=feat))
+        print(DL.t("seed.rename_now"))
+        print(DL.t("seed.abbr_hint"))
         return 2
     units = implementation_units(root)
     if unit is None and feat in units:
-        print(f"[seed] «{feat}» 은 이미 Unit 이다 — 그 안에 열려면 `{feat}/<Feature>` 꼴로 준다.")
+        print(DL.t("seed.already_unit", feat=feat))
         return 2
     if unit is not None and unit not in units:
-        print(f"[seed] «{unit}» 은 이 project 의 Unit 이 아니다.")
-        print("  있는 Unit:", " · ".join(units) or "(없다)")
-        print("  🔴 Unit 을 새로 여는 것은 «판정» 이라 이 도구가 하지 않는다 — 체계 §3.")
-        print(f"  Unit 없이 열려면 한 조각만 준다 — `{feat}` (규격의 기본 자리 · 체계 §2.1).")
+        print(DL.t("seed.not_unit", unit=unit))
+        print(DL.t("seed.units_list", units=" · ".join(units) or DL.t("seed.units_none")))
+        print(DL.t("seed.unit_is_judgement"))
+        print(DL.t("seed.open_without_unit", feat=feat))
         return 2
     rel = feat if unit is None else f"{unit}/{feat}"
     d = docs_root(root) / "Implementation" / rel
@@ -610,14 +615,14 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
     skel = ph / "phase_01_skeleton.md"
     make_skel = not skel.exists() and "phase" in tpl
     if not todo and not make_skel:
-        print("[seed] 심을 것이 없다 — 이미 다 있다(멱등).")
+        print(DL.t("seed.nothing_to_plant"))
         return 0
     for f, t in todo:
-        print(f"  {'심을 것' if dry else '심는다'}  {f.relative_to(root)}  ({t})")
+        print(DL.t("seed.will_plant" if dry else "seed.planting", path=f.relative_to(root), kind=t))
     if make_skel:
-        print(f"  {'골격 예정' if dry else '골격'}  {skel.relative_to(root)}  (phase)")
+        print(DL.t("seed.will_skeleton" if dry else "seed.skeleton", path=skel.relative_to(root), kind="phase"))
     if dry:
-        print("\n[seed] --dry-run 이라 아무것도 쓰지 않았다.")
+        print(DL.t("seed.dry_run_done"))
         return 0
     ph.mkdir(parents=True, exist_ok=True)
     # 🔴 유형 심기와 «같은» 걷기를 부른다 — 따로 걷다가 예시 닻·`source:`·제목이 샜다(`Q-308`).
@@ -628,11 +633,11 @@ def add_feature(root: Path, spec: str, tpl: dict, dry: bool) -> int:
         f.write_bytes((body.rstrip(NEWLINE) + NEWLINE).encode("utf-8"))
     if make_skel:
         skel.write_bytes(walk(tpl["phase"], FEATURE, "phase").encode("utf-8"))
-    print(f"\n[seed] {rel} 를 열었다 — 계획서·진척 진입점·Phase 골격.")
+    print(DL.t("seed.feature_opened", rel=rel))
     if todo and example is None:
-        print("     🔴 본보기 제목에서 예시 기능 이름을 못 찾아 제목을 그대로 두었다 — 손으로 고친다.")
-    print("     🔴 계획서는 «골격일 수 없다» — 지금 내용을 채운다(체계 §4.8.3).")
-    print("     그 뒤 gen_work_task_index.py 로 Phase 색인을 만든다.")
+        print(DL.t("seed.example_title_kept"))
+    print(DL.t("seed.plan_not_skeleton"))
+    print(DL.t("seed.then_index"))
     return 0
 
 
@@ -690,22 +695,23 @@ def main() -> int:
     ap.add_argument("--add-feature", metavar="UNIT/FEATURE",
                     help="문서가 «있는» project 에 Feature 를 연다 — Unit 은 묻는다")
     args = ap.parse_args()
+    DL.bind(Path(args.root).resolve())
 
     tpl = templates_by_type()
     if args.check:
         need = {t for _, t in BASE} | {t for k in TYPES for _, t in TYPES[k]["skeletons"]}
         miss = sorted(need - set(tpl))
-        print(f"[seed] 본보기 {len(tpl)}종 · 필요한 {len(need)}종")
+        print(DL.t("seed.templates_count", have=len(tpl), need=len(need)))
         if miss:
-            print("  🔴 본보기가 없다:", " · ".join(miss))
-            print("     templates.md 의 표기가 바뀌면 이 추출이 «조용히» 꺼진다 — 그 자리다.")
+            print(DL.t("seed.templates_missing", missing=" · ".join(miss)))
+            print(DL.t("seed.templates_silent"))
             return 1
-        print("  🟢 전수 있다.")
+        print(DL.t("seed.templates_all"))
         return 0
 
     root = Path(args.root).resolve()
     if not tpl:
-        print(f"[seed] 본보기를 못 읽었다: {TEMPLATES}")
+        print(DL.t("seed.templates_unreadable", path=TEMPLATES))
         return 2
 
     if args.add_feature:
@@ -715,58 +721,59 @@ def main() -> int:
     #    폴더 이름을 그대로 쓰면 공백·대문자가 그대로 파일명이 된다(`My-App 2026` 실측).
     proj = args.project_name or root.name
     if not NAME_SHAPE.match(proj):
-        print(f"[seed] project 이름 «{proj}» 은 규격 밖이다 — 소문자 + 밑줄이다(체계 §5.7.4).")
-        print("  🔴 폴더 이름을 그대로 쓰면 공백·대문자가 «파일명» 이 된다 — 여기서 멈춘다.")
-        print("  --project-name 으로 쓸 이름을 준다.")
-        print("  약어를 대문자로 써야 하면 `<root>/.doccheck.json` 의 `names.abbr` 에 (체계 §5.7.6).")
+        print(DL.t("seed.project_name_bad", proj=proj))
+        print(DL.t("seed.folder_name_risk"))
+        print(DL.t("seed.give_project_name"))
+        print(DL.t("seed.abbr_hint"))
         return 2
 
     if not args.type:
-        print("[seed] 유형을 «고르는 것은 사람» 이다 — 체계 §2.1 의 판별 순서가 판정이다.\n")
-        print("  판별 — 위에서부터 물어 내려간다")
-        print("    (1) 이 project 의 MRS 에 적을 것이 있나 → 있으면 product")
-        print("    (2) 그 요구가 «상위 제품» 에 있나 → 그렇다면 module · 아니면 tool\n")
+        print(DL.t("seed.type_by_person"))
+        print(DL.t("seed.type_order"))
+        print(DL.t("seed.type_q1"))
+        print(DL.t("seed.type_q2"))
         for k, v in TYPES.items():
             files, dirs, skels = plan(root, k, tpl, proj)
-            print(f"  --type {k:8s} {v['label']}")
-            print(f"      새로 만들 것 — 파일 {len(files)} · 폴더 {len(dirs)} · 사슬 골격 {len(skels)}")
+            print(DL.t("seed.type_row", kind=f"{k:8s}", label=DL.t(v["label"])))
+            print(DL.t("seed.type_counts", files=len(files), dirs=len(dirs), skels=len(skels)))
             if skels:
-                print("      골격:", " · ".join(p.name for p, _, _ in skels))
-        print("\n  고른 뒤 --type <값> --dry-run 으로 계획을 먼저 본다.")
+                print(DL.t("seed.type_skeletons", names=" · ".join(p.name for p, _, _ in skels)))
+        print(DL.t("seed.choose_then_dry"))
         return 0
 
     files, dirs, skels = plan(root, args.type, tpl, proj)
     contract = docs_root(root) / CONTRACT_REL
     want_contract = not contract.exists() and CONTRACT_TEMPLATE.is_file()
     if not (files or dirs or skels or want_contract):
-        print("[seed] 심을 것이 없다 — 이미 다 있다(멱등).")
+        print(DL.t("seed.nothing_to_plant"))
         return 0
 
     for p, t, _ in files:
-        print(f"  {'심는다' if not args.dry_run else '심을 것'}  {p.relative_to(root)}  ({t})")
+        print(DL.t("seed.planting" if not args.dry_run else "seed.will_plant", path=p.relative_to(root), kind=t))
     if want_contract:
-        print(f"  {'심는다' if not args.dry_run else '심을 것'}  {contract.relative_to(root)}  (규칙 파일 빈 껍데기)")
+        print(DL.t("seed.planting_contract" if not args.dry_run else "seed.will_plant_contract",
+                   path=contract.relative_to(root)))
     for d in dirs:
-        print(f"  {'만든다' if not args.dry_run else '만들 것'}  {d.relative_to(root)}/")
+        print(DL.t("seed.making_dir" if not args.dry_run else "seed.will_make_dir", path=d.relative_to(root)))
     hand = HAND_PLACED.get(args.type)
     if hand:
         # 🔴 «안 심었다» 는 것을 말로 알린다 — 침묵은 「해당 없음」과 구별되지 않는다(SR-68).
         print()
-        print("  🔴 이 유형은 «조건부» 문서가 있다 — seed 가 심지 «않는다».")
+        print(DL.t("seed.conditional_docs"))
         for line in hand:
-            print("     · " + line)
+            print(DL.t("seed.hand_line", line=DL.t(line)))
 
     for p, t, _ in skels:
-        print(f"  {'골격' if not args.dry_run else '골격 예정'}  {p.relative_to(root)}  ({t})")
+        print(DL.t("seed.skeleton" if not args.dry_run else "seed.will_skeleton", path=p.relative_to(root), kind=t))
 
     if skels:
-        print("\n  🔴 사슬 골격에는 «채울 시점» 이 따라야 한다(체계 §5.6.1 조건 4).")
-        print("     아래를 Project_Task.md §2 예정에 더한다 — 골격마다 한 줄이다.\n")
+        print(DL.t("seed.trigger_needed"))
+        print(DL.t("seed.trigger_add"))
         print(queue_rows(skels, start=next_queue(root)))   # 🔴 실제로 붙일 번호를 보인다
-        print("     첫 칸의 닻 번호는 심을 때 gen_tags --mint 로 받아 붙인다.")
+        print(DL.t("seed.trigger_mint"))
 
     if args.dry_run:
-        print("\n[seed] --dry-run 이라 아무것도 쓰지 않았다.")
+        print(DL.t("seed.dry_run_done"))
         return 0
 
     for d in dirs:
@@ -780,13 +787,13 @@ def main() -> int:
         contract.write_bytes(CONTRACT_TEMPLATE.read_bytes())
     if skels:
         n = register_triggers(docs_root(root), skels)
-        print(f"\n[seed] 예정 트리거 {n} 줄을 Project_Task.md §2 에 등록했다 (SR-69).")
-        print("     첫 칸에 닻을 붙였다 — 번호는 gen_tags --mint 가 냈다.")
-    print(f"\n[seed] 파일 {len(files) + len(skels) + int(want_contract)} · 폴더 {len(dirs)} 를 심었다.")
+        print(DL.t("seed.triggers_registered", count=n))
+        print(DL.t("seed.anchors_minted"))
+    print(DL.t("seed.planted", files=len(files) + len(skels) + int(want_contract), dirs=len(dirs)))
     # 🔴 «안 심은 것» 을 말한다 — 침묵은 「다 됐다」와 구별되지 않는다(SR-68 · `Q-250`).
-    print("  남은 설정은 seed 가 심지 않는다 — doc-seed §5 의 차례로 둔다:")
-    print("     .gitattributes(맨 먼저 · 단독 커밋) · .surface_check.json(사슬 문서가 있으면 · 장치별)")
-    print("     edition_step.py --done <판> · gen_tags.py --plant-anchors")
+    print(DL.t("seed.left_settings"))
+    print(DL.t("seed.left_settings_1"))
+    print(DL.t("seed.left_settings_2"))
     return 0
 
 

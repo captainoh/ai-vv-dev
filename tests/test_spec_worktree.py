@@ -20,6 +20,7 @@ from helpers import REPO  # noqa: F401 — scripts 경로를 sys.path 에 넣는
 
 import repo_plugin as RP
 import spec_worktree as SW
+import message_assert as MA
 
 HAS_GIT = shutil.which("git") is not None
 PID = RP.plugin_id()
@@ -98,7 +99,7 @@ class TestPrepare(_Base):
         before = {rel: (self.wt / rel).read_bytes() for rel in SW.COPIED}
         rc, out = self.prepare()
         self.assertEqual(rc, 0, out)
-        self.assertIn("만들지 않는다", out)
+        self.assertTrue(MA.has_parts(out, "spec_worktree.already_worktree", "ko"), out)
         self.assertEqual({rel: (self.wt / rel).read_bytes() for rel in SW.COPIED}, before)
 
     def test_dry_run_writes_nothing(self):
@@ -126,7 +127,7 @@ class TestPrepare(_Base):
         mine.write_text(changed, encoding="utf-8", newline="")
         rc, out = self.prepare()
         self.assertEqual(rc, 0, out)
-        self.assertIn("고쳐 쓰지 않고 둔다", out)
+        self.assertTrue(MA.has_parts(out, "spec_worktree.copy_differs_sr03", "ko"), out)
         self.assertEqual(mine.read_text(encoding="utf-8"), changed)
 
     def test_default_branch_follows_worker_name_form(self):
@@ -148,7 +149,7 @@ class TestCheckFails(_Base):
     def test_missing_reviewer_cmd_fails_loudly(self):
         rc, out = self.prepare(branch="b1")
         self.assertEqual(rc, 1, out)
-        self.assertIn("확인 실패", out)
+        self.assertTrue(MA.has_parts(out, "spec_worktree.check_failed", "ko"), out)
 
 
 class TestPluginOff(_Base):
@@ -157,7 +158,8 @@ class TestPluginOff(_Base):
     def test_plugin_off_fails_loudly(self):
         rc, out = self.prepare(branch="b1")
         self.assertEqual(rc, 1, out)
-        self.assertIn("꾸러미가 꺼져 있다", out)
+        self.assertTrue(MA.has_parts(out, "spec_worktree.plugin_off_layer", "ko")
+                        or MA.rendered("spec_worktree.plugin_off_none", "ko") in out, out)
 
 
 class TestRemove(_Base):
@@ -191,7 +193,7 @@ class TestRemove(_Base):
              mock.patch.object(SW, "worktrees", side_effect=[before, {self.repo.resolve(): "main"}]):
             rc, out = self.remove()
         self.assertEqual(rc, 1, out)
-        self.assertIn("폴더가 남았다", out)
+        self.assertTrue(MA.has_parts(out, "spec_worktree.folder_left", "ko"), out)
         self.assertIn("Permission denied", out)
         self.assertNotIn("미커밋", out)
 
@@ -209,7 +211,7 @@ class TestPlacementW1(_Base):
         inside = self.repo.parent / "aas-wt"
         rc, out = self.prepare(inside, branch="b1")
         self.assertEqual(rc, 1, out)
-        self.assertIn("작업공간", out)
+        self.assertTrue(MA.has_parts(out, "spec_worktree.inside_workspace", "ko"), out)
         self.assertFalse(inside.exists())
 
     def test_default_place_is_spec_worktrees_beside_the_workspace(self):
@@ -276,7 +278,7 @@ class TestPrinciplesCopies(_Base):
         (self.wt / "AGENTS.md").write_bytes(b"old agents\n")
         rc, out = self.prepare()
         self.assertEqual(rc, 0, out)
-        self.assertIn("새로 쓴다", out)
+        self.assertTrue(MA.has_parts(out, "spec_worktree.principle_rewrite", "ko"), out)
         for src, dst in self._pairs():
             self.assertEqual(dst.read_bytes(), src.read_bytes(), dst)
 
@@ -285,7 +287,7 @@ class TestPrinciplesCopies(_Base):
         stamps = {dst: dst.stat().st_mtime_ns for _, dst in self._pairs()}
         rc, out = self.prepare()
         self.assertEqual(rc, 0, out)
-        self.assertNotIn("새로 쓴다", out)
+        self.assertFalse(MA.has_parts(out, "spec_worktree.principle_rewrite", "ko"), out)
         self.assertEqual({dst: dst.stat().st_mtime_ns for _, dst in self._pairs()}, stamps)
 
     def test_missing_sources_are_notices_not_failure(self):

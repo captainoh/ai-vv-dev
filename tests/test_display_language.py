@@ -82,6 +82,31 @@ class Order(unittest.TestCase):
         self.assertEqual(self._resolve()[0], "ko")
 
 
+class Bound(unittest.TestCase):
+    """도구는 한 번 고르고(bind) 여러 번 꺼낸다(t) — 고르는 함수는 resolve 하나다."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        (self.root / ".git").mkdir()
+        DL.reset_notices()
+        DL.unbind()
+
+    def tearDown(self):
+        DL.unbind()
+        self._tmp.cleanup()
+
+    def test_고른_언어로_꺼낸다(self):
+        (self.root / ".doccheck.json").write_text(json.dumps({"display_language": "en"}), encoding="utf-8")
+        self.assertEqual(DL.bind(self.root), "en")
+        self.assertEqual(DL.t("display_language.unknown_language", value="a", available="b"),
+                         DL.message("display_language.unknown_language", "en", value="a", available="b"))
+
+    def test_고른_값은_resolve_와_같다(self):
+        (self.root / ".doccheck.json").write_text(json.dumps({"doc_language": "en"}), encoding="utf-8")
+        self.assertEqual(DL.bind(self.root), DL.resolve(self.root))
+
+
 class Message(unittest.TestCase):
     """이름으로 문장을 꺼낸다 — 없는 이름은 이름 자체를 낸다."""
 

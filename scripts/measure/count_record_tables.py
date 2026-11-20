@@ -19,7 +19,11 @@ from __future__ import annotations
 import argparse
 import re
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # scripts/ — 표시 언어 사전
+import display_language as DL  # noqa: E402
 
 HDR_KEY = "어디"
 TAGREF = re.compile(r"<!--r(\d{12,})-->")
@@ -133,26 +137,27 @@ def main() -> int:
     ap.add_argument("--root", required=True, type=Path)
     ap.add_argument("--history", action="store_true", help="git 이력에서 별명 갱신을 찾는다")
     a = ap.parse_args()
+    DL.bind(a.root.resolve())
 
     r = scan(a.root)
-    print("「어디」 열 머리글 표   : %d  (문서 %d)" % (r["tables"], len(r["files"])))
-    print("  갱신형·미종료 문서 안 : %d" % r["live_tables"])
-    print("데이터 행 전수         : %d" % r["rows"])
-    print("  Tag 참조를 가진 행   : %d   ← --sync-refs 가 별명을 다시 맞춘다" % r["rows_tag"])
-    print("  열쇠 없는 § 참조 행  : %d   ← 검사 D16 이 침묵한다" % r["rows_sec_nokey"])
+    print(DL.t("measure.rt_tables", tables=r["tables"], docs=len(r["files"])))
+    print(DL.t("measure.rt_live", count=r["live_tables"]))
+    print(DL.t("measure.rt_rows", count=r["rows"]))
+    print(DL.t("measure.rt_rows_tag", count=r["rows_tag"]))
+    print(DL.t("measure.rt_rows_sec", count=r["rows_sec_nokey"]))
 
     if a.history:
         print()
         hits = history(a.root, sorted(r["files"]))
-        print("이력에서 «닻 그대로 · 별명만 바뀐» 자리: %d" % len(hits))
+        print(DL.t("measure.rt_history", count=len(hits)))
         # 🔴 «커밋별» 로 묶는 것이 판정선이다 — 한 번의 일괄 개명과 «되풀이 갱신» 은 다른 것이다.
         by: dict[str, list] = {}
         for f, c, ch, subj in hits:
             by.setdefault((c, subj), []).append((f, ch))
         print()
-        print("커밋별 (%d 커밋)" % len(by))
+        print(DL.t("measure.rt_by_commit", count=len(by)))
         for (c, subj), rows in sorted(by.items(), key=lambda kv: -len(kv[1])):
-            print("  %-9s %4d건  %s" % (c, len(rows), subj[:60]))
+            print(DL.t("measure.rt_commit_row", commit="%-9s" % c, count="%4d" % len(rows), subject=subj[:60]))
     return 0
 
 

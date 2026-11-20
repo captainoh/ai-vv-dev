@@ -39,6 +39,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import display_language as DL  # noqa: E402
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 DOCS = "documents"
@@ -199,20 +200,20 @@ def run_root(doc_root: Path, check: bool, top: Path) -> int:
     table, skipped, kept = build(code_map, doc_root, written_counts(cur))
     new = head + table + tail
     for name in skipped:
-        print(f"  (skip) 지도 이름이 «<주제>_<YYYY-MM-DD>.md» 꼴이 아니다: {name}", file=sys.stderr)
+        print(DL.t("gen_code_map.skip_bad_name", file=name), file=sys.stderr)
     for name in kept:
-        print(f"  (keep) 이 저장소가 기준 커밋을 모른다 — 세지 못해 적힌 수를 둔다: {name}", file=sys.stderr)
+        print(DL.t("gen_code_map.keep_count", file=name), file=sys.stderr)
     rel = idx.relative_to(top).as_posix() if idx.is_relative_to(top) else idx.as_posix()
     n = table.count("\n") - 2
     if same_ignoring_updated(cur, new) and raw == cur.encode("utf-8"):
-        print(f"[gen_code_map] 이미 최신: {rel} ({n}건)")
+        print(DL.t("gen_code_map.up_to_date", path=rel, count=n))
         return 0
     if check:
-        print(f"[gen_code_map] 🔴 색인이 지도 · 코드와 어긋난다: {rel}")
-        print("  --check 없이 다시 실행할 것")
+        print(DL.t("gen_code_map.stale", path=rel))
+        print(DL.t("gen_common.rerun_without_check"))
         return 1
     write_generated(idx, new)
-    print(f"[gen_code_map] 색인 갱신: {rel} ({n}건)")
+    print(DL.t("gen_code_map.updated", path=rel, count=n))
     return 0
 
 
@@ -222,9 +223,10 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다(exit 1)")
     a = ap.parse_args()
     top = Path(a.root).resolve()
+    DL.bind(top)
     roots = _doc_roots(top)
     if not any(r.joinpath(DOCS, *MAP_DIR, INDEX).is_file() for r in roots):
-        print(f"[gen_code_map] 대상이 없다: {DOCS}/{'/'.join(MAP_DIR)}/{INDEX} 가 있는 루트에서만 돈다",
+        print(DL.t("gen_code_map.no_target", path=f"{DOCS}/{'/'.join(MAP_DIR)}/{INDEX}"),
               file=sys.stderr)
         return 0
     rc = 0

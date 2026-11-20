@@ -21,6 +21,7 @@ from tempfile import TemporaryDirectory
 
 import helpers  # noqa: F401 — scripts/ 를 sys.path 에 넣는다
 import gen_code_map_index as G
+import message_assert as MA  # noqa: E402
 
 SEED = "# 박제 지도 색인\n\n| 항목 | 내용 |\n|---|---|\n| **성격** | 생성물 |\n\n"
 MAP = """---
@@ -198,7 +199,7 @@ class Seed(Base):
             rc, out = self.run_gen(root)
             self.assertEqual(rc, 0)
             self.assertFalse((root / "documents/Analysis/code_map/README.md").exists())
-            self.assertIn("대상이 없다", out)
+            self.assertTrue(MA.has_parts(out, "gen_code_map.no_target"), out)
 
     def test_head_is_kept(self):
         """머리글 보존형 — 표 위는 사람이 쓴다."""
@@ -240,7 +241,7 @@ class Idempotent(Base):
             _git(root, "commit", "-qm", "change a")
             rc, out = self.run_gen(root, check=True)
             self.assertEqual(rc, 1)
-            self.assertIn("어긋난다", out)
+            self.assertTrue(MA.has_parts(out, "gen_code_map.stale"), out)
 
 
 class ModuleRoot(Base):
@@ -284,7 +285,7 @@ class ModuleRoot(Base):
             self.assertIn(f"`{basis[:8]}` | 0 |", self.index(alone))
             rc, out = self.run_gen(alone, check=True)
             self.assertEqual(rc, 0, out)
-            self.assertIn("(keep)", out)
+            self.assertTrue(MA.has_parts(out, "gen_code_map.keep_count"), out)
             self.assertIn("030_config/flow_2026-11-02.md", out)
 
     def test_alone_run_does_not_touch_the_file(self):
@@ -302,7 +303,7 @@ class ModuleRoot(Base):
             (root / "lib" / "a.dart").write_bytes(b"v2\n")
             rc, out = self.run_gen(root, check=True)
             self.assertEqual(rc, 1, out)
-            self.assertIn("어긋난다", out)
+            self.assertTrue(MA.has_parts(out, "gen_code_map.stale"), out)
             self.run_gen(root)
             self.assertIn(f"`{basis[:8]}` | 1 |", self.index(root))
 
@@ -375,7 +376,7 @@ class ModuleRoot(Base):
                                                  f"`{basis[:8]}` | {G.UNKNOWN} |".encode()))
             rc, out = self.run_gen(alone, check=True)
             self.assertEqual(rc, 0, out)
-            self.assertNotIn("(keep)", out)
+            self.assertNotIn(MA.message_head("gen_code_map.keep_count"), out)
 
 
 class WrittenCounts(unittest.TestCase):

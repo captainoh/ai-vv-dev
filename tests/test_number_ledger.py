@@ -16,6 +16,7 @@ from __future__ import annotations
 import io
 import os
 import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -26,6 +27,9 @@ from unittest import mock
 import helpers  # noqa: F401 — `scripts/` · `hooks/` 를 sys.path 에 넣는다
 
 import number_ledger as L
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
 
 ROW = "| {a} | `{n}` | {a} |  | 수동 | [x.md](x.md) | {a} · 시험 | 1 |\n"
 HEAD = "# Tag\n\n| 별명 | 번호 | 문서명 | 메모 | auto | 파일 | 절 | 참조 |\n|---|---|---|---|---|---|---|---|\n"
@@ -100,7 +104,7 @@ class CallerAndOwner(Base):
         with mock.patch.dict(os.environ, {L.SESSION_ENV: ""}):
             rc, out = run("--root", self.root(), "claim")
         self.assertEqual(rc, L.EXIT_REFUSE)
-        self.assertIn("호출자를 알 수 없다", out)
+        self.assertIn(MA.message_head("ledger.caller_unknown"), out)
         self.assertFalse((self.repo.orig / L.LEDGER).exists())
 
     def test_marker_file_is_second_source(self):
@@ -201,7 +205,7 @@ class Landing(Base):
         self.write_number("SR-209", "100000000209")
         rc, out = run("--root", str(self.wt), "check")
         self.assertEqual(rc, 1)
-        self.assertIn("SR-209 는 장부에 이 가지(w1) 몫으로 없다", out)
+        self.assertIn(MA.rendered("ledger.check_not_mine", alias="SR-209", branch="w1"), out)
 
     def test_other_branch_number_blocked(self):
         run("--root", self.root(), "open-branch", "w2", "--allow-unscheduled", "시험")
@@ -209,14 +213,14 @@ class Landing(Base):
         self.write_number(alias, "100000000209")
         rc, out = run("--root", str(self.wt), "check")
         self.assertEqual(rc, 1)
-        self.assertIn("(장부는 w2 몫)", out)
+        self.assertIn(MA.rendered("ledger.check_not_mine_owner", alias=alias, branch="w1", owner="w2"), out)
 
     def test_ledgered_number_passes_and_lands_by_ff(self):
         alias = run("--root", self.root(), "reserve", "SR", "--branch", "w1")[1].strip()
         self.write_number(alias, "100000000209")
         rc, out = run("--root", str(self.wt), "check")
         self.assertEqual(rc, 0, out)
-        self.assertIn("아직 커밋본 자리에 없다", out)          # land 전 warning
+        self.assertIn(MA.rendered("ledger.check_unlanded", alias=alias), out)          # land 전 warning
         run("--root", str(self.wt), "land")
         git(self.wt, "add", "-A")
         git(self.wt, "commit", "-qm", "Ledger: SR-209")
@@ -231,7 +235,7 @@ class Landing(Base):
         run("--root", self.root(), "reserve", "Q", "--branch", "w1")
         rc, out = run("--root", str(self.wt), "check")
         self.assertEqual(rc, 0)
-        self.assertIn("Q-436 는 이 가지 몫으로 나갔는데 문서에 안 쓰였다", out)
+        self.assertIn(MA.rendered("ledger.check_unused", alias="Q-436"), out)
 
     def test_new_phase_file_needs_ledger(self):
         p = self.wt / "documents" / "Implementation" / "U" / "F" / "feature_task" / "phase_02.md"
@@ -243,10 +247,10 @@ class Landing(Base):
     def test_skip_reasons(self):
         self.assertIsNone(L.skip_reason(self.wt))
         other = self.repo.worktree("pingpong")
-        self.assertIn("병렬 가지가 아니다", L.skip_reason(other))
+        self.assertEqual(MA.rendered("ledger.skip_not_parallel", branch="pingpong"), L.skip_reason(other))
         (self.tmp / "b").mkdir()
         bare = Repo(self.tmp / "b")
-        self.assertIn("장부가 없다", L.skip_reason(bare.orig))
+        self.assertEqual(MA.rendered("ledger.skip_no_ledger"), L.skip_reason(bare.orig))
 
 
 class LandWhere(Base):
@@ -274,7 +278,7 @@ class LandWhere(Base):
         git(self.wt, "add", "-A")
         git(self.wt, "commit", "-qm", "Ledger")
         git(self.repo.orig, "merge", "--ff-only", "w1")
-        self.assertIn("close-branch 가 지운다", run("--root", self.root(), "list")[1])
+        self.assertTrue(MA.has_parts(run("--root", self.root(), "list")[1], "ledger.list_pending_done"))
 
 
 class BaseBranch(Base):
@@ -303,7 +307,7 @@ class BaseBranch(Base):
         rc, out = run("--root", str(self.wt), "check")
         self.assertEqual(rc, 0, out)
         self.assertNotIn("SR-3", out)                             # main2 에 들어간 번호는 새 번호가 아니다
-        self.assertNotIn("계획 밖", out)
+        self.assertNotIn(MA.message_head("ledger.check_outside_plan"), out)
 
     def test_detached_original_refuses_writes_and_check_skips(self):
         run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
@@ -313,8 +317,8 @@ class BaseBranch(Base):
         self.assertIn("detached", out)
         rc, out = run("--root", str(self.wt), "check")
         self.assertEqual(rc, 0)
-        self.assertIn("건너뜀", out)
-        self.assertNotIn("통과", out)
+        self.assertIn(MA.message_head("ledger.skip_detached"), out)
+        self.assertNotIn(MA.message_head("ledger.check_pass"), out)
 
 
 class Candidates(Base):
@@ -336,14 +340,15 @@ class Candidates(Base):
         self.assertNotIn("CHANGELOG.md", out)                  # 사슬 층 변경이력은 겹침이 아니다
         rc, _ = run("--root", self.root(), "open-branch", "w2", "--allow-unscheduled", "시험", "--allow-overlap", "사람 결정")
         self.assertEqual(rc, 0)
-        self.assertIn("사유: 사람 결정", run("--root", self.root(), "list")[1])
+        self.assertIn(MA.rendered("ledger.detail_overlap_passed", reason="사람 결정"), run("--root", self.root(), "list")[1])
         wt2 = self.tmp / "w2"
-        self.assertIn("사유: 사람 결정", run("--root", str(wt2), "check")[1])
+        self.assertIn(MA.rendered("ledger.check_overlap_reason", reason="사람 결정"), run("--root", str(wt2), "check")[1])
 
     def test_candidates_report_overlap_with_confidence(self):
         run("--root", self.root(), "open-branch", "w2", "--allow-unscheduled", "시험", "--allow-overlap", "x")
         out = run("--root", self.root(), "candidates")[1]
-        self.assertIn("w1 · w2: 겹침: shared.md (확신도 높음)", out)
+        self.assertIn(MA.rendered("ledger.candidate_overlap", first="w1", second="w2", files="shared.md",
+                                  confidence=MA.rendered("ledger.confidence_high")), out)
 
 
 class D55AndHook(Base):
@@ -406,8 +411,8 @@ class Limit(W21Base):
         with mock.patch.object(L, "recommend", return_value=(4, "코어 32 · 메모리 64 GB")):
             rc, out = run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "t")
         self.assertEqual(rc, L.EXIT_REFUSE)
-        self.assertIn("정하지 않았다", out)
-        self.assertIn("추천 4", out)
+        self.assertIn(MA.message_head("ledger.limit_unset_refuse"), out)
+        self.assertIn(MA.message_head("ledger.limit_hint") + " 4", out)
         self.assertIn("limit --set", out)
         self.assertIn(".surface_check.json", out)
 
@@ -420,7 +425,7 @@ class Limit(W21Base):
         self.assertEqual(run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "t")[0], 0)
         rc, out = run("--root", self.root(), "open-branch", "w2", "--allow-unscheduled", "t")
         self.assertEqual(rc, L.EXIT_REFUSE)
-        self.assertIn("상한 1", out)
+        self.assertIn(MA.rendered("ledger.limit_full_refuse", limit=1, branches="w1"), out)
         self.assertIn("사람의 말", run("--root", self.root(), "limit")[1])
 
     def test_recommend_formula(self):
@@ -454,7 +459,7 @@ class Schedule(W21Base):
         self.assertLess(wave[self.c], wave[self.d])              # 제공이 앞
         self.assertLess(s["merge_order"].index(self.c), s["merge_order"].index(self.d))
         self.assertEqual(wave[self.e], 0)
-        self.assertIn("여는 것은 사람이다", out)
+        self.assertIn(MA.rendered("ledger.schedule_head"), out)
 
     def test_unscheduled_refused_then_reason_recorded(self):
         run("--root", self.root(), "schedule", "--plan", self.a, self.e)
@@ -464,7 +469,7 @@ class Schedule(W21Base):
         self.assertIn("schedule", out)
         rc, _ = run("--root", self.root(), "open-branch", "wc", "--plan", self.c, "--allow-unscheduled", "사람 결정")
         self.assertEqual(rc, 0)
-        self.assertIn("스케줄을 넘김 — 사유: 사람 결정", run("--root", self.root(), "list")[1])
+        self.assertIn(MA.rendered("ledger.detail_unscheduled", reason="사람 결정"), run("--root", self.root(), "list")[1])
 
     def test_wave_size_cut_by_limit(self):
         run("--root", self.root(), "limit", "--set", "1", "--by", "t")
@@ -502,21 +507,21 @@ class ScheduleOpenBranch(W21Base):
         s, out = self.sched(self.c)
         self.assertEqual(s["waves"][0], [self.a])
         self.assertEqual(s["waves"][1], [self.c])
-        self.assertIn("열려 있음 — w_open", out)
-        self.assertIn("열린 가지와 겹침 w_open", out)
+        self.assertIn(MA.rendered("ledger.schedule_note_open", branch="w_open"), out)
+        self.assertIn(MA.rendered("ledger.schedule_note_busy", branches="w_open"), out)
 
     def test_open_plan_passed_counts_in_place(self):                     # R1 · R4
         for plans in ((self.a, self.b), (self.b, self.a)):
             s, out = self.sched(*plans)
             self.assertEqual(s["waves"], [[self.a, self.b]])
             self.assertEqual(s["merge_order"][0], self.a)                  # 열린 묶음이 앞
-            self.assertNotIn("열린 가지와 겹침", out)                      # 자기와 겹치지 않는다
+            self.assertNotIn(MA.message_head("ledger.schedule_note_busy"), out)   # 자기와 겹치지 않는다
 
     def test_other_spelling_of_open_plan_counts_in_place(self):
         abs_a = str(self.repo.orig / self.a)
         s, out = self.sched(abs_a, self.b)
         self.assertEqual(s["waves"], [[self.a, self.b]])                    # 등록한 글자로 — hook 이 찾는다
-        self.assertIn("열린 가지 w_open 의 것", out)
+        self.assertIn(MA.rendered("ledger.schedule_note_same_plan", plan=abs_a, branch="w_open"), out)
 
     def test_open_provides_make_dependents_wait(self):
         s, _ = self.sched(self.d)
@@ -554,7 +559,7 @@ class ScheduleEmptyWaveOne(W21Base):
         self.assertEqual(rc, 0, out)
         s = L.read_json(L.pend(self.repo.orig) / L.SCHEDULE)
         self.assertEqual(s["waves"], [[], [rel]])
-        self.assertIn("물결 1: 새로 열 묶음 없음", out)
+        self.assertIn(MA.rendered("ledger.schedule_wave_empty", n=1), out)
 
 
 class FeatureAndClose(W21Base):
@@ -603,7 +608,7 @@ class FeatureAndClose(W21Base):
         git(self.wt, "commit", "-qm", "next")
         rc, out = run("--root", str(self.wt), "check")
         self.assertEqual(rc, 0, out)
-        self.assertNotIn("Q-436 는 이 가지 몫으로 나갔는데", out)
+        self.assertNotIn(MA.rendered("ledger.check_unused", alias="Q-436"), out)
 
     def test_land_hint_says_once_before_merge_commit(self):
         alias = run("--root", self.root(), "reserve", "SR", "--branch", "w1")[1].strip()
@@ -611,7 +616,7 @@ class FeatureAndClose(W21Base):
         tag.write_text(tag.read_text(encoding="utf-8") + ROW.format(a=alias, n="100000000209"), encoding="utf-8")
         git(self.wt, "add", "-A")
         git(self.wt, "commit", "-qm", "use")
-        self.assertIn("들이기 커밋 직전에 한 번", run("--root", str(self.wt), "check")[1])
+        self.assertTrue(MA.has_parts(run("--root", str(self.wt), "check")[1], "ledger.check_unlanded"))
 
 
 class OutsidePlan(W21Base):
@@ -630,12 +635,12 @@ class OutsidePlan(W21Base):
             (self.wt / f).write_text("x\n", encoding="utf-8")
         rc, out = run("--root", str(self.wt), "check")             # 작업 중(미커밋)에도 본다
         self.assertEqual(rc, 0, out)
-        self.assertIn("계획 밖: b.md", out)
-        self.assertNotIn("계획 밖: a.md", out)
-        self.assertNotIn("계획 밖: CHANGELOG.md", out)              # 사슬 층 변경이력은 세지 않는다
+        self.assertIn(MA.rendered("ledger.check_outside_plan", path="b.md"), out)
+        self.assertNotIn(MA.rendered("ledger.check_outside_plan", path="a.md"), out)
+        self.assertNotIn(MA.rendered("ledger.check_outside_plan", path="CHANGELOG.md"), out)              # 사슬 층 변경이력은 세지 않는다
         git(self.wt, "add", "-A")
         git(self.wt, "commit", "-qm", "w")
-        self.assertIn("계획 밖: b.md", run("--root", str(self.wt), "check")[1])
+        self.assertIn(MA.rendered("ledger.check_outside_plan", path="b.md"), run("--root", str(self.wt), "check")[1])
 
 
 class PlanInWorktree(W21Base):
@@ -652,13 +657,13 @@ class PlanInWorktree(W21Base):
         self.assertEqual(rc, 0, out)
         rc, out = run("--root", self.root(), "open-branch", "w1", "--plan", abs_plan)
         self.assertEqual(rc, 0, out)
-        self.assertNotIn("못 푼 것", out)                          # 링크가 그 작업 폴더 기준으로 풀린다
+        self.assertNotIn(MA.message_head("ledger.plan_unresolved"), out)   # 링크가 그 작업 폴더 기준으로 풀린다
         (wt / "a.md").write_text("a\n", encoding="utf-8")
         (wt / "b.md").write_text("b\n", encoding="utf-8")
         out = run("--root", str(wt), "check")[1]
-        self.assertIn("계획 밖: b.md", out)
-        self.assertNotIn("계획 밖: a.md", out)
-        self.assertNotIn("계획 밖: docs_x.md", out)
+        self.assertIn(MA.rendered("ledger.check_outside_plan", path="b.md"), out)
+        self.assertNotIn(MA.rendered("ledger.check_outside_plan", path="a.md"), out)
+        self.assertNotIn(MA.rendered("ledger.check_outside_plan", path="docs_x.md"), out)
         self.assertNotIn("parallel_scheduling", out)
 
 
@@ -672,8 +677,8 @@ class CandidatesQuiet(W21Base):
         self.commit_orig()
         out = run("--root", self.root(), "candidates", "--plan", rel)[1]
         self.assertNotIn("Q-1:", out)
-        self.assertIn("새로 만듦: documents/new_file.md", out)
-        self.assertNotIn("못 푼 것", out)
+        self.assertIn(MA.rendered("ledger.candidate_new_files", plan=rel, files="documents/new_file.md"), out)
+        self.assertFalse(MA.has_parts(out, "ledger.candidate_unresolved"))
 
 
 class HookW21(W21Base):
@@ -741,7 +746,7 @@ class TestItems(Base):
         self.write_number("IT-46", "100000000046")
         rc, out = run("--root", str(self.wt), "check")
         self.assertEqual(rc, 1, out)
-        self.assertIn("IT-46 는 장부에 이 가지(w1) 몫으로 없다", out)
+        self.assertIn(MA.rendered("ledger.check_not_mine", alias="IT-46", branch="w1"), out)
 
     def test_t4_ledgered_test_item_passes(self):
         alias = run("--root", self.root(), "reserve", "IT", "--branch", "w1")[1].strip()
@@ -806,7 +811,7 @@ class PlanParser(W21Base):
         s = L.read_json(L.pend(self.repo.orig) / L.SCHEDULE)
         wave = {p: i for i, w in enumerate(s["waves"]) for p in w}
         self.assertLess(wave[self.a], wave[self.b], out)          # 제공 · 같은 파일 — A 가 앞 물결
-        self.assertIn("판을 올리는 묶음: " + self.a + ", " + self.b, out)
+        self.assertIn(MA.rendered("ledger.schedule_bumps", plans=self.a + ", " + self.b), out)
 
     def test_plan_given_twice_keeps_both(self):
         rc, out = run("--root", self.root(), "schedule", "--plan", self.a, "--plan", self.b)
@@ -817,7 +822,7 @@ class PlanParser(W21Base):
         c = self.plan("c", "`c.md`", edition="모름 — 판정은 들이기에서")
         rc, out = run("--root", self.root(), "schedule", "--plan", c)
         self.assertEqual(rc, 0, out)
-        self.assertIn("판정 못 함: " + c, out)
+        self.assertIn(MA.message_head("ledger.schedule_bump_unknown") + " " + c, out)
 
     def test_tag_target_is_not_outside_plan(self):
         wt = self.repo.worktree("w1")
@@ -825,7 +830,7 @@ class PlanParser(W21Base):
         (wt / "skills" / "x" / "SKILL.md").write_text("t\n", encoding="utf-8")
         rc, out = run("--root", str(wt), "check")
         self.assertEqual(rc, 0, out)
-        self.assertNotIn("계획 밖: skills/x/SKILL.md", out)
+        self.assertNotIn(MA.rendered("ledger.check_outside_plan", path="skills/x/SKILL.md"), out)
 
 
 class PlanGaps(W21Base):
@@ -868,7 +873,7 @@ class PlanGaps(W21Base):
         wt = self.open_with(self.raw("g1", "| **변경 대상** | `a.md` |\n| **변경 대상** | `b.md` |\n"))
         (wt / "b.md").write_text("b\n", encoding="utf-8")
         out = run("--root", str(wt), "check")[1]
-        self.assertNotIn("계획 밖: b.md", out)
+        self.assertNotIn(MA.rendered("ledger.check_outside_plan", path="b.md"), out)
 
     # ── 틈 2 ──
     def test_missing_root_name_with_extension_is_a_path(self):
@@ -890,9 +895,9 @@ class PlanGaps(W21Base):
             (wt / f).write_text("x\n", encoding="utf-8")
         out = run("--root", str(wt), "check")[1]
         for f in ("documents/glossary_candidates.md", ".gitignore", "docs_dir/x.md"):
-            self.assertNotIn(f"계획 밖: {f}", out)
-        self.assertNotIn("계획 밖: documents/Tag.md", out)          # 고정 목록은 행이 있어도 깔린다
-        self.assertIn("계획 밖: c.md", out)
+            self.assertNotIn(MA.rendered("ledger.check_outside_plan", path=f), out)
+        self.assertNotIn(MA.rendered("ledger.check_outside_plan", path="documents/Tag.md"), out)          # 고정 목록은 행이 있어도 깔린다
+        self.assertIn(MA.rendered("ledger.check_outside_plan", path="c.md"), out)
 
     def test_shared_row_is_not_overlap(self):
         a = self.raw("g3a", "| **변경 대상** | `a.md` |\n" + self.SHARED.format(shared="`shared.md`"))
@@ -910,17 +915,17 @@ class PlanGaps(W21Base):
         self.commit_orig()
         rc, out = run("--root", self.root(), "claim")
         self.assertEqual(rc, 0, out)
-        self.assertIn("무시 규칙", out)
+        self.assertTrue(MA.has_parts(out, "ledger.unignored"))
         self.assertIn(".ledger/pending/", out)
         rc, out = run("--root", self.root(), "open-branch", "w1", "--plan", rel, "--allow-unscheduled", "t")
         self.assertEqual(rc, 0, out)
-        self.assertIn("무시 규칙", out)
+        self.assertTrue(MA.has_parts(out, "ledger.unignored"))
         self.assertNotIn(".ledger/pending/", (self.repo.orig / ".gitignore").read_text(encoding="utf-8"))
 
     def test_quiet_when_pending_ignored(self):
         rc, out = run("--root", self.root(), "claim")
         self.assertEqual(rc, 0, out)
-        self.assertNotIn("무시 규칙", out)
+        self.assertFalse(MA.has_parts(out, "ledger.unignored"))
 
 
 class FolderTarget(W21Base):
@@ -948,8 +953,8 @@ class FolderTarget(W21Base):
             (wt / f).parent.mkdir(parents=True, exist_ok=True)
             (wt / f).write_text("x\n", encoding="utf-8")
         out = run("--root", str(wt), "check")[1]
-        self.assertNotIn("계획 밖: docs/ft/phase_9.md", out)
-        self.assertIn("계획 밖: c.md", out)
+        self.assertNotIn(MA.rendered("ledger.check_outside_plan", path="docs/ft/phase_9.md"), out)
+        self.assertIn(MA.rendered("ledger.check_outside_plan", path="c.md"), out)
 
     # T2
     def test_folder_plan_overlaps_file_plan_on_open(self):
@@ -992,7 +997,7 @@ class FolderTarget(W21Base):
         (self.repo.orig / "docs/ft/old.md").write_text("x\n", encoding="utf-8")
         wt = self.open_with(self.raw("t5", "| **변경 대상** | `docs/ft` |\n"))
         (wt / "docs/ft/phase_9.md").write_text("x\n", encoding="utf-8")
-        self.assertIn("계획 밖: docs/ft/phase_9.md", run("--root", str(wt), "check")[1])
+        self.assertIn(MA.rendered("ledger.check_outside_plan", path="docs/ft/phase_9.md"), run("--root", str(wt), "check")[1])
 
     # T6 — 공유 행의 폴더 접두는 `test_shared_row_is_inside_plan` · `test_shared_row_is_not_overlap` 가 지킨다
     def test_shared_row_folder_not_doubled(self):
@@ -1071,7 +1076,7 @@ class NewFeature(W21Base):
         rc, out = self.reserve()
         self.assertEqual(rc, L.EXIT_REFUSE, out)
         self.assertIn("U/F", out)                                  # 있는 Feature 를 찍는다
-        self.assertIn("계획서", out)                                # 새 Feature 면 계획서에 적는 길
+        self.assertTrue(MA.has_parts(out, "ledger.feature_missing"))   # 새 Feature 면 계획서에 적는 길
         self.assertIn("open-branch", out)
         self.assertEqual(L.entries(self.repo.orig, committed=False), [])
 
@@ -1103,7 +1108,7 @@ class NewFeature(W21Base):
         p.write_text("x\n", encoding="utf-8")
         rc, out = run("--root", str(wt), "check")
         self.assertEqual(rc, 0, out)                               # 묶음 2-1 에서 «장부 밖» 이던 자리
-        self.assertIn("통과", out)
+        self.assertIn(MA.message_head("ledger.check_pass"), out)
 
 
 if __name__ == "__main__":

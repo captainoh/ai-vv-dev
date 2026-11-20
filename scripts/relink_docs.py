@@ -55,6 +55,9 @@ import posixpath
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import display_language as DL  # noqa: E402
+
 # 기계가 읽는 자리 — 여기의 경로는 «저장소 루트 기준» 이다
 MACHINE_SUFFIX = {".yaml", ".yml", ".json", ".toml"}
 SKIP_DIR_DEFAULT = {"wiki", ".git", "cache", "output", "node_modules", "__pycache__"}
@@ -68,8 +71,7 @@ def load_map(p):
     try:
         import yaml
     except ImportError:
-        print("[오류] YAML 대응표를 읽으려면 pyyaml 이 필요하다. "
-              "JSON 으로 주거나 `pip install pyyaml`.")
+        print(DL.t("relink.need_pyyaml"))
         raise SystemExit(2)
     return yaml.safe_load(txt)
 
@@ -220,8 +222,8 @@ class Relinker:
             tot = n + n2 + n3
             if tot:
                 total += tot
-                mark = " (루트 기준)" if root_based else ""
-                print(f"  {rel}: {tot}건{mark}")
+                mark = DL.t("relink.root_based") if root_based else ""
+                print(DL.t("relink.file_count", file=rel, count=tot, mark=mark))
                 if apply:
                     # 🔴 write_bytes 다 — write_text 가 LF 를 CRLF 로 바꾼다(Windows).
                     #    경위: documents/Works/crlf_write_fix/walkthrough.md
@@ -243,25 +245,24 @@ def main():
     a = ap.parse_args()
 
     repo = pathlib.Path(a.repo).resolve()
+    DL.bind(repo)
     if not repo.is_dir():
-        print(f"[오류] 디렉토리가 아니다: {repo}")
+        print(DL.t("relink.not_dir", repo=repo))
         return 2
     mapping = load_map(a.map)
 
     if not a.exclude:
-        print("[경고] --exclude 가 비었다. 마이그레이션 계획서의 대응표가 "
-              "«옛 경로를 이야기하는» 문서라면 반드시 제외하라.\n")
+        print(DL.t("relink.no_exclude"))
 
     r = Relinker(repo, mapping, a.exclude, a.skip_dirs, map_path=a.map)
     total = r.run(a.apply)
-    print(f"\n=== 갱신 {total}건 · {'적용' if a.apply else 'DRY-RUN'} ===")
+    print(DL.t("relink.total_applied" if a.apply else "relink.total_dry", total=total))
 
     if r.unresolved:
-        print("\n[대응표에 없어 손대지 못한 것]")
+        print(DL.t("relink.unresolved_title"))
         for k, v in sorted(r.unresolved.items(), key=lambda x: -x[1]):
             print(f"    {v:>4}  {k}")
-        print("  → 산문의 말줄임(`plans/gui.../x.md`)이면 무해하다. "
-              "실제 참조면 대응표에 넣고 다시 돌려라.")
+        print(DL.t("relink.unresolved_hint"))
     return 0
 
 

@@ -32,6 +32,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+import display_language as DL  # noqa: E402
 from gen_common import (inherited_frontmatter, same_ignoring_updated,  # noqa: E402
                         write_generated)
 
@@ -155,22 +156,22 @@ def check(root: Path) -> list[str]:
     path = root / TABLE_REL
     out: list[str] = []
     if not path.is_file():
-        return [f"이행표가 없다 — {TABLE_REL} 를 만든다"]
+        return [DL.t("gen_migration.no_table", path=TABLE_REL)]
     kept = existing(path)
     vs = versions(root)
     missing = [fmt(v) for v in vs if fmt(v) not in kept]
     if missing:
-        out.append(f"줄이 없는 버전 {len(missing)}개: {' · '.join(missing[:8])}")
+        out.append(DL.t("gen_migration.missing_rows", count=len(missing),
+                        versions=" · ".join(missing[:8])))
     lo = start_of(path)
     blank = [fmt(v) for v in vs
              if (lo is None or v >= lo) and fmt(v) in kept and not kept[fmt(v)]]
     if blank:
-        out.append(f"실행 절차 칸이 빈 줄 {len(blank)}개: {' · '.join(blank[:8])}"
-                   f"   ← 할 일이 없으면 「{NONE_MARK}」이라 적는다")
+        out.append(DL.t("gen_migration.blank_rows", count=len(blank),
+                        versions=" · ".join(blank[:8]), none_mark=NONE_MARK))
     g = gaps(vs)
     if g:
-        out.append(f"버전 번호가 끊겼다 {len(g)}개: {' · '.join(g[:8])}"
-                   "   ← 구간 계산이 성립하지 않는다")
+        out.append(DL.t("gen_migration.gaps", count=len(g), versions=" · ".join(g[:8])))
     return out
 
 
@@ -202,17 +203,18 @@ def main() -> int:
     ap.add_argument("--start", default="", help="이 버전부터 빈 칸을 «조른다» (래칫)")
     a = ap.parse_args()
     root = Path(a.root).resolve()
+    DL.bind(root)
 
     if a.since:
         got = span(root, a.since)
-        print("\n".join(got) if got else "[gen_migration] 밟을 것이 없다 — 이미 최신이다")
+        print("\n".join(got) if got else DL.t("gen_migration.nothing_to_follow"))
         return 0
 
     if a.check:
         bad = check(root)
         for b in bad:
             print(f"  {b}")
-        print(f"[gen_migration] {'어긋남 ' + str(len(bad)) + '건' if bad else '이미 최신'}")
+        print(DL.t("gen_migration.check_bad", count=len(bad)) if bad else DL.t("gen_migration.check_ok"))
         return 1 if bad else 0
 
     path = root / TABLE_REL
@@ -220,7 +222,7 @@ def main() -> int:
     head = inherited_frontmatter(path)
     tag = a.tag or head.get("tag", "")
     if not tag:
-        print("[gen_migration] --tag 로 파일 닻을 준다 (gen_tags.py --mint 1)", file=sys.stderr)
+        print(DL.t("gen_migration.need_tag"), file=sys.stderr)
         return 2
     today = a.today or __import__("datetime").date.today().isoformat()
     cur_start = start_of(path)
@@ -231,10 +233,10 @@ def main() -> int:
     raw = path.read_bytes() if path.is_file() else b""
     cur = raw.decode("utf-8").replace("\r\n", "\n")
     if raw and same_ignoring_updated(cur, new) and raw == cur.encode("utf-8"):
-        print(f"[gen_migration] 이미 최신: {TABLE_REL} ({len(versions(root))}판)")
+        print(DL.t("gen_migration.up_to_date", path=TABLE_REL, count=len(versions(root))))
         return 0
     write_generated(path, new, today=today)
-    print(f"[gen_migration] 이행표 갱신: {TABLE_REL} ({len(versions(root))}판)")
+    print(DL.t("gen_migration.updated", path=TABLE_REL, count=len(versions(root))))
     return 0
 
 

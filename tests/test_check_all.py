@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import re
 import subprocess
 import sys
 import unittest
@@ -18,6 +19,14 @@ from pathlib import Path
 from helpers import REPO, TempRepo
 
 import check_all as A
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402 — 출력은 «이름» 으로 단언한다
+
+
+def _skipped_row(step: str) -> str:
+    """요약에서 그 단계가 «건너뜀» 으로 찍힌 줄의 꼴 — 이름으로 짓는다."""
+    return re.escape(MA.rendered(step)) + r"\s+" + re.escape(MA.rendered("check_all.skipped"))
 
 
 
@@ -159,8 +168,8 @@ class TestSkillsAxisSkip(unittest.TestCase):
         with TempRepo() as r:
             r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
             out = self._run(r.root)
-            self.assertRegex(out, r"6\) skills 축\s+건너뜀")
-            self.assertNotRegex(out, r"3\) 서식·규격\s+건너뜀")
+            self.assertRegex(out, _skipped_row("check_all.step_skills"))
+            self.assertNotRegex(out, _skipped_row("check_all.step_format"))
 
 
 class TestSkipReason(unittest.TestCase):
@@ -175,8 +184,8 @@ class TestSkipReason(unittest.TestCase):
         with mock.patch.object(sys, "argv", ["check_all.py", "--root", str(root), "--quiet"]), \
                 contextlib.redirect_stdout(buf):
             A.main()
-        tail = buf.getvalue().split("[check_all] 요약", 1)[1]
-        return [l for l in tail.splitlines() if "건너뜀" in l]
+        tail = buf.getvalue().split(MA.rendered("check_all.summary_head"), 1)[1]
+        return [l for l in tail.splitlines() if MA.rendered("check_all.skipped") in l]
 
     def test_every_skip_carries_a_reason(self):
         """빈 저장소 — 건너뛴 단계마다 ` — <이유>` 가 붙고, 두 갈래가 함께 뜬다."""
@@ -185,10 +194,11 @@ class TestSkipReason(unittest.TestCase):
             skips = self._skips(r.root)
             self.assertTrue(skips, "빈 저장소인데 건너뛴 단계가 없다")
             for line in skips:
-                self.assertRegex(line, r"건너뜀 — \S", f"이유 없는 건너뜀: {line}")
+                self.assertRegex(line, re.escape(MA.message_head("check_all.skipped_why")) + r" \S",
+                                 f"이유 없는 건너뜀: {line}")
             joined = chr(10).join(skips)
-            self.assertIn("해당 없음", joined)
-            self.assertIn("seed 를 심으면", joined, "«아직 안 갖췄다» 갈래가 안 뜬다")
+            self.assertTrue(MA.has_parts(joined, "check_all.missing_na"), joined)
+            self.assertTrue(MA.has_parts(joined, "check_all.missing_seedable"), "«아직 안 갖췄다» 갈래가 안 뜬다")
 
     def test_equipped_repo_has_fewer_skip_lines(self):
         """갖추면 그 줄이 사라진다 — 이유 줄이 늘지 않는다."""
@@ -200,7 +210,7 @@ class TestSkipReason(unittest.TestCase):
             skill.write_bytes("---\nname: doc-x\ndescription: x\n---\n\n# doc-x\n\n절차.\n".encode("utf-8"))
             equipped = self._skips(r.root)
             self.assertLess(len(equipped), len(bare))
-            self.assertFalse(any("6) skills 축" in l for l in equipped))
+            self.assertFalse(any(MA.rendered("check_all.step_skills") in l for l in equipped))
 
 
 class TestWorkspaceDetection(unittest.TestCase):
@@ -388,8 +398,8 @@ class TestSubtreeAxis(unittest.TestCase):
         with TempRepo() as r:
             r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
             out = self._run(r.root)
-            self.assertRegex(out, r"8\) 다중 루트\s+건너뜀")
-            self.assertNotRegex(out, r"3\) 서식·규격\s+건너뜀")
+            self.assertRegex(out, _skipped_row("check_all.step_multi_root"))
+            self.assertNotRegex(out, _skipped_row("check_all.step_format"))
 
     def test_has_subtree_is_false_on_plain_repo(self):
         """🔴 판정 함수 자체를 굳힌다 — 트레일러가 없으면 False 다."""

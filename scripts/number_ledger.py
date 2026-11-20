@@ -47,6 +47,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import display_language as DL  # noqa: E402
+
 LEDGER = ".ledger"
 PENDING = "pending"
 BRANCHES = "branches"
@@ -113,8 +115,7 @@ def need_base(orig: Path) -> str | None:
     """장부를 고치는 명령의 문 — 기준 가지가 없으면 거부를 찍고 None."""
     b = base_branch(orig)
     if not b:
-        print(f"[장부] 거부 — 원래 작업 폴더({orig})가 가지 없이(detached) 있어 기준 가지를 모른다. "
-              f"그 폴더에서 기준 가지를 꺼낸 뒤 다시 부른다(DD-RM-79)")
+        print(DL.t("ledger.detached_refuse", orig=orig))
     return b
 
 
@@ -205,16 +206,14 @@ def need_owner(orig: Path) -> str | None:
     """주인 조정자 AI 세션인가 — 아니면 거부하고 다음 명령을 찍는다."""
     me = caller_id()
     if not me:
-        print(f"[장부] 멈춤 — 호출자를 알 수 없다: 환경변수 {SESSION_ENV} 도 표지 파일 {MARKER} 도 없다. "
-              f"조정자 AI 세션의 작업 폴더에 {MARKER} 를 두고 세션 id 한 줄을 적는다")
+        print(DL.t("ledger.caller_unknown_hint", env=SESSION_ENV, marker=MARKER))
         return None
     own = read_json(pend(orig) / OWNER).get("owner")
     if not own:
-        print(f"[장부] 거부 — 주인 조정자가 없다. 먼저: number_ledger.py --root {orig} claim")
+        print(DL.t("ledger.no_owner", orig=orig))
         return None
     if own != me:
-        print(f"[장부] 거부 — 주인 조정자가 아니다(주인 {own} · 부른 세션 {me}). "
-              f"교대로 넘겨받는 것이면: number_ledger.py --root {orig} claim --takeover")
+        print(DL.t("ledger.not_owner", owner=own, caller=me, orig=orig))
         return None
     return me
 
@@ -308,12 +307,15 @@ def memory_gb() -> int | None:
         return None
 
 
-def recommend() -> tuple[int, str]:
-    """추천값 — max(1, min(코어 ÷ 8, 메모리 GB ÷ 16)). 🔴 나눗수는 재지 않은 어림이다(설계의 «미정»)."""
+def recommend(lang: str | None = None) -> tuple[int, str]:
+    """추천값 — max(1, min(코어 ÷ 8, 메모리 GB ÷ 16)). 🔴 나눗수는 재지 않은 어림이다(설계의 «미정»).
+
+    근거 문장은 표시 언어로 — `lang` 을 주면 그 언어로(장치 설정 파일에 쓰는 근거는 한국어 그대로 · 문서 언어는 묶음 3).
+    """
     c, m = cores(), memory_gb()
     n = max(1, c // 8 if m is None else min(c // 8, m // 16))
-    why = (f"코어 {c}" + (f" · 메모리 {m} GB" if m is not None else " · 메모리 모름")
-           + " · max(1, min(코어÷8, 메모리GB÷16)) — 나눗수는 재지 않은 어림 · 표면 검토 할당량이 빠듯하면 줄인다")
+    name = "ledger.recommend_basis" if m is not None else "ledger.recommend_basis_no_memory"
+    why = DL.message(name, lang, cores=c, memory=m) if lang else DL.t(name, cores=c, memory=m)
     return n, why
 
 
@@ -330,8 +332,7 @@ def read_limit(orig: Path) -> dict | None:
 
 def limit_hint(orig: Path) -> str:
     n, why = recommend()
-    return (f"추천 {n}({why}) · 저장 자리 {config_path(orig)} · 정하는 명령: "
-            f"number_ledger.py --root {orig} limit --set <N> --by \"<사람의 원문>\"")
+    return DL.t("ledger.limit_hint", n=n, basis=why, path=config_path(orig), orig=orig)
 
 
 def open_branches(orig: Path) -> list[dict]:
@@ -471,7 +472,7 @@ def plan_targets(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], s
         return set(), {str(plan)}
     cell = plan_rows(plan).get("변경 대상")
     if cell is None:
-        return set(), {"«변경 대상» 칸이 없다"}
+        return set(), {DL.t("ledger.no_target_row")}
     return _resolve(repo, plan.parent, cell, num_to_path)
 
 
@@ -523,7 +524,7 @@ def open_set(orig: Path, num_to_path: dict, skip: str = "") -> list[tuple[str, s
         if not b or b == skip:
             continue
         files = branch_files(orig, b) or set()
-        layer = "실제"
+        layer = "실제"                              # 겹의 이름 — 열쇠다 · 화면에는 layer_label 로
         if d.get("plan"):
             pf, _ = plan_targets(*plan_at(orig, d["plan"]), num_to_path)
             if pf - files:
@@ -539,6 +540,11 @@ IGNORE_LINES = ("# 번호 장부의 «커밋하지 않는 자리» — 주인 ·
                 f"{LEDGER}/{PENDING}/")
 
 
+def layer_label(layer: str) -> str:
+    """겹의 이름(열쇠)을 화면 낱말로."""
+    return DL.t({"실제": "ledger.layer_actual", "실제+계획": "ledger.layer_actual_plan"}.get(layer, layer))
+
+
 def warn_unignored(orig: Path) -> None:
     """`.ledger/pending/` 이 그 저장소의 무시 규칙에 드나 — 안 들면 막지 않고 넣을 줄을 찍는다([SDD_RM §25]<!--r220421373998--> 의 25.1).
 
@@ -548,8 +554,7 @@ def warn_unignored(orig: Path) -> None:
     rc, _ = git(orig, "check-ignore", "-q", f"{LEDGER}/{PENDING}/")
     if rc == 0:
         return
-    print(f"[장부] 알림 — {LEDGER}/{PENDING}/ 이 이 저장소의 무시 규칙(.gitignore)에 들지 않는다 · 막지 않는다. "
-          f"커밋 전 발급이 미커밋 변경으로 보인다 — 넣을 줄({orig / '.gitignore'}):")
+    print(DL.t("ledger.unignored", pending=f"{LEDGER}/{PENDING}", gitignore=orig / ".gitignore"))
     for line in IGNORE_LINES:
         print(f"  {line}")
 
@@ -557,19 +562,20 @@ def warn_unignored(orig: Path) -> None:
 def cmd_claim(orig: Path, a) -> int:
     me = caller_id()
     if not me:
-        print(f"[장부] 멈춤 — 호출자를 알 수 없다: 환경변수 {SESSION_ENV} 도 표지 파일 {MARKER} 도 없다")
+        print(DL.t("ledger.caller_unknown", env=SESSION_ENV, marker=MARKER))
         return EXIT_REFUSE
     p = pend(orig) / OWNER
     cur = read_json(p)
     own = cur.get("owner")
     if own and own != me and not a.takeover:
-        print(f"[장부] 거부 — 주인이 이미 있다({own}). 교대로 넘겨받는 것이면 --takeover")
+        print(DL.t("ledger.owner_exists", owner=own))
         return EXIT_REFUSE
     prev = cur.get("previous", [])
     if own and own != me:
         prev.append({"owner": own, "until": now()})
     write_json(p, {"owner": me, "since": cur.get("since") if own == me else now(), "previous": prev})
-    print(f"[장부] 주인 조정자 {me}" + (f" · 넘겨받음(옛 주인 {own})" if own and own != me else ""))
+    print(DL.t("ledger.owner_taken_over", owner=me, previous=own) if own and own != me
+          else DL.t("ledger.owner_set", owner=me))
     cleanup(orig)
     warn_unignored(orig)
     return 0
@@ -585,35 +591,32 @@ def cmd_open_branch(orig: Path, a) -> int:
         pf, loose = plan_targets(*plan_at(orig, a.plan), n2p)
         mine |= pf
         if loose:
-            print(f"[장부] 계획 겹에서 못 푼 것: {', '.join(sorted(loose))}")
+            print(DL.t("ledger.plan_unresolved", items=", ".join(sorted(loose))))
     hits = {}
     for b, files, layer in open_set(orig, n2p, skip=a.branch):
         o = overlap(mine, files)
         if o:
             hits[b] = (sorted(o), layer)
     if hits and not a.allow_overlap:
-        print(f"[장부] 거부 — 열린 가지와 같은 파일을 고친다({a.branch}):")
+        print(DL.t("ledger.overlap_refuse", branch=a.branch))
         for b, (o, layer) in hits.items():
-            print(f"  {b} ({layer}): {', '.join(o)}")
-        print(f"  넘기려면 사람의 결정을 받은 뒤: open-branch {a.branch} --allow-overlap \"<사유>\"")
+            print(f"  {b} ({layer_label(layer)}): {', '.join(o)}")
+        print(DL.t("ledger.overlap_pass_hint", branch=a.branch))
         return EXIT_REFUSE
     # 🔴 함께 열 수 상한 — 사람이 장치마다 정한다 · 정하지 않았으면 묻고 열지 않는다(DD-RM-81 · H4 (가))
     lim = read_limit(orig)
     if not lim:
-        print(f"[장부] 거부 — 이 장치의 함께 열 수 상한을 정하지 않았다. 사람에게 묻는다: {limit_hint(orig)}")
+        print(DL.t("ledger.limit_unset_refuse", hint=limit_hint(orig)))
         return EXIT_REFUSE
     others = [d.get("branch") for d in open_branches(orig) if d.get("branch") != a.branch]
     if len(others) >= lim["value"]:
-        print(f"[장부] 거부 — 이 장치의 함께 열 수 상한 {lim['value']} 에 찼다(열린 가지: {', '.join(others)}). "
-              f"들이기 단계를 마친 가지는 close-branch 로 내린다 · 상한을 바꾸려면 사람의 결정을 받아 limit --set")
+        print(DL.t("ledger.limit_full_refuse", limit=lim["value"], branches=", ".join(others)))
         return EXIT_REFUSE
     # 🔴 스케줄을 건너뛴 열기는 사유로만(DD-RM-81)
     sched = read_json(pend(orig) / SCHEDULE)
     wave = next((i + 1 for i, w in enumerate(sched.get("waves", [])) if a.plan and a.plan in w), None)
     if wave is None and not a.allow_unscheduled:
-        print(f"[장부] 거부 — {a.branch} 는 마지막 스케줄에 없다. 먼저: number_ledger.py --root {orig} "
-              f"schedule --plan <계획서> … 로 물결과 들이기 순서를 짜서 사람에게 보인다 · "
-              f"넘기려면 사람의 결정을 받은 뒤 --allow-unscheduled \"<사유>\"")
+        print(DL.t("ledger.unscheduled_refuse", branch=a.branch, orig=orig))
         return EXIT_REFUSE
     _, base = git(orig, "rev-parse", base_branch(orig) or "HEAD")
     write_json(pend(orig) / BRANCHES / f"{safe_branch(a.branch)}.json", {
@@ -621,11 +624,20 @@ def cmd_open_branch(orig: Path, a) -> int:
         "base": base.strip(), "wave": wave,
         "allow_overlap": a.allow_overlap or "", "allow_unscheduled": a.allow_unscheduled or "",
         "overlap": {b: o for b, (o, _) in hits.items()}})
-    print(f"[장부] 병렬 가지 {a.branch} 를 열었다" + (f" · 물결 {wave}" if wave else "") +
-          (f" · 겹침을 넘김 — 사유: {a.allow_overlap}" if hits else "") +
-          (f" · 스케줄을 넘김 — 사유: {a.allow_unscheduled}" if wave is None else ""))
+    details = branch_details(a.allow_overlap if hits else "", a.allow_unscheduled if wave is None else "", wave)
+    print(DL.t("ledger.branch_opened", branch=a.branch, details=details))
     warn_unignored(orig)
     return 0
+
+
+def branch_details(overlap_reason, unscheduled_reason, wave) -> str:
+    """병렬 가지의 덧붙임(겹침 · 스케줄을 넘긴 사유 · 물결) — 낱낱이 사전의 이름이다."""
+    out = DL.t("ledger.detail_wave", wave=wave) if wave else ""
+    if overlap_reason:
+        out += DL.t("ledger.detail_overlap_passed", reason=overlap_reason)
+    if unscheduled_reason:
+        out += DL.t("ledger.detail_unscheduled", reason=unscheduled_reason)
+    return out
 
 
 def cmd_limit(orig: Path, a) -> int:
@@ -633,29 +645,29 @@ def cmd_limit(orig: Path, a) -> int:
         if not need_owner(orig):
             return EXIT_REFUSE
         if a.set < 1 or not a.by:
-            print("[장부] --set 은 1 이상이고 --by \"<사람의 원문>\" 이 있어야 한다 — 상한은 사람이 정한다")
+            print(DL.t("ledger.limit_set_usage"))
             return 2
         p = config_path(orig)
         d = read_json(p)
-        n, why = recommend()
+        n, why = recommend(DL.DEFAULT_LANGUAGE)       # 🔴 파일에 쓰는 근거 — 문서 언어(묶음 3)까지 한국어 그대로
         d[LIMIT_KEY] = {"value": a.set, "by": a.by, "at": now(), "recommended": n, "basis": why}
         write_json(p, d)
-        print(f"[장부] 이 장치의 함께 열 수 상한 {a.set} 을 적었다 — {p} · 추천은 {n} 이었다")
+        print(DL.t("ledger.limit_written", limit=a.set, path=p, recommended=n))
         return 0
     lim = read_limit(orig)
-    print(f"[장부] 함께 열 수 상한 — {config_path(orig)}")
+    print(DL.t("ledger.limit_header", path=config_path(orig)))
     if lim:
-        print(f"  지금: {lim['value']} (정함 {lim.get('at', '?')} · «{lim.get('by', '?')}»)")
+        print(DL.t("ledger.limit_now", limit=lim["value"], at=lim.get("at", "?"), by=lim.get("by", "?")))
     else:
-        print("  지금: 정하지 않았다 — 묶음을 열기 전에 사람에게 묻는다")
+        print(DL.t("ledger.limit_now_unset"))
     n, why = recommend()
-    print(f"  추천: {n} ({why})")
+    print(DL.t("ledger.limit_recommend", n=n, basis=why))
     cdir = pend(orig) / CLOSED
     rounds = [read_json(f) for f in sorted(cdir.glob("*.json"))] if cdir.is_dir() else []
     for r in rounds[-5:]:
-        print(f"  지난 회차: {r.get('branch')} · 연 때 {r.get('opened_at')} · 닫은 때 {r.get('closed_at')} "
-              f"· 그때의 상한 {r.get('limit')}")
-    print("  바꾸기: limit --set <N> --by \"<사람의 원문>\"")
+        print(DL.t("ledger.limit_past_round", branch=r.get("branch"), opened=r.get("opened_at"),
+                   closed=r.get("closed_at"), limit=r.get("limit")))
+    print(DL.t("ledger.limit_change_hint"))
     return 0
 
 
@@ -669,7 +681,7 @@ def cmd_schedule(orig: Path, a) -> int:
     for p in a.plan:
         prepo, pp = plan_at(orig, p)
         if not pp.is_file():
-            print(f"[장부] 계획서가 없다: {p}")
+            print(DL.t("ledger.plan_missing", plan=p))
             return 2
         files, _ = plan_targets(prepo, pp, n2p)
         rows = plan_rows(pp)
@@ -691,11 +703,11 @@ def cmd_schedule(orig: Path, a) -> int:
         same = [p for p in list(items) if p not in pinned and plan_at(orig, p)[1].resolve() == dpath.resolve()]
         for p in same:
             if p != dp:
-                note.setdefault(dp, []).append(f"넘긴 계획서 {p} 는 열린 가지 {b} 의 것 — 그 자리로 센다")
+                note.setdefault(dp, []).append(DL.t("ledger.schedule_note_same_plan", plan=p, branch=b))
             items[dp] = items.pop(p)
         if dp not in items:
             if not dpath.is_file():
-                print(f"[장부] 열린 가지 {b} 의 계획서를 못 읽었다({dp}) — 파일 겹침만 센다")
+                print(DL.t("ledger.open_plan_unreadable", branch=b, plan=dp))
                 continue
             files, _ = plan_targets(*plan_at(orig, dp), n2p)
             rows = plan_rows(dpath)
@@ -711,7 +723,7 @@ def cmd_schedule(orig: Path, a) -> int:
     while left:
         ready = [p for p in keys if p in left and not (left[p] - set(order))]
         if not ready:
-            print(f"[장부] 멈춤 — 제공 · 필요가 고리를 이룬다: {', '.join(left)} — 계획서의 «제공 · 필요» 행을 고친다")
+            print(DL.t("ledger.schedule_cycle", plans=", ".join(left)))
             return 2
         order.append(ready[0])
         del left[ready[0]]
@@ -731,15 +743,15 @@ def cmd_schedule(orig: Path, a) -> int:
                 waves.append([])
             waves[0].append(p)
             placed[p] = 0
-            note.setdefault(p, []).insert(0, f"열려 있음 — {pinned[p]}")
+            note.setdefault(p, []).insert(0, DL.t("ledger.schedule_note_open", branch=pinned[p]))
             continue
         w = max([placed[q] + 1 for q in before[p]], default=0)
         if before[p]:
-            note.setdefault(p, []).append("제공 대기 " + ", ".join(sorted(before[p])))
+            note.setdefault(p, []).append(DL.t("ledger.schedule_note_wait", plans=", ".join(sorted(before[p]))))
         busy = [b for b, f, _ in opened if overlap(items[p]["files"], f)]
         if busy:
             w = max(w, 1)
-            note.setdefault(p, []).append("열린 가지와 겹침 " + ", ".join(busy))
+            note.setdefault(p, []).append(DL.t("ledger.schedule_note_busy", branches=", ".join(busy)))
         while True:
             # 🔴 «필요한 만큼» 덧붙인다 — 열린 가지와 겹친 묶음이 맨 앞이면 w 가 물결 수보다 둘 크다
             while w >= len(waves):
@@ -750,7 +762,7 @@ def cmd_schedule(orig: Path, a) -> int:
                 len(opened) if w == 0 else 0) >= cap
             if hit or full:
                 if hit:
-                    note.setdefault(p, []).append("겹침 " + ", ".join(hit))
+                    note.setdefault(p, []).append(DL.t("ledger.schedule_note_clash", plans=", ".join(hit)))
                 w += 1
                 continue
             break
@@ -763,27 +775,29 @@ def cmd_schedule(orig: Path, a) -> int:
     merge = [p for w in waves for p in w]
     write_json(pend(orig) / SCHEDULE, {"at": now(), "by": me, "plans": list(items), "waves": waves,
                                        "merge_order": merge, "limit": cap})
-    print("[스케줄] 여는 것은 사람이다 — 물결마다 함께 열고, 들이기는 한 번에 하나 — 준비된 차례 · 기능 의존은 지킨다")
-    print(f"  함께 열 수 상한: {cap} (정함 {lim.get('at')})" if lim else
-          f"  함께 열 수 상한: 정하지 않았다 — 열기 전에 사람에게 묻는다 · {limit_hint(orig)}")
+    print(DL.t("ledger.schedule_head"))
+    print(DL.t("ledger.limit_line", limit=cap, at=lim.get("at")) if lim else
+          DL.t("ledger.schedule_limit_unset", hint=limit_hint(orig)))
     if opened:
-        print(f"  지금 열린 가지: {', '.join(b for b, _, _ in opened)}")
+        print(DL.t("ledger.schedule_open_now", branches=", ".join(b for b, _, _ in opened)))
     for i, w in enumerate(waves):
-        print(f"  물결 {i + 1}: " + (" · ".join(w) if w else "새로 열 묶음 없음 — 열린 가지가 들어간 뒤 물결 2"))
+        print(DL.t("ledger.schedule_wave", n=i + 1, plans=" · ".join(w)) if w else
+              DL.t("ledger.schedule_wave_empty", n=i + 1))
         for p in w:
             if p in note:
-                print(f"    {p} — " + " / ".join(note[p]))
-    print("  들이기 순서: " + " → ".join(merge))
+                notes = " / ".join(note[p])
+                print(f"    {p} — {notes}")
+    print(DL.t("ledger.schedule_merge_order", order=" → ".join(merge)))
     bumps = [p for p in merge if items[p]["bump"]]
     for x, y in zip(merge, merge[1:]):
         if items[x]["bump"] and items[y]["bump"]:
-            print(f"  주의 — 판을 올리는 묶음이 잇달아 있다({x} → {y}) · 판 걸음은 한 번에 하나")
+            print(DL.t("ledger.schedule_bump_adjacent", first=x, second=y))
     if bumps:
-        print(f"  판을 올리는 묶음: {', '.join(bumps)}")
+        print(DL.t("ledger.schedule_bumps", plans=", ".join(bumps)))
     unknown = [p for p in merge if items[p]["bump"] is None]
     if unknown:
-        print(f"  판 올림 판정 못 함: {', '.join(unknown)} — «판 올림 예측» 칸의 첫 마디를 «올림» · «안 올림» 으로 적는다")
-    print("  연다: open-branch <가지> --plan <계획서> — 남은 묶음은 앞 묶음이 들어간 뒤 제 가지에 main 을 합친다")
+        print(DL.t("ledger.schedule_bump_unknown", plans=", ".join(unknown)))
+    print(DL.t("ledger.schedule_open_hint"))
     return 0
 
 
@@ -793,13 +807,12 @@ def cmd_close_branch(orig: Path, a) -> int:
         return EXIT_REFUSE
     bf = pend(orig) / BRANCHES / f"{safe_branch(a.branch)}.json"
     if not bf.is_file():
-        print(f"[장부] {a.branch} 는 병렬 가지가 아니다 — list 로 본다")
+        print(DL.t("ledger.not_parallel_branch", branch=a.branch))
         return 1
     left = [f.stem for f, d in entries(orig, committed=False) if d.get("branch") == a.branch
             and not (orig / LEDGER / f.parent.name / f.name).is_file()]
     if left:
-        print(f"[장부] 거부 — 커밋본이 원래 작업 폴더에 아직 없는 발급: {', '.join(left)}. "
-              f"넣었으면 들이기 단계의 작업자가 land → «Ledger: …» 커밋 → fast-forward · 쓰지 않을 것이면 release")
+        print(DL.t("ledger.close_unlanded_refuse", aliases=", ".join(left)))
         return EXIT_REFUSE
     d = read_json(bf)
     lim = read_limit(orig)
@@ -811,7 +824,7 @@ def cmd_close_branch(orig: Path, a) -> int:
         "wave": d.get("wave"), "limit": lim["value"] if lim else None, "numbers": nums})
     bf.unlink()
     cleanup(orig)
-    print(f"[장부] {a.branch} 를 내렸다 — 받은 번호 {len(nums)}개 · 같은 이름을 다시 쓰면 새 회차로 센다")
+    print(DL.t("ledger.branch_closed", branch=a.branch, count=len(nums)))
     return 0
 
 
@@ -820,13 +833,13 @@ def cmd_reserve(orig: Path, a) -> int:
     if not me:
         return EXIT_REFUSE
     if a.kind == "DD" and not a.abbr:
-        print("[장부] DD 는 --abbr 가 있어야 한다(예: --abbr RM)")
+        print(DL.t("ledger.dd_needs_abbr"))
         return 2
     if a.kind == "Phase" and not a.feature:
-        print("[장부] Phase 는 --feature <Unit>/<Feature> 가 있어야 한다")
+        print(DL.t("ledger.phase_needs_feature"))
         return 2
     if not (pend(orig) / BRANCHES / f"{safe_branch(a.branch)}.json").is_file():
-        print(f"[장부] 거부 — {a.branch} 는 병렬 가지가 아니다. 먼저: open-branch {a.branch}")
+        print(DL.t("ledger.reserve_not_parallel", branch=a.branch))
         return EXIT_REFUSE
     planned = False
     if a.kind == "Phase":
@@ -838,10 +851,8 @@ def cmd_reserve(orig: Path, a) -> int:
             planned = planned_feature(orig, a.branch, feat)
         if not shape or not ((impl / feat / "feature_task").is_dir() or planned):
             feats = sorted(p.parent.relative_to(impl).as_posix() for p in impl.glob("*/*/feature_task"))
-            print(f"[장부] 거부 — Feature 가 없다: {a.feature} · --feature 는 Implementation 아래 <Unit>/<Feature> 다 · "
-                  f"있는 Feature: {', '.join(feats[:20])}" + (" …" if len(feats) > 20 else "") +
-                  f" · 새 Feature 면 계획서 «변경 대상» 에 `documents/Implementation/<Unit>/<Feature>/feature_task/` 를 "
-                  f"적고 open-branch {a.branch} --plan <계획서> 로 등록한 가지에서 받는다")
+            shown = ", ".join(feats[:20]) + (" …" if len(feats) > 20 else "")
+            print(DL.t("ledger.feature_missing", feature=a.feature, features=shown, branch=a.branch))
             return EXIT_REFUSE
     cleanup(orig)
     top, width = issued_max(orig, a.kind, a.abbr or "", a.feature or "")
@@ -861,7 +872,7 @@ def cmd_reserve(orig: Path, a) -> int:
             n += 1
     print(alias)
     if planned:
-        print(f"[장부] 새 Feature {a.feature} — 원래 작업 폴더에 아직 없어 {a.branch} 의 계획서 «변경 대상» 에서 받았다")
+        print(DL.t("ledger.new_feature_from_plan", feature=a.feature, branch=a.branch))
     return 0
 
 
@@ -886,37 +897,44 @@ def cmd_release(orig: Path, a) -> int:
     sp = space_token(a.space)
     p = pend(orig) / sp / f"{a.alias}.json"
     if (orig / LEDGER / sp / f"{a.alias}.json").is_file():
-        print(f"[장부] 거부 — {a.alias} 는 이미 커밋되었다")
+        print(DL.t("ledger.release_committed", alias=a.alias))
         return EXIT_REFUSE
     if not p.is_file():
-        print(f"[장부] {a.alias} 는 커밋 전 발급에 없다")
+        print(DL.t("ledger.release_absent", alias=a.alias))
         return 1
     p.unlink()
-    print(f"[장부] {a.alias} 를 지웠다 — 쓴 적 없는 번호는 없던 것이다")
+    print(DL.t("ledger.released", alias=a.alias))
     return 0
 
 
 def cmd_list(orig: Path, a) -> int:
     o = read_json(pend(orig) / OWNER)
-    print(f"[장부] {orig}")
-    print(f"  주인 조정자: {o.get('owner', '없다')}" +
-          (f" (옛 주인 {len(o.get('previous', []))})" if o.get("previous") else ""))
+    print(DL.t("ledger.list_head", orig=orig))
+    owner = o.get("owner") or DL.t("ledger.owner_none")
+    print(DL.t("ledger.list_owner_previous", owner=owner, count=len(o["previous"])) if o.get("previous") else
+          DL.t("ledger.list_owner", owner=owner))
     bdir = pend(orig) / BRANCHES
     for f in sorted(bdir.glob("*.json")) if bdir.is_dir() else []:
         d = read_json(f)
-        why = f" · 겹침을 넘김 — 사유: {d['allow_overlap']}" if d.get("allow_overlap") else ""
-        why += f" · 스케줄을 넘김 — 사유: {d['allow_unscheduled']}" if d.get("allow_unscheduled") else ""
-        why += f" · 물결 {d['wave']}" if d.get("wave") else ""
-        print(f"  병렬 가지: {d.get('branch')} (연 때 {d.get('opened_at')}){why}")
+        details = list_details(d)
+        print(DL.t("ledger.list_branch", branch=d.get("branch"), opened=d.get("opened_at"), details=details))
     lim = read_limit(orig)
-    print(f"  함께 열 수 상한: {lim['value']} (정함 {lim.get('at')})" if lim else
-          "  함께 열 수 상한: 정하지 않았다 — limit 로 추천값을 본다")
+    print(DL.t("ledger.limit_line", limit=lim["value"], at=lim.get("at")) if lim else
+          DL.t("ledger.list_limit_unset"))
     for f, d in entries(orig, committed=False):
         done = (orig / LEDGER / f.parent.name / f.name).is_file()
-        print(f"  커밋 전: {f.stem} → {d.get('branch')}" + (" · 정리할 것(커밋본 있음 — close-branch 가 지운다)" if done else ""))
+        print(DL.t("ledger.list_pending_done" if done else "ledger.list_pending", alias=f.stem, branch=d.get("branch")))
     for f, d in entries(orig, committed=True):
-        print(f"  커밋본: {f.stem} → {d.get('branch')}")
+        print(DL.t("ledger.list_committed", alias=f.stem, branch=d.get("branch")))
     return 0
+
+
+def list_details(d: dict) -> str:
+    """목록의 덧붙임 — 차례는 겹침 · 스케줄 · 물결(열 때의 알림과 차례가 다르다)."""
+    out = DL.t("ledger.detail_overlap_passed", reason=d["allow_overlap"]) if d.get("allow_overlap") else ""
+    out += DL.t("ledger.detail_unscheduled", reason=d["allow_unscheduled"]) if d.get("allow_unscheduled") else ""
+    out += DL.t("ledger.detail_wave", wave=d["wave"]) if d.get("wave") else ""
+    return out
 
 
 def cmd_land(root: Path, orig: Path, a) -> int:
@@ -926,9 +944,9 @@ def cmd_land(root: Path, orig: Path, a) -> int:
     here = current_branch(root)
     if here != b:
         wt = branch_worktree(orig, b)
-        print(f"[장부] 거부 — {root} 는 {here or '가지 없음'} 을 꺼낸 폴더라 {b} 몫을 여기 쓰지 않는다. "
-              + (f"그 가지가 꺼내진 작업 폴더에서 부른다: number_ledger.py --root {wt} land"
-                 if wt else f"{b} 를 꺼낸 작업 폴더가 없다 — 들이기 단계의 작업자의 떼어 낸 작업 폴더에서 부른다"))
+        shown = here or DL.t("ledger.no_branch")
+        print(DL.t("ledger.land_wrong_folder", root=root, here=shown, branch=b, worktree=wt) if wt else
+              DL.t("ledger.land_no_worktree", root=root, here=shown, branch=b))
         return EXIT_REFUSE
     n = 0
     for f, d in entries(orig, committed=False):
@@ -937,8 +955,7 @@ def cmd_land(root: Path, orig: Path, a) -> int:
         dst = root / LEDGER / f.parent.name / f.name
         write_json(dst, d)
         n += 1
-    print(f"[장부] {b} 몫 {n}건을 커밋본 자리에 적었다" +
-          (" — «Ledger: …» 로 커밋한다" if n else ""))
+    print(DL.t("ledger.landed" if n else "ledger.landed_none", branch=b, count=n))
     return 0
 
 
@@ -951,25 +968,25 @@ def cmd_candidates(orig: Path, a) -> int:
         plans.append((p, pf, "계획", loose))
     groups = [(b, f, layer, set()) for b, f, layer in opened] + plans
     rank = {"실제": 3, "실제+계획": 2, "계획": 2, "추정": 1}
-    conf = {3: "높음", 2: "중", 1: "낮음"}
-    print("[병렬 후보] 짝마다 — 여는 것은 사람이다")
+    conf = {3: DL.t("ledger.confidence_high"), 2: DL.t("ledger.confidence_mid"), 1: DL.t("ledger.confidence_low")}
+    print(DL.t("ledger.candidates_head"))
     for i, (x, fx, lx, _) in enumerate(groups):
         for y, fy, ly, _ in groups[i + 1:]:
             o = overlap(fx, fy)
             c = conf[min(rank[lx], rank[ly])]
-            print(f"  {x} · {y}: " + (f"겹침: {', '.join(sorted(o))}" if o else "함께 열 수 있음")
-                  + f" (확신도 {c})")
+            print(DL.t("ledger.candidate_overlap", first=x, second=y, files=", ".join(sorted(o)), confidence=c) if o
+                  else DL.t("ledger.candidate_free", first=x, second=y, confidence=c))
     # 🔴 추정 겹은 겹침이 있을 때만 찍는다 — 대기열 수만큼 «함께 열 수 있음» 이 쌓이면 겹침 줄이 묻힌다(DD-RM-80)
     for q, fq, loose in queue_items(orig, n2p):
         hit = [f"{x}({', '.join(sorted(overlap(fq, fx)))})" for x, fx, _, _ in groups if overlap(fq, fx)]
         if hit:
-            print(f"  {q}: 겹침: {'; '.join(hit)} (확신도 낮음 — 추정)")
+            print(DL.t("ledger.candidate_queue_overlap", item=q, hits="; ".join(hit)))
     for p, pf, _, loose in plans:
         made = sorted(f for f in pf if not (orig / f).exists())
         if made:
-            print(f"  {p}: 새로 만듦: {', '.join(made)}")
+            print(DL.t("ledger.candidate_new_files", plan=p, files=", ".join(made)))
         if loose:
-            print(f"  {p}: 계획 겹에서 못 푼 것 {', '.join(sorted(loose))}")
+            print(DL.t("ledger.candidate_unresolved", plan=p, items=", ".join(sorted(loose))))
     return 0
 
 
@@ -979,17 +996,17 @@ def skip_reason(root: Path) -> str | None:
     orig = original_root(root)
     if orig is None:
         if (root / LEDGER).is_dir():
-            return "건너뜀 — 원래 작업 폴더를 못 찾아 커밋 전 장부를 볼 수 없다(다른 장치)"
-        return "장부가 없다 — 이 저장소는 번호 장부를 쓰지 않는다"
+            return DL.t("ledger.skip_no_original")
+        return DL.t("ledger.skip_no_ledger")
     if not (orig / LEDGER).is_dir() and not (root / LEDGER).is_dir():
-        return "장부가 없다 — 이 저장소는 번호 장부를 쓰지 않는다"
+        return DL.t("ledger.skip_no_ledger")
     if not base_branch(root):
-        return f"건너뜀 — 원래 작업 폴더({orig})가 가지 없이(detached) 있어 기준 가지를 모른다(DD-RM-79)"
+        return DL.t("ledger.skip_detached", orig=orig)
     b = current_branch(root)
     if not (pend(orig) / BRANCHES / f"{safe_branch(b)}.json").is_file():
         if not pend(orig).is_dir() and (root / LEDGER).is_dir():
-            return "건너뜀 — 커밋 전 장부가 이 장치에 없다(다른 장치이거나 정리됨)"
-        return f"병렬 가지가 아니다({b or '가지 없음'}) — 강제하지 않는다"
+            return DL.t("ledger.skip_no_pending")
+        return DL.t("ledger.skip_not_parallel", branch=b or DL.t("ledger.no_branch"))
     return None
 
 
@@ -1041,17 +1058,15 @@ def cmd_check(root: Path, a) -> int:
     bad = sorted(x for x in fresh if mine.get(x) != b)
     reason = read_json(pend(orig) / BRANCHES / f"{safe_branch(b)}.json").get("allow_overlap")
     if reason:
-        print(f"[장부] 이 가지는 겹침을 넘겨 열렸다 — 사유: {reason}")
+        print(DL.t("ledger.check_overlap_reason", reason=reason))
     for x in bad:
         who = mine.get(x)
-        print(f"[장부] 오류 — {x} 는 장부에 이 가지({b}) 몫으로 없다"
-              + (f"(장부는 {who} 몫)" if who else "")
-              + " · 조정자 AI 세션에게 reserve 를 청한다(SR-209)")
+        print(DL.t("ledger.check_not_mine_owner", alias=x, branch=b, owner=who) if who else
+              DL.t("ledger.check_not_mine", alias=x, branch=b))
     unlanded = [f.stem for f, d in entries(orig, False) if d.get("branch") == b
                 and not (root / LEDGER / f.parent.name / f.name).is_file()]
     for x in unlanded:
-        print(f"[장부] warning — {x} 가 아직 커밋본 자리에 없다 — 들이기 커밋 직전에 한 번 "
-              f"number_ledger.py land 뒤 «Ledger: …» 커밋(그 사이 더 받은 번호도 함께 옮긴다)")
+        print(DL.t("ledger.check_unlanded", alias=x))
     # 🔴 «안 쓰인 번호» 는 이 가지를 연 뒤의 발급만 · 기준 가지에 들어간 번호는 쓰인 것이다(DD-RM-79 · 2026-11-14 관찰)
     opened_at = read_json(pend(orig) / BRANCHES / f"{safe_branch(b)}.json").get("opened_at", "")
     issued = {f.stem: d.get("issued_at", "") for base, c in ((orig, False), (orig, True), (root, True))
@@ -1060,11 +1075,11 @@ def cmd_check(root: Path, a) -> int:
     unused = sorted(k for k, v in mine.items() if v == b and k not in fresh and k not in landed
                     and issued.get(k, "") >= opened_at)
     for x in unused:
-        print(f"[장부] warning — {x} 는 이 가지 몫으로 나갔는데 문서에 안 쓰였다 — 쓰지 않으면 조정자가 release")
+        print(DL.t("ledger.check_unused", alias=x))
     for x in outside_plan(root, b):
-        print(f"[장부] warning — 계획 밖: {x} — 계획서 «변경 대상» 에 더하거나 조정자 AI 세션에게 알린다(SR-213)")
+        print(DL.t("ledger.check_outside_plan", path=x))
     if not bad:
-        print(f"[장부] 통과 — 새 번호 {len(fresh)}개가 모두 이 가지 몫이다")
+        print(DL.t("ledger.check_pass", count=len(fresh)))
     return 1 if bad else 0
 
 
@@ -1176,11 +1191,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("check", parents=[common])
     a = ap.parse_args(argv)
     root = Path(a.root).resolve()
+    DL.bind(root)
     if a.cmd == "check":
         return cmd_check(root, a)
     orig = original_root(root)
     if orig is None:
-        print(f"[장부] {root} 의 원래 작업 폴더를 찾지 못했다 — git 저장소인가")
+        print(DL.t("ledger.no_original", root=root))
         return 2
     # 🔴 장부를 고치는 명령은 기준 가지가 있어야 한다 — 가지 없는 원래 작업 폴더에서는 거부(DD-RM-79)
     writes = a.cmd in ("claim", "open-branch", "reserve", "release", "close-branch", "schedule", "land") \

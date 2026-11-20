@@ -26,6 +26,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+import display_language as DL  # noqa: E402
 from gen_common import period_of, section_key, section_label, write_generated  # noqa: E402
 from struct_words import heading_re  # noqa: E402 — 병기를 받는 제목(DD-RM-59)
 
@@ -118,7 +119,7 @@ def rewrite(text: str, body: list[str]) -> tuple[str | None, str]:
     lines = text.splitlines(keepends=True)
     head = next((i for i, ln in enumerate(lines) if DONE_HEAD.match(ln.rstrip("\r\n"))), None)
     if head is None:
-        return None, "`## … 완료` 제목이 없다"
+        return None, DL.t("gen_completed.no_heading")
     eol = "\r\n" if lines[head].endswith("\r\n") else "\n"   # 🔴 줄끝은 그 파일의 것을 따른다
     if not lines[head].endswith("\n"):
         lines[head] += eol
@@ -134,24 +135,24 @@ def run(root: Path, apply: bool) -> int:
     docs = root / DOCS
     task = docs / TASK_FILE
     if not task.is_file():
-        print("[gen_completed_index] 이미 최신 (대상 0 — Project_Task.md 가 없다)")
+        print(DL.t("gen_completed.up_to_date_none"))
         return 0
     rel = task.relative_to(root).as_posix()
     cur = task.read_bytes().decode("utf-8")
     new, why = rewrite(cur, block(sections(docs), (docs / MODULE_ENTRY).is_file()))
     if new is None:
-        print(f"[gen_completed_index] 🔴 쓰지 않았다: {rel} — {why}")
-        print("  «완료» 절의 제목(`## 3. 완료`)을 둔다 — 제목이 씨앗이다(체계 §4.13.2)")
+        print(DL.t("gen_completed.not_written", path=rel, why=why))
+        print(DL.t("gen_completed.heading_hint"))
         return 1
     if new == cur:
-        print("[gen_completed_index] 이미 최신")
+        print(DL.t("gen_completed.up_to_date"))
         return 0
     if not apply:
-        print(f"[gen_completed_index] 🔴 «완료» 절이 구간 파일과 어긋난다: {rel}")
-        print("  --check 없이 다시 실행할 것")
+        print(DL.t("gen_completed.stale", path=rel))
+        print(DL.t("gen_common.rerun_without_check"))
         return 1
     write_generated(task, new)                    # 갱신일은 «바뀌었을 때만» 찍힌다
-    print(f"[gen_completed_index] {rel} («완료» 절)")
+    print(DL.t("gen_completed.written", path=rel))
     return 0
 
 
@@ -172,6 +173,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
     a = ap.parse_args()
     root = Path(a.root).resolve()
+    DL.bind(root)
     codes = [run(r, apply=not a.check) for r in _doc_roots(root)]
     return max(codes) if codes else 0
 

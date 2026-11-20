@@ -14,6 +14,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 GEN = REPO / "scripts" / "gen_tags.py"
 CHK = REPO / "scripts" / "check_docs.py"
@@ -80,14 +83,14 @@ def test_update_follows_a_moved_sibling_file(tmp_path: Path) -> None:
 def test_resolve_finds_a_sibling_root(tmp_path: Path) -> None:
     root = _tree(tmp_path)
     out = _gen(root, "--resolve", "r222222222222").stdout
-    assert "222222222222 — 형제 루트" in out
+    assert MA.rendered("gen_tags.resolved", num="222222222222", where="형제 루트") in out
 
 
 def test_module_alone_does_not_see_the_top(tmp_path: Path) -> None:
     """대조군 — 형제 목록은 «그 실행의 루트 목록» 이다. module 만 돌리면 형제가 없다(캐시가 맡는다)."""
     root = _tree(tmp_path)
     out = _gen(root / "sub", "--resolve", "r111111111111").stdout
-    assert "미해소" in out
+    assert MA.rendered("gen_tags.unresolved", num="111111111111") in out
 
 
 # ── 검사 `D37` ──────────────────────────────────────────────────────────────

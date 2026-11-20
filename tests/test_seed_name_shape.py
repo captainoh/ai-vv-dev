@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import seed_docs as S  # noqa: E402
+import message_assert as MA  # noqa: E402
 import check_docs as C  # noqa: E402
 
 
@@ -43,12 +44,12 @@ class TestSeedNameShape(unittest.TestCase):
         """본 시험 — 대문자 이름이면 만들지 않고 멈춘다."""
         rc, out = _run(self.tmp, "deploy/Bad_Name")
         self.assertEqual(rc, 2)
-        self.assertIn("규격 밖", out)
+        self.assertIn(MA.rendered("seed.feature_name_bad", "ko", feat="Bad_Name"), out)
 
     def test_refusal_names_the_escape_hatch(self) -> None:
         """막기만 하면 안 된다 — 어떻게 빠져나가는지 말한다(체계 §5.7.6)."""
         _rc, out = _run(self.tmp, "deploy/Bad_Name")
-        self.assertIn("names.abbr", out)
+        self.assertIn(MA.rendered("seed.abbr_hint", "ko"), out)
 
     def test_lowercase_feature_name_passes(self) -> None:
         rc, out = _run(self.tmp, "deploy/good_name")
@@ -92,11 +93,11 @@ class TestSeedProjectName(unittest.TestCase):
     def test_규격_밖_폴더_이름을_거부한다(self) -> None:
         rc, out = self._seed("My-App 2026")
         self.assertEqual(rc, 2)
-        self.assertIn("규격 밖", out)
+        self.assertIn(MA.rendered("seed.project_name_bad", "ko", proj="My-App 2026"), out)
 
     def test_거부는_탈출구를_알린다(self) -> None:
         _, out = self._seed("My-App 2026")
-        self.assertIn("--project-name", out)
+        self.assertIn(MA.rendered("seed.give_project_name", "ko"), out)
 
     def test_이름을_주면_그것을_쓴다(self) -> None:
         rc, out = self._seed("My-App 2026", "--project-name", "my_app")

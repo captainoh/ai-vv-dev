@@ -22,6 +22,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 GEN = REPO / "scripts" / "gen_tags.py"
 CHK = REPO / "scripts" / "check_docs.py"
@@ -131,7 +134,7 @@ class ExternalCache(unittest.TestCase):
             self.assertIn("other", hit.stdout)
             miss = _run(str(GEN), "--root", str(mine), "--resolve", "r999999999999")
             self.assertEqual(miss.returncode, 1)
-            self.assertIn("미해소", miss.stdout)
+            self.assertIn(MA.rendered("gen_tags.unresolved", num="999999999999"), miss.stdout)
 
     def test_품은_저장소의_사전도_모은다(self):
         """module 만 루트로 돌리면 부모(품은 저장소)의 번호도 캐시에 든다 (2026-10-31 · gen_tags Phase 54).
@@ -196,7 +199,7 @@ class CacheStaysOutOfGit(unittest.TestCase):
             self._git(mine)
             r = _run(str(GEN), "--root", str(mine), "--external")
             self.assertEqual(r.returncode, 0, r.stderr)          # 막지 않는다
-            self.assertIn("git 에 잡힌다", r.stdout + r.stderr)
+            self.assertIn(MA.rendered("gen_tags.external_tracked"), r.stdout + r.stderr)
 
     def test_gitignore_에_있으면_조용하다(self):
         with tempfile.TemporaryDirectory() as d:
@@ -204,13 +207,13 @@ class CacheStaysOutOfGit(unittest.TestCase):
             self._git(mine)
             (mine / ".gitignore").write_text("Tag_external.md\n", encoding="utf-8")
             r = _run(str(GEN), "--root", str(mine), "--external")
-            self.assertNotIn("git 에 잡힌다", r.stdout + r.stderr)
+            self.assertNotIn(MA.rendered("gen_tags.external_tracked"), r.stdout + r.stderr)
 
     def test_git_밖이면_판정하지_않는다(self):
         with tempfile.TemporaryDirectory() as d:
             mine = _project(Path(d), "mine", [])
             r = _run(str(GEN), "--root", str(mine), "--external")
-            self.assertNotIn("git 에 잡힌다", r.stdout + r.stderr)
+            self.assertNotIn(MA.rendered("gen_tags.external_tracked"), r.stdout + r.stderr)
 
 
 class CacheIsNotADocument(unittest.TestCase):

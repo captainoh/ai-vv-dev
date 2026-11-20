@@ -42,6 +42,7 @@ from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 # 비밀 등급 폴더는 훑지 않고, 그리로 가는 참조는 맞추지 않는다(DD-TT-13)
 from doc_scope import iter_docs, secret_link_spans  # noqa: E402
 import gen_traceability  # noqa: E402 — 사람 칸을 가진 생성물의 «생성 구간» 은 그 생성기가 낸다
+import display_language as DL  # noqa: E402 — 화면 알림 문장은 언어별 사전에서 꺼낸다
 
 DOCS = "documents"
 INDEX = "Tag.md"
@@ -1855,16 +1856,16 @@ def main() -> int:
                     help="다음 대기열 번호 — 발급 최대를 «닻» 으로 센다(조회)")
     ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
     a = ap.parse_args()
+    root = Path(a.root).resolve()
+    DL.bind(root)                                    # 화면 알림의 언어 — 루트를 받은 직후 한 번
     # 🔴 `--rename` 은 `--sync-refs` 로 흡수됐다 (2026-09-14 · [SDD_tag_tool §4]<!--r525482671308--> · Q-253) — 이름만 남긴다.
     #    옛 `rename()` 은 사람 칸을 지우고 · 닻 대괄호를 참조에 밀고 · 기록 행 · 코드 펜스 · 관계어까지 덮었다.
     #    `--sync-refs` 가 못 하는데 그것만 하던 일은 없었다. 지우면 손으로 부르던 명령이 인자 오류로 멈춘다.
     if a.rename:
-        print("[gen_tags] 알림: `--rename` 은 `--sync-refs` 로 흡수됐다 — `--sync-refs` 로 돈다",
-              file=sys.stderr)
+        print(DL.t("gen_tags.rename_absorbed"), file=sys.stderr)
         a.sync_refs = True
     if a.refs_only:                                  # 🔴 참조만 맞추는 것이라 `--sync-refs` 를 함께 뜻한다
         a.sync_refs = True
-    root = Path(a.root).resolve()
     # 🔴 루트가 여럿일 수 있다 ([SR-53] · 2026-08-26) — subtree 로 흡수한 module 이
     #    각자 `documents/` 를 가지면 «루트 목록» 을 받아 루트마다 독립적으로 돈다.
     #    🔴 목록을 «선언하지» 않는다 — 흡수·제거 때마다 갈라진다(작업 원칙 WP-21).
@@ -1872,11 +1873,11 @@ def main() -> int:
     #    🔴 `--mint` 는 루트를 가리지 않는다 — 번호는 저장소 전체에서 겹치면 안 된다.
     roots = _doc_roots(root)
     if len(roots) > 1 and not a.mint:
-        print(f'[gen_tags] 문서 루트 {len(roots)}개 — 루트마다 돈다')
+        print(DL.t("gen_tags.multi_roots", count=len(roots)))
     rc = 0
     for r in roots:
         if len(roots) > 1 and not a.mint:
-            print(f'[gen_tags] ── {r.relative_to(root).as_posix() or "."}')
+            print(DL.t("gen_tags.root_header", root=r.relative_to(root).as_posix() or "."))
         # 🔴 루트 목록을 «그대로» 넘긴다 ([SR-88]) — 형제 루트를 갱신 재료로 쓰되
         #    「어느 루트를 보나」는 여기 한 곳에서만 정해진다.
         rc |= run_root(r, a, roots)
@@ -1892,7 +1893,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     """
     base = root / DOCS
     if not base.is_dir():
-        print(f"[gen_tags] 문서 루트가 없다: {base}", file=sys.stderr)
+        print(DL.t("gen_tags.no_doc_root", path=base), file=sys.stderr)
         return 0
 
     anchors, refs = scan(root)
@@ -1918,23 +1919,23 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         num = a.resolve.lstrip("tr")
         where, v = resolve_one(root, num, anchors, sibling_anchors(root, siblings))
         if where == "미해소":
-            print(f"[gen_tags] {num} — 미해소 (이 루트·형제 루트·규격 사전·캐시 어디에도 없다)")
+            print(DL.t("gen_tags.unresolved", num=num))
             return 1
-        print(f"[gen_tags] {num} — {where}")
-        print(f"  별명 {v['alias']} · 출처 {v['origin']}")
-        print(f"  파일 {v['file']} · 절 {v['section']}")
+        print(DL.t("gen_tags.resolved", num=num, where=where))
+        print(DL.t("gen_tags.resolved_alias", alias=v["alias"], origin=v["origin"]))
+        print(DL.t("gen_tags.resolved_file", file=v["file"], section=v["section"]))
         return 0
     # 🔴 «조회» 는 아무것도 고치지 않는다 ([SDD_RM §21.2]<!--r470388056360--> · `DD-RM-57`).
     #    «그 최대가 어느 닻인가» 를 함께 답한다 — 값만 주면 맞는지 확인할 길이 없다.
     if getattr(a, "next_queue", False):
         issued = queue_issued(root, anchors)
         if not issued:
-            print("[gen_tags] 대기열 닻이 하나도 없다 — 다음 번호를 판정하지 않는다")
+            print(DL.t("gen_tags.queue_none"))
             return 1
         top, row = issued[-1]
-        print(f"[gen_tags] 발급 최대 Q-{top} · 다음 번호 Q-{top + 1}")
-        print(f"  그 닻 {row['file']} · 절 {row['section']}")
-        print(f"  거둔 닻 {len(issued)}개 — 본문의 맨 번호는 세지 않는다")
+        print(DL.t("gen_tags.queue_next", top=top, next=top + 1))
+        print(DL.t("gen_tags.queue_anchor", file=row["file"], section=row["section"]))
+        print(DL.t("gen_tags.queue_count", count=len(issued)))
         return 0
     # 🔴 «조회» 는 아무것도 고치지 않는다 ([SDD_tag_tool §14]<!--r166118996311--> · `DD-TT-12`).
     #    읽는 쪽이 파일을 다시 열지 않게 하는 것이 이 모드의 목적이다.
@@ -1944,38 +1945,39 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         num = a.context.lstrip("tr")
         where, v = resolve_one(root, num, anchors, sibling_anchors(root, siblings))
         if where == "미해소":
-            print(f"[gen_tags] {num} — 미해소 (이 루트·형제 루트·규격 사전·캐시 어디에도 없다)")
+            print(DL.t("gen_tags.unresolved", num=num))
             return 1
-        print(f"[gen_tags] {num} — {where} · 재료 {material_of(root, where)}")
-        print(f"  별명 {v['alias']} · 출처 {v['origin']}")
-        print(f"  파일 {v['file']} · 절 {v['section']}")
+        print(DL.t("gen_tags.context_resolved", num=num, where=where,
+                   material=material_of(root, where)))
+        print(DL.t("gen_tags.resolved_alias", alias=v["alias"], origin=v["origin"]))
+        print(DL.t("gen_tags.resolved_file", file=v["file"], section=v["section"]))
         if where == "형제 루트":
-            print("  본문은 그 루트에서 연다 — 같은 작업 트리라 원본이 이 기계에 있다")
+            print(DL.t("gen_tags.context_sibling"))
             return 0
         if where != "이 루트":
-            print("  본문 없음 — 원본이 이 기계에 없다. 그 저장소에서 연다")
+            print(DL.t("gen_tags.context_no_source"))
             return 0
         lines_cap = getattr(a, "lines", CONTEXT_LINES)
         neigh_cap = getattr(a, "neighbors", CONTEXT_NEIGHBORS)
         ctx = context_of(root, num, anchors, refs, lines_cap, neigh_cap)
-        print("  ── 본문 " + ("(발췌)" if ctx["cut"] else ""))
+        print(DL.t("gen_tags.context_body_head_cut" if ctx["cut"] else "gen_tags.context_body_head"))
         if ctx["body"]:
             for line in ctx["body"]:
                 print("  | " + line)
             if ctx["cut"]:
-                print(f"  | … {ctx['cut']}줄 더 있다 — 전문은 그 파일을 연다")
+                print(DL.t("gen_tags.context_more_lines", count=ctx["cut"]))
         else:
-            print("  | 본문 없음")
+            print(DL.t("gen_tags.context_no_body"))
         if ctx["out_refs"]:
-            print("  ── 이 절이 가리킨 곳")
+            print(DL.t("gen_tags.context_out_head"))
             for r in ctx["out_refs"][:neigh_cap]:
                 print(f"  → {r['alias']} (r{r['num']})")
-        print(f"  ── 이 절을 가리키는 곳 {ctx['in_total']}건")
+        print(DL.t("gen_tags.context_in_head", count=ctx["in_total"]))
         for r in ctx["in_refs"]:
             print(f"  ← {r['file']} · {r['section']}")
         rest = ctx["in_total"] - len(ctx["in_refs"])
         if rest > 0:
-            print(f"  ← … {rest}건 더 있다 — `--neighbors` 로 넓힌다")
+            print(DL.t("gen_tags.context_in_more", count=rest))
         return 0
     # 🔴 «캐시» 는 그 파일 «하나» 만 쓴다 — 내 루트의 문서를 고치지 않는다.
     if a.external:
@@ -1984,23 +1986,22 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         date = a.date or (keep.group(1) if keep else "2026-09-04")
         out, n, changed = build_external(root, date)
         rel = out.relative_to(root).as_posix()
-        print(f"[gen_tags] 밖 캐시 {'갱신' if changed else '이미 최신'}: {rel} ({n}건)")
+        print(DL.t("gen_tags.external_updated" if changed else "gen_tags.external_current",
+                   path=rel, count=n))
         # 🔴 캐시는 «미추적» 이다 (v8.251 · [SDD_tag_tool §11.7]<!--r756746961095--> · Q-302) — 만든 그 자리에서 알린다 · 막지는 않는다.
         #    커밋되면 «캐시가 없는 자리» 가 사라져 루트가 혼자 서는지 잴 수 없다.
         if cache_not_ignored(out):
-            print("  🔴 이 캐시가 git 에 잡힌다 — 그 루트의 `.gitignore` 에 `Tag_external.md` 를 넣는다"
-                  "(커밋하면 «캐시가 없는 자리» 가 사라진다)")
+            print(DL.t("gen_tags.external_tracked"))
         if n == 0:
-            print("  담을 밖 번호가 없다 — 작업공간에 다른 project 가 없거나 "
-                  "그 사전이 이 루트 안만 가리킨다")
+            print(DL.t("gen_tags.external_empty"))
         return 0
     # 🔴 «심기» 는 훑기 «뒤», 나머지 일 «앞» 이다 ([체계 §5.3.1]<!--r813540782699--> · ADR-DS-0021).
     #    이미 쓰인 번호를 알아야 겹치지 않고, 심은 뒤에는 사전이 그것을 담아야 한다.
     if a.plant:
         taken = {x["num"] for x in anchors} | {x["num"] for x in refs}
         planted = plant_all(base, root, taken)
-        print(f"[gen_tags] 파일 닻: {len(planted)}개 심었다"
-              if planted else "[gen_tags] 파일 닻: 심을 것이 없다 — 이미 전량이다")
+        print(DL.t("gen_tags.plant_done", count=len(planted))
+              if planted else DL.t("gen_tags.plant_none"))
         anchors, refs = scan(root)
 
     # 🔴 머리글 표 선언은 «파일 닻 뒤 · 전환 앞» 이다 — 줄을 하나 끼우므로
@@ -2013,8 +2014,8 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
             axis = root / ax
             if axis.is_dir():
                 marked += plant_head_tables(axis, root)
-        print(f"[gen_tags] 머리글 표 선언: {len(marked)}곳 심었다"
-              if marked else "[gen_tags] 머리글 표 선언: 심을 것이 없다 — 이미 전량이다")
+        print(DL.t("gen_tags.head_done", count=len(marked))
+              if marked else DL.t("gen_tags.head_none"))
         anchors, refs = scan(root)
 
     # 🔴 «전환» 은 심기 «뒤» 다 — 목적지에 닻이 있어야 붙일 번호가 나온다.
@@ -2027,10 +2028,10 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
                 for p, n in anchor_by_file(q / DOCS).items():
                     by_path.setdefault(p, n)
         done, ask = convert_links(base, root, by_path, dry=a.check)
-        print(f"[gen_tags] 링크 전환: {len(done)}곳"
-              if done else "[gen_tags] 링크 전환: 붙일 것이 없다")
+        print(DL.t("gen_tags.convert_done", count=len(done))
+              if done else DL.t("gen_tags.convert_none"))
         for item in ask:
-            print(f"[gen_tags] 사람 판단: {item}", file=sys.stderr)
+            print(DL.t("gen_tags.convert_ask", item=item), file=sys.stderr)
         if done and not a.check:
             anchors, refs = scan(root)
 
@@ -2041,12 +2042,11 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         held: list = []
         fused, carried = fuse_anchors(root, refs, dry=a.check, held=held)
         for item in fused:
-            print(f"[gen_tags] 접었다: {item}")
+            print(DL.t("gen_tags.fused", item=item))
         for item in held:
-            print(f"[gen_tags] 안 접었다: {item} — 표시가 다르다 · "
-                  "다른 것이면 줄을 나누고, 같은 것이면 표시를 맞추면 다음 차례에 접힌다")
-        print(f"[gen_tags] 접기: {len(fused)}자리 · 참조를 옮긴 파일 {len(carried)}개"
-              if fused else "[gen_tags] 접기: 접을 것이 없다")
+            print(DL.t("gen_tags.fuse_held", item=item))
+        print(DL.t("gen_tags.fuse_done", count=len(fused), files=len(carried))
+              if fused else DL.t("gen_tags.fuse_none"))
         if fused and not a.check:
             anchors, refs = scan(root)
 
@@ -2060,7 +2060,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     alias_notes: list[str] = []
     make_aliases(anchors, alias_notes)      # 자동 별명 — 색인을 만들기 «전» 이다
     for item in alias_notes:
-        print(f"[gen_tags] 알림: {item}", file=sys.stderr)
+        print(DL.t("gen_tags.notice", item=item), file=sys.stderr)
     by_sec, by_num = section_index(anchors)
     if a.sync_refs or a.check or a.suggest:
         by_file = file_index(anchors)
@@ -2074,8 +2074,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         # 🔴 «안 고친 것» 을 말한다 — 조용히 건너뛰면 사람이 낡았다고 오해한다.
         _dup = ambiguous_nums(anchors)
         if _dup:
-            print(f"[gen_tags] 알림: 닻이 겹친 번호 {len(_dup)}개는 «건드리지 않았다» — "
-                  "자리는 검사 D15 가 짚는다", file=sys.stderr)
+            print(DL.t("gen_tags.dup_untouched", count=len(_dup)), file=sys.stderr)
         cands: list = []
         # 🔴 갱신 재료는 «원본을 열어 볼 수 있나» 로 가른다 (`ADR-DS-0027`).
         #    층 번호가 축이 아니다 — 그것은 조회의 «차례» 이지 «권한» 이 아니다.
@@ -2084,8 +2083,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         _spec = external_alias_index(root, anchors)
         _sib = sibling_alias_index(root, siblings or [], anchors)
         if _spec or _sib:
-            print(f"[gen_tags] 알림: 갱신 재료 — 규격 저장소 {len(_spec)}개 · "
-                  f"형제 루트 {len(_sib)}개 (캐시는 쓰지 않는다)", file=sys.stderr)
+            print(DL.t("gen_tags.sources", spec=len(_spec), sibling=len(_sib)), file=sys.stderr)
         diffs: list = []
         moved, dead = sync_refs(root, by_sec, by_num,
                                 dry=a.check or a.suggest,
@@ -2099,8 +2097,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
             # 🔴 기계가 읽을 수 있는 형식이다 — AI 가 골라 되돌릴 수 있어야 한다(`DD-DS-11`).
             for rel, ln, before, after in cands:
                 print(f"{rel}\t{ln}\t{before}\t{after}")
-            print(f"[gen_tags] 후보 {len(cands)}건 — 판별은 사람·AI 가 한다",
-                  file=sys.stderr)
+            print(DL.t("gen_tags.suggest_count", count=len(cands)), file=sys.stderr)
             return 0
         # «아직 없는 것» 은 알림이고 «죽은 열쇠» 는 결함이다 — 앞엣것으로 축을 붉히지 않는다.
         soft = [x for x in dead if x.startswith("문서명이 비었다")]
@@ -2114,48 +2111,45 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         held = [x for x in dead if any(n in x for n in _dup)]
         dead = [x for x in dead if x not in held]
         for item in held:
-            print(f"[gen_tags] 닻이 겹쳐 그대로 두었다: {item}", file=sys.stderr)
+            print(DL.t("gen_tags.held_dup", item=item), file=sys.stderr)
         for item in soft:
-            print(f"[gen_tags] 알림: {item}", file=sys.stderr)
+            print(DL.t("gen_tags.notice", item=item), file=sys.stderr)
         for item in nested:
-            print(f"[gen_tags] 중첩을 만들 뻔해 되돌렸다: {item[len('중첩:'):]}",
-                  file=sys.stderr)
+            print(DL.t("gen_tags.nested", item=item[len('중첩:'):]), file=sys.stderr)
         if nested:
-            print("  SDD §7 의 «사전 파악» 이 그 자리를 몰랐다 — 그 줄에서 갈래를 찾을 것",
-                  file=sys.stderr)
+            print(DL.t("gen_tags.nested_hint"), file=sys.stderr)
         for item in dead:
-            print(f"[gen_tags] 사전에서 못 찾았다: {item}", file=sys.stderr)
+            print(DL.t("gen_tags.dead", item=item), file=sys.stderr)
         if dead:
-            print("  그 절이 사라졌거나 열쇠가 죽었다 — 참조가 가리킬 곳이 없다",
-                  file=sys.stderr)
+            print(DL.t("gen_tags.dead_hint"), file=sys.stderr)
         dead = dead + nested          # 둘 다 결함이다 — 끝에서 축을 붉힌다
         if moved and a.check:
             for rel in moved:
                 # 🔴 낱말이 판정보다 «좁으면» 사람이 범위를 잘못 읽는다 (v8.147).
                 #    2026-08-26 에 두 세션이 각각 한 번씩 «절 이름만 본다» 로 오독했다.
-                print(f"[gen_tags] 표기가 사전과 다르다 (절 이름 · 경로): {rel}")
+                print(DL.t("gen_tags.refs_differ", path=rel))
                 # 🔴 «어디를 어떻게» 를 찍는다 — 파일마다 앞 다섯과 나머지 수([SDD_tag_tool §4]<!--r525482671308--> · Q-453).
                 #    파일 이름만이면 다시 열어 찾아야 하고, 한 파일에 둘이면 하나만 보고 끝내기 쉽다.
                 mine = [d for d in diffs if d[0] == rel]
                 for _, ln, old, new in mine[:DIFF_SHOW]:
                     print(f"  {rel}:{ln} — {old} → {new}")
                 if len(mine) > DIFF_SHOW:
-                    print(f"  … 나머지 {len(mine) - DIFF_SHOW}")
-            print("  --sync-refs 로 맞출 것")
+                    print(DL.t("gen_tags.diff_more", count=len(mine) - DIFF_SHOW))
+            print(DL.t("gen_tags.refs_fix_hint"))
             return 1
         if moved:
             for rel in moved:
-                print(f"[gen_tags] 표기 반영 (절 이름 · 경로): {rel}")
+                print(DL.t("gen_tags.refs_applied", path=rel))
         if dead:
             return 1
         if a.sync_refs and not moved:
-            print("[gen_tags] 절 이름이 이미 맞다")
+            print(DL.t("gen_tags.refs_current"))
         # 🔴 참조만 맞추고 사전은 쓰지 않는다([SDD_tag_tool §4]<!--r525482671308--> · Q-453) — 사전은 공유 파일이라
         #    병렬 묶음의 작업 단계가 쓰지 않는다(DD-SK-05). 들이기 단계도 같은 가지라 도구가 단계를 못 가른다.
         # 🔴 `getattr` 다 — `run_root` 를 바로 부르는 쪽(시험 · 다른 도구)은 인자 묶음을 손으로 만든다.
         #    새 인자가 없으면 «꺼짐» 으로 읽어야 그쪽이 안 깨진다(2026-11-16 회귀 10건에서 찾음).
         if getattr(a, "refs_only", False):
-            print("[gen_tags] 사전은 쓰지 않았다(--refs-only) — 들이기 단계에서 맨 실행이 다시 짓는다")
+            print(DL.t("gen_tags.refs_only_skip"))
             return 0
 
     dicts = find_dicts(base)
@@ -2163,7 +2157,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     #    닻이 0 이고 사전 파일도 없으면 «정상» 이다 — 없는 것을 만들라고 매번 울면
     #    [체계 §5.6.3]<!--r384691331686--> (2) 가 막는 «해당 없는 것에 우는 경보» 가 되어 곧 무시된다.
     if not anchors and not ids and not any(d.exists() for d in dicts):
-        print("[gen_tags] Tag 를 쓰지 않는 저장소다 — 사전을 만들지 않는다")
+        print(DL.t("gen_tags.no_tag"))
         return 0
 
 
@@ -2195,20 +2189,20 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
 
     if stale:
         for rel in stale:
-            print(f"[gen_tags] 사전이 실물과 어긋난다: {rel}")
-        print("  --check 없이 다시 실행할 것")
+            print(DL.t("gen_tags.dict_stale", path=rel))
+        print(DL.t("gen_tags.rerun_hint"))
         return 1
     if wrote:
         for rel in wrote:
-            print(f"[gen_tags] 사전 갱신: {rel}")
+            print(DL.t("gen_tags.dict_updated", path=rel))
         # 🔴 알리기만 한다 — 들이기 단계에서는 이 쓰기가 맞다(DD-TT-04 · Q-453).
         par = parallel_branch(root) if a.sync_refs else ""
         if par:
-            print(f"[gen_tags] 알림: 병렬 가지 {par} 다 — 작업 단계면 `--sync-refs --refs-only` 로 돌린다 "
-                  "(사전은 공유 파일 · 들이기 단계에서 다시 짓는다)", file=sys.stderr)
-        print(f"  닻 {len(anchors)} · ID {len(ids)} · 참조 {len(refs)} · 사전 {len(dicts)}")
+            print(DL.t("gen_tags.parallel_branch", branch=par), file=sys.stderr)
+        print(DL.t("gen_tags.counts", anchors=len(anchors), ids=len(ids), refs=len(refs), dicts=len(dicts)))
     else:
-        print(f"[gen_tags] 이미 최신 (닻 {len(anchors)} · ID {len(ids)} · 참조 {len(refs)} · 사전 {len(dicts)})")
+        print(DL.t("gen_tags.dict_current", anchors=len(anchors), ids=len(ids), refs=len(refs),
+                   dicts=len(dicts)))
     return 0
 
 

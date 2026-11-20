@@ -43,7 +43,11 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # scripts/ — 표시 언어 사전
+import display_language as DL  # noqa: E402
 
 CHAIN_DIRS = ("documents/OCD", "documents/SyRS", "documents/SDD")
 DATE = re.compile(r"20\d\d-\d\d-\d\d")
@@ -176,6 +180,7 @@ def main() -> int:
                     help="전수 회차의 stdout 파일 — «분모» 는 여기에만 있다")
     a = ap.parse_args()
     root = a.root.resolve()
+    DL.bind(root)
 
     raw = [l for l in a.log.read_text(encoding="utf-8").splitlines() if l.strip()]
     # 🔴 로그는 «자란다» — 박제의 수치를 되재려면 그때의 줄 수로 잘라야 한다.
@@ -216,16 +221,16 @@ def main() -> int:
                 samples[kind(s)].append((r["judged"], n, s.strip()[:78]))
                 samples[rule_kind(s)].append((r["judged"], n, s.strip()[:78]))
 
-    print(f"# 자료 — 회차 {len(rows)} (옛 형태 {len(old)}건 제외) · 판정 대상 {len(seen_doc)}")
-    print(f"# 판 복원 — {len(text)} / {sum(len(v) for v in want.values())}")
+    print(DL.t("measure.tg_data", rounds=len(rows), old=len(old), docs=len(seen_doc)))
+    print(DL.t("measure.tg_restore", restored=len(text), wanted=sum(len(v) for v in want.values())))
     print()
-    print(f"## `{a.item}` 가 운 회차 / 그 문서의 회차")
+    print(DL.t("measure.tg_fired", item=a.item))
     for d, n in seen_doc.most_common():
         print(f"  {fire.get(d, 0):>3} / {n:<3}  {d}")
-    print(f"  {sum(fire.values()):>3} / {len(rows):<3}  합계")
+    print(DL.t("measure.tg_total", fired=f"{sum(fire.values()):>3}", count=f"{len(rows):<3}"))
     print()
     tot = sum(kinds.values())
-    print(f"## 좌표 분류 — {tot}개 (좌표 없음 {nocoord} · 판 복원 실패 {lost})")
+    print(DL.t("measure.tg_coords", total=tot, nocoord=nocoord, lost=lost))
     for k, v in kinds.most_common():
         print(f"  {v:>4} ({v * 100 / tot:5.1f}%)  {k}")
     print()
@@ -235,30 +240,30 @@ def main() -> int:
             print(f"  {Path(d).name}:{n}  {s}")
 
     print()
-    print(f"## 같은 좌표를 «규약» 축으로 다시 가르면 — {sum(rules.values())}개")
+    print(DL.t("measure.tg_rules", total=sum(rules.values())))
     for k, v in rules.most_common():
         print(f"  {v:>4} ({v * 100 / tot:5.1f}%)  {k}")
 
     if a.rounds:
         fire, rows, seen = rounds(a.rounds, a.item)
         print()
-        print(f"## 전수 회차 — `{a.item}` 의 «분모»")
+        print(DL.t("measure.tg_rounds", item=a.item))
         for doc, n in seen.most_common():
             print(f"  {fire[doc]:>3} / {n:<3}  {Path(doc).name}")
-        print(f"  {sum(fire.values()):>3} / {sum(seen.values()):<3}  합계")
+        print(DL.t("measure.tg_total", fired=f"{sum(fire.values()):>3}", count=f"{sum(seen.values()):<3}"))
         no = [r for r in rows if r[2] == "No"]
-        print(f"  「아니오」 {len(no)}건" + ("" if not no else " — " +
-              ", ".join(f"{r[0]}:{Path(r[1]).name}" for r in no)))
+        print(DL.t("measure.tg_no_list", count=len(no), list=", ".join(f"{r[0]}:{Path(r[1]).name}" for r in no))
+              if no else DL.t("measure.tg_no", count=0))
 
     if a.corpus:
         c = corpus(root)
         print()
-        print(f"## 모집단 — 지금 사슬 문서 {c['판정 대상']}건의 «빈 줄 아닌» 줄")
+        print(DL.t("measure.tg_corpus", docs=c["판정 대상"]))
         for k in ("제목·날짜", "제목·날짜없음", "본문·날짜", "본문·날짜없음"):
             print(f"  {c[k]:>6}  {k}")
         dated = c["제목·날짜"] + c["본문·날짜"]
         if dated:
-            print(f"  제목이 날짜 줄에서 차지하는 몫 — {c['제목·날짜'] * 100 / dated:.1f}%")
+            print(DL.t("measure.tg_title_share", pct=f"{c['제목·날짜'] * 100 / dated:.1f}"))
     return 0
 
 

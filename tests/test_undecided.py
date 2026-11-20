@@ -20,6 +20,7 @@ from tempfile import TemporaryDirectory
 import helpers  # noqa: F401 — scripts/ 를 sys.path 에 넣는다
 import gen_common as C
 import gen_undecided as G
+import message_assert as MA  # noqa: E402
 
 SDD_A = """---
 type: sdd
@@ -204,7 +205,7 @@ class HostRun(unittest.TestCase):
             rc, out = run_gen(root, "--today", self.DAY2)
             self.assertEqual(rc, 0, out)
             self.assertEqual(module.read_bytes(), before)
-            self.assertIn("이미 최신: backend/documents/metrics.md", out)
+            self.assertIn(MA.rendered("gen_undecided.up_to_date", path="backend/documents/metrics.md"), out)
             self.assertIn(f"(기준일 {self.DAY2})", host.read_text(encoding="utf-8"))
 
     def test_writes_module_when_marks_changed(self):
@@ -271,7 +272,7 @@ class Layout(unittest.TestCase):
             p.write_bytes(old)
             rc, out = run_gen(root, "--check")
             self.assertEqual(rc, 0, out)
-            self.assertIn("빈 줄만 다르다", out)
+            self.assertTrue(MA.has_parts(out, "gen_undecided.up_to_date_blank"), out)
             self.assertEqual(p.read_bytes(), old, "견주기는 쓰지 않는다")
             run_gen(root, "--today", "2026-11-04")
             self.assertEqual(p.read_bytes(), good, "다시 돌리면 빈 줄이 맞춰진다")

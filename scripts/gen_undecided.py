@@ -31,6 +31,7 @@ import re
 import sys
 from pathlib import Path
 
+import display_language as DL  # noqa: E402
 from gen_common import (inherited_frontmatter, same_ignoring_updated, undecided_basis_date,
                         undecided_section, write_generated, _sdd_docs)  # noqa: E402
 
@@ -116,8 +117,7 @@ def run_root(doc_root: Path, today: str | None, check: bool, top: Path) -> int:
         cur = raw.decode("utf-8", errors="replace").replace("\r\n", "\n")
         owner = owner_of(cur)
         if owner and owner != ME:
-            print(f"[gen_undecided] 건너뜀: {rel} 은 {owner} 가 쓴다 — "
-                  "그 생성기가 gen_common.undecided_section 을 불러 «미정» 절을 싣는다")
+            print(DL.t("gen_undecided.skipped_owner", path=rel, owner=owner))
             return 0
     elif not _sdd_docs(doc_root / DOCS):
         return 0
@@ -127,21 +127,21 @@ def run_root(doc_root: Path, today: str | None, check: bool, top: Path) -> int:
         day = undecided_basis_date(cur) or today
     new = render(doc_root, day, target)
     if cur and same_ignoring_updated(cur, new) and target.read_bytes() == cur.encode("utf-8"):
-        print(f"[gen_undecided] 이미 최신: {rel}")
+        print(DL.t("gen_undecided.up_to_date", path=rel))
         return 0
     if recorded and same_ignoring_updated(_no_blank(cur), _no_blank(new)) \
             and target.read_bytes() == cur.encode("utf-8"):
-        print(f"[gen_undecided] 이미 최신(빈 줄만 다르다 — 그 루트에서 --check 없이 돌리면 맞춰진다): {rel}")
+        print(DL.t("gen_undecided.up_to_date_blank", path=rel))
         return 0
     if check:
-        print(f"[gen_undecided] 🔴 «미정» 목록이 설계 문서와 어긋난다: {rel}")
-        print("  --check 없이 다시 실행할 것")
+        print(DL.t("gen_undecided.stale", path=rel))
+        print(DL.t("gen_common.rerun_without_check"))
         return 1
     if recorded:                       # 표지가 바뀐 module — 적힌 날이 아니라 오늘로 쓴다
         day = today
         new = render(doc_root, day, target)
     write_generated(target, new, today=day)
-    print(f"[gen_undecided] 갱신: {rel}")
+    print(DL.t("gen_undecided.updated", path=rel))
     return 0
 
 
@@ -152,6 +152,7 @@ def main() -> int:
     ap.add_argument("--today", help="«지난 날수» 의 기준일 YYYY-MM-DD — 재현 확인에 쓴다")
     a = ap.parse_args()
     top = Path(a.root).resolve()
+    DL.bind(top)
     rc = 0
     for r in _doc_roots(top):
         rc |= run_root(r, a.today, a.check, top)

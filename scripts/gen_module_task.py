@@ -36,6 +36,7 @@ import posixpath
 import re
 import sys
 from pathlib import Path
+import display_language as DL  # noqa: E402
 from gen_common import (period_of, same_ignoring_updated, section_key,  # noqa: E402
                         section_label, write_generated)
 
@@ -265,11 +266,11 @@ def entry_table(text: str, rows: dict[str, str],
     head = next((i for i, ln in enumerate(lines)
                  if DONE_HEAD.match(ln.rstrip("\r\n"))), None)
     if head is None:
-        return None, "`## 완료` 절이 없다"
+        return None, DL.t("gen_module_task.no_done_section")
     i = head + 1
     while i < len(lines) and not lines[i].startswith("|"):
         if lines[i].startswith("#"):
-            return None, "`## 완료` 절에 표가 없다"
+            return None, DL.t("gen_module_task.no_done_table")
         i += 1
     start = i
     while i < len(lines) and lines[i].startswith("|"):
@@ -277,7 +278,7 @@ def entry_table(text: str, rows: dict[str, str],
     block = lines[start:i]
     cols = [c.strip() for c in block[0].strip().strip("|").split("|")] if block else []
     if len(block) < 2 or cols != DONE_COLS:
-        return None, f"`## 완료` 표의 머리가 `| {' | '.join(DONE_COLS)} |` 가 아니다"
+        return None, DL.t("gen_module_task.bad_done_head", cols=" | ".join(DONE_COLS))
 
     eol = "\r\n" if block[0].endswith("\r\n") else "\n"   # 🔴 줄끝은 그 파일의 것을 따른다
     kept: list[tuple[str, str]] = []
@@ -377,10 +378,10 @@ def run(root: Path, apply: bool) -> int:
         for path in sorted(have - set(planned)):
             rel = path.relative_to(root).as_posix()
             if not apply:
-                stale.append(f"{rel} (지워야 한다)")
+                stale.append(DL.t("gen_module_task.must_delete", path=rel))
                 continue
             path.unlink()
-            wrote.append(f"{rel} (지웠다)")
+            wrote.append(DL.t("gen_module_task.deleted", path=rel))
         if apply:
             for d in sorted((p for p in base.rglob("*") if p.is_dir()), reverse=True):
                 if not any(d.iterdir()):
@@ -398,25 +399,25 @@ def run(root: Path, apply: bool) -> int:
                 broken.append(f"{rel} — {why}")      # 🔴 쓰지 않는다(결정 B)
             elif new != cur:
                 if not apply:
-                    stale.append(f"{rel} («완료» 표)")
+                    stale.append(DL.t("gen_module_task.done_table", path=rel))
                 else:
                     write_generated(point, new)       # 갱신일은 «바뀌었을 때만» 찍힌다
-                    wrote.append(f"{rel} («완료» 표)")
+                    wrote.append(DL.t("gen_module_task.done_table", path=rel))
 
     for b in broken:
-        print(f"[gen_module_task] 🔴 진입점 표를 못 찾아 쓰지 않았다: {b}")
+        print(DL.t("gen_module_task.no_entry_table", item=b))
     if broken:
-        print("  `## 완료` 아래에 `| 구간 | 기간 | 항목 | 파일 |` 표를 둔다(체계 §4.14.2)")
+        print(DL.t("gen_module_task.table_hint"))
     if stale:
         for rel in stale:
-            print(f"[gen_module_task] 🔴 발췌가 어긋난다: {rel}")
-        print("  --check 없이 다시 실행할 것")
+            print(DL.t("gen_module_task.stale", path=rel))
+        print(DL.t("gen_common.rerun_without_check"))
         return 1
     if wrote:
         for rel in wrote:
             print(f"[gen_module_task] {rel}")
     elif not broken:
-        print(f"[gen_module_task] 이미 최신 (module {len(module_roots(root))}개)")
+        print(DL.t("gen_module_task.up_to_date", count=len(module_roots(root))))
     return 1 if broken else 0
 
 
@@ -438,6 +439,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
     a = ap.parse_args()
     root = Path(a.root).resolve()
+    DL.bind(root)
     # 🔴 루트마다 돈다 — 발췌본은 «그 module 것» 이다(체계 §4.14.2)
     codes = [run(r, apply=not a.check) for r in _doc_roots(root)]
     return max(codes) if codes else 0

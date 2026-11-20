@@ -44,6 +44,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from doc_scope import is_secret, iter_docs  # noqa: E402
+import display_language as DL  # noqa: E402 — 화면 문장은 사전에서 꺼낸다
 
 DEFAULT_SCAN = ["documents"]                          # 이 저장소는 문서 루트 하나다
 DEFAULT_BASELINE = "documents/.doc_provenance.json"   # 🔴 .doccheck.json 과 자리가 다르다([SDD_RM §4.2]<!--r317732756789-->)
@@ -335,15 +336,16 @@ def who_uses(root: Path, scan_dirs: list[str], targets: list[str]) -> int:
     for t, n in zip(targets, norm):
         hits = {d: [s for s in srcs if n in s or s in n] for d, srcs in sorted(docs.items())}
         hits = {d: s for d, s in hits.items() if s}
-        print(f"\n[누가 쓰나] {t}")
+        print()
+        print(DL.t("staleness.who_uses_head", target=t))
         if not hits:
-            print("  선언한 문서가 없다 — 🔴 «관련 문서가 없다» 는 뜻이 아니다."
-                  " source: 는 사람이 단다. 변경 계약·grep 으로 이어 간다")
+            print(DL.t("staleness.who_uses_none"))
             continue
         for d, s in hits.items():
             print(f"  {d}\n      ← {' · '.join(s)}")
         total += len(hits)
-    print(f"\n  선언 기준 {total}건 · 추적 대상 문서 {len(docs)}개")
+    print()
+    print(DL.t("staleness.who_uses_total", total=total, docs=len(docs)))
     return 0
 
 
@@ -433,7 +435,7 @@ def prune_orphans(root: Path, baseline: dict, scan_dirs: list[str]) -> tuple[int
 
 
 def _pruned_note(docs_gone: int, sources_gone: int) -> str:
-    return f" · 걷음: 문서 키 {docs_gone} · 쌍 {sources_gone}" if docs_gone or sources_gone else ""
+    return DL.t("staleness.pruned_note", docs=docs_gone, pairs=sources_gone) if docs_gone or sources_gone else ""
 
 
 def _stale_count(root: Path, docs: dict[str, list[str]], baseline: dict) -> int:
@@ -475,17 +477,17 @@ def migrate_baseline(root: Path, scan_dirs: list[str], baseline_path: Path) -> i
                 stuck += 1
     pruned = prune_orphans(root, new, scan_dirs)
     after = _stale_count(root, docs, new)
-    print(f"[옮기기] 옮김 {moved} · 그대로 {same} · 못 옮김(STALE) {stuck}{_pruned_note(*pruned)}"
-          f" · STALE {before} → {after}")
+    print(DL.t("staleness.migrate_result", moved=moved, same=same, stuck=stuck,
+               pruned=_pruned_note(*pruned), before=before, after=after))
     if before != after:
-        print("  🔴 앞뒤 STALE 수가 다르다 — 기준선을 쓰지 않았다")
+        print(DL.t("staleness.migrate_mismatch"))
         return 1
     if new == old:
-        print("  옮길 것도 걷을 것도 없다 — 기준선을 안 고쳤다")
+        print(DL.t("staleness.migrate_nothing"))
         return 0
     baseline_path.write_bytes(json.dumps(new, ensure_ascii=False, indent=2).encode("utf-8"))
     where = baseline_path.relative_to(root).as_posix() if baseline_path.is_relative_to(root) else baseline_path
-    print(f"  → {where} — 기준선만 따로 커밋한다")
+    print(DL.t("staleness.migrate_written", path=where))
     return 0
 
 
@@ -533,8 +535,8 @@ def resolve_in_root(root: Path, given: str) -> tuple[str | None, str]:
             try:
                 return cand.relative_to(base).as_posix(), ""
             except ValueError:
-                return None, f"루트 밖의 파일이다: {cand}"
-    return None, f"파일을 찾지 못했다 — 루트 기준({root / p})에도 현재 폴더 기준에도 없다: {given}"
+                return None, DL.t("staleness.outside_root", path=cand)
+    return None, DL.t("staleness.file_not_found", root_path=root / p, given=given)
 
 
 def norm_source(given: str, known: set[str]) -> str:
@@ -565,11 +567,11 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
     if only:
         rel, why = resolve_in_root(root, only)
         if rel is None:
-            print(f"[신선도] --file {why}")
+            print(DL.t("staleness.file_why", why=why))
             return 2
         if rel not in docs:
-            print(f"[신선도] --file 대상이 «근거를 선언한 문서» 가 아니다: {rel}")
-            print("  frontmatter 의 `source:` 가 있는 문서만 이 기준선에 오른다")
+            print(DL.t("staleness.file_not_tracked", path=rel))
+            print(DL.t("staleness.file_not_tracked_hint"))
             return 2
         docs = {rel: docs[rel]}
 
@@ -580,8 +582,8 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
             only_sources = [norm_source(x, known) for x in only_sources]
             unknown = [x for x in only_sources if x not in known]
             if unknown:
-                print(f"[신선도] --source 가 그 문서의 근거가 아니다: {', '.join(unknown)}")
-                print(f"  {rel} 이 선언한 근거: {', '.join(sorted(known))}")
+                print(DL.t("staleness.source_not_declared", sources=", ".join(unknown)))
+                print(DL.t("staleness.source_declared", doc=rel, sources=", ".join(sorted(known))))
                 return 2
 
     baseline = load_baseline(baseline_path)
@@ -614,10 +616,13 @@ def run(root: Path, scan_dirs: list[str], baseline_path: Path, update: bool,
         baseline_path.write_bytes(snap.encode("utf-8"))
         n_docs = len(snapshot)
         n_src = sum(len(v) for v in snapshot.values())
-        head = "부분 갱신" if only else "기준선 기록"
-        tail = f" (바꾼 것: {len(docs)})" if only else ""
-        print(f"[갱신] {head}: 문서 {n_docs}개 · 근거 {n_src}개{tail}{_pruned_note(*pruned)}"
-              f" → {baseline_path.relative_to(root).as_posix()}")
+        where = baseline_path.relative_to(root).as_posix()
+        if only:
+            print(DL.t("staleness.update_partial", docs=n_docs, sources=n_src, changed=len(docs),
+                       pruned=_pruned_note(*pruned), path=where))
+        else:
+            print(DL.t("staleness.update_full", docs=n_docs, sources=n_src,
+                       pruned=_pruned_note(*pruned), path=where))
         if only:
             _report_stamped(root, baseline, stamped, bool(only_sources))
         return 0
@@ -692,17 +697,17 @@ def stamp_all_users(root: Path, scan_dirs: list[str], baseline_path: Path,
             unmatched.append(want)
     if unmatched:
         # 🔴 조용히 넘기지 않는다 — 빈 채로 지나가면 「찍었다」고 읽힌다(Q-219 와 같은 까닭).
-        print(f"[신선도] 그 근거를 `source:` 로 둔 문서가 없다: {', '.join(unmatched)}")
-        print("  --who-uses 로 선언을 확인한다 — 폴더 근거면 선언된 그 폴더 경로를 준다")
+        print(DL.t("staleness.all_users_unmatched", sources=", ".join(unmatched)))
+        print(DL.t("staleness.all_users_unmatched_hint"))
         return 2
     if not update:
-        print(f"[모아 찍기 · 미리보기] 쌍 {len(pairs)}개 — 근거 diff 를 읽은 뒤 --update 를 붙여 찍는다")
+        print(DL.t("staleness.all_users_preview", count=len(pairs)))
         for doc, key in pairs:
             others = [s for s in docs[doc] if s != key and _stale_pair(root, baseline, doc, s)]
-            tail = f"   · 다른 근거도 바뀜(찍지 않는다): {', '.join(others)}" if others else ""
-            print(f"  {doc} ← {key}{tail}")
+            print(DL.t("staleness.preview_row_others", doc=doc, key=key, others=", ".join(others))
+                  if others else f"  {doc} ← {key}")
         for doc, gen in sorted({(d, generators[d]) for d, _ in regen}):
-            print(f"  (생성물 — 찍지 않는다 · 먼저 다시 짓는다: {gen}) {doc}")
+            print(DL.t("staleness.preview_generated", generator=gen, doc=doc))
         return 0
     snapshot: dict[str, dict[str, str | None]] = dict(load_baseline(baseline_path))
     for doc, key in pairs:
@@ -713,11 +718,11 @@ def stamp_all_users(root: Path, scan_dirs: list[str], baseline_path: Path,
     baseline_path.parent.mkdir(parents=True, exist_ok=True)
     # 🔴 write_bytes 다 — `run` 과 같은 까닭(CRLF 로 쓰면 거짓 STALE).
     baseline_path.write_bytes(json.dumps(snapshot, ensure_ascii=False, indent=2).encode("utf-8"))
-    print(f"[갱신] 모아 찍기: 쌍 {len(pairs)}개{_pruned_note(*pruned)}"
-          f" → {baseline_path.relative_to(root).as_posix()}")
+    print(DL.t("staleness.all_users_stamped", count=len(pairs), pruned=_pruned_note(*pruned),
+               path=baseline_path.relative_to(root).as_posix()))
     _report_stamped(root, baseline, pairs, True)
     for doc, gen in sorted({(d, generators[d]) for d, _ in regen}):
-        print(f"  (생성물 — 찍지 않았다 · 먼저 다시 짓는다: {gen}) {doc}")
+        print(DL.t("staleness.stamped_generated", generator=gen, doc=doc))
     return 0
 
 
@@ -743,48 +748,48 @@ def _report_stamped(root: Path, baseline: dict, stamped: list[tuple[str, str]],
         mark = "*" if (doc, src) in changed else " "
         print(f"   {mark} {doc}  ←  {src}")
     if not narrowed and len(changed) > 1:
-        print(f"  🔴 «바뀐» 근거 {len(changed)}개를 함께 찍었다 — 읽은 것이 그중 하나면"
-              " «거짓 신선» 이다")
-        print("     그 하나만 찍으려면: --source <근거 경로> (여러 번 줄 수 있다)")
+        print(DL.t("staleness.stamped_many", count=len(changed)))
+        print(DL.t("staleness.stamped_many_hint"))
 
 
 def _print_report(f: dict) -> None:
     if not any(f.values()):
-        print("[신선도] source: 프런트매터를 가진 문서가 없음(추적 대상 0).")
+        print(DL.t("staleness.no_docs"))
         return
-    print(f"[신선도] OK {len(f['ok'])} · STALE {len(f['stale'])} · MISSING {len(f['missing'])} · UNTRACKED {len(f['untracked'])}")
+    print(DL.t("staleness.summary", ok=len(f["ok"]), stale=len(f["stale"]),
+               missing=len(f["missing"]), untracked=len(f["untracked"])))
     mine = set(f.get("stale_changed") or [])
     implied = {tuple(x) for x in f.get("implied") or []}
 
     def why(doc: str, s: str) -> str:
-        return f" (짝 폴더 — {s[:-1]}.md 이 선언)" if (doc, s) in implied else ""
+        return DL.t("staleness.implied_note", doc=s[:-1]) if (doc, s) in implied else ""
 
     if mine:
         # 🔴 «내 것» 을 먼저 말한다 — 남의 것과 섞이면 제 것이 안 보였다(2026-09-26).
-        print(f"  ◆ 그중 이번 변경이 근거를 바꾼 것 {len(mine)} — «내 것» 이다: 이 변경에서 판정하고 찍는다"
-              "(«몫 아님» 도 판정이다)")
+        print(DL.t("staleness.mine", count=len(mine)))
     regen = {d: g for d, g in f.get("regenerate") or []}
     if regen:
         # 🔴 생성물을 따로 말한다 — «재검토 후 찍어라» 를 따르면 다시 짓지 않고 찍는 거짓 신선이 된다(Q-343).
-        print(f"  ◇ 그중 생성물 {len(regen)} — 읽고 판정할 문서가 아니라 «다시 지을» 문서다."
-              " 생성기를 돌려 다시 지은 뒤 기준선을 찍는다")
+        print(DL.t("staleness.regen", count=len(regen)))
         for gen in sorted(set(regen.values())):
-            print(f"     다시 짓기: {gen}  → {' · '.join(d for d, g in sorted(regen.items()) if g == gen)}")
+            made = " · ".join(d for d, g in sorted(regen.items()) if g == gen)
+            print(DL.t("staleness.regen_row", generator=gen, docs=made))
     for doc, s in f["stale"]:
-        tag = "◆ 이번 변경" if (doc, s) in mine else "근거 변경됨"
-        hint = (f"생성물: 먼저 다시 짓는다({regen[doc]}) · 다시 지은 뒤 --file {doc} --update"
-                if doc in regen else f"재검토 후 --file {doc} --source {s} --update")
-        print(f"  ⚠ STALE     {doc}\n              ← {tag}: {s}{why(doc, s)} ({hint})")
+        tag = DL.t("staleness.tag_mine") if (doc, s) in mine else DL.t("staleness.tag_changed")
+        hint = (DL.t("staleness.hint_regen", generator=regen[doc], doc=doc)
+                if doc in regen else DL.t("staleness.hint_review", doc=doc, source=s))
+        print(DL.t("staleness.stale_row", doc=doc, tag=tag, source=s, why=why(doc, s), hint=hint))
     for doc, s in f["missing"]:
-        print(f"  ✗ MISSING   {doc}\n              ← 근거 없음: {s} (경로 오타 또는 삭제)")
+        print(DL.t("staleness.missing_row", doc=doc, source=s))
     for doc, s in f["untracked"]:
-        print(f"  · UNTRACKED {doc} ← {s}{why(doc, s)} (기준선에 없음: --update 로 등록)")
+        print(DL.t("staleness.untracked_row", doc=doc, source=s, why=why(doc, s)))
     if f["stale"]:
         # STALE 이 있을 때만 낸다 — 평소에 내면 곧 무시된다([체계 §5.6.3]<!--r384691331686-->).
         # 개별 줄마다가 아니라 블록 한 번인 이유도 같다.
-        print("\n  🔴 볼 것이 둘이다 — «본문» 과 «source:».")
-        print("     같은 문서가 되풀이 뜨면 근거가 잘못 걸렸을 수 있다.")
-        print("     근거를 잘못 걸면 검사기는 침묵하지 않고 «성실하게 틀린 답» 을 계속 낸다.")
+        print()
+        print(DL.t("staleness.look_two"))
+        print(DL.t("staleness.look_repeat"))
+        print(DL.t("staleness.look_wrong"))
 
 
 def main() -> int:
@@ -813,9 +818,10 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
+    DL.bind(root)
     # 🔴 섞지 않는다 — 옮기기는 찍기가 아니다. 찍기와 한 번에 돌리면 무엇을 찍었나를 못 읽는다.
     if args.migrate_baseline and (args.update or args.file or args.source):
-        print("[신선도] --migrate-baseline 은 --update · --file · --source 와 함께 쓸 수 없다")
+        print(DL.t("staleness.migrate_mixed"))
         return 2
     # 🔴 `--source` 는 모아 찍기(`--all-users`) 밖의 어느 모드든 `--file` 과 함께다 (2026-11-12 `W4` · [DD-RM-06]<!--r317732756789-->) —
     #    종전에는 이 거절이 `--who-uses` · `--all-roots` 갈래 «뒤» 에 있어 그 값을 버렸고,
@@ -823,25 +829,23 @@ def main() -> int:
     # 🔴 모아 찍기는 `--source` 와만 — `--file` · `--all-roots` · 옮기기와 섞지 않는다 (Q-365 · [DD-RM-06]<!--r317732756789-->).
     if args.all_users:
         if not args.source or args.file or args.all_roots or args.who_uses:
-            print("[신선도] --all-users 는 --source 와만 쓴다 — --file · --all-roots · --who-uses 와 섞지 않는다")
+            print(DL.t("staleness.all_users_mixed"))
             return 2
         baseline_path = Path(args.baseline) if args.baseline else (root / DEFAULT_BASELINE)
         return stamp_all_users(root, args.scan, baseline_path, args.source, args.update)
     if args.source and not args.file:
-        print("[신선도] --source 는 --file 과 함께 쓴다 — 어느 문서의 근거인지 정해지지 않는다 "
-              "(근거를 둔 문서 전부를 모아 찍으려면 --all-users)")
+        print(DL.t("staleness.source_needs_file"))
         return 2
     if args.who_uses:
         return who_uses(root, args.scan, args.who_uses)
     if args.all_roots:
         # 🔴 `--baseline` 과 섞지 않는다 — 루트마다 갖는 것이 이 모드의 뜻이다.
         if args.baseline:
-            print("[신선도] --all-roots 는 --baseline 과 함께 쓸 수 없다 "
-                  "— 기준선은 루트마다 선다")
+            print(DL.t("staleness.all_roots_baseline"))
             return 2
         if args.file:
             # 🔴 섞지 않는다 — 부분 갱신은 «어느 기준선» 인지가 정해져야 한다.
-            print("[신선도] --all-roots 는 --file 과 함께 쓸 수 없다 — 기준선이 루트마다 갈린다")
+            print(DL.t("staleness.all_roots_file"))
             return 2
         return run_all_roots(root, args.scan, args.update, args.json, args.migrate_baseline)
     baseline_path = Path(args.baseline) if args.baseline else (root / DEFAULT_BASELINE)

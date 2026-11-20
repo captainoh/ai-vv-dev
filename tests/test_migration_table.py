@@ -7,6 +7,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import gen_migration_table as G  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
+BLANK = MA.message_head("gen_migration.blank_rows")
+GAP = MA.message_head("gen_migration.gaps")
 
 import tempfile
 
@@ -50,7 +54,7 @@ class MigrationTable(unittest.TestCase):
     def test_blank_cell_is_reported(self):
         r = _repo(["v8.1", "v8.2"])
         _write(r, start="v8.1")
-        self.assertTrue(any("빈 줄" in x for x in G.check(r)))
+        self.assertTrue(any(BLANK in x for x in G.check(r)))
 
     def test_none_mark_is_silent(self):
         """「이행 없음」은 판단이라 조용하다 — 빈 칸과 다르다."""
@@ -59,13 +63,13 @@ class MigrationTable(unittest.TestCase):
         p = r / G.TABLE_REL
         p.write_bytes(p.read_text(encoding="utf-8")
                       .replace("| v8.1 |  |", f"| v8.1 | {G.NONE_MARK} |").encode("utf-8"))
-        self.assertEqual([x for x in G.check(r) if "빈 줄" in x], [])
+        self.assertEqual([x for x in G.check(r) if BLANK in x], [])
 
     def test_ratchet_silences_versions_before_start(self):
         """시작 행보다 앞선 버전은 소급 대상이라 조르지 않는다."""
         r = _repo(["v8.1", "v8.2", "v8.3"])
         _write(r, start="v8.3")
-        blank = [x for x in G.check(r) if "빈 줄" in x]
+        blank = [x for x in G.check(r) if BLANK in x]
         self.assertEqual(len(blank), 1)
         self.assertIn("v8.3", blank[0])
         self.assertNotIn("v8.1", blank[0])
@@ -74,15 +78,15 @@ class MigrationTable(unittest.TestCase):
         """끊기면 구간 계산이 성립하지 않는다."""
         r = _repo(["v8.1", "v8.4"])
         _write(r, start="v8.4")
-        self.assertTrue(any("끊겼다" in x for x in G.check(r)))
+        self.assertTrue(any(GAP in x for x in G.check(r)))
 
     def test_gap_and_blank_are_measured_in_one_run(self):
         """두 실행으로 가르면 한쪽만 돌게 된다."""
         r = _repo(["v8.1", "v8.4"])
         _write(r, start="v8.1")
         got = G.check(r)
-        self.assertTrue(any("빈 줄" in x for x in got))
-        self.assertTrue(any("끊겼다" in x for x in got))
+        self.assertTrue(any(BLANK in x for x in got))
+        self.assertTrue(any(GAP in x for x in got))
 
     def test_span_excludes_the_given_version(self):
         """m «다음» 부터다 — m 은 이미 밟았다."""

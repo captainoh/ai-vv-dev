@@ -17,6 +17,7 @@ from tempfile import TemporaryDirectory
 
 import helpers  # noqa: F401 — scripts/ 를 sys.path 에 넣는다
 import gen_works_index as G
+import message_assert as MA  # noqa: E402
 
 HEAD = "# 색인\n\n| 항목 | 내용 |\n|---|---|\n| **성격** | 생성물 |\n\n"
 REPORT = """---
@@ -140,7 +141,7 @@ class 결손(Base):
                 "---\ntype: walkthrough\n---\n\n제목 줄이 없다.\n".encode("utf-8"))
             rc, out, err = self.run_gen(root)
             self.assertNotIn("| `b` |", self.index_of(root))
-            self.assertIn("H1 없음", err)
+            self.assertIn(MA.rendered("gen_works.no_h1", file="b"), err)
 
 
 class 형태(Base):
@@ -178,7 +179,7 @@ class 멱등(Base):
             first = idx.read_bytes()
             rc, out, _ = self.run_gen(root)
             self.assertEqual(first, idx.read_bytes())
-            self.assertIn("이미 최신", out)
+            self.assertTrue(MA.has_parts(out, "gen_works.up_to_date"), out)
 
     def test_check_는_어긋나면_1_이다(self):
         with self.repo([("a", "보고 — 가", "2026-01-01", None)]) as root:

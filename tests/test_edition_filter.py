@@ -23,6 +23,13 @@ from unittest import mock
 
 import helpers  # noqa: F401 — `scripts/` · `hooks/` 를 sys.path 에 넣는다
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402 — 출력은 «이름» 으로 단언한다
+
+#: 요약의 «판 거름» 낱말 — 사전의 문장에서 뽑는다(그 언어의 표지).
+HELD_MARK = MA.message_parts("check_all.step_held")[0].split(" — ")[0]
+PASS = MA.rendered("check_all.pass")
+
 import check_all as A
 import check_docs as C
 import doc_check_notice as D
@@ -67,7 +74,8 @@ def _summary(root: Path, *flags: str, only=STEP, crash: bool = False) -> tuple[i
 
 
 def _row(out: str, label: str = STEP) -> str:
-    return next(line for line in out.splitlines() if line.strip().startswith(label))
+    shown = MA.rendered(A.STEP_NAMES[label])
+    return next(line for line in out.splitlines() if line.strip().startswith(shown))
 
 
 class TestStepHeld(unittest.TestCase):
@@ -87,24 +95,24 @@ class TestStepHeld(unittest.TestCase):
         rc, out = _summary(self.root)
         self.assertEqual(rc, 0)
         row = _row(out)
-        self.assertNotIn("통과", row)
-        self.assertIn("판 거름 — 지적 있음 (exit 1) · 이 저장소 v8.278 · 이 대조 v8.279 부터", row)
-        self.assertIn("⚠ 판 거름 1건 — 통과가 아니다", out)
+        self.assertNotIn(PASS, row)
+        self.assertIn(MA.rendered("check_all.step_held", rc=1, low="v8.278", since="v8.279"), row)
+        self.assertIn(MA.rendered("check_all.held_head", count=1), out)
         self.assertIn("--next", out)
 
     def test_after_walking_that_edition_it_fails(self):
         _config(self.root, "v8.279")
         rc, out = _summary(self.root)
         self.assertEqual(rc, 1)
-        self.assertIn("지적 있음 (exit 1)", _row(out))
-        self.assertNotIn("판 거름", out)
+        self.assertIn(MA.rendered("check_all.findings", rc=1), _row(out))
+        self.assertNotIn(HELD_MARK, out)
 
     def test_the_spec_repo_always_fails(self):
         _config(self.root, "v8.278")
         (self.root / "documents" / "documentation_system").mkdir()
         rc, out = _summary(self.root)
         self.assertEqual(rc, 1)
-        self.assertNotIn("판 거름", _row(out))
+        self.assertNotIn(HELD_MARK, _row(out))
 
     def test_unknown_edition_is_not_folded_into_low(self):
         for edition in (None, "8.278", "v8"):
@@ -112,14 +120,14 @@ class TestStepHeld(unittest.TestCase):
                 _config(self.root, edition)
                 rc, out = _summary(self.root)
                 self.assertEqual(rc, 1)
-                self.assertNotIn("판 거름", _row(out))
+                self.assertNotIn(HELD_MARK, _row(out))
 
     def test_a_crashed_checker_fails_at_a_low_edition(self):
         """🔴 판 `v8.279` 의 로더 결함 — 종료 코드만 보면 그것도 판 탓이 된다."""
         _config(self.root, "v8.278")
         rc, out = _summary(self.root, crash=True)
         self.assertEqual(rc, 1)
-        self.assertIn("지적 있음 (exit 1)", _row(out))
+        self.assertIn(MA.rendered("check_all.findings", rc=1), _row(out))
 
     def test_nothing_found_stays_a_plain_pass(self):
         """갖춘 저장소에서는 그 줄이 늘지 않는다."""
@@ -127,14 +135,14 @@ class TestStepHeld(unittest.TestCase):
         (self.root / "documents" / "SDD" / "000_SDD_x.md").unlink()
         rc, out = _summary(self.root)
         self.assertEqual(rc, 0)
-        self.assertIn("통과", _row(out))
-        self.assertNotIn("판 거름", out)
+        self.assertIn(PASS, _row(out))
+        self.assertNotIn(HELD_MARK, out)
 
     def test_quiet_keeps_the_end_block(self):
         _config(self.root, "v8.278")
         rc, out = _summary(self.root, "--quiet")
         self.assertEqual(rc, 0)
-        self.assertIn("⚠ 판 거름 1건 — 통과가 아니다", out)
+        self.assertIn(MA.rendered("check_all.held_head", count=1), out)
 
     def test_serial_gives_the_same_marks(self):
         _config(self.root, "v8.278")
@@ -144,7 +152,7 @@ class TestStepHeld(unittest.TestCase):
         """세지 않은 지적의 본문이 줄지 않고 나온다."""
         _config(self.root, "v8.278")
         out = _summary(self.root)[1]
-        self.assertIn(f"======== {STEP} ========", out)
+        self.assertIn(f"======== {MA.rendered(A.STEP_NAMES[STEP])} ========", out)
         self.assertIn("--check 없이 다시 실행할 것", out)
 
 
@@ -167,9 +175,9 @@ class TestManyRoots(unittest.TestCase):
         _config(self.mod, "v8.278")
         rc, out = _summary(self.root)
         self.assertEqual(rc, 0)
-        self.assertNotIn("통과", _row(out))
-        self.assertIn("이 저장소 v8.278", _row(out))
-        self.assertIn("낮은 루트: backend (v8.278) — 그 루트를 밟은 뒤 여기서 다시 돌린다", out)
+        self.assertNotIn(PASS, _row(out))
+        self.assertIn(MA.rendered("check_all.step_held", rc=1, low="v8.278", since="v8.279"), _row(out))
+        self.assertIn(MA.rendered("check_all.low_roots", roots="backend (v8.278)"), out)
 
     def test_modules_first_then_top_fails_for_real(self):
         """module 부터 밟았다 — 위 루트까지 올리면 위 루트의 지적이 실패로 남는다."""
@@ -177,15 +185,15 @@ class TestManyRoots(unittest.TestCase):
         _config(self.mod, "v8.279")
         rc, out = _summary(self.root)
         self.assertEqual(rc, 1)
-        self.assertIn("지적 있음 (exit 1)", _row(out))
-        self.assertNotIn("낮은 루트", out)
+        self.assertIn(MA.rendered("check_all.findings", rc=1), _row(out))
+        self.assertNotIn(MA.message_head("check_all.low_roots"), out)
 
     def test_module_unknown_is_not_held(self):
         _config(self.root, "v8.278")
         _config(self.mod, None)
         rc, out = _summary(self.root)
         self.assertEqual(rc, 1)
-        self.assertNotIn("판 거름", _row(out))
+        self.assertNotIn(HELD_MARK, _row(out))
 
     def test_module_run_sees_itself_only(self):
         """module 회차는 위 루트를 안 본다 — `find_doc_roots` 의 뜻 그대로다."""
@@ -358,20 +366,20 @@ class TestCodeMarkInSummary(unittest.TestCase):
         code, out = self._main(self.LINE)
         self.assertEqual(code, 0)
         row = _row(out, "3) 서식·규격")
-        self.assertIn("판 거름 — 거른 지적 3건 · 이 저장소 v8.278 · 가장 이른 판 v8.279 부터 · 나머지는 지적 없음", row)
-        self.assertNotIn("통과", row)
-        self.assertIn("⚠ 판 거름 1건 — 통과가 아니다", out)
+        self.assertIn(MA.rendered("check_all.code_held", count=3, have="v8.278", early="v8.279"), row)
+        self.assertNotIn(PASS, row)
+        self.assertIn(MA.rendered("check_all.held_head", count=1), out)
 
     def test_quiet_keeps_it(self):
         out = self._main(self.LINE, 0, "--quiet")[1]
-        self.assertNotIn("통과", _row(out, "3) 서식·규격"))
-        self.assertIn("⚠ 판 거름", out)
+        self.assertNotIn(PASS, _row(out, "3) 서식·규격"))
+        self.assertTrue(MA.has_parts(out, "check_all.held_head"), out)
 
     def test_a_real_failure_stays_a_failure(self):
         code, out = self._main(self.LINE, 1)
         self.assertEqual(code, 1)
-        self.assertIn("지적 있음 (exit 1) · 판 거름 3건 따로", _row(out, "3) 서식·규격"))
-        self.assertIn("⚠ 판 거름", out)
+        self.assertIn(MA.rendered("check_all.findings_held", rc=1, count=3), _row(out, "3) 서식·규격"))
+        self.assertTrue(MA.has_parts(out, "check_all.held_head"), out)
 
     def test_roots_add_up(self):
         two = self.LINE + "  [판 거름] 거른 지적 2건 · 이 저장소 v8.277 · 가장 이른 판 v8.280 부터\n"
@@ -451,8 +459,8 @@ class TestEditionStepGuidance(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             self.assertEqual(E.done(d, self._top()), 0)
         out = buf.getvalue()
-        self.assertIn("다음은 check_all.py", out)
-        self.assertIn("«판 거름» 이 뜨면 통과가 아니다", out)
+        self.assertIn(MA.rendered("edition.after_done", root=d), out)
+        self.assertIn(MA.rendered("edition.held_is_not_pass"), out)
         self.assertNotIn("지금이 커밋할 때다", out)
 
     def test_next_names_check_all(self):
@@ -460,7 +468,7 @@ class TestEditionStepGuidance(unittest.TestCase):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             E.nxt(d)
-        self.assertIn("→ 그 다음 check_all.py", buf.getvalue())
+        self.assertTrue(MA.has_parts(buf.getvalue(), "edition.when_done"))
 
     def test_other_roots_hint_orders_the_walk(self):
         d = self._target({"doc_system_version": self._top()})
@@ -468,7 +476,7 @@ class TestEditionStepGuidance(unittest.TestCase):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 E.warn_other_roots(d)
-        self.assertIn("module 을 먼저, 위 루트를 마지막에", buf.getvalue())
+        self.assertIn(MA.rendered("edition.others_behind", count=1), buf.getvalue())
 
 
 class TestHooksHold(unittest.TestCase):

@@ -45,10 +45,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import display_language as DL  # noqa: E402 — 화면 문장은 사전에서 꺼낸다
+
 try:
     import yaml
 except ImportError:  # pragma: no cover
-    print("PyYAML 이 필요합니다: pip install pyyaml", file=sys.stderr)
+    print(DL.t("contract.need_yaml"), file=sys.stderr)
     raise SystemExit(2)
 
 ENGINE_VERSION = "0.4.0"          # 0.4.0 — then.from_trigger · then.has (트리거마다 대상 · «가리키나»)
@@ -124,49 +127,45 @@ def _shape_notes(rules: list, root: Path, own: bool) -> list[str]:
     seen: set[str] = set()
     for n, rule in enumerate(rules, 1):
         if not isinstance(rule, dict):
-            out.append(f"[{n}번째 규칙] 규칙이 매핑이 아니다 — 엔진이 읽지 못한다")
+            out.append(DL.t("contract.shape_not_mapping", rule=DL.t("contract.rule_nth", n=n)))
             continue
         rid = rule.get("id")
-        label = rid or f"{n}번째 규칙"
+        label = rid or DL.t("contract.rule_nth", n=n)
         if not rid:
-            out.append(f"[{label}] id 가 없다 — 엔진이 이 규칙을 건너뛴다")
+            out.append(DL.t("contract.shape_no_id", rule=label))
         elif rid in seen:
-            out.append(f"[{rid}] id 가 겹친다 — 한 파일 안에서 뒤의 것이 앞을 덮는다")
+            out.append(DL.t("contract.shape_dup_id", rule=rid))
         else:
             seen.add(rid)
         if not (rule.get("when") or {}).get("files"):
-            out.append(f"[{label}] when.files 가 없다 — 규칙이 한 번도 돌지 않는다")
+            out.append(DL.t("contract.shape_no_files", rule=label))
         for k, t in enumerate(rule.get("then") or [], 1):
             if not isinstance(t, dict):
                 continue
             ft = t.get("from_trigger")
             if not t.get("path") and not ft:
-                out.append(f"[{label}] then {k}번째에 path 가 없다 — 무엇을 볼지 모른다")
+                out.append(DL.t("contract.shape_no_path", rule=label, k=k))
             # 0.4.0 — 끌어낸 대상의 모양. 틀리면 «항상 todo» 이거나 «엉뚱한 파일» 을 본다.
             if ft and t.get("path"):
-                out.append(f"[{label}] then {k}번째에 path 와 from_trigger 를 함께 적었다 — "
-                           f"어느 쪽을 볼지 모른다")
+                out.append(DL.t("contract.shape_path_and_trigger", rule=label, k=k))
             fts = _templates(ft)
             for key, vals in (("from_trigger", fts), ("has", [str(t["has"])] if t.get("has") else [])):
                 bad = [s for v in vals for s in _SLOT.findall(v) if s not in TRIGGER_SLOTS]
                 if bad:
-                    out.append(f"[{label}] then {k}번째 {key} 에 모르는 자리표시 {', '.join(bad)} — "
-                               f"쓸 수 있는 것은 {' · '.join(TRIGGER_SLOTS)} 뿐이다")
+                    out.append(DL.t("contract.shape_unknown_slot", rule=label, k=k, key=key,
+                                    bad=", ".join(bad), allowed=" · ".join(TRIGGER_SLOTS)))
             if any(c in v for v in fts for c in "*?["):
-                out.append(f"[{label}] then {k}번째 from_trigger 에 글로브가 있다 — "
-                           f"대상이 하나로 정해지지 않는다")
+                out.append(DL.t("contract.shape_trigger_glob", rule=label, k=k))
             # 목록은 `has` 와 함께만 — «고쳤나» 를 어느 대상에 물을지 정해지지 않는다(설계 DD-RM-05 · 2026-11-20)
             if isinstance(ft, list) and not t.get("has"):
-                out.append(f"[{label}] then {k}번째 from_trigger 가 목록인데 has 가 없다 — "
-                           f"«고쳤나» 를 어느 대상에 물을지 정해지지 않는다")
+                out.append(DL.t("contract.shape_list_no_has", rule=label, k=k))
             if t.get("has") and not ft:
-                out.append(f"[{label}] then {k}번째에 has 가 from_trigger 없이 있다 — "
-                           f"채울 트리거가 없어 판정하지 못한다")
+                out.append(DL.t("contract.shape_has_alone", rule=label, k=k))
             if not t.get("what"):
-                out.append(f"[{label}] then {k}번째에 what 이 없다 — 짚어도 무엇을 할지 모른다")
+                out.append(DL.t("contract.shape_no_what", rule=label, k=k))
             g = t.get("guard")
             if own and g and not (root / str(g).split("::")[0]).exists():
-                out.append(f"[{label}] then {k}번째의 guard 가 «없는 경로» 다: {g}")
+                out.append(DL.t("contract.shape_guard_missing", rule=label, k=k, guard=g))
     return out
 
 
@@ -184,9 +183,9 @@ def contract_health(root: Path, own: Path | None, common: Path | None) -> list[s
                     continue
                 if "*" in g:
                     if not glob.glob(str(root / g), recursive=True):
-                        out.append(f"[{rule.get('id')}] {where} 가 아무것도 안 문다: {g}")
+                        out.append(DL.t("contract.health_glob_dead", rule=rule.get("id"), where=where, path=g))
                 elif not (root / g).exists():
-                    out.append(f"[{rule.get('id')}] {where} 가 «없는 경로» 다: {g}")
+                    out.append(DL.t("contract.health_path_missing", rule=rule.get("id"), where=where, path=g))
     if common is not None and common.is_file():
         rules = (yaml.safe_load(common.read_text(encoding="utf-8")) or {}).get("rules") or []
         out += _shape_notes(rules, root, own=False)
@@ -195,8 +194,7 @@ def contract_health(root: Path, own: Path | None, common: Path | None) -> list[s
                 continue
             for where, g in _rule_paths(rule):
                 if PINNED_NAME.search(g):
-                    out.append(f"[{rule.get('id')}] 공통 계약에 «박힌 이름» 이 있다 — "
-                               f"{where}: {g}")
+                    out.append(DL.t("contract.health_pinned", rule=rule.get("id"), where=where, path=g))
     return out
 
 
@@ -449,13 +447,16 @@ def evaluate(root: Path, contract: dict, files: list[str], base: str | None,
 def report(results: list[dict], files: list[str], show_done: bool,
            sources: list[str] | None = None) -> int:
     if not files:
-        print("[변경계약] 바뀐 파일이 없습니다.")
+        print(DL.t("contract.no_changes"))
         return 0
     # 🔴 출처를 함께 낸다 — 공통 규칙이 적용됐는지 «보이지 않으면» 안 걸린 것과 구분되지 않는다.
-    src = f" · 규칙 {' + '.join(sources)}" if sources else ""
-    print(f"[변경계약] 바뀐 파일 {len(files)}개 · 걸린 규칙 {len(results)}개{src}\n")
+    if sources:
+        print(DL.t("contract.head_sources", files=len(files), rules=len(results), sources=" + ".join(sources)))
+    else:
+        print(DL.t("contract.head", files=len(files), rules=len(results)))
+    print()
     if not results:
-        print("  해당하는 규칙이 없습니다.")
+        print(DL.t("contract.no_rules"))
         return 0
 
     pending = 0
@@ -464,39 +465,42 @@ def report(results: list[dict], files: list[str], show_done: bool,
         done = [i for i in r["items"] if i["done"]]
         mark = "✔" if not todo else "⚠"
         print(f"  {mark} [{r['id']}] {r['title']}")
-        print(f"      ← {', '.join(r['triggered_by'][:3])}"
-              + (f" 외 {len(r['triggered_by']) - 3}개" if len(r["triggered_by"]) > 3 else ""))
+        first = ", ".join(r["triggered_by"][:3])
+        more = len(r["triggered_by"]) - 3
+        print(DL.t("contract.triggered_more", files=first, more=more) if more > 0
+              else f"      ← {first}")
         for i in todo:
             pending += 1
-            tag = "  (사람 판단)" if i["state"] == "manual" else ""
+            trig = ""
             if i.get("trigger"):                   # 0.4.0 — 어느 트리거의 짝인지 함께 낸다
-                tag += f"  ← {i['trigger'].rpartition('/')[2]}"
-            print(f"      ⬜ {i['path']}{tag}")
+                trig = f"  ← {i['trigger'].rpartition('/')[2]}"
+            print(DL.t("contract.item_manual", path=i["path"], trigger=trig) if i["state"] == "manual"
+                  else f"      ⬜ {i['path']}{trig}")
             if i.get("needle"):
-                print(f"           🔴 «{i['needle']}» 를 가리키지 않는다 — 파일을 고쳤어도 이 항목은 안 접힌다")
+                print(DL.t("contract.needle", needle=i["needle"]))
             for line in (i.get("what") or "").strip().splitlines():
                 print(f"           {line}")
             if i.get("guard"):
-                print(f"           ↳ 가드: {i['guard']}")
+                print(DL.t("contract.guard", guard=i["guard"]))
         if show_done:
             for i in done:
-                why = {"done": "이번 변경에 포함됨",
-                       "done_has": f"지금 내용이 «{i.get('needle')}» 를 가리킨다"}.get(
-                           i["state"], "git 밖 — 수정 시각으로 추정")
+                why = {"done": DL.t("contract.done_in_change"),
+                       "done_has": DL.t("contract.done_has", needle=i.get("needle"))}.get(
+                           i["state"], DL.t("contract.done_guess"))
                 print(f"      ✅ {i['path']}  ({why})")
         elif done:
             guessed = sum(1 for i in done if i["state"] == "done_guess")
-            extra = f" (그중 {guessed}개는 수정 시각 추정)" if guessed else ""
-            print(f"      ✅ 이미 함께 고친 곳 {len(done)}개{extra}")
+            print(DL.t("contract.done_count_guessed", count=len(done), guessed=guessed) if guessed
+                  else DL.t("contract.done_count", count=len(done)))
         if r.get("note"):
             for line in r["note"].strip().splitlines():
                 print(f"      · {line}")
         print()
 
     if pending:
-        print(f"확인할 항목 {pending}개. 이미 했다면 무시해도 된다 — 이 검사는 **경보이지 차단이 아니다**.")
+        print(DL.t("contract.pending", count=pending))
     else:
-        print("남은 항목 없음.")
+        print(DL.t("contract.none_left"))
     return 1 if pending else 0
 
 
@@ -512,18 +516,19 @@ def main() -> int:
     a = ap.parse_args()
 
     root = Path(a.root).resolve()
+    DL.bind(root)
 
     if a.contract:                                  # 명시하면 그것만 — 시험·특수 용도
         paths = [Path(p) for p in a.contract]
         missing = [str(p) for p in paths if not p.is_file()]
         if missing:
-            print(f"[변경계약] 규칙 파일이 없습니다: {', '.join(missing)}", file=sys.stderr)
+            print(DL.t("contract.missing_files", paths=", ".join(missing)), file=sys.stderr)
             return 2
     else:                                           # 기본 — 공통 + 고유 (고유는 없어도 된다)
         paths = [p for p in (COMMON_CONTRACT, root / DEFAULT_CONTRACT) if p.is_file()]
         if not paths:
-            print(f"[변경계약] 규칙 파일이 하나도 없습니다 — 공통({COMMON_CONTRACT.name}) 도 "
-                  f"고유({DEFAULT_CONTRACT}) 도 찾지 못했습니다.", file=sys.stderr)
+            print(DL.t("contract.no_rule_files", common=COMMON_CONTRACT.name, own=DEFAULT_CONTRACT),
+                  file=sys.stderr)
             return 2
     contract = load_rules(paths)
 
@@ -540,22 +545,23 @@ def main() -> int:
         print(json.dumps({"files": files, "rules": results}, ensure_ascii=False, indent=2))
         return 0
     if a.all:
-        print(f"[변경계약] 규칙 {len(results)}개 (조건 무시) — 출처: {' + '.join(p.name for p in paths)}\n")
+        print(DL.t("contract.all_head", count=len(results), sources=" + ".join(p.name for p in paths)))
+        print()
         for r in results:
             print(f"  [{r['id']}] {r['title']}")
             for i in r["items"]:
-                g = f"  ↳ 가드: {i['guard']}" if i.get("guard") else "  ↳ 가드 없음(자동화 후보)"
+                g = DL.t("contract.all_guard", guard=i["guard"]) if i.get("guard") else DL.t("contract.all_no_guard")
                 print(f"      - {i['path']}{g}")
             print()
         return 0
     rc = report(results, files, a.show_done, [p.name for p in paths])
     if health:
         print()
-        print(f"  🔴 계약이 «발동할 수 없는» 자리 {len(health)}건 — 규칙이 조용히 죽는다")
+        print(DL.t("contract.health_head", count=len(health)))
         for h in health:
             print(f"     {h}")
-        print("     고유 계약은 «안 무는 트리거» 가 결함이고, 공통 계약은 «박힌 이름» 이 결함이다.")
-        print("     규격: Reference/change_contract_internals.md §3")
+        print(DL.t("contract.health_why"))
+        print(DL.t("contract.health_spec"))
         rc = rc or 1
     return rc
 

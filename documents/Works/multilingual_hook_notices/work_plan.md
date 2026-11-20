@@ -10,12 +10,12 @@ tag: t942323487127
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-509 의 일부` — 구현 묶음 2-3a 만 · 2-3b(장부 · 생성기 · 도구)는 [짝 계획서](../multilingual_tool_notices/work_plan.md) · 2-4 · 2-5 와 묶음 3 은 이 계획 밖 |
+| **대기열** | `Q-509 의 일부` — 구현 묶음 2-3a 만 · 2-3b(장부 · 생성기 · 도구)는 [짝 계획서](../multilingual_tool_notices/work_plan.md)<!--r920518014889--> · 2-4 · 2-5 와 묶음 3 은 이 계획 밖 |
 | **변경 대상** | `hooks/doc_check_notice.py` · `hooks/session_close_notice.py` · `hooks/session_handoff_notice.py` · `hooks/surface_check_notice.py` · `hooks/stdin_python_guard.py` · `hooks/agy_notice_drain.py` · `hooks/harness.py`(알림 문장을 사전 이름으로 · 표시 언어는 `display_language.resolve(root)` · 다시 찾는 알림에 표지) |
 | **변경 대상** | `scripts/messages/ko.json` · `scripts/messages/en.json`(이름 `H2.*` · `H3.*` · `H7.*` 같은 hook 식별자 — en 문장도 이 묶음) |
 | **변경 대상** | hook 시험 — 자기 출력을 단언하던 줄을 이름 단언으로 · 대본 재생 시험에 영어 알림 대본을 더한다(`tests/message_assert.py`) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/033_hook_code.md`(«남의 문자열 셋에 묶여 있다» 절 — 표지로 찾는다) · `documents/SDD/020_SDD_rule_monitoring/260_display_language.md`([DD-RM-89]<!--r100471352443--> 표 한 행 — 다시 찾는 표지는 사전 밖) — 사슬 · 멈춘다 |
-| **변경 대상** | `documents/Guide/system_internals.md`(또는 `Q-517` 이 나눈 뒤의 그 조각 — 문자열 결합 설명 세 자리 · 2026-11-20 행 번호 375 · 473 · 632) |
+| **변경 대상** | `documents/Guide/system_internals.md`(진입 파일 — 문자열 결합 설명 한 자리 · 나누기 전 375 행) · `documents/Guide/system_internals/041_hook_deep_dive.md`(나누기 전 473 · 632 행의 두 자리) — `Q-517` 이 나눴다(완료 796차) |
 | **변경 대상** | `documents/Implementation/rule_monitoring/display_language/feature_task/`(새 Phase 한 편 — 번호는 장부) · `documents/Implementation/rule_monitoring/display_language/feature_plan.md`(만드는 차례 2 의 진행) |
 | **변경 대상** | `documents/Works/multilingual_hook_notices/work_plan.md` · `documents/Works/multilingual_hook_notices/work_task.md` · `documents/Works/multilingual_hook_notices/walkthrough.md` |
 | **고치지 않는 것** | 장부 · 생성기 · 도구(2-3b) · `scripts/check_docs.py` · `scripts/check_answer.py` · `scripts/check_surface.py`(2-4) · `[표면:물었다]` 같은 상태 표지(기계가 읽는 낱말 — 사전 밖) · `argparse` 도움말(2-5) · `install/` · `adapters/`(2-2) |
@@ -76,7 +76,7 @@ hook 은 «project 안» 에서 돌므로 인자를 받지 않고 그 루트의 
 |:-:|---|---|
 | 1 | hook 이 대본에서 알림을 다시 찾는 자리 | **가)** 언어와 무관한 표지로 찾는다 · 설계 `033` 과 [DD-RM-89]<!--r100471352443--> 표에 한 줄씩(사슬 — 멈춘다) |
 | 2 | `Guide/system_internals.md` 를 먼저 나눌지 | **가)** `Q-517` 을 먼저 들인다 — 조정자가 따로 연다 |
-| 3 | 묶음을 나누나 | **가)** 2-3a hook(이 계획) · 2-3b 장부 · 생성기 · 도구([짝 계획서](../multilingual_tool_notices/work_plan.md)) · 들이기는 2-3a 먼저 |
+| 3 | 묶음을 나누나 | **가)** 2-3a hook(이 계획) · 2-3b 장부 · 생성기 · 도구([짝 계획서](../multilingual_tool_notices/work_plan.md)<!--r920518014889-->) · 들이기는 2-3a 먼저 |
 | 4 | `argparse` 도움말 | **가)** 2-5 와 함께 |
 | 5 | 변경 계약 문장 | **가)** 묶음 3 과 함께 — 2-3b 는 엔진 머리 문장만 |
 | 6 | `scripts/check_surface.py` | **가)** 검사라 2-4 로 · `scripts/measure/*` 는 2-3b |

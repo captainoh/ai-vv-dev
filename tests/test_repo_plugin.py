@@ -19,6 +19,7 @@ from pathlib import Path
 from helpers import REPO  # noqa: F401 — scripts 경로를 sys.path 에 넣는다
 
 import repo_plugin as RP
+import message_assert as MA
 
 HAS_GIT = shutil.which("git") is not None
 PID = RP.plugin_id()
@@ -77,7 +78,7 @@ class TestEnablePath(unittest.TestCase):
             before = r.local.read_bytes()
             rc, out = r.run("enable", dry_run=True)
             self.assertEqual(rc, 0)
-            self.assertIn("미리보기", out)
+            self.assertTrue(MA.has_parts(out, "repo_plugin.preview", "ko"), out)
             self.assertEqual(r.local.read_bytes(), before)
         finally:
             r.close()
@@ -100,7 +101,7 @@ class TestEnablePath(unittest.TestCase):
             once = r.local.read_bytes()
             rc, out = r.run("enable", dry_run=False)
             self.assertEqual(rc, 0)
-            self.assertIn("바꿀 것이 없다", out)
+            self.assertTrue(MA.has_parts(out, "repo_plugin.nothing_already_on", "ko"), out)
             self.assertEqual(r.local.read_bytes(), once)
         finally:
             r.close()
@@ -140,7 +141,7 @@ class TestEnablePath(unittest.TestCase):
         try:
             rc, out = r.run("enable", dry_run=False)
             self.assertEqual(rc, 2)
-            self.assertIn("표지", out)
+            self.assertTrue(MA.has_parts(out, "repo_plugin.no_marker", "ko"), out)
             self.assertFalse(r.local.exists())
         finally:
             r.close()
@@ -185,31 +186,31 @@ class TestStatusStep(unittest.TestCase):
     def test_off_everywhere_says_off(self):
         rc, out = self._status()
         self.assertEqual(rc, 0)
-        self.assertIn("꺼져 있다", out)
+        self.assertIn(MA.rendered("repo_plugin.off_none", "ko"), out)
 
     def test_user_true_is_on(self):
         rc, out = self._status(user={"enabledPlugins": {PID: True}})
         self.assertEqual(rc, 0)
-        self.assertIn("켜져 있다", out)
+        self.assertIn(MA.rendered("repo_plugin.on", "ko", layer=MA.rendered("repo_plugin.layer_user", "ko")), out)
 
     def test_local_false_beats_user_true(self):
         rc, out = self._status(local={"enabledPlugins": {PID: False}}, user={"enabledPlugins": {PID: True}})
         self.assertEqual(rc, 0)
-        self.assertIn("꺼져 있다", out)
+        self.assertIn(MA.rendered("repo_plugin.off_layer", "ko", layer=MA.rendered("repo_plugin.layer_local", "ko")), out)
 
     def test_project_true_is_on(self):
         rc, out = self._status(project={"enabledPlugins": {PID: True}})
-        self.assertIn("켜져 있다", out)
+        self.assertIn(MA.rendered("repo_plugin.on", "ko", layer=MA.rendered("repo_plugin.layer_project", "ko")), out)
 
     def test_no_user_settings_skips(self):
         rc, out = self._status(user_file=False)
         self.assertEqual(rc, 0)
-        self.assertIn("판정하지 않는다", out)
+        self.assertIn(MA.rendered("repo_plugin.no_user_settings", "ko"), out)
 
     def test_unmarked_folder_is_not_judged(self):
         rc, out = self._status(marked=False)
         self.assertEqual(rc, 0)
-        self.assertIn("보지 않는다", out)
+        self.assertIn(MA.rendered("repo_plugin.no_marker_status", "ko"), out)
 
 
 if __name__ == "__main__":

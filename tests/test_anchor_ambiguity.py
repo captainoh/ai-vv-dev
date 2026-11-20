@@ -14,6 +14,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
+
 NL = chr(10)
 REPO = Path(__file__).resolve().parent.parent
 GEN = REPO / "scripts" / "gen_tags.py"
@@ -64,7 +67,7 @@ def test_겹친_동안_색인_행을_안_건드린다(tmp_path: Path) -> None:
 def test_겹친_것을_알린다(tmp_path: Path) -> None:
     root = _seed(tmp_path, queue=True)
     err = _run(root, "--sync-refs").stderr
-    assert "겹친" in err
+    assert MA.has_parts(err, "gen_tags.dup_untouched"), err
 
 
 def test_죽은_열쇠로_오보하지_않는다(tmp_path: Path) -> None:
@@ -75,7 +78,7 @@ def test_죽은_열쇠로_오보하지_않는다(tmp_path: Path) -> None:
     """
     root = _seed(tmp_path, queue=True)
     err = _run(root, "--sync-refs").stderr
-    assert "사전에서 못 찾았다" not in err
+    assert MA.message_head("gen_tags.dead") not in err
 
 
 def test_겹침이_풀리면_경로를_다시_채운다(tmp_path: Path) -> None:

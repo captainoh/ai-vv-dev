@@ -69,7 +69,7 @@ class _Keep(dict):
         return "{" + key + "}"
 
 
-def message(name: str, lang: str, **values: object) -> str:
+def message(name: str, lang: str, /, **values: object) -> str:
     """알림 이름으로 그 언어의 문장을 꺼내 자리표시를 채운다.
 
     그 언어에 사전이 없으면 한국어 사전을 쓰고, 이름이 없으면 이름 자체를 낸다.
@@ -124,6 +124,32 @@ def resolve(root: Path) -> str:
     return chosen
 
 
-def say(name: str, root: Path, **values: object) -> str:
+def say(name: str, root: Path, /, **values: object) -> str:
     """그 루트의 표시 언어로 알림 문장을 꺼낸다 — 출력하는 자리가 부른다."""
     return message(name, resolve(root), **values)
+
+
+# ── 도구가 한 번 고르고 여러 번 꺼낸다 ──────────────────────────────────────
+# 🔴 도구의 `main` 이 루트를 받은 «직후» `bind(root)` 를 한 번 부른다 — 그 뒤 `t(name, ...)` 은 그 언어로 꺼낸다.
+#    고르는 함수는 여전히 `resolve` 하나다(DD-RM-88) — 여기는 그 답을 기억해 둘 뿐이다.
+#    `bind` 를 부르지 않은 채(시험이 함수를 바로 부를 때) `t` 를 부르면 지금 폴더로 한 번 고른다.
+_bound: str | None = None
+
+
+def bind(root: Path) -> str:
+    """그 루트의 표시 언어를 골라 기억한다 — 고른 언어를 돌려준다."""
+    global _bound
+    _bound = resolve(root)
+    return _bound
+
+
+def unbind() -> None:
+    """기억한 언어를 지운다 — 시험이 쓴다."""
+    global _bound
+    _bound = None
+
+
+def t(name: str, /, **values: object) -> str:
+    """기억한 표시 언어로 알림 문장을 꺼낸다 — 출력하는 자리가 부른다."""
+    lang = _bound if _bound is not None else bind(Path.cwd())
+    return message(name, lang, **values)

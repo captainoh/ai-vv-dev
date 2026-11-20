@@ -33,7 +33,11 @@ from __future__ import annotations
 import argparse
 import re
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import display_language as DL  # noqa: E402
 
 DIRS = ["scripts", "hooks", "tests", "install", "adapters", "skills", "documents/Guide"]
 TAG_FILE = "documents/Tag.md"
@@ -134,7 +138,7 @@ def widened_keys(text: str, sections: dict[str, str | None],
             body = texts.setdefault(path, path.read_text(encoding="utf-8", errors="replace"))
             if cell == FILE_CELL:
                 have = {sec for _, _, sec in heading_numbers(body) if sec}
-                want = "파일에 그 절 없음"
+                want = DL.t("sweep.no_such_section")
                 ok = m["sec"] in have
             else:
                 want = _enclosing(body, m["num"]) or ""
@@ -253,18 +257,19 @@ def main() -> int:
     ap.add_argument("--dirs", nargs="+", default=DIRS)
     a = ap.parse_args()
     root = Path(a.root).resolve()
+    DL.bind(root)
     words = read_words(Path(a.words)) if a.words else []
     r = run(root, a.base, a.dirs, words)
     src = sum(1 for f in r["files"] if not f.endswith(".md"))
-    print(f"[sweep] 기준 {a.base} · 대상 파일 {len(r['files'])} (소스 {src} · 문서 {len(r['files']) - src})")
-    print(f"── 1 잘못 붙인 열쇠 — 비교 {r['compared']} · 건너뜀 {r['skipped']}"
-          f"(넓혀 맞댐 {r['widened']} · 남은 건너뜀 {r['left']}) · 후보 {len(r['wrong_keys'])}")
+    print(DL.t("sweep.head", base=a.base, files=len(r["files"]), sources=src, docs=len(r["files"]) - src))
+    print(DL.t("sweep.wrong_keys_title", compared=r["compared"], skipped=r["skipped"], widened=r["widened"],
+               left=r["left"], count=len(r["wrong_keys"])))
     for f, n, label, sec, want in r["wrong_keys"]:
-        print(f"  {f}:{n}  [{label}] — 라벨의 §{sec} · 닻의 절 {want}")
-    print(f"── 2 회수된 규격 — 낱말 {len(words)} · 후보 {len(r['retired'])}")
+        print(DL.t("sweep.wrong_key_row", file=f, line=n, label=label, sec=sec, want=want))
+    print(DL.t("sweep.retired_title", words=len(words), count=len(r["retired"])))
     for f, n, desc, line in r["retired"]:
         print(f"  {f}:{n}  ({desc}) {line[:120]}")
-    print(f"── 3 날짜 없는 수치 — 더해진 줄 {r['added']} · 후보 {len(r['undated'])}")
+    print(DL.t("sweep.undated_title", added=r["added"], count=len(r["undated"])))
     for f, n, line in r["undated"]:
         print(f"  {f}:{n}  {line[:120]}")
     return 0

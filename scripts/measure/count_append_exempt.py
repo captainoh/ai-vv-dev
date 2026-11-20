@@ -20,6 +20,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # scripts/ — 표시 언어 사전
+import display_language as DL  # noqa: E402
+
 # 「열어야 할 것」 후보 — 누적형이되 «갱신 구역이 큰» type
 SMALL = {"glossary", "project_task", "feature_task"}
 
@@ -38,6 +41,7 @@ def main() -> int:
     ap.add_argument("--root", required=True, type=Path)
     a = ap.parse_args()
     root = a.root.resolve()
+    DL.bind(root)
     sys.path.insert(0, str((root / "scripts").resolve()))
     import check_docs as C
 
@@ -48,10 +52,10 @@ def main() -> int:
             d = C.load(p, root)
         except Exception:
             continue
-        lifecycle["면제 안 됨" if not d.frozen_lines else
-                  ("박제" if d.lifecycle == C.FROZEN else "누적")] += 1
+        lifecycle[DL.t("measure.lc_not_exempt") if not d.frozen_lines else
+                  DL.t("measure.lc_frozen" if d.lifecycle == C.FROZEN else "measure.lc_append")] += 1
     total = sum(lifecycle.values())
-    print("문서 %d — %s" % (total, dict(lifecycle)))
+    print(DL.t("measure.ae_docs", total=total, lifecycle=dict(lifecycle)))
 
     before = findings(C, root)
     orig = C.Doc.frozen_lines
@@ -65,11 +69,11 @@ def main() -> int:
     b, a_ = set(map(key, before)), set(map(key, after))
     new = a_ - b
     print()
-    print("지적 %d → 누적 면제를 풀면 %d   «차이 %d»" % (len(b), len(a_), len(new)))
-    print("  🔴 앞의 둘은 그때의 값이다. 판정에 쓰는 것은 차이다.")
+    print(DL.t("measure.ae_findings", before=len(b), after=len(a_), diff=len(new)))
+    print(DL.t("measure.ae_diff_note"))
     print()
-    print("검사 코드별:", Counter(k[0] for k in new).most_common())
-    print("파일 수    :", len({k[1] for k in new}))
+    print(DL.t("measure.ae_by_code", counts=Counter(k[0] for k in new).most_common()))
+    print(DL.t("measure.ae_files", count=len({k[1] for k in new})))
 
     tp = Counter()
     small = []
@@ -81,16 +85,15 @@ def main() -> int:
         tp[t] += 1
         if t in SMALL:
             small.append((t, k[0], k[1], k[2]))
-    print("type 별   :", tp.most_common())
+    print(DL.t("measure.ae_by_type", counts=tp.most_common()))
     print()
-    print("«열어야 할 것» 후보 (%s): %d건" % (" · ".join(sorted(SMALL)), len(small)))
+    print(DL.t("measure.ae_to_open", types=" · ".join(sorted(SMALL)), count=len(small)))
     for t, c, f, l in sorted(small):
         print("   %-13s %-4s %s:%s" % (t, c, str(f).replace("documents/", ""), l))
     if new:
         print()
-        print("고칠 수 없는 기존 줄(work_task·changelog·completed): %d / %d (%.0f%%)"
-              % (len(new) - len(small), len(new),
-                 100 * (len(new) - len(small)) / len(new)))
+        pct = "%.0f" % (100 * (len(new) - len(small)) / len(new))
+        print(DL.t("measure.ae_unfixable", fixed=len(new) - len(small), total=len(new), pct=pct))
     return 0
 
 

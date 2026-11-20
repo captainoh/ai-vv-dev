@@ -25,6 +25,9 @@ import os
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import display_language as DL  # noqa: E402
+
 ENGINE = Path(__file__).resolve().parent.parent       # 이 저장소 — 꾸러미의 원본이다
 MARKER = ".doccheck.json"
 LOCAL = Path(".claude") / "settings.local.json"
@@ -59,7 +62,8 @@ def _canonical(obj: dict) -> str:
 
 def layered(repo: Path, pid: str, user: Path) -> tuple[bool | None, str]:
     """켜짐 값과 그 값을 낸 층 — 로컬 > 프로젝트 > 사용자 차례로, 그 id 를 말한 가장 높은 층이 이긴다."""
-    for label, p in (("로컬", repo / LOCAL), ("프로젝트", repo / PROJECT), ("사용자", user)):
+    for label, p in ((DL.t("repo_plugin.layer_local"), repo / LOCAL), (DL.t("repo_plugin.layer_project"), repo / PROJECT),
+                     (DL.t("repo_plugin.layer_user"), user)):
         d = _read_json(p) or {}
         ep = d.get("enabledPlugins")
         if isinstance(ep, dict) and pid in ep:
@@ -68,7 +72,7 @@ def layered(repo: Path, pid: str, user: Path) -> tuple[bool | None, str]:
 
 
 def _refuse(msg: str) -> int:
-    print(f"[꾸러미] 쓰지 않았다 — {msg}")
+    print(DL.t("repo_plugin.refuse", msg=msg))
     return 2
 
 
@@ -78,15 +82,14 @@ def change(repo: Path, *, disable: bool, dry_run: bool, user: Path | None = None
     user = user or user_settings_path()
     repo = repo.resolve()
     if not (repo / ".git").exists():
-        return _refuse(f"{repo} 는 git 저장소의 루트가 아니다")
+        return _refuse(DL.t("repo_plugin.not_git_root", repo=repo))
     if not (repo / MARKER).is_file():
-        return _refuse(f"{repo} 에 문서 체계 표지({MARKER})가 없다 — 이 체계를 쓰는 저장소에만 켠다")
+        return _refuse(DL.t("repo_plugin.no_marker", repo=repo, marker=MARKER))
     pid = plugin_id(engine)
     market = pid.split("@", 1)[1]
     us = _read_json(user) or {}
     if market not in (us.get("extraKnownMarketplaces") or {}):
-        return _refuse(f"사용자 설정에 marketplace «{market}» 가 등록되어 있지 않다 — "
-                       "Guide/install.md §3 의 등록을 먼저 한다")
+        return _refuse(DL.t("repo_plugin.no_marketplace", market=market))
 
     f = repo / LOCAL
     if f.is_file():
@@ -95,12 +98,11 @@ def change(repo: Path, *, disable: bool, dry_run: bool, user: Path | None = None
         try:
             obj = json.loads(body)
         except ValueError:
-            return _refuse(f"{f} 를 JSON 으로 읽지 못했다")
+            return _refuse(DL.t("repo_plugin.bad_json", file=f))
         if not isinstance(obj, dict):
-            return _refuse(f"{f} 의 맨 위가 객체가 아니다")
+            return _refuse(DL.t("repo_plugin.not_object", file=f))
         if _canonical(obj) != body:
-            return _refuse(f"{f} 가 Claude Code 가 쓰는 꼴이 아니다 — 다시 쓰면 다른 열쇠의 바이트가 바뀐다. "
-                           f"사람이 enabledPlugins 에 \"{pid}\": true 를 넣는다")
+            return _refuse(DL.t("repo_plugin.not_canonical", file=f, pid=pid))
         tail = "\n" if text.endswith("\n") else ""
     else:
         obj, tail = None, "\n"
@@ -108,7 +110,7 @@ def change(repo: Path, *, disable: bool, dry_run: bool, user: Path | None = None
     current = ((obj or {}).get("enabledPlugins") or {}).get(pid) if isinstance((obj or {}).get("enabledPlugins"), dict) else None
     if disable:
         if obj is None or current is None:
-            print(f"[꾸러미] 바꿀 것이 없다 — {f} 에 «{pid}» 가 없다")
+            print(DL.t("repo_plugin.nothing_absent", file=f, pid=pid))
             return 0
         new = dict(obj)
         ep = dict(new["enabledPlugins"])
@@ -117,26 +119,26 @@ def change(repo: Path, *, disable: bool, dry_run: bool, user: Path | None = None
             new["enabledPlugins"] = ep
         else:
             del new["enabledPlugins"]
-        plan = f"{f} 의 enabledPlugins 에서 «{pid}» 를 지운다" + (" — 남는 것이 없어 파일을 지운다" if not new else "")
+        plan = DL.t("repo_plugin.plan_remove" if new else "repo_plugin.plan_remove_file", file=f, pid=pid)
     else:
         if current is True:
-            print(f"[꾸러미] 바꿀 것이 없다 — {f} 에서 «{pid}» 가 이미 켜져 있다")
+            print(DL.t("repo_plugin.nothing_already_on", file=f, pid=pid))
             return 0
         new = dict(obj or {})
         ep = dict(new.get("enabledPlugins") or {}) if isinstance(new.get("enabledPlugins"), dict) else {}
         ep[pid] = True
         new["enabledPlugins"] = ep
-        plan = f"{f} 의 enabledPlugins 에 \"{pid}\": true 를 " + ("넣는다" if f.is_file() else "넣어 새로 만든다")
+        plan = DL.t("repo_plugin.plan_add" if f.is_file() else "repo_plugin.plan_create", file=f, pid=pid)
 
     if dry_run:
-        print(f"[꾸러미] 미리보기 — {plan} (쓰지 않았다)")
+        print(DL.t("repo_plugin.preview", plan=plan))
         return 0
     if not new:
         f.unlink()
     else:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes((_canonical(new) + tail).encode("utf-8"))   # 줄끝을 바꾸지 않는다(SR-18)
-    print(f"[꾸러미] {plan} — 그 저장소 폴더로 새 세션을 열면 반영된다")
+    print(DL.t("repo_plugin.done", plan=plan))
     return 0
 
 
@@ -145,23 +147,21 @@ def status(root: Path, *, user: Path | None = None, engine: Path = ENGINE) -> in
     user = user or user_settings_path()
     root = root.resolve()
     if not (root / MARKER).is_file():
-        print("[꾸러미] 문서 체계 표지가 없는 폴더다 — 보지 않는다")
+        print(DL.t("repo_plugin.no_marker_status"))
         return 0
     if not user.is_file():
-        print("[꾸러미] Claude 사용자 설정이 없다 — 이 장치는 판정하지 않는다")
+        print(DL.t("repo_plugin.no_user_settings"))
         return 0
     try:
         pid = plugin_id(engine)
     except (OSError, ValueError, KeyError):
-        print("[꾸러미] 꾸러미 선언을 못 읽었다 — 판정하지 않는다")
+        print(DL.t("repo_plugin.no_decl"))
         return 0
     value, where = layered(root, pid, user)
     if value:
-        print(f"[꾸러미] 켜져 있다 — {where} 층")
+        print(DL.t("repo_plugin.on", layer=where))
     else:
-        why = f"{where} 층이 끈다" if where else "어느 층에도 켜짐이 없다"
-        print(f"[꾸러미] 🔴 꺼져 있다 — {why}. 이 저장소 폴더로 연 세션에는 skill 과 검사가 실리지 않는다. "
-              f"켜려면 install/enable_repo_plugin.ps1 -Repo <이 저장소> (사람의 허락)")
+        print(DL.t("repo_plugin.off_layer", layer=where) if where else DL.t("repo_plugin.off_none"))
     return 0
 
 
@@ -172,6 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="바꿀 것만 보이고 쓰지 않는다")
     ap.add_argument("--user-settings", help="사용자 설정 파일 — 시험이 쓴다")
     a = ap.parse_args(argv)
+    DL.bind(Path(a.repo))
     user = Path(a.user_settings) if a.user_settings else None
     if a.action == "status":
         return status(Path(a.repo), user=user)

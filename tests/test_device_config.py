@@ -19,6 +19,9 @@ import check_docs as C
 import check_all as A
 import check_surface as S
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402 — 출력은 «이름» 으로 단언한다
+
 CFG = ".surface_check.json"
 
 
@@ -147,7 +150,7 @@ class TestTestPython(unittest.TestCase):
             (root / "tests").mkdir()
             exe, why = A.test_python(root)
             self.assertIsNone(exe)
-            self.assertIn("풀지 못했다", why)
+            self.assertTrue(MA.has_parts(why, "check_all.test_python_exc"), why)
             label, rc, out = A.run_tests(str(root))
             self.assertIsNone(rc)                          # «실패» 로 세지 않는다 — 건너뜀
             self.assertIn("test_python", out)
@@ -156,7 +159,7 @@ class TestTestPython(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             exe, why = A.test_python(self._root(d, {"test_python": "conda run"}))
             self.assertIsNone(exe)
-            self.assertIn("목록", why)
+            self.assertEqual(why, MA.rendered("check_all.test_python_not_list", key="test_python"))
 
     def test_key_is_listed_for_print_config(self):
         self.assertIn("test_python", C.config_keys())

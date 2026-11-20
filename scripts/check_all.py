@@ -56,6 +56,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import display_language as DL  # noqa: E402 — 화면 문장은 사전에서 꺼낸다
 
 CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 — [doc-work §2.7]<!--r633340905776-->
     ("1) 변경 계약", "check_change_contract.py", ["--root"]),
@@ -129,6 +131,36 @@ CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 �
     ("20) 장부 대조", "number_ledger.py", ["check", "--root"]),
 )
 LEDGER_STEP = "20) 장부 대조"
+
+# 🔴 단계 이름은 «열쇠» 이기도 하다 — 표(SKIP_IF_MISSING · STEP_SINCE …)와 시험이 그 글자로 잡는다.
+#    그래서 열쇠는 그대로 두고 «화면에 보일 때만» 사전의 이름으로 바꾼다. 없는 열쇠는 그대로 낸다.
+STEP_NAMES = {
+    "1) 변경 계약": "check_all.step_contract",
+    "2) 신선도": "check_all.step_staleness",
+    "3) 서식·규격": "check_all.step_format",
+    "4) 생성물 대조": "check_all.step_changelog",
+    "15) 이행표 대조": "check_all.step_migration",
+    "16) 완료 색인": "check_all.step_completed",
+    "17) 지도 색인": "check_all.step_code_map",
+    "18) «미정» 목록": "check_all.step_undecided",
+    "19) 꾸러미 켜짐": "check_all.step_plugin",
+    "5) Phase 색인": "check_all.step_phase",
+    "6) skills 축": "check_all.step_skills",
+    "8) 다중 루트": "check_all.step_multi_root",
+    "9) module 발췌": "check_all.step_module",
+    "10) Tag 사전": "check_all.step_tags",
+    "11) Works 색인": "check_all.step_works",
+    "12) 사슬 집계": "check_all.step_traceability",
+    "13) 회귀 시험": "check_all.step_tests",
+    "14) 배포 조각 축": "check_all.step_profiles",
+    "20) 장부 대조": "check_all.step_ledger",
+}
+
+
+def shown(label: str) -> str:
+    """단계 열쇠를 화면 이름으로 — 표시 언어를 따른다."""
+    name = STEP_NAMES.get(label)
+    return DL.t(name) if name else label
 
 # 🔴 작업공간을 «배포 산출물» 로 찾는다 (v8.169).
 #    종전 표지는 `session_handoff/` 였으나 그 폴더가 저장소 안으로 들어가 사라졌다.
@@ -354,7 +386,7 @@ def _fmt_edition(n: tuple[int, int]) -> str:
 def step_mark(label: str, rc: int, rows) -> str:
     """거른 단계의 요약 표지 — 🔴 `통과` 가 들면 안 된다([SR-189]<!--r928319159156-->)."""
     low = _fmt_edition(min(n for _, n in rows))
-    return f"판 거름 — 지적 있음 (exit {rc}) · 이 저장소 {low} · 이 대조 {STEP_SINCE[label]} 부터"
+    return DL.t("check_all.step_held", rc=rc, low=low, since=STEP_SINCE[label])
 
 
 def code_held(out: str) -> tuple[int, str, str] | None:
@@ -371,7 +403,7 @@ def code_held(out: str) -> tuple[int, str, str] | None:
 def code_mark(held: tuple[int, str, str]) -> str:
     """코드 층의 요약 표지 — 🔴 나머지가 통과여도 `통과` 를 쓰지 않는다([SR-189]<!--r928319159156-->)."""
     n, have, early = held
-    return f"판 거름 — 거른 지적 {n}건 · 이 저장소 {have} · 가장 이른 판 {early} 부터 · 나머지는 지적 없음"
+    return DL.t("check_all.code_held", count=n, have=have, early=early)
 
 
 def skip_mark(out: str) -> str:
@@ -381,7 +413,7 @@ def skip_mark(out: str) -> str:
     이유는 건너뛴 단계가 남긴 출력의 첫 줄이다 — «해당 없음» 과 «seed 를 심으면 살아난다» 를 그 줄이 가른다.
     """
     why = (out or "").strip().splitlines()
-    return "건너뜀" + (f" — {why[0]}" if why else "")
+    return DL.t("check_all.skipped_why", why=why[0]) if why else DL.t("check_all.skipped")
 
 
 def low_roots(root: Path, rows, sinces: list[str]) -> list[str]:
@@ -478,18 +510,18 @@ def test_python(root: Path) -> tuple[str | None, str]:
     if not head:
         return sys.executable, ""
     if not (isinstance(head, list) and all(isinstance(x, str) and x for x in head)):
-        return None, f"`.doccheck.json` 의 `{TEST_PYTHON_KEY}` 는 명령의 앞부분 «목록» 이어야 한다 — 회귀를 돌리지 않았다"
+        return None, DL.t("check_all.test_python_not_list", key=TEST_PYTHON_KEY)
     try:
         p = subprocess.run([*head, "-c", RESOLVE_PY], cwd=root, capture_output=True,
                            text=True, encoding="utf-8", errors="replace", timeout=120)
     except (OSError, subprocess.TimeoutExpired) as e:
-        return None, f"`{TEST_PYTHON_KEY}` 의 실행 환경을 이 장치에서 풀지 못했다({e.__class__.__name__}) — 회귀를 돌리지 않았다"
+        return None, DL.t("check_all.test_python_exc", key=TEST_PYTHON_KEY, error=e.__class__.__name__)
     lines = [ln.strip() for ln in (p.stdout or "").splitlines() if ln.strip()]
     exe = lines[-1] if lines else ""
     if p.returncode != 0 or not exe or not Path(exe).is_file():
         err = ((p.stderr or "").strip().splitlines() or [""])[-1][:160]
-        return None, (f"`{TEST_PYTHON_KEY}` 의 실행 환경을 이 장치에서 풀지 못했다(종료 {p.returncode}"
-                      + (f" · {err}" if err else "") + ") — 회귀를 돌리지 않았다")
+        return None, (DL.t("check_all.test_python_rc_err", key=TEST_PYTHON_KEY, rc=p.returncode, err=err)
+                      if err else DL.t("check_all.test_python_rc", key=TEST_PYTHON_KEY, rc=p.returncode))
     return exe, ""
 
 
@@ -537,8 +569,8 @@ def run_tests(root: str) -> tuple[str, int, str]:
     for _, out in got:
         for num, kind in TALLY.findall(out):
             tally[kind] = tally.get(kind, 0) + int(num)
-    line = " · ".join(f"{v} {k}" for k, v in sorted(tally.items())) or "집계 없음"
-    head = f"조각 {n}개로 나눠 돌렸다 — {line}"
+    line = " · ".join(f"{v} {k}" for k, v in sorted(tally.items())) or DL.t("check_all.tally_none")
+    head = DL.t("check_all.shards", count=n, tally=line)
 
     # 🔴 통과하면 «합계 한 줄» 만 낸다 — 조각마다 점 무더기를 내면 화면이 여덟 배가 된다.
     #    깨진 조각은 «전문» 을 낸다. 어느 조각인지 몰라 다시 돌리는 일이 없게 한다.
@@ -561,6 +593,7 @@ def main() -> int:
     ap.add_argument("--serial", action="store_true",
                     help="한 단계씩 순차로 — 병렬과 결과를 맞대 볼 때만 쓴다")
     args = ap.parse_args()
+    DL.bind(Path(args.root).resolve())
 
     ws = find_workspace(Path(args.root))
     # 🔴 «자리» 를 먼저 잡고 결과를 그 자리에 꽂는다 — 끝난 순서와 무관하게
@@ -569,7 +602,7 @@ def main() -> int:
     jobs: list[tuple[int, str, str, list[str], str]] = []
     for idx, (label, script, opts) in enumerate(CHECKS):
         if not (HERE / script).is_file():
-            slots[idx] = (label, None, f"{script} 이 없다")
+            slots[idx] = (label, None, DL.t("check_all.script_missing", script=script))
             continue
         root = args.root
         need = SKIP_IF_MISSING.get(label)
@@ -577,14 +610,12 @@ def main() -> int:
             if is_spec_repo(Path(root)):
                 # 🔴 규격 저장소에는 그것이 «있어야 한다» — 없으면 개명·이동이다.
                 #    건너뛰면 그 단계가 꺼진 것과 통과가 화면에서 같아진다 ([SR-97]).
-                slots[idx] = (label, 1,
-                              f"{need} 이 없다 — 규격 저장소인데 없다. "
-                              "옮겼거나 이름이 바뀌었나? SKIP_IF_MISSING 의 경로를 새 자리로 고친다")
+                slots[idx] = (label, 1, DL.t("check_all.spec_missing", need=need))
                 continue
             if not found_by_shape(label, Path(root)):
-                tail = ("seed 를 심으면 이 단계가 살아난다" if label in SEEDABLE
-                        else "이 저장소에는 해당 없음")
-                slots[idx] = (label, None, f"{need} 이 없다 — {tail}")
+                why = DL.t("check_all.missing_seedable" if label in SEEDABLE
+                           else "check_all.missing_na", need=need)
+                slots[idx] = (label, None, why)
                 continue
             # 🔴 그 모양이 다른 자리에 있으면 «돈다» — 생성기가 찾는 대상이 곧 이 단계의 대상이다
         if label == LEDGER_STEP:
@@ -594,12 +625,12 @@ def main() -> int:
                 from number_ledger import skip_reason  # noqa: PLC0415
                 why = skip_reason(Path(root).resolve())
             except Exception as e:                 # noqa: BLE001 — 판정을 못 하면 이유와 함께 건너뛴다
-                why = f"건너뜀 — 장부 판정 실패: {e}"
+                why = DL.t("check_all.ledger_judge_failed", error=e)
             if why:
                 slots[idx] = (label, None, why)
                 continue
         if label in SUBTREE_STEPS and not has_subtree(Path(root)):
-            slots[idx] = (label, None, "흡수된 하위 저장소가 없다 — 문서 루트가 하나다")
+            slots[idx] = (label, None, DL.t("check_all.no_subtree"))
             continue
         if label in DEPLOY_STEPS and ws is not None:
             opts = ["--deploy-root", str(ws), *opts]
@@ -618,12 +649,11 @@ def main() -> int:
     test_idx = len(CHECKS)
     run_test = False
     if not (Path(args.root) / "tests").is_dir():
-        slots[test_idx] = (TEST_STEP, None, "tests/ 가 없다 — 이 저장소에는 해당 없음")
+        slots[test_idx] = (TEST_STEP, None, DL.t("check_all.no_tests"))
     else:
         touched = code_changed(Path(args.root))
         if not touched:
-            slots[test_idx] = (TEST_STEP, None,
-                               "코드 변경이 없다 — 회귀는 scripts/·tests/ 가 바뀔 때 돈다")
+            slots[test_idx] = (TEST_STEP, None, DL.t("check_all.no_code_change"))
         else:
             run_test = True
 
@@ -649,10 +679,11 @@ def main() -> int:
 
     for label, rc, out in results:
         if not args.quiet and out.strip():
-            print(f"\n{'=' * 8} {label} {'=' * 8}")
+            print(f"\n{'=' * 8} {shown(label)} {'=' * 8}")
             print(out.rstrip())
 
-    print("\n[check_all] 요약")
+    print()
+    print(DL.t("check_all.summary_head"))
     worst = 0
     here = Path(args.root).resolve()
     rows: list | None = None                 # 판 거름 — 지적이 난 단계가 있을 때만 읽는다
@@ -666,42 +697,46 @@ def main() -> int:
         if rc is None:
             mark = skip_mark(out)             # 🔴 «왜» 를 함께 낸다 — SR-68
         elif rc == 0:
-            mark = code_mark(code) if code else "통과"
+            mark = code_mark(code) if code else DL.t("check_all.pass")
             if code:
-                held_rows.append(f"{label} — {mark}")
+                held_rows.append(f"{shown(label)} — {mark}")
         elif step_held(label, rc, out, rows):
             mark = step_mark(label, rc, rows)
-            held_rows.append(f"{label} — {mark}")
+            held_rows.append(f"{shown(label)} — {mark}")
             held_sinces.append(STEP_SINCE[label])
         else:
-            mark = f"지적 있음 (exit {rc})" + (f" · 판 거름 {code[0]}건 따로" if code else "")
+            mark = (DL.t("check_all.findings_held", rc=rc, count=code[0]) if code
+                    else DL.t("check_all.findings", rc=rc))
             worst = max(worst, rc)
             if code:
-                held_rows.append(f"{label} — {code_mark(code)}")
-        print(f"  {label:<13} {mark}")
+                held_rows.append(f"{shown(label)} — {code_mark(code)}")
+        print(f"  {shown(label):<13} {mark}")
 
     # 🔴 경고로 숨은 «아직 안 갖췄다» 를 요약에 올린다 (`Q-250` · [SDD_DS §3.11]<!--r190707131827-->).
     fmt = next((o for lb, _, o in results if lb == "3) 서식·규격"), "") or ""
     gaps = config_gaps(fmt)
     if gaps:
-        print(f"\n  ⚠ 갖춰야 할 것이 없다(검사 D35) {len(gaps)}건 — {' · '.join(gaps)}")
-        print("     경고라 위 요약에는 «통과» 로 보인다 — 무엇을 어떻게 두나는 doc-seed §4")
+        print()
+        print(DL.t("check_all.d35_gaps", count=len(gaps), items=" · ".join(gaps)))
+        print(DL.t("check_all.d35_hint"))
 
     # 🔴 끝 블록 — 거른 것을 통과로 읽지 않게 한다 ([SR-189]<!--r928319159156--> · [SDD_RM §5.9]<!--r731524318750-->).
     if held_rows:
-        print(f"\n  ⚠ 판 거름 {len(held_rows)}건 — 통과가 아니다 · 아직 밟지 않은 판의 지적이라 실패로 세지 않았다")
+        print()
+        print(DL.t("check_all.held_head", count=len(held_rows)))
         for line in held_rows:
             print(f"     {line}")
-        print(f"     그 판을 밟으면 실패로 선다 — edition_step.py --root {args.root} --next")
+        print(DL.t("check_all.held_next", root=args.root))
         low = low_roots(here, rows, held_sinces)
         if low:
-            print(f"     낮은 루트: {' · '.join(low)} — 그 루트를 밟은 뒤 여기서 다시 돌린다")
+            print(DL.t("check_all.low_roots", roots=" · ".join(low)))
 
-    print("\n  🔴 기준선 갱신은 «문서를 실제로 고친 뒤에만» 따로 돌린다 — 둘 다 같은 이유다.")
+    print()
+    print(DL.t("check_all.baseline_note"))
     # 🔴 전량 --update 를 권하지 않는다 (2026-09-26) — 읽은 쌍만 찍는 부분 갱신과 반대였다.
-    print("     신선도  check_doc_staleness.py --file <문서> --source <근거> --update   (읽은 쌍만 · ◆ 표시는 «내 것»)")
-    print("     경고    check_docs.py --update-baseline   (경고가 «늘었는지» 를 잡는다)")
-    print("     읽지 않고 갱신하면 «거짓 신선» 이 된다 — 검증이 아니라 우회다.")
+    print(DL.t("check_all.baseline_staleness"))
+    print(DL.t("check_all.baseline_warnings"))
+    print(DL.t("check_all.baseline_unread"))
     return worst
 
 

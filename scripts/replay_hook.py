@@ -27,6 +27,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "hooks"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import display_language as DL  # noqa: E402 — 표시 언어는 지금 폴더로 고른다(--root 가 없다)
 
 from session_close_notice import (            # noqa: E402 — 위 경로 주입 뒤에야 보인다
     EDIT_TOOLS,
@@ -46,9 +48,9 @@ def replay_one(transcript: Path, min_edits: int = MIN_NONDOC_EDITS) -> dict:
     🔴 코드의 상수를 고치지 않는다 — 재는 것과 도는 것을 섞지 않는다.
     """
     if not transcript.is_file():
-        return {"skipped": "없는 파일"}
+        return {"skipped": DL.t("replay_hook.no_file")}
     if transcript.stat().st_size > MAX_BYTES:
-        return {"skipped": f"{transcript.stat().st_size / 1024 / 1024:.0f}MB — hook 도 건너뛴다"}
+        return {"skipped": DL.t("replay_hook.too_large", size=f"{transcript.stat().st_size / 1024 / 1024:.0f}")}
 
     turns, fired, peak = 0, 0, 0
     cur: list[str] = []                        # 이 구간의 편집
@@ -113,8 +115,8 @@ def sweep(files: list[Path], thresholds: list[int]) -> int:
     🔴 이 표가 값을 정해 주지는 않는다. *"몇 %가 견딜 만한가"* 는 사람이 정한다.
        기계가 주는 것은 «그 값에서 얼마나 말하는가» 뿐이다.
     """
-    print(f"\n[sweep] 세션 {len(files)}개 — 문턱별 H3 발화율\n")
-    print("  문턱   발화턴 / 전체턴   발화율   발화 세션   최악 세션")
+    print(DL.t("replay_hook.sweep_title", count=len(files)))
+    print(DL.t("replay_hook.sweep_header"))
     print("  " + "-" * 54)
     for th in sorted(thresholds):
         turns = fired = sess = 0
@@ -148,14 +150,14 @@ def main() -> int:
 
     root = Path(args.transcripts)
     if not root.is_dir():
-        print(f"디렉터리가 없다: {root}", file=sys.stderr)
+        print(DL.t("replay_hook.no_dir", root=root), file=sys.stderr)
         return 2
 
     files = sorted(root.glob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
     if args.limit:
         files = files[: args.limit]
     if not files:
-        print(f"*.jsonl 이 없다: {root}", file=sys.stderr)
+        print(DL.t("replay_hook.no_jsonl", root=root), file=sys.stderr)
         return 2
 
     if args.sweep is not None:
@@ -169,7 +171,7 @@ def main() -> int:
         if r.get("skipped"):
             tot_skip += 1
             if args.verbose:
-                print(f"  건너뜀  {f.name[:8]}  {r['skipped']}")
+                print(DL.t("replay_hook.skipped", session=f.name[:8], why=r["skipped"]))
             continue
         tot_turns += r["turns"]
         tot_fired += r["fired"]
@@ -185,19 +187,19 @@ def main() -> int:
         for f, r in rows:
             if not r["has_edit"]:
                 continue
-            mark = "앞문서없음" if r["missing_upfront"] else "         "
-            print(f"  {f.name[:8]}  턴 {r['turns']:>3}  발화 {r['fired']:>2}"
-                  f"  편집 {r['edits']:>4}(비문서 {r['nondoc']:>3})  최대 {r['peak']:>3}  {mark}")
+            mark = DL.t("replay_hook.no_upfront_mark") if r["missing_upfront"] else "         "
+            print(DL.t("replay_hook.session_row", session=f.name[:8], turns=f"{r['turns']:>3}",
+                       fired=f"{r['fired']:>2}", edits=f"{r['edits']:>4}", nondoc=f"{r['nondoc']:>3}",
+                       peak=f"{r['peak']:>3}", mark=mark))
 
     n = len(rows)
-    print(f"\n[replay] 세션 {n}개 (건너뜀 {tot_skip}) · 문턱 MIN_NONDOC_EDITS={MIN_NONDOC_EDITS}")
-    print(f"  턴          {tot_turns:>6}")
-    print(f"  H3 발화     {tot_fired:>6}   "
-          f"발화율 {(tot_fired / tot_turns * 100 if tot_turns else 0):.1f}%")
-    print(f"  발화 세션   {sess_fired:>6} / {n}")
-    print(f"  순서 위반   {sess_order:>6} / {sess_edit}  (편집이 있는 세션 기준)")
-    print(f"\n  🔴 편집 도구를 거치지 않은 변경은 세지 않는다 — Bash 치환은 통째로 빠진다"
-          f"\n     (SDD §3.1 사각지대 (2) · IGNORE_PARTS {len(IGNORE_PARTS)}종 제외)")
+    rate = f"{(tot_fired / tot_turns * 100 if tot_turns else 0):.1f}"
+    print(DL.t("replay_hook.summary_title", count=n, skipped=tot_skip, threshold=MIN_NONDOC_EDITS))
+    print(DL.t("replay_hook.summary_turns", turns=f"{tot_turns:>6}"))
+    print(DL.t("replay_hook.summary_fired", fired=f"{tot_fired:>6}", rate=rate))
+    print(DL.t("replay_hook.summary_sessions", sessions=f"{sess_fired:>6}", count=n))
+    print(DL.t("replay_hook.summary_order", order=f"{sess_order:>6}", edit=sess_edit))
+    print(DL.t("replay_hook.blind_spot", ignored=len(IGNORE_PARTS)))
     return 0
 
 

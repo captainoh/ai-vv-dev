@@ -37,6 +37,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # scripts/ — 표시 언어 사전
+import display_language as DL  # noqa: E402
+
 CHAIN_DIRS = ("documents/OCD", "documents/SyRS", "documents/SDD")
 CAP_OLD = 0.10      # 283차가 세운 상한 — 옛 자(모든 `.md`)의 짝
 # 🔴 새 자의 짝 (2026-11-13 · Q-416) — 283차 무렵(2026-08-27) 같은 문서를 두 자로 잰 비로 옮겼다:
@@ -119,12 +122,12 @@ def measure(root: Path, drop_blank: bool = False, add: tuple[str, ...] = (),
 def show(label: str, m: dict, add: tuple[str, ...], cap: float = CAP) -> None:
     den, num = m["den"], m["num"]
     print(f"{label}")
-    print(f"  파일 {m['files']} · 분모 {den} · C2 후보 {num} ({num * 100 / den:.2f}%)")
-    print(f"  상한 {cap:.1%} 까지 여유 — {int(den * cap) - num}줄")
+    print(DL.t("measure.vol_files", files=m["files"], den=den, num=num, pct=f"{num * 100 / den:.2f}"))
+    print(DL.t("measure.vol_room", cap=f"{cap:.1%}", room=int(den * cap) - num))
     if add:
         tot = num + m["extra"]
-        ok = "안" if tot <= den * cap else "밖"
-        print(f"  {'·'.join(add)} 을 더하면 +{m['extra']} → {tot * 100 / den:.2f}%  (상한 {ok})")
+        ok = DL.t("measure.vol_inside" if tot <= den * cap else "measure.vol_outside")
+        print(DL.t("measure.vol_add", words="·".join(add), extra=m["extra"], pct=f"{tot * 100 / den:.2f}", mark=ok))
 
 
 def census(root: Path) -> dict:
@@ -166,35 +169,36 @@ def main() -> int:
                     help="후보가 «아닌» 줄에서 때 부사를 전수로 센다")
     a = ap.parse_args()
     root = a.root.resolve()
+    DL.bind(root)
     add = tuple(a.add)
 
-    show("[박은 자] 표면 검토가 받는 문서만 · 빈 줄을 «분모에 넣는다»", measure(root, False, add), add)
+    show(DL.t("measure.vol_ruler_set"), measure(root, False, add), add)
     if a.both:
         print()
-        show("[옛 자] 모든 `.md` — 2026-11-12 까지의 자 · 짝은 상한 10%",
+        show(DL.t("measure.vol_ruler_old"),
              measure(root, False, add, reviewed=False), add, CAP_OLD)
         print()
-        show("[다른 자] 빈 줄을 «뺀다» — 뜻은 통하나 상한과 짝이 아니다",
+        show(DL.t("measure.vol_ruler_other"),
              measure(root, True, add), add)
         print()
-        print("🔴 자마다 값이 갈린다 — 상한을 어느 자로 세웠는지가 판정을 가른다.")
+        print(DL.t("measure.vol_rulers_differ"))
 
     if a.census:
         m = measure(root, False)
         c = census(root)
         print()
-        print("[census] 후보가 «아닌» 줄의 때 부사 — 전수")
+        print(DL.t("measure.vol_census"))
         for w, n in sorted(c["hit"].items(), key=lambda x: -x[1]):
             if not n:
                 continue
             after = (m["num"] + n) * 100 / m["den"]
-            mark = "안" if m["num"] + n <= m["den"] * CAP else "밖"
-            print(f"  {n:>4}줄  {w:<5} → 넣으면 {after:.2f}% (상한 {mark})")
+            mark = DL.t("measure.vol_inside" if m["num"] + n <= m["den"] * CAP else "measure.vol_outside")
+            print(DL.t("measure.vol_census_row", count=f"{n:>4}", word=f"{w:<5}", pct=f"{after:.2f}", mark=mark))
             for s in c["sample"][w]:
                 print(f"          {s}")
         zero = [w for w, n in c["hit"].items() if not n]
         if zero:
-            print(f"  실물 0 — 넣지 않는다: {' · '.join(zero)}")
+            print(DL.t("measure.vol_zero", words=" · ".join(zero)))
     return 0
 
 

@@ -24,6 +24,9 @@ import helpers
 sys.path.insert(0, str(helpers.REPO / "skills" / "doc-split" / "scripts"))
 import split_verify as V  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
+
 HAVE_GIT = shutil.which("git") is not None
 
 
@@ -120,7 +123,7 @@ class CheckAnswers(unittest.TestCase):
     def test_lost_chain_item_is_reported(self):
         before = {"items": {"SyRS": ["SR-01", "SR-02"]}, "taken": {}}
         after = {"items": {"SyRS": ["SR-01"]}, "taken": {}}
-        self.assertEqual([("items", "SyRS", "사라짐", ["SR-02"])], V.compare_chain(before, after))
+        self.assertEqual([("items", "SyRS", MA.rendered("split_verify.chain_gone", "ko"), ["SR-02"])], V.compare_chain(before, after))
         self.assertEqual([], V.compare_chain(before, before))
 
 
@@ -265,10 +268,10 @@ class EndToEnd(unittest.TestCase):
         root = self.make(READS_ALL)
         self.split(root)
         rc, out = self.run_tool(root)
-        self.assertIn("1) 문장 — 빠진 줄 0 · 바뀐 줄 0", out, out)
-        self.assertIn("줄어듦 0", out, out)   # 나누기 전 트리의 줄끝 · 링크 깊이가 거짓 차이를 내지 않는다
-        self.assertIn("3) 근거 이음 — 끊긴 문서 0", out, out)
-        self.assertIn("시험 — 나눈 뒤에만 실패 0", out, out)
+        self.assertIn(MA.rendered("split_verify.text_head", "ko", missing=0, changed=0), out, out)
+        self.assertIn(MA.message_parts("split_verify.check_head", "ko")[1] + " 0", out, out)   # 나누기 전 트리의 줄끝 · 링크 깊이가 거짓 차이를 내지 않는다
+        self.assertIn(MA.rendered("split_verify.source_head", "ko", count=0), out, out)
+        self.assertIn(MA.rendered("split_verify.tests_new_fail", "ko", count=0).strip(), out, out)
         self.assertNotEqual(2, rc, out)
 
     def test_dropped_line_and_changed_word_are_flagged(self):
@@ -277,8 +280,8 @@ class EndToEnd(unittest.TestCase):
                    swap=("이 줄을 경로로", "이 줄을 길로"))
         rc, out = self.run_tool(root)
         self.assertEqual(1, rc, out)
-        self.assertIn("1) 문장 — 빠진 줄 1 · 바뀐 줄 1", out, out)
-        self.assertIn("빠진 낱말: 경로로 · 들어온 낱말: 길로", out, out)
+        self.assertIn(MA.rendered("split_verify.text_head", "ko", missing=1, changed=1), out, out)
+        self.assertIn(MA.rendered("split_verify.changed_line", "ko", line='', text='', gone='경로로', added='길로').split("\n")[1].strip(), out, out)
 
     def test_check_reading_the_old_path_loses_its_answer(self):
         """SR-162 검증 칸 — 그 문서를 경로로 읽던 검사가 나뉜 파일을 못 읽으면 드러난다."""
@@ -286,7 +289,7 @@ class EndToEnd(unittest.TestCase):
         self.split(root)
         rc, out = self.run_tool(root)
         self.assertEqual(1, rc, out)
-        self.assertIn("시험 — 나눈 뒤에만 실패 1", out, out)
+        self.assertIn(MA.rendered("split_verify.tests_new_fail", "ko", count=1).strip(), out, out)
         self.assertIn("test_second_section_is_in_the_document", out, out)
 
     def test_engine_is_found_without_the_argument(self):
@@ -346,18 +349,18 @@ class SiblingEndToEnd(unittest.TestCase):
 
     def test_parts_narrow_the_set_to_original_and_new_file(self):
         rc, out = self.run_tool("--entry", "documents/spec/050_a.md", "--parts", "documents/spec/053_b.md")
-        self.assertIn("나뉜 파일 1개", out, out)
-        self.assertIn("1) 문장 — 빠진 줄 0 · 바뀐 줄 0", out, out)
-        self.assertNotIn("나누기 밖의 변경", out, out)      # 지도(README.md)는 나누기 밖으로 세지 않는다
-        self.assertIn("3) 근거 이음 — 끊긴 문서 1", out, out)
-        self.assertIn("053_b.md(가리킴 0)", out, out)      # 끊긴 문서를 지우지 않고 표지만 단다
+        self.assertIn(MA.message_parts("split_verify.head", "ko")[-2] + " 1" + MA.message_parts("split_verify.head", "ko")[-1], out, out)
+        self.assertIn(MA.rendered("split_verify.text_head", "ko", missing=0, changed=0), out, out)
+        self.assertNotIn(MA.message_parts("split_verify.outside_changes", "ko")[0], out, out)      # 지도(README.md)는 나누기 밖으로 세지 않는다
+        self.assertIn(MA.rendered("split_verify.source_head", "ko", count=1), out, out)
+        self.assertIn(MA.rendered("split_verify.pointers", "ko", file='053_b.md', count=0), out, out)      # 끊긴 문서를 지우지 않고 표지만 단다
         self.assertNotIn("051_other.md", out, out)         # 무관한 형제는 나뉜 집합이 아니다
-        self.assertNotIn("README.md(가리킴", out, out)      # 지도는 근거 이음 집합이 아니다
+        self.assertNotIn(MA.rendered("split_verify.pointers", "ko", file='README.md', count='').rstrip(")").rstrip(), out, out)      # 지도는 근거 이음 집합이 아니다
         self.assertEqual(1, rc, out)
 
     def test_readme_entry_without_parts_warns_and_keeps_old_behaviour(self):
         rc, out = self.run_tool("--entry", "documents/spec/README.md", "--original", "documents/spec/050_a.md")
-        self.assertIn("형제 파일 꼴로 보인다", out, out)
+        self.assertIn(MA.rendered("split_verify.looks_sibling", "ko"), out, out)
         self.assertIn("051_other.md", out, out)            # 동작은 그대로 — 폴더 전체가 나뉜 집합이다
         self.assertNotEqual(2, rc, out)
 

@@ -11,6 +11,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
+
 NL = chr(10)
 
 REPO = Path(__file__).resolve().parent.parent
@@ -301,7 +304,7 @@ def test_sync_is_idempotent(tmp_path: Path) -> None:
     root = _with_skill(tmp_path,
                        "규모를 재지 않는다 ([구성]<!--r478213905566-->)" + NL)
     r = _run(root, "--sync-skills", "--auto-key")
-    assert "이미 맞다" in r.stdout
+    assert MA.rendered("gen_tags.refs_current") in r.stdout
     assert _run(root, "--check").returncode == 0
 
 
@@ -325,7 +328,7 @@ def test_repo_without_skills_stays_quiet(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"documentation_system/03b.md": SEC + "\n"})
     r = _run(root, "--sync-skills")
     assert r.returncode == 0
-    assert "이미 맞다" in r.stdout
+    assert MA.rendered("gen_tags.refs_current") in r.stdout
 
 def test_section_number_follows_the_hidden_key(tmp_path: Path) -> None:
     """🔴 절이 이사하면 «절 번호까지» 따라 바뀐다 — 열쇠가 숨은 번호이기 때문이다.
@@ -558,7 +561,7 @@ def test_path_rewrite_is_idempotent(tmp_path: Path) -> None:
     r = _run(root, "--sync-refs")
     after = (root / "documents" / "Works" / "x" / "plan.md").read_bytes()
     assert before == after
-    assert "이미 맞다" in (r.stdout + r.stderr)
+    assert MA.rendered("gen_tags.refs_current") in (r.stdout + r.stderr)
 
 
 def test_plain_section_reference_still_works(tmp_path: Path) -> None:
@@ -955,7 +958,7 @@ def test_self_reference_is_already_in_sync_for_check(tmp_path: Path) -> None:
     _run(root, "--sync-refs")
     _run(root)
     r = _run(root, "--check")
-    assert "표기가 사전과 다르다" not in (r.stdout + r.stderr), r.stdout + r.stderr
+    assert MA.message_head("gen_tags.refs_differ") not in (r.stdout + r.stderr), r.stdout + r.stderr
 
 
 # ── 사전 진입점 링크의 열쇠 — 날짜만 바뀌는 되풀이 (Q-275 · 2026-09-25) ──────────
@@ -986,7 +989,7 @@ def test_convert_links_leaves_the_dictionary_alone(tmp_path: Path) -> None:
     before = _dict_of(root).read_bytes()
     r = _run(root, "--convert-links")
     assert r.returncode == 0, r.stderr
-    assert "사전 갱신" not in r.stdout
+    assert MA.message_head("gen_tags.dict_updated") not in r.stdout
     assert _dict_of(root).read_bytes() == before
 
 
@@ -1186,7 +1189,7 @@ def test_sync_refs_check_caps_lines_per_file(tmp_path: Path) -> None:
     _run(root)
     out = _run(root, "--sync-refs", "--check").stdout
     assert out.count("documents/sub/b.md:") == 5, out
-    assert "나머지 2" in out, out
+    assert MA.rendered("gen_tags.diff_more", count=2) in out, out
 
 
 def test_refs_only_fixes_references_and_leaves_dictionaries(tmp_path: Path) -> None:
@@ -1215,4 +1218,4 @@ def test_parallel_branch_without_refs_only_is_told(tmp_path: Path) -> None:
     (root / "documents" / "c.md").write_bytes(f"# 새{NL}{NL}새 [틀림]<!--r478213905566-->{NL}".encode("utf-8"))
     r = _run(root, "--sync-refs")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert "--refs-only" in r.stdout + r.stderr, r.stdout + r.stderr
+    assert MA.has_parts(r.stdout + r.stderr, "gen_tags.parallel_branch"), r.stdout + r.stderr

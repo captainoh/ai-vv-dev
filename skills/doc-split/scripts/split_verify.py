@@ -153,9 +153,9 @@ def compare_chain(before: dict, after: dict) -> list[tuple[str, str, str, list]]
             lost = sorted(set(b.get(layer, [])) - set(a.get(layer, [])))
             got = sorted(set(a.get(layer, [])) - set(b.get(layer, [])))
             if lost:
-                out.append((kind, layer, "사라짐", lost))
+                out.append((kind, layer, _t("split_verify.chain_gone"), lost))
             if got:
-                out.append((kind, layer, "생김", got))
+                out.append((kind, layer, _t("split_verify.chain_new"), got))
     return out
 
 
@@ -166,7 +166,7 @@ def run_findings(engine: Path, tree: Path) -> list[dict]:
     try:
         return json.loads(p.stdout or "[]")
     except json.JSONDecodeError as e:
-        raise Fail(f"문서 검사기의 답을 못 읽었다 ({tree}): {e} — {(p.stderr or '')[:200]}") from e
+        raise Fail(_t("split_verify.findings_unreadable", tree=tree, error=e, stderr=(p.stderr or '')[:200])) from e
 
 
 def run_chain(engine: Path, tree: Path) -> dict:
@@ -175,7 +175,7 @@ def run_chain(engine: Path, tree: Path) -> dict:
                         "--engine", str(engine)],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     if p.returncode != 0:
-        raise Fail(f"사슬 셈을 못 했다 ({tree}): {(p.stderr or p.stdout)[:300]}")
+        raise Fail(_t("split_verify.chain_failed", tree=tree, output=(p.stderr or p.stdout)[:300]))
     return json.loads(p.stdout)
 
 
@@ -192,13 +192,13 @@ FAILED = re.compile(r"^(?:FAILED|ERROR) (\S+)")
 def run_tests(tree: Path) -> tuple[set[str] | None, str]:
     """(실패한 시험, 건너뛴 까닭). 시험이 없으면 None 과 까닭을 낸다 — 건너뛴 것을 조용히 넘기지 않는다."""
     if not (tree / "tests").is_dir():
-        return None, "시험이 없다(tests/)"
+        return None, _t("split_verify.no_tests")
     p = subprocess.run([sys.executable, "-X", "utf8", "-m", "pytest", "tests", "-q",
                         "-p", "no:cacheprovider"],
                        cwd=tree, capture_output=True, text=True, encoding="utf-8", errors="replace")
     out = (p.stdout or "") + (p.stderr or "")
     if "No module named pytest" in out:
-        return None, "pytest 가 없다"
+        return None, _t("split_verify.no_pytest")
     return {m.group(1) for m in map(FAILED.match, out.splitlines()) if m}, ""
 
 
@@ -285,6 +285,26 @@ def outside_changes(top: Path, base: str, prefix: str, keep: set[str]) -> list[s
 
 # ── 몸통 ──────────────────────────────────────────────────────────────────
 
+_DL = None   # 엔진 폴더의 display_language — find_engine 이 찾은 자리에서 불러온다(경로를 찾는 길은 하나)
+
+
+def _load_dl(engine: Path):
+    """엔진 폴더의 표시 언어 모듈 — 사전도 그 엔진 옆(`messages/`)에 있다(DD-RM-89 «사전은 한 자리»)."""
+    global _DL
+    if str(engine) not in sys.path:
+        sys.path.insert(0, str(engine))
+    import display_language  # noqa: PLC0415
+    _DL = display_language
+    return _DL
+
+
+def _t(name: str, **values: object) -> str:
+    """알림 문장 — 엔진을 아직 안 불렀으면(시험이 함수를 바로 부를 때) 위로 올라가 찾는다."""
+    if _DL is None:
+        _load_dl(find_engine(None))
+    return _DL.t(name, **values)
+
+
 def find_engine(given: str | None) -> Path:
     """판정 엔진 자리 — 주지 않으면 이 파일 위로 올라가며 `scripts/check_docs.py` 를 찾는다.
 
@@ -294,13 +314,14 @@ def find_engine(given: str | None) -> Path:
     for c in cands:
         if (c / "check_docs.py").is_file() and (c / "check_doc_staleness.py").is_file():
             return c.resolve()
-    raise Fail("판정 엔진을 못 찾았다 — --engine <ai_agent_skills>/scripts 를 준다")
+    # 🔴 사전 밖 영어 한 줄 — 엔진(사전 자리)을 찾기 «전» 이라 사전을 못 읽는다. 좁은 예외로 두고 늘리지 않는다.
+    raise Fail("cannot find the check engine — pass --engine <ai_agent_skills>/scripts")
 
 
 def split_set(root: Path, entry: Path) -> list[Path]:
     folder = entry.parent if entry.name.lower() == "readme.md" else entry.with_suffix("")
     if not folder.is_dir():
-        raise Fail(f"나뉜 파일의 폴더가 없다: {folder.relative_to(root).as_posix()}/")
+        raise Fail(_t("split_verify.no_split_folder", folder=folder.relative_to(root).as_posix()))
     return [entry] + sorted(p for p in folder.rglob("*.md") if p != entry)
 
 
@@ -314,7 +335,7 @@ def parts_set(root: Path, entry: Path, parts: list[str]) -> list[Path]:
     for p in parts:
         f = (root / p).resolve()
         if not f.is_file():
-            raise Fail(f"--parts 의 파일이 없다: {p}")
+            raise Fail(_t("split_verify.no_part", path=p))
         if f not in out:
             out.append(f)
     return out
@@ -338,7 +359,7 @@ def rel_of(root: Path, p: Path) -> str:
 def head(items: list, fmt) -> list[str]:
     lines = [fmt(x) for x in items[:SHOW]]
     if len(items) > SHOW:
-        lines.append(f"      … {len(items) - SHOW}건 더")
+        lines.append(_t("split_verify.more", count=len(items) - SHOW))
     return lines
 
 
@@ -347,7 +368,7 @@ def verify(root: Path, entry_arg: str, original_arg: str | None, base: str, engi
     root = root.resolve()
     entry = (root / entry_arg).resolve()
     if not entry.is_file():
-        raise Fail(f"진입 파일이 없다: {entry_arg}")
+        raise Fail(_t("split_verify.no_entry", path=entry_arg))
     top = Path(git(root, "rev-parse", "--show-toplevel").strip()).resolve()
     prefix = root.relative_to(top).as_posix()
     prefix = "" if prefix == "." else prefix + "/"
@@ -356,7 +377,7 @@ def verify(root: Path, entry_arg: str, original_arg: str | None, base: str, engi
     if parts:
         # 형제 꼴은 원래 파일이 그 자리에 남는다 — 진입 파일이 곧 원래 파일이다.
         if original_arg and (root / original_arg).resolve() != entry:
-            raise Fail("--parts 꼴은 진입 파일이 원래 파일이다 — --entry 에 원래 파일을 주고 --original 은 뺀다")
+            raise Fail(_t("split_verify.parts_entry_is_original"))
         files = parts_set(root, entry, parts)
         # 그 폴더의 파일 지도를 함께 고친다 — «나누기 밖» 으로 세지 않되 근거 이음 집합에는 넣지 않는다.
         readme = entry.parent / "README.md"
@@ -365,8 +386,7 @@ def verify(root: Path, entry_arg: str, original_arg: str | None, base: str, engi
     else:
         files = split_set(root, entry)
         if looks_sibling(root, entry, original_arg):
-            notes.append("형제 파일 꼴로 보인다 — 폴더 전체를 나뉜 집합으로 읽는다 · 좁히려면 "
-                         "--entry <원래 파일> --parts <새 파일…>")
+            notes.append(_t("split_verify.looks_sibling"))
     rels = [rel_of(root, p) for p in files]
     original = (original_arg or rel_of(root, entry)).replace("\\", "/")
 
@@ -379,7 +399,7 @@ def verify(root: Path, entry_arg: str, original_arg: str | None, base: str, engi
         before_root = wt / prefix if prefix else wt
         orig_file = before_root / original
         if not orig_file.is_file():
-            raise Fail(f"나누기 전 원본이 {base} 에 없다: {original} — 원래 경로를 --original 로 준다")
+            raise Fail(_t("split_verify.no_original", base=base, original=original))
         return report(root, top, prefix, base, engine, before_root, orig_file, original, files, rels,
                       notes, also_keep)
     finally:
@@ -392,13 +412,13 @@ def verify(root: Path, entry_arg: str, original_arg: str | None, base: str, engi
 def report(root: Path, top: Path, prefix: str, base: str, engine: Path, before_root: Path,
            orig_file: Path, original: str, files: list[Path], rels: list[str],
            notes: list[str] | None = None, also_keep: set[str] | None = None) -> int:
-    print(f"[나눈 뒤 확인] {rels[0]} — 나누기 전: {base}:{original} · 나뉜 파일 {len(files) - 1}개")
+    print(_t("split_verify.head", entry=rels[0], base=base, original=original, count=len(files) - 1))
     for n in notes or []:
         print(f"  ⚠ {n}")
     keep = set(rels) | {original}
     outside = outside_changes(top, base, prefix, keep | (also_keep or set()))
     if outside:
-        print(f"  ⚠ 나누기 밖의 변경 {len(outside)} — 그 차이도 아래에 함께 나온다(나누기는 꼴만 바꾼다)")
+        print(_t("split_verify.outside_changes", count=len(outside)))
         print("\n".join(head(outside, lambda x: f"      {x}")))
     diffs = 0
 
@@ -407,11 +427,11 @@ def report(root: Path, top: Path, prefix: str, base: str, engine: Path, before_r
     after = [x for f in files for x in body_lines(f.read_text(encoding="utf-8", errors="replace"))]
     missing, changed = compare_text(before, after)
     diffs += len(missing) + len(changed)
-    print(f"\n1) 문장 — 빠진 줄 {len(missing)} · 바뀐 줄 {len(changed)}")
-    print("\n".join(head(missing, lambda x: f"   빠진 줄  L{x[0]}: {x[1][:90]}")))
+    print("\n" + _t("split_verify.text_head", missing=len(missing), changed=len(changed)))
+    print("\n".join(head(missing, lambda x: _t("split_verify.missing_line", line=x[0], text=x[1][:90]))))
     print("\n".join(head(changed, lambda x: (
-        f"   바뀐 줄  L{x[0]}: {x[1][:90]}\n"
-        f"            빠진 낱말: {' '.join(x[3]) or '-'} · 들어온 낱말: {' '.join(x[4]) or '-'}"))))
+        _t("split_verify.changed_line", line=x[0], text=x[1][:90],
+           gone=' '.join(x[3]) or '-', added=' '.join(x[4]) or '-')))))
 
     # 2 · 검사의 답 — 두 트리를 같은 엔진으로, 동시에 읽는다
     with ThreadPoolExecutor(max_workers=6) as ex:
@@ -423,20 +443,20 @@ def report(root: Path, top: Path, prefix: str, base: str, engine: Path, before_r
         chain = compare_chain(cb.result(), ca.result())
         (t_before, _), (t_after, why) = tb.result(), ta.result()
     diffs += len(more) + len(less) + len(chain)
-    print(f"\n2) 검사의 답 — 지적 늘어남 {len(more)} · 줄어듦 {len(less)} · 사슬 셈 차이 {len(chain)}")
+    print("\n" + _t("split_verify.check_head", more=len(more), less=len(less), chain=len(chain)))
     print("\n".join(head(more, lambda k: f"   + {k[0]} {k[1]} — {k[2][:80]}")))
     print("\n".join(head(less, lambda k: f"   - {k[0]} {k[1]} — {k[2][:80]}")))
     print("\n".join(head(chain, lambda c: f"   {c[0]} {c[1]} {c[2]}: {' · '.join(c[3][:8])}"
                                           + (" …" if len(c[3]) > 8 else ""))))
     if t_after is None:
-        print(f"   시험 — 건너뜀: {why}")
+        print(_t("split_verify.tests_skipped", why=why))
     else:
         new_fail = sorted(t_after - (t_before or set()))
         diffs += len(new_fail)
-        print(f"   시험 — 나눈 뒤에만 실패 {len(new_fail)}")
+        print(_t("split_verify.tests_new_fail", count=len(new_fail)))
         print("\n".join(head(new_fail, lambda x: f"      {x}")))
     if less:
-        print("   🔴 줄어든 지적은 «그 문서를 읽던 검사가 나뉜 파일을 못 읽는다» 일 수 있다 — 오류 없이 빈 답이다")
+        print(_t("split_verify.fewer_warning"))
 
     # 3 · 근거 이음 — 신선도 검사기가 읽는 대로
     sys.path.insert(0, str(engine))
@@ -444,7 +464,7 @@ def report(root: Path, top: Path, prefix: str, base: str, engine: Path, before_r
     broken = broken_citers(S.collect_source_docs(before_root, [DOCS]),
                            S.collect_source_docs(root, [DOCS]), original, rels)
     diffs += len(broken)
-    print(f"\n3) 근거 이음 — 끊긴 문서 {len(broken)}")
+    print("\n" + _t("split_verify.source_head", count=len(broken)))
     if broken:
         # 가리킴 수는 표지일 뿐 — 끊긴 문서를 지우지 않는다. 닻 · 참조는 Tag 도구가 낸다(두 벌 금지).
         import gen_tags as G  # noqa: PLC0415
@@ -452,17 +472,17 @@ def report(root: Path, top: Path, prefix: str, base: str, engine: Path, before_r
 
         def line(b: tuple[str, list[str]]) -> str:
             lost = b[1][:4]
-            if lost == ["근거 선언이 사라졌다"]:
-                shown = lost
+            if lost == ["근거 선언이 사라졌다"]:   # broken_citers 가 내는 표지 — 화면에는 사전 문장으로
+                shown = [_t("split_verify.source_decl_gone")]
             else:
-                shown = [f"{f}(가리킴 {n})" for f, n in zip(lost, pointer_counts(b[0], lost, anchors, refs))]
-            return (f"   {b[0]}\n      근거 밖: {' · '.join(shown)}" + (" …" if len(b[1]) > 4 else ""))
+                shown = [_t("split_verify.pointers", file=f, count=n) for f, n in zip(lost, pointer_counts(b[0], lost, anchors, refs))]
+            return _t("split_verify.broken_doc", doc=b[0], files=' · '.join(shown)) + (" …" if len(b[1]) > 4 else "")
         print("\n".join(head(broken, line)))
 
     if diffs:
-        print(f"\n[요약] 사람이 볼 차이 {diffs} — «틀렸다» 가 아니다. 늘어난 비율 지적처럼 정당한 차이가 있다")
+        print("\n" + _t("split_verify.summary_diffs", count=diffs))
         return 1
-    print("\n[요약] 차이 없음 — 나누기 전과 같은 답이다")
+    print("\n" + _t("split_verify.summary_same"))
     return 0
 
 
@@ -479,14 +499,16 @@ def main() -> int:
     a = ap.parse_args()
     try:
         engine = find_engine(a.engine)
+        _load_dl(engine).bind(Path(a.root))   # 표시 언어 — 그 루트의 차례(DD-RM-88)
         if a._chain:
             print(json.dumps(chain_dump(engine, Path(a._chain)), ensure_ascii=False))
             return 0
         if not a.entry:
-            raise Fail("--entry 를 준다")
+            raise Fail(_t("split_verify.need_entry"))
         return verify(Path(a.root), a.entry, a.original, a.base, engine, a.parts)
     except Fail as e:
-        print(f"[나눈 뒤 확인] {e}")
+        # 엔진을 찾기 전의 실패는 사전 없이 영어 꼬리표로 낸다(좁은 예외)
+        print(_t("split_verify.failed", error=e) if _DL is not None else f"[split check] {e}")
         return 2
 
 

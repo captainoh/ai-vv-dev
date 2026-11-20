@@ -27,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_docs as C  # noqa: E402
+import display_language as DL  # noqa: E402
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 SHEET = "Traceability.md"
@@ -152,7 +153,7 @@ def splice(cur: str, head: str, table: str) -> str:
     """표 머리 두 줄을 찾아 «그 아래 이어지는 표 행» 만 갈아 끼운다."""
     span = _span(cur, head)
     if span is None:
-        raise SystemExit(f"[gen_trace] 표 머리를 못 찾았다 — 씨앗이 바뀌었나:\n{head}")
+        raise SystemExit(DL.t("gen_trace.no_head", head=head))
     a, b = span
     return cur[:a] + table + cur[b:]
 
@@ -182,13 +183,14 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="어긋나는지만 본다")
     a = ap.parse_args()
     root = a.root.resolve()
+    DL.bind(root)
 
     # 🔴 `doc_roots_or_self` 는 «저장소 루트» 를 준다 — 문서 폴더는 그 아래다.
     for base in C.doc_roots_or_self(root):
         docs = base / "documents"
         sheet = docs / SHEET
         if not sheet.is_file():
-            print(f"[gen_trace] {SHEET} 가 없다 — 건너뛴다")
+            print(DL.t("gen_trace.no_sheet", sheet=SHEET))
             continue
         # 🔴 «바이트로» 읽고 «바이트로» 비교한다 — CRLF 를 접어 읽으면 영영 안 쓰인다.
         raw = sheet.read_bytes()
@@ -197,16 +199,17 @@ def main() -> int:
         new = splice(splice(cur, HEAD_STAGE, stage), HEAD_BROKEN, broken)
 
         rel = sheet.relative_to(root).as_posix()
+        count = stage.count(chr(10)) - 2
         if same_ignoring_updated(cur, new) and raw == cur.encode("utf-8"):
-            print(f"[gen_trace] 이미 최신 ({stage.count(chr(10)) - 2}단)")
+            print(DL.t("gen_trace.up_to_date", count=count))
             continue
         if a.check:
-            print(f"[gen_trace] 🔴 집계가 사슬과 어긋난다: {rel}")
-            print("  --check 없이 다시 실행할 것")
+            print(DL.t("gen_trace.stale", path=rel))
+            print(DL.t("gen_common.rerun_without_check"))
             return 1
         # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
         write_generated(sheet, new)
-        print(f"[gen_trace] 집계 갱신: {rel} ({stage.count(chr(10)) - 2}단)")
+        print(DL.t("gen_trace.updated", path=rel, count=count))
     return 0
 
 

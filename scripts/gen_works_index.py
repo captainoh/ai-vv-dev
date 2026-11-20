@@ -27,6 +27,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+import display_language as DL  # noqa: E402
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 DOCS = "documents"
@@ -118,7 +119,7 @@ def build(works: Path) -> tuple[str, list[str]]:
             continue
         got = parse(rep)
         if not got:
-            missing.append(f"{d.name} (H1 없음)")
+            missing.append(DL.t("gen_works.no_h1", file=d.name))
             continue
         title, done, key = got
         rows.append(f"| `{d.name}` | [{title}]({d.name}/{REPORT}){key} | {done} |\n")
@@ -143,10 +144,11 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
     a = ap.parse_args()
     root = Path(a.root).resolve()
+    DL.bind(root)
 
     targets = [t for r in _doc_roots(root) for t in find_targets(r)]
     if not targets:
-        print(f"[gen_works] 대상이 없다: {DOCS}/{WORKS}/{INDEX} 가 있는 루트에서만 돈다",
+        print(DL.t("gen_works.no_target", path=f"{DOCS}/{WORKS}/{INDEX}"),
               file=sys.stderr)
         return 0
 
@@ -161,19 +163,20 @@ def main() -> int:
     new = head + table
 
     for name in missing:
-        print(f"  (skip) {REPORT} 를 못 읽음: {name}", file=sys.stderr)
+        print(DL.t("gen_works.skip_report", report=REPORT, file=name), file=sys.stderr)
 
     rel = idx.relative_to(root).as_posix()
+    count = table.count(chr(10)) - 2
     if same_ignoring_updated(cur, new) and raw == cur.encode("utf-8"):
-        print(f"[gen_works] 이미 최신 ({table.count(chr(10)) - 2}건)")
+        print(DL.t("gen_works.up_to_date", count=count))
         return 0
     if a.check:
-        print(f"[gen_works] 🔴 색인이 issue 와 어긋난다: {rel}")
-        print("  --check 없이 다시 실행할 것")
+        print(DL.t("gen_works.stale", path=rel))
+        print(DL.t("gen_common.rerun_without_check"))
         return 1
     # 🔴 write_bytes 다 — write_text 는 Windows 에서 LF 를 CRLF 로 바꾼다.
     write_generated(idx, new)
-    print(f"[gen_works] 색인 갱신: {rel} ({table.count(chr(10)) - 2}건)")
+    print(DL.t("gen_works.updated", path=rel, count=count))
     return 0
 
 

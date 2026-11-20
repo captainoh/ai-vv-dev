@@ -21,6 +21,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # scripts/ — 표시 언어 사전
+import display_language as DL  # noqa: E402
+
 # 분수·비 — 「3 / 10」 · 「3 대 10」
 FRAC = re.compile(r"\d+\s*/\s*\d+|\d+\s*대\s*\d+")
 # 한글 수사 — 🔴 경계를 안 쓴다
@@ -53,19 +56,20 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True, type=Path)
     a = ap.parse_args()
+    DL.bind(a.root.resolve())
     sys.path.insert(0, str((a.root / "scripts").resolve()))
     import surface_candidates as S
 
     docs = [p for p in (a.root / "documents").rglob("*.md")
             if layer_of(p.as_posix())]
     variants = {
-        "분수": lambda l: FRAC.search(l),
-        "한글 수사": lambda l: HANGUL_NUM.search(l),
-        "한글 수사 + 단정": lambda l: HANGUL_NUM.search(l) and ASSERT.search(l),
+        DL.t("measure.ul_fraction"): lambda l: FRAC.search(l),
+        DL.t("measure.ul_hangul"): lambda l: HANGUL_NUM.search(l),
+        DL.t("measure.ul_hangul_assert"): lambda l: HANGUL_NUM.search(l) and ASSERT.search(l),
         # 🔴 «볼드 안» 만 — 강조된 수사는 산문이 아니라 «주장» 이다 (2026-08-26 착상)
-        "한글 수사 (볼드 안)": lambda l: any(HANGUL_NUM.search(m) for m in BOLD.findall(l)),
+        DL.t("measure.ul_hangul_bold"): lambda l: any(HANGUL_NUM.search(m) for m in BOLD.findall(l)),
         # 🔴 이것만 «채택됐다» — 나머지 넷은 상한을 넘어 기각된 기록이다
-        "재고 + 수사 (채택 — 이미 C2 안)": lambda l: ADOPTED.search(l),
+        DL.t("measure.ul_adopted"): lambda l: ADOPTED.search(l),
     }
     tot = cur = 0
     add = {k: 0 for k in variants}
@@ -78,11 +82,11 @@ def main() -> int:
         for k, f in variants.items():
             add[k] += len(c2 | {i for i, l in lines if f(l)}) - len(c2)
 
-    print("사슬 문서 %d · 본문 줄 %d" % (len(docs), tot))
-    print("지금 C2 후보          : %4d (%.1f%%)" % (cur, 100 * cur / tot))
+    print(DL.t("measure.ul_docs", docs=len(docs), lines=tot))
+    print(DL.t("measure.ul_current", count="%4d" % cur, pct="%.1f" % (100 * cur / tot)))
     for k, v in add.items():
         pct = 100 * (cur + v) / tot
-        mark = "  상한 넘음" if pct > LIMIT else ""
+        mark = DL.t("measure.ul_over") if pct > LIMIT else ""
         print("  + %-16s : +%-4d → %.1f%%%s" % (k, v, pct, mark))
     return 0
 

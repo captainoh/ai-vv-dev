@@ -10,7 +10,7 @@ tag: t920518014889
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-509 의 일부` — 구현 묶음 2-3b 만 · 2-3a(hook)는 [짝 계획서](../multilingual_hook_notices/work_plan.md) · 2-4 · 2-5 와 묶음 3 은 이 계획 밖 |
+| **대기열** | `Q-509 의 일부` — 구현 묶음 2-3b 만 · 2-3a(hook)는 [짝 계획서](../multilingual_hook_notices/work_plan.md)<!--r942323487127--> · 2-4 · 2-5 와 묶음 3 은 이 계획 밖 |
 | **변경 대상** | `scripts/number_ledger.py`(`Q-515` · `Q-518` 이 고친 뒤의 코드 위에서) · `scripts/gen_tags.py` · `scripts/gen_work_task_index.py` · `scripts/gen_completed_index.py` · `scripts/gen_works_index.py` · `scripts/gen_traceability.py` · `scripts/gen_changelog_index.py` · `scripts/gen_migration_table.py` · `scripts/gen_undecided.py` · `scripts/gen_module_task.py` · `scripts/gen_code_map_index.py`(화면 알림만) |
 | **변경 대상** | `scripts/check_doc_staleness.py` · `scripts/check_change_contract.py`(엔진 머리 문장만) · `scripts/check_all.py` · `scripts/edition_step.py` · `scripts/export_public.py` · `scripts/spec_worktree.py` · `scripts/seed_docs.py`(화면 알림만) · `scripts/repo_plugin.py` · `scripts/replay_hook.py` · `scripts/relink_docs.py` · `scripts/sweep_candidates.py` · `scripts/normalize_frontmatter.py` · `scripts/measure/*.py` · `skills/doc-split/scripts/split_verify.py` |
 | **변경 대상** | `scripts/messages/ko.json` · `scripts/messages/en.json`(이름 `ledger.*` · `gen_tags.*` · `staleness.*` 같은 도구 이름 — en 문장도 이 묶음) |
@@ -66,7 +66,7 @@ tag: t920518014889
 
 ## 5. 물음 — 정함(2026-11-20)
 
-2-3 계획의 물음 여섯은 [짝 계획서](../multilingual_hook_notices/work_plan.md) 의 «물음 — 정함» 절이 갖는다 — 이 묶음에 걸리는 것은 3 · 4 · 5 · 6 이다(나눔 · `--help` 는 2-5 · 계약 문장은 묶음 3 · `check_surface` 는 2-4).
+2-3 계획의 물음 여섯은 [짝 계획서](../multilingual_hook_notices/work_plan.md)<!--r942323487127--> 의 «물음 — 정함» 절이 갖는다 — 이 묶음에 걸리는 것은 3 · 4 · 5 · 6 이다(나눔 · `--help` 는 2-5 · 계약 문장은 묶음 3 · `check_surface` 는 2-4).
 
 ## 6. 검증 계획
 
@@ -98,9 +98,12 @@ tag: t920518014889
 | 날짜 | 사람의 원문 | 무엇을 정했나 |
 |---|---|---|
 | 2026-11-20 | «Q-509 구현묶음 2-3 계획을 진행해줘.» | `Q-509` 칸 트리거가 찼다 |
-| 2026-11-20 | «권고대로 모두 가»(조정자 창 · 물음 여섯과 조정자 의견 «답변-47» 에 대한 답) | 2-3 계획 물음 1 ~ 6 모두 가) — [짝 계획서](../multilingual_hook_notices/work_plan.md) 의 «물음 — 정함» 절 |
+| 2026-11-20 | «권고대로 모두 가»(조정자 창 · 물음 여섯과 조정자 의견 «답변-47» 에 대한 답) | 2-3 계획 물음 1 ~ 6 모두 가) — [짝 계획서](../multilingual_hook_notices/work_plan.md)<!--r942323487127--> 의 «물음 — 정함» 절 |
+| 2026-11-20 | «split_verify — 나) find_engine»(이 창 · 조정자 분석에 대한 답) | `split_verify.py` 를 이번 묶음에서 옮긴다 — `find_engine` 이 찾은 엔진 폴더의 `display_language` 를 쓴다 · 엔진을 못 찾은 실패 줄만 영어 한 줄(좁은 예외) |
 
 ## 변경이력
+
+- **2026-11-20 (2차)** — 판을 올리지 않는다 — 화면 알림 문장만 사전으로 옮겼고, 설정이 없는 따르는 저장소의 출력은 한국어 그대로라 달라지는 것이 없다(규격 · 검사 판정 · 설정 열쇠를 고치지 않았다 · Claude Opus 5.5).
 
 - **2026-11-20** — 최초 작성 — 2-3 계획에서 나눴다(계획 단계 · 커밋하지 않음 · Claude Opus 5.5).
 

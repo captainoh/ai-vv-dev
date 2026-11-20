@@ -37,6 +37,7 @@ from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from doc_scope import SECRET_DIR, read_policy  # noqa: E402
+import display_language as DL  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 DOCS = "documents"                 # 문서 루트 — 비밀 등급 폴더는 그 아래 `secret/<등급>/` 이다
@@ -100,7 +101,7 @@ def load_rules(config: Path) -> Rules:
     data = yaml.safe_load(config.read_text(encoding="utf-8")) or {}
     sec = data.get("public_export") or {}
     if not sec.get("noreply"):
-        raise SystemExit(f"[export_public] {config} 에 public_export.noreply 가 없다")
+        raise SystemExit(DL.t("export.no_noreply", config=config))
     return Rules(noreply=sec["noreply"], emails=list(sec.get("emails") or []),
                  replace=[(str(a), str(b)) for a, b in (sec.get("replace") or [])],
                  name=sec.get("name") or None, remote=sec.get("remote") or None,
@@ -241,7 +242,7 @@ def gate_secrets(copy: Path, rules: Rules, work: Path) -> Gate:
     """
     exe = rules.gitleaks
     if not exe or not Path(exe).is_file():
-        return Gate("비밀값", False, "검사기가 없다 — 장치 설정 `public_export.gitleaks` 에 실행 파일 경로를 적는다")
+        return Gate(DL.t("export.gate_secrets"), False, DL.t("export.secrets_no_scanner"))
     report = work / "gitleaks.json"
     cmd = [exe, "git", str(copy), "--redact", "--no-banner", "--exit-code", "1",
            "--report-format", "json", "--report-path", str(report)]
@@ -250,12 +251,14 @@ def gate_secrets(copy: Path, rules: Rules, work: Path) -> Gate:
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
                        stdin=subprocess.DEVNULL)
     if r.returncode == 0:
-        return Gate("비밀값", True)
+        return Gate(DL.t("export.gate_secrets"), True)
     if r.returncode == 1 and report.is_file():
         found = json.loads(report.read_bytes().decode("utf-8") or "[]")
         where = " · ".join(f"{f['RuleID']} {f['File']} @{f['Commit'][:8]}" for f in found[:5])
-        return Gate("비밀값", False, f"{len(found)}건 — {where} (보고서 {report} · 값은 가렸다)")
-    return Gate("비밀값", False, f"검사기가 실패했다(exit {r.returncode}) — {r.stderr.strip()[-200:]}")
+        return Gate(DL.t("export.gate_secrets"), False,
+                    DL.t("export.secrets_found", count=len(found), where=where, report=report))
+    return Gate(DL.t("export.gate_secrets"), False,
+                DL.t("export.secrets_scanner_failed", code=r.returncode, stderr=r.stderr.strip()[-200:]))
 
 
 def _history_text(copy: Path) -> str:
@@ -273,8 +276,8 @@ def gate_personal(copy: Path, rules: Rules) -> Gate:
     for label, pattern in probes:
         n = len(re.findall(pattern, text, re.I))
         if n:
-            left.append(f"`{label}` {n}건")
-    return Gate("개인 정보", not left, " · ".join(left))
+            left.append(DL.t("export.personal_left", label=label, count=n))
+    return Gate(DL.t("export.gate_personal"), not left, " · ".join(left))
 
 
 ANCHOR_RE = re.compile(r"<!--t(\d{12,})-->|^tag:\s*t(\d{12,})", re.M)
@@ -296,9 +299,10 @@ def gate_anchors(repo: Path, copy: Path) -> Gate:
     """닻 번호 — 사본 끝과 작업 저장소 끝의 집합이 같아야 한다(SR-135). 치환이 주석 안을 바꾸면 여기서 드러난다."""
     a, b = _anchors_at(repo), _anchors_at(copy)
     if a == b:
-        return Gate("닻 번호", True)
+        return Gate(DL.t("export.gate_anchors"), True)
     gone, new = sorted(a - b), sorted(b - a)
-    return Gate("닻 번호", False, f"사라진 {len(gone)} {gone[:5]} · 생긴 {len(new)} {new[:5]}")
+    return Gate(DL.t("export.gate_anchors"), False,
+                DL.t("export.anchors_differ", gone_count=len(gone), gone=gone[:5], new_count=len(new), new=new[:5]))
 
 
 BASELINE_DIR = "baseline"          # 출력 폴더 안의 기준 사본 — 정리하지 않은 clone
@@ -361,8 +365,9 @@ def gate_self(repo: Path, copy: Path, work: Path, rules: Rules) -> Gate:
         report.append(f"== {name} — 사본에만 {len(more)}줄\n" + "\n".join(more))
     _write(work / "self_check.txt", "\n\n".join(report) + "\n")
     if extra:
-        return Gate("공개본 자체", False, f"기준 사본보다 {len(extra)}줄 늘었다 — {work / 'self_check.txt'}")
-    return Gate("공개본 자체", True, "기준 사본보다 늘어난 지적 · 실패 없음")
+        return Gate(DL.t("export.gate_self"), False,
+                    DL.t("export.self_more", count=len(extra), file=work / "self_check.txt"))
+    return Gate(DL.t("export.gate_self"), True, DL.t("export.self_ok"))
 
 
 # ── 이어짐 · 보내기 ([SDD_deploy §14.6]<!--r639521885576--> · [SDD_deploy §14.3]<!--r308453377920-->) ──────
@@ -391,14 +396,13 @@ def check_continuity(copy: Path, remote: str) -> Gate:
     try:
         old = _remote_head(copy, remote, REF)
     except RemoteUnreachable as e:
-        return Gate("이어짐", False, f"공개용 원격에 닿지 못했다 — {e}")
+        return Gate(DL.t("export.gate_continuity"), False, DL.t("export.remote_unreachable", error=e))
     if old is None:
-        return Gate("이어짐", True, "첫 공개 — 원격에 main 이 없다")
+        return Gate(DL.t("export.gate_continuity"), True, DL.t("export.first_publish"))
     _git("fetch", "--quiet", remote, f"refs/heads/{REF}:refs/remotes/public/{REF}", cwd=copy)
     if _git_ok(copy, "merge-base", "--is-ancestor", old, REF):
-        return Gate("이어짐", True, f"앞선 공개본 {old[:8]} 위에 이어진다")
-    return Gate("이어짐", False, f"앞선 공개본 {old[:8]} 이 조상이 아니다 — 정리 규칙이나 지난 이력이 바뀌었다. "
-                                 "force push 하지 않는다 — 사람에게 묻는다(작업 원칙 WP-3.11)")
+        return Gate(DL.t("export.gate_continuity"), True, DL.t("export.continues", old=old[:8]))
+    return Gate(DL.t("export.gate_continuity"), False, DL.t("export.not_ancestor", old=old[:8]))
 
 
 def push_public(copy: Path, commit_map: Path, rules: Rules, excluded_anchors: Path) -> str:
@@ -451,8 +455,7 @@ def rules_notice(repo: Path, fingerprint: str) -> str | None:
     last = last_push(repo)
     if not last or last["fp"] == fingerprint:
         return None
-    return (f"[export_public] 정리 규칙이 마지막 보내기({last['date']} · main {last['public'][:8]})와 다르다 — "
-            f"앞선 공개본 위에 이어지지 않으면 이어짐 확인이 멈춘다 · 그 판의 규칙은 {RULES_COPY_DIR}/ 에 있다")
+    return DL.t("export.rules_changed", date=last["date"], public=last["public"][:8], rules_dir=RULES_COPY_DIR)
 
 
 def record_push(repo: Path, public: str, source: str, fingerprint: str, rules: Rules,
@@ -512,16 +515,16 @@ def check_out_place(repo: Path, out: Path) -> str | None:
     """출력 자리가 작업 저장소 · 작업공간(그 부모 폴더) · 어느 git 작업 트리 안이면 그 까닭, 아니면 None(SR-169)."""
     out, repo = out.resolve(), repo.resolve()
     if out == repo or repo in out.parents:
-        return f"작업 저장소({repo}) 안"
+        return DL.t("export.place_repo", path=repo)
     ws = repo.parent
     if out == ws or ws in out.parents:
-        return f"작업공간({ws}) 안"
+        return DL.t("export.place_workspace", path=ws)
     probe = out
     while not probe.is_dir() and probe != probe.parent:      # 아직 없는 자리 — 가장 가까운 «있는» 조상에서 묻는다
         probe = probe.parent
     r = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=str(probe), capture_output=True,
                        text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
-    return f"git 작업 트리({r.stdout.strip()}) 안" if r.returncode == 0 else None
+    return DL.t("export.place_worktree", path=r.stdout.strip()) if r.returncode == 0 else None
 
 
 def _now() -> datetime:
@@ -536,16 +539,15 @@ def default_out(repo: Path, rules: Rules, kind: str, now: datetime | None = None
     지은 자리도 출력의 자리 검사(SR-169)를 그대로 받는다.
     """
     if not rules.out_root:
-        raise SystemExit("[export_public] --out 도 장치 설정의 public_export.out_root 도 없다 — 출력 자리를 정할 수 없다")
+        raise SystemExit(DL.t("export.no_out_root"))
     root = Path(rules.out_root)
     if not root.is_absolute():
-        raise SystemExit(f"[export_public] public_export.out_root 가 상대경로다({rules.out_root}) — "
-                         "실행 위치에 따라 엉뚱한 폴더가 된다 · 절대경로를 적는다")
+        raise SystemExit(DL.t("export.out_root_relative", path=rules.out_root))
     if not root.is_dir():
-        raise SystemExit(f"[export_public] public_export.out_root 폴더가 없다({root}) — 장치를 준비할 때 한 번 만든다")
+        raise SystemExit(DL.t("export.out_root_missing", path=root))
     out = _free(root.resolve() / f"{(now or _now()):%Y%m%d-%H%M%S}_{kind}")
     if why := check_out_place(repo, out):
-        raise SystemExit(f"[export_public] public_export.out_root 가 {why} 다 — 저장소 · 작업공간 밖으로 옮긴다")
+        raise SystemExit(DL.t("export.out_root_inside", why=why))
     return out
 
 
@@ -639,7 +641,7 @@ def clean_output(repo: Path, out: Path, kind: str, published: set[str], today: s
                 dest = _free(repo / COMMIT_MAPS_DIR / f"{tag}.tsv")
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 _write(dest, "".join(f"{o}\t{n}\n" for o, n in hidden))
-                moved.append(f"대응 {len(hidden)}행 → {dest.relative_to(repo).as_posix()}")
+                moved.append(DL.t("export.moved_map", count=len(hidden), dest=dest.relative_to(repo).as_posix()))
         m, x = out / WORK_DIR / "mailmap", out / WORK_DIR / "expressions"
         if m.is_file() and x.is_file() and \
                 hashlib.sha256(m.read_bytes() + x.read_bytes()).hexdigest() not in _known_fingerprints(repo):
@@ -647,9 +649,9 @@ def clean_output(repo: Path, out: Path, kind: str, published: set[str], today: s
             dest.mkdir(parents=True)
             (dest / "mailmap").write_bytes(m.read_bytes())
             (dest / "expressions").write_bytes(x.read_bytes())
-            moved.append(f"규칙 사본 → {dest.relative_to(repo).as_posix()}")
+            moved.append(DL.t("export.moved_rules", dest=dest.relative_to(repo).as_posix()))
     _rmtree(out)
-    return (" · ".join(moved) or "옮길 것 없음") + " · 지웠다"
+    return DL.t("export.deleted_suffix", moved=" · ".join(moved) or DL.t("export.moved_nothing"))
 
 
 def clean(repo: Path, targets: list[Path], rules: Rules, today: str | None = None) -> int:
@@ -662,28 +664,28 @@ def clean(repo: Path, targets: list[Path], rules: Rules, today: str | None = Non
     plan, stopped = [], 0
     for t in (p.resolve() for p in targets):
         kind = output_kind(t) if t.is_dir() else None
-        why = ("폴더가 없다" if not t.is_dir() else
-               "작업 저장소다" if t == repo or repo in t.parents else
-               "git 저장소다 — 출력이 아니다" if (t / ".git").exists() else
-               "표지(work/ · copy/ · verify/)가 없다 — 내보내기 출력인지 알 수 없다" if not kind else None)
+        why = (DL.t("export.clean_no_folder") if not t.is_dir() else
+               DL.t("export.clean_is_repo") if t == repo or repo in t.parents else
+               DL.t("export.clean_is_git") if (t / ".git").exists() else
+               DL.t("export.clean_no_marker") if not kind else None)
         if why:
-            print(f"  멈춤  {t} — {why}")
+            print(DL.t("export.clean_stop", target=t, why=why))
             stopped += 1
         else:
             plan.append((t, kind))
     published = published_set(rules.remote) if any(k == "export" for _, k in plan) else set()
     for t, kind in plan:
         if kind == "export" and published is None:
-            print(f"  멈춤  {t} — 공개용 원격에 닿지 못했다(또는 장치 설정에 없다) — 공개 이력을 몰라 지우지 않는다")
+            print(DL.t("export.clean_stop_unreachable", target=t))
             stopped += 1
             continue
         try:
-            print(f"  지움  {t} — {clean_output(repo, t, kind, published, today)}")
+            print(DL.t("export.clean_deleted", target=t, result=clean_output(repo, t, kind, published, today)))
         except (OSError, subprocess.CalledProcessError) as e:
-            print(f"  멈춤  {t} — 옮기다 실패해 지우지 않았다: {e}")
+            print(DL.t("export.clean_move_failed", target=t, error=e))
             stopped += 1
-    print(f"[export_public] --clean — 대상 {len(targets)} · 멈춤 {stopped}"
-          + (f" · 옮긴 대응은 {COMMIT_MAPS_DIR}/ 에 있다 — 커밋한다" if (repo / COMMIT_MAPS_DIR).is_dir() else ""))
+    summary = "export.clean_summary_maps" if (repo / COMMIT_MAPS_DIR).is_dir() else "export.clean_summary"
+    print(DL.t(summary, count=len(targets), stopped=stopped, maps_dir=COMMIT_MAPS_DIR))
     return 1 if stopped else 0
 
 
@@ -839,7 +841,7 @@ def gate_review(copy: Path, review_dir: Path, since: str | None = None, today: s
     """
     rules_path = review_dir / REVIEW_RULES
     if not rules_path.is_file():
-        return Gate("공개 전 검토", False, f"검토 규칙이 없다 — {rules_path}")
+        return Gate(DL.t("export.gate_review"), False, DL.t("export.review_no_rules", path=rules_path))
     today = today or date.today().isoformat()
     verdicts = harvest_verdicts(review_dir, today)
     cands = review_candidates(copy, load_review_rules(rules_path), since, origins)
@@ -847,14 +849,13 @@ def gate_review(copy: Path, review_dir: Path, since: str | None = None, today: s
     if pending:
         listed = {h for r in review_dir.glob("*_report.md") for h, _, _ in _report_entries(r)}
         fresh = [c for c in pending if c.hash not in listed]
-        where = write_report(review_dir, fresh, today) if fresh else "앞선 보고서"
-        return Gate("공개 전 검토", False, f"판정이 빈 후보 {len(pending)} — {where} · 판독 · 판정 뒤 다시 돈다")
+        where = write_report(review_dir, fresh, today) if fresh else DL.t("export.review_previous_report")
+        return Gate(DL.t("export.gate_review"), False, DL.t("export.review_pending", count=len(pending), where=where))
     present = set(added_lines(copy))
     moved = [h for h, (v, _, _) in verdicts.items() if v == MOVE and h in present]
     if moved:
-        return Gate("공개 전 검토", False, f"«{MOVE}» 로 판정한 줄 {len(moved)} 이 사본에 남아 있다 — "
-                                           "작업 저장소에서 비밀 등급 폴더로 옮기고 다시 내보낸다")
-    return Gate("공개 전 검토", True, f"후보 {len(cands)} 모두 판정됨")
+        return Gate(DL.t("export.gate_review"), False, DL.t("export.review_moved_left", move=MOVE, count=len(moved)))
+    return Gate(DL.t("export.gate_review"), True, DL.t("export.review_all_judged", count=len(cands)))
 
 
 # ── 1겹 검증 — 받은 그대로 이 장치에서 돈다 ([SDD_deploy §14.7]<!--r153899241775--> · ADR-0043) ──────
@@ -955,7 +956,7 @@ def verify(rules: Rules, out: Path, source: str | None = None) -> list[Gate]:
     """
     src = source or rules.remote
     if not src:
-        raise SystemExit("[export_public] 받을 곳이 없다 — --source 를 주거나 장치 설정에 public_export.remote 를 적는다")
+        raise SystemExit(DL.t("export.no_source"))
     base = out / VERIFY_DIR
     ws, home, venv = base / "ws", base / "home", base / "venv"
     clone = ws / clone_name(rules, src)
@@ -970,32 +971,39 @@ def verify(rules: Rules, out: Path, source: str | None = None) -> list[Gate]:
     logs = base / "logs"
     logs.mkdir(exist_ok=True)
 
-    def step(name: str, cmd: list[str], cwd: Path) -> Gate:
+    def step(key: str, cmd: list[str], cwd: Path) -> Gate:
         r = subprocess.run(cmd, cwd=str(cwd), env=env, capture_output=True, text=True, encoding="utf-8",
                            errors="replace", stdin=subprocess.DEVNULL)
-        log = logs / f"{len(list(logs.iterdir())) + 1:02d}_{name}.txt"
+        log = logs / f"{len(list(logs.iterdir())) + 1:02d}_{key}.txt"
         _write(log, f"$ {' '.join(cmd)}\n\n{r.stdout}\n{r.stderr}")
-        return Gate(name, r.returncode == 0, f"exit {r.returncode} — {log}")
+        return Gate(DL.t(f"export.step_{key}"), r.returncode == 0, f"exit {r.returncode} — {log}")
 
     install, boot = clone / "install" / "install.ps1", clone / "install" / "bootstrap_profile.ps1"
     root_arg = "-WorkspaceRoot '" + str(ws).replace("'", "''") + "'"
     gates = [
-        step("설치", pwsh_cmd(install), clone),
-        step("설치 확인", pwsh_cmd(install, "-Validate"), clone),
-        step("적용", pwsh_cmd(boot, root_arg, "-SkipMcp"), clone),
-        step("적용 확인", pwsh_cmd(boot, root_arg, "-Validate"), clone),
+        step("install", pwsh_cmd(install), clone),
+        step("install_check", pwsh_cmd(install, "-Validate"), clone),
+        step("apply", pwsh_cmd(boot, root_arg, "-SkipMcp"), clone),
+        step("apply_check", pwsh_cmd(boot, root_arg, "-Validate"), clone),
     ]
     subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True, capture_output=True)
     vpy = str(_venv_python(venv))
-    gates.append(step("패키지", [vpy, "-m", "pip", "install", "--quiet", *REQUIRED_PY], clone))
-    gates.append(step("검사", [vpy, "-X", "utf8", "scripts/check_all.py", "--root", "."], clone))
-    gates.append(step("시험", [vpy, "-X", "utf8", "-m", "pytest", "tests", "-q", "-rfE", "-p", "no:cacheprovider"],
+    gates.append(step("packages", [vpy, "-m", "pip", "install", "--quiet", *REQUIRED_PY], clone))
+    gates.append(step("checks", [vpy, "-X", "utf8", "scripts/check_all.py", "--root", "."], clone))
+    gates.append(step("tests", [vpy, "-X", "utf8", "-m", "pytest", "tests", "-q", "-rfE", "-p", "no:cacheprovider"],
                       clone))
     after = home_snapshot(real)
     moved = [rel for rel in WATCH if before[rel] != after[rel]]
-    gates.append(Gate("실제 홈 그대로", not moved,
-                      "바뀐 자리: " + ", ".join(moved) if moved else f"닿는 자리 {len(WATCH)}곳이 그대로다"))
+    gates.append(Gate(DL.t("export.gate_real_home"), not moved,
+                      DL.t("export.home_changed", places=", ".join(moved)) if moved
+                      else DL.t("export.home_same", count=len(WATCH))))
     return gates
+
+
+def gate_line(g: Gate) -> str:
+    """관문 결과 한 줄 — 통과 · 실패와 이름, 있으면 자세한 말."""
+    name = ("export.gate_pass" if g.ok else "export.gate_fail") + ("_detail" if g.detail else "")
+    return DL.t(name, gate=g.name, detail=g.detail)
 
 
 def main() -> int:
@@ -1016,6 +1024,7 @@ def main() -> int:
                     help="--verify 가 받을 곳(기본: 공개용 원격) — 공개 뒤에는 --push 없이 내보낸 <out>/copy 를 준다")
     a = ap.parse_args()
     repo = a.repo.resolve()
+    DL.bind(repo)
     if a.clean:                                     # 출력을 지우는 길은 이것 하나다([DD-TM-10]<!--r500991567046-->)
         return clean(repo, a.clean, load_rules(a.config or repo / "local.config.yaml"))
     config = a.config or repo / "local.config.yaml"
@@ -1023,24 +1032,23 @@ def main() -> int:
     if a.out:                                       # 0 자리를 본다 — 아무것도 만들기 전에(SR-169)
         out = a.out.resolve()
         if why := check_out_place(repo, out):
-            raise SystemExit(f"[export_public] --out 이 {why} 다 — 아무것도 만들지 않는다 · "
-                             "저장소 · 작업공간 밖의 빈 폴더를 준다(기본 자리는 장치 설정 out_root)")
+            raise SystemExit(DL.t("export.out_inside", why=why))
     else:                                           # 0 자리를 정한다 — 장치 설정의 기본 자리 아래 회차 폴더
         rules = load_rules(config)
         out = default_out(repo, rules, "verify" if a.verify else "push" if a.push else "export")
     if out.exists() and any(out.iterdir()):
-        raise SystemExit(f"[export_public] {out} 가 비어 있지 않다 — 빈 폴더를 준다")
-    print(f"[export_public] 출력 {out}")              # 맨 먼저 — 공개 뒤 검증(--source)과 뒷정리(--clean)가 이 경로를 받는다
+        raise SystemExit(DL.t("export.out_not_empty", out=out))
+    print(DL.t("export.output", out=out))              # 맨 먼저 — 공개 뒤 검증(--source)과 뒷정리(--clean)가 이 경로를 받는다
     rules = rules or load_rules(config)
     if a.verify:
         gates = verify(rules, out, a.source)
         for g in gates:
-            print(f"  {'통과' if g.ok else '실패'}  {g.name}" + (f" — {g.detail}" if g.detail else ""))
-        print("[export_public] 1겹 검증 " + ("통과" if all(g.ok for g in gates) else "실패 — 로그를 본다"))
+            print(gate_line(g))
+        print(DL.t("export.verify_passed" if all(g.ok for g in gates) else "export.verify_failed"))
         return 0 if all(g.ok for g in gates) else 1
     dirty = _git("status", "--porcelain", cwd=repo)
     if dirty.strip():
-        print("[export_public] 작업 트리의 미커밋 변경은 사본에 담기지 않는다 — 커밋된 main 만 나간다")
+        print(DL.t("export.dirty_tree"))
     fp = rules_fingerprint(rules)
     notice = rules_notice(repo, fp)                 # 정리 «전» 에 알린다 — 멈추지 않는다(SR-166)
     if notice:
@@ -1050,9 +1058,9 @@ def main() -> int:
     finally:
         # 8 걷는다 — 어느 단에서 끝났든(관문 실패 · 예외 포함) 규칙 파일과 기준 사본을 지운다(SR-167)
         if a.keep:
-            print(f"[export_public] --keep — 규칙 파일 · 기준 사본을 {out} 에 남겼다 · 진단이 끝나면 지운다")
+            print(DL.t("export.kept", out=out))
         elif gone := sweep(out):
-            print(f"[export_public] 출력에서 걷었다 — {' · '.join(gone)}")
+            print(DL.t("export.swept", gone=" · ".join(gone)))
 
 
 def _export(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str) -> int:
@@ -1060,10 +1068,11 @@ def _export(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str)
     r = export_copy(repo, out, rules)
     n = _git("rev-list", "--count", REF, cwd=r.copy).strip()
     n_anchors = len(r.excluded_anchors.read_bytes().splitlines())
-    print(f"[export_public] 사본 {r.copy} · 커밋 {n} · 뺀 경로 {len(r.excluded)} · 뺀 닻 {n_anchors} · 대응표 {r.commit_map}")
+    print(DL.t("export.copy_summary", copy=r.copy, commits=n, paths=len(r.excluded), anchors=n_anchors,
+               commit_map=r.commit_map))
     work = out / WORK_DIR
     gates = [gate_secrets(r.copy, rules, work), gate_personal(r.copy, rules), gate_anchors(repo, r.copy)]
-    gates.append(Gate("공개본 자체", False, "건너뜀(--no-self)") if a.no_self else gate_self(repo, r.copy, work, rules))
+    gates.append(Gate(DL.t("export.gate_self"), False, DL.t("export.self_skipped")) if a.no_self else gate_self(repo, r.copy, work, rules))
     since = None
     if rules.remote:
         gates.append(check_continuity(r.copy, rules.remote))
@@ -1073,22 +1082,21 @@ def _export(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str)
     origins = origin_map(r.commit_map)              # 자리 · 보내기 결과에 원본 커밋을 함께 적는다(SR-164)
     gates.append(gate_review(r.copy, repo / REVIEW_DIR, since, origins=origins))
     for g in gates:
-        print(f"  {'통과' if g.ok else '실패'}  {g.name}" + (f" — {g.detail}" if g.detail else ""))
+        print(gate_line(g))
     if not all(g.ok for g in gates):
-        print("[export_public] 관문을 다 지나지 못했다 — 아무것도 보내지 않는다")
+        print(DL.t("export.gates_failed"))
         return 1
     if not a.push:
-        print("[export_public] 관문을 다 지났다 — 보내려면 --push")
+        print(DL.t("export.gates_passed"))
         return 0
     if not rules.remote:
-        print("[export_public] 장치 설정에 공개용 원격(public_export.remote)이 없다 — 보내지 않는다")
+        print(DL.t("export.no_remote"))
         return 1
     head = push_public(r.copy, r.commit_map, rules, r.excluded_anchors)
     source = origins.get(head, "")
-    print(f"[export_public] 보냈다 — main {head[:8]} (원본 {source[:8]}) · history-map 에 대응표 · 뺀 닻 {n_anchors}")
+    print(DL.t("export.pushed", head=head[:8], source=source[:8], anchors=n_anchors))
     copied = record_push(repo, head, source, fp, rules)
-    print(f"[export_public] 보낸 기록 {PUSH_LOG} 에 한 줄을 더했다 — 커밋한다"
-          + (f" · 규칙이 바뀐 판이라 사본을 {copied} 에 남겼다" if copied else ""))
+    print(DL.t("export.push_logged_copied" if copied else "export.push_logged", log=PUSH_LOG, copied=copied))
     return 0
 
 

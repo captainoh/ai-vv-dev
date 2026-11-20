@@ -26,6 +26,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import export_public as E  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
 from doc_scope import iter_docs  # noqa: E402
 
 NOREPLY = "1000+tester@users.noreply.github.com"
@@ -365,7 +367,7 @@ class TestGatesAndPush(unittest.TestCase):
     def test_secrets_without_scanner_fails(self):
         g = E.gate_secrets(self.r.copy, E.Rules(noreply=NOREPLY), self.tmp)
         self.assertFalse(g.ok, "못 돈 검사를 통과로 치면 안 된다")
-        self.assertIn("검사기", g.detail)
+        self.assertEqual(MA.rendered("export.secrets_no_scanner", "ko"), g.detail)
 
     @unittest.skipUnless(GITLEAKS, "비밀값 검사기가 없다 — 환경변수 GITLEAKS 에 실행 파일 경로를 준다")
     def test_secrets_scanner_finds_planted_token(self):
@@ -384,7 +386,7 @@ class TestGatesAndPush(unittest.TestCase):
     def test_unreachable_remote_is_a_failed_gate_not_an_exit(self):
         g = E.check_continuity(self.r.copy, str(self.tmp / "no_such_remote.git"))
         self.assertFalse(g.ok)
-        self.assertIn("닿지 못했다", g.detail)
+        self.assertTrue(MA.has_parts(g.detail, "export.remote_unreachable", "ko"))
 
     def test_push_then_fast_forward_then_refuse_divergence(self):
         bare = self.tmp / "public.git"
@@ -395,7 +397,7 @@ class TestGatesAndPush(unittest.TestCase):
         r1 = E.export_copy(repo, self.tmp / "p1", rules)
         g = E.check_continuity(r1.copy, str(bare))
         self.assertTrue(g.ok)
-        self.assertIn("첫 공개", g.detail)
+        self.assertEqual(MA.rendered("export.first_publish", "ko"), g.detail)
         head1 = E.push_public(r1.copy, r1.commit_map, rules, r1.excluded_anchors)
         self.assertEqual(_git(bare, "rev-parse", "main").strip(), head1)
         self.assertEqual(_git(bare, "show", "history-map:commit_map.tsv"),
@@ -418,7 +420,7 @@ class TestGatesAndPush(unittest.TestCase):
         r3 = E.export_copy(repo, self.tmp / "p3", changed)
         g3 = E.check_continuity(r3.copy, str(bare))
         self.assertFalse(g3.ok)
-        self.assertIn("force push 하지 않는다", g3.detail)
+        self.assertTrue(MA.has_parts(g3.detail, "export.not_ancestor", "ko"))
 
 
 REVIEW_RULES = """\
@@ -643,7 +645,7 @@ class TestKeepNothingOnlyInOutput(unittest.TestCase):
         code, text = self._main(repo, self.tmp / "o2", "--keep")
         self.assertEqual(code, 1)
         self.assertTrue((self.tmp / "o2" / E.WORK_DIR / "mailmap").is_file())
-        self.assertIn("남겼다", text)
+        self.assertIn(MA.rendered("export.kept", "ko", out=(self.tmp / "o2").resolve()), text)
 
     @unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
     def test_sweep_runs_even_when_a_step_raises(self):
@@ -660,8 +662,9 @@ class TestKeepNothingOnlyInOutput(unittest.TestCase):
         make_repo(repo)
         E.record_push(repo, "a" * 40, "b" * 40, "0" * 64, RULES, today="2026-10-29")   # 작업 트리에서 읽는다
         _, text = self._main(repo, self.tmp / "o")
-        self.assertIn("정리 규칙이 마지막 보내기", text)
-        self.assertLess(text.index("정리 규칙이 마지막 보내기"), text.index("[export_public] 사본"),
+        notice, summary = MA.message_head("export.rules_changed", "ko"), MA.message_head("export.copy_summary", "ko")
+        self.assertIn(notice, text)
+        self.assertLess(text.index(notice), text.index(summary),
                         "정리 «전» 에 알려야 한다")
 
 
@@ -803,7 +806,8 @@ class TestCleanAndPlacement(unittest.TestCase):
         with unittest.mock.patch.object(sys, "argv", argv):
             with self.assertRaises(SystemExit) as cm:
                 E.main()
-        self.assertIn("작업공간", str(cm.exception))
+        self.assertTrue(MA.has_parts(str(cm.exception), "export.out_inside", "ko"))
+        self.assertIn(MA.rendered("export.place_workspace", "ko", path=self.repo.parent.resolve()), str(cm.exception))
         self.assertFalse(out.exists())
 
 
@@ -854,14 +858,14 @@ class TestDefaultOutPlace(unittest.TestCase):
                 E.default_out(self.repo, self.rules("rel_outputs"), "export", now=self.now)
         finally:
             os.chdir(cwd)
-        self.assertIn("상대경로", str(cm.exception))
+        self.assertEqual(MA.rendered("export.out_root_relative", "ko", path="rel_outputs"), str(cm.exception))
         self.assertFalse((self.tmp / "rel_outputs").exists())
 
     def test_stops_when_out_root_folder_is_missing(self):
         missing = self.tmp / "no_such_outputs"
         with self.assertRaises(SystemExit) as cm:
             E.default_out(self.repo, self.rules(str(missing)), "export", now=self.now)
-        self.assertIn("없다", str(cm.exception))
+        self.assertEqual(MA.rendered("export.out_root_missing", "ko", path=missing), str(cm.exception))
         self.assertFalse(missing.exists(), "도구는 out_root 자체를 만들지 않는다")
 
     def test_out_root_inside_the_workspace_is_refused(self):
@@ -869,7 +873,8 @@ class TestDefaultOutPlace(unittest.TestCase):
         inside.mkdir()
         with self.assertRaises(SystemExit) as cm:
             E.default_out(self.repo, self.rules(str(inside)), "export", now=self.now)
-        self.assertIn("작업공간", str(cm.exception))
+        self.assertTrue(MA.has_parts(str(cm.exception), "export.out_root_inside", "ko"))
+        self.assertIn(MA.rendered("export.place_workspace", "ko", path=self.repo.parent.resolve()), str(cm.exception))
 
     @unittest.skipUnless(_has_filter_repo(), "정리 도구(git-filter-repo)가 없다 — `pip install git-filter-repo`")
     def test_main_prints_the_place_first_and_out_wins(self):
@@ -891,10 +896,10 @@ class TestDefaultOutPlace(unittest.TestCase):
             return buf.getvalue().splitlines()
 
         made = self.root.resolve() / "20261029-140509_export"
-        self.assertEqual(run()[0], f"[export_public] 출력 {made}", "지은 자리가 첫 줄이어야 한다")
+        self.assertEqual(run()[0], MA.rendered("export.output", "ko", out=made), "지은 자리가 첫 줄이어야 한다")
         self.assertTrue((made / E.COPY_DIR).is_dir())
         explicit = (self.tmp / "explicit").resolve()
-        self.assertEqual(run("--out", str(explicit))[0], f"[export_public] 출력 {explicit}")
+        self.assertEqual(run("--out", str(explicit))[0], MA.rendered("export.output", "ko", out=explicit))
         self.assertEqual([p.name for p in self.root.iterdir()], [made.name], "--out 을 주면 기본 자리를 쓰지 않는다")
 
 

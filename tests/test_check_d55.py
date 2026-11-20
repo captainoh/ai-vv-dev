@@ -214,6 +214,14 @@ def _next_queue(root: Path) -> int:
     return int(m.group(1))
 
 
+def test_seed_는_표시_언어가_영어여도_다음_번호를_읽는다(tmp_path):
+    """seed 가 발급 도구의 답을 같은 사전 이름에서 지은 꼴로 읽는다 — 문장을 글자로 박지 않는다(DD-RM-89)."""
+    import seed_docs as SD  # noqa: PLC0415
+    _seed(tmp_path, BASE)
+    (tmp_path / ".doccheck.json").write_bytes(b'{"display_language": "en"}')
+    assert SD.next_queue(tmp_path) == 12
+
+
 def test_발급_도구가_차례로_답한_번호는_검사가_받는다(tmp_path):
     """★ 두 입구의 불변식 — `--next-queue` 가 답한 번호를 차례로 적으면 D55 는 조용하다.
 

@@ -30,6 +30,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+import display_language as DL  # noqa: E402
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 from doc_scope import iter_docs  # noqa: E402
 
@@ -107,7 +108,7 @@ def build(root: Path, doc: Path) -> str:
     for f in sorted((doc / LOG_DIR).glob("change_log_*.md")):
         got = parse(f)
         if not got:
-            print(f"  (skip) 머리 형식을 못 읽음: {f.name}", file=sys.stderr)
+            print(DL.t("gen_changelog.skip_bad_head", file=f.name), file=sys.stderr)
             continue
         date, ver, title, target = got
         rows.append((date, ver, title, target, f.name, _key_of(f)))
@@ -156,12 +157,13 @@ def main() -> int:
                     help="문서 폴더 하나만 (root 기준 상대경로). 없으면 자동 발견")
     a = ap.parse_args()
     root = Path(a.root).resolve()
+    DL.bind(root)
 
     targets = discover(root) if a.doc is None else find_targets(root, a.doc)
     if not targets:
         where = a.doc or f"{DOCS}/**/{LOG_DIR}"
-        print(f"[gen_changelog] 대상이 없다: {where} "
-              f"({LOG_DIR}/ 와 {INDEX} 를 «둘 다» 가진 폴더를 찾는다)", file=sys.stderr)
+        print(DL.t("gen_changelog.no_target", where=where, log_dir=LOG_DIR, index=INDEX),
+              file=sys.stderr)
         return 2
 
     stale, wrote = [], []
@@ -190,14 +192,14 @@ def main() -> int:
 
     if stale:
         for rel in stale:
-            print(f"[gen_changelog] 🔴 색인이 로그와 어긋난다: {rel}")
-        print("  --check 없이 다시 실행할 것")
+            print(DL.t("gen_changelog.stale", path=rel))
+        print(DL.t("gen_common.rerun_without_check"))
         return 1
     if wrote:
         for rel in wrote:
-            print(f"[gen_changelog] 색인 갱신: {rel}")
+            print(DL.t("gen_changelog.updated", path=rel))
         return 0
-    print(f"[gen_changelog] 이미 최신 (대상 {len(targets)}개)")
+    print(DL.t("gen_changelog.up_to_date", count=len(targets)))
     return 0
 
 

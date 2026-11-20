@@ -21,6 +21,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 GEN = REPO / "scripts" / "gen_tags.py"
 
@@ -96,7 +99,7 @@ class TagContextTests(unittest.TestCase):
             root = Path(tmp)
             _fixture(root, citers=2)
             r = _run(root, "--context", f"r{TARGET}")
-            self.assertIn("이 절을 가리키는 곳 2건", r.stdout)
+            self.assertIn(MA.rendered("gen_tags.context_in_head", count=2), r.stdout)
             self.assertIn("citer_00.md", r.stdout)
             self.assertIn("citer_01.md", r.stdout)
 
@@ -105,8 +108,8 @@ class TagContextTests(unittest.TestCase):
             root = Path(tmp)
             _fixture(root, citers=1)
             r = _run(root, "--context", f"r{TARGET}", "--lines", "5")
-            self.assertIn("(발췌)", r.stdout)
-            self.assertIn("줄 더 있다", r.stdout)
+            self.assertIn(MA.rendered("gen_tags.context_body_head_cut"), r.stdout)
+            self.assertTrue(MA.has_parts(r.stdout, "gen_tags.context_more_lines"), r.stdout)
             self.assertNotIn("본문 30째 줄이다", r.stdout)
 
     def test_많이_가리켜져도_이웃_상한을_지킨다(self):
@@ -114,9 +117,9 @@ class TagContextTests(unittest.TestCase):
             root = Path(tmp)
             _fixture(root, citers=25)
             r = _run(root, "--context", f"r{TARGET}", "--neighbors", "3")
-            self.assertIn("이 절을 가리키는 곳 25건", r.stdout)
+            self.assertIn(MA.rendered("gen_tags.context_in_head", count=25), r.stdout)
             self.assertEqual(r.stdout.count("  ← "), 4, "3건 + 남은 건수 한 줄이어야 한다")
-            self.assertIn("22건 더 있다", r.stdout)
+            self.assertIn(MA.rendered("gen_tags.context_in_more", count=22), r.stdout)
 
     def test_머리에_재료가_보인다(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -124,7 +127,8 @@ class TagContextTests(unittest.TestCase):
             _fixture(root, citers=1)
             r = _run(root, "--context", f"r{TARGET}")
             # 🔴 이 루트는 사전이 아니라 «지금 훑은 것» 이다 — 날짜를 찍으면 거짓이 된다
-            self.assertIn("재료 지금 훑음", r.stdout)
+            self.assertTrue(MA.has_parts(r.stdout, "gen_tags.context_resolved"), r.stdout)
+            self.assertIn("지금 훑음", r.stdout)        # 재료 값은 데이터다 — 사전 문장이 아니다
 
     def test_못_푼_번호는_알리고_1로_끝난다(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -132,7 +136,7 @@ class TagContextTests(unittest.TestCase):
             _fixture(root, citers=1)
             r = _run(root, "--context", "r999999999999")
             self.assertEqual(r.returncode, 1)
-            self.assertIn("미해소", r.stdout)
+            self.assertIn(MA.rendered("gen_tags.unresolved", num="999999999999"), r.stdout)
 
     def test_파일_닻은_첫_덩어리를_보인다(self):
         with tempfile.TemporaryDirectory() as tmp:

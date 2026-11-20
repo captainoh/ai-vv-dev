@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import seed_docs as S  # noqa: E402
+import message_assert as MA  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -57,7 +58,7 @@ class 조건부_문서(unittest.TestCase):
     def test_안_심었다는_것을_말로_알린다(self) -> None:
         hand = S.HAND_PLACED.get("module")
         self.assertIsNotNone(hand)
-        joined = " ".join(hand)
+        joined = " ".join(MA.rendered(n, "ko") for n in hand)
         self.assertIn("Project_Task.md", joined)
         self.assertIn("module_task.md", joined)
 

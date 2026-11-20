@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,6 +32,9 @@ import helpers  # noqa: F401  — sys.path 에 scripts/ 를 넣어 준다
 from check_change_contract import COMMON_CONTRACT, evaluate, load_rules, changed_files
 from check_change_contract import contract_health
 from check_change_contract import _matches
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402 — 출력은 «이름» 으로 단언한다
 
 RULE = "design-header-to-syrs"
 SPLIT_RULE = "sdd-split-file-to-entry"          # 고유 계약 파일의 규칙(2026-08-07 신설)
@@ -691,12 +695,12 @@ class ContractHealth(unittest.TestCase):
     def test_from_trigger_모르는_자리표시를_잡는다(self):
         out = self._probe(common=self._then('      - from_trigger: "{feature}/feature_plan.md"'))
         self.assertEqual(len(out), 1, out)
-        self.assertIn("모르는 자리표시", out[0])
+        self.assertTrue(MA.has_parts(out[0], "contract.shape_unknown_slot"), out)
 
     def test_from_trigger_글로브를_잡는다(self):
         out = self._probe(common=self._then('      - from_trigger: "{dir}/../*_plan.md"'))
         self.assertEqual(len(out), 1, out)
-        self.assertIn("글로브", out[0])
+        self.assertTrue(MA.has_parts(out[0], "contract.shape_trigger_glob"), out)
 
     # ── from_trigger 목록 — has 와 함께만 (2026-11-20 · 설계 DD-RM-05 · Q-510) ──────────
     def test_from_trigger_목록과_has_는_안_잡는다(self):
@@ -710,24 +714,24 @@ class ContractHealth(unittest.TestCase):
         out = self._probe(common=self._then(
             '      - from_trigger: ["{dir}/a.md", "{dir}/b.md"]'))
         self.assertEqual(len(out), 1, out)
-        self.assertIn("목록인데 has 가 없다", out[0])
+        self.assertTrue(MA.has_parts(out[0], "contract.shape_list_no_has"), out)
 
     def test_from_trigger_목록_안의_글로브를_잡는다(self):
         out = self._probe(common=self._then(
             '      - from_trigger: ["{dir}/a.md", "{dir}/*.md"]\n        has: "x"'))
         self.assertEqual(len(out), 1, out)
-        self.assertIn("글로브", out[0])
+        self.assertTrue(MA.has_parts(out[0], "contract.shape_trigger_glob"), out)
 
     def test_has_홀로는_잡는다(self):
         out = self._probe(common=self._then('      - path: documents\n        has: "x"'))
         self.assertEqual(len(out), 1, out)
-        self.assertIn("from_trigger 없이", out[0])
+        self.assertTrue(MA.has_parts(out[0], "contract.shape_has_alone"), out)
 
     def test_path_와_from_trigger_함께는_잡는다(self):
         out = self._probe(common=self._then(
             '      - path: documents\n        from_trigger: "{dir}/x.md"'))
         self.assertEqual(len(out), 1, out)
-        self.assertIn("함께 적었다", out[0])
+        self.assertTrue(MA.has_parts(out[0], "contract.shape_path_and_trigger"), out)
 
     def _probe(self, own=None, common=None):
         d = tempfile.mkdtemp()
@@ -749,12 +753,12 @@ class ContractHealth(unittest.TestCase):
     def test_고유_계약의_없는_경로를_잡는다(self):
         out = self._probe(own=self.OWN_DEAD_PATH)
         self.assertEqual(len(out), 1, out)
-        self.assertIn("없는 경로", out[0])
+        self.assertTrue(MA.has_parts(out[0], "contract.health_path_missing"), out)
 
     def test_고유_계약의_안_무는_glob_을_잡는다(self):
         out = self._probe(own=self.OWN_DEAD_GLOB)
         self.assertEqual(len(out), 1, out)
-        self.assertIn("아무것도 안 문다", out[0])
+        self.assertTrue(MA.has_parts(out[0], "contract.health_glob_dead"), out)
 
     def test_고유_계약의_실재하는_경로는_안_잡는다(self):
         """🔴 짝 — 이것이 없으면 조건을 넓히다 전량 발화해도 초록이다."""
@@ -765,7 +769,7 @@ class ContractHealth(unittest.TestCase):
         """🔴 3차 사고 재현 — 이 저장소에서 «실재해서» 축 A 로는 안 잡힌다."""
         out = self._probe(common=self.COMMON_PINNED_WHEN)
         self.assertEqual(len(out), 1, out)
-        self.assertIn("박힌 이름", out[0])
+        self.assertTrue(MA.has_parts(out[0], "contract.health_pinned"), out)
 
     def test_공통_계약의_then_경로도_본다(self):
         self.assertEqual(len(self._probe(common=self.COMMON_PINNED_THEN)), 1)
@@ -785,29 +789,29 @@ class ContractHealth(unittest.TestCase):
 
     def test_모양_id_가_없으면_잡는다(self):
         out = self._probe(own=self._rules("  - title: x", "    when:", '      files: ["documents"]'))
-        self.assertTrue(any("id 가 없다" in o for o in out), out)
+        self.assertTrue(any(MA.has_parts(o, "contract.shape_no_id") for o in out), out)
 
     def test_모양_when_files_가_없으면_잡는다(self):
         out = self._probe(own=self._rules("  - id: t", "    when:", '      symbols: ["x"]'))
-        self.assertTrue(any("when.files 가 없다" in o for o in out), out)
+        self.assertTrue(any(MA.has_parts(o, "contract.shape_no_files") for o in out), out)
 
     def test_모양_then_의_what_이_없으면_잡는다(self):
         out = self._probe(own=self._rules("  - id: t", "    when:", '      files: ["documents"]',
                                           "    then:", "      - path: documents"))
-        self.assertTrue(any("what 이 없다" in o for o in out), out)
+        self.assertTrue(any(MA.has_parts(o, "contract.shape_no_what") for o in out), out)
 
     def test_모양_then_의_path_가_없으면_잡는다(self):
         out = self._probe(own=self._rules("  - id: t", "    when:", '      files: ["documents"]',
                                           "    then:", "      - what: x"))
-        self.assertTrue(any("path 가 없다" in o for o in out), out)
+        self.assertTrue(any(MA.has_parts(o, "contract.shape_no_path") for o in out), out)
 
     def test_모양_한_파일_안_id_중복을_잡는다(self):
         out = self._probe(own=self._rules(*self.LIVE_RULE, *self.LIVE_RULE))
-        self.assertTrue(any("id 가 겹친다" in o for o in out), out)
+        self.assertTrue(any(MA.has_parts(o, "contract.shape_dup_id") for o in out), out)
 
     def test_모양_고유_계약의_없는_guard_를_잡는다(self):
         out = self._probe(own=self._rules(*self.LIVE_RULE, "        guard: tests/nope.py::T"))
-        self.assertTrue(any("guard" in o for o in out), out)
+        self.assertTrue(any(MA.has_parts(o, "contract.shape_guard_missing") for o in out), out)
 
     def test_모양_온전한_규칙은_안_잡는다(self):
         """🔴 짝 — 실재하는 guard 까지 붙은 온전한 규칙은 조용해야 한다."""

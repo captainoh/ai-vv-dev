@@ -29,6 +29,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+import display_language as DL  # noqa: E402
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 
@@ -153,7 +154,7 @@ def build(doc: Path) -> str:
     for f in sorted((doc / pdir).glob("phase_*.md")):
         got = parse(f)
         if not got:
-            print(f"  (skip) 파일명 형식을 못 읽음: {f.name}", file=sys.stderr)
+            print(DL.t("gen_work_task.skip_bad_name", file=f.name), file=sys.stderr)
             continue
         num, title, status = got
         rows.append((num, title, MARK.get(status, FALLBACK), f.name, _key_of(f)))
@@ -230,26 +231,28 @@ def main() -> int:
                     help="그 Feature 의 다음 빈 Phase 번호를 답한다 — 사람이 ls 로 고르지 않는다")
     a = ap.parse_args()
     root = Path(a.root).resolve()
+    DL.bind(root)
 
     if a.next is not None:
         feat = Path(a.next) if Path(a.next).is_absolute() else root / a.next
         if not (feat.exists()):
-            print(f"[gen_work_task] 그런 경로가 없다: {a.next}", file=sys.stderr)
+            print(DL.t("gen_work_task.no_such_path", path=a.next), file=sys.stderr)
             return 2
         n, name = next_phase(feat)
         phase_dir = (feat.parent if feat.is_file() else feat)
         if phase_dir.name not in {pd for pd, _ in PHASE_PAIRS}:
             phase_dir = phase_dir / pair_of(phase_dir)[0]
-        print(f"[gen_work_task] 다음 Phase 번호 {n} · 파일 {phase_dir.relative_to(root).as_posix()}/{name}")
-        print("  그 이름은 비어 있다 — 번호는 숫자로 셌다(사전순이 아니다)")
+        path = f"{phase_dir.relative_to(root).as_posix()}/{name}"
+        print(DL.t("gen_work_task.next_phase", n=n, path=path))
+        print(DL.t("gen_work_task.next_phase_note"))
         return 0
 
     targets = ([t for r in _doc_roots(root) for t in find_targets(r, None)]
                if a.doc is None else find_targets(root, a.doc))
     if not targets:
         where = a.doc or f"{DOCS}/{IMPL}/**/{PHASE_DIR}"
-        print(f"[gen_work_task] 대상이 없다: {where} "
-              f"({PHASE_DIR}/ 와 {INDEX} 를 «둘 다» 가진 폴더를 찾는다)", file=sys.stderr)
+        print(DL.t("gen_work_task.no_target", where=where, phase_dir=PHASE_DIR, index=INDEX),
+              file=sys.stderr)
         return 0                     # 🔴 아직 분할 전이면 «정상» 이다 — 2 로 죽지 않는다
 
     stale, wrote = [], []
@@ -272,17 +275,16 @@ def main() -> int:
 
     if stale:
         for rel in stale:
-            print(f"[gen_work_task] 🔴 색인이 Phase 파일과 어긋난다: {rel}")
-        print("  --check 없이 다시 실행할 것")
+            print(DL.t("gen_work_task.stale", path=rel))
+        print(DL.t("gen_common.rerun_without_check"))
         return 1
     if wrote:
         for rel in wrote:
-            print(f"[gen_work_task] 색인 갱신: {rel}")
+            print(DL.t("gen_work_task.updated", path=rel))
     else:
-        print(f"[gen_work_task] 이미 최신 (대상 {len(targets)}개)")
+        print(DL.t("gen_work_task.up_to_date", count=len(targets)))
     for d in skipped_targets(root):
-        print(f"[gen_work_task] 🔴 진입점이 없어 건너뛴다: {d.relative_to(root)} "
-              f"— 그 폴더에 진척 진입점을 만든다(검사 D2 와 같은 자리)")
+        print(DL.t("gen_work_task.no_entry", path=d.relative_to(root)))
     return 0
 
 

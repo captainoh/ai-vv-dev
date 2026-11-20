@@ -31,6 +31,16 @@ from unittest import mock
 import helpers  # noqa: F401  — sys.path 에 scripts/ 를 넣어 준다
 import check_doc_staleness as S
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402 — 출력은 «이름» 으로 단언한다
+
+
+def _like(name: str, **known: object) -> str:
+    """그 알림의 정규식 — 준 값은 그대로, 안 준 자리표시는 아무 글자나 받는다."""
+    import re
+    text = MA.rendered(name, **known)
+    return re.sub(r"\\\{[^}]*\\\}", ".*?", re.escape(text))
+
 
 DOC = """---
 type: sdd
@@ -220,7 +230,7 @@ class MigrateBaseline(unittest.TestCase):
             rc, out = _migrate(r)
             self.assertEqual(0, rc)
             self.assertEqual(_bytes_hash(b"x = 1\n"), self._value(r))
-            self.assertIn("옮김 1", out)
+            self.assertRegex(out, _like("staleness.migrate_result", moved=1))
 
     def test_stale_pair_is_not_moved_and_stays_stale(self):
         """🔴 대조군(라 갈래) — 바이트 · 정규화 둘 다 기준선과 다르면 안 옮기고 STALE 로 남는다."""
@@ -233,8 +243,7 @@ class MigrateBaseline(unittest.TestCase):
             self.assertEqual(0, rc)
             self.assertEqual(old, self._value(r), "STALE 항목을 고쳐 적었다 — 거짓 신선이다")
             self.assertEqual(1, _quiet_check(r), "STALE 이 꺼졌다")
-            self.assertIn("못 옮김(STALE) 1", out)
-            self.assertIn("STALE 1 → 1", out)
+            self.assertRegex(out, _like("staleness.migrate_result", stuck=1, before=1, after=1))
 
     def test_stale_count_is_the_same_on_a_mix(self):
         """🔴 대조군 — 옮길 것 · 그대로 · STALE 이 섞여도 앞뒤 수가 같다."""
@@ -249,8 +258,7 @@ class MigrateBaseline(unittest.TestCase):
             self.assertEqual(1, _quiet_check(r))
             rc, out = _migrate(r)
             self.assertEqual(0, rc)
-            self.assertIn("옮김 1 · 그대로 1 · 못 옮김(STALE) 1", out)
-            self.assertIn("STALE 1 → 1", out)
+            self.assertRegex(out, _like("staleness.migrate_result", moved=1, same=1, stuck=1, before=1, after=1))
             self.assertEqual(1, _quiet_check(r))
 
     def test_after_moving_lf_copy_is_silent(self):
@@ -286,7 +294,7 @@ class MigrateBaseline(unittest.TestCase):
             rc, out = _migrate(r)
             self.assertEqual(0, rc)
             self.assertEqual(_bytes_hash(data), self._value(r))
-            self.assertIn("옮김 0 · 그대로 1", out)
+            self.assertRegex(out, _like("staleness.migrate_result", moved=0, same=1))
 
     def test_dir_source_moves(self):
         with Repo() as r:
@@ -296,7 +304,7 @@ class MigrateBaseline(unittest.TestCase):
             _set_baseline(r, S.byte_sha256_of(r.root / "scripts"), src="scripts/")
             rc, out = _migrate(r)
             self.assertEqual(0, rc)
-            self.assertIn("옮김 1", out)
+            self.assertRegex(out, _like("staleness.migrate_result", moved=1))
             r.src.write_bytes(b"x = 1\n")
             self.assertEqual(0, _quiet_check(r))
 
@@ -305,7 +313,7 @@ class MigrateBaseline(unittest.TestCase):
             r.doc.write_bytes(_doc_with("scripts/engine.py", "scripts/engine.py"))
             self._crlf_old_value(r)
             _rc, out = _migrate(r)
-            self.assertIn("옮김 1 · 그대로 0", out)
+            self.assertRegex(out, _like("staleness.migrate_result", moved=1, same=0))
 
     def test_baseline_outside_root_is_written(self):
         with Repo() as r, tempfile.TemporaryDirectory() as d:
@@ -343,7 +351,7 @@ class MigrateBaseline(unittest.TestCase):
                 rc, out = _migrate(r)
             self.assertEqual(0, rc)
             self.assertEqual(before, r.baseline.read_bytes())
-            self.assertIn("안 고쳤다", out)
+            self.assertIn(MA.rendered("staleness.migrate_nothing"), out)
 
     def test_guard_refuses_when_counts_differ(self):
         """🔴 앞뒤 STALE 수가 다르면 쓰지 않는다 — 규칙이 어긋나도 거짓 신선을 커밋하지 않는다."""
@@ -355,7 +363,7 @@ class MigrateBaseline(unittest.TestCase):
                 rc, out = _migrate(r)
             self.assertEqual(1, rc)
             self.assertEqual(before, r.baseline.read_bytes())
-            self.assertIn("쓰지 않았다", out)
+            self.assertIn(MA.rendered("staleness.migrate_mismatch"), out)
 
     def test_it_prunes_too(self):
         with Repo() as r:
@@ -363,7 +371,7 @@ class MigrateBaseline(unittest.TestCase):
             _set_baseline(r, "abc", doc="documents/gone.md")
             rc, out = _migrate(r)
             self.assertEqual(0, rc)
-            self.assertIn("걷음: 문서 키 1 · 쌍 1", out)
+            self.assertIn(MA.rendered("staleness.pruned_note", docs=1, pairs=1), out)
             self.assertNotIn("documents/gone.md", json.loads(r.baseline.read_bytes().decode("utf-8")))
 
     def test_refuses_to_mix_with_update(self):
@@ -542,7 +550,7 @@ class PruneOrphans(unittest.TestCase):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 S.run(r.root, ["documents"], r.baseline, True, False, "documents/design.md")
-            self.assertIn("걷음: 문서 키 1 · 쌍 2", out.getvalue())
+            self.assertIn(MA.rendered("staleness.pruned_note", docs=1, pairs=2), out.getvalue())
 
     def test_nothing_to_drop_says_nothing(self):
         with Repo() as r:
@@ -550,7 +558,7 @@ class PruneOrphans(unittest.TestCase):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 S.run(r.root, ["documents"], r.baseline, True, False, "documents/design.md")
-            self.assertNotIn("걷음", out.getvalue())
+            self.assertNotIn(MA.message_head("staleness.pruned_note"), out.getvalue())
 
 
 class SourceChanged(unittest.TestCase):
@@ -866,14 +874,14 @@ class FileResolvesAgainstRoot(unittest.TestCase):
             stray.write_bytes(b"# x\n")
             rc, out = self._stamp(r, str(stray))
             self.assertEqual(rc, 2)
-            self.assertIn("루트 밖", out)
+            self.assertTrue(MA.has_parts(out, "staleness.outside_root"), out)
             self.assertNotIn("Traceback", out)
 
     def test_missing_file_is_one_line_and_exit_2(self):
         with Repo() as r:
             rc, out = self._stamp(r, "documents/nope.md")
             self.assertEqual(rc, 2)
-            self.assertIn("찾지 못했다", out)
+            self.assertTrue(MA.has_parts(out, "staleness.file_not_found"), out)
 
     def test_source_notation_is_normalized(self):
         """`./` · 역슬래시가 섞여도 선언과 맞춘다 — 경로는 풀지 않고 표기만 맞춘다."""
@@ -1086,9 +1094,10 @@ class ChangedByThisChange(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 S.run(r.root, ["documents"], r.baseline, update=False, as_json=False)
             text = buf.getvalue()
-            self.assertIn("이번 변경이 근거를 바꾼 것 1", text)
-            self.assertIn("◆ 이번 변경: scripts/engine.py", text)
-            self.assertIn("--file documents/design.md --source scripts/engine.py --update", text)
+            self.assertIn(MA.rendered("staleness.mine", count=1), text)
+            self.assertIn(MA.rendered("staleness.tag_mine") + ": scripts/engine.py", text)
+            self.assertIn(MA.rendered("staleness.hint_review", doc="documents/design.md",
+                                      source="scripts/engine.py"), text)
 
 
 class GeneratedDocs(unittest.TestCase):
@@ -1114,9 +1123,9 @@ class GeneratedDocs(unittest.TestCase):
             r.snapshot()
             r.src.write_bytes(b"x = 2\n")
             text = self._report(r)
-            self.assertIn("생성물", text)
-            self.assertIn("tools/update_metrics.py", text)
-            self.assertIn("다시 지은 뒤", text)
+            self.assertIn(MA.rendered("staleness.regen", count=1), text)
+            self.assertIn(MA.rendered("staleness.hint_regen", generator="tools/update_metrics.py",
+                                      doc="documents/metrics.md"), text)
 
     def test_json_lists_generated_docs_to_rebuild(self):
         with Repo() as r:
@@ -1141,7 +1150,9 @@ class GeneratedDocs(unittest.TestCase):
             r.snapshot()
             r.src.write_bytes(b"x = 2\n")
             self.assertNotIn("regenerate", _json(r.root, r.baseline))
-            self.assertNotIn("생성물", self._report(r))
+            text = self._report(r)
+            self.assertNotIn(MA.message_head("staleness.regen"), text)
+            self.assertNotIn(MA.message_head("staleness.hint_regen"), text)
 
     def test_fresh_generated_doc_is_silent(self):
         """대조군 — 근거가 그대로면 생성물이어도 아무것도 안 뜬다."""
@@ -1265,7 +1276,8 @@ class SiblingFolderSource(unittest.TestCase):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 S.run(r.root, ["documents"], r.baseline, update=False, as_json=False)
-            self.assertIn("documents/split/ (짝 폴더 — documents/split.md 이 선언)", buf.getvalue())
+            self.assertIn("documents/split/" + MA.rendered("staleness.implied_note", doc="documents/split"),
+                          buf.getvalue())
 
 
 class AllUsersStamp(unittest.TestCase):
@@ -1301,8 +1313,7 @@ class AllUsersStamp(unittest.TestCase):
             before = r.baseline.read_bytes()
             rc, out = self._call(r)
             self.assertEqual(0, rc)
-            self.assertIn("미리보기", out)
-            self.assertIn("쌍 4개", out)                   # design · a · b · two
+            self.assertIn(MA.rendered("staleness.all_users_preview", count=4), out)   # design · a · b · two
             self.assertEqual(before, r.baseline.read_bytes(), "🔴 미리보기는 찍지 않는다")
             self.assertEqual(_quiet_check(r), 1)
 
@@ -1313,7 +1324,8 @@ class AllUsersStamp(unittest.TestCase):
             r.src.write_bytes(b"x = 2\n")
             second.write_bytes(b"z = 2\n")
             _, out = self._call(r)
-            self.assertIn("documents/two.md ← scripts/engine.py   · 다른 근거도 바뀜(찍지 않는다): scripts/second.py", out)
+            self.assertIn(MA.rendered("staleness.preview_row_others", doc="documents/two.md",
+                                      key="scripts/engine.py", others="scripts/second.py"), out)
 
     def test_update_stamps_only_that_source_for_every_user(self):
         with Repo() as r:
@@ -1324,7 +1336,7 @@ class AllUsersStamp(unittest.TestCase):
             (r.root / "scripts" / "other.py").write_bytes(b"o = 2\n")
             rc, out = self._call(r, "--update")
             self.assertEqual(0, rc, out)
-            self.assertIn("모아 찍기: 쌍 4개", out)
+            self.assertRegex(out, _like("staleness.all_users_stamped", count=4))
             base = json.loads(r.baseline.read_text(encoding="utf-8"))
             for d in ("documents/design.md", "documents/a.md", "documents/b.md", "documents/two.md"):
                 self.assertEqual(base[d]["scripts/engine.py"], S.sha256_of(r.src), d)

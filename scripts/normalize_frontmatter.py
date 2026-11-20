@@ -36,6 +36,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import display_language as DL  # noqa: E402
+
 # ── [체계 §5.2]<!--r703342184161--> 규격 필드 — 이 순서로 출력한다 ──────────────────
 SPEC_ORDER = [
     "type", "id", "updated", "status", "verdict",
@@ -277,7 +280,7 @@ def process(path, apply):
     if raw_type and raw_type not in VALID_TYPE:
         fields = [(k, v) for k, v in fields if k != "type"]
         fmap.pop("type", None)
-        changes.append(f"[!] type '{raw_type}' 이 §4.2 목록 밖 → 폴더에서 재유도")
+        changes.append(DL.t("normalize.type_out_of_list", value=raw_type))
 
     # 🔴 `status` 가 «있는지» 와 «맞는지» 를 함께 본다.
     #    기본값으로 메우면 키가 없는 문서를 통과시킨다(실측 2건 — metrics.md 계열).
@@ -288,13 +291,13 @@ def process(path, apply):
         if "updated" not in fmap:
             d = latest_date([body])
             if not d:
-                return ["[손으로] updated 를 정할 근거가 본문에 없다"]
-            changes.append(f"updated 신설 <- 본문 최신 날짜 {d}")
+                return [DL.t("normalize.manual_no_updated_basis", tag=DL.t("normalize.manual_tag"))]
+            changes.append(DL.t("normalize.updated_added", date=d))
             fields.append(("updated", [d]))
         else:
             return []
     if fm_lines is None:
-        changes.append("frontmatter 전무 -> 신설")
+        changes.append(DL.t("normalize.no_frontmatter"))
 
     # ── 값 추출 ──────────────────────────────────────────
     title = clean_scalar(fmap.get(TITLE_KEY, []))
@@ -308,7 +311,7 @@ def process(path, apply):
         ko_status = (ko_status + " / " + raw_status).strip(" /")
         fields = [(k, v) for k, v in fields if k != "status"]
         fmap.pop("status", None)
-        changes.append(f"[!] status 값 '{raw_status[:26]}' 이 §4.2.1 목록 밖 → 본문으로")
+        changes.append(DL.t("normalize.status_out_of_list", value=raw_status[:26]))
 
     changelog = list_items(fmap.get(CHANGELOG_KEY, []))
     related = []
@@ -330,29 +333,30 @@ def process(path, apply):
 
     if "updated" not in new:
         d = ko_updated or latest_date(changelog) or latest_date([body]) or created
-        why = "본문"
+        why = DL.t("normalize.why_body")
         if not d:
             d = git_created(path)
-            why = "git 최초 커밋일"
+            why = DL.t("normalize.why_git")
         if not d:
-            return ["[손으로] updated 근거 없음 — 본문에 날짜가 없고 git 에서도 못 구했다"]
+            return [DL.t("normalize.manual_no_updated", tag=DL.t("normalize.manual_tag"))]
         new["updated"] = [d]
-        changes.append(f"updated <- {d} ({why})")
+        changes.append(DL.t("normalize.updated_set", date=d, why=why))
 
     if "type" not in new:
         t = type_from_path(str(path.relative_to(ROOT)))
         if not t:
-            return ["[손으로] type 을 폴더에서 유도할 수 없다"]
+            return [DL.t("normalize.manual_no_type", tag=DL.t("normalize.manual_tag"))]
         new["type"] = [t]
-        changes.append(f"type <- {t} (폴더에서 유도)")
+        changes.append(DL.t("normalize.type_set", type=t))
 
     if "status" not in new:
         # 🔴 기본은 reviewed 다 — 이 문서들은 «작성 중» 이 아니라 «쓰이는 중» 이다
         draft_signals = ("초안", "대기", "미완", "착수 전", "계획 수립")
         is_draft = any(s in ko_status for s in draft_signals)
         new["status"] = ["draft" if is_draft else "reviewed"]
-        why = f"한글 상태 '{ko_status[:22]}'" if ko_status else "신호 없음 -> 쓰이는 중으로 본다"
-        changes.append(f"status <- {new['status'][0]} ({why})")
+        why = (DL.t("normalize.why_ko_status", status=ko_status[:22]) if ko_status
+               else DL.t("normalize.why_no_signal"))
+        changes.append(DL.t("normalize.status_set", status=new["status"][0], why=why))
 
     # source 정규화 + `대상 파일:` 병합
     #   🔴 source 경로는 «저장소 루트 기준» 이다 — 신선도 검사기가 그렇게 읽는다
@@ -360,7 +364,7 @@ def process(path, apply):
     for k, v in notes:
         if k == "대상 파일" and v not in srcitems:
             srcitems.append(v)
-            changes.append("대상 파일 -> source 병합")
+            changes.append(DL.t("normalize.target_merged"))
     notes = [(k, v) for k, v in notes if k != "대상 파일"]
     if srcitems:
         new["source"] = [""] + [f"  - {s}" for s in srcitems]
@@ -382,9 +386,9 @@ def process(path, apply):
     head = []
     if not has_h1 and title:
         head += [f"# {title}", ""]
-        changes.append(f"문서: -> H1 승격 [{title[:34]}]")
+        changes.append(DL.t("normalize.h1_promoted", title=title[:34]))
     elif title:
-        changes.append("문서: 삭제 (본문 H1 이 이미 있다)")
+        changes.append(DL.t("normalize.title_dropped"))
 
     note_lines = []
     if ko_status:
@@ -392,7 +396,7 @@ def process(path, apply):
     note_lines += [f"> **{k}**: {v}" for k, v in notes]
     if note_lines:
         head += ["> [!NOTE]"] + note_lines + [""]
-        changes.append(f"한글 스칼라 {len(note_lines)}건 -> 본문 NOTE 보존")
+        changes.append(DL.t("normalize.note_kept", count=len(note_lines)))
 
     if related:
         head += ["**관련 문서**", ""]
@@ -400,7 +404,7 @@ def process(path, apply):
             label = "" if k == "연관 문서" else f"({k}) "
             head.append(f"- {label}{v}")
         head.append("")
-        changes.append(f"{len(related)}건 관련 문서 -> 본문")
+        changes.append(DL.t("normalize.related_moved", count=len(related)))
 
     # 🔴 변경이력은 «말미» 다 — 본문 뒤, 용어 요약표 앞([체계 §5.1]<!--r682374265893--> · v7.20).
     #    앞에 두면 grep 결과를 «선점» 해 본문 매치가 안 보인다(작업 원칙 WP-14).
@@ -414,7 +418,7 @@ def process(path, apply):
             author = next((v for k, v in notes if k == "작성자"), "")
             suffix = f" 작성자: {author}." if author else ""
             tail += [f"- {created} 최초 작성.{suffix}", ""]
-        changes.append(f"갱신: {len(changelog)}건 -> 말미 ## 변경이력")
+        changes.append(DL.t("normalize.changelog_moved", count=len(changelog)))
 
     # 본문에 용어 요약표가 있으면 그 «앞» 에 끼운다 — 작업 원칙 WP-17 이 용어표를 가장 마지막으로 둔다
     glo = re.search(r"^##\s*.*(?:용어|단어).*(?:요약표|정리).*$", body, re.M)
@@ -453,8 +457,9 @@ def main():
 
     global ROOT, GIT_ROOT, GIT_PREFIX
     root = ROOT = pathlib.Path(a.root)
+    DL.bind(root)
     if not root.is_dir():
-        print(f"[오류] 디렉토리가 아니다: {root}")
+        print(DL.t("normalize.not_dir", root=root))
         return 2
     if not a.no_git:
         GIT_ROOT = (pathlib.Path(a.git_root).resolve() if a.git_root
@@ -467,11 +472,9 @@ def main():
                     GIT_PREFIX = root.resolve().relative_to(GIT_ROOT).as_posix()
                 except ValueError:
                     GIT_PREFIX = "documents"
-            print(f"[git 폴백] {GIT_ROOT} (prefix='{GIT_PREFIX}')"
-                  "  — 본문에 날짜가 없으면 최초 커밋일을 쓴다")
+            print(DL.t("normalize.git_fallback", git_root=GIT_ROOT, prefix=GIT_PREFIX))
         else:
-            print("[git 폴백] 없음 — .git 을 찾지 못했다. "
-                  "사본에서 돌린다면 --git-root 로 원본을 가리켜라")
+            print(DL.t("normalize.git_fallback_none"))
 
     total, touched, manual = 0, 0, 0
     for p in sorted(root.rglob("*.md")):
@@ -480,16 +483,15 @@ def main():
         if not ch:
             continue
         touched += 1
-        if any(c.startswith("[손으로]") for c in ch):
+        if any(c.startswith(DL.t("normalize.manual_tag")) for c in ch):
             manual += 1
         print(f"\n{p.relative_to(root)}")
         for c in ch:
             print(f"    {c}")
 
-    print(f"\n=== 문서 {total} · 변경 {touched} · "
-          f"{'적용' if a.apply else 'DRY-RUN'} ===")
+    print(DL.t("normalize.total_applied" if a.apply else "normalize.total_dry", total=total, touched=touched))
     if manual:
-        print(f"[손으로] {manual}건 — 위 목록에서 '[손으로]' 를 찾아 직접 처리하라")
+        print(DL.t("normalize.manual_count", count=manual, tag=DL.t("normalize.manual_tag")))
     return 0
 
 

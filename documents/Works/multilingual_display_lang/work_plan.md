@@ -11,7 +11,7 @@ tag: t650172987148
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-509 의 일부` — 묶음 2(표시 언어)만 · 묶음 3(문서 언어 — 구조 표현 낱말표)은 이 계획 밖 |
-| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills/060_adopt_publish.md`(새 시나리오 — project 가 표시 언어를 정하고 개인이 덮어쓴다 · [OC-0038]<!--r602379296595--> 의 «알림은 AI 가 옮긴다» 문장) · `documents/OCD/CHANGELOG.md`(한 줄) |
+| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills/060_adopt_publish.md`(새 시나리오 — project 가 표시 언어를 정하고 개인이 덮어쓴다 · [OC-0038]<!--r602379296595--> 의 «알림은 AI 가 옮긴다» 문장) · `documents/OCD/CHANGELOG.md`(한 줄) · `documents/OCD/000_OCD_ai_agent_skills.md`(진입 지도 §3.6 행에 시나리오 번호 — 걸음 1 에서 더함) |
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md`([SR-145]<!--r951162587216--> 철회 표시 — 지우지 않는다) · `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md`(새 요구 — 표시 언어 · 메시지 키 · 카탈로그 빈칸 0 · 언어 추가는 사전만 · project 밖 출력의 언어) · `documents/SyRS/CHANGELOG.md`(한 줄) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/`(새 절 파일 하나 — 카탈로그 · 공용 helper · 설정 읽는 차례 · 메시지 키) · `documents/SDD/020_SDD_rule_monitoring.md`(진입 지도 한 행) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` |
 | **변경 대상** | `documents/SDD/010_SDD_deploy/030_deployer.md` · `documents/SDD/010_SDD_deploy/130_applicator.md`(설치 출력 · `-Language` 인자) · `documents/SDD/010_SDD_deploy/CHANGELOG.md` |
@@ -20,7 +20,7 @@ tag: t650172987148
 | **변경 대상** | `documents/Works/multilingual_display_lang/work_plan.md` · `documents/Works/multilingual_display_lang/work_task.md` · `documents/Works/multilingual_display_lang/walkthrough.md` |
 | **고칠 안만** | 구현 묶음 2-1 ~ 2-5 의 파일(아래 4 절 표) — 각 묶음이 자기 계획 단계에서 «변경 대상» 으로 확정한다 |
 | **고치지 않는 것** | [SR-146]<!--r117557327120-->(구조 낱말을 다른 언어로 바꾸지 않는다) — 묶음 3(문서 언어)의 몫이다(물음 2 · 사람 결정) · `obsidian/chain-review` — `Q-512` · 규격 문서(`documentation_system`) 번역 — `SR-144` 그대로 |
-| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-509` 칸 — «표시 언어(project 기본 + 개인 덮어쓰기 · …)» 는 묶음 1 들이기에서 이미 고쳤다 · 이 묶음은 남은 몫 줄만 갱신) · `documents/.doc_provenance.json` · `.ledger/root/` |
+| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-509` 칸 — «표시 언어(project 기본 + 개인 덮어쓰기 · …)» 는 묶음 1 들이기에서 이미 고쳤다 · 이 묶음은 남은 몫 줄만 갱신 · 그리고 새 대기열 행 `Q-517` — `Guide/system_internals.md` 의 크기 문턱 · 장부 발급 · 이 묶음 변경과 «따로 커밋») · `documents/.doc_provenance.json` · `.ledger/root/` |
 | **들이기 단계에서 생성기가 맞출 파일** | `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Traceability.md` · `documents/Works/README.md` |
 | **제공 · 필요** | 제공 — 사슬 항목(새 `OC` 하나 · 새 `SR` 몇 · 새 `DD` 몇 · 새 `IT` 하나 · 새 ADR) · 필요 — 장부의 번호 · skill `doc-ocd` · `doc-syrs` · `doc-sdd` |
 | **사슬 항목** | 운용 `OC-0038` · 새 `OC` · 요구 `SR-145`(철회) · 새 `SR` · 설계 새 `DD-RM-` · `DD-TM-` 몇 · 시험 새 `IT` |

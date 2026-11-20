@@ -149,7 +149,7 @@ documents/OCD/
 | §3.3 | CLI 배포 · 장치 · plugin · 셸 · 새 세션 — `OC-0008` · `OC-0012` · `OC-0044` · `OC-0045` · `OC-0046` | [030_cli_setup](000_OCD_ai_agent_skills/030_cli_setup.md)<!--r201611719816--> |
 | §3.4 | 여러 저장소 · module · 절 이사 — `OC-0015` · `OC-0016` · `OC-0017` · `OC-0018` · `OC-0019` · `OC-0020` · `OC-0021` · `OC-0022` · `OC-0023` | [040_many_repos](000_OCD_ai_agent_skills/040_many_repos.md)<!--r830851593888--> |
 | §3.5 | 규격 판 · 이행 — `OC-0024` · `OC-0025` · `OC-0026` · `OC-0027` · `OC-0028` · `OC-0029` · `OC-0032` · `OC-0033` | [050_spec_edition](000_OCD_ai_agent_skills/050_spec_edition.md)<!--r553803363752--> |
-| §3.6 | 채택 · 언어 · 비밀 등급 · 공개본 — `OC-0013` · `OC-0014` · `OC-0037` · `OC-0038` · `OC-0039` | [060_adopt_publish](000_OCD_ai_agent_skills/060_adopt_publish.md)<!--r698034207869--> |
+| §3.6 | 채택 · 언어 · 비밀 등급 · 공개본 — `OC-0013` · `OC-0014` · `OC-0037` · `OC-0038` · `OC-0039` · `OC-0047` | [060_adopt_publish](000_OCD_ai_agent_skills/060_adopt_publish.md)<!--r698034207869--> |
 | §3.7 | 조정자 AI 세션이 일을 나눠 맡긴다 — `OC-0041` | [070_work_split](000_OCD_ai_agent_skills/070_work_split.md)<!--r819474426372--> |
 | 변경이력 | 전 절의 이력 — 누적 | [CHANGELOG](CHANGELOG.md)<!--r653280193436--> |
 

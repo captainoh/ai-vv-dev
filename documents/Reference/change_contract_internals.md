@@ -207,10 +207,10 @@ rules:
         what: 카탈로그 행 + 라벨 번역 추가        # ⚠ 없으면 못 따른다
         guard: tests/test_catalog.py::test_covers_every_key
       # 엔진 0.4.0 — path 대신 «트리거마다» 대상을 짓는다. 자리표시는 {dir} · {name} 둘뿐이다
-      - from_trigger: ["{dir}/../feature_plan.md", "{dir}/../CHANGELOG.md"]   # 트리거의 폴더 기준 · .. 은 접는다
-                                                 # 목록은 has 와 함께만 — 하나라도 가리키면 접힌다(2026-11-20)
+      - from_trigger: "{dir}/../feature_task.md"   # 트리거의 폴더 기준 · .. 은 접는다
+                                                 # 목록도 받는다 — has 와 함께만 · 하나라도 가리키면 접힌다
         has: "feature_task/{name}"               # 선택 — 대상의 «지금 내용» 에 있으면 접힌다
-        what: 그 계획서가 이 Phase 를 가리키나
+        what: 그 Feature 의 Phase 색인이 이 Phase 를 가리키나
     note: |
       왜 이 규칙이 생겼는지(선택). 실제 사고를 적어 두면 다음 사람이 이해한다
 ```
@@ -325,6 +325,8 @@ for leaked in ("agent1_build_timeline", "conti_model", "subtitle"):
 ---
 
 ## 변경이력
+
+- **2026-11-20 (2차)** — 예시의 `phase-to-feature-plan` 대상을 지금 공통 계약(Phase 색인 `feature_task.md`)에 맞췄다 — 목록 꼴은 주석으로 남겼다(대기열 `Q-513` · 설계 [DD-RM-05]<!--r442485736559-->).
 
 - **2026-11-20** — `from_trigger` 가 `has` 와 함께면 목록을 받는다 — 흐름도 한 줄 · 완료 판정 표 `done_has` 행 · 예시의 `phase-to-feature-plan` 을 지금 공통 계약(짝 `CHANGELOG.md` 포함)에 맞췄다(대기열 `Q-510` · 설계 [DD-RM-05]<!--r442485736559-->).
 

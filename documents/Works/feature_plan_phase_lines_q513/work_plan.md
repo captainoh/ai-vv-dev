@@ -15,7 +15,8 @@ status: draft
 | **변경 대상** | `skills/doc-impl/SKILL.md`(«Phase 를 닫을 때» 절 차례 3 과 그 아래 알림 둘 — 129~160 행 근처) |
 | **변경 대상** | `documents/change_contract.common.yaml`(`phase-to-feature-plan` 첫 항목 — 대상을 계획서 · 짝 파일에서 Phase 색인 `{dir}/../feature_task.md` 로 · 둘째 항목 `what` 의 «방금 더한 변경이력 날짜» 한 마디) · `tests/test_change_contract.py`(`PhaseToFeaturePlan` — 링크를 계획서에 쓰던 시험을 색인 쪽으로) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/040_relation.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(설계 [DD-RM-05]<!--r442485736559--> 의 `from_trigger` · `has` 예 — 예의 대상이 바뀐다 · 엔진 동작은 그대로) |
-| **변경 대상** | `documents/Reference/change_contract_internals.md` · `documents/Guide/system_internals.md`(같은 예를 옮겨 둔 안내서 — Q-510 이 계획 밖으로 찾은 자리) |
+| **변경 대상** | `documents/Reference/change_contract_internals.md`(같은 예를 옮겨 둔 안내서 — Q-510 이 계획 밖으로 찾은 자리) |
+| **고치지 않은 것(작업 단계)** | `documents/Guide/system_internals.md` — 한 줄을 더하자 `검사 D69` 문턱을 214 B 넘었다 · 그 문단은 엔진 사실이라 지금도 참이다 · 걷었다(2026-11-20 · 조정자에게 보고) |
 | **변경 대상** | `documents/documentation_system/050_format.md`([체계 §5.1]<!--r682374265893--> 셋째 대상 문단에 «Phase 줄은 쓰지 않는다» 한 줄 — 그 밖의 절은 고치지 않는다) · `documents/documentation_system/Decisions/`(새 ADR 한 편 — 번호는 들일 때 `main` 의 다음 번호) · `documents/documentation_system/Decisions/README.md`(결정 지도 한 행) |
 | **변경 대상** | `documents/Implementation/skills/doc_procedure/feature_task/`(새 Phase — skill) · `documents/Implementation/rule_monitoring/relation_checkers/feature_task/`(새 Phase — 계약) · `documents/Implementation/documentation_system/doc_rules/feature_task/`(새 Phase — 규격) · 세 계획서는 **frontmatter 만**(`updated` · `implements`) — 장부 발급: `Phase-skills.doc_procedure-277` · `Phase-rule_monitoring.relation_checkers-237` · `Phase-documentation_system.doc_rules-206` |
 | **변경 대상** | `documents/documentation_system/Changelog/` · `documents/documentation_system/migration_table.md` · `.doccheck.json`(판 올림 차례 — 판 번호는 들일 때) |

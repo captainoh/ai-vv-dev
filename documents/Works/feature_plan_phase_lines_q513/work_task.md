@@ -31,6 +31,27 @@ status: draft
 | 2026-11-20 | 사람의 원문(조정자 전달) «가) 모든 계획서에서 안 씀 (권장)» — 물음 «앞으로 Feature 계획서 Phase 줄을 어떻게 할지» 의 답 · 조정자 지시 «작업 단계 시작».<br>조정자 지시의 요지(사람의 원문이 아니다): 장부에 가지를 열었다(물결 1) · 계약 대상은 Phase 색인 · 엔진 코드 그대로 · 판 올림 · 이행표 «이행 없음» · Phase 셋 발급 · ADR 번호는 들일 때 · 계획서를 가로 확정하고 «판 올림 예측» 첫 마디를 «올림» 으로 · 다음 멈춤 `Q-513 SDD 층`(표면 직접 회차 뒤 · 커밋하지 않음) | 계획서 확정 · SDD 층 — 미커밋 |
 | 2026-11-20 | 사람의 원문(조정자 전달) «Q-512 부터 Q-516 을 묶음으로 병렬 진행하고자 함.» · 고른 답 «둘 묶음 · Q-512 보류 (권장)» · «위임 · Q-513 방식만 사람 (권장)».<br>조정자 지시의 요지(사람의 원문이 아니다): 묶음 B(Q-513) · 이번 걸음은 계획서 보고까지 · 안 둘 이상(모든 계획서 / 문턱 넘은 것만 / 지금은 하지 않음)과 권고 · 판 올림 · 따르는 저장소 이행을 문장 꼴로 · 공통 계약 · 검사 · `doc-impl` · 따르는 저장소(Feature 계획서 96) 영향을 센다 · 커밋하지 않는다 | 계획서 · 진척 · 결과 보고 골격 — 미커밋 · 멈춤 `Q-513 계획` |
 
+## 작업 단계 검사 (2026-11-20 · `check_all` 한 회차 + 고친 뒤 `check_docs` 한 회차)
+
+- **회귀**: 2 실패 · 2991 통과 · 2 건너뜀 · 1 기대된 실패. 계약 시험 파일만은 82 통과 · 1 기대된 실패.
+  - `TestDeployMatrix.test_copy_deployments_match_the_repo` — `skills/doc-impl/SKILL.md` 의 copy 배포본이 가지와 다르다 · `sync_all` 은 들일 때 원래 작업 폴더에서.
+  - `TestRepoAgents.test_repo_agents_blocks_match_workspace` — 작업공간 `CLAUDE.md` 마커 안에 `«들이다»` 행이 없다 · **이 묶음이 고친 파일이 아니다**(템플릿 적용기를 다시 돌릴 일 · 조정자에게 알림).
+- **서식**: `R1` +1(`phase_237.md` 의 시험 이름) → 고쳤다 · `D69` `Guide/system_internals.md` 가 한 줄로 문턱을 214 B 넘었다 → 그 편집을 걷었다 · `W5` +1 · `W6` +2 는 `fafbce98` · `6c798028` 이 «이미 있던 것» 으로 적은 수와 같다 · `D62` +3 은 새 Phase 셋이 색인에 없어서다 — 들일 때 생성기로 다시 짓는다.
+- **생성물**: Phase 색인 · `Tag.md` 둘 · `Works/README.md` · `metrics.md` — 들일 때 공유 파일로 다시 짓는다.
+- **신선도 — 이번 변경이 근거를 바꾼 문서의 판정**(찍기는 들일 때 — `.doc_provenance.json` 이 공유 파일이다):
+
+| 문서 | 판정 |
+|---|---|
+| `SDD/020_SDD_rule_monitoring/040_relation.md` · `Reference/change_contract_internals.md` | 이번에 고쳤다 — 몫 다함 |
+| `Implementation/rule_monitoring/relation_checkers/feature_plan.md` | 몫 아님 — 30 행은 `from_trigger` · `has` 를 일반론으로 말한다 · frontmatter 는 그날 자 · `implements` 에 [DD-RM-05] 가 있다 · 새 규칙대로 Phase 줄을 안 쓴다 |
+| `Implementation/skills/doc_procedure/feature_plan.md` | 몫 아님 — `doc-impl` 차례를 옮겨 적지 않는다 · frontmatter 는 그날 자 |
+| `Integration_Test/Integration_Test.md` | 몫 아님 — 시험 계획(사슬)이라 손대지 않는다 · 엔진 동작은 그대로다 |
+| `SDD/020_SDD_rule_monitoring/090_tests.md` | 몫 아님 — `PhaseToFeaturePlan` 을 적지 않는다 |
+| `SDD/030_SDD_skills.md` · `030_SDD_skills/010_scope.md` · `050_procedures.md` · `055_coordinate.md` | 몫 아님 — `doc-impl` «Phase 를 닫을 때» 를 적지 않는다 |
+| `SDD/040_SDD_documentation_system/030_traceability.md` · `documentation_system/templates.md` | 몫 아님 — 템플릿의 계획서 예 변경이력에 Phase 줄이 없다 |
+| `Implementation/rule_monitoring/regression_tests/feature_plan.md` · `spec_layer/feature_plan.md` | 몫 아님 — 근거가 SDD 짝 폴더 전체이고 바뀐 것은 [DD-RM-05] 한 절이다 |
+| `metrics.md` | 생성물 — 들일 때 다시 짓는다 |
+
 ## 최종 평가 목록
 
 | 자리 | 누가 정했나 | 무엇 |

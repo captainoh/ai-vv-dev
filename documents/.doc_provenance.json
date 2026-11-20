@@ -49,7 +49,7 @@
     "hooks/session_close_notice.py": "e55aa0e4192e84d2d0b6c27e55389da4a1bb37ad487737f161922e1b1090089b",
     "hooks/session_handoff_notice.py": "dd3fe752ad0102050712c953276f0c4bad6ec58325f903775f72b3a4de7481ca",
     "scripts/check_all.py": "c3288fda8294562c71a45f262aa549b6cd3310fa4c7065b165ab59650c5fc9be",
-    "scripts/check_docs.py": "d37a4326b4809ca13c6c864a627abaaa99705e2eefdfc0663bdc1b7aa242a750",
+    "scripts/check_docs.py": "823fb4a2abbfbd9d053820c3d02597de96949daf1dfad280126223ac19c2b8df",
     "scripts/check_change_contract.py": "0964ba1fa4caa2ba03d163ff11a45ca7bf159a43a8fa910883954dc93d82b8f6",
     "scripts/check_doc_staleness.py": "915999a60a43c68add126ebe27cb8ced7d187a425557035efea6996aa5c84df4",
     "scripts/check_answer.py": "22e646395086e6e370e3ac2db2e5a40b42bc24ee34fe4944559f1e40d94fa4ea",
@@ -328,7 +328,7 @@
     "scripts/check_docs.py": "823fb4a2abbfbd9d053820c3d02597de96949daf1dfad280126223ac19c2b8df",
     "scripts/gen_tags.py": "d7b5220b03e498db2f4f6cd1c58b8b6bf262ecfb83ee9c9ba42943a9709cb94e",
     "install/install.ps1": "41623ac9fabd1e102dc25b490b5ec2952a4defe19248f5d878eb8657a85ffd66",
-    ".doccheck.json": "78e9f1364243ead8b8e80b3543bf8638e225371304028670bc4e975675509eeb"
+    ".doccheck.json": "078e1cd03e13c1aededee0b459a4370239413da608cc8a184d50313f1b032bf8"
   },
   "documents/SDD/030_SDD_skills.md": {
     "skills/": "1d8c76f373ccdb8a455ac35e52ab17a042a1c2dcc32046ce7d081405f3e12862",

@@ -374,6 +374,7 @@ tag: t300343585831
 | v8.316 | **이행 없음**(2026-11-20). Phase 를 닫을 때 Feature 계획서 변경이력(또는 짝 `CHANGELOG.md`)에 Phase 줄을 쓰지 않는다 — 그 링크는 생성물 Phase 색인(`feature_task.md`)이 갖는다([체계 §5.1]<!--r682374265893--> 셋째 대상). 이미 있는 Phase 줄은 그때의 사실이라 지우지 않는다. 알아야 할 것 — 판을 밟은 뒤 새 Phase 부터 계획서에 Phase 줄을 쓰지 않고 `gen_work_task_index.py` 로 색인을 다시 짓는다. 공통 계약 `phase-to-feature-plan` 이 색인을 보므로 색인을 안 지으면 운다. |
 | v8.317 | **이행 없음**(2026-11-20). 규격 표에 설정 열쇠 `display_language`(알림 언어 · project 단위)를 더했다 — 열쇠가 없으면 알림은 `doc_language` 를, 그것도 없으면 한국어를 따라 지금과 같다. 알림 언어를 본문 언어와 다르게 쓰려면 `.doccheck.json` 에 그 열쇠를 적는다 |
 | v8.318 | **이행 없음**(2026-11-20). 번호 장부 `reserve Phase` 가 원래 작업 폴더에 아직 없는 새 Feature 의 첫 Phase 를 발급한다 — 그 가지의 계획서 «변경 대상» 에 `documents/Implementation/<Unit>/<Feature>/` 아래 경로가 있어야 한다 · `--feature` 는 지금처럼 두 마디만 받는다. 알아야 할 것 — 병렬 가지에서 새 Feature 를 만들면 계획서에 `…/<Feature>/feature_task/` 를 적고 `open-branch --plan` 으로 연다 · 원래 작업 폴더에 빈 폴더를 만들어 우회하지 않는다 |
+| v8.319 | **이행 없음**(2026-11-20). 기계용 출력(`--json`)의 지적에 `name` 칸이 더해졌을 뿐 있던 칸은 그대로다. 지적을 문장으로 가르던 자리가 있으면 `name` 으로 바꿀 수 있다 |
 
 ---
 

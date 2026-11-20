@@ -1,0 +1,9 @@
+{
+  "alias": "Q-510",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261120-e",
+  "issued_at": "2026-11-20T09:05:01",
+  "by": "local_80d18fa5-6ed5-45c0-bd80-af4be2119186",
+  "purpose": "D69 doc_checker feature_plan 크기 문턱 — 나누기 등록"
+}

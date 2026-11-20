@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 47 | 47 | 0 |
-| SyRS | 217 | 212 | 5 |
-| SDD | 158 | 158 | 0 |
+| SyRS | 217 | 217 | 0 |
+| SDD | 162 | 158 | 4 |
 | Impl | 19 | 11 | 8 |
 | Test | 45 | — | — |
 
@@ -36,11 +36,10 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-222` | SyRS — 아래가 받지 않았다 |
-| `SR-223` | SyRS — 아래가 받지 않았다 |
-| `SR-224` | SyRS — 아래가 받지 않았다 |
-| `SR-225` | SyRS — 아래가 받지 않았다 |
-| `SR-226` | SyRS — 아래가 받지 않았다 |
+| `DD-RM-88` | SDD — 아래가 받지 않았다 |
+| `DD-RM-89` | SDD — 아래가 받지 않았다 |
+| `DD-RM-90` | SDD — 아래가 받지 않았다 |
+| `DD-TM-14` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -219,6 +218,7 @@ tag: t180225282494
 | [SR-203]<!--r263556561443--> 세션이 저절로 읽는 파일 | `020_SDD_rule_monitoring` | **[§2.4](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r718028165068-->** | `검사 D65` — 저장소 단위 · 루트 `CLAUDE.md` 의 존재와 길 (2026-11-13 신설) |
 | [SR-204]<!--r909450208459--> module 루트의 장치 설정 물려받기 | `020_SDD_rule_monitoring` | **[§5.5](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r170893669089-->** | 장치 설정을 찾는 함수 · `검사 D66` — 두 벌이 다르면 알린다 (2026-11-14 신설) |
 | [SR-206]<!--r840698201847--> 다른 CLI 의 저장소 길 | `010_SDD_deploy` | **[§3.1](SDD/010_SDD_deploy/030_deployer.md)<!--r820958177023-->** | 전역 지침 조각(`directives`)의 한 줄 (2026-11-14 신설) |
+| [SR-226]<!--r269511672715--> project 밖 설치 안내의 언어 | `010_SDD_deploy` | **[§3.2](SDD/010_SDD_deploy/030_deployer.md)<!--r171647537070-->** | 설치 인자 `-Language` · 첫머리 안내 (2026-11-20 신설) |
 | [SR-205]<!--r102336904891--> 회귀 시험의 실행 환경 | `020_SDD_rule_monitoring` | **[§2.5](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r116480448600-->** | `check_all` 13단계의 `test_python` (2026-11-14 신설) |
 | [SR-18]<!--r838906753666--> 줄끝 — 원인 | `020_SDD_rule_monitoring` | **[§11](SDD/020_SDD_rule_monitoring/110_eol.md)<!--r962239496057-->** | `write_bytes` 규칙 |
 | [SR-66]<!--r822742061632--> 줄끝 — 결과 | `020_SDD_rule_monitoring` | **[§2](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r711883871262--> · [§11.4](SDD/020_SDD_rule_monitoring/110_eol.md)<!--r696778859170-->** | `검사 E5` — 문서의 CR 바이트 |
@@ -353,6 +353,10 @@ tag: t180225282494
 | [SR-125]<!--r749227337056--> 새 대기열 번호는 발급한 것 다음이다 | `020_SDD_rule_monitoring` | **[§21](SDD/020_SDD_rule_monitoring/210_queue_number.md)<!--r380052670397-->** | 닻으로 «발급 최대» 를 구하는 한 벌 · 조회 모드 · 검사 `D55` |
 | [SR-209]<!--r810789761507--> 병렬로 연 작업이 들이는 번호는 장부에 있는 것뿐이다 | `020_SDD_rule_monitoring` | **[§25](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821-->** | 번호 장부 스크립트 · 들이기 검사 |
 | [SR-221]<!--r217810825784--> 병렬로 연 작업이 들이는 새 시험 항목 번호도 장부에 있는 것뿐이다 | `020_SDD_rule_monitoring` | **[§25](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821-->** | 번호 장부의 계열에 시험 항목 · 들이기 검사 |
+| [SR-222]<!--r381887520336--> 표시 언어의 차례 | `020_SDD_rule_monitoring` | **[§26.1](SDD/020_SDD_rule_monitoring/260_display_language.md)<!--r640568254027-->** | 표시 언어를 고르는 함수 하나 (2026-11-20 신설) |
+| [SR-223]<!--r691588210526--> 알림이 표시 언어로 · 같은 이름 | `020_SDD_rule_monitoring` | **[§26](SDD/020_SDD_rule_monitoring/260_display_language.md)<!--r779726202650-->**·**[§26.2](SDD/020_SDD_rule_monitoring/260_display_language.md)<!--r100471352443-->** | 알림 사전 · 알림 이름 · 꺼내는 함수 (2026-11-20 신설) |
+| [SR-224]<!--r564806331812--> 언어마다 모든 알림 문장 | `020_SDD_rule_monitoring` | **[§26.3](SDD/020_SDD_rule_monitoring/260_display_language.md)<!--r368846094551-->** | 사전 대조 시험 (2026-11-20 신설) |
+| [SR-225]<!--r303428930019--> 언어를 더할 때 코드를 안 고친다 | `020_SDD_rule_monitoring` | **[§26.2](SDD/020_SDD_rule_monitoring/260_display_language.md)<!--r100471352443-->** | 언어별 사전 한 벌 (2026-11-20 신설) |
 | [SR-210]<!--r216233988305--> 장부의 호출자 확인은 인증이 아니다 | `020_SDD_rule_monitoring` | **[§25](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821-->** | 호출자 확인 |
 | [SR-211]<!--r268627642010--> 병렬 후보를 확신도와 함께 알린다 | `020_SDD_rule_monitoring` | **[§25](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821-->** | 병렬 후보 · 겹침 거부 |
 | [SR-212]<!--r254033739609--> 묶음 여럿은 의존으로 무리와 순서를 짜서 보인다 | `020_SDD_rule_monitoring` | **[§25.7](SDD/020_SDD_rule_monitoring/250_number_ledger.md)<!--r429800395921-->** | 스케줄 · 함께 열 수 상한(`DD-RM-81`) — 조정 규범은 `030_SDD_skills` [§5.5.4](SDD/030_SDD_skills/055_coordinate.md)<!--r682768128807--> |

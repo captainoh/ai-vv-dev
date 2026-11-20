@@ -13,9 +13,9 @@ tag: t650172987148
 | **대기열** | `Q-509 의 일부` — 묶음 2(표시 언어)만 · 묶음 3(문서 언어 — 구조 표현 낱말표)은 이 계획 밖 |
 | **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills/060_adopt_publish.md`(새 시나리오 — project 가 표시 언어를 정하고 개인이 덮어쓴다 · [OC-0038]<!--r602379296595--> 의 «알림은 AI 가 옮긴다» 문장) · `documents/OCD/CHANGELOG.md`(한 줄) · `documents/OCD/000_OCD_ai_agent_skills.md`(진입 지도 §3.6 행에 시나리오 번호 — 걸음 1 에서 더함) |
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md`([SR-145]<!--r951162587216--> 철회 표시 — 지우지 않는다) · `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md`(새 요구 — 표시 언어 · 메시지 키 · 카탈로그 빈칸 0 · 언어 추가는 사전만 · project 밖 출력의 언어) · `documents/SyRS/CHANGELOG.md`(한 줄) · `documents/SyRS/000_SyRS_ai_agent_skills.md`(`implements` 에 새 `OC` — 걸음 2 에서 더함) · `documents/Traceability.md`(§4.1 «운용 → 요구» 선언 한 행 — 사람이 쓰는 표 · 걸음 2 에서 더함) |
-| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/`(새 절 파일 하나 — 카탈로그 · 공용 helper · 설정 읽는 차례 · 메시지 키) · `documents/SDD/020_SDD_rule_monitoring.md`(진입 지도 한 행) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` |
-| **변경 대상** | `documents/SDD/010_SDD_deploy/030_deployer.md` · `documents/SDD/010_SDD_deploy/130_applicator.md`(설치 출력 · `-Language` 인자) · `documents/SDD/010_SDD_deploy/CHANGELOG.md` |
-| **변경 대상** | `documents/Decisions/`(새 ADR 하나 — 왜 SR-145 를 뒤집나 · 왜 장치가 아니라 project 인가 · 번호는 조정자) |
+| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/`(새 절 파일 하나 — 카탈로그 · 공용 helper · 설정 읽는 차례 · 메시지 키) · `documents/SDD/020_SDD_rule_monitoring.md`(진입 지도 한 행) · `documents/SDD/020_SDD_rule_monitoring/980_glossary.md`(용어 셋 — 걸음 3 에서 더함) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` |
+| **변경 대상** | `documents/SDD/010_SDD_deploy/030_deployer.md` · `documents/SDD/010_SDD_deploy/130_applicator.md`(설치 출력 · `-Language` 인자) · `documents/SDD/010_SDD_deploy/CHANGELOG.md` · `documents/SDD/010_SDD_deploy.md`(`implements` 한 값 — 걸음 3 에서 더함) |
+| **변경 대상** | `documents/Decisions/0045_display_language_message_catalog.md`(새 ADR — 번호는 들일 때 main 의 다음 번호로 다시 본다) |
 | **변경 대상** | `documents/Integration_Test/Integration_Test.md`(새 시험 항목 — 같은 입력을 ko · en 으로 돌려 «키는 같고 문장만 다르다» · 카탈로그 빈칸 0) |
 | **변경 대상** | `documents/Works/multilingual_display_lang/work_plan.md` · `documents/Works/multilingual_display_lang/work_task.md` · `documents/Works/multilingual_display_lang/walkthrough.md` |
 | **고칠 안만** | 구현 묶음 2-1 ~ 2-5 의 파일(아래 4 절 표) — 각 묶음이 자기 계획 단계에서 «변경 대상» 으로 확정한다 |

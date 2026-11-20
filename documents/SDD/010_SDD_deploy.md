@@ -1,12 +1,12 @@
 ---
 type: sdd
-updated: 2026-11-17
+updated: 2026-11-20
 status: reviewed
 entrypoint: directory
 tag: t993724034032
 implements: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09,
              SR-10, SR-11, SR-12, SR-13, SR-14, SR-15, SR-16, SR-45, SR-61,
-             SR-128, SR-129, SR-219,
+             SR-128, SR-129, SR-219, SR-226,
              SR-132, SR-133, SR-134, SR-135, SR-136, SR-137, SR-138, SR-139,
              SR-148, SR-149, SR-150, SR-151, SR-152,
              SR-164, SR-165, SR-166, SR-167, SR-168, SR-169, SR-184,

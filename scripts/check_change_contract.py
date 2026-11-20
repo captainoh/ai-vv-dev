@@ -146,17 +146,19 @@ def _shape_notes(rules: list, root: Path, own: bool) -> list[str]:
             if ft and t.get("path"):
                 out.append(f"[{label}] then {k}번째에 path 와 from_trigger 를 함께 적었다 — "
                            f"어느 쪽을 볼지 모른다")
-            for key in ("from_trigger", "has"):
-                v = t.get(key)
-                if not v:
-                    continue
-                bad = [s for s in _SLOT.findall(str(v)) if s not in TRIGGER_SLOTS]
+            fts = _templates(ft)
+            for key, vals in (("from_trigger", fts), ("has", [str(t["has"])] if t.get("has") else [])):
+                bad = [s for v in vals for s in _SLOT.findall(v) if s not in TRIGGER_SLOTS]
                 if bad:
                     out.append(f"[{label}] then {k}번째 {key} 에 모르는 자리표시 {', '.join(bad)} — "
                                f"쓸 수 있는 것은 {' · '.join(TRIGGER_SLOTS)} 뿐이다")
-            if ft and any(c in str(ft) for c in "*?["):
+            if any(c in v for v in fts for c in "*?["):
                 out.append(f"[{label}] then {k}번째 from_trigger 에 글로브가 있다 — "
                            f"대상이 하나로 정해지지 않는다")
+            # 목록은 `has` 와 함께만 — «고쳤나» 를 어느 대상에 물을지 정해지지 않는다(설계 DD-RM-05 · 2026-11-20)
+            if isinstance(ft, list) and not t.get("has"):
+                out.append(f"[{label}] then {k}번째 from_trigger 가 목록인데 has 가 없다 — "
+                           f"«고쳤나» 를 어느 대상에 물을지 정해지지 않는다")
             if t.get("has") and not ft:
                 out.append(f"[{label}] then {k}번째에 has 가 from_trigger 없이 있다 — "
                            f"채울 트리거가 없어 판정하지 못한다")
@@ -311,6 +313,17 @@ def _fill(template: str, trigger: str) -> str:
     return template.replace("{dir}", d or ".").replace("{name}", n)
 
 
+def _templates(ft: Any) -> list[str]:
+    """`from_trigger` 값을 틀 목록으로 — 글자 하나면 하나, 목록이면 그대로(빈 값은 뺀다).
+
+    🔴 목록은 `has` 와 함께만 쓴다 — 그중 하나라도 «가리키면» 접는다(설계 DD-RM-05 · 2026-11-20).
+       Feature 계획서의 변경이력이 같은 폴더 `CHANGELOG.md` 로 옮겨 갈 수 있어서다(체계 §5.1<!--r682374265893-->).
+    """
+    if not ft:
+        return []
+    return [str(x) for x in ft if x] if isinstance(ft, list) else [str(ft)]
+
+
 def _from_trigger(template: str, trigger: str) -> str:
     """트리거마다 대상 경로를 짓는다 — 채운 뒤 `..` 을 접는다."""
     return posixpath.normpath(_fill(template.replace("\\", "/"), trigger))
@@ -337,20 +350,24 @@ def _trigger_items(root: Path, t: dict, trig: list[str], files: list[str]) -> li
        재고 싶은 것이 «가리키나» 이고 «고쳤나» 는 그 대리 지표였다. 그래서 이미 가리키는
        트리거를 고칠 때는 조용하고, 새 트리거는 아직 안 가리켜졌으니 반드시 운다.
     """
-    tmpl = str(t.get("from_trigger"))
+    tmpls = _templates(t.get("from_trigger"))
     if not trig:                                   # --all — 끌어낼 트리거가 없다
-        return [{**t, "path": tmpl, "state": "manual", "done": False}]
+        return [{**t, "path": tmpls[0], "state": "manual", "done": False}]
     out = []
     for f in trig:
-        p = _from_trigger(tmpl, f)
+        p = _from_trigger(tmpls[0], f)
         extra: dict[str, Any] = {"trigger": f}
         if t.get("has"):
             needle = _fill(str(t["has"]), f)
-            try:
-                body = (root / p).read_text(encoding="utf-8", errors="replace")
-            except OSError:
-                body = None
-            state = "done_has" if body is not None and needle in body else "todo"
+            state = "todo"                         # 보고는 첫 대상으로 — 어느 것도 안 가리킬 때
+            for cand in (_from_trigger(x, f) for x in tmpls):
+                try:
+                    body = (root / cand).read_text(encoding="utf-8", errors="replace")
+                except OSError:
+                    continue                       # 없는 대상은 건너뛴다 — 짝 파일은 문턱을 넘은 뒤에만 있다
+                if needle in body:
+                    p, state = cand, "done_has"
+                    break
             extra["needle"] = needle
         else:
             state = _path_state(root, p, files, _mtime(root, f))

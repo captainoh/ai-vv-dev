@@ -827,9 +827,14 @@ tag: t185390181258
 | Q-506 | `849814888794` | Q-506 |  | 수동 | [entry_2026-11-20_q506_ledger_chain_test_items.md](../Project_Task/completed_781_810/entry_2026-11-20_q506_ledger_chain_test_items.md) | (파일) | 2 |
 | Q-507 | `478875126417` | Q-507 |  | 수동 | [entry_2026-11-20_q507_dotname_assets.md](../Project_Task/completed_781_810/entry_2026-11-20_q507_dotname_assets.md) | (파일) | 1 |
 | Q-508 | `299436073638` | Q-508 |  | 수동 | [entry_2026-11-20_q508_split_verify_sibling.md](../Project_Task/completed_781_810/entry_2026-11-20_q508_split_verify_sibling.md) | (파일) | 1 |
-| Q-509 | `753184697201` | Q-509 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
+| Q-509 | `753184697201` | Q-509 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
 | Q-510 | `181964704596` | Q-510 |  | 수동 | [entry_2026-11-20_q510_feature_changelog_split.md](../Project_Task/completed_781_810/entry_2026-11-20_q510_feature_changelog_split.md) | (파일) | 1 |
 | Q-511 | `871008752458` | Q-511 |  | 수동 | [entry_2026-11-20_q511_ff_landing_terms.md](../Project_Task/completed_781_810/entry_2026-11-20_q511_ff_landing_terms.md) | (파일) | 0 |
+| Q-512 | `904528514515` | Q-512 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-513 | `182875816246` | Q-513 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-514 | `115363632971` | Q-514 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-515 | `583393369860` | Q-515 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-516 | `625855031645` | Q-516 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |
@@ -1057,7 +1062,7 @@ tag: t185390181258
 | SR-205 | `102336904891` | SR-205 |  | 수동 | [020_quality.md](../SyRS/000_SyRS_ai_agent_skills/020_quality.md) | SR-205 · 회귀 시험은 그 저장소가 적은 실행 환경으로… | 11 |
 | SR-206 | `840698201847` | SR-206 |  | 수동 | [010_deploy.md](../SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-206 · Claude 가 아닌 CLI 의 세션도 저장… | 11 |
 | SR-207 | `404760033039` | SR-207 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | ~~SR-207~~ · 한 저장소에서 작업자 AI 세션 둘이… | 22 |
-| SR-208 | `747468997534` | SR-208 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-208 · 한 저장소에서 작업자 AI 세션 둘이 동시에… | 39 |
+| SR-208 | `747468997534` | SR-208 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-208 · 한 저장소에서 작업자 AI 세션 둘이 동시에… | 40 |
 | SR-209 | `810789761507` | SR-209 |  | 수동 | [014_anchor_scope.md](../SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md) | SR-209 · 병렬로 연 작업이 들이기 단계에서 넣는 번호… | 32 |
 | SR-21 | `726447997241` | SR-21 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-21 · 권한 목록(permissions.allow) … | 8 |
 | SR-210 | `216233988305` | SR-210 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-210 · 번호 장부의 호출자 확인으로 사람이나 세션을… | 10 |
@@ -3189,7 +3194,7 @@ tag: t185390181258
 | walkthrough | `187820994118` |  |  | 수동 | [walkthrough.md](../Works/worktree_principles_loading/walkthrough.md) | (파일) | 4 |
 | walkthrough | `197468450822` |  |  | 수동 | [walkthrough.md](../Works/append_region_exemption/walkthrough.md) | (파일) | 5 |
 | walkthrough | `197991601473` |  |  | 수동 | [walkthrough.md](../Works/queue_purpose_column/walkthrough.md) | (파일) | 8 |
-| walkthrough | `198389385008` |  |  | 수동 | [walkthrough.md](../Works/feature_plan_changelog_q510/walkthrough.md) | (파일) | 4 |
+| walkthrough | `198389385008` |  |  | 수동 | [walkthrough.md](../Works/feature_plan_changelog_q510/walkthrough.md) | (파일) | 5 |
 | walkthrough | `201329745978` |  |  | 수동 | [walkthrough.md](../Works/generated_metrics_exemption/walkthrough.md) | (파일) | 5 |
 | walkthrough | `202392253499` |  |  | 수동 | [walkthrough.md](../Works/concurrent_session_policy/walkthrough.md) | (파일) | 10 |
 | walkthrough | `204075159414` |  |  | 수동 | [walkthrough.md](../Works/marker_rollout/walkthrough.md) | (파일) | 9 |
@@ -3513,7 +3518,7 @@ tag: t185390181258
 | walkthrough | `811041459573` |  |  | 수동 | [walkthrough.md](../Works/ledger_form_q476/walkthrough.md) | (파일) | 4 |
 | walkthrough | `811784544527` |  |  | 수동 | [walkthrough.md](../Works/workspace_principles_load_margin/walkthrough.md) | (파일) | 4 |
 | walkthrough | `813158083777` |  |  | 수동 | [walkthrough.md](../Works/doc_consistency_audit/walkthrough.md) | (파일) | 2 |
-| walkthrough | `814351541712` |  |  | 수동 | [walkthrough.md](../Works/term_ff_landing_q511/walkthrough.md) | (파일) | 4 |
+| walkthrough | `814351541712` |  |  | 수동 | [walkthrough.md](../Works/term_ff_landing_q511/walkthrough.md) | (파일) | 7 |
 | walkthrough | `815210540462` |  |  | 수동 | [walkthrough.md](../Works/format_section_split/walkthrough.md) | (파일) | 5 |
 | walkthrough | `816817590133` |  |  | 수동 | [walkthrough.md](../Works/sdd_conformance_q439_040/walkthrough.md) | (파일) | 4 |
 | walkthrough | `819178896403` |  |  | 수동 | [walkthrough.md](../Works/sdd_redundancy_040_050/walkthrough.md) | (파일) | 7 |

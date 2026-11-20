@@ -425,6 +425,7 @@ tag: t489237488650
 | `indented_zone_anchors` | [들여쓴 제목·표를 읽는 앵커를 «짝으로» 넓힌다](indented_zone_anchors/walkthrough.md)<!--r648065102527--> | 2026-09-02 |
 | `index_doc_type` | [`type: index` 신설](index_doc_type/walkthrough.md)<!--r243457135410--> | 2026-08-06 |
 | `invocation_map_resync` | [계획대로 되지 않은 것 — 진입점 지도 전수 재대조](invocation_map_resync/walkthrough.md)<!--r268815122327--> | 2026-09-26 |
+| `landing_words_q514_q516` | [들이기 낱말 정리 셋(`Q-514` · `Q-515` · `Q-516`)](landing_words_q514_q516/walkthrough.md)<!--r778935818186--> | 2026-11-20 |
 | `ledger_chain_test_items_q506` | [장부 스케줄의 «사슬 항목» 이 시험 항목을 안다(Q-506)](ledger_chain_test_items_q506/walkthrough.md)<!--r979268805813--> | 2026-11-20 |
 | `ledger_form_q476` | [장부 설계의 명령 표 · 장부 나무가 «승인된 꼴» 인지 정한다](ledger_form_q476/walkthrough.md)<!--r811041459573--> | 2026-11-19 |
 | `ledger_phase_folder_q491` | [묶음 계획서 «변경 대상» 에 번호 받을 Phase 를 폴더로 적는다](ledger_phase_folder_q491/walkthrough.md)<!--r308615578366--> | 2026-11-19 |

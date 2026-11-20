@@ -170,7 +170,7 @@ skills/
 
 ## 변경이력
 
-- **2026-11-20 (`Q-516`)** — 3 절 그림과 그 아래 문장의 «들이기 짝» 을 «adoption 짝» 으로 — «들이기 단계»(landing)와 가른다 · 사람 «가) adoption (권장)» · Phase 없음(낱말만). 경위: [계획서](../../../Works/landing_words_q514_q516/work_plan.md).
+- **2026-11-20 (`Q-516`)** — 3 절 그림과 그 아래 문장의 «들이기 짝» 을 «adoption 짝» 으로 — «들이기 단계»(landing)와 가른다 · 사람 «가) adoption (권장)» · Phase 없음(낱말만). 경위: [계획서](../../../Works/landing_words_q514_q516/work_plan.md)<!--r443473408815-->.
 
 - **2026-11-20 (`Q-509` 묶음 1)** — [Phase 276](feature_task/phase_276.md)<!--r498667420045--> — skill description 17개에 영어 «When to use» 한 문장을 더했다(넷은 이미 영어 쓰임이 있어 그대로) · 조율은 [묶음 계획서](../../../Works/multilingual_pre_public/work_plan.md)<!--r348510132018-->(Claude Opus 5.5).
 

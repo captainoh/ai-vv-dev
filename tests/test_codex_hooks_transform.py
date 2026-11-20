@@ -9,12 +9,15 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import sys
 
 import pytest
 
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
 HANDLER = ROOT / "adapters" / "claude_hooks_to_codex" / "handler.ps1"
 
 PWSH = shutil.which("pwsh") or shutil.which("powershell")
@@ -168,5 +171,6 @@ def test_저장소_경로에_공백이_있으면_쓰지_않고_멈춘다(tmp_pat
          f"-Dest {q(out)} -RepoRoot {q(tmp_path / 'a b' / 'repo')}"],
         capture_output=True, text=True, encoding="utf-8", errors="replace")
     assert r.returncode != 0, r.stdout + r.stderr
-    assert "공백" in r.stdout + r.stderr, r.stdout + r.stderr
+    # 이름으로 단언한다 — 인자 없이 부른 어댑터는 영어로 낸다(DD-TM-14)
+    assert MA.message_head("adapter.repo_path_space", "en") in r.stdout + r.stderr, r.stdout + r.stderr
     assert (out / "hooks.json").read_text(encoding="utf-8") == before

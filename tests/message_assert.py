@@ -22,6 +22,22 @@ def rendered(name: str, lang: str = DL.DEFAULT_LANGUAGE, **values: object) -> st
     return DL.message(name, lang, **values)
 
 
+def message_head(name: str, lang: str = DL.DEFAULT_LANGUAGE) -> str:
+    """그 알림 문장의 첫 자리표시 앞까지 — 줄을 접어 내는 출력(PowerShell 오류)에서 이름으로 단언할 때 쓴다."""
+    return DL.message(name, lang).split("{", 1)[0].rstrip()   # 끝 공백 뒤에서 줄이 접히거나 색 코드가 붙는다
+
+
+def message_parts(name: str, lang: str = DL.DEFAULT_LANGUAGE) -> list[str]:
+    """그 알림 문장에서 자리표시를 뺀 조각들 — 값을 미리 모르는 알림을 이름으로 단언할 때 쓴다."""
+    import re
+    return [s.strip() for s in re.split(r"\{[^}]*\}", DL.message(name, lang)) if s.strip()]
+
+
+def has_parts(output: str, name: str, lang: str = DL.DEFAULT_LANGUAGE) -> bool:
+    """조각이 다 출력에 있나."""
+    return all(part in output for part in message_parts(name, lang))
+
+
 def assert_has_message(testcase, output: str, name: str,
                        lang: str = DL.DEFAULT_LANGUAGE, **values: object) -> None:
     """출력에 그 알림이 있나 — 실패하면 이름과 기대 문장을 함께 보인다."""

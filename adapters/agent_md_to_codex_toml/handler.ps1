@@ -14,10 +14,15 @@ param(
   [Parameter(Mandatory)][string]$Src,
   [Parameter(Mandatory)][string]$Dest,
   [string]$Format = 'toml',
-  [string]$RepoRoot
+  [string]$RepoRoot,
+  [string]$Language
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# 안내의 언어 — 배포기가 고른 언어를 받는다 · project 차례를 구하지 않는다([DD-TM-14]<!--r171647537070-->)
+. (Join-Path $PSScriptRoot '../../install/lib/messages.ps1')
+$null = Initialize-MessageLanguage $Language -Quiet
 
 function ConvertFrom-AgentMd([string]$raw) {
   $name=''; $desc=''; $tools=''; $body=$raw.Trim()
@@ -51,9 +56,9 @@ function Escape-TomlBasic([string]$s) { return (($s -replace '\\','\\') -replace
 # TOML multiline basic-string escape (백슬래시, 그리고 종결자 """ 만)
 function Escape-TomlMultiline([string]$s) { return (($s -replace '\\','\\') -replace '"""','""\"') }
 
-if (-not (Test-Path $Src)) { Write-Host "[handler] src 없음(스킵): $Src"; exit 0 }
+if (-not (Test-Path $Src)) { Write-Host (Get-Message 'adapter.agent_src_missing' @{ path = $Src }); exit 0 }
 $files = @(Get-ChildItem -Path $Src -Filter '*.md' -File | Where-Object { $_.Name -ne 'README.md' })
-if ($files.Count -eq 0) { Write-Host "[handler] 변환할 에이전트 없음: $Src"; exit 0 }
+if ($files.Count -eq 0) { Write-Host (Get-Message 'adapter.agent_none' @{ path = $Src }); exit 0 }
 if (-not (Test-Path $Dest)) { New-Item -ItemType Directory -Force -Path $Dest | Out-Null }
 
 foreach ($f in $files) {

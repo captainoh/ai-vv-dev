@@ -21,10 +21,15 @@ param(
   [Parameter(Mandatory)][string]$Src,
   [Parameter(Mandatory)][string]$Dest,
   [string]$Format = 'json',
-  [string]$RepoRoot
+  [string]$RepoRoot,
+  [string]$Language
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# 안내의 언어 — 배포기가 고른 언어를 받는다 · project 차례를 구하지 않는다([DD-TM-14]<!--r171647537070-->)
+. (Join-Path $PSScriptRoot '../../install/lib/messages.ps1')
+$null = Initialize-MessageLanguage $Language -Quiet
 
 # Codex 가 받는 이벤트만 옮긴다. 그 밖의 이름은 조용히 버리지 «않고» 알린다.
 $KNOWN = @('SessionStart','PostToolUse','Stop','SessionEnd','UserPromptSubmit','PreToolUse')
@@ -49,7 +54,7 @@ function Convert-Command([string]$cmd, [string]$root) {
 . (Join-Path $PSScriptRoot '../lib/hook_python.ps1')
 
 $srcFile = Join-Path $Src 'hooks.json'
-if (-not (Test-Path $srcFile)) { throw "SoT 를 찾지 못했다: $srcFile" }
+if (-not (Test-Path $srcFile)) { throw (Get-Message 'adapter.hooks_no_source' @{ path = $srcFile }) }
 if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $Src '..')).Path }
 Assert-HookRepoRootNoSpace $RepoRoot   # 🔴 쓰기 «전» — 공백 경로면 생성물을 쓰지 않고 멈춘다(SDD §18.5)
 
@@ -98,5 +103,5 @@ $json = ($doc | ConvertTo-Json -Depth 12)
 # 🔴 줄끝은 LF 로 고정한다 — 검사 E5 와 같은 선이다
 [System.IO.File]::WriteAllText($destFile, ($json -replace "`r`n", "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
 
-Write-Host "[hooks->codex] 생성: $destFile (이벤트 $($outHooks.Keys.Count)개)"
-if ($skipped.Count) { Write-Warning "[hooks->codex] Codex 가 모르는 이벤트를 건너뛰었다: $($skipped -join ', ')" }
+Write-Host (Get-Message 'adapter.codex_written' @{ path = $destFile; count = $outHooks.Keys.Count })
+if ($skipped.Count) { Write-Warning (Get-Message 'adapter.codex_skipped' @{ items = ($skipped -join ', ') }) }

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-30
+updated: 2026-11-20
 status: reviewed
 tag: t925536952542
 source:
@@ -38,7 +38,8 @@ source:
 |---|---|---|
 | 완료 메시지 | `bootstrap_profile.ps1` · `sync_all.ps1` 이 끝에 «커밋·푸시는 사용자가 직접 수행» 을 찍는다 | 만든 사람의 운용 문구가 남은 것이다 — 동작에는 영향이 없다 |
 | hook 의 `python` 명령 | hook 선언이 `python <경로>` 로 부른다 — `python3` 만 있는 장치(macOS 기본 등)에서는 hook 이 돌지 않는다 | `python` 을 PATH 에 둔다 — 가상환경을 켠 셸에서 Claude Code 를 열거나 별칭을 둔다([설치 안내](install.md)<!--r701349874799--> 의 «macOS · Linux 도 같은 배포기를 쓴다» 절) |
-| bash 배포기 | `install.sh` 는 `copy` · `copy-file` 방식을 다루지 못하고, `transform`(agent → Codex TOML 변환)은 건너뛴다 | macOS · Linux 에서도 배포기는 `install.ps1` 이다([install §1]<!--r614660224842-->) |
+| macOS · Linux 진입 | `install.sh` 는 배포하지 않는다 — `install.ps1` 을 부르는 법과 언어를 고르는 법만 영어로 알리고 0 이 아닌 종료 코드로 끝난다(2026-11-20 · bash 배포기를 걷었다) | macOS · Linux 에서도 배포기는 `install.ps1` 이다([install §1]<!--r614660224842-->) |
+| 설치 안내의 언어 | 설치 · 동기화 · 적용 스크립트의 안내는 인자 없이 돌리면 영어다(2026-11-20) | `-Language ko` 처럼 언어 코드를 준다 — 고를 수 있는 것은 `scripts/messages/` 의 사전 파일이다 |
 | Claude 설정 폴더 바꾸기 | Claude Code 의 환경변수 CLAUDE_CONFIG_DIR 로 설정 폴더를 바꿔도 `install.ps1` 은 전역 지침을 기본 폴더(`~/.claude`)에 심는다 — 바꾼 폴더의 Claude 에는 지침이 안 닿고, `doc-adopt` 의 «배포기가 돌았나» 확인도 기본 폴더를 본다(2026-10-27 관찰) | 기본 설정 폴더로 쓴다. plugin(`/plugin install`)은 바꾼 폴더 안에 깔리므로 skill · hook 은 돈다 |
 | 저장소 이름 | 문서 · 지침 · 마커 문자열이 이 저장소를 `ai_agent_skills` 라 부른다 | 작업 저장소의 이름이다. 코드는 폴더 이름을 경로로 쓰지 않으므로 어느 이름으로 clone 해도 된다.<br>**skill 의 `<ai_agent_skills>/…` 는 자리표다 — «clone 한 이 저장소 폴더»(공개본이면 `ai-vv-dev`)로 읽는다.** 경로 뒤의 숨은 번호(`<!--r…-->`)로 제자리를 찾을 수도 있다 |
 | 다른 저장소로 가는 링크 | 완료 기록 · 체계 문서 몇 곳이 `github.com/captainoh/` 의 다른 저장소(`triangle_game` · `md_to_video` · 작업 저장소)를 가리킨다 — 비공개라 열리지 않는다 | 만든 사람의 기록이다 — 그 경위는 링크 글자와 둘레 문장이 갖는다 |
@@ -72,6 +73,8 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 번호만 실려 있다 — 뺀 문서의 경로 · 제목은 싣지 않는다.
 
 ## 변경이력
+
+- **2026-11-20** — «bash 배포기» 행을 «macOS · Linux 진입» 으로 고치고 «설치 안내의 언어» 행을 더했다(Claude Opus 5.5 · `Q-509` 묶음 2-2).
 
 - **2026-10-30** — §3 에 `history-map` 의 «뺀 닻 목록»(`excluded_anchors.txt`)을 더하고 용어 요약표의 `history-map` 을 «대응표 한 파일만» 에서 고쳤다. 경위: [public_export Phase 14](../Implementation/deploy/public_export/feature_task/phase_14.md)<!--r105468085524-->
 

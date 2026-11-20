@@ -25,34 +25,40 @@
 param(
   [switch]$DryRun,
   [switch]$Prune,
-  [switch]$SkipValidate
+  [switch]$SkipValidate,
+  [string]$Language
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+# 안내의 언어 — 설치 인자 하나로만 고른다 · 없으면 영어([DD-TM-14]<!--r171647537070-->)
+# 고른 값을 install.ps1 에 그대로 넘긴다 — 부를 때마다 첫머리 안내가 되풀이되지 않게 정해진 값을 준다.
+. (Join-Path $PSScriptRoot 'lib/messages.ps1')
+$lang = Initialize-MessageLanguage $Language
+
 $InstallScript = Join-Path $PSScriptRoot 'install.ps1'
 $RepoRoot      = Split-Path -Parent $PSScriptRoot
-if (-not (Test-Path $InstallScript)) { Write-Error "install.ps1 없음: $InstallScript" }
+if (-not (Test-Path $InstallScript)) { Write-Error (Get-Message 'sync.no_install_script' @{ path = $InstallScript }) }
 
 function Write-Head($m) { Write-Host "`n=== $m ===" -ForegroundColor Magenta }
 
 # --- 0) 경쟁 상태 경고 ([multi_cli_concurrent_conflict §4]<!--r740233435815-->) ---
-Write-Head "[0/4] 사전 경고"
-Write-Host "  실행 중인 CLI가 있으면 copy/junction 재배포·스캔이 충돌(race)할 수 있습니다." -ForegroundColor Yellow
-Write-Host "  가능하면 Claude · Antigravity · Codex 를 모두 종료한 뒤 진행하세요." -ForegroundColor Yellow
+Write-Head (Get-Message 'sync.head_warning')
+Write-Host (Get-Message 'sync.race_warning') -ForegroundColor Yellow
+Write-Host (Get-Message 'sync.close_clis') -ForegroundColor Yellow
 
 # --- 1) prune 미리보기 ([multi_cli_concurrent_conflict §5]<!--r740233435815-->) — 실삭제 전 항상 후보 먼저 ---
 if ($Prune -and -not $DryRun) {
-  Write-Head "[1/4] -Prune 삭제 후보 미리보기 (-DryRun, 실삭제 아님)"
-  & $InstallScript -Prune -DryRun
+  Write-Head (Get-Message 'sync.head_prune_preview')
+  & $InstallScript -Prune -DryRun -Language $lang
 } else {
-  Write-Head "[1/4] prune 미리보기 (해당 없음)"
+  Write-Head (Get-Message 'sync.head_prune_none')
 }
 
 # --- 2) 배포 ([multi_cli_concurrent_conflict §2]<!--r740233435815-->: install.ps1 단일 호출로 codex junction / gemini copy / directives merge-block / transform) ---
-Write-Head "[2/4] 배포 (install.ps1)"
-$deployArgs = @{}
+Write-Head (Get-Message 'sync.head_deploy')
+$deployArgs = @{ Language = $lang }
 if ($DryRun) { $deployArgs['DryRun'] = $true }
 if ($Prune)  { $deployArgs['Prune']  = $true }
 & $InstallScript @deployArgs
@@ -62,22 +68,22 @@ if ($Prune)  { $deployArgs['Prune']  = $true }
 #        안내(4단계)는 마저 찍고 끝에서 그 값으로 끝난다.
 $validateExit = 0
 if ($SkipValidate -or $DryRun) {
-  Write-Head "[3/4] 검증 (건너뜀)"
+  Write-Head (Get-Message 'sync.head_validate_skipped')
 } else {
-  Write-Head "[3/4] 검증 (install.ps1 -Validate)"
-  & $InstallScript -Validate
+  Write-Head (Get-Message 'sync.head_validate')
+  & $InstallScript -Validate -Language $lang
   $validateExit = $LASTEXITCODE
 }
 
 # --- 4) Claude 후속 작업 안내 (directory 소스 라이브 — install.ps1 비대상, reload 만 필요) ---
-Write-Head "[4/4] Claude Code 후속 작업 (세션 내 수동 — 자동 불가)"
-Write-Host "  Claude 는 plugin(directory 소스 라이브 로딩)이라 위 install.ps1 배포 대상이 아닙니다." -ForegroundColor Cyan
-Write-Host "  편집/신규 스킬 반영은 Claude Code 세션에서 reload 만 하면 됩니다(재설치 불필요):" -ForegroundColor Cyan
+Write-Head (Get-Message 'sync.head_claude')
+Write-Host (Get-Message 'sync.claude_not_target') -ForegroundColor Cyan
+Write-Host (Get-Message 'sync.claude_reload') -ForegroundColor Cyan
 Write-Host "    /reload-plugins"
-Write-Host "  (최초 1회만: /plugin marketplace add $RepoRoot  →  /plugin install ai-vv-dev)" -ForegroundColor DarkGray
+Write-Host (Get-Message 'sync.claude_first_time' @{ repo = $RepoRoot }) -ForegroundColor DarkGray
 
 if ($validateExit -ne 0) {
-  Write-Host "`n동기화는 끝났으나 검증에 결손이 있다 — 위 [3/4] 의 WARNING 을 확인할 것 (종료 코드 $validateExit)" -ForegroundColor Yellow
+  Write-Host ("`n" + (Get-Message 'sync.done_with_problems' @{ code = $validateExit })) -ForegroundColor Yellow
   exit $validateExit
 }
-Write-Host "`n동기화 사이클 완료. (커밋·푸시는 사용자가 직접 수행)" -ForegroundColor Green
+Write-Host ("`n" + (Get-Message 'sync.done')) -ForegroundColor Green

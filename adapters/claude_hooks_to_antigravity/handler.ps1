@@ -20,10 +20,15 @@ param(
   [Parameter(Mandatory)][string]$Src,
   [Parameter(Mandatory)][string]$Dest,
   [string]$Format = 'json',
-  [string]$RepoRoot
+  [string]$RepoRoot,
+  [string]$Language
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# 안내의 언어 — 배포기가 고른 언어를 받는다 · project 차례를 구하지 않는다([DD-TM-14]<!--r171647537070-->)
+. (Join-Path $PSScriptRoot '../../install/lib/messages.ps1')
+$null = Initialize-MessageLanguage $Language -Quiet
 
 $HOOK_NAME = 'ai-agent-skills'
 
@@ -67,7 +72,7 @@ function Convert-Command([string]$cmd, [string]$root) {
 . (Join-Path $PSScriptRoot '../lib/hook_python.ps1')
 
 $srcFile = Join-Path $Src 'hooks.json'
-if (-not (Test-Path $srcFile)) { throw "SoT 를 찾지 못했다: $srcFile" }
+if (-not (Test-Path $srcFile)) { throw (Get-Message 'adapter.hooks_no_source' @{ path = $srcFile }) }
 if (-not $RepoRoot) { $RepoRoot = (Resolve-Path (Join-Path $Src '..')).Path }
 Assert-HookRepoRootNoSpace $RepoRoot   # 🔴 쓰기 «전» — 공백 경로면 생성물을 쓰지 않고 멈춘다(SDD §18.5)
 
@@ -79,9 +84,9 @@ $outEvents = [ordered]@{}
 $dropped = @()
 
 foreach ($ev in $sot.hooks.PSObject.Properties.Name) {
-  if (-not $EVENT_MAP.ContainsKey($ev)) { $dropped += "$ev (모르는 이벤트)"; continue }
+  if (-not $EVENT_MAP.ContainsKey($ev)) { $dropped += (Get-Message 'adapter.hooks_unknown_event' @{ event = $ev }); continue }
   $target = $EVENT_MAP[$ev]
-  if (-not $target) { $dropped += "$ev (그 harness 에 자리가 없다)"; continue }
+  if (-not $target) { $dropped += (Get-Message 'adapter.hooks_no_slot' @{ event = $ev }); continue }
 
   $isGrouped = $GROUPED_EVENTS -contains $target
   $acc = @()
@@ -134,5 +139,5 @@ $json = ($named | ConvertTo-Json -Depth 12)
 # 🔴 줄끝은 LF 로 고정한다 — 검사 E5 와 같은 선이다
 [System.IO.File]::WriteAllText($destFile, ($json -replace "`r`n", "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
 
-Write-Host "[hooks->antigravity] 생성: $destFile (이벤트 $($outEvents.Keys.Count)개)"
-if ($dropped.Count) { Write-Warning "[hooks->antigravity] 옮기지 못한 것: $($dropped -join ', ')" }
+Write-Host (Get-Message 'adapter.antigravity_written' @{ path = $destFile; count = $outEvents.Keys.Count })
+if ($dropped.Count) { Write-Warning (Get-Message 'adapter.antigravity_dropped' @{ items = ($dropped -join ', ') }) }

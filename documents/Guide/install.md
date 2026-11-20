@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-19
+updated: 2026-11-20
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -25,7 +25,7 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, loca
 This guide is written in Korean; this section is the short path. The numbered sections below are the canonical steps.
 
 1. **Prerequisites** — Git, PowerShell 7+ with the `powershell-yaml` module, Python 3.9+ with PyYAML and pytest, and at least one AI CLI (Claude Code, Codex or Antigravity). Details: [install §1]<!--r614660224842-->.
-2. **Deploy skills, agents and commands** — clone, copy `local.config.example.yaml` to `local.config.yaml` once, then run `pwsh install/install.ps1 -DryRun`, then without `-DryRun`, then `-Validate`. Details: [install §2]<!--r823653478601-->.
+2. **Deploy skills, agents and commands** — clone, copy `local.config.example.yaml` to `local.config.yaml` once, then run `pwsh install/install.ps1 -DryRun`, then without `-DryRun`, then `-Validate`. Messages are in English by default; add `-Language ko` for Korean. Details: [install §2]<!--r823653478601-->.
 3. **Claude Code plugin** — `/plugin marketplace add <repo path>`, then `/plugin install ai-vv-dev` (this order). Details: [install §3]<!--r927160511843-->.
 4. **Check** — follow the English Quick Start of [verify.md](verify.md)<!--r285635143294-->.
 
@@ -61,7 +61,7 @@ winget install --id=astral-sh.uv -e         # 선택 — mcp-video 를 쓸 때�
 | **Python 3.9 이상** | 스킬 `scripts/` · 검사기 · 시험 실행 — macOS 기본 `python3`(3.9.6)에서 전체 시험이 통과했다(2026-10-28 공개 전 Mac 회차) |
 | **PyYAML** | 검사기(`check_all` 의 변경 계약 · 문서 검사)가 규칙 · 설정 파일을 읽는다 — **없으면 1단계에서 멈춘다** |
 | **pytest** | 회귀 시험 — `check_all` 의 시험 단계와 직접 돌리는 `pytest` |
-| *(mac·linux)* **pwsh 7+ · powershell-yaml** | 🔴 그쪽에서도 배포기는 **`install.ps1`** 이다 — `install.sh` 는 `copy`·`copy-file` mode 를 다루지 못한다(2026-09-18 실측) |
+| *(mac·linux)* **pwsh 7+ · powershell-yaml** | 🔴 그쪽에서도 배포기는 **`install.ps1`** 이다 — `install.sh` 는 배포기가 아니라 `install.ps1` 을 부르는 법만 알리는 영어 몇 줄이다(2026-11-20) |
 
 **설치 예**
 
@@ -146,6 +146,7 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 | `-Validate` | frontmatter 스키마 · 중복 `name` · 댕글링 junction · 미등록 자산(규칙이 맡는 자산 폴더 아래, `manifest.yaml` 의 어느 규칙에도 없는 파일)을 점검한다 — 결손이 있으면 0 이 아닌 종료 코드로 끝난다 |
 | `-Prune` | 원본에서 **사라진 배포물**을 정리한다(§삭제·개명 — [workflow §2.1](workflow.md)<!--r904495258092-->) |
 | `-ManifestPath` | `manifest.yaml` 경로를 지정한다. **기본은 저장소 루트**라 평소엔 쓰지 않는다 |
+| `-Language` | 안내 문장의 언어 코드(`en` · `ko` — `scripts/messages/` 에 사전이 있는 것). **주지 않으면 영어**이고 첫 줄에 고르는 법을 알린다 · 모르는 값이면 영어로 내고 한 번 알린다. 배포하는 내용은 그대로다 |
 | `-LinkSpecRepoInto` | 규격 저장소를 **그 작업공간 안으로 링크**한다. 배포가 아니라 «위상» 이라 다른 옵션과 섞이지 않는다 — [새 작업공간 채택](adopt_in_new_workspace.md)<!--r915970382932--> 의 [작업공간clone](adopt_in_new_workspace.md)<!--r279462950301--> |
 
 > **hook 선언도 함께 배포된다**(2026-09-11 · `SDD` §18.5.2).
@@ -173,10 +174,8 @@ pwsh install/install.ps1
 pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간>
 ```
 
-**`install.sh` 를 쓰지 않는다.** 그쪽은 `junction`·`merge-block`·`transform` 세 mode 만 알아서
-`copy`·`copy-file` 규칙을 **「알 수 없는 mode」로 흘린다** — Antigravity 스킬이 통째로 안 간다.
-`local.config.yaml` 도 읽지 않아 **Codex 를 켤 수가 없고**, 변환 핸들러도 `handler.sh` 를 찾아
-`handler.ps1` 뿐인 실물과 어긋나 **hook 선언이 하나도 안 심긴다.**
+**`install.sh` 는 배포기가 아니다**(2026-11-20) — `install.ps1` 을 부르는 법과 언어를 고르는 법만 영어로 알리고, 배포하지 않았다는 뜻으로 0 이 아닌 종료 코드로 끝난다.
+그때까지의 bash 배포기는 `copy`·`copy-file` 규칙을 흘리고 `local.config.yaml` 을 읽지 않고 `handler.ps1` 을 찾지 못해 걷었다(사람 결정 «가) 없앤다»).
 
 **`install.ps1` 은 그 넷을 다 한다.** 윈도우 전제였던 두 곳은 2026-09-18 에 갈랐다 —
 `Junction` 은 POSIX 에서 **`SymbolicLink`** 로, 없는 `$env:USERPROFILE` 은 **`$HOME`** 으로 떨어진다.
@@ -250,6 +249,7 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간-경로> -Validat
 | `-DryRun` | 변경 없이 계획만 출력 |
 | `-SkipMcp` | MCP 등록 건너뜀 |
 | `-Validate` | 적용 결과 점검 — 결손이 있으면 0 이 아닌 종료 코드로 끝난다 |
+| `-Language` | 안내 문장의 언어 코드(`en` · `ko` — `scripts/messages/` 에 사전이 있는 것). **주지 않으면 영어**이고 첫 줄에 고르는 법을 알린다 · 모르는 값이면 영어로 내고 한 번 알린다. 배포하는 내용은 그대로다 |
 
 ### 4.1 알아 둘 동작
 
@@ -347,6 +347,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-11-20 (2차)** — 배포기 · 적용기 옵션 표에 `-Language` 행 · Quick Start 에 한 문장 · `install.sh` 설명을 «영어 진입 몇 줄» 로(Claude Opus 5.5 · `Q-509` 묶음 2-2).
 
 - **2026-11-20** — 영어 «Quick Start (English)» 절을 앞에 더했다 — 공개본을 받은 사람의 짧은 길 · 단계는 번호 절로 링크한다(Claude Opus 5.5 · `Q-509` 묶음 1 · [묶음 계획서](../Works/multilingual_pre_public/work_plan.md)<!--r348510132018-->).
 

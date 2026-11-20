@@ -15,11 +15,14 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
 SCRIPT = ROOT / "install" / "bootstrap_profile.ps1"
 LIB = ROOT / "install" / "lib" / "merge_block.ps1"
 PWSH = shutil.which("pwsh") or shutil.which("powershell")
@@ -73,6 +76,8 @@ def _apply(ws: Path, tmp_path: Path, block: str = BLOCK, call: str = "repo") -> 
         # 🔴 안내문이 한글이다 — 콘솔 기본 인코딩(CP949)으로 나가면 시험이 글자를 못 읽는다
         "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8",
         ". $env:RA_LIB",
+        ". $env:RA_MSG_LIB",   # 안내 문장을 사전에서 꺼내는 함수 — 꺼낸 함수가 부른다(DD-TM-14)
+        "$null = Initialize-MessageLanguage '' -Quiet",
         "$toks = $null; $errs = $null",
         "$ast = [System.Management.Automation.Language.Parser]::ParseFile($env:RA_SCRIPT, [ref]$toks, [ref]$errs)",
         "$want = $env:RA_FUNCS -split ','",
@@ -84,7 +89,7 @@ def _apply(ws: Path, tmp_path: Path, block: str = BLOCK, call: str = "repo") -> 
         f"$AntigravityDocLimit = {AG_LIMIT}",
         body,
     )).encode("utf-8"))
-    env = dict(os.environ, RA_LIB=str(LIB), RA_SCRIPT=str(SCRIPT), RA_FUNCS=FUNCS, RA_WS=str(ws),
+    env = dict(os.environ, RA_LIB=str(LIB), RA_MSG_LIB=str(LIB.parent / "messages.ps1"), RA_SCRIPT=str(SCRIPT), RA_FUNCS=FUNCS, RA_WS=str(ws),
                RA_BEGIN=BEGIN, RA_END=END, RA_SKEL=SKEL, RA_SRC=str(src))
     r = subprocess.run([PWSH, "-NoProfile", "-NonInteractive", "-File", str(runner)], env=env,
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -107,7 +112,7 @@ def test_추적_중인_AGENTS_md_는_건드리지_않는다(tmp_path):
     ws = _workspace(tmp_path)
     out = _apply(ws, tmp_path)
     assert (ws / "tracked" / "AGENTS.md").read_bytes() == b"# old principles\n"
-    assert "tracked/AGENTS.md" in out and "추적" in out, "건너뛴 사실을 알리지 않았다"
+    assert MA.rendered("bootstrap.agents_tracked", "en", repo="tracked") in out, "건너뛴 사실을 알리지 않았다"
     assert not (ws / "plain" / "AGENTS.md").exists(), "`.git` 없는 폴더에 썼다"
 
 
@@ -133,7 +138,7 @@ def test_두_번_돌려도_같다(tmp_path):
 def test_상한을_넘으면_알린다(tmp_path):
     ws = _workspace(tmp_path)
     out = _apply(ws, tmp_path, block="x" * 33000)
-    assert "상한" in out and "fresh/AGENTS.md" in out
+    assert MA.has_parts(out, "bootstrap.agents_too_big", "en") and "fresh/AGENTS.md" in out, out
 
 
 def test_작업공간_문서의_최초_배치에는_뼈대가_그대로_붙는다(tmp_path):
@@ -149,7 +154,7 @@ def test_Antigravity_상한을_넘은_작업공간_GEMINI_md_를_알린다(tmp_p
     (ws / "GEMINI.md").write_bytes(b"x" * (AG_LIMIT + 1))
     out = _apply(ws, tmp_path, call="gemini")
     assert "RESULT=False" in out, out
-    assert "GEMINI.md" in out and "Antigravity" in out and "상한" in out, out
+    assert MA.has_parts(out, "bootstrap.gemini_too_big", "en"), out
 
 
 def test_Antigravity_상한_안이면_조용하다(tmp_path):
@@ -157,7 +162,7 @@ def test_Antigravity_상한_안이면_조용하다(tmp_path):
     (ws / "GEMINI.md").write_bytes(b"x" * AG_LIMIT)
     out = _apply(ws, tmp_path, call="gemini")
     assert "RESULT=True" in out, out
-    assert "상한" not in out, out
+    assert MA.message_head("bootstrap.gemini_too_big", "en") not in out, out
 
 
 def test_적용과_검증이_같은_크기_판정을_부른다():

@@ -20,6 +20,8 @@
   source에서 삭제·개명되어 사라진 stale 배포물을 target에서 제거(명시 옵션, 기본 비활성).
   안전장치: junction=링크만 제거(실폴더 보존) · copy=managed 전용경로 실폴더 제거 · transform=DO-NOT-EDIT 헤더의 SoT가 사라진 산출물만 제거.
   -DryRun 과 함께 쓰면 삭제 후보만 출력.
+.PARAMETER Language
+  안내 문장의 언어 코드(예: en · ko) — scripts/messages/ 에 사전이 있는 언어만. 주지 않으면 영어([DD-TM-14]<!--r171647537070-->).
 .EXAMPLE
   pwsh install/install.ps1 -DryRun
   pwsh install/install.ps1
@@ -33,7 +35,8 @@ param(
   [switch]$Validate,
   [string]$ManifestPath,
   [switch]$Prune,
-  [string]$LinkSpecRepoInto
+  [string]$LinkSpecRepoInto,
+  [string]$Language
 )
 
 Set-StrictMode -Version Latest
@@ -58,70 +61,74 @@ $script:UserHome = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
 # merge-block 의 인식 · 교체는 적용기와 한 벌이다 — [DD-TM-05]<!--r739298124456-->
 . (Join-Path $PSScriptRoot 'lib/merge_block.ps1')
 
+# 안내의 언어 — 설치 인자 하나로만 고른다 · 없으면 영어 · 첫머리에 고르는 법([DD-TM-14]<!--r171647537070-->)
+. (Join-Path $PSScriptRoot 'lib/messages.ps1')
+$null = Initialize-MessageLanguage $Language
+
 # --- 0a. 규격 저장소 링크 (SR-103 · [SDD_RM §15.3]<!--r606918594742-->) ---
 # 🔴 이 모드는 manifest 를 읽지 않는다 — 배포가 아니라 «작업공간 위상» 이다. 마치면 곧장 끝낸다.
 if ($LinkSpecRepoInto) {
-  Write-Step "규격 저장소 링크: $RepoRoot -> $LinkSpecRepoInto"
+  Write-Step (Get-Message 'install.link_spec_repo' @{ repo = $RepoRoot; dest = $LinkSpecRepoInto })
   $ws = $LinkSpecRepoInto
   if (-not (Test-Path -LiteralPath $ws -PathType Container)) {
-    Write-Error "작업공간이 없다: $ws — 자리는 «사람이» 준다(SR-102)."
+    Write-Error (Get-Message 'install.link_no_workspace' @{ path = $ws })
   }
   $ws = (Resolve-Path -LiteralPath $ws).Path
   $link = Join-Path $ws (Split-Path -Leaf $RepoRoot)
 
   # 위험 1 — 백업이 도는 폴더인가. 막지 않고 «묻는다» (자리는 사람의 몫이다).
   if ($ws -match '(?i)OneDrive|Dropbox|Google ?Drive|iCloud') {
-    Write-Warning "백업이 도는 폴더로 보인다 — 링크를 두면 저장소가 통째로 올라갈 수 있다: $ws"
+    Write-Warning (Get-Message 'install.link_backup_folder' @{ path = $ws })
   }
   # 위험 2 — 저장소 추적에 드는가.
   $gi = Join-Path $ws '.gitignore'
   $leaf = Split-Path -Leaf $RepoRoot
   if ((Test-Path (Join-Path $ws '.git')) -and
       -not ((Test-Path $gi) -and ((Get-Content -Raw $gi) -match [regex]::Escape($leaf)))) {
-    Write-Warning "그 작업공간이 git 저장소인데 .gitignore 에 '$leaf' 가 없다 — 링크 내용이 추적된다."
+    Write-Warning (Get-Message 'install.link_not_ignored' @{ name = $leaf })
   }
   # 위험 3 — 대상이 실재하는가. (자기 자신이므로 사실상 참이나 선언으로 남긴다)
   if (-not (Test-Path -LiteralPath $RepoRoot -PathType Container)) {
-    Write-Error "가리킬 원본이 없다: $RepoRoot"
+    Write-Error (Get-Message 'install.link_no_source' @{ path = $RepoRoot })
   }
 
   $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
   if ($existing) {
     if ($existing.LinkType -notin @('Junction', 'SymbolicLink')) {
-      Write-Error "그 자리에 «실물» 이 있다 — 덮지 않는다: $link"
+      Write-Error (Get-Message 'install.link_real_folder' @{ path = $link })
     }
     # 🔴 StrictMode 가드 — Target 이 배열일 수도 문자열일 수도 있고, 못 풀면 $null 이 온다.
     $tgt = @($existing.Target) | Select-Object -First 1
     $tgtResolved = if ($tgt) { Resolve-Path -LiteralPath $tgt -ErrorAction SilentlyContinue } else { $null }
     if ($tgtResolved -and $tgtResolved.Path -eq $RepoRoot) {
-      Write-Skip "이미 같은 곳을 가리킨다 (멱등): $link"   # 아무것도 하지 않는다
+      Write-Skip (Get-Message 'install.link_already' @{ path = $link })   # 아무것도 하지 않는다
       return
     }
-    Write-Error "다른 곳을 가리키는 링크가 있다 — 사람이 판정한다: $link -> $($existing.Target)"
+    Write-Error (Get-Message 'install.link_elsewhere' @{ path = $link; target = $existing.Target })
   }
 
-  if ($DryRun) { Write-Plan "$($script:LinkItemType) 생성 예정: $link -> $RepoRoot"; return }
+  if ($DryRun) { Write-Plan (Get-Message 'install.link_will_create' @{ kind = $script:LinkItemType; path = $link; target = $RepoRoot }); return }
   New-Item -ItemType $script:LinkItemType -Path $link -Target $RepoRoot | Out-Null
-  Write-Plan "$($script:LinkItemType) 생성: $link -> $RepoRoot"
-  Write-Plan '지울 때는 «링크만» 뗀다 — [System.IO.Directory]::Delete(<링크경로>) · -Recurse 를 쓰지 않는다'
+  Write-Plan (Get-Message 'install.link_created' @{ kind = $script:LinkItemType; path = $link; target = $RepoRoot })
+  Write-Plan (Get-Message 'install.link_remove_hint')
   return
 }
 
 # --- 0. YAML 모듈 ---
 if (-not (Get-Module -ListAvailable -Name 'powershell-yaml')) {
-  Write-Error "powershell-yaml 모듈 필요. 설치: Install-Module powershell-yaml -Scope CurrentUser"
+  Write-Error (Get-Message 'install.need_yaml_module')
 }
 Import-Module powershell-yaml -ErrorAction Stop
 
 # --- 1. manifest 로드 ---
-Write-Step "manifest 로드: $ManifestPath"
+Write-Step (Get-Message 'install.manifest_load' @{ path = $ManifestPath })
 $manifest = ConvertFrom-Yaml (Get-Content -Raw -Path $ManifestPath)
 
 # --- 1b. 로컬 오버라이드 (장치별, git 미추적) — 개선 2.6 ---
 # local.config.yaml 이 있으면 clis.<name>.<key> 를 manifest 위에 덮어쓴다(enabled/root 등 장치별 차이).
 $localCfgPath = Join-Path $RepoRoot 'local.config.yaml'
 if (Test-Path $localCfgPath) {
-  Write-Step "로컬 오버라이드 적용: $localCfgPath"
+  Write-Step (Get-Message 'install.local_override' @{ path = $localCfgPath })
   $local = ConvertFrom-Yaml (Get-Content -Raw -Path $localCfgPath)
   if ($local -and $local.ContainsKey('clis')) {
     foreach ($cn in $local.clis.Keys) {
@@ -154,7 +161,7 @@ foreach ($name in $manifest.clis.Keys) {
   $detected = Test-Path $cliHome
   if ($enabled -and $detected) {
     $activeClis[$name] = @{ root = $root; cli = $cli }
-    Write-Step "CLI '$name' 활성 (root=$root)"
+    Write-Step (Get-Message 'install.cli_active' @{ name = $name; root = $root })
   } else {
     Write-Skip "CLI '$name' (enabled=$enabled, detected=$detected)"
   }
@@ -163,16 +170,16 @@ foreach ($name in $manifest.clis.Keys) {
 # --- helper: 멱등 Junction ---
 function New-JunctionIdempotent([string]$linkPath, [string]$targetPath) {
   $targetPath = Resolve-Abs $targetPath
-  if (-not (Test-Path $targetPath)) { Write-Plan "target 없음(스킵): $targetPath"; return }
+  if (-not (Test-Path $targetPath)) { Write-Plan (Get-Message 'install.target_missing' @{ path = $targetPath }); return }
   if (Test-Path $linkPath) {
     $item = Get-Item $linkPath -Force
-    if ($item.LinkType -in @('Junction', 'SymbolicLink')) { Write-Skip "링크 이미 존재: $linkPath"; return }
+    if ($item.LinkType -in @('Junction', 'SymbolicLink')) { Write-Skip (Get-Message 'install.link_exists' @{ path = $linkPath }); return }
     $stamp  = (Get-Date -Format 'yyyyMMdd_HHmmss')
     $backup = "${linkPath}_backup_$stamp"   # 개선 2.3: 타임스탬프 백업 → 다회 실행 시 백업 덮어쓰기 방지
-    Write-Plan "기존 실폴더 백업($backup) 후 $($script:LinkItemType) 생성: $linkPath -> $targetPath"
+    Write-Plan (Get-Message 'install.backup_then_link' @{ backup = $backup; kind = $script:LinkItemType; path = $linkPath; target = $targetPath })
     if (-not $DryRun) { Move-Item -LiteralPath $linkPath -Destination $backup }
   } else {
-    Write-Plan "$($script:LinkItemType) 생성: $linkPath -> $targetPath"
+    Write-Plan (Get-Message 'install.link_created' @{ kind = $script:LinkItemType; path = $linkPath; target = $targetPath })
   }
   if (-not $DryRun) {
     $parent = Split-Path -Parent $linkPath
@@ -183,7 +190,7 @@ function New-JunctionIdempotent([string]$linkPath, [string]$targetPath) {
 
 # --- helper: merge-block ---
 function Invoke-MergeBlock([string]$srcFile, [string]$destFile, [string]$begin, [string]$end, [string]$overlayFile) {
-  if (-not (Test-Path $srcFile)) { Write-Plan "merge src 없음(스킵): $srcFile"; return }
+  if (-not (Test-Path $srcFile)) { Write-Plan (Get-Message 'install.merge_src_missing' @{ path = $srcFile }); return }
   $block = (Get-Content -Raw -Path $srcFile)
   if ($overlayFile -and (Test-Path $overlayFile)) { $block += "`n`n" + (Get-Content -Raw -Path $overlayFile) }
   $existing = if (Test-Path $destFile) { Get-Content -Raw -Path $destFile } else { '' }
@@ -193,17 +200,17 @@ function Invoke-MergeBlock([string]$srcFile, [string]$destFile, [string]$begin, 
   $m = Merge-MarkerBlock $existing $begin $end $block
   if ($m.State -eq 'broken') {
     # 🔴 끝 마커가 없으면 고치지 않는다 — 끝을 모른 채 자르거나 덧붙이면 사용자 내용이 사라진다
-    Write-Warn "merge-block 건너뜀 — 시작 마커는 있는데 끝 마커가 없다(파일을 고치지 않는다): $destFile"
+    Write-Warn (Get-Message 'install.merge_no_end_marker' @{ path = $destFile })
     return
   }
   if ($m.State -eq 'pair') {
     $result = $m.Text
-    Write-Plan "merge-block 갱신: $destFile"
+    Write-Plan (Get-Message 'install.merge_updated' @{ path = $destFile })
   } else {
     # 배포기의 배치 정책 — 마커가 없으면 파일 «뒤» 에 붙인다(적용기는 앞)
     $sep = if ($existing.Trim().Length -gt 0) { "`n`n" } else { '' }
     $result = $existing + $sep + $m.Wrapped + "`n"
-    Write-Plan "merge-block 추가: $destFile"
+    Write-Plan (Get-Message 'install.merge_added' @{ path = $destFile })
   }
   if (-not $DryRun) {
     $d = Split-Path -Parent $destFile
@@ -217,15 +224,16 @@ function Invoke-Transform($rule, [string]$destRoot) {
   $handlerDir = Join-Path $RepoRoot ([string]$rule.handler)
   $handler    = Join-Path $handlerDir 'handler.ps1'
   if (-not (Test-Path $handler)) {
-    Write-Plan "TODO transform 핸들러 미구현(스킵): $($rule.handler)/handler.ps1"
+    Write-Plan (Get-Message 'install.transform_missing' @{ handler = $rule.handler })
     return
   }
   $src = Join-Path $RepoRoot ([string]$rule.src)
   # 개선 2.4: 산출물 '생성만' 한다(자동 git 커밋 없음). 사용자가 리뷰 후 커밋, CI가 SoT와 diff-check.
   # 개선 2.5: 핸들러는 산출물 최상단에 DO-NOT-EDIT 경고 헤더를 삽입해야 한다(계약).
-  Write-Plan "transform 실행(생성만): $($rule.handler)  ($src -> $destRoot)"
+  Write-Plan (Get-Message 'install.transform_run' @{ handler = $rule.handler; src = $src; dest = $destRoot })
   if (-not $DryRun) {
-    & $handler -Src $src -Dest $destRoot -Format ([string]$rule.output_format) -RepoRoot $RepoRoot
+    # 어댑터는 배포기가 고른 언어를 받는다 — project 차례를 구하지 않는다([DD-TM-14]<!--r171647537070-->)
+    & $handler -Src $src -Dest $destRoot -Format ([string]$rule.output_format) -RepoRoot $RepoRoot -Language $script:MsgLanguage
   }
 }
 
@@ -272,14 +280,14 @@ function Convert-AnchorsToRefs([string]$content) {
 }
 
 function Invoke-CopyItemDir([string]$srcDir, [string]$destDir, [string[]]$stripKeys) {
-  if (-not (Test-Path $srcDir)) { Write-Plan "copy src 없음(스킵): $srcDir"; return }
+  if (-not (Test-Path $srcDir)) { Write-Plan (Get-Message 'install.copy_src_missing' @{ path = $srcDir }); return }
   Write-Plan "copy: $srcDir -> $destDir (strip: $($stripKeys -join ','))"
   if ($DryRun) { return }
   # 기존 dest 가 junction/symlink(reparse point)이면 링크만 제거(타깃=SoT 보존). 안 하면 복사가 SoT로 역유입됨.
   if (Test-Path $destDir) {
     $di = Get-Item $destDir -Force
     if ($di.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
-      Write-Plan "기존 링크 제거(복사 전, 타깃 보존): $destDir"
+      Write-Plan (Get-Message 'install.copy_unlink' @{ path = $destDir })
       [System.IO.Directory]::Delete($destDir, $false)
     }
   }
@@ -312,16 +320,16 @@ function Invoke-PrunePerItem([string]$srcDir, [string]$destDir, [string]$mode) {
     if ($mode -eq 'junction') {
       # junction: source에 없는 '링크'만 제거. 실폴더(.system 등)는 사용자/시스템 데이터로 보고 보존.
       if ($isLink) {
-        Write-Plan "prune(junction 링크 제거): $($item.FullName)"
+        Write-Plan (Get-Message 'install.prune_junction' @{ path = $item.FullName })
         if (-not $DryRun) { [System.IO.Directory]::Delete($item.FullName, $false) }
       }
     } elseif ($mode -eq 'copy') {
       # copy: managed 전용경로(local-skills/skills)의 stale 항목 제거. 링크면 링크만, 실폴더면 재귀 삭제.
       if ($isLink) {
-        Write-Plan "prune(copy 링크 제거): $($item.FullName)"
+        Write-Plan (Get-Message 'install.prune_copy_link' @{ path = $item.FullName })
         if (-not $DryRun) { [System.IO.Directory]::Delete($item.FullName, $false) }
       } else {
-        Write-Plan "prune(copy stale 실폴더 제거): $($item.FullName)"
+        Write-Plan (Get-Message 'install.prune_copy_folder' @{ path = $item.FullName })
         if (-not $DryRun) { [System.IO.Directory]::Delete($item.FullName, $true) }
       }
     }
@@ -335,7 +343,7 @@ function Invoke-PruneTransform([string]$destDir, [string]$repoRoot) {
     if (-not $m.Success) { continue }            # 헤더 없음 = 사용자 수기 파일 → 보호(스킵)
     $sotAbs = Join-Path $repoRoot ($m.Groups[1].Value.Trim())
     if (-not (Test-Path $sotAbs)) {
-      Write-Plan "prune(transform stale 산출물 제거): $($f.FullName)"
+      Write-Plan (Get-Message 'install.prune_transform' @{ path = $f.FullName })
       if (-not $DryRun) { Remove-Item -LiteralPath $f.FullName -Force }
     }
   }
@@ -347,10 +355,10 @@ if (-not $Validate) {
     $mode = [string]$rule.mode
     Write-Step "rule '$($rule.id)' (mode=$mode)"
     foreach ($cliName in $rule.map.Keys) {
-      if (-not $activeClis.ContainsKey($cliName)) { Write-Skip "$cliName 비활성"; continue }
+      if (-not $activeClis.ContainsKey($cliName)) { Write-Skip (Get-Message 'install.cli_inactive' @{ name = $cliName }); continue }
 
       # Claude 는 .claude-plugin 패키징으로 skills/agents/commands 를 모두 로드 → junction 전면 제외(중복로드 방지)
-      if ($cliName -eq 'claude' -and $mode -eq 'junction') { Write-Skip "claude=plugin(.claude-plugin), junction 제외"; continue }
+      if ($cliName -eq 'claude' -and $mode -eq 'junction') { Write-Skip (Get-Message 'install.claude_plugin_skip'); continue }
 
       $root    = $activeClis[$cliName].root
       $destRel = [string]$rule.map[$cliName]
@@ -366,7 +374,7 @@ if (-not $Validate) {
               Get-ChildItem -Path $src -Directory | ForEach-Object {
                 New-JunctionIdempotent (Join-Path $dest $_.Name) $_.FullName
               }
-            } else { Write-Plan "src 없음(스킵): $src" }
+            } else { Write-Plan (Get-Message 'install.src_missing' @{ path = $src }) }
           } else {
             New-JunctionIdempotent $dest $src
           }
@@ -385,17 +393,17 @@ if (-not $Validate) {
               if ($d -and -not (Test-Path $d)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
               Copy-Item -LiteralPath $src -Destination $dest -Force
             }
-          } else { Write-Plan "copy-file src 없음(스킵): $src" }
+          } else { Write-Plan (Get-Message 'install.copy_file_src_missing' @{ path = $src }) }
         }
         'copy'        {
           $stripKeys = @(Get-StripKeys $activeClis[$cliName].cli)   # @() 로 래핑해 항상 배열 보장
           if ([string]$rule['granularity'] -eq 'per-item') {
             if (Test-Path $src) {
               Get-ChildItem -Path $src -Directory | ForEach-Object { Invoke-CopyItemDir $_.FullName (Join-Path $dest $_.Name) $stripKeys }
-            } else { Write-Plan "src 없음(스킵): $src" }
+            } else { Write-Plan (Get-Message 'install.src_missing' @{ path = $src }) }
           } else { Invoke-CopyItemDir $src $dest $stripKeys }
         }
-        default       { Write-Warning "알 수 없는 mode: $mode (rule $($rule.id))" }
+        default       { Write-Warning (Get-Message 'install.unknown_mode' @{ mode = $mode; rule = $rule.id }) }
       }
 
       # --- stale 정리(-Prune): source에서 사라진 배포물 제거 ---
@@ -408,19 +416,19 @@ if (-not $Validate) {
       }
     }
   }
-  if ($Prune) { Write-Step "stale 정리(-Prune) 포함 완료." }
-  Write-Step "완료. (Claude는 plugin·directory 소스 라이브 — install.ps1 배포 대상 아님. 스킬 편집/신규는 /reload-plugins 로 반영, 재설치 불필요)"
-  Write-Step "  * 최초 1회(또는 새 머신)만 Claude Code 세션에서 아래 2단계 실행 — install.ps1로는 등록 불가:"
+  if ($Prune) { Write-Step (Get-Message 'install.done_with_prune') }
+  Write-Step (Get-Message 'install.done')
+  Write-Step (Get-Message 'install.claude_first_time')
   Write-Step "      1) /plugin marketplace add $RepoRoot"
   Write-Step "      2) /plugin install ai-vv-dev"
-  Write-Step "      [!] 1단계(marketplace add)를 건너뛰면 'not found in any marketplace' 오류가 납니다."
-  Write-Step "  * 이후 변경 반영: Claude Code 세션에서 /reload-plugins (재설치/install 재실행 불필요)"
-  Write-Step "      [!] 그 명령이 없는 판에서는 /reload-skills 를 쓴다 (2026-08-23 실측)."
+  Write-Step (Get-Message 'install.claude_marketplace_warn')
+  Write-Step (Get-Message 'install.claude_reload')
+  Write-Step (Get-Message 'install.claude_reload_old')
 }
 
 # --- 4. 검증 ---
 if ($Validate) {
-  Write-Step "검증 시작"
+  Write-Step (Get-Message 'install.validate_start')
   # 🔴 결손을 세어 «끝에서 한 번» 종료 코드로 낸다 — 첫 결손에서 멈추면 나머지를 못 본다.
   #    부르는 쪽(공개본 내보내기 1겹 «설치 확인» · sync_all 3단계)은 종료 코드로 가른다(Q-479 · 설계 [DD-TM-01]<!--r504749541962--> 의 «-Validate» 계약).
   $bad = 0
@@ -428,12 +436,12 @@ if ($Validate) {
   $skillFiles = @(Get-ChildItem -Path (Join-Path $RepoRoot 'skills') -Recurse -Filter 'SKILL.md' -ErrorAction SilentlyContinue)
   foreach ($f in $skillFiles) {
     $head = Get-Content -Raw -Path $f.FullName
-    if ($head -notmatch '(?m)^name:\s*\S') { Write-Warning "name 누락: $($f.FullName)"; $bad++ }
-    if ($head -notmatch '(?m)^description:\s*\S') { Write-Warning "description 누락: $($f.FullName)"; $bad++ }
+    if ($head -notmatch '(?m)^name:\s*\S') { Write-Warning (Get-Message 'install.validate_no_name' @{ path = $f.FullName }); $bad++ }
+    if ($head -notmatch '(?m)^description:\s*\S') { Write-Warning (Get-Message 'install.validate_no_description' @{ path = $f.FullName }); $bad++ }
     $m = [regex]::Match($head, '(?m)^name:\s*(.+)$')
     if ($m.Success) {
       $n = $m.Groups[1].Value.Trim()
-      if ($names.ContainsKey($n)) { Write-Warning "중복 name '$n': $($f.FullName)"; $bad++ } else { $names[$n] = $f.FullName }
+      if ($names.ContainsKey($n)) { Write-Warning (Get-Message 'install.validate_duplicate_name' @{ name = $n; path = $f.FullName }); $bad++ } else { $names[$n] = $f.FullName }
     }
   }
   # 미등록 자산 — 규칙이 맡는 자산 폴더 아래, 어느 규칙의 src · overlay 에도 들지 않는 파일(Q-481 · 설계 [DD-TM-01]<!--r504749541962-->).
@@ -464,7 +472,7 @@ if ($Validate) {
       if ($hidden) { continue }
       $hit = $false
       foreach ($c in $covered) { if ($rel -eq $c -or $rel.StartsWith("$c/")) { $hit = $true; break } }
-      if (-not $hit) { Write-Warning "미등록 자산: $rel — manifest 의 어느 규칙에도 없다(배포하지 않을 것이면 mode: none 으로 밝힌다)"; $bad++ }
+      if (-not $hit) { Write-Warning (Get-Message 'install.validate_unregistered' @{ path = $rel }); $bad++ }
     }
   }
   # 댕글링 junction 점검
@@ -474,11 +482,11 @@ if ($Validate) {
       $lp = Join-Path $root $p
       if (Test-Path $lp) {
         $it = Get-Item $lp -Force
-        if ($it.LinkType -in @('Junction', 'SymbolicLink') -and -not (Test-Path $it.Target)) { Write-Warning "댕글링 링크: $lp -> $($it.Target)"; $bad++ }
+        if ($it.LinkType -in @('Junction', 'SymbolicLink') -and -not (Test-Path $it.Target)) { Write-Warning (Get-Message 'install.validate_dangling' @{ path = $lp; target = $it.Target }); $bad++ }
       }
     }
   }
-  Write-Step "검증 완료 (스킬 $($skillFiles.Count)개 점검 · 결손 $bad 건)"
+  Write-Step (Get-Message 'install.validate_done' @{ skills = $skillFiles.Count; bad = $bad })
   if ($bad -gt 0) { exit 1 }
   exit 0
 }

@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-09-12
+updated: 2026-11-20
 status: draft
 tag: t174149657386
-implements: [DD-TM-03]
+implements: [DD-TM-03, DD-TM-14]
 source:
   - documents/SDD/010_SDD_deploy.md
   - adapters/

@@ -3,12 +3,12 @@
 
 병합 구현마다 «같은 사례표» 를 돌린다 — 구현이 여럿이면 한쪽만 고쳐져 갈라진다.
 실제로 그랬다: 적용기는 2026-08-05 사고 뒤 마커 인식을 고쳤고 배포기 PowerShell 판은 그대로였다.
-지금 PowerShell 두 경로는 공용 함수 하나를 부르고, bash 판은 이 시험이 같은 규칙에 묶는다.
+지금 PowerShell 두 경로는 공용 함수 하나를 부른다 — bash 판은 2026-11-20 에 걷었다(`install.sh` 는 영어 진입 몇 줄 · DD-TM-14).
 
 🔴 실물 전후 비교로는 못 잡는다 — 결함이 첫 한두 번만 마커 밖을 바꾸고 그 뒤로는 멈춘다.
    여러 번 배포된 전역 파일에서는 전후가 늘 같다. 그래서 «처음 보는 파일» 을 합성해 돌린다.
 🔴 스크립트를 통째로 돌리지 않는다 — 배포기와 적용기는 실제 전역 경로를 건드린다.
-   PowerShell 파서로 함수만 꺼내 임시 파일에 적용하고, `install.sh` 는 함수 본문만 읽어 부른다.
+   PowerShell 파서로 함수만 꺼내 임시 파일에 적용한다.
 🔴 도구가 없으면 건너뛴다 — 없는 것을 실패로 알리면 빨간 상태가 정상이 되어 곧 무시된다.
 
 경위: documents/Works/merge_block_preservation/
@@ -27,15 +27,13 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 INSTALL = ROOT / "install"
 LIB = INSTALL / "lib" / "merge_block.ps1"
+MSG_LIB = INSTALL / "lib" / "messages.ps1"   # 안내 문장을 사전에서 꺼내는 함수 — 꺼낸 함수가 부른다
 
 LF = chr(10)
 CRLF = chr(13) + chr(10)
 NEW = "new block"
 
 PWSH = shutil.which("pwsh") or shutil.which("powershell")
-BASH = shutil.which("bash")
-if BASH and "system32" in BASH.lower():      # 🔴 WSL 의 bash 는 Windows 경로를 못 읽는다
-    BASH = None
 
 
 @dataclass(frozen=True)
@@ -50,13 +48,13 @@ PROFILE = ("<!-- >>> ai_agent_skills profile >>> -->", "<!-- <<< ai_agent_skills
 IMPLS = {
     "install.ps1": Impl("install.ps1", *GLOBAL),
     "bootstrap_profile.ps1": Impl("bootstrap_profile.ps1", *PROFILE),
-    "install.sh": Impl("install.sh", *GLOBAL),
 }
 
 # 🔴 함수만 꺼내 부른다 — 스크립트 본문(실제 배포 · 적용)은 돌지 않는다.
 PS_HEAD = (
     "$ErrorActionPreference = 'Stop'",
     ". $env:MB_LIB",
+    ". $env:MB_MSG_LIB",
     "$toks = $null; $errs = $null",
     "$ast = [System.Management.Automation.Language.Parser]::ParseFile($env:MB_SCRIPT, [ref]$toks, [ref]$errs)",
     "$want = $env:MB_FUNCS -split ','",
@@ -77,13 +75,6 @@ PS_FUNCS = {
     "install.ps1": "Invoke-MergeBlock,Write-TextExact,Write-Plan,Write-Warn",
     "bootstrap_profile.ps1": "Invoke-ProfileMerge,Write-TextExact,Write-Plan,Write-Skip,Write-Warn",
 }
-SH_RUNNER = LF.join((
-    "set -e",
-    "eval \"$(sed -n '/^merge_block()/,/^}/p' \"$MB_SCRIPT\")\"",
-    "plan() { :; }",
-    "DRY_RUN=0",
-    "merge_block \"$MB_SRC\" \"$MB_DEST\" \"$MB_BEGIN\" \"$MB_END\" \"\"",
-))
 
 
 def _doc(*lines: str, eol: str = LF) -> str:
@@ -108,21 +99,13 @@ def _run(impl: Impl, tmp_path: Path, dest: Path) -> None:
     src = tmp_path / "block.md"
     src.write_bytes(NEW.encode("utf-8"))
     env = dict(os.environ, MB_BEGIN=impl.begin, MB_END=impl.end)
-    if impl.name.endswith(".ps1"):
-        if PWSH is None:
-            pytest.skip("PowerShell 이 없다")
-        runner = tmp_path / "run.ps1"
-        runner.write_bytes(LF.join(PS_HEAD + PS_CALL[impl.name]).encode("utf-8"))
-        env.update(MB_LIB=str(LIB), MB_SCRIPT=str(INSTALL / impl.name), MB_FUNCS=PS_FUNCS[impl.name],
-                   MB_SRC=str(src), MB_DEST=str(dest))
-        cmd = [PWSH, "-NoProfile", "-NonInteractive", "-File", str(runner)]
-    else:
-        if BASH is None:
-            pytest.skip("bash 가 없다")
-        runner = tmp_path / "run.sh"
-        runner.write_bytes(SH_RUNNER.encode("utf-8"))
-        env.update(MB_SCRIPT=(INSTALL / impl.name).as_posix(), MB_SRC=src.as_posix(), MB_DEST=dest.as_posix())
-        cmd = [BASH, runner.as_posix()]
+    if PWSH is None:
+        pytest.skip("PowerShell 이 없다")
+    runner = tmp_path / "run.ps1"
+    runner.write_bytes(LF.join(PS_HEAD + PS_CALL[impl.name]).encode("utf-8"))
+    env.update(MB_LIB=str(LIB), MB_MSG_LIB=str(MSG_LIB), MB_SCRIPT=str(INSTALL / impl.name),
+               MB_FUNCS=PS_FUNCS[impl.name], MB_SRC=str(src), MB_DEST=str(dest))
+    cmd = [PWSH, "-NoProfile", "-NonInteractive", "-File", str(runner)]
     r = subprocess.run(cmd, env=env, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     assert r.returncode == 0, r.stdout + r.stderr

@@ -15,14 +15,14 @@ function Get-HookPythonName {
   $tried = @()
   foreach ($name in $Candidates) {
     $cmd = Get-Command -Name $name -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-    if (-not $cmd) { $tried += "$name(없음)"; continue }
+    if (-not $cmd) { $tried += (Get-Message 'adapter.python_missing' @{ name = $name }); continue }
     try {
       $null | & $cmd.Source -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' *> $null
       if ($LASTEXITCODE -eq 0) { return $name }
     } catch { }
-    $tried += "$name(돌지 않거나 3.9 미만)"
+    $tried += (Get-Message 'adapter.python_unusable' @{ name = $name })
   }
-  Write-Warning "[hook python] 이 장치에서 python 을 찾지 못했다 — 생성물에 'python' 을 둔다 · $($tried -join ' ')"
+  Write-Warning (Get-Message 'adapter.python_not_found' @{ tried = ($tried -join ' ') })
   return 'python'
 }
 
@@ -32,7 +32,7 @@ function Assert-HookRepoRootNoSpace([string]$root) {
   #    지키는 꼴(감싼 실행 파일 · 짧은 경로)은 두지 않는다 — 배포 전제(«공백 없는 경로») 로 정했다(사람 결정 2026-11-19).
   # 🔴 이미 있는 생성물은 건드리지 않는다 — 깨진 것으로 덮지 않는다.
   if ($root -match '\s') {
-    throw "[hook 변환] 저장소 경로에 공백이 있다: $root — 공백 없는 경로로 옮긴 뒤 다시 배포한다(SDD §18.5)"
+    throw (Get-Message 'adapter.repo_path_space' @{ path = $root })
   }
 }
 

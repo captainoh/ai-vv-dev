@@ -6,7 +6,6 @@ tag: t265661258160
 source:
   - install/bootstrap_profile.ps1
   - install/lib/merge_block.ps1
-  - install/install.sh
   - install/enable_repo_plugin.ps1
   - scripts/repo_plugin.py
   - install/prepare_spec_worktree.ps1
@@ -140,7 +139,8 @@ Antigravity 에는 저장소 폴더로 내리지 않는다 — Antigravity 는 �
 | 다시 돌린다 | **바이트까지 같다** — 덧붙일 때 넣은 줄바꿈도 다음 실행이 먹지 않는다 | 2회차에 한 번 더 바뀐다 |
 
 **인식과 교체는 한 벌이다** — PowerShell 의 두 경로(배포기 · 적용기)가 같은 함수를 부르고, 마커가 없을 때의 자리만 각자 정한다.
-bash 배포기는 언어가 달라 같은 규칙을 따로 구현한다. **둘을 묶는 것은 같은 사례를 두 구현에 돌리는 시험이다** — 규칙이 코드 주석에만 있으면 한쪽만 고쳐진다.
+**둘을 묶는 것은 같은 사례를 두 경로에 돌리는 시험이다** — 규칙이 코드 주석에만 있으면 한쪽만 고쳐진다.
+bash 로 같은 규칙을 다시 구현하지 않는다 — macOS · Linux 진입(`install.sh`)은 `install.ps1` 로 넘기는 영어 몇 줄이다(사람 결정 2026-11-20 · 원문은 변경이력 · [DD-TM-14]<!--r171647537070-->).
 
 **계약**: 마커 밖 바이트 그대로 · 끝 마커가 없으면 고치지 않음 · 인용문 속 마커는 마커가 아님 · 두 PowerShell 경로가 공용 함수를 부름 — `tests/test_merge_block.py` 가 잰다.
 

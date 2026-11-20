@@ -44,15 +44,16 @@ python -m pytest tests                                        # IT-02·IT-12·IT
 `sync_all.ps1` 도 3단계 검증에 결손이 있으면 안내를 마친 뒤 그 값으로 끝난다.
 
 `bootstrap_profile.ps1 -Validate` 가 아래를 모두 출력하면 통과다.
+인자 없이 돌린 출력(영어)이다 — `-Language ko` 를 주면 같은 줄이 한국어로 나온다(2026-11-20 · [DD-TM-14]<!--r171647537070-->).
 
 ```text
-- marketplace 등록 OK
-- CLAUDE.md 배치 OK (마커 있음)
-- GEMINI.md 배치 OK (마커 있음)
-- GEMINI.md 크기 OK (… 바이트 · Antigravity 상한 24000)
-- ai_agent_skills/AGENTS.md 배치 OK (… 바이트)      ← 작업공간 바로 아래 저장소마다 한 줄
+- marketplace registration OK
+- CLAUDE.md placed OK (markers present)
+- GEMINI.md placed OK (markers present)
+- GEMINI.md size OK (… bytes · Antigravity limit 24000)
+- ai_agent_skills/AGENTS.md placed OK (… bytes)      ← 작업공간 바로 아래 저장소마다 한 줄
 - outputStyle = Readable Explanatory
-검증 통과.
+Validation passed.
 ```
 
 ---

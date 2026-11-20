@@ -25,6 +25,9 @@
   MCP 등록 단계를 건너뛴다.
 .PARAMETER Validate
   적용 결과 점검(설정 키 존재·CLAUDE.md 배치·MCP 연결).
+.PARAMETER Language
+  안내 문장의 언어 코드(예: en · ko) — scripts/messages/ 에 사전이 있는 언어만. 주지 않으면 영어([DD-TM-14]<!--r171647537070-->).
+  적용하는 내용(템플릿 · 조각)은 언어와 무관하다 — 바뀌는 것은 화면 안내뿐이다.
 .EXAMPLE
   pwsh install/bootstrap_profile.ps1 -WorkspaceRoot D:\AI_WorkSpace -DryRun
   pwsh install/bootstrap_profile.ps1 -WorkspaceRoot D:\AI_WorkSpace
@@ -36,7 +39,8 @@ param(
   [string]$WorkspaceRoot,
   [switch]$DryRun,
   [switch]$SkipMcp,
-  [switch]$Validate
+  [switch]$Validate,
+  [string]$Language
 )
 
 Set-StrictMode -Version Latest
@@ -51,6 +55,10 @@ function Write-Skip($m) { Write-Host "    (skip) $m" -ForegroundColor DarkGray }
 function Write-Warn($m) { Write-Host "    (!) $m"    -ForegroundColor Yellow }
 
 function Resolve-Abs([string]$p) { return [System.IO.Path]::GetFullPath($p) }
+
+# 안내의 언어 — 설치 인자 하나로만 고른다 · 없으면 영어 · 첫머리에 고르는 법([DD-TM-14]<!--r171647537070-->)
+. (Join-Path $PSScriptRoot 'lib/messages.ps1')
+$null = Initialize-MessageLanguage $Language
 
 # 텍스트를 '있는 그대로' 쓴다(UTF-8, BOM 없음).
 #   ※ Set-Content 를 쓰면 안 된다 — 값 끝에 개행을 자동으로 덧붙이기 때문에,
@@ -69,16 +77,16 @@ function Write-TextExact([string]$path, [string]$content) {
 $script:UserHome = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
 
 # --- 0. 사전 점검 ---
-if (-not (Test-Path $ProfilesDir)) { Write-Error "profiles/ 없음: $ProfilesDir" }
+if (-not (Test-Path $ProfilesDir)) { Write-Error (Get-Message 'bootstrap.no_profiles' @{ path = $ProfilesDir }) }
 $WorkspaceRoot = Resolve-Abs $WorkspaceRoot
 if (-not (Test-Path $WorkspaceRoot)) {
-  if ($DryRun) { Write-Warn "WorkspaceRoot 없음(DryRun 이라 계속): $WorkspaceRoot" }
-  else { Write-Error "WorkspaceRoot 없음: $WorkspaceRoot" }
+  if ($DryRun) { Write-Warn (Get-Message 'bootstrap.no_workspace_dryrun' @{ path = $WorkspaceRoot }) }
+  else { Write-Error (Get-Message 'bootstrap.no_workspace' @{ path = $WorkspaceRoot }) }
 }
 
 Write-Step "repo   = $RepoRoot"
 Write-Step "workspace = $WorkspaceRoot"
-if ($DryRun) { Write-Step "*** DryRun — 실제 변경 없음 ***" }
+if ($DryRun) { Write-Step (Get-Message 'bootstrap.dryrun') }
 
 # ─────────────────────────────────────────────────────────────
 # helper: 플레이스홀더 치환
@@ -138,7 +146,7 @@ function Merge-Hashtable($base, $patch) {
 # helper: JSON 설정 파일에 patch 병합 (멱등)
 # ─────────────────────────────────────────────────────────────
 function Invoke-JsonPatch([string]$patchFile, [string]$destFile) {
-  if (-not (Test-Path $patchFile)) { Write-Skip "patch 없음: $patchFile"; return }
+  if (-not (Test-Path $patchFile)) { Write-Skip (Get-Message 'bootstrap.no_patch' @{ path = $patchFile }); return }
 
   $patchRaw  = Expand-Placeholder (Get-Content -Raw -Path $patchFile)
   $patch     = $patchRaw | ConvertFrom-Json -AsHashtable
@@ -156,9 +164,9 @@ function Invoke-JsonPatch([string]$patchFile, [string]$destFile) {
   # 멱등 판정: 의미가 같은지 보려면 기존 내용도 같은 방식으로 다시 직렬화해 비교한다
   #   (들여쓰기·키 순서 차이로 매번 '변경됨'이 나오는 것을 막는다)
   $beforeNorm = if ($before) { ($before | ConvertFrom-Json -AsHashtable | ConvertTo-Json -Depth 20) } else { '' }
-  if ($beforeNorm -eq $after) { Write-Skip "이미 적용됨: $destFile"; return }
+  if ($beforeNorm -eq $after) { Write-Skip (Get-Message 'bootstrap.already_applied' @{ path = $destFile }); return }
 
-  Write-Plan "설정 병합: $destFile"
+  Write-Plan (Get-Message 'bootstrap.merge_settings' @{ path = $destFile })
   foreach ($k in $patch.Keys) { if (-not $k.StartsWith('$')) { Write-Plan "    · $k" } }
 
   if (-not $DryRun) {
@@ -176,7 +184,7 @@ function Invoke-JsonPatch([string]$patchFile, [string]$destFile) {
 # ─────────────────────────────────────────────────────────────
 # 1. Claude 전역 설정 (model · theme · marketplace 등록)
 # ─────────────────────────────────────────────────────────────
-Write-Step "[1/5] Claude 전역 설정"
+Write-Step (Get-Message 'bootstrap.head_global')
 if (-not $Validate) {
   Invoke-JsonPatch (Join-Path $ProfilesDir 'claude/settings.patch.json') `
                    (Join-Path $script:UserHome '.claude/settings.json')
@@ -185,7 +193,7 @@ if (-not $Validate) {
 # ─────────────────────────────────────────────────────────────
 # 2. 작업공간 설정 (outputStyle)
 # ─────────────────────────────────────────────────────────────
-Write-Step "[2/5] 작업공간 설정"
+Write-Step (Get-Message 'bootstrap.head_workspace')
 if (-not $Validate) {
   Invoke-JsonPatch (Join-Path $ProfilesDir 'claude/settings.local.patch.json') `
                    (Join-Path $WorkspaceRoot '.claude/settings.local.json')
@@ -201,7 +209,7 @@ if (-not $Validate) {
 #     한 번 미루면 두 파일이 갈라진다(실제로 CLAUDE.md ↔ GEMINI.md 가 한 달 가까이 어긋났다).
 #     설계: [SDD_deploy §13.2]<!--r592819346003-->(documents/SDD/010_SDD_deploy.md)
 # ─────────────────────────────────────────────────────────────
-Write-Step "[3/5] 작업 원칙 배치 (CLAUDE.md · GEMINI.md · 저장소 AGENTS.md)"
+Write-Step (Get-Message 'bootstrap.head_principles')
 
 # 마커는 전역 메모리의 '# >>> ai_agent_skills >>>' 와 일부러 다르게 둔다.
 #   두 파일이 서로 다른 것을 관리하므로 마커가 같으면 혼동되고,
@@ -258,19 +266,19 @@ function Invoke-ProfileMerge([string]$dest, [string]$block, [string]$docName, [s
   $result = $null
   if ($m.State -eq 'pair') {
     $result = $m.Text
-    if ($result -eq $existing) { Write-Skip "이미 최신: $dest"; $result = $null }
-    else { Write-Plan "원칙 갱신(마커 구간만 교체): $dest" }
+    if ($result -eq $existing) { Write-Skip (Get-Message 'bootstrap.up_to_date' @{ path = $dest }); $result = $null }
+    else { Write-Plan (Get-Message 'bootstrap.principles_update' @{ path = $dest }) }
   } elseif ($m.State -eq 'broken') {
     # 🔴 끝 마커가 없으면 고치지 않는다 — 블록을 얹으면 다음 실행이 그 사이의 사용자 내용을 지울 수 있다
-    Write-Warn "$docName 에 시작 마커는 있는데 끝 마커가 없다 — 파일을 고치지 않는다: $dest"
+    Write-Warn (Get-Message 'bootstrap.no_end_marker' @{ doc = $docName; path = $dest })
   } elseif ($existing.Trim().Length -gt 0) {
     # 적용기의 배치 정책 — 마커가 없는 기존 파일은 사용자 내용을 버리지 않고, 블록을 위에 얹는다(배포기는 뒤)
-    Write-Plan "마커 없는 기존 $docName → 마커 블록 추가, 기존 내용은 아래에 보존: $dest"
-    Write-Warn "기존 내용 중 원칙과 겹치는 부분은 직접 정리할 것 — 고유 규약을 부록 A 로 옮기면 이후 자동 유지된다"
+    Write-Plan (Get-Message 'bootstrap.add_marker_block' @{ doc = $docName; path = $dest })
+    Write-Warn (Get-Message 'bootstrap.tidy_existing')
     $result = $m.Wrapped + "`n`n" + $existing
   } else {
-    if ($tail) { Write-Plan "최초 배치(마커 블록 + 변경이력·부록 A 뼈대): $dest" }
-    else       { Write-Plan "최초 배치(마커 블록): $dest" }
+    if ($tail) { Write-Plan (Get-Message 'bootstrap.first_place_with_tail' @{ path = $dest }) }
+    else       { Write-Plan (Get-Message 'bootstrap.first_place' @{ path = $dest }) }
     $result = $m.Wrapped + "`n" + $tail
   }
 
@@ -295,7 +303,7 @@ function Test-AntigravityDocSize([string]$path) {
   if (-not (Test-Path -LiteralPath $path)) { return $true }
   $n = (Get-Item -LiteralPath $path).Length
   if ($n -gt $AntigravityDocLimit) {
-    Write-Warn "GEMINI.md 가 $n 바이트 — Antigravity 적재 상한 $AntigravityDocLimit 을 넘어 뒤(부록 A 부터)가 잘린다: $path"
+    Write-Warn (Get-Message 'bootstrap.gemini_too_big' @{ bytes = $n; limit = $AntigravityDocLimit; path = $path })
     return $false
   }
   return $true
@@ -323,7 +331,7 @@ function Add-GitExclude([string]$repo, [string[]]$patterns) {
   $gitDir = Join-Path $repo '.git'
   if (-not (Test-Path -LiteralPath $gitDir -PathType Container)) {
     # worktree · submodule 은 `.git` 이 파일이라 제외 목록이 다른 자리에 있다 — 여기서 다루지 않는다
-    Write-Warn "제외를 걸 수 없다(.git 이 폴더가 아니다) — git status 에 AGENTS.md 가 보일 수 있다: $repo"
+    Write-Warn (Get-Message 'bootstrap.cannot_exclude' @{ path = $repo })
     return
   }
   $ex   = Join-Path $gitDir 'info/exclude'
@@ -331,7 +339,7 @@ function Add-GitExclude([string]$repo, [string[]]$patterns) {
   $have = $raw -split "`r?`n"
   $add  = @($patterns | Where-Object { $have -notcontains $_ })
   if ($add.Count -eq 0) { return }
-  Write-Plan "git 제외 추가: $ex ← $($add -join ' · ')"
+  Write-Plan (Get-Message 'bootstrap.exclude_added' @{ file = $ex; items = ($add -join ' · ') })
   if ($DryRun) { return }
   New-Item -ItemType Directory -Force -Path (Split-Path -Parent $ex) | Out-Null
   # 🔴 끝 줄바꿈이 없는 파일에 그대로 붙이면 마지막 줄과 한 줄이 된다
@@ -341,13 +349,13 @@ function Add-GitExclude([string]$repo, [string[]]$patterns) {
 
 function Invoke-RepoAgentsMerge([string]$block) {
   if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Warn "git 이 없다 — 추적 여부를 모르므로 저장소 AGENTS.md 를 건너뛴다"
+    Write-Warn (Get-Message 'bootstrap.no_git')
     return
   }
   foreach ($r in Get-WorkspaceRepos) {
     $dest = Join-Path $r.FullName 'AGENTS.md'
     if (Test-GitTracked $r.FullName 'AGENTS.md') {
-      Write-Warn "$($r.Name)/AGENTS.md 는 git 이 추적한다 — 쓰지 않는다(쓰면 커밋 대상이 된다). Codex 는 이 저장소에서 작업 원칙 전문을 못 받는다"
+      Write-Warn (Get-Message 'bootstrap.agents_tracked' @{ repo = $r.Name })
       continue
     }
     Add-GitExclude $r.FullName $RepoAgentsExclude
@@ -355,7 +363,7 @@ function Invoke-RepoAgentsMerge([string]$block) {
     if ((-not $DryRun) -and (Test-Path -LiteralPath $dest)) {
       $n = (Get-Item -LiteralPath $dest).Length
       if ($n -gt $CodexDocLimit) {
-        Write-Warn "$($r.Name)/AGENTS.md 가 $n 바이트 — Codex 상한 $CodexDocLimit 을 넘어 뒤(저장소 고유 지시)가 잘린다"
+        Write-Warn (Get-Message 'bootstrap.agents_too_big' @{ repo = $r.Name; bytes = $n; limit = $CodexDocLimit })
       }
     }
   }
@@ -365,7 +373,7 @@ if (-not $Validate) {
   $tpl = Join-Path $ProfilesDir 'workspace/CLAUDE.template.md'
 
   if (-not (Test-Path $tpl)) {
-    Write-Skip "템플릿 없음: $tpl"
+    Write-Skip (Get-Message 'bootstrap.no_template' @{ path = $tpl })
   } else {
    foreach ($docName in $WorkspaceDocs) {
     $dest     = Join-Path $WorkspaceRoot $docName
@@ -393,23 +401,23 @@ if (-not $Validate) {
 #     실측(2026-07-31): 같은 세션에서 CLAUDE.md 의 규칙 하나는 누락됐고
 #     output style 지시는 한 번도 새지 않았다. 차이는 내용이 아니라 재주입 여부다.
 # ─────────────────────────────────────────────────────────────
-Write-Step "[4/5] Output Style 배치"
+Write-Step (Get-Message 'bootstrap.head_style')
 
 if (-not $Validate) {
   $styleSrc = Join-Path $ProfilesDir 'claude/output-styles'
   $styleDst = Join-Path $script:UserHome '.claude/output-styles'
 
   if (-not (Test-Path $styleSrc)) {
-    Write-Skip "output-styles 없음: $styleSrc"
+    Write-Skip (Get-Message 'bootstrap.no_styles' @{ path = $styleSrc })
   } else {
     foreach ($f in Get-ChildItem -Path $styleSrc -Filter '*.md' -File) {
       $dest    = Join-Path $styleDst $f.Name
       $content = Expand-PlaceholderRaw (Get-Content -Raw -Path $f.FullName)
       # 멱등: 내용이 같으면 건드리지 않는다(CLAUDE.md 배치와 같은 판정 방식)
       $before  = if (Test-Path $dest) { Get-Content -Raw -Path $dest } else { '' }
-      if ($before -eq $content) { Write-Skip "이미 최신: $dest"; continue }
+      if ($before -eq $content) { Write-Skip (Get-Message 'bootstrap.up_to_date' @{ path = $dest }); continue }
 
-      Write-Plan "output style 배치: $dest"
+      Write-Plan (Get-Message 'bootstrap.style_placed' @{ path = $dest })
       if (-not $DryRun) {
         if (-not (Test-Path $styleDst)) { New-Item -ItemType Directory -Force -Path $styleDst | Out-Null }
         if (Test-Path $dest) {
@@ -426,22 +434,22 @@ if (-not $Validate) {
 # 5. MCP 서버 등록
 #   반드시 `claude mcp add` 를 경유한다(~/.claude.json 직접 편집 금지).
 # ─────────────────────────────────────────────────────────────
-Write-Step "[5/5] MCP 서버 등록"
+Write-Step (Get-Message 'bootstrap.head_mcp')
 $manualCmds = @()
 
 if ($SkipMcp) {
-  Write-Skip "-SkipMcp 지정됨"
+  Write-Skip (Get-Message 'bootstrap.skip_mcp')
 } elseif ($Validate) {
   # Validate 절에서 따로 확인
 } else {
   $mcpFile = Join-Path $ProfilesDir 'mcp/servers.yaml'
   if (-not (Test-Path $mcpFile)) {
-    Write-Skip "servers.yaml 없음"
+    Write-Skip (Get-Message 'bootstrap.no_servers')
   } elseif (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
-    Write-Warn "claude CLI 를 찾을 수 없어 MCP 등록을 건너뛴다"
+    Write-Warn (Get-Message 'bootstrap.no_claude_cli')
   } else {
     if (-not (Get-Module -ListAvailable -Name 'powershell-yaml')) {
-      Write-Error "powershell-yaml 모듈 필요. 설치: Install-Module powershell-yaml -Scope CurrentUser"
+      Write-Error (Get-Message 'install.need_yaml_module')
     }
     Import-Module powershell-yaml -ErrorAction Stop
     $mcp = Expand-PlaceholderDeep (ConvertFrom-Yaml (Get-Content -Raw -Path $mcpFile))
@@ -458,18 +466,18 @@ if ($SkipMcp) {
         }
         # 필요한 경로가 없으면 건너뛴다 — 소스를 안 옮긴 장치에서는 이것이 정상이다
         if ($s.ContainsKey('requires_path') -and -not (Test-Path ([string]$s.requires_path))) {
-          Write-Skip "$name (경로 없음: $($s.requires_path))"
+          Write-Skip (Get-Message 'bootstrap.mcp_no_path' @{ name = $name; path = $s.requires_path })
           continue
         }
         if ($s.ContainsKey('requires_command') -and
             -not (Get-Command ([string]$s.requires_command) -ErrorAction SilentlyContinue)) {
-          Write-Warn "$name 건너뜀 — 명령 '$($s.requires_command)' 없음"
+          Write-Warn (Get-Message 'bootstrap.mcp_no_command' @{ name = $name; command = $s.requires_command })
           continue
         }
 
         # 멱등: 이미 등록돼 있으면 건드리지 않는다
         $null = & claude mcp get $name 2>&1
-        if ($LASTEXITCODE -eq 0) { Write-Skip "MCP 이미 등록됨: $name"; continue }
+        if ($LASTEXITCODE -eq 0) { Write-Skip (Get-Message 'bootstrap.mcp_already' @{ name = $name }); continue }
 
         $cmdArgs = @('mcp', 'add', $name, '-s', [string]$s.scope)
         if ($s.ContainsKey('env')) {
@@ -479,11 +487,11 @@ if ($SkipMcp) {
         $cmdArgs += [string]$s.command
         foreach ($a in $s.args) { $cmdArgs += [string]$a }
 
-        Write-Plan "MCP 등록: $name (scope=$($s.scope))"
+        Write-Plan (Get-Message 'bootstrap.mcp_register' @{ name = $name; scope = $s.scope })
         if (-not $DryRun) {
           $out = & claude @cmdArgs 2>&1
           if ($LASTEXITCODE -ne 0) {
-            Write-Warn "$name 등록 실패 — 아래 명령을 직접 실행할 것"
+            Write-Warn (Get-Message 'bootstrap.mcp_failed' @{ name = $name })
             Write-Warn "$out"
             $manualCmds += ("claude " + ($cmdArgs -join ' '))
           }
@@ -497,30 +505,30 @@ if ($SkipMcp) {
 # Validate
 # ─────────────────────────────────────────────────────────────
 if ($Validate) {
-  Write-Step "검증"
+  Write-Step (Get-Message 'bootstrap.validate_start')
   $ok = $true
 
   $gs = Join-Path $script:UserHome '.claude/settings.json'
   if (Test-Path $gs) {
     $g = Get-Content -Raw $gs | ConvertFrom-Json -AsHashtable
-    if ($g.ContainsKey('extraKnownMarketplaces')) { Write-Plan "marketplace 등록 OK" }
-    else { Write-Warn "extraKnownMarketplaces 없음"; $ok = $false }
-  } else { Write-Warn "전역 settings.json 없음"; $ok = $false }
+    if ($g.ContainsKey('extraKnownMarketplaces')) { Write-Plan (Get-Message 'bootstrap.check_marketplace_ok') }
+    else { Write-Warn (Get-Message 'bootstrap.check_no_marketplaces'); $ok = $false }
+  } else { Write-Warn (Get-Message 'bootstrap.check_no_global_settings'); $ok = $false }
 
   foreach ($docName in @('CLAUDE.md', 'GEMINI.md')) {
     $wc = Join-Path $WorkspaceRoot $docName
     # 인용문 속 마커 문자열은 마커가 아니다 — 교체와 같은 인식으로 본다([DD-TM-05]<!--r739298124456-->)
     $state = if (Test-Path $wc) { (Find-MarkerSpan ([string](Get-Content -Raw -Path $wc)) $MarkerBegin $MarkerEnd).State } else { 'none' }
     if ((Test-Path $wc) -and $state -eq 'pair') {
-      Write-Plan "$docName 배치 OK (마커 있음)"
+      Write-Plan (Get-Message 'bootstrap.check_doc_ok' @{ doc = $docName })
       if ($docName -eq 'GEMINI.md') {
-        if (Test-AntigravityDocSize $wc) { Write-Plan "GEMINI.md 크기 OK ($((Get-Item -LiteralPath $wc).Length) 바이트 · Antigravity 상한 $AntigravityDocLimit)" }
+        if (Test-AntigravityDocSize $wc) { Write-Plan (Get-Message 'bootstrap.check_gemini_size_ok' @{ bytes = (Get-Item -LiteralPath $wc).Length; limit = $AntigravityDocLimit }) }
         else { $ok = $false }
       }
     } elseif (Test-Path $wc) {
-      Write-Warn "$docName 은 있으나 마커가 없다 — 부트스트랩이 관리하지 않는 상태"; $ok = $false
+      Write-Warn (Get-Message 'bootstrap.check_doc_no_marker' @{ doc = $docName }); $ok = $false
     } else {
-      Write-Warn "$docName 없음"; $ok = $false
+      Write-Warn (Get-Message 'bootstrap.check_doc_missing' @{ doc = $docName }); $ok = $false
     }
   }
 
@@ -533,27 +541,27 @@ if ($Validate) {
     if ($sp.State -eq 'pair') { $ref = $rt.Substring($sp.Start, $sp.End - $sp.Start) }
   }
   if ($null -eq $ref) {
-    Write-Warn "작업공간 CLAUDE.md 의 마커 구간을 못 읽어 저장소 AGENTS.md 를 견주지 못한다"; $ok = $false
+    Write-Warn (Get-Message 'bootstrap.check_no_section'); $ok = $false
   } elseif (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Warn "git 이 없어 저장소 AGENTS.md 를 견주지 못한다"; $ok = $false
+    Write-Warn (Get-Message 'bootstrap.check_no_git'); $ok = $false
   } else {
     foreach ($r in Get-WorkspaceRepos) {
       $a = Join-Path $r.FullName 'AGENTS.md'
       if (Test-GitTracked $r.FullName 'AGENTS.md') {
-        Write-Warn "$($r.Name)/AGENTS.md — git 이 추적해 적용하지 않았다(Codex 에 작업 원칙 전문이 없다)"; $ok = $false; continue
+        Write-Warn (Get-Message 'bootstrap.check_agents_tracked' @{ repo = $r.Name }); $ok = $false; continue
       }
-      if (-not (Test-Path -LiteralPath $a)) { Write-Warn "$($r.Name)/AGENTS.md 없음"; $ok = $false; continue }
+      if (-not (Test-Path -LiteralPath $a)) { Write-Warn (Get-Message 'bootstrap.check_agents_missing' @{ repo = $r.Name }); $ok = $false; continue }
       $t = [string](Get-Content -Raw -LiteralPath $a)
       $sp = Find-MarkerSpan $t $MarkerBegin $MarkerEnd
       $n = (Get-Item -LiteralPath $a).Length
       if ($sp.State -ne 'pair') {
-        Write-Warn "$($r.Name)/AGENTS.md 에 마커 구간이 없다"; $ok = $false
+        Write-Warn (Get-Message 'bootstrap.check_agents_no_section' @{ repo = $r.Name }); $ok = $false
       } elseif ($t.Substring($sp.Start, $sp.End - $sp.Start) -ne $ref) {
-        Write-Warn "$($r.Name)/AGENTS.md 의 구간이 작업공간 CLAUDE.md 와 다르다 — 적용기를 다시 돌린다"; $ok = $false
+        Write-Warn (Get-Message 'bootstrap.check_agents_differs' @{ repo = $r.Name }); $ok = $false
       } elseif ($n -gt $CodexDocLimit) {
-        Write-Warn "$($r.Name)/AGENTS.md 가 $n 바이트 — Codex 상한 $CodexDocLimit 을 넘는다"; $ok = $false
+        Write-Warn (Get-Message 'bootstrap.check_agents_too_big' @{ repo = $r.Name; bytes = $n; limit = $CodexDocLimit }); $ok = $false
       } else {
-        Write-Plan "$($r.Name)/AGENTS.md 배치 OK ($n 바이트)"
+        Write-Plan (Get-Message 'bootstrap.check_agents_ok' @{ repo = $r.Name; bytes = $n })
       }
     }
   }
@@ -562,42 +570,42 @@ if ($Validate) {
   if (Test-Path $ls) {
     $l = Get-Content -Raw $ls | ConvertFrom-Json -AsHashtable
     if ($l.ContainsKey('outputStyle')) { Write-Plan "outputStyle = $($l.outputStyle)" }
-    else { Write-Warn "outputStyle 없음"; $ok = $false }
-  } else { Write-Warn "settings.local.json 없음"; $ok = $false }
+    else { Write-Warn (Get-Message 'bootstrap.check_no_output_style'); $ok = $false }
+  } else { Write-Warn (Get-Message 'bootstrap.check_no_local_settings'); $ok = $false }
 
   # output style 실물 — settings 가 이름만 가리키고 파일이 없으면 조용히 기본값으로 돌아간다
   $styleSrc = Join-Path $ProfilesDir 'claude/output-styles'
   if (Test-Path $styleSrc) {
     foreach ($f in Get-ChildItem -Path $styleSrc -Filter '*.md' -File) {
       $d = Join-Path $script:UserHome ".claude/output-styles/$($f.Name)"
-      if (Test-Path $d) { Write-Plan "output style 배치 OK — $($f.Name)" }
-      else { Write-Warn "output style 미배치: $($f.Name)"; $ok = $false }
+      if (Test-Path $d) { Write-Plan (Get-Message 'bootstrap.check_style_ok' @{ name = $f.Name }) }
+      else { Write-Warn (Get-Message 'bootstrap.check_style_missing' @{ name = $f.Name }); $ok = $false }
     }
   }
 
   if (Get-Command claude -ErrorAction SilentlyContinue) {
-    Write-Plan "MCP 목록:"
+    Write-Plan (Get-Message 'bootstrap.check_mcp_list')
     & claude mcp list 2>&1 | ForEach-Object { Write-Host "        $_" -ForegroundColor DarkGray }
   }
 
   # 🔴 결손은 «종료 코드» 로도 낸다 — 부르는 쪽(공개본 내보내기 1겹 «적용 확인»)은 출력이 아니라 종료 코드로 가른다.
   #    `return` 이면 결손이 있어도 0 으로 끝나 «통과» 로 읽혔다(Q-479 · 설계 [DD-TM-02]<!--r924630875732--> 의 «-Validate» 계약).
   #    결손 수는 싣지 않는다 — 부르는 쪽은 «0 인가» 만 본다.
-  if ($ok) { Write-Host "`n검증 통과." -ForegroundColor Green; exit 0 }
-  else     { Write-Host "`n검증 실패 항목이 있다 — 위 (!) 표시를 확인할 것." -ForegroundColor Yellow; exit 1 }
+  if ($ok) { Write-Host ("`n" + (Get-Message 'bootstrap.validate_ok')) -ForegroundColor Green; exit 0 }
+  else     { Write-Host ("`n" + (Get-Message 'bootstrap.validate_failed')) -ForegroundColor Yellow; exit 1 }
 }
 
 # ─────────────────────────────────────────────────────────────
 # 마무리 안내 — 슬래시 명령은 스크립트에서 실행할 수 없다
 # ─────────────────────────────────────────────────────────────
-Write-Step "남은 작업 (Claude Code 세션 안에서 수동 — 자동 불가)"
+Write-Step (Get-Message 'bootstrap.remaining')
 Write-Host "    1) /plugin marketplace add $RepoRoot"
 Write-Host "    2) /plugin install ai-vv-dev"
-Write-Host "    (스킬 편집·신규 반영은 이후 /reload-plugins 만으로 된다)" -ForegroundColor DarkGray
+Write-Host (Get-Message 'bootstrap.reload_hint') -ForegroundColor DarkGray
 
 if ($manualCmds.Count -gt 0) {
-  Write-Host "`n[!] 아래 MCP 등록은 실패했다. 직접 실행할 것:" -ForegroundColor Yellow
+  Write-Host ("`n" + (Get-Message 'bootstrap.mcp_failed_manual')) -ForegroundColor Yellow
   $manualCmds | ForEach-Object { Write-Host "    $_" }
 }
 
-Write-Host "`n프로필 적용 완료. (커밋·푸시는 사용자가 직접 수행)" -ForegroundColor Green
+Write-Host ("`n" + (Get-Message 'bootstrap.done')) -ForegroundColor Green

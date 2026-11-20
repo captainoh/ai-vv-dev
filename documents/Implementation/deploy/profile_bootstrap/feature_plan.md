@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-11-20
 status: draft
 tag: t580529733832
-implements: [DD-TM-02, DD-TM-04, DD-TM-05, DD-TM-06, DD-TM-11, DD-TM-12]
+implements: [DD-TM-02, DD-TM-04, DD-TM-05, DD-TM-06, DD-TM-11, DD-TM-12, DD-TM-14]
 source:
   - documents/SDD/010_SDD_deploy.md
   - install/bootstrap_profile.ps1

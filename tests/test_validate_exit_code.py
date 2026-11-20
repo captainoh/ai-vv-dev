@@ -17,11 +17,14 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402
 PWSH = shutil.which("pwsh") or shutil.which("powershell")
 GIT = shutil.which("git")
 
@@ -39,6 +42,7 @@ def _repo(tmp_path: Path) -> Path:
     """스크립트와 그 입력만 옮긴 임시 저장소 뿌리 — 장치 설정은 옮기지 않는다."""
     root = tmp_path / "repo"
     shutil.copytree(ROOT / "install", root / "install")
+    shutil.copytree(ROOT / "scripts" / "messages", root / "scripts" / "messages")   # 안내 사전(DD-TM-14)
     shutil.copytree(ROOT / "profiles", root / "profiles")
     shutil.copy2(ROOT / "manifest.yaml", root / "manifest.yaml")
     (root / "skills").mkdir()
@@ -108,7 +112,7 @@ def test_배포기_규칙에_없는_자산_파일은_결손이다(tmp_path):
     r = _run(root, home, "install.ps1", "-Validate")
     out = r.stdout + r.stderr
     assert r.returncode != 0, out
-    assert "미등록 자산" in out and "stray.md" in out
+    assert MA.has_parts(out, "install.validate_unregistered", "en") and "stray.md" in out
 
 
 def test_배포기_none_규칙_아래_파일은_결손이_아니다(tmp_path):
@@ -128,7 +132,7 @@ def test_배포기_overlay_파일은_결손이_아니다(tmp_path):
     r = _run(root, home, "install.ps1", "-Validate")
     out = r.stdout + r.stderr
     assert r.returncode == 0, out
-    assert "미등록 자산" not in out
+    assert MA.message_head("install.validate_unregistered", "en") not in out
 
 
 def test_배포기_숨김_속성_파일은_자산으로_세지_않는다(tmp_path):
@@ -145,7 +149,7 @@ def test_배포기_숨김_속성_파일은_자산으로_세지_않는다(tmp_pat
     r = _run(root, home, "install.ps1", "-Validate")
     out = r.stdout + r.stderr
     assert r.returncode == 0, out
-    assert "미등록 자산" not in out
+    assert MA.message_head("install.validate_unregistered", "en") not in out
 
 
 def test_배포기_점_이름_파일은_자산으로_세지_않는다(tmp_path):
@@ -157,7 +161,7 @@ def test_배포기_점_이름_파일은_자산으로_세지_않는다(tmp_path):
     r = _run(root, home, "install.ps1", "-Validate")
     out = r.stdout + r.stderr
     assert r.returncode == 0, out
-    assert "미등록 자산" not in out
+    assert MA.message_head("install.validate_unregistered", "en") not in out
 
 
 def test_배포기_장치가_남기지_않는_점_이름_파일은_결손이다(tmp_path):
@@ -169,7 +173,7 @@ def test_배포기_장치가_남기지_않는_점_이름_파일은_결손이다(
     r = _run(root, home, "install.ps1", "-Validate")
     out = r.stdout + r.stderr
     assert r.returncode != 0, out
-    assert "미등록 자산" in out and ".real.md" in out
+    assert MA.has_parts(out, "install.validate_unregistered", "en") and ".real.md" in out
 
 
 def test_배포기_점_이름_폴더_아래_파일은_결손이다(tmp_path):
@@ -183,7 +187,7 @@ def test_배포기_점_이름_폴더_아래_파일은_결손이다(tmp_path):
     r = _run(root, home, "install.ps1", "-Validate")
     out = r.stdout + r.stderr
     assert r.returncode != 0, out
-    assert "미등록 자산" in out and ".cfg/x.json" in out
+    assert MA.has_parts(out, "install.validate_unregistered", "en") and ".cfg/x.json" in out
 
 
 def test_배포기_AppleDouble_파일은_자산으로_세지_않는다(tmp_path):
@@ -195,7 +199,7 @@ def test_배포기_AppleDouble_파일은_자산으로_세지_않는다(tmp_path)
     r = _run(root, home, "install.ps1", "-Validate")
     out = r.stdout + r.stderr
     assert r.returncode == 0, out
-    assert "미등록 자산" not in out
+    assert MA.message_head("install.validate_unregistered", "en") not in out
 
 
 def test_배포기_속성_없는_Thumbs_db_는_자산으로_세지_않는다(tmp_path):
@@ -207,7 +211,7 @@ def test_배포기_속성_없는_Thumbs_db_는_자산으로_세지_않는다(tmp
     r = _run(root, home, "install.ps1", "-Validate")
     out = r.stdout + r.stderr
     assert r.returncode == 0, out
-    assert "미등록 자산" not in out
+    assert MA.message_head("install.validate_unregistered", "en") not in out
 
 
 # ── 적용기 `bootstrap_profile.ps1 -Validate` ───────────────────────────────
@@ -234,7 +238,7 @@ def test_적용기_적용한_뒤면_0(tmp_path):
 
 def test_동기화는_검증의_종료_코드를_넘겨받는다():
     text = (ROOT / "install" / "sync_all.ps1").read_text(encoding="utf-8")
-    m = re.search(r"&\s*\$InstallScript\s+-Validate\s*\n(.*)", text, re.S)
+    m = re.search(r"&\s*\$InstallScript\s+-Validate\b[^\n]*\n(.*)", text, re.S)
     assert m, "3단계의 `& $InstallScript -Validate` 를 못 찾았다"
     after = m.group(1)
     assert "$LASTEXITCODE" in after, "3단계 뒤에 그 종료 코드를 읽어야 한다"

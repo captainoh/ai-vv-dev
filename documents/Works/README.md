@@ -671,6 +671,7 @@ tag: t489237488650
 | `tag_skip_retraction` | [기계 지시의 옛 이름 `tag:skip` 회수](tag_skip_retraction/walkthrough.md)<!--r435711442356--> | 2026-09-03 |
 | `task_item_length_metric` | [`검사 W8` 항목 길이 계측](task_item_length_metric/walkthrough.md)<!--r476011999261--> | 2026-08-15 |
 | `task_staleness_check` | [진행 중 항목의 경과 일수](task_staleness_check/walkthrough.md)<!--r905003033854--> | 2026-08-30 |
+| `term_ff_landing_q511` | [fast-forward 와 들이기 표기(`Q-511`)](term_ff_landing_q511/walkthrough.md)<!--r814351541712--> | 2026-11-20 |
 | `terminology_notation` | [뜻이 갈라지는 말은 영어 그대로 쓴다 — 작업 원칙 승격 계획](terminology_notation/walkthrough.md)<!--r411634284274--> | 2026-08-25 |
 | `test_comment_section_refs` | [시험 파일 주석의 절 참조 알림](test_comment_section_refs/walkthrough.md)<!--r187751552885--> | 2026-09-15 |
 | `test_feature_axis` | [죽어 있던 검사를 찾았다](test_feature_axis/walkthrough.md)<!--r296968019780--> | 2026-08-28 |

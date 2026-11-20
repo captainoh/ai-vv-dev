@@ -4,6 +4,15 @@
 
 *Human–AI collaboration through a V&V process, with documents as the medium. The docs are written in Korean.*
 
+## In English
+
+Skills, hooks and a documentation system for developing with AI CLIs (Claude Code, Antigravity, Codex).
+The AI answers in your language; this repository's documents and specification are written in Korean.
+
+- **Install** — the three lines under Quick Start below, then the English Quick Start in [Guide/install.md](documents/Guide/install.md).
+- **Check** — the English Quick Start in [Guide/verify.md](documents/Guide/verify.md).
+- **Your own documents in another language** — the [doc-language](skills/doc-language/SKILL.md) skill.
+
 AI CLI(Claude Code · Antigravity · Codex)와 함께 개발할 때 쓰는 skill · hook · 문서 체계를 모은 저장소입니다.
 운용 → 요구 → 설계 → 구현 → 시험을 문서로 잇고, 그 문서가 규칙을 지키는지 검사기가 봅니다.
 왜 V&V 를 협업 모델로 삼았는지는 [ADR-0009](documents/Decisions/0009_vv_process_as_collaboration_model.md) 가 갖습니다.

@@ -18,6 +18,14 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps
 
 ---
 
+## Quick Start (English)
+
+This guide is written in Korean; this section is the short path. The numbered sections below are the canonical checks.
+
+1. **Commands** — `pwsh install/install.ps1 -Validate` exits 0; after applying the profile, `pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <workspace> -Validate` exits 0. Details: section 1 below.
+2. **In a session** — start a new Claude Code session and call a skill directly (for example `/ai-vv-dev:pilot-hello`); a listing alone is not proof. Details: section 2 below.
+3. **The most important check** — the AI refuses a request that breaks a rule. Details: [verify §3]<!--r170826347962-->.
+
 ## 1. 명령으로 확인
 
 ```powershell
@@ -192,6 +200,8 @@ Install-Module powershell-yaml -Scope CurrentUser
 ---
 
 ## 변경이력
+
+- **2026-11-20** — 영어 «Quick Start (English)» 절을 앞에 더했다 — 확인 셋을 짧게 · 단계는 번호 절로 링크한다(Claude Opus 5.5 · `Q-509` 묶음 1 · [묶음 계획서](../Works/multilingual_pre_public/work_plan.md)<!--r348510132018-->).
 
 - **2026-11-19 (2차)** — §1 배포기 `-Validate` 명령 주석에 «미등록 자산 0» 을 더했다(대기열 Q-481 · 설계 [DD-TM-01]<!--r504749541962--> · Claude Opus 5.5).
 

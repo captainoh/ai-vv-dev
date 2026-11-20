@@ -1,6 +1,6 @@
 ---
 name: doc-language
-description: "Set a project's document body language and translate seeded documents into it while structural words stay as they are. project 의 문서 본문 언어를 정하고(`.doccheck.json` 의 `doc_language`), seed 가 한국어 작성예시로 심은 문서의 «본문만» 그 언어로 옮긴다. 구조 낱말(구역 제목 · 머리글 표 열쇠 · 대기열 절 이름) · frontmatter · 숨은 번호 · 참조 별명 · 코드 · 추적 ID 는 그대로 두고, 구조 낱말 뒤에는 병기만 덧붙인다. 옮긴 낱말은 그 project 용어집의 «번역어» 구역에 쌓아 세션이 바뀌어도 같은 번역어를 쓴다. 옮기기 전후로 검사를 돌려 지적이 늘면 구조 낱말을 건드린 것이다. 사용 시점 — 새 project 를 한국어가 아닌 언어로 채택할 때, seed 직후, `doc_language` 를 바꿀 때, '문서를 영어로 쓰고 싶다' 할 때."
+description: "Set a project's document body language and translate seeded documents into it while structural words stay as they are. Use when adopting a project in a language other than Korean or changing doc_language. project 의 문서 본문 언어를 정하고(`.doccheck.json` 의 `doc_language`), seed 가 한국어 작성예시로 심은 문서의 «본문만» 그 언어로 옮긴다. 구조 낱말(구역 제목 · 머리글 표 열쇠 · 대기열 절 이름) · frontmatter · 숨은 번호 · 참조 별명 · 코드 · 추적 ID 는 그대로 두고, 구조 낱말 뒤에는 병기만 덧붙인다. 옮긴 낱말은 그 project 용어집의 «번역어» 구역에 쌓아 세션이 바뀌어도 같은 번역어를 쓴다. 옮기기 전후로 검사를 돌려 지적이 늘면 구조 낱말을 건드린 것이다. 사용 시점 — 새 project 를 한국어가 아닌 언어로 채택할 때, seed 직후, `doc_language` 를 바꿀 때, '문서를 영어로 쓰고 싶다' 할 때."
 ---
 
 # doc-language — 본문은 그 언어로, 구조 낱말은 그대로

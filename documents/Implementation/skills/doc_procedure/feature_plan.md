@@ -169,6 +169,8 @@ skills/
 
 ## 변경이력
 
+- **2026-11-20 (`Q-509` 묶음 1)** — [Phase 276](feature_task/phase_276.md)<!--r498667420045--> — skill description 17개에 영어 «When to use» 한 문장을 더했다(넷은 이미 영어 쓰임이 있어 그대로) · 조율은 [묶음 계획서](../../../Works/multilingual_pre_public/work_plan.md)<!--r348510132018-->(Claude Opus 5.5).
+
 - **2026-11-20 (`Q-511`)** — `doc-coordinate` · `worker_side` · `handover` 의 낱말만 맞췄다 — 들이기 단계 첫 등장에 `landing` 병기 · 들이기 뜻 맨 동사를 «넣는다» · «들이기 단계를 마친 …» 으로 · «앞으로 감기» 를 `fast-forward` 와 그 풀이로. 동작이 그대로라 Phase 를 열지 않았다(조정자 «물음 3 가»). 경위: [Q-511 계획서](../../../Works/term_ff_landing_q511/work_plan.md)<!--r827425986336-->(Claude Opus 5.5).
 
 - **2026-11-20 (`Q-510` 닫음)** — [Phase 275](feature_task/phase_275.md)<!--r255517596047--> 을 열고 닫았다(완료 787차 · `v8.315`) — `doc-impl` 차례 3 이 변경이력을 옮긴 Feature 의 짝 `CHANGELOG.md` 를 안다([체계 §5.1]<!--r682374265893-->). 경위: [Q-510 계획서](../../../Works/feature_plan_changelog_q510/work_plan.md)<!--r940224524584-->(Claude Opus 5.5).

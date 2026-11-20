@@ -1,6 +1,6 @@
 ---
 name: subtree-absorb
-description: "Absorb a separate git repository as a subtree module and push changes back safely, avoiding eleven known traps. 별도 git 저장소를 상위 제품의 하위 module 로 흡수하고, 원래 저장소로 되돌려 보내는(push-back) 운용을 안전하게 밟게 한다. 흡수 명령 자체는 세 줄이지만 실제로 시간을 잡아먹는 것은 함정 11건이다 — push 가 거부되는 remote 설정, 미시험인데 성공처럼 보이는 출력, 안 보이는 이력, 문서 배치 강제, 루트에서 치면 엉뚱한 것이 나가는 배포, 합류에서 갈리는 절 닻, 예전에 보낸 값이 당겨 올 때 충돌로 돌아오는 것, subtree 를 둘 이상 품으면 조용히 죽는 split. 사용 시점 — 저장소를 subtree 로 흡수할 때, 흡수한 것을 원 저장소로 되돌려 보낼 때, 흡수 후 문서를 재배치할 때, 'push-back 이 안 된다'거나 '이력이 사라진 것 같다' 할 때."
+description: "Absorb a separate git repository as a subtree module and push changes back safely, avoiding eleven known traps. Use when absorbing a repository as a subtree, pushing changes back, or when push-back fails or history seems lost. 별도 git 저장소를 상위 제품의 하위 module 로 흡수하고, 원래 저장소로 되돌려 보내는(push-back) 운용을 안전하게 밟게 한다. 흡수 명령 자체는 세 줄이지만 실제로 시간을 잡아먹는 것은 함정 11건이다 — push 가 거부되는 remote 설정, 미시험인데 성공처럼 보이는 출력, 안 보이는 이력, 문서 배치 강제, 루트에서 치면 엉뚱한 것이 나가는 배포, 합류에서 갈리는 절 닻, 예전에 보낸 값이 당겨 올 때 충돌로 돌아오는 것, subtree 를 둘 이상 품으면 조용히 죽는 split. 사용 시점 — 저장소를 subtree 로 흡수할 때, 흡수한 것을 원 저장소로 되돌려 보낼 때, 흡수 후 문서를 재배치할 때, 'push-back 이 안 된다'거나 '이력이 사라진 것 같다' 할 때."
 ---
 
 # subtree-absorb — 하위 저장소 흡수와 push-back

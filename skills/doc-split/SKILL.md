@@ -1,6 +1,6 @@
 ---
 name: doc-split
-description: "Split a document that has grown too large into an entry file and split files, keep every reference resolving, and have a tool re-check the result after the AI. 한 번에 안 읽히게 커진 문서를 진입 파일과 여러 파일로 나눈다 — 문서는 하나로 남는다. 먼저 «나눌 문서인가» 를 가르고(생성물 · 박제 · 누적 이력은 나누지 않는다), 그 문서를 붙잡던 검사 · 시험 · source: 를 «옮기기 전에» 찾고, 대상으로 경계를 긋고, 사람이 정할 것(경계 · 꼴 · 이력 자리 · 예측되는 차이의 처리)은 옮기기 «전» 에 한 번에 묻고, 문장은 그대로 옮긴다. AI 가 스스로 맞대 본 «뒤» 에 확인 도구가 2차로 문장 · 검사의 답 · 근거 이음을 다시 본다 — 도구가 조용해지기 전에는 사람에게 넘기지 않는다. 사용 시점 — AI 가 문서를 한 번에 못 읽을 때, 사용자가 '문서가 너무 커졌다' 할 때, 진입 파일 + 같은 이름 폴더로 나눌 때, 나눈 뒤 검사가 빈 답을 내는 것 같을 때."
+description: "Split a document that has grown too large into an entry file and split files, keep every reference resolving, and have a tool re-check the result after the AI. Use when a document is too large to read in one pass or the user says it has grown too big. 한 번에 안 읽히게 커진 문서를 진입 파일과 여러 파일로 나눈다 — 문서는 하나로 남는다. 먼저 «나눌 문서인가» 를 가르고(생성물 · 박제 · 누적 이력은 나누지 않는다), 그 문서를 붙잡던 검사 · 시험 · source: 를 «옮기기 전에» 찾고, 대상으로 경계를 긋고, 사람이 정할 것(경계 · 꼴 · 이력 자리 · 예측되는 차이의 처리)은 옮기기 «전» 에 한 번에 묻고, 문장은 그대로 옮긴다. AI 가 스스로 맞대 본 «뒤» 에 확인 도구가 2차로 문장 · 검사의 답 · 근거 이음을 다시 본다 — 도구가 조용해지기 전에는 사람에게 넘기지 않는다. 사용 시점 — AI 가 문서를 한 번에 못 읽을 때, 사용자가 '문서가 너무 커졌다' 할 때, 진입 파일 + 같은 이름 폴더로 나눌 때, 나눈 뒤 검사가 빈 답을 내는 것 같을 때."
 ---
 
 # doc-split — 커진 문서를 여러 파일로 나눈다

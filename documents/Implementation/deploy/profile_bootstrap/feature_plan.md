@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-19
+updated: 2026-11-20
 status: draft
 tag: t580529733832
 implements: [DD-TM-02, DD-TM-04, DD-TM-05, DD-TM-06, DD-TM-11, DD-TM-12]
@@ -78,6 +78,8 @@ profiles/claude/output-styles/          출력 스타일 SoT
 ---
 
 ## 변경이력
+
+- **2026-11-20 (`Q-509` 묶음 1)** — [Phase 22](feature_task/phase_22.md)<!--r928746868165--> — 공통 지침과 출력 스타일의 응답 언어 줄을 «사용자의 언어로» 로 바꿨다 · 조율은 [묶음 계획서](../../../Works/multilingual_pre_public/work_plan.md)<!--r348510132018-->(Claude Opus 5.5).
 
 - **2026-11-19 (Q-479)** — [Phase 21](feature_task/phase_21.md)<!--r770316488460--> — 적용기 `-Validate` 가 결손이면 `exit 1` · 통과면 `exit 0`(설계 DD-TM-02 의 «-Validate» 계약 · 시험 `tests/test_validate_exit_code.py`) · 조율은 [Q-479 계획서](../../../Works/validate_exit_code_q479/work_plan.md)<!--r229047495254-->.
 

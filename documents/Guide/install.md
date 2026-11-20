@@ -20,6 +20,17 @@ source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, loca
 
 ---
 
+## Quick Start (English)
+
+This guide is written in Korean; this section is the short path. The numbered sections below are the canonical steps.
+
+1. **Prerequisites** — Git, PowerShell 7+ with the `powershell-yaml` module, Python 3.9+ with PyYAML and pytest, and at least one AI CLI (Claude Code, Codex or Antigravity). Details: [install §1]<!--r614660224842-->.
+2. **Deploy skills, agents and commands** — clone, copy `local.config.example.yaml` to `local.config.yaml` once, then run `pwsh install/install.ps1 -DryRun`, then without `-DryRun`, then `-Validate`. Details: [install §2]<!--r823653478601-->.
+3. **Claude Code plugin** — `/plugin marketplace add <repo path>`, then `/plugin install ai-vv-dev` (this order). Details: [install §3]<!--r927160511843-->.
+4. **Check** — follow the English Quick Start of [verify.md](verify.md)<!--r285635143294-->.
+
+The AI answers in your language. To write your own project's documents in another language, see the `doc-language` skill.
+
 ## 1. 사전 준비 — 하나라도 없으면 멈춘다 [install §1]<!--t614660224842-->
 
 ### 1.1 확인 명령
@@ -336,6 +347,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-11-20** — 영어 «Quick Start (English)» 절을 앞에 더했다 — 공개본을 받은 사람의 짧은 길 · 단계는 번호 절로 링크한다(Claude Opus 5.5 · `Q-509` 묶음 1 · [묶음 계획서](../Works/multilingual_pre_public/work_plan.md)<!--r348510132018-->).
 
 - **2026-11-19 (3차)** — §2.1 «그 장치에 필요한 것» 표에 «저장소 경로에 공백이 없다» 행을 더했다 — hook 변환이 공백 경로에서 멈춘다(대기열 Q-502 · 감시 설계 [DD-RM-44]<!--r836101048345--> · Claude Opus 5.5).
 

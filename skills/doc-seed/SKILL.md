@@ -1,6 +1,6 @@
 ---
 name: doc-seed
-description: "Plant the minimum documentation_system into a project that has no documents yet, after a human picks the project type. 문서가 «없는» project 에 documentation_system 이 돌 최소한을 심는다. 유형 셋(제품형·module형·도구형)을 사람에게 제시해 채택 범위를 정하게 하고, 그 범위대로 폴더와 초기 문서를 심은 뒤 생성기를 돌려 색인을 세운다. 🔴 seed 도구가 심는 설정은 «규칙 파일 빈 껍데기 하나» 뿐이다 — 줄끝 고정 · Tag · 규격버전 · 표면 검토 설정은 실행 순서의 명령으로 둔다(줄끝을 안 고정하면 검사 E5 가 오류로 쏟아진다). 사슬 골격을 심으면 «채울 시점» 을 Project_Task 예정에 함께 등록해야 골격이 탐지기를 끄지 않는다. 사용 시점 — 새 project 를 작업공간에 clone 한 직후, 빈 저장소에 이 체계를 들일 때, check_all 이 «seed 를 심으면 이 단계가 살아난다» 고 알릴 때, '문서를 어디서부터 만들지' 싶을 때. 🔴 문서를 «이미 가진» project 는 대상이 아니다 — 그쪽은 doc-migrate 가 맡는다."
+description: "Plant the minimum documentation_system into a project that has no documents yet, after a human picks the project type. Use right after cloning a project with no documents, or when check_all says seeding would enable a step. 문서가 «없는» project 에 documentation_system 이 돌 최소한을 심는다. 유형 셋(제품형·module형·도구형)을 사람에게 제시해 채택 범위를 정하게 하고, 그 범위대로 폴더와 초기 문서를 심은 뒤 생성기를 돌려 색인을 세운다. 🔴 seed 도구가 심는 설정은 «규칙 파일 빈 껍데기 하나» 뿐이다 — 줄끝 고정 · Tag · 규격버전 · 표면 검토 설정은 실행 순서의 명령으로 둔다(줄끝을 안 고정하면 검사 E5 가 오류로 쏟아진다). 사슬 골격을 심으면 «채울 시점» 을 Project_Task 예정에 함께 등록해야 골격이 탐지기를 끄지 않는다. 사용 시점 — 새 project 를 작업공간에 clone 한 직후, 빈 저장소에 이 체계를 들일 때, check_all 이 «seed 를 심으면 이 단계가 살아난다» 고 알릴 때, '문서를 어디서부터 만들지' 싶을 때. 🔴 문서를 «이미 가진» project 는 대상이 아니다 — 그쪽은 doc-migrate 가 맡는다."
 ---
 
 # doc-seed — 빈 project 에 씨앗을 심는다

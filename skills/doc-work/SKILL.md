@@ -1,6 +1,6 @@
 ---
 name: doc-work
-description: "Walk the document steps at the start and end of a task: three work documents, placement, upstream links, Project_Task, and closing. 작업을 시작할 때와 끝냈을 때 문서 절차를 빠짐없이 밟게 한다. 작업 폴더에는 계획서·진척·walkthrough 3종을 판정 없이 다 만들고, 위치·골격·상위 링크·Project_Task 등록까지 한 번에 처리한다. 종료 시에는 walkthrough 작성·진척 마감·완료 이력 이동·상위 문서 갱신·무결성 검사를 순서대로 밟는다. 사용 시점 — 새 작업을 시작할 때, 작업을 끝냈을 때, '문서를 또 안 남겼다'가 반복될 때, 진척이 어디에 적혔는지 모를 때, 계획서를 어디에 만들지 모를 때."
+description: "Walk the document steps at the start and end of a task: three work documents, placement, upstream links, Project_Task, and closing. Use when starting or finishing a task, or unsure where the plan and progress documents go. 작업을 시작할 때와 끝냈을 때 문서 절차를 빠짐없이 밟게 한다. 작업 폴더에는 계획서·진척·walkthrough 3종을 판정 없이 다 만들고, 위치·골격·상위 링크·Project_Task 등록까지 한 번에 처리한다. 종료 시에는 walkthrough 작성·진척 마감·완료 이력 이동·상위 문서 갱신·무결성 검사를 순서대로 밟는다. 사용 시점 — 새 작업을 시작할 때, 작업을 끝냈을 때, '문서를 또 안 남겼다'가 반복될 때, 진척이 어디에 적혔는지 모를 때, 계획서를 어디에 만들지 모를 때."
 ---
 
 # doc-work — 작업 시작·종료 문서 절차

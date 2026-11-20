@@ -1032,5 +1032,79 @@ class ChainItems(W21Base):
         self.assertEqual(got, {"SR-12", "SR-123", "DD-RM-81", "OC-0041", "IT-45"})
 
 
+class NewFeature(W21Base):
+    """새 Feature 의 첫 Phase — 계획서 «변경 대상» 에 그 Feature 아래 경로가 있으면 받는다([DD-RM-79] · `Q-518`).
+
+    병렬 가지가 만드는 새 Feature 는 들이기 전에는 원래 작업 폴더에 없다 — 폴더만 보고 거부해
+    2026-11-20 묶음 2-1 에서 조정자가 원래 작업 폴더에 빈 폴더를 잠깐 만들어 발급했다.
+    """
+
+    raw, open_with = PlanGaps.raw, PlanGaps.open_with   # 상속하면 그 시험까지 다시 돈다
+    NEW = "documents/Implementation/U/New"
+
+    def setUp(self):
+        super().setUp()
+        # Phase 만 실물로 센다 — 없는 Feature 폴더에서 «최대 + 1» 이 1 인지가 이 묶음의 몫이다
+        self.issued.stop()
+        real, fixed = L.issued_max, self.issued.kwargs["side_effect"]
+        self.issued = mock.patch.object(L, "issued_max", side_effect=lambda o, k, a, f: (
+            real(o, k, a, f) if k == "Phase" else fixed(o, k, a, f)))
+        self.issued.start()
+
+    def reserve(self, branch: str = "w1", feature: str = "U/New") -> tuple[int, str]:
+        return run("--root", self.root(), "reserve", "Phase", "--branch", branch, "--feature", feature)
+
+    def test_folder_target_issues_first_phase(self):
+        self.open_with(self.raw("n1", f"| **변경 대상** | `{self.NEW}/feature_task/`(새 Phase — 번호는 장부) |\n"))
+        rc, out = self.reserve()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Phase-U.New-1", out)
+
+    def test_file_under_feature_is_enough(self):
+        self.open_with(self.raw("n2", f"| **변경 대상** | `{self.NEW}/feature_plan.md`(새 Feature) |\n"))
+        rc, out = self.reserve()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Phase-U.New-1", out)
+
+    def test_new_feature_not_in_plan_refused(self):
+        self.open_with(self.raw("n3", "| **변경 대상** | `a.md` |\n"))
+        rc, out = self.reserve()
+        self.assertEqual(rc, L.EXIT_REFUSE, out)
+        self.assertIn("U/F", out)                                  # 있는 Feature 를 찍는다
+        self.assertIn("계획서", out)                                # 새 Feature 면 계획서에 적는 길
+        self.assertIn("open-branch", out)
+        self.assertEqual(L.entries(self.repo.orig, committed=False), [])
+
+    def test_path_form_refused_even_if_planned(self):
+        self.open_with(self.raw("n4", f"| **변경 대상** | `{self.NEW}/feature_task/` |\n"))
+        rc, out = self.reserve(feature=self.NEW)                   # 2026-11-14 꼴 실수 — 두 마디가 아니다
+        self.assertEqual(rc, L.EXIT_REFUSE, out)
+        self.assertEqual(L.entries(self.repo.orig, committed=False), [])
+
+    def test_two_branches_same_new_feature(self):
+        row = f"| **변경 대상** | `{self.NEW}/feature_task/` |\n"
+        self.open_with(self.raw("n5a", row))
+        b = self.raw("n5b", row)
+        self.commit_orig()
+        self.repo.worktree("w2")
+        rc, out = run("--root", self.root(), "open-branch", "w2", "--plan", b,
+                      "--allow-unscheduled", "t", "--allow-overlap", "t")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Phase-U.New-1", self.reserve("w1")[1])
+        rc, out = self.reserve("w2")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Phase-U.New-2", out)                        # 커밋 전 장부를 세어 겹치지 않는다
+
+    def test_reserved_phase_passes_check(self):
+        wt = self.open_with(self.raw("n6", f"| **변경 대상** | `{self.NEW}/feature_task/` |\n"))
+        self.assertEqual(self.reserve()[0], 0)
+        p = wt / self.NEW / "feature_task" / "phase_01.md"
+        p.parent.mkdir(parents=True)
+        p.write_text("x\n", encoding="utf-8")
+        rc, out = run("--root", str(wt), "check")
+        self.assertEqual(rc, 0, out)                               # 묶음 2-1 에서 «장부 밖» 이던 자리
+        self.assertIn("통과", out)
+
+
 if __name__ == "__main__":
     unittest.main()

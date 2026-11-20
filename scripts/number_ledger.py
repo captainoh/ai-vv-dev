@@ -828,12 +828,20 @@ def cmd_reserve(orig: Path, a) -> int:
     if not (pend(orig) / BRANCHES / f"{safe_branch(a.branch)}.json").is_file():
         print(f"[장부] 거부 — {a.branch} 는 병렬 가지가 아니다. 먼저: open-branch {a.branch}")
         return EXIT_REFUSE
+    planned = False
     if a.kind == "Phase":
         impl = orig / "documents" / "Implementation"
-        if not (impl / a.feature.strip("/") / "feature_task").is_dir():
+        feat = a.feature.strip("/")
+        # 🔴 두 마디 꼴을 먼저 본다 — 폴더가 없어도 받게 되어 폴더 검사가 겸하던 꼴 검사가 따로 선다(DD-RM-79 · Q-518)
+        shape = len(feat.split("/")) == 2 and feat.split("/")[0] not in ("documents", "Implementation")
+        if shape and not (impl / feat / "feature_task").is_dir():
+            planned = planned_feature(orig, a.branch, feat)
+        if not shape or not ((impl / feat / "feature_task").is_dir() or planned):
             feats = sorted(p.parent.relative_to(impl).as_posix() for p in impl.glob("*/*/feature_task"))
             print(f"[장부] 거부 — Feature 가 없다: {a.feature} · --feature 는 Implementation 아래 <Unit>/<Feature> 다 · "
-                  f"있는 Feature: {', '.join(feats[:20])}" + (" …" if len(feats) > 20 else ""))
+                  f"있는 Feature: {', '.join(feats[:20])}" + (" …" if len(feats) > 20 else "") +
+                  f" · 새 Feature 면 계획서 «변경 대상» 에 `documents/Implementation/<Unit>/<Feature>/feature_task/` 를 "
+                  f"적고 open-branch {a.branch} --plan <계획서> 로 등록한 가지에서 받는다")
             return EXIT_REFUSE
     cleanup(orig)
     top, width = issued_max(orig, a.kind, a.abbr or "", a.feature or "")
@@ -852,7 +860,24 @@ def cmd_reserve(orig: Path, a) -> int:
         except FileExistsError:                    # 동시 호출 — 다음 번호로(배타 생성이 잠금이다)
             n += 1
     print(alias)
+    if planned:
+        print(f"[장부] 새 Feature {a.feature} — 원래 작업 폴더에 아직 없어 {a.branch} 의 계획서 «변경 대상» 에서 받았다")
     return 0
+
+
+def planned_feature(orig: Path, branch: str, feature: str) -> bool:
+    """그 가지의 등록 계획서 «변경 대상» 에 `documents/Implementation/<feature>/` 아래 경로가 있나([DD-RM-79] · Q-518).
+
+    병렬 가지가 만드는 새 Feature 는 들이기 전에는 원래 작업 폴더에 없다 — 폴더만 보고 거부하면
+    조정자가 원래 작업 폴더에 빈 폴더를 만들어 우회한다(2026-11-20 묶음 2-1).
+    """
+    plan = read_json(pend(orig) / BRANCHES / f"{safe_branch(branch)}.json").get("plan", "")
+    if not plan:
+        return False
+    repo, path = plan_at(orig, plan)
+    targets, _ = plan_targets(repo, path, num_paths(repo))
+    home = f"documents/Implementation/{feature}/"
+    return any(t.startswith(home) for t in targets)
 
 
 def cmd_release(orig: Path, a) -> int:

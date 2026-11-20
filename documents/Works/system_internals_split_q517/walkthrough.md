@@ -12,7 +12,7 @@ tag: t660217885295
 |------|------|
 | 무엇을 했나 | `Guide/system_internals.md` 의 «깊이 보기» 여섯 절을 짝 폴더 `Guide/system_internals/` 의 세 파일로 뗐다 — 문장 · 절 번호 그대로 |
 | 결과 | 진입 파일 102,928 B → 약 67 KB(2026-11-20 · 그날의 셈) · `041_hook_deep_dive` · `042_checker_deep_dive` · `043_generator_deep_dive` · 판 안 올림 · Phase 없음 · 완료 796차 |
-| 계획 | [work_plan.md](work_plan.md) |
+| 계획 | [work_plan.md](work_plan.md)<!--r376690942512--> |
 
 ---
 

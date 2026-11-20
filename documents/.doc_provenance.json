@@ -558,16 +558,16 @@
     "scripts/check_docs.py": "d37a4326b4809ca13c6c864a627abaaa99705e2eefdfc0663bdc1b7aa242a750"
   },
   "documents/Guide/system_internals/042_checker_deep_dive.md": {
-    "scripts/check_change_contract.py": "124366a381402e8e2800ee7208f2fb3abfa6481c4717a35c943b9e79d52e90f0",
-    "scripts/check_doc_staleness.py": "3c41e58e9da0390136caee7f9c0fbecae840ca2f9561edf3b783a436862253cb",
+    "scripts/check_change_contract.py": "0964ba1fa4caa2ba03d163ff11a45ca7bf159a43a8fa910883954dc93d82b8f6",
+    "scripts/check_doc_staleness.py": "915999a60a43c68add126ebe27cb8ced7d187a425557035efea6996aa5c84df4",
     "scripts/check_answer.py": "22e646395086e6e370e3ac2db2e5a40b42bc24ee34fe4944559f1e40d94fa4ea"
   },
   "documents/Guide/system_internals/043_generator_deep_dive.md": {
     "scripts/gen_common.py": "9361b333b7a4baf524ee59be7b9a6ea3f93e26627794335e2cf62ff402ec0b5b",
-    "scripts/gen_tags.py": "bc99b83bb362d7147dd9c4ba2a5dcd8ae4e6783b86e5e1f19e0638d741e28a17",
-    "scripts/gen_changelog_index.py": "4851b1ffb0c7117ada3aad7d63a992082b11160102ca6f0c11659c47ae2c772d",
-    "scripts/gen_work_task_index.py": "69edc634fd16fea11de27fe47cbb39b4ec766501090882ac9c842813d05afa9a",
-    "scripts/gen_module_task.py": "e1ced1ef67c569a1a7799995e78992102b962db51d25d9aca3e3b2cc98aef881",
-    "scripts/gen_works_index.py": "6bf20feaf6d83dc83c4e037ae2defaf1f07910af7f15dfac84d68010360d0d54"
+    "scripts/gen_tags.py": "d7b5220b03e498db2f4f6cd1c58b8b6bf262ecfb83ee9c9ba42943a9709cb94e",
+    "scripts/gen_changelog_index.py": "cb68a9433fae25033db6f7bde68d9cccbff67ae716cd0e610db81d1a774773a4",
+    "scripts/gen_work_task_index.py": "85c1b074fceeeb60a9e1cdf0dbfb6fedae3c44080a3ae2fa4598d3810ddb1e3d",
+    "scripts/gen_module_task.py": "381d336b2c22f1bb3fa1c6d630b7105c5fdda6f64746a44a21023d8477d53c14",
+    "scripts/gen_works_index.py": "0677d50b60c4ad41b075523bb15fda22b448b190686e60122ccfa434e79cd761"
   }
 }

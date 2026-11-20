@@ -15,6 +15,7 @@ git 최상위를 넘지 않는다.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 SURFACE_CONFIG = ".surface_check.json"
@@ -56,6 +57,22 @@ def find(root: Path, name: str = SURFACE_CONFIG) -> Path | None:
     if up is not None and (up / name).is_file():
         return up / name
     return None
+
+
+def read_key(root: Path, key: str, name: str = SURFACE_CONFIG) -> str | None:
+    """장치 설정의 열쇠 하나 — 파일이 없거나 깨졌거나 값이 비면 None.
+
+    찾는 길은 `find` 하나다 — 표시 언어의 개인 덮어쓰기(DD-RM-88)가 이것을 부른다.
+    """
+    path = find(root, name)
+    if path is None:
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    value = data.get(key) if isinstance(data, dict) else None
+    return value.strip() if isinstance(value, str) and value.strip() else None
 
 
 def both(root: Path, name: str = SURFACE_CONFIG) -> tuple[Path, Path] | None:

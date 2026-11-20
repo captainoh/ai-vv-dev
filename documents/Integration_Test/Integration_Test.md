@@ -13,6 +13,7 @@ implements: [Implementation/deploy/asset_sync, Implementation/deploy/profile_boo
              Implementation/tag_tool/gen_tags,
              Implementation/rule_monitoring/surface_checker,
              Implementation/rule_monitoring/helpers,
+             Implementation/rule_monitoring/display_language,
              Implementation/skills/doc_procedure]
 verifies: [SR-01, SR-02, SR-03, SR-04, SR-05, SR-06, SR-07, SR-08, SR-09, SR-13, SR-14,
            SR-18, SR-66, SR-128, SR-129, SR-219,
@@ -61,8 +62,8 @@ bootstrap.ps1  ──(치환·병합)────▶ profiles/*.json · CLAUDE.t
 | **IT-04**[IT-04]<!--t196819807327--> | **중복 name** · `deploy/asset_sync` | SR-13[SR-13]<!--r848351712714--> | `install.ps1 -Validate` | 중복 0건 |
 | **IT-05**[IT-05]<!--t492606230102--> | **댕글링 링크** · `deploy/asset_sync` | SR-13[SR-13]<!--r848351712714--> | `install.ps1 -Validate` | 끊어진 링크 0건 |
 | **IT-45**[IT-45]<!--t399958674641--> | **미등록 자산**(2026-11-19) — 배포 규칙이 맡는 자산 폴더 아래, 어느 규칙에도 들지 않는 파일 · `deploy/asset_sync` | SR-13[SR-13]<!--r848351712714--> | `install.ps1 -Validate` · 오탐을 막는 쪽은 `tests/test_validate_exit_code.py` 가 임시 저장소로 잰다 | 미등록 자산 0건 · `mode: none` 규칙 아래와 `overlay` 파일은 결손으로 세지 않는다 |
-| **IT-46**[IT-46]<!--t439354295175--> | **표시 언어의 차례**(2026-11-20) — 개인 덮어쓰기 · project 설정 · 본문 언어 · 한국어 · `rule_monitoring/helpers` | SR-222[SR-222]<!--r381887520336--> | 임시 저장소에 project 설정(`.doccheck.json` 의 `display_language` · `doc_language`)과 장치 설정(`.surface_check.json` 의 `display_language`)을 두고 같은 검사와 hook 을 돌린 뒤 값을 하나씩 지운다 | 개인 설정이 있으면 그 언어 · 없으면 project 설정 · 그것도 없으면 본문 언어 · 다 없으면 한국어 · 검사와 hook 이 같은 언어로 알린다 · 사전이 없는 값은 다음 차례로 넘어가고 한 번 알린다 |
-| **IT-47**[IT-47]<!--t731190652700--> | **알림 이름과 사전**(2026-11-20) — 언어마다 같은 이름 · 빈칸 0 · 언어를 더할 때 코드 그대로 · `rule_monitoring/helpers` | SR-223[SR-223]<!--r691588210526-->·SR-224[SR-224]<!--r564806331812-->·SR-225[SR-225]<!--r303428930019--> | 같은 입력을 표시 언어 한국어 · 영어로 두 번 돌려 나온 알림 이름을 견준다 · 사전끼리 이름 · 자리표시 집합을 대조한다 · 시험용 언어의 사전 한 벌만 더하고 그 언어로 돌린다 | 이름 목록이 같고 문장만 다르다 · 빠진 이름 · 어긋난 자리표시 0건 · 코드를 고치지 않고 시험용 언어의 문장이 나온다 |
+| **IT-46**[IT-46]<!--t439354295175--> | **표시 언어의 차례**(2026-11-20) — 개인 덮어쓰기 · project 설정 · 본문 언어 · 한국어 · `rule_monitoring/display_language` | SR-222[SR-222]<!--r381887520336--> | 임시 저장소에 project 설정(`.doccheck.json` 의 `display_language` · `doc_language`)과 장치 설정(`.surface_check.json` 의 `display_language`)을 두고 같은 검사와 hook 을 돌린 뒤 값을 하나씩 지운다 | 개인 설정이 있으면 그 언어 · 없으면 project 설정 · 그것도 없으면 본문 언어 · 다 없으면 한국어 · 검사와 hook 이 같은 언어로 알린다 · 사전이 없는 값은 다음 차례로 넘어가고 한 번 알린다 |
+| **IT-47**[IT-47]<!--t731190652700--> | **알림 이름과 사전**(2026-11-20) — 언어마다 같은 이름 · 빈칸 0 · 언어를 더할 때 코드 그대로 · `rule_monitoring/display_language` | SR-223[SR-223]<!--r691588210526-->·SR-224[SR-224]<!--r564806331812-->·SR-225[SR-225]<!--r303428930019--> | 같은 입력을 표시 언어 한국어 · 영어로 두 번 돌려 나온 알림 이름을 견준다 · 사전끼리 이름 · 자리표시 집합을 대조한다 · 시험용 언어의 사전 한 벌만 더하고 그 언어로 돌린다 | 이름 목록이 같고 문장만 다르다 · 빠진 이름 · 어긋난 자리표시 0건 · 코드를 고치지 않고 시험용 언어의 문장이 나온다 |
 | **IT-48**[IT-48]<!--t317625842847--> | **설치 안내의 언어**(2026-11-20) — project 밖 · `deploy/asset_sync` · `deploy/profile_bootstrap` | SR-226[SR-226]<!--r269511672715--> | `install.ps1 -DryRun` 을 인자 없이 · `-Language ko` 로 두 번 · `install.sh` 진입을 한 번 | 인자 없음 → 안내가 영어이고 첫머리에 언어를 고르는 법 · `-Language ko` → 같은 안내가 한국어 · `install.sh` 의 진입 몇 줄은 늘 영어이고 `install.ps1` 을 부르는 법과 언어를 고르는 법만 알린다 |
 | **IT-06**[IT-06]<!--t976132010678--> | merge-block 이 **마커 밖을 보존**하는가 · `deploy/asset_sync` · `deploy/profile_bootstrap` | SR-03[SR-03]<!--r252337437180--> · SR-04[SR-04]<!--r203713749482--> | 병합 구현 셋에 합성 사례를 두 번씩 적용한다 — `tests/test_merge_block.py`(2026-09-15 자동화) | 마커 밖 바이트 동일 · 끝 마커가 없으면 파일 불변 · 2회차 변경 0 |
 | **IT-24**[IT-24]<!--t713092845128--> | **배포본이 닻을 갖지 않는가**(2026-08-21) · `tag_tool/gen_tags` 🟡 | SR-61[SR-61]<!--r805214130710--> | 배포 실행 뒤 사본의 표기를 센다(count) | 닻 **0건**. 🔴 **원본은 그대로여야 한다** — 사본만 바뀐다.<br>🔴 **배포를 실제로 돌려야 한다** — [IT-07]<!--r682556802510--> 과 같은 계열이라 자동으로 돌지 않는다([IT-06]<!--r976132010678--> 은 2026-09-15 에 합성 사례로 옮겼다) |
@@ -247,6 +248,8 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -Validate   # IT-10
 ---
 
 ## 변경이력
+
+- **2026-11-20 (3차)** — `implements` 에 새 Feature `Implementation/rule_monitoring/display_language` — [IT-46]<!--r439354295175--> · [IT-47]<!--r731190652700--> 이 재는 바탕이 그 Feature 다(`검사 D13` 이 짚었다 · 대기열 `Q-509` 구현 묶음 2-1) · 두 항목의 «검증 대상» 칸도 `rule_monitoring/helpers` 에서 그 Feature 로 고쳤다(항목을 쓸 때 Feature 가 아직 없어 옆 자리를 적었다).
 
 - **2026-11-20 (2차)** — [IT-46]<!--r439354295175--> · [IT-47]<!--r731190652700--> · [IT-48]<!--r317625842847--> 신설 — 표시 언어의 차례 · 알림 이름과 사전 · 설치 안내의 언어(대기열 `Q-509` 묶음 2 · 사슬 층 걸음 4 · 설계 [DD-RM-88]<!--r640568254027-->~[DD-RM-90]<!--r368846094551--> · [DD-TM-14]<!--r171647537070-->) · `verifies` 에 요구 다섯. 시험 파일은 구현 묶음이 만든다.
   사람의 원문(2026-11-20): «메시지 키로» · «권고 다) 수용» · «(1) 정할 물음 : 권고안으로 채택.» · «나) ① 가 ② 가 ③ 나 ④ 나 반영해 승인»(③ `install.sh` 는 영어 진입 몇 줄).

@@ -1,0 +1,129 @@
+"""표시 언어를 고르고 알림 문장을 꺼낸다 — 알림을 내는 모든 자리가 쓰는 바탕.
+
+설계: documents/SDD/020_SDD_rule_monitoring/260_display_language.md §26.1<!--r640568254027--> · §26.2<!--r100471352443--> (DD-RM-88 · DD-RM-89)
+
+🔴 고르는 함수는 이 모듈의 `resolve` «하나» 다 — hook · 검사 · 생성기 · 장부 · hook 어댑터가 함께 부른다.
+   자리마다 따로 고르면 한 장치에서 출력마다 언어가 갈린다.
+🔴 차례: 개인 덮어쓰기(장치 설정 `.surface_check.json` 의 `display_language` · git 밖)
+         → project 설정(`.doccheck.json` 의 `display_language`)
+         → 문서 본문 언어(`.doccheck.json` 의 `doc_language`)
+         → 한국어. 설정이 없는 저장소의 알림은 그대로 남는다.
+🔴 사전이 없는 값은 «없는 값» 으로 보고 다음 차례로 넘기며, 그 사실을 한 번 알린다.
+🔴 문장은 언어별 사전(`messages/<언어>.json`)에서 «이름» 으로 꺼낸다 — 출력하는 자리에서 이어 붙여 만들지 않는다.
+   사전에 없는 이름은 이름 자체를 낸다 — 알림이 비어 나오지 않게.
+
+표준 라이브러리만 쓴다 — hook 이 가져다 쓴다.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import device_config
+
+DEFAULT_LANGUAGE = "ko"
+PROJECT_CONFIG = ".doccheck.json"
+DISPLAY_KEY = "display_language"
+BODY_KEY = "doc_language"
+CATALOG_DIR = Path(__file__).resolve().parent / "messages"
+
+_books: dict[str, dict[str, str]] = {}
+_noticed: set[tuple[str, str]] = set()
+
+
+def use_catalog_dir(folder: Path) -> None:
+    """사전 자리를 바꾼다 — 시험이 시험용 언어를 더해 볼 때만 쓴다."""
+    global CATALOG_DIR
+    CATALOG_DIR = Path(folder)
+    _books.clear()
+
+
+def reset_notices() -> None:
+    """«한 번 알림» 기억을 지운다 — 시험이 쓴다."""
+    _noticed.clear()
+
+
+def available() -> list[str]:
+    """사전이 있는 언어 — 사전 파일 이름이 곧 언어 표기다."""
+    if not CATALOG_DIR.is_dir():
+        return [DEFAULT_LANGUAGE]
+    return sorted(p.stem for p in CATALOG_DIR.glob("*.json"))
+
+
+def catalog(lang: str) -> dict[str, str]:
+    """그 언어의 사전 — 읽지 못하면 빈 사전."""
+    if lang not in _books:
+        try:
+            data = json.loads((CATALOG_DIR / f"{lang}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            data = {}
+        _books[lang] = data if isinstance(data, dict) else {}
+    return _books[lang]
+
+
+class _Keep(dict):
+    """넘기지 않은 자리표시는 그대로 둔다 — 값이 빠졌다는 것이 보이게."""
+
+    def __missing__(self, key: str) -> str:
+        return "{" + key + "}"
+
+
+def message(name: str, lang: str, **values: object) -> str:
+    """알림 이름으로 그 언어의 문장을 꺼내 자리표시를 채운다.
+
+    그 언어에 사전이 없으면 한국어 사전을 쓰고, 이름이 없으면 이름 자체를 낸다.
+    """
+    book = catalog(lang) if lang in available() else catalog(DEFAULT_LANGUAGE)
+    text = book.get(name)
+    if text is None:
+        return name
+    try:
+        return text.format_map(_Keep({k: str(v) for k, v in values.items()}))
+    except (ValueError, IndexError):
+        return text
+
+
+def _read(path: Path | None, key: str) -> str | None:
+    if path is None or not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    value = data.get(key) if isinstance(data, dict) else None
+    return value.strip() if isinstance(value, str) and value.strip() else None
+
+
+def resolve(root: Path) -> str:
+    """그 루트에서 쓸 표시 언어 — 처음 값이 있고 사전이 있는 차례를 쓴다."""
+    root = Path(root)
+    project = root / PROJECT_CONFIG
+    candidates = [
+        device_config.read_key(root, DISPLAY_KEY),
+        _read(project, DISPLAY_KEY),
+        _read(project, BODY_KEY),
+    ]
+    langs = available()
+    unknown: list[str] = []
+    chosen = DEFAULT_LANGUAGE
+    for value in candidates:
+        if not value:
+            continue
+        if value in langs:
+            chosen = value
+            break
+        unknown.append(value)
+    for value in unknown:
+        key = (str(root.resolve()), value)
+        if key in _noticed:
+            continue
+        _noticed.add(key)
+        print(message("display_language.unknown_language", chosen,
+                      value=value, available=", ".join(langs)), file=sys.stderr)
+    return chosen
+
+
+def say(name: str, root: Path, **values: object) -> str:
+    """그 루트의 표시 언어로 알림 문장을 꺼낸다 — 출력하는 자리가 부른다."""
+    return message(name, resolve(root), **values)

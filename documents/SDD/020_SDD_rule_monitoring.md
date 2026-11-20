@@ -119,6 +119,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 | [`spec_layer`](../Implementation/rule_monitoring/spec_layer/feature_task.md)<!--r840375084452--> | 요구·설계 정비와 감사 | 11·15·17·23·24·25·26·29·31·32·34·35·39 |
 | [`helpers`](../Implementation/rule_monitoring/helpers/feature_task.md)<!--r250673670320--> | 문서를 **고치는** 도구 — §helper | — (2026-08-09 신설) |
 | [`surface_checker`](../Implementation/rule_monitoring/surface_checker/feature_task.md)<!--r326981465361--> | 표면 검사기 — `hook H10` · `check_surface.py` | — (2026-08-25 신설) |
+| [`display_language`](../Implementation/rule_monitoring/display_language/feature_task.md)<!--r635243600069--> | 표시 언어와 알림 사전 — `display_language.py` · `messages/` · `§26` | — (2026-11-20 신설) |
 
 > **「옛 Phase」 는 이관표다.** 2026-08-06 Feature 분할 전에는 번호가 **Unit 전역**이었고,
 > 바깥이 그 번호로 인용하고 있어 **번호를 새로 매기지 않았다**([체계 §4.15]<!--r684398677296--> 가 절을 옮길 때 쓰는 방식).

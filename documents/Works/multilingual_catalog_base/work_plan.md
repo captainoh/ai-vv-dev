@@ -19,6 +19,7 @@ tag: t782950509173
 | **변경 대상** | `documents/Implementation/rule_monitoring/display_language/feature_plan.md`(새 Feature) · `documents/Implementation/rule_monitoring/display_language/feature_task/`(새 Phase 한 편 — 번호는 장부) |
 | **변경 대상** | `documents/Implementation/documentation_system/doc_rules/feature_task/`(새 Phase 한 편 — 규격 한 행 · 번호는 장부) |
 | **변경 대상** | `documents/Works/multilingual_catalog_base/work_plan.md` · `documents/Works/multilingual_catalog_base/work_task.md` · `documents/Works/multilingual_catalog_base/walkthrough.md` |
+| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring.md`(진입 «Feature 표» 에 `display_language` 한 행 — 계획 밖 · 사람 승인) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(한 항목) · `documents/Integration_Test/Integration_Test.md`(`implements` 에 새 Feature · `IT-46` · `IT-47` 의 «검증 대상» 칸 · 변경이력 — 계획 밖 · 사람 승인) |
 | **고칠 안만** | 출력 자리를 사전으로 옮기는 일과 그 시험의 이름 단언 — 구현 묶음 2-2(설치 · 어댑터) · 2-3(hook · 생성기 · 장부) · 2-4(검사 · 답변 측정)가 자기 출력과 함께(물음 1 가) |
 | **고치지 않는 것** | 사슬 문서(운용 · 요구 · 설계 · 시험 계획) — 묶음 2 사슬 층이 끝냈다 · 설계 [DD-RM-88]<!--r640568254027-->~[DD-RM-90]<!--r368846094551--> 를 다시 열지 않는다 · `scripts/check_docs.py` 의 `Finding`(묶음 2-4 · 묶음 3 과 같은 파일) |
 | **들이기 단계에서 생성기가 맞출 파일** | `documents/Implementation/rule_monitoring/display_language/feature_task.md` · `documents/Implementation/documentation_system/doc_rules/feature_task.md`(Phase 색인) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Traceability.md` · `documents/Works/README.md` · 판 올림 생성물(변경로그 색인) |
@@ -107,6 +108,7 @@ tag: t782950509173
 | 2026-11-20 | «묶음 2-1 계획 시작» | `Q-509` 칸 트리거(사람이 구현 묶음 2-1 계획을 열 때)가 찼다 |
 | 2026-11-20 | «가) 바탕만» | 2-1 은 바탕(언어 고르기 · 사전 틀 · 대조 시험 · 이름 단언 도우미)만 · 기존 시험의 이름 단언 옮기기는 2-2 ~ 2-4 가 자기 출력과 함께(계획서 물음 1) |
 | 2026-11-20 | «새 display_language» | 받는 Feature 는 새 `rule_monitoring/display_language`(계획서 물음 2) |
+| 2026-11-20 | «Q-509 묶음 2-1 사슬 문서 세 곳 — 승인»(조정자 창 · 이 창 둘 다) | 계획 밖이던 사슬 문서 세 곳(SDD Feature 표 한 행 · 시험 계획 `implements` · `IT-46` · `IT-47` «검증 대상» 칸)을 들인다 — 검사 `D63` · `D13` 이 짚은 자리 이음 |
 
 ## 변경이력
 

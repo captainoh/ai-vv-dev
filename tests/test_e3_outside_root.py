@@ -13,6 +13,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import check_docs
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402 — 단서는 «이름» 으로 단언한다
 
 DOC = """---
 type: reference
@@ -50,9 +52,8 @@ class OutsideRootNote(unittest.TestCase):
         """🔴 「상위에서 살아 있다」는 곧 실재라 이미 조용하다 — 남는 것은 «깊이가 어긋난» 자리다."""
         got = _run("[밖](../../../shared/guide.md)", make=["shared/guide.md"])
         self.assertEqual(len(got), 1, got)
-        self.assertIn("깊이", got[0].note)
         # 🔴 «어디에» 있는지 밝혀야 근거가 된다 — 안 밝히면 새 면죄부다.
-        self.assertIn("에 같은 경로가 산다", got[0].note)
+        self.assertEqual(got[0].note, MA.rendered("E3.depth_hint", where=MA.rendered("E3.depth_parent")))
 
     def test_no_note_when_the_target_exists_nowhere(self):
         """🔴 어디에도 없으면 그냥 깨진 링크다 — 면죄부를 붙이지 않는다."""

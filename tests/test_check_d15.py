@@ -16,6 +16,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import check_docs as C  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402 — 출력은 «이름» 으로 단언한다
+
 FM = "---\ntype: reference\nupdated: 2026-08-18\nstatus: draft\n---\n\n# 문서\n\n"
 
 
@@ -34,25 +37,28 @@ def test_valid_tag_is_quiet(tmp_path: Path) -> None:
 
 def test_short_number_is_caught(tmp_path: Path) -> None:
     out = _codes(tmp_path, "## 절 [짧음]<!--t47821390556-->\n")
-    assert len(out) == 1 and "11자리" in out[0].note
+    assert len(out) == 1 and out[0].name == "D15.tag_out_of_spec"
+    assert out[0].note == MA.rendered("D15.short_number_why", digits=11)
 
 
 def test_hyphen_is_caught(tmp_path: Path) -> None:
     """가장 조용한 결함 — 표기는 멀쩡한데 검색이 0건이 된다."""
     out = _codes(tmp_path, "## 절 [하이픈]<!--t478213-905566-->\n")
-    assert len(out) == 1 and "하이픈" in out[0].note
+    assert len(out) == 1 and out[0].name == "D15.tag_out_of_spec"
+    assert out[0].note == MA.rendered("D15.hyphen_why")
 
 
 def test_duplicate_anchor_is_caught(tmp_path: Path) -> None:
     body = ("## 하나 [구성]<!--t478213905566-->\n\n"
             "## 둘 [또구성]<!--t478213905566-->\n")
     out = _codes(tmp_path, body)
-    assert len(out) == 1 and "2곳" in out[0].message
+    assert len(out) == 1 and out[0].name == "D15.duplicate_anchor"
+    assert out[0].message == MA.rendered("D15.duplicate_anchor", num="478213905566", n_places=2)
 
 
 def test_reference_without_anchor_is_caught(tmp_path: Path) -> None:
     out = _codes(tmp_path, "참조만 [없음]<!--r111222333444-->\n")
-    assert len(out) == 1 and "못 풀었다" in out[0].message
+    assert len(out) == 1 and out[0].name == "D37.unresolved_ref"
 
 
 def test_fenced_example_is_quiet(tmp_path: Path) -> None:
@@ -86,7 +92,7 @@ def test_reference_finds_its_anchor_across_axes(tmp_path: Path) -> None:
     sk.mkdir(parents=True, exist_ok=True)
     (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §2[구성]<!--r478213905566-->)\n").encode("utf-8"))
     out = C.check_tags(tmp_path, tmp_path / "skills")
-    assert [f for f in out if "못 풀었다" in f.message] == []
+    assert [f for f in out if f.name == "D37.unresolved_ref"] == []
 
 
 def test_orphan_reference_is_still_caught(tmp_path: Path) -> None:
@@ -98,7 +104,7 @@ def test_orphan_reference_is_still_caught(tmp_path: Path) -> None:
     sk.mkdir(parents=True, exist_ok=True)
     (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §2[구성]<!--r999999999999-->)\n").encode("utf-8"))
     out = C.check_tags(tmp_path, tmp_path / "skills")
-    assert [f for f in out if "못 풀었다" in f.message] != []
+    assert [f for f in out if f.name == "D37.unresolved_ref"] != []
 
 
 def test_anchor_in_profiles_is_seen(tmp_path: Path) -> None:
@@ -130,7 +136,7 @@ def test_reference_without_any_anchor_still_reported(tmp_path: Path) -> None:
 
     found = C.check_tags(tmp_path, docs)
 
-    assert any("못 풀었다" in f.message for f in found), [f.message for f in found]
+    assert any(f.name == "D37.unresolved_ref" for f in found), [f.message for f in found]
 
 
 
@@ -142,7 +148,7 @@ def test_tag_inside_link_text_is_caught(tmp_path: Path) -> None:
     body = ("## 절 [구성]<!--t478213905566-->\n\n"
             "규격은 [[구성]<!--r478213905566-->](b.md) 가 갖는다\n")
     out = _codes(tmp_path, body)
-    assert any("표시 글자" in f.message for f in out)
+    assert any(f.name == "D15.tag_in_link_text" for f in out)
 
 
 def test_tag_and_link_on_same_line_is_quiet(tmp_path: Path) -> None:
@@ -168,7 +174,7 @@ def test_link_to_anchored_md_without_key_is_caught(tmp_path: Path) -> None:
     (tmp_path / "documents").mkdir(parents=True, exist_ok=True)
     (tmp_path / "documents" / "b.md").write_bytes(ANCHORED.encode("utf-8"))
     out = _codes(tmp_path, "규격은 [체계 §5.6](b.md) 가 갖는다\n")
-    assert any("목적지가" in f.message for f in out)
+    assert any(f.name == "D15.md_link_without_key" for f in out)
 
 
 def test_backtick_marker_does_not_escape(tmp_path: Path) -> None:
@@ -176,7 +182,7 @@ def test_backtick_marker_does_not_escape(tmp_path: Path) -> None:
     (tmp_path / "documents").mkdir(parents=True, exist_ok=True)
     (tmp_path / "documents" / "b.md").write_bytes(ANCHORED.encode("utf-8"))
     out = _codes(tmp_path, "규격은 [`체계` §4.6](b.md) 가 갖는다\n")
-    assert any("목적지가" in f.message for f in out)
+    assert any(f.name == "D15.md_link_without_key" for f in out)
 
 
 def test_link_to_unanchored_md_is_quiet(tmp_path: Path) -> None:
@@ -213,7 +219,7 @@ def test_강조가_별명과_열쇠_사이에_끼면_잡는다(tmp_path: Path) -
             + "| **[구성]**<!--r478213905566--> | 무엇 |" + chr(10))
     fs = _codes(tmp_path, body)
     assert [f.code for f in fs] == ["D15"]
-    assert "기계가 못 본다" in fs[0].message
+    assert fs[0].name == "D15.text_between_alias_and_key"
 
 
 def test_강조가_열쇠_밖이면_조용하다(tmp_path: Path) -> None:

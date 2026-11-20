@@ -15,6 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import check_docs as C  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402 — 출력은 «이름» 으로 단언한다
+
 # 닻이 있는 절과 «없는» 절을 한 파일에 둔다
 SPEC = (
     "## 4.3.1 살아 있는 절 [체계 §4.3.1]<!--t813540782699-->\n"
@@ -71,13 +74,14 @@ B_DOC = {"documents/b.md": ("## 2. 남의 절 [b절]<!--t222222222222-->\n", FM)
 def test_live_section_with_an_anchor_is_caught(tmp_path: Path) -> None:
     out = _codes(tmp_path, "판정은 체계 §4.3.1 이 갖는다.\n")
     assert len(out) == 1 and out[0].code == "D22", out
-    assert "맞는 절인지 읽고" in out[0].note
+    assert out[0].name == "D22.no_key"
+    assert out[0].note == MA.rendered("D22.attach_key")
 
 
 def test_section_without_an_anchor_is_caught_with_its_own_todo(tmp_path: Path) -> None:
     """🔴 뒤집힌 시험 — 닻이 없어도 운다. 할 일이 «닻부터 심기» 로 갈릴 뿐이다."""
     out = _codes(tmp_path, "판정은 체계 §4.9 가 갖는다.\n")
-    assert len(out) == 1 and "닻이 없다" in out[0].message, out
+    assert len(out) == 1 and out[0].name == "D22.no_key_section_no_anchor", out
     assert "--mint" in out[0].note
 
 
@@ -100,7 +104,8 @@ def test_self_section_reference_is_caught(tmp_path: Path) -> None:
 
 def test_bare_self_reference_with_an_anchor_is_caught(tmp_path: Path) -> None:
     out = _codes(tmp_path, "## 1. 머리 [머리]<!--t111111111111-->\n\n앞은 §1 이 갖는다.\n")
-    assert len(out) == 1 and "[§N]<!--r번호-->" in out[0].note, out
+    assert len(out) == 1 and out[0].name == "D22.no_key", out
+    assert out[0].note == MA.rendered("D22.attach_key")
 
 
 def test_keyed_self_reference_passes(tmp_path: Path) -> None:
@@ -165,7 +170,7 @@ def test_kind_marker_of_another_type_is_silent(tmp_path: Path) -> None:
 
 def test_following_number_takes_the_previous_reference(tmp_path: Path) -> None:
     out = _codes(tmp_path, "체계 §4.3.1 · §4.9 를 본다.\n")
-    assert sorted("닻이 없다" in x.message for x in out) == [False, True], out
+    assert sorted(x.name for x in out) == ["D22.no_key", "D22.no_key_section_no_anchor"], out
 
 
 # ── 조용한 자리 ──────────────────────────────────────────────────────
@@ -305,7 +310,7 @@ def test_number_following_a_keyed_reference_takes_its_label(tmp_path: Path) -> N
     """`[체계 §4.3.1]<!--r…-->·§4.9` — 열쇠 붙은 참조도 앞 참조가 된다. 종전에는 자기 절로 넘겼다."""
     body = "## 4.9 자기 절 [a49]<!--t777777777777-->\n\n[체계 §4.3.1]<!--r813540782699-->·§4.9 를 본다.\n"
     out = _codes(tmp_path, body)
-    assert [x.message for x in out if "체계 §4.9" in x.message and "닻이 없다" in x.message], out
+    assert [x.message for x in out if "체계 §4.9" in x.message and x.name == "D22.no_key_section_no_anchor"], out
 
 
 def test_long_path_name_is_shown_by_its_file_name(tmp_path: Path) -> None:

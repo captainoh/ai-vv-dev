@@ -13,6 +13,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import check_docs as C  # noqa: E402
+import message_assert as MA  # noqa: E402 — 출력은 «이름» 으로 단언한다
+
+# 표 한 벌(머리·구분·행)이 시나리오 OC-0001 에 라벨 없이 들었을 때의 지적 — 행 수까지 본다
+TABLE3 = MA.rendered("D26.unlabeled_table_fence", name="OC-0001", rows=3, fences=0)
 
 OCD = """---
 type: ocd
@@ -128,7 +132,8 @@ def test_시나리오_절의_표를_잡는다(tmp_path: Path) -> None:
     _build(tmp_path, ocd=bad)
     fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
     assert [f.code for f in fs] == ["D26"]
-    assert "표 3행" in fs[0].message
+    assert fs[0].name == "D26.unlabeled_table_fence"
+    assert fs[0].message == TABLE3
 
 
 def test_어긋날_때가_없으면_잡는다(tmp_path: Path) -> None:
@@ -136,7 +141,8 @@ def test_어긋날_때가_없으면_잡는다(tmp_path: Path) -> None:
     _build(tmp_path, ocd=bad)
     fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
     assert [f.code for f in fs] == ["D26"]
-    assert "어긋날 때" in fs[0].message
+    assert fs[0].name == "D26.missing_fields"
+    assert "어긋날 때" in fs[0].message      # 문서의 라벨(값)이다
 
 
 def test_변경이력_뒤의_표는_대상이_아니다(tmp_path: Path) -> None:
@@ -152,7 +158,8 @@ def test_행위자가_없으면_잡는다(tmp_path: Path) -> None:
     _build(tmp_path, ocd=bad)
     fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
     assert [f.code for f in fs] == ["D26"]
-    assert "행위자" in fs[0].message
+    assert fs[0].name == "D26.missing_fields"
+    assert "행위자" in fs[0].message         # 문서의 라벨(값)이다
 
 
 def test_Trigger가_없으면_잡는다(tmp_path: Path) -> None:
@@ -160,6 +167,7 @@ def test_Trigger가_없으면_잡는다(tmp_path: Path) -> None:
     _build(tmp_path, ocd=bad)
     fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
     assert [f.code for f in fs] == ["D26"]
+    assert fs[0].name == "D26.missing_fields"
     assert "Trigger" in fs[0].message
 
 
@@ -169,7 +177,8 @@ def test_흐름_라벨이_없으면_잡는다(tmp_path: Path) -> None:
     _build(tmp_path, ocd=bad)
     fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
     assert [f.code for f in fs] == ["D26"]
-    assert "흐름" in fs[0].message
+    assert fs[0].name == "D26.missing_fields"
+    assert "흐름" in fs[0].message           # 문서의 라벨(값)이다
 
 
 def test_흐름_라벨은_다음_라벨에서_끝난다(tmp_path: Path) -> None:
@@ -179,7 +188,8 @@ def test_흐름_라벨은_다음_라벨에서_끝난다(tmp_path: Path) -> None:
     _build(tmp_path, ocd=bad)
     fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
     assert [f.code for f in fs] == ["D26"]
-    assert "표 3행" in fs[0].message
+    assert fs[0].name == "D26.unlabeled_table_fence"
+    assert fs[0].message == TABLE3
 
 
 def test_case_라벨을_단_표는_건너뛴다(tmp_path: Path) -> None:
@@ -198,7 +208,8 @@ def test_라벨이_없으면_같은_표가_걸린다(tmp_path: Path) -> None:
     _build(tmp_path, ocd=bad)
     fs = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
     assert [f.code for f in fs] == ["D26"]
-    assert "표 3행" in fs[0].message
+    assert fs[0].name == "D26.unlabeled_table_fence"
+    assert fs[0].message == TABLE3
 
 
 def test_예시항목_라벨은_흐름_안에서도_건너뛴다(tmp_path: Path) -> None:
@@ -268,7 +279,8 @@ def test_이행표에만_있으면_잡는다(tmp_path: Path) -> None:
     _build(tmp_path, syrs=bad)
     fs = C.check_chain(_load(tmp_path, "documents/SyRS/000_SyRS_ai_agent_skills.md"), tmp_path)
     assert [f.code for f in fs] == ["D10"]
-    assert "이행 선언에만 OC-0002" in fs[0].message
+    assert fs[0].name == "D10.implements_declaration_mismatch"
+    assert MA.rendered("D10.only_in_declaration", ids="OC-0002") in fs[0].message   # 어느 쪽에만 있나 — 갈래 표지
 
 
 def test_여러_줄_implements_를_잃지_않는다(tmp_path: Path) -> None:
@@ -286,7 +298,7 @@ def test_배정표에_하위_절_번호가_있으면_잡는다(tmp_path: Path) -
     _build(tmp_path, ocd=bad)
     fs = C.check_chain_existence(_load(tmp_path, "documents/OCD/OCD.md"))
     assert [f.code for f in fs] == ["D21"]
-    assert "배정표" in fs[0].message
+    assert fs[0].name == "D21.assignment_cell_section_number"
 
 
 def test_소재_선언에_하위_절_번호가_있으면_잡는다(tmp_path: Path) -> None:
@@ -295,7 +307,7 @@ def test_소재_선언에_하위_절_번호가_있으면_잡는다(tmp_path: Pat
     _build(tmp_path, ocd=bad)
     fs = C.check_chain_existence(_load(tmp_path, "documents/OCD/OCD.md"))
     assert [f.code for f in fs] == ["D21"]
-    assert "소재 선언" in fs[0].message
+    assert fs[0].name == "D21.location_claim_section_number"
 
 
 def test_단순_참조는_대상이_아니다(tmp_path: Path) -> None:
@@ -316,7 +328,7 @@ def test_변경이력의_하위_절_번호는_그대로_둔다(tmp_path: Path) -
 def test_시나리오를_받는_요구가_있으면_조용하다(tmp_path: Path) -> None:
     _build(tmp_path)
     fs = C.check_chain_gap(tmp_path, tmp_path / "documents")
-    assert not [f for f in fs if "시나리오" in f.message]
+    assert not [f for f in fs if f.name == "D25.orphan_scenario"]
 
 
 def test_아무_요구도_안_받는_시나리오를_잡는다(tmp_path: Path) -> None:
@@ -325,7 +337,7 @@ def test_아무_요구도_안_받는_시나리오를_잡는다(tmp_path: Path) -
                       "**전제**: x.\n**어긋날 때**: y.\n\n## 변경이력")
     _build(tmp_path, ocd=bad)
     fs = C.check_chain_gap(tmp_path, tmp_path / "documents")
-    assert any(f.code == "D25" and "OC-0002" in f.message for f in fs)
+    assert any(f.name == "D25.orphan_scenario" and "OC-0002" in f.message for f in fs)
 
 
 def test_이행표가_없으면_D25_는_조용하다(tmp_path: Path) -> None:
@@ -333,7 +345,7 @@ def test_이행표가_없으면_D25_는_조용하다(tmp_path: Path) -> None:
     bad = SYRS.replace("| OC-0001 첫 흐름 | SR-01 |", "| — | — |")
     _build(tmp_path, syrs=bad)
     fs = C.check_chain_gap(tmp_path, tmp_path / "documents")
-    assert not [f for f in fs if "시나리오" in f.message]
+    assert not [f for f in fs if f.name == "D25.orphan_scenario"]
 
 
 # ── 출력 경로 — `CODE_DESC` 누락을 잡는다 ─────────────────────────
@@ -378,7 +390,8 @@ def test_배경이_없으면_잡는다(tmp_path: Path) -> None:
     _build(tmp_path, ocd=_drop_ctx(OCD))
     got = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
     assert len(got) == 1
-    assert "어떤 상황인가" in got[0].message
+    assert got[0].name == "D26.missing_fields"
+    assert "어떤 상황인가" in got[0].message   # 문서의 라벨(값)이다
 
 
 def test_배경은_차례가_맨_앞이다(tmp_path: Path) -> None:
@@ -386,6 +399,7 @@ def test_배경은_차례가_맨_앞이다(tmp_path: Path) -> None:
     bad = _drop_ctx(OCD).replace("**행위자**: 사람 · 도구", "")
     _build(tmp_path, ocd=bad)
     got = C.check_scenario_form(_load(tmp_path, "documents/OCD/OCD.md"))
+    assert got[0].name == "D26.missing_fields"
     assert got[0].message.index("어떤 상황인가") < got[0].message.index("행위자")
 
 

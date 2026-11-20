@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import check_docs as cd  # noqa: E402
+sys.path.insert(0, str(ROOT / "tests"))
+import message_assert as MA  # noqa: E402 — 문장은 «이름» 으로 단언한다
 
 NL = chr(10)
 
@@ -43,6 +45,7 @@ def test_되풀이_앞말이_후보로_뜬다(tmp_path):
     body = NL.join("난이도 E%d 를 올린다." % i for i in range(1, 5))
     out = _gap(_repo(tmp_path, body))
     assert len(out) == 1
+    assert out[0].name == "D51.unknown_repeated_prefix"
     assert "난이도" in out[0].message and "검사 코드" in out[0].message
 
 
@@ -56,7 +59,8 @@ def test_계열이_둘이면_둘_다_적는다(tmp_path):
     body = (NL.join("난이도 E%d 를 올린다" % i for i in range(1, 5)) + NL
             + NL.join("버전 V%d 를 쓴다" % i for i in range(1, 5)))
     m = _gap(_repo(tmp_path, body))[0].message
-    assert "검사 코드" in m and "변종·표본" in m and "2계열" in m
+    assert "검사 코드" in m and "변종·표본" in m
+    assert m.startswith(MA.rendered("D51.unknown_repeated_prefix", n_said=2, v1=""))
 
 
 # ── 침묵해야 하는 자리 ──────────────────────────────────────────────
@@ -104,9 +108,8 @@ def test_어느_쪽인지_단정하지_않는다(tmp_path):
     """🔴 후보와 자리만 낸다 — 「고쳐라」로 몰지 않는다(SR-28)."""
     body = NL.join("난이도 E%d 를 올린다" % i for i in range(1, 5))
     f = _gap(_repo(tmp_path, body))[0]
-    blob = f.message + f.note
-    assert "어느 쪽인지는 사람이 읽는다" in blob
-    assert "ref_marks" in blob and "표지" in blob     # 두 길을 «나란히» 준다
+    assert f.note == MA.rendered("D51.unknown_repeated_prefix_fix")   # 문장을 일부러 지킨다 — 단정하지 않는 말
+    assert "ref_marks" in f.note     # 두 길을 «나란히» 준다
 
 
 def test_경고_등급이다(tmp_path):

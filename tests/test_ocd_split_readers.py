@@ -203,7 +203,7 @@ def test_알려진_ID_의_OC_가_같다(tmp_path: Path) -> None:
 
 def _d25_scen(root: Path, docs: Path) -> list:
     return [(f.path, f.message) for f in C.check_chain_gap(root, docs)
-            if f.code == "D25" and "시나리오" in f.message]
+            if f.name == "D25.orphan_scenario"]
 
 
 def test_D25_가_같은_시나리오를_진입_파일에_짚는다(tmp_path: Path) -> None:

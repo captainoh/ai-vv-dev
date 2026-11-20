@@ -18,6 +18,7 @@ from unittest import mock
 from helpers import TempRepo, codes, move_impl_tables
 
 import check_docs as C
+import message_assert as MA  # noqa: E402 — 출력은 «이름» 으로 단언한다
 
 
 class Base(unittest.TestCase):
@@ -379,7 +380,8 @@ class TestCrossRepoQueueReference(unittest.TestCase):
         """한 줄에 밖 번호와 이 저장소의 닫힌 번호가 함께 있으면 «이쪽 것만» 운다."""
         out = self._run("| 20 | `triangle_game` 의 `Q-218` 과 Q-6 을 따른다 | 없음 |")
         self.assertEqual(len(out), 1)
-        self.assertIn("예정 6", out[0].message)
+        self.assertEqual(out[0].name, "D6.closed_queue_ref")
+        self.assertIn("예정 6", out[0].message)   # 문서의 번호 표기(값)다
         self.assertNotIn("218", out[0].message)
 
     def test_other_particle_is_not_the_notation(self):
@@ -1050,7 +1052,7 @@ class TestStepRegistry(unittest.TestCase):
             self._write(r.root, rel, "### 9.9", self._steps())
             found = C.check_step_registry(r.root)
             self.assertEqual(codes(found), ["D4"])
-            self.assertIn("못 찾았다", found[0].message)
+            self.assertEqual(found[0].name, "D4.section_marker_not_found")
 
     def test_missing_file_is_skipped(self):
         """🔴 이 검사기는 다른 저장소에도 배포된다 — 그쪽에는 `skills/` 가 없다."""
@@ -1123,7 +1125,7 @@ class TestWarningBaseline(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 rc = C.report_delta(r.root, "documents", self.f("W9", 1))
         self.assertEqual(rc, 0)
-        self.assertIn("깨졌다", buf.getvalue())
+        self.assertTrue(MA.has_parts(buf.getvalue(), "check_docs.baseline_broken"), buf.getvalue())
 
     def test_update_request_in_all_roots_and_json_is_told(self):
         """🔴 루트 전부 · `--json` 은 기준선을 재지 않는다 — 갱신 요청을 말없이 버리지 않는다
@@ -1138,7 +1140,7 @@ class TestWarningBaseline(unittest.TestCase):
                         C.main()
                     finally:
                         sys.argv = old
-                self.assertIn("기준선을 재지 않는다", err.getvalue(), mode)
+                self.assertIn(MA.rendered("check_docs.baseline_not_here", mode=mode[0]), err.getvalue(), mode)
                 self.assertFalse(C.baseline_path(r.root, "documents").exists(), mode)
 
     def test_roundtrip(self):
@@ -2615,13 +2617,15 @@ class AliasCollisionIsInfoTest(unittest.TestCase):
     def test_message_does_not_call_it_a_violation(self):
         """문구가 «유일하다» 로 돌아가면 다음 사람이 규칙으로 읽는다."""
         out = [f for f in self._run(self.TWO) if "SR-53" in f.message]
-        self.assertNotIn("유일", out[0].note)
+        self.assertEqual(out[0].name, "D15.alias_multiple_numbers")
+        self.assertTrue(MA.has_parts(out[0].note, "D15.overlap_not_violation"), out[0].note)
+        self.assertFalse(MA.has_parts(out[0].note, "D11.unique_in_document"), out[0].note)
 
     def test_distinct_aliases_stay_silent(self):
         """겹치지 않으면 아무 말도 하지 않는다 — 오탐이 나면 이 알림이 죽는다."""
         body = ("| [SR-53]<!--t500305489772--> | 하나 |\n"
                 "| [SR-61]<!--t614829375061--> | 둘 |\n")
-        self.assertEqual([f for f in self._run(body) if "가리킨다" in f.message], [])
+        self.assertEqual([f for f in self._run(body) if f.name == "D15.alias_multiple_numbers"], [])
 
 
 class GeneratedIndexKeyTest(unittest.TestCase):
@@ -2652,7 +2656,7 @@ class GeneratedIndexKeyTest(unittest.TestCase):
         """열쇠 없는 링크 — 종전에는 면제라 조용했다."""
         out = self._run("| [제목](Changelog/log.md) |\n")
         self.assertEqual(len(out), 1)
-        self.assertIn("열쇠가 없다", out[0].message)
+        self.assertEqual(out[0].name, "D15.md_link_without_key")
 
     def test_key_present_is_silent(self):
         """생성기가 붙인 형태 — 경로는 링크 «안», 열쇠는 «밖»."""
@@ -2685,7 +2689,7 @@ class SupplementAxisTest(unittest.TestCase):
 
     def test_duplicate_anchor_crosses_the_axis(self):
         """🔴 축을 걸친 닻 중복 — 종전에는 수집이 판정보다 늦어 통째로 빠졌다."""
-        out = [f for f in self._run() if "2곳에 있다" in f.message]
+        out = [f for f in self._run() if f.name == "D15.duplicate_anchor"]
         self.assertEqual(len(out), 1)
         self.assertIn("500305489772", out[0].message)
 
@@ -2701,7 +2705,7 @@ class SupplementAxisTest(unittest.TestCase):
             (r.root / "profiles" / "rule.md").write_text(
                 "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
             out = C.check_tags(r.root, r.root / "documents")
-        self.assertEqual([f for f in out if "2곳에 있다" in f.message], [])
+        self.assertEqual([f for f in out if f.name == "D15.duplicate_anchor"], [])
 
     def test_a_place_without_its_own_axis_is_judged(self):
         """🔴 `profiles/` 는 «자기 축» 이 없어 판정을 못 받고 있었다 (SR-64).
@@ -2743,8 +2747,8 @@ class SupplementAxisTest(unittest.TestCase):
             (r.root / "skills" / "s.md").write_text("# s\n", encoding="utf-8")
             main = C.check_tags(r.root, r.root / "documents")
             side = C.check_tags(r.root, r.root / "skills")
-        self.assertEqual(len([f for f in main if "2곳에 있다" in f.message]), 1)
-        self.assertEqual([f for f in side if "2곳에 있다" in f.message], [])
+        self.assertEqual(len([f for f in main if f.name == "D15.duplicate_anchor"]), 1)
+        self.assertEqual([f for f in side if f.name == "D15.duplicate_anchor"], [])
 
     def test_an_opened_axis_is_dropped_from_the_main_axis(self):
         """🔴 Q-200 의 본체 — 그 폴더가 «자기 축» 을 얻으면 주 축은 안 맡는다.
@@ -2792,7 +2796,7 @@ class SupplementAxisTest(unittest.TestCase):
                 "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
             out = C.check_tags(r.root, r.root / "documents",
                                axis_dirs=("profiles",))
-        self.assertEqual([f for f in out if "못 풀었다" in f.message], [])
+        self.assertEqual([f for f in out if f.name == "D37.unresolved_ref"], [])
 
     def test_supplement_anchor_still_resolves_references(self):
         """보충 축을 앞으로 옮겨도 «미해소 참조» 판정은 그대로 선다."""
@@ -2802,7 +2806,7 @@ class SupplementAxisTest(unittest.TestCase):
             (r.root / "profiles" / "rule.md").write_text(
                 "# 규약\n\n" + self.ANCHOR, encoding="utf-8")
             out = C.check_tags(r.root, r.root / "documents")
-        self.assertEqual([f for f in out if "못 풀었다" in f.message], [])
+        self.assertEqual([f for f in out if f.name == "D37.unresolved_ref"], [])
 
 class AnchorlessAxisTest(unittest.TestCase):
     """D15 닻을 «거둘 자리» 가 없는 축 (SR-65 · DD-RM-13 · Phase 134).
@@ -2827,13 +2831,13 @@ class AnchorlessAxisTest(unittest.TestCase):
     def test_orphans_are_not_declared_when_nothing_can_be_collected(self):
         """🔴 «없다» 가 아니라 «여기서는 안 보인다» 다 — 단정하지 않는다."""
         out = self._outside(self.REF)
-        self.assertEqual([f for f in out if "못 풀었다" in f.message], [])
+        self.assertEqual([f for f in out if f.name == "D37.unresolved_ref"], [])
 
     def test_the_skip_is_said_out_loud(self):
         """침묵은 통과가 아니다 — 재지 «않았다» 는 것을 한 줄로 알린다."""
         out = self._outside(self.REF)
         self.assertEqual(len(out), 1)
-        self.assertIn("판정하지 않았다", out[0].message)
+        self.assertEqual(out[0].name, "D15.no_anchor_root")
 
     def test_it_stays_quiet_when_there_is_nothing_to_judge(self):
         """참조가 없으면 그 한 줄도 내지 않는다 — 늘 우는 축이 되면 무시된다."""
@@ -2848,7 +2852,7 @@ class AnchorlessAxisTest(unittest.TestCase):
             r.doc("documents/x.md", self.REF)
             out = C.check_tags(r.root, r.root / "documents")
         self.assertEqual([f.code for f in out], ["D37"])
-        self.assertIn("못 풀었다", out[0].message)
+        self.assertEqual(out[0].name, "D37.unresolved_ref")
 
 
 class TestTypeSetsAreWithinSpec(unittest.TestCase):

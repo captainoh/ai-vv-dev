@@ -13,6 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import check_docs as C  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402 — 출력은 «이름» 으로 단언한다
+
 LF = chr(10)
 SR17 = "223344556677"
 DD04 = "334455667788"
@@ -81,8 +84,9 @@ def test_definition_anchor_alias_must_be_the_id(tmp_path):
     _write(tmp_path, "SDD/010_SDD_y.md",
            _fm("sdd") + f"# 설계\n\n## 3. 재시도 (DD-RM-04) [재시도상한]<!--t{DD04}-->\n")
     f = _codes(tmp_path, "SDD/010_SDD_y.md", "D53")
-    assert len(f) == 1 and "DD-RM-04" in f[0].message and "재시도상한" in f[0].message
-    assert "문서명" in f[0].note
+    assert len(f) == 1 and f[0].name == "D53.trace_id_anchor_alias_mismatch"
+    assert "DD-RM-04" in f[0].message and "재시도상한" in f[0].message   # 별명은 문서의 값이다
+    assert f[0].note == MA.rendered("D53.trace_id_anchor_alias_mismatch_fix", tid="DD-RM-04")
 
 
 # ── D54 — 인용의 참조 Tag ─────────────────────────────────────────────
@@ -159,7 +163,7 @@ def test_citation_of_removed_id_suggests_the_withdrawal_form(tmp_path):
            _fm("walkthrough", "closed") + "# 결과\n\n## DD-ZZ-05 는 남은 것이었다\n")
     f = _codes(tmp_path, "Works/a/walkthrough.md", "D54")
     assert len(f) == 1 and "DD-ZZ-05" in f[0].message and "<!--r" not in f[0].message
-    assert "철회" in f[0].message + f[0].note
+    assert MA.rendered("D54.fix_missing") in f[0].note
 
 
 def test_withdrawn_design_item_keeps_anchor_and_citation_gets_number(tmp_path):
@@ -173,7 +177,7 @@ def test_withdrawn_design_item_keeps_anchor_and_citation_gets_number(tmp_path):
            _fm("walkthrough", "closed") + "# 결과\n\n## DD-RM-05 는 남은 것이었다\n")
     f = _codes(tmp_path, "Works/a/walkthrough.md", "D54")
     assert len(f) == 1 and f"[DD-RM-05]<!--r{DD05}-->" in f[0].message
-    assert "까닭" not in f[0].note                 # 번호를 찾았으면 까닭 셋을 적지 않는다
+    assert MA.rendered("D54.fix_missing") not in f[0].note                 # 번호를 찾았으면 까닭 셋을 적지 않는다
 
 
 def test_merged_design_item_does_not_read_successor_as_definition(tmp_path):

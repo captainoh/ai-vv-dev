@@ -25,6 +25,7 @@ from unittest import mock
 import helpers  # noqa: F401 — `scripts/` 를 sys.path 에 넣는다
 
 import check_docs as C
+import message_assert as MA  # 지적은 «이름» 으로 단언한다 (DD-RM-90)
 
 VERSIONS = [(8, 188), (8, 189), (8, 190)]
 
@@ -52,7 +53,9 @@ class TestEditionDrift(unittest.TestCase):
 
     def test_남은_판_수를_함께_낸다(self) -> None:
         out = C.check_edition_drift(self._root("v8.188"))
-        self.assertIn("남은 판 2개", out[0].message)
+        self.assertEqual(out[0].name, "D46.behind")
+        self.assertEqual(out[0].message,
+                         MA.rendered("D46.behind", cur="v8.188", v1=8, v2=190, n_rest=2))
 
     def test_규격_최신_판을_함께_낸다(self) -> None:
         out = C.check_edition_drift(self._root("v8.188"))
@@ -83,7 +86,7 @@ class TestEditionDrift(unittest.TestCase):
         with mock.patch.object(C, "spec_versions", list):
             out = C.check_edition_drift(self._root("v8.190"))
         self.assertEqual([f.code for f in out], ["D46"])
-        self.assertIn("견줄 대상이 없다", out[0].message)
+        self.assertEqual(out[0].name, "D46.spec_unreadable")
 
     def test_표기가_규격_밖이면_알린다(self) -> None:
         out = C.check_edition_drift(self._root("8.190"))

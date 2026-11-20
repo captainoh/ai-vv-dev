@@ -184,14 +184,15 @@ def test_running_item_is_reported_on_its_own_row(tmp_path: Path) -> None:
     out = _codes_running(tmp_path, _adr_with("| **결정 근거** | `Q-97` 을 닫는다 |"))
     assert len(out) == 1 and out[0].code == "D23", out
     assert out[0].line == _line_of(TASK_RUNNING, RUNNING_ROW)
-    assert "진행 중" in out[0].message and "97" in out[0].message
+    assert out[0].name == "D23.adr_closed_item_left"
+    assert "진행 중" in out[0].message and "97" in out[0].message   # 구역 이름은 문서의 절 낱말(값)이다
 
 
 def test_queued_item_is_reported_on_its_own_row(tmp_path: Path) -> None:
     adr = HEAD + "# 0020 — 검사를 두지 않는다\n\n| **결정** | **두지 않는다.** 예정 98 |\n"
     out = _codes(tmp_path, adr)
     assert out[0].line == _line_of(TASK, "| **98**")
-    assert "예정" in out[0].message
+    assert out[0].name == "D23.adr_closed_item_left" and "예정" in out[0].message
 
 
 def test_origin_row_is_silent(tmp_path: Path) -> None:
@@ -226,7 +227,7 @@ def test_closed_plan_reports_running_row(tmp_path: Path) -> None:
         PLAN.format(status="closed", cell="`Q-97` — 이 작업으로 닫는다").encode("utf-8"))
     out = C.check_closed_queue_rows(tmp_path, docs)
     assert len(out) == 1 and out[0].line == _line_of(TASK_RUNNING, RUNNING_ROW), out
-    assert "진행 중" in out[0].message
+    assert out[0].name == "D23.closed_work_item_left" and "진행 중" in out[0].message
 
 
 # ── 밖 저장소의 번호를 뗀다 — 세 자리 모두 (Q-292 · 2026-10-08) ─────────────────

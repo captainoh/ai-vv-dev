@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import check_docs as cd  # noqa: E402
+sys.path.insert(0, str(ROOT / "tests"))
+import message_assert as MA  # noqa: E402 — 문장은 «이름» 으로 단언한다
 
 NL = chr(10)
 
@@ -51,7 +53,8 @@ def test_여럿이_비면_모두_적는다(tmp_path):
     docs = _repo(tmp_path, "## 1 (DD-XX-01)" + NL + "## 2 (DD-XX-02)" + NL + "## 3 (DD-XX-03)" + NL,
                  {"a": ["DD-XX-01"]})
     m = _gap(docs)[0].message
-    assert "2건" in m and "DD-XX-02" in m and "DD-XX-03" in m
+    assert m.startswith(MA.rendered("D25.design_item_unimplemented", n_dead=2, v1=""))
+    assert "DD-XX-02" in m and "DD-XX-03" in m
 
 
 def test_번호순으로_적는다(tmp_path):

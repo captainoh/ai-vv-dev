@@ -66,6 +66,7 @@ import sys
 import unicodedata
 import contextlib
 from concurrent.futures import ProcessPoolExecutor   # 명령줄 입구의 흩기(`run_scattered`) — 시험이 바꿔 끼운다
+from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
@@ -76,6 +77,7 @@ from struct_words import GLOSS, strip_gloss  # noqa: E402 — 구조 낱말의 �
 from doc_scope import is_secret, read_policy, secret_link_target  # noqa: E402
 from doc_scope import iter_docs as _walk_docs  # noqa: E402 — 이 모듈은 아래 `iter_docs` 로 감싸 쓴다(한 실행 캐시)
 import device_config  # noqa: E402 — 장치 설정을 찾는 함수 «하나»(DD-RM-77)
+import display_language as DL  # noqa: E402 — 지적 · 화면 문장은 사전에서 꺼낸다(DD-RM-89)
 
 # ── [체계 §5.2.1]<!--r497268568364--> status 전체 목록 ───────────────────────────────
 VALID_STATUS = {
@@ -489,10 +491,20 @@ class Finding:
     line: int
     message: str
     note: str = ""          # 애매한 이유를 함께 보고한다 ([skillization 계획서 §4.2]<!--r196404732546-->)
+    name: str = ""          # 알림 이름 `<검사 코드>.<갈래>` — 시험은 문장이 아니라 이것을 단언한다(DD-RM-89 · DD-RM-90)
 
     @property
     def is_error(self) -> bool:
         return is_error_code(self.code)
+
+
+def finding(name: str, path: str, line: int, note: str = "", /, **values: object) -> Finding:
+    """알림 이름으로 지적을 만든다 — 문장은 표시 언어 사전에서 꺼낸다([DD-RM-89]<!--r100471352443-->).
+
+    검사 코드는 이름의 앞마디다 — 기준선은 그대로 검사 코드로 센다.
+    🔴 앞 넷은 위치 전용이다 — 자리표시 이름(`path` · `line` 같은)과 부딪히지 않게.
+    """
+    return Finding(name.partition(".")[0], path, line, DL.t(name, **values), note, name)
 
 
 @dataclass
@@ -728,7 +740,7 @@ def _cell_note(t: str, width: int) -> str:
        그래서 절차에 규칙을 더하지 «않고» 지적받은 자리에서만 말한다(`Q-139`).
     """
     if count_cells(INLINE_CODE.sub(lambda m: " " * len(m.group(0)), t)) == width:
-        return "인라인 코드 안 파이프가 칸을 쪼갠다 — 그 자리를 " + chr(92) + "| 로 적는다"
+        return DL.t("W1.pipe_in_code")
     return t[:60]
 
 
@@ -745,7 +757,7 @@ def check_tables(doc: Doc) -> list[Finding]:
         if not has_sep:
             # 표가 아니다 — 구분행이 없으면 파이프가 글자로 찍힌다
             for n, t in rows:
-                out.append(Finding("E1", doc.rel, n, "고아 표 행(구분행 없음)", t[:60]))
+                out.append(finding("E1.orphan_table_row", doc.rel, n, t[:60]))
         else:
             width = count_cells(rows[0][1])
             for n, t in rows:
@@ -753,9 +765,9 @@ def check_tables(doc: Doc) -> list[Finding]:
                     continue
                 c = count_cells(t)
                 if c != width:
-                    out.append(Finding("W1", doc.rel, n,
-                                       f"표 칸 수 불일치 (기대 {width}, 실제 {c})",
-                                       _cell_note(t, width)))
+                    out.append(finding("W1.cell_count_mismatch", doc.rel, n, _cell_note(t, width),
+                                       width=width,
+                                       c=c))
         block.clear()
 
     for i, line in enumerate(doc.lines, 1):
@@ -778,7 +790,7 @@ def check_fence(doc: Doc) -> list[Finding]:
        중첩이 있으면 펜스 줄이 짝수여도 안 닫힐 수 있고, 인용 안 펜스는 세어지지도 않았다.
     """
     if fence_unclosed(doc.lines):
-        return [Finding("E2", doc.rel, len(doc.lines), "코드 펜스가 닫히지 않았다")]
+        return [finding("E2.unclosed_code_fence", doc.rel, len(doc.lines))]
     return []
 
 
@@ -803,9 +815,7 @@ def check_line_endings(path: Path, rel: str) -> list[Finding]:
         return []
     n = raw.count(CR_BYTE)
     line = raw[:raw.index(CR_BYTE)].count(b"\n") + 1
-    return [Finding("E5", rel, line, f"CR 바이트 {n}개 — 줄끝은 LF 다",
-                    "write_bytes 로 되쓴다 (체계 §5.6 · 요구 SR-66)."
-                    " 손 확인은 od -c 나 파이썬 바이트 세기로 한다")]
+    return [finding("E5.cr_bytes", rel, line, DL.t("E5.cr_bytes_fix"), n=n)]
 
 
 def check_unclosed_links(doc: Doc) -> list[Finding]:
@@ -830,9 +840,8 @@ def check_unclosed_links(doc: Doc) -> list[Finding]:
             nxt = LINK_OPEN.search(rest)
             seg = rest[:nxt.start()] if nxt else rest
             if ")" not in seg:
-                out.append(Finding("E4", doc.rel, i,
-                                   f"링크 괄호가 닫히지 않았다: {seg.strip()[:40]}",
-                                   "글자 그대로 찍힌다 — 목적지를 잃는다"))
+                out.append(finding("E4.unclosed_link_paren", doc.rel, i, DL.t("E4.unclosed_link_paren_why"),
+                                   v1=seg.strip()[:40]))
     return out
 
 
@@ -868,9 +877,8 @@ def check_links(doc: Doc, root: Path) -> list[Finding]:
             if re.match(r"^(https?|mailto|file):", t):
                 continue                   # 외부 URL 의 조각은 우리 규칙 밖이다
             if sep and frag.strip():
-                out.append(Finding("E3", doc.rel, i, f"앵커를 쓴 링크: {target.strip()}",
-                                   "체계 §5.3.1 — 제목이 바뀌면 조용히 깨진다. "
-                                   "`](파일.md) §N` 으로 적는다"))
+                out.append(finding("E3.anchor_link", doc.rel, i, DL.t("E3.anchor_link_fix"),
+                                   v1=target.strip()))
             if not t:
                 continue                   # 같은 파일 안 앵커 — 위에서 이미 알렸다
             dest = resolved(doc.path.parent / t)
@@ -888,7 +896,7 @@ def check_links(doc: Doc, root: Path) -> list[Finding]:
                 #    그 문구 때문에 진짜 깨진 링크가 묵살됐다.
                 #    대신 «상위에서 같은 꼬리가 사는가» 를 실제로 찾아 근거를 준다.
                 note = _depth_hint(root, t)
-            out.append(Finding("E3", doc.rel, i, f"깨진 링크: {t}", note))
+            out.append(finding("E3.broken_link", doc.rel, i, note, t=t))
     return out
 
 
@@ -910,8 +918,8 @@ def _depth_hint(root: Path, target: str) -> str:
                 # 🔴 «어디에» 있는지 밝힌다 — 안 밝히면 그것이 새 면죄부가 된다.
                 #    남의 저장소에 같은 경로가 있을 수 있고, 그때 읽는 사람은
                 #    「괜찮다」가 아니라 「남의 파일을 가리켰다」로 읽어야 한다.
-                where = "상위" if base == parent else base.name + "/"
-                return f"깊이가 어긋났다 — `{where}` 에 같은 경로가 산다"
+                where = DL.t("E3.depth_parent") if base == parent else base.name + "/"
+                return DL.t("E3.depth_hint", where=where)
         except OSError:
             continue
     return ""
@@ -937,8 +945,7 @@ def check_ambiguous(doc: Doc) -> list[Finding]:
         if not AMBIGUOUS.search(outside):
             continue
         found = "".join(sorted(set(AMBIGUOUS.findall(line))))
-        out.append(Finding("W2", doc.rel, i, f"모호 폭 문자 {found} — (1) 로 바꾼다",
-                           line.strip()[:60]))
+        out.append(finding("W2.ambiguous_width_char", doc.rel, i, line.strip()[:60], found=found))
     return out
 
 
@@ -970,9 +977,7 @@ def check_circle_emphasis(doc: Doc) -> list[Finding]:
         # 코드 블록은 열 정렬이 걸려 있고, 정의처는 그 기호를 설명하는 자리다
         if in_code or symdef or doc.in_changelog[i - 1] or not CIRCLE_HEAD.match(line):
             continue
-        out.append(Finding("W9", doc.rel, i,
-                           "색 원이 줄 머리에 있다 — 강조는 볼드가 맡는다(체계 §1.2.1)",
-                           line.strip()[:60]))
+        out.append(finding("W9.color_dot_line_head", doc.rel, i, line.strip()[:60]))
     return out
 
 
@@ -1010,29 +1015,24 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
         return []
     out: list[Finding] = []
     if not doc.frontmatter:
-        return [Finding("F1", doc.rel, 1, "frontmatter 없음")]
+        return [finding("F1.missing_frontmatter", doc.rel, 1)]
     for key in REQUIRED_FM:
         if key not in doc.frontmatter:
-            out.append(Finding("F1", doc.rel, 1, f"frontmatter 에 {key} 없음"))
+            out.append(finding("F1.missing_key", doc.rel, 1, "", key=key))
     # F3 — 규격 밖 «키». F2 는 status 의 값만 본다 ([체계 §5.2]<!--r703342184161-->)
     for key in doc.frontmatter:
         if key not in VALID_FIELDS:
-            out.append(Finding("F3", doc.rel, 1,
-                               f"frontmatter 필드 '{key}' 는 체계 §5.2 목록 밖",
-                               "새 필드가 필요하면 체계를 먼저 고친다. 중복이면 지운다"))
+            out.append(finding("F3.field_not_listed", doc.rel, 1, DL.t("F3.field_not_listed_fix"), key=key))
     # F2 — status 의 «값». 🔴 목록 표기(`[closed, corrected]`)는 «원소마다» 본다
     #      ([체계 §5.2.1]<!--r497268568364--> 축 4). 통째로 비교하면 규격이 허용한 표기가 그 자리에서 걸린다.
     bad = sorted(s for s in doc.status if s and s not in VALID_STATUS)
     if bad:
-        out.append(Finding("F2", doc.rel, 1,
-                           f"status {' · '.join(repr(s) for s in bad)} 는 체계 §5.2.1 목록 밖",
-                           "새 값이 필요하면 체계를 먼저 고친다"))
+        out.append(finding("F2.status_not_listed", doc.rel, 1, DL.t("F2.status_not_listed_fix"),
+                           v1=' · '.join((repr(s) for s in bad))))
     # F4 — 규격 밖 «type 값». 수명주기를 여기서 유도하므로([체계 §5.2.2]<!--r724679467044-->) 틀리면 박제 판정이 뒤집힌다
     doctype = doc.frontmatter.get("type", "")
     if doctype and doctype not in VALID_TYPE:
-        out.append(Finding("F4", doc.rel, 1,
-                           f"type '{doctype}' 는 체계 §5.2 목록 밖",
-                           "새 종류가 필요하면 §4.2 목록·§4.2.2 유도 표·이 검사기를 함께 고친다"))
+        out.append(finding("F4.type_not_listed", doc.rel, 1, DL.t("F4.type_not_listed_fix"), doctype=doctype))
     # W3 — frontmatter 만 본다. 본문에서 규칙을 설명하는 줄은 골격이 아니다 (명세 6)
     #   v7.23 — «형식 골격»은 뺀다 ([체계 §5.6.1]<!--r337233200915-->). W3 의 목적은 [체계 §5.9]<!--r333758366061--> 상위 링크 탐지기가
     #   빈 문서에 속는 것을 막는 일인데, 진척서·walkthrough 는 그 사슬 밖이다.
@@ -1041,15 +1041,13 @@ def check_frontmatter(doc: Doc) -> list[Finding]:
     #   feature_task/phase_01_skeleton.md 로 내려간다([체계 §4.13.3]<!--r781179298565-->). 이름만 보면
     #   그 골격이 예외에서 빠져 오탐이 된다 — 사슬 밖인 것은 그대로다.
     if "skeleton" in doc.status and not _is_progress_doc(doc.rel):
-        out.append(Finding("W3", doc.rel, 1, "골격 문서 — 내용 미작성",
-                           "고치라는 뜻이 아니다. Project_Task 예정에 사건 트리거로 등록됐는지 확인"))
+        out.append(finding("W3.skeleton_doc", doc.rel, 1, DL.t("W3.check_trigger")))
     # L3 — 정정은 배너와 함께여야 한다. 없으면 틀린 본문이 먼저 읽힌다 ([체계 §6.3]<!--r667619027834-->)
     if "corrected" in doc.status:
         head = doc.lines[doc.fm_end + 1:doc.fm_end + 26]
         if not any(CORRECTION_BANNER.match(l) for l in head):
-            out.append(Finding("L3", doc.rel, doc.fm_end + 1,
-                               "status: corrected 인데 정정 배너가 없다",
-                               "본문 앞 25행 안에 '> … 정정 …' 배너를 둔다 — 체계 §6.3"))
+            out.append(finding("L3.missing_correction_banner", doc.rel, doc.fm_end + 1,
+                               DL.t("L3.place_banner")))
     return out
 
 
@@ -1086,21 +1084,20 @@ def check_type_status(doc: Doc) -> list[Finding]:
         if axis is None:
             continue                    # 규격 밖 값은 `F2` 의 몫이다
         if axis in seen:
-            out.append(Finding("F5", doc.rel, 1,
-                               f"status 가 같은 축에서 둘이다 — «{axis}» 에 "
-                               f"'{seen[axis]}' 와 '{s}'",
-                               "한 축에서 하나만 고른다 (체계 §5.2.1)"))
+            out.append(finding("F5.two_on_one_axis", doc.rel, 1, DL.t("F5.two_on_one_axis_fix"),
+                               axis=axis,
+                               v1=seen[axis],
+                               s=s))
         else:
             seen[axis] = s
     if "closed" in doc.status and t not in CLOSED_TYPES:
-        out.append(Finding("F5", doc.rel, 1,
-                           f"`type: {t}` 는 'closed' 를 쓰지 않는다",
-                           "작업 문서와 `runbook` 만 종료를 표시한다 (체계 §5.2.3)"))
+        out.append(finding("F5.closed_not_allowed", doc.rel, 1, DL.t("F5.closed_not_allowed_fix"), t=t))
     dec = sorted(doc.status & set(DECISION_STATUS))
     if dec and t not in DECISION_TYPES:
-        out.append(Finding("F5", doc.rel, 1,
-                           f"`type: {t}` 는 결정 상태('{dec[0]}')를 쓰지 않는다",
-                           "축 3 은 `decision` 만이다 (체계 §5.2.3)"))
+        out.append(finding("F5.decision_state_not_allowed", doc.rel, 1,
+                           DL.t("F5.decision_state_not_allowed_fix"),
+                           t=t,
+                           v1=dec[0]))
     return out
 
 
@@ -1215,9 +1212,7 @@ def check_zones(doc: Doc, root: Path | None = None) -> list[Finding]:
     out: list[Finding] = []
     body = doc.lines[doc.fm_end + 1:]
     if head_table_span(doc.lines, doc.in_fence) is None:
-        out.append(Finding("W14", doc.rel, doc.fm_end + 1,
-                           "머리글 표가 없다 — 제목과 본문 사이에서 못 찾았다",
-                           "한눈에 볼 정보를 표로 둔다 (체계 §5.1.1 · 작업 원칙 WP-19)"))
+        out.append(finding("W14.missing_head_table", doc.rel, doc.fm_end + 1, DL.t("W14.head_table_purpose")))
     # 🔴 «머리글 행으로 위임» 은 규격이 «아니다» (2026-08-17 되돌림). [체계 §5.2.4]<!--r105895485722--> 는
     #    `rule_file` 도 **구역을 두고 그 안에 색인 포인터**를 넣으라고 정한다 — 구역 제목이
     #    있어야 `grep '^## 변경이력'` 이 찾는다([체계 §5.1]<!--r682374265893-->). 머리글 행만으로 빼면
@@ -1225,17 +1220,13 @@ def check_zones(doc: Doc, root: Path | None = None) -> list[Finding]:
     if t in NEEDS_CHANGELOG and not any(
             CHANGELOG_HEADING.match(l) for i, l in enumerate(body)
             if not doc.in_fence[doc.fm_end + 1 + i]):
-        out.append(Finding("W14", doc.rel, 1, "변경이력 구역이 없다",
-                           f"`type: {t}` 는 이 구역을 갖는다 (체계 §5.2.4) — "
-                           "한 곳에 모으는 계열은 «구역 + 색인 포인터» 로 둔다"))
+        out.append(finding("W14.missing_changelog", doc.rel, 1, DL.t("W14.type_requires_changelog", t=t)))
     if t in STRICT_CHANGELOG_TYPES:
         live = [l for i, l in enumerate(body) if not doc.in_fence[doc.fm_end + 1 + i]]
         heads = [l for l in live if CHANGELOG_HEADING.match(l)]
         if heads and not any(STRICT_CHANGELOG.match(l) for l in heads):
-            out.append(Finding("W14", doc.rel, 1,
-                               f"변경이력 구역의 이름이 규격 밖이다 — {heads[0].strip()!r}",
-                               "사슬 문서는 «정확히 「변경이력」» 이다 (체계 §5.2.4) — "
-                               "다른 낱말이면 위치 규정도 grep 도 그 구역을 못 찾는다"))
+            out.append(finding("W14.changelog_name", doc.rel, 1, DL.t("W14.exact_changelog_name"),
+                               v1=f'{heads[0].strip()!r}'))
     # 🔴 «절 노드» 의 조각은 용어표를 진입점에 위임한다 (v8.181 · ADR-DS-0028).
     #    [체계 §5.2.4]<!--r105895485722--> 가 `rule_file` 에 선택으로 둔 근거가 그대로 적용된다 —
     #    조각마다 표를 두면 정본이 열넷으로 갈린다. 판정은 «선언» 이 한다.
@@ -1246,8 +1237,7 @@ def check_zones(doc: Doc, root: Path | None = None) -> list[Finding]:
         except Exception:
             fragment = False
     if t in NEEDS_GLOSSARY and not fragment and not any(GLOSSARY_HEADING.match(l) for l in body):
-        out.append(Finding("W14", doc.rel, 1, "용어 요약표가 없다",
-                           f"`type: {t}` 는 이 구역을 갖는다 (체계 §5.2.4 · 작업 원칙 WP-17)"))
+        out.append(finding("W14.missing_glossary", doc.rel, 1, DL.t("W14.type_requires_glossary", t=t)))
     return out
 
 SECTION_NAME = re.compile(r"^completed_(\d+)_(\d+)\.md$")
@@ -1298,10 +1288,7 @@ def check_section_rollover(doc: Doc) -> list[Finding]:
             return []
         if any(SECTION_NAME.match(p.name) for p in doc.path.parent.iterdir()):
             return []
-        return [Finding("W12", doc.rel, 1,
-                        "초기 구간 옆에 번호 구간이 없다 — 새 항목이 폭 없는 초기 구간에 쌓인다",
-                        "completed_001_030.md 를 연다(차수를 매기던 저장소면 다음 차수가 드는 구간) — "
-                        "초기 구간은 나누는 날 닫힌다 (체계 §4.13.2)")]
+        return [finding("W12.no_numbered_range", doc.rel, 1, DL.t("W12.open_first_range"))]
     m = SECTION_NAME.match(doc.name)
     if not m:
         return []
@@ -1309,10 +1296,11 @@ def check_section_rollover(doc: Doc) -> list[Finding]:
     over = sorted(n for n in _nth_numbers(doc) if n > hi)
     if not over:
         return []
-    return [Finding("W12", doc.rel, 1,
-                    f"구간이 찼다 — {hi}차까지인데 {over[0]}~{over[-1]}차가 들어 있다",
-                    f"completed_{hi + 1:03d}_{hi + 30:03d}/ 를 연다 — "
-                    f"새 구간부터는 «폴더» 다 (체계 §4.13.2)")]
+    return [finding("W12.range_full", doc.rel, 1,
+                    DL.t("W12.open_next_range", v1=f'{hi + 1:03d}', v2=f'{hi + 30:03d}'),
+                    hi=hi,
+                    v1=over[0],
+                    v2=over[-1])]
 
 
 def check_completed_split(doc: Doc) -> list[Finding]:
@@ -1350,10 +1338,7 @@ def check_completed_split(doc: Doc) -> list[Finding]:
         table_item = (line.startswith("|") and LINK.search(line)
                       and "completed_" not in line)
         if DATE_ITEM.match(line) or table_item:
-            return [Finding("W13", doc.rel, i,
-                            "완료 구역을 진입점에 두었다 — 나누지 않았다",
-                            f"§3 은 «색인 표» 다 — 항목은 `{doc.path.stem}/completed_<구간>/`"
-                            " 로 뺀다 (체계 §4.13.2)")]
+            return [finding("W13.not_split", doc.rel, i, DL.t("W13.index_table", stem=doc.path.stem))]
     return []
 
 
@@ -1375,21 +1360,19 @@ def check_filename_type(doc: Doc) -> list[Finding]:
             t = doc.frontmatter.get("type", "")
             if not t or t == "stub" or t in want:
                 return []
-            return [Finding("L4", doc.rel, 1,
-                            f"이름이 `{pre}…` 인데 type 이 `{t}` 이다",
-                            f"이 접두는 `{' · '.join(sorted(want))}` 가 규격이다 — 체계 §5.2.0")]
+            return [finding("L4.prefix_type_mismatch", doc.rel, 1,
+                            DL.t("L4.prefix_expects_type", v1=' · '.join(sorted(want))),
+                            pre=pre,
+                            t=t)]
     if doc.name in LEGACY_NAMES:
-        return [Finding("L4", doc.rel, 1,
-                        f"`{doc.name}` 은 폐기된 이름이다",
-                        f"`{LEGACY_NAMES[doc.name]}` 로 바꾼다 — 체계 §5.2.0")]
+        return [finding("L4.retired_name", doc.rel, 1, DL.t("L4.rename_to", v1=LEGACY_NAMES[doc.name]),
+                        name=doc.name)]
     # 🔴 정책 문서는 «자리» 로 잠근다 ([DD-DS-31]<!--r162171137738-->) — `policy.md` 는 흔한 이름이라
     #    이름만으로 잠그면 다른 폴더의 같은 이름이 걸린다. 양쪽을 다 본다 — 자리 ↔ type.
     t = doc.frontmatter.get("type", "")
     at_policy = tuple(Path(doc.rel).parts[-2:]) == ("secret", "policy.md")
     if t and t != "stub" and at_policy != (t == "secret_policy"):
-        return [Finding("L4", doc.rel, 1,
-                        f"`secret/policy.md` 자리와 type `{t}` 이 어긋났다",
-                        "정책 문서는 문서 루트의 `secret/policy.md` 한 자리이고 type 은 `secret_policy` 다")]
+        return [finding("L4.secret_policy_mismatch", doc.rel, 1, DL.t("L4.secret_policy_rule"), t=t)]
     allowed = FILENAME_TYPES.get(doc.name)
     if not allowed:
         return []                       # 이름이 규격에 없으면 판정하지 않는다
@@ -1401,9 +1384,9 @@ def check_filename_type(doc: Doc) -> list[Finding]:
     if t in allowed:
         return []
     want = " · ".join(sorted(allowed))
-    return [Finding("L4", doc.rel, 1,
-                    f"파일명이 `{doc.name}` 인데 type 이 `{t}` 이다",
-                    f"이 이름은 `{want}` 가 규격이다 — 체계 §5.2.2")]
+    return [finding("L4.name_type_mismatch", doc.rel, 1, DL.t("L4.name_expects_type", want=want),
+                    name=doc.name,
+                    t=t)]
 
 
 def check_placement(doc: Doc) -> list[Finding]:
@@ -1453,8 +1436,10 @@ def check_placement(doc: Doc) -> list[Finding]:
         allowed, where = FOLDER_TYPES[folder], f"{folder}/"
     if t in allowed:
         return []
-    return [Finding("L1", doc.rel, 1, f"type '{t}' 는 {where} 에 맞지 않는다",
-                    f"허용: {', '.join(sorted(allowed))} — 체계 §5.2.2")]
+    return [finding("L1.type_folder_mismatch", doc.rel, 1,
+                    DL.t("L1.allowed_types", v1=', '.join(sorted(allowed))),
+                    t=t,
+                    where=where)]
 
 
 COMPLETED_SECTION = re.compile(r"^#{2,3}\s*\d*\.?\s*완료")
@@ -1521,9 +1506,9 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
             if fm.get("type") not in CLOSURE_TYPES:
                 continue
             if "closed" not in _status_of(fm):
-                out.append(Finding("W4", str(path.relative_to(root)).replace("\\", "/"), 1,
-                                   f"종료된 issue 인데 status='{fm.get('status')}'",
-                                   "Project_Task 완료 구역에 등재됐다 — closed 로 바꾼다"))
+                out.append(finding("W4.not_closed", str(path.relative_to(root)).replace('\\', '/'), 1,
+                                   DL.t("W4.set_closed"),
+                                   v1=fm.get('status')))
     return out
 
 
@@ -1635,10 +1620,8 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
         #   🔴 변종까지 본다 — 실측에서 `walkthrough_scene_badge.md` 로 남아 있었다.
         if in_impl:
             for f in sorted(d.glob("walkthrough*.md")):
-                out.append(Finding(
-                    "D8", f"{rel}/{f.name}", 0,
-                    "Implementation 에 완료 보고가 있다 — Feature 는 종료되지 않는다",
-                    "feature_task/phase_NN_<주제>.md 로 옮긴다 (체계 §4.8.3 · §4.13.3)"))
+                out.append(finding("D8.completion_report_in_implementation", f'{rel}/{f.name}', 0,
+                                   DL.t("D8.move_to_phase_file")))
         expect = WORK_SET[:2] if in_impl else WORK_SET
         # 🔴 한 «묶음» 안의 이름은 서로 대체한다 (개명 과도기 · Phase 90) —
         #    옛 이름이든 새 이름이든 하나만 있으면 그 몫은 찬 것이다.
@@ -1646,10 +1629,8 @@ def check_work_set(root: Path, docs_dir: Path) -> list[Finding]:
         if not missing:
             continue
         plan_gone = WORK_SET[0][0] in missing
-        out.append(Finding(
-            "D2", rel, 0,
-            ("🔴 계획서가 없다 — " if plan_gone else "") + f"빠진 문서: {' · '.join(missing)}",
-            "체계 §4.8.3 — 작업 폴더는 3종을 다 갖는다. 빈 것은 status: skeleton 으로 만든다"))
+        out.append(finding("D2.missing_plan" if plan_gone else "D2.missing_docs", rel, 0,
+                           DL.t("D2.missing_docs_fix"), docs=" · ".join(missing)))
     return out
 
 
@@ -1727,9 +1708,7 @@ def _closed_while_running(root: Path, docs_dir: Path,
             continue                       # 깨진 링크는 E3 가 본다
         if "closed" not in load(f, root).status:
             continue
-        out.append(Finding("W11", rel, line_no,
-                           f"진행 중인데 그 작업은 끝나 있다 — {target}",
-                           "완료면 §3 으로 옮긴다. 여러 작업을 묶은 행이면 그대로 두어도 된다"))
+        out.append(finding("W11.already_finished", rel, line_no, DL.t("W11.move_or_keep"), target=target))
     return out
 
 
@@ -1768,10 +1747,10 @@ def _stale_while_running(root: Path, docs_dir: Path, rel: str, line_no: int,
             continue                       # 날짜를 못 읽으면 묻지 않는다
         if age < th.task_stale_days:
             continue
-        out.append(Finding("W15", rel, line_no,
-                           f"진행 중인데 {age}일째 손대지 않았다 — {target}",
-                           f"문턱 {th.task_stale_days}일. 이어갈 것이면 진척서를 갱신하고, "
-                           "끝났으면 완료 구역으로 옮긴다 (체계 §4.14)"))
+        out.append(finding("W15.stale_in_progress", rel, line_no,
+                           DL.t("W15.threshold", task_stale_days=th.task_stale_days),
+                           age=age,
+                           target=target))
     return out
 
 # 차단 요소 칸 — «첫머리» 만 재는 값 셋 ([체계 §4.13.1]<!--r498091526149--> · v8.139)
@@ -1934,59 +1913,52 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
             first[n] = (where, i)
     rel = str(task.relative_to(root)).replace(os.sep, "/")
     trel = str(tag.relative_to(root)).replace(os.sep, "/")
-    dup_note = (f"다음 번호는 `Q-{nxt}` 이다 — `gen_tags.py --next-queue` 가 답한다. "
-                "한 번호를 두 항목이 나눠 가지면 닫을 때 닻 승계가 한쪽만 된다 (SDD_RM §21.3)")
+    dup_note = DL.t("D55.dup_fix", nxt=nxt)
     out: list[Finding] = []
     for i, n in fresh:
         if ("줄", i) in dup:
             src, at = dup[("줄", i)]
-            was = f"먼저 쓴 줄 {at}" if src == "줄" else f"같은 변경에서 닫은 번호 · 사전 줄 {at}"
-            out.append(Finding(
-                "D55", rel, i, f"같은 대기열 번호를 두 번 발급했다 — Q-{n} ({was})", dup_note))
+            was = DL.t("D55.was_line" if src == "줄" else "D55.was_closed", at=at)
+            out.append(finding("D55.queue_issued_twice", rel, i, dup_note, n=n, was=was))
             continue
         if n in ok or n in ledger_low:
             continue
-        how = "건너뛰었다" if n > top else "되돌아갔다"
-        out.append(Finding(
-            "D55", rel, i,
-            f"새 대기열 번호가 발급한 것 다음이 아니다 — Q-{n} ({how} · 발급 최대 Q-{top})",
-            f"다음 번호는 `Q-{nxt}` 이다 — `gen_tags.py --next-queue` 가 답한다. "
-            "본문의 맨 번호로 최대를 구하면 밖 저장소의 인용이 섞인다 (SDD_RM §21)"))
+        how = DL.t("D55.how_skipped" if n > top else "D55.how_back")
+        out.append(finding("D55.queue_number_not_next", rel, i,
+                           DL.t("D55.queue_number_not_next_fix", nxt=nxt),
+                           n=n,
+                           how=how,
+                           top=top))
     # 🔴 «이미 발급된 번호에 새 닻» 은 «되돌아갔다» 와 가른다 — 번호는 그대로라 그 말은 틀린다.
     #    두 번 발급한 것과 닻을 바꾼 것은 같은 얼굴이라 기계가 못 가른다 — 안내가 둘을 다 준다.
     #    닻 수정을 빼지 않는다: 바꾸면 그 닻을 가리키던 참조가 죽는다(2026-10-08 측정 908커밋 중 1건).
-    reissue = "이미 발급된 번호에 새 닻"
+    reissue = DL.t("D55.reissue")
     for i, n in reissued:
-        out.append(Finding(
-            "D55", rel, i,
-            f"{reissue}을 붙였다 — Q-{n} (두 번 발급했거나 닻을 바꿨다)",
-            f"두 번 발급했으면 다음 번호 `Q-{nxt}` 로 바꾼다 — `gen_tags.py --next-queue` 가 답한다. "
-            "닻을 바꾼 것이면 옛 닻을 가리키던 참조를 확인한다 — 바꾸면 그 참조가 죽는다 (SDD_RM §21.3)"))
+        out.append(finding("D55.queue_anchor_reissued", rel, i,
+                           DL.t("D55.queue_anchor_reissued_fix", nxt=nxt),
+                           reissue=reissue,
+                           n=n))
     # 🔴 닫은 번호는 «사전의 그 행» 에 알린다 — `Project_Task.md` 에는 그 번호의 줄이 없다.
-    fix = "고치려면 이 행의 「문서명」 칸과 완료 항목이 쓰는 번호를 함께 바꾼다"
+    fix = DL.t("D55.closed_fix")
     for i, n in closed:
         if ("사전", i) in dup:
-            out.append(Finding(
-                "D55", trel, i,
-                f"같은 대기열 번호를 두 번 발급했다 — Q-{n} "
-                f"(같은 변경에서 닫은 번호 · 먼저 쓴 사전 줄 {dup[('사전', i)][1]})",
-                f"{dup_note}. {fix}"))
+            out.append(finding("D55.closed_queue_issued_twice", trel, i, f"{dup_note}. {fix}",
+                               n=n, at=dup[("사전", i)][1]))
             continue
         if n in ok or n in ledger_low:
             continue
         if n in prev:                              # 승계하지 않고 닻을 새로 뽑아 닫았거나 두 번 발급했다
-            out.append(Finding(
-                "D55", trel, i,
-                f"같은 변경에서 닫은 대기열 번호가 {reissue}이다 — Q-{n} (승계를 빠뜨렸거나 두 번 발급했다)",
-                "승계를 빠뜨렸으면 완료 항목의 `tag:` 를 옛 닻으로 되돌린다 — 새로 뽑으면 그 번호를 "
-                f"가리키던 참조가 죽는다. 두 번 발급했으면 다음 번호는 `Q-{nxt}` 다. {fix} (SDD_RM §21.3)"))
+            out.append(finding("D55.closed_queue_reissued", trel, i,
+                               DL.t("D55.closed_queue_reissued_fix", nxt=nxt, fix=fix),
+                               reissue=reissue,
+                               n=n))
             continue
-        how = "건너뛰었다" if n > top else "되돌아갔다"
-        out.append(Finding(
-            "D55", trel, i,
-            f"같은 변경에서 닫은 대기열 번호가 발급한 것 다음이 아니다 — Q-{n} ({how} · 발급 최대 Q-{top})",
-            f"다음 번호는 `Q-{nxt}` 이다 — 그 번호는 예정 표에서 지워져 사전 행으로만 남았다. "
-            f"{fix} (SDD_RM §21.3)"))
+        how = DL.t("D55.how_skipped" if n > top else "D55.how_back")
+        out.append(finding("D55.closed_queue_not_next", trel, i,
+                           DL.t("D55.closed_queue_not_next_fix", nxt=nxt, fix=fix),
+                           n=n,
+                           how=how,
+                           top=top))
     return out
 
 
@@ -2174,11 +2146,8 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
             mine = _strip_cross_repo(line, names_of)        # 밖 저장소의 번호는 뗀다 (Q-274)
             dead = sorted({n for n in QUEUE_REF.findall(mine) if n not in live}, key=int)
             if dead:
-                out.append(Finding(
-                    "D6", rel, i,
-                    "닫힌 예정 번호를 가리킨다 — " + " · ".join(f"예정 {n}" for n in dead),
-                    "지시형이면 살아 있는 항목으로 고치고, 역사 서술이면 "
-                    "«어디로 갔는지»(§3 완료·경위 문서)를 함께 링크한다"))
+                out.append(finding("D6.closed_queue_ref", rel, i, DL.t("D6.closed_queue_ref_fix"),
+                                   refs=" · ".join(f"예정 {n}" for n in dead)))
         if line.startswith("## "):
             # 🔴 번호 없는 `##`(변경이력·용어 요약표)에서 구역을 «닫는다».
             #    닫지 않으면 마지막 번호가 그대로 이어져 변경이력 항목이
@@ -2189,12 +2158,10 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
         if sec == 1:
             queue_prev = None
             if DATE_ITEM.match(line):
-                out.append(Finding("W8", rel, i, "§1 진행 중에 날짜 목록이 있다",
-                                   "§1 은 표만이다 — 완료 항목은 §3 으로 옮긴다 (§3.13.1)"))
+                out.append(finding("W8.in_progress_date_list", rel, i, DL.t("W8.in_progress_table_only")))
             elif (line.startswith("|") and LINK.search(line)
                   and not any(n in line for n in ("work_task", "feature_task"))):
-                out.append(Finding("W8", rel, i, "§1 표 행에 진척서 링크가 없다",
-                                   "진행 중 항목은 «닫히는 단위» 를 링크한다 (§3.13.1)"))
+                out.append(finding("W8.in_progress_no_link", rel, i, DL.t("W8.link_closing_unit")))
             elif line.startswith("|"):
                 out += _closed_while_running(root, docs_dir, rel, i, line)
                 out += _stale_while_running(root, docs_dir, rel, i, line, th)
@@ -2204,9 +2171,9 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
             #    이 저장소 규칙 중 «전부 기계» 인 드문 자리라 조건 하나로 끝난다.
             n = int(QUEUE_ROW.match(line).group(1))
             if queue_prev is not None and n < queue_prev:
-                out.append(Finding("W8", rel, i,
-                                   f"§2 예정 번호가 거꾸로다 — {queue_prev} 뒤에 {n}",
-                                   "새 항목은 «마지막 줄» 에 더한다 (체계 §4.13.1)"))
+                out.append(finding("W8.queue_order_reversed", rel, i, DL.t("W8.append_last"),
+                                   queue_prev=queue_prev,
+                                   n=n))
             queue_prev = n
             # 🔴 «차단 요소 칸» 의 첫머리 — [체계 §4.13.1]<!--r498091526149--> (v8.139 · 예정 88).
             #    값 셋으로 시작해야 한다. «첫머리만» 본다 — 뒤 문장은 자유다.
@@ -2215,22 +2182,17 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
             if len(cells) > 2:
                 head = BLOCK_MARKUP.sub("", cells[2]).strip()
                 if head and not BLOCK_VALUE.match(head):
-                    out.append(Finding(
-                        "W8", rel, i,
-                        f"§2 차단 요소 칸의 첫머리가 규격 밖이다 — {head[:20]}",
-                        "`차단 없음` · `차단: <무엇>` · `트리거: <조건>` 셋 중 하나로 "
-                        "시작한다 — 뒤 문장은 자유다 (체계 §4.13.1)"))
+                    out.append(finding("W8.blocker_head_invalid", rel, i, DL.t("W8.blocker_forms"),
+                                       v1=head[:20]))
         elif sec == 2 and DATE_ITEM.match(line):
-            out.append(Finding("W8", rel, i, "§2 예정에 날짜 목록이 있다",
-                               "§2 는 표만이다 — 완료 항목은 §3 이다 (§3.13.1)"))
+            out.append(finding("W8.queue_date_list", rel, i, DL.t("W8.queue_table_only")))
         elif sec == 3 and DATE_ITEM.match(line):
             if not LINK.search(line):
-                out.append(Finding("W8", rel, i, "§3 완료 항목에 링크가 없다",
-                                   "«한 줄 + 링크»가 규칙이다 (§3.13)"))
+                out.append(finding("W8.section3_no_link", rel, i, DL.t("W8.one_line_link")))
             if item_length(line) > th.task_item_chars:
-                out.append(Finding("W8", rel, i,
-                                   f"항목이 {item_length(line)}자 — 상한 {th.task_item_chars}",
-                                   "세부는 링크한 문서가 갖는다 (§3.13.1 — 링크 URL 은 세지 않는다)"))
+                out.append(finding("W8.item_too_long", rel, i, DL.t("W8.detail_in_linked"),
+                                   v1=item_length(line),
+                                   task_item_chars=th.task_item_chars))
     return out
 
 
@@ -2284,17 +2246,13 @@ def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
             if not DATE_ITEM.match(line):
                 continue
             if not LINK.search(line):
-                out.append(Finding("W8", rel, i, "완료 항목에 링크가 없다",
-                                   "«한 줄 + 링크»가 규칙이다 (§3.13)"))
+                out.append(finding("W8.done_item_no_link", rel, i, DL.t("W8.one_line_link")))
             elif not _has_trace(line):
-                out.append(Finding("D5", rel, i,
-                                   "완료 등재가 «경위» 를 가리키지 않는다 — 산출물만 링크됐다",
-                                   "작업 문서·변경이력·ADR·Analysis 중 하나를 함께 건다"
-                                   " (작업 폴더를 안 만들었으면 그것부터 · 체계 §4.8.3)"))
+                out.append(finding("D5.completion_links_output_only", rel, i, DL.t("D5.link_history_source")))
             if item_length(line) > th.task_item_chars:
-                out.append(Finding("W8", rel, i,
-                                   f"항목이 {item_length(line)}자 — 상한 {th.task_item_chars}",
-                                   "세부는 링크한 문서가 갖는다 (§3.13.1 — 링크 URL 은 세지 않는다)"))
+                out.append(finding("W8.item_too_long", rel, i, DL.t("W8.detail_in_linked"),
+                                   v1=item_length(line),
+                                   task_item_chars=th.task_item_chars))
     out += _entry_files(root, docs_dir)
     return out
 
@@ -2332,14 +2290,9 @@ def _entry_files(root: Path, docs_dir: Path) -> list[Finding]:
                 row = m.group(1)
                 break
         if row is None:
-            out.append(Finding("D5", rel, 1, "항목 파일에 「경위」 행이 없다",
-                               "머리글 표에 한 행을 둔다 — 작업 문서·변경이력·ADR·Analysis"
-                               " (체계 §4.13.2)"))
+            out.append(finding("D5.missing_history_row", rel, 1, DL.t("D5.add_history_row")))
         elif not (_has_trace(row) or any(n in row for n in NONE_MARK)):
-            out.append(Finding("D5", rel, 1,
-                               "「경위」 행이 경위를 가리키지 않는다 — 산출물만 링크됐다",
-                               "못 찾으면 «없음 + 이유» 로 적는다 — 빈 칸은 «안 적었다» 와"
-                               " 구별되지 않는다 (체계 §4.13.2)"))
+            out.append(finding("D5.history_row_links_output_only", rel, 1, DL.t("D5.write_none_with_reason")))
     return out
 
 
@@ -2362,15 +2315,13 @@ def check_entry_index(root: Path, docs_dir: Path) -> list[Finding]:
             index = sec.with_name(sec.name + ".md")
             rel_sec = str(sec.relative_to(root)).replace("\\", "/")
             if not index.is_file():
-                out.append(Finding("D9", rel_sec, 0, "구간 색인이 없다",
-                                   "폴더 «옆» 에 `completed_<구간>.md` 를 둔다 (체계 §4.13.2)"))
+                out.append(finding("D9.missing_range_index", rel_sec, 0, DL.t("D9.add_range_index")))
                 continue
             text = index.read_text(encoding="utf-8", errors="replace")
             for e in entries:
                 if e.name not in text:
-                    out.append(Finding("D9", str(e.relative_to(root)).replace("\\", "/"), 1,
-                                       "구간 색인에 이 항목이 없다",
-                                       "색인 표에 한 줄을 더한다 — 색인에 없으면 «없는 것과 같다»"))
+                    out.append(finding("D9.item_not_in_range_index", str(e.relative_to(root)).replace('\\', '/'), 1,
+                                       DL.t("D9.add_index_row")))
     return out
 
 
@@ -2379,8 +2330,7 @@ def check_empty_dirs(root: Path, docs_dir: Path) -> list[Finding]:
     out = []
     for d in iter_docs(docs_dir, "*"):
         if d.is_dir() and not any(d.iterdir()):
-            out.append(Finding("D1", str(d.relative_to(root)).replace("\\", "/"), 0,
-                               "빈 폴더 — 지운다(체계 §2.1)"))
+            out.append(finding("D1.empty_folder", str(d.relative_to(root)).replace('\\', '/'), 0))
     return out
 
 
@@ -2472,18 +2422,12 @@ def name_finding(root: Path, p: Path) -> Finding | None:
        종전에는 앞엣것만 봤다. 대소문자를 못 본 이유는 규칙이 「단계 폴더」라는
        «정의 없는 낱말» 로 대상을 가리켜 코드가 물을 데가 없었기 때문이다.
     """
-    kind = "폴더명" if p.is_dir() else "파일명"
+    kind = DL.t("W10.kind_dir" if p.is_dir() else "W10.kind_file")
     rel = str(p.relative_to(root)).replace("\\", "/")
     if not p.name.isascii():
-        return Finding("W10", rel, 0,
-                       f"{kind}이 영문이 아니다 — 파일명은 영문으로 쓴다(체계 §5.7.1)",
-                       "뜻은 문서 안에서 밝히고, 한국어 검색은 링크의 «표시 텍스트» 가 받는다")
+        return finding("W10.non_english_name", rel, 0, DL.t("W10.meaning_in_doc"), kind=kind)
     if not name_shape_ok(root, p):
-        return Finding("W10", rel, 0,
-                       f"{kind}의 꼴이 어긋난다 — 지도에 없는 이름은 «소문자 + 밑줄» 이다"
-                       "(체계 §5.7.3)",
-                       "약어를 대문자로 써야 하면 `<root>/.doccheck.json` 의 "
-                       "`names.abbr` 에 등록한다 (체계 §5.7.6)")
+        return finding("W10.name_form", rel, 0, DL.t("W10.register_abbr"), kind=kind)
     return None
 
 
@@ -2618,10 +2562,10 @@ def check_layer_codes(root: Path) -> list[Finding]:
     #    빈 새 코드는 이 검사에게도 존재하지 않는다(`D3` 와 같은 사각지대였다).
     hole = sorted(source_codes(root) - set(types), key=lambda c: (c[0], int(c[1:])))
     if hole:
-        out.append(Finding("D28", "scripts/check_docs.py", 0,
-                           f"계열 지도에 없는 코드 {len(hole)}종: {' · '.join(hole)}",
-                           "`_code_types()` 에 한 줄씩 더한다 — 빠지면 그 코드가 "
-                           "«조용히» 검사 밖으로 나간다 (체계 §5.6)"))
+        out.append(finding("D28.code_not_in_family_map", 'scripts/check_docs.py', 0,
+                           DL.t("D28.code_not_in_family_map_fix"),
+                           n_hole=len(hole),
+                           v1=' · '.join(hole)))
     for rel, label, layer in LAYER_SKILLS:
         f = root / rel
         if not f.is_file():
@@ -2640,9 +2584,8 @@ def check_layer_codes(root: Path) -> list[Finding]:
             if on:
                 seg.append(line)
         if not seg:
-            out.append(Finding("D28", rel, 0,
-                               f"{label} 에 「자기검사」 절이 없다",
-                               "층별 skill 은 그 층에 걸리는 검사를 그 절에 적는다 (체계 §5.6)"))
+            out.append(finding("D28.no_self_check_section", rel, 0, DL.t("D28.no_self_check_section_fix"),
+                               label=label))
             continue
         found: set = set()
         for line in seg:
@@ -2651,11 +2594,10 @@ def check_layer_codes(root: Path) -> list[Finding]:
         need = sorted(c for c in CODE_ORDER if types.get(c) and types[c] & layer)
         missing = [c for c in need if c not in found]
         if missing:
-            out.append(Finding("D28", rel, 0,
-                               f"{label} 에 없는 «층 전용» 코드 {len(missing)}종: "
-                               f"{' · '.join(missing)}",
-                               "그 계열에 걸리는 검사다 — 자기검사 표에 한 줄씩 더한다 "
-                               "(체계 §5.6)"))
+            out.append(finding("D28.layer_codes_missing", rel, 0, DL.t("D28.layer_codes_missing_fix"),
+                               label=label,
+                               n_missing=len(missing),
+                               v1=' · '.join(missing)))
     return out
 
 
@@ -2702,7 +2644,8 @@ CODE_REGISTRIES = (
 #    실측(2026-08-27): scripts/ 에서 뽑은 59종이 CODE_ORDER 와 «완전히 일치» 했고
 #    tests/ 에만 있는 코드는 0, `Finding(` 호출 104개가 «전부» 리터럴이었다.
 #    🔴 tests/ 는 보지 않는다 — 시험이 나중에 가짜 코드를 픽스처로 쓸 수 있다.
-FINDING_CALL = re.compile(r'Finding\(\s*"([EFWLDR]\d+)"')
+#    🔴 지적은 알림 이름으로도 만든다 — `finding("D6.갈래"` 의 앞마디가 그 코드다(DD-RM-89 · 2026-11-20).
+FINDING_CALL = re.compile(r'(?:Finding|finding)\(\s*"([EFWLDR]\d+)[".]')
 CODE_SPAN = re.compile(r"([EFWLDR])(\d+)\s*~\s*[EFWLDR]?(\d+)")
 
 
@@ -2769,19 +2712,17 @@ def check_design_ids(root: Path, docs_dir: Path) -> list[Finding]:
     out: list[Finding] = []
     for did, places in sorted(where.items()):
         if len(places) > 1:
-            out.append(Finding("D11", places[0], 1,
-                               f"설계 항목 ID {did} 가 {len(places)}곳에 있다 — "
-                               f"{' · '.join(places[1:])}",
-                               "한 설계 문서 안에서 유일하다 (체계 §5.2.5)"))
+            out.append(finding("D11.duplicate_design_id", places[0], 1, DL.t("D11.unique_in_document"),
+                               did=did,
+                               n_places=len(places),
+                               v1=' · '.join(places[1:])))
     for f in iter_docs(docs_dir):
         doc = load(f, root)
         raw = (doc.frontmatter.get("implements") or "").strip().strip("[]")
         for item in (x.strip() for x in raw.split(",")):
             if item.startswith("DD-") and item not in where:
-                out.append(Finding("D11", doc.rel, 1,
-                                   f"implements 가 «없는» 설계 항목 {item} 을 가리킨다",
-                                   "그 설계 문서의 절 제목에 ID 를 붙이거나 값을 고친다 "
-                                   "(체계 §5.2.5)"))
+                out.append(finding("D11.implements_unknown_item", doc.rel, 1, DL.t("D11.add_id_or_fix_value"),
+                                   item=item))
     return out
 
 
@@ -2869,11 +2810,11 @@ def check_design_ranges(root: Path, docs_dir: Path) -> list[Finding]:
                 pre, hi = m.group(1), int(m.group(3))
                 real = top.get(pre)
                 if real is not None and hi != real:
-                    out.append(Finding(
-                        "D19", doc.rel, i,
-                        f"범위 {m.group(0)} 의 끝이 {hi} 인데 {pre} 의 항목은 {real} 까지 있다",
-                        "끝 번호를 고치거나, 정말 일부만 가리키는 것이면 "
-                        "개별 참조로 적는다 (체계 §5.2.5)"))
+                    out.append(finding("D19.range_end_short", doc.rel, i, DL.t("D19.fix_end_or_list"),
+                                       v1=m.group(0),
+                                       hi=hi,
+                                       pre=pre,
+                                       real=real))
     return out
 
 # ── D13 사슬 대조 ([SDD_RM §10]<!--r199281884634--> · SR-42) ──────────────────────────────
@@ -3166,9 +3107,8 @@ def check_source_progress(doc: Doc) -> list[Finding]:
             continue
         name = path.rstrip("/").rsplit("/", 1)[-1]
         if name in PROGRESS_SOURCES:
-            out.append(Finding("D20", doc.rel, i,
-                               f"계획서가 «자기 진행 상태» 를 근거로 걸었다 — {name}",
-                               "어느 대기열 항목에서 왔나는 머리글 「대기열」 행이 갖는다 (체계 §5.5.3)"))
+            out.append(finding("D20.plan_cites_own_progress", doc.rel, i, DL.t("D20.use_queue_row"),
+                               name=name))
     return out
 
 
@@ -3210,10 +3150,9 @@ def check_alias_target(doc: Doc, root: Path) -> list[Finding]:
             names = parts[:-1] + [parts[-1][:-3]]
             if any(a in n or n in a for n in names):
                 continue
-            out.append(Finding("D29", doc.rel, i,
-                               f"별명 «{a}» 이 목적지 «{target}» 의 어느 조각과도 안 맞는다",
-                               "`--sync-refs` 는 경로만 고치고 별명은 그대로 둔다 — "
-                               "둘 중 어느 쪽이 맞는지 사람이 정한다 (체계 §5.6)"))
+            out.append(finding("D29.alias_mismatch", doc.rel, i, DL.t("D29.alias_mismatch_fix"),
+                               a=a,
+                               target=target))
     return out
 
 
@@ -3279,9 +3218,9 @@ def check_chain_existence(doc: Doc) -> list[Finding]:
     for line in head:
         m = DOWN_ROW.match(line)
         if m and len(MD_LINK.findall(m.group(1))) > 1:
-            out.append(Finding("D21", doc.rel, doc.fm_end + 1,
-                               f"머리글 「하위」 행이 문서 {len(MD_LINK.findall(m.group(1)))}개를 가리킨다",
-                               "진입점 하나만 적는다 — 하위가 늘면 이 문서를 고치게 된다 (층 규율)"))
+            out.append(finding("D21.lower_row_many_docs", doc.rel, doc.fm_end + 1,
+                               DL.t("D21.single_entry_point"),
+                               v1=len(MD_LINK.findall(m.group(1)))))
     kind = (doc.frontmatter.get("type") or "").strip()
     down = DOWN_DOCS.get(kind, ())
     hit = (re.compile("|".join(re.escape(d) + r"[\w]*.{0,14}§\d" for d in down))
@@ -3297,9 +3236,7 @@ def check_chain_existence(doc: Doc) -> list[Finding]:
         bare = re.sub(r"<!--.*?-->", "", line)   # 열쇠만 걷는다 — POINTER 용
         vis = _visible(line)                     # 링크까지 접는다 — 거리 판정용
         if POINTER.search(bare):
-            out.append(Finding("D21", doc.rel, i,
-                               "정본 포인터에 절 번호가 붙었다",
-                               "문서 이름까지만 가리킨다 — 하위 구조가 바뀌면 낡는다"))
+            out.append(finding("D21.pointer_has_section_number", doc.rel, i, DL.t("D21.document_name_only")))
             continue
         if not hit:
             continue
@@ -3312,15 +3249,10 @@ def check_chain_existence(doc: Doc) -> list[Finding]:
                 and not (alloc and hit.search(vis)):
             continue
         if alloc:
-            out.append(Finding("D21", doc.rel, i,
-                               "배정표 칸에 하위 절 번호가 있다",
-                               "「어디가 갖나」까지만 적는다 — 하위 구조가 바뀌면 낡는다 "
-                               "(체계 §5.6)"))
+            out.append(finding("D21.assignment_cell_section_number", doc.rel, i, DL.t("D21.owner_only")))
         elif OWNS.search(vis):
-            out.append(Finding("D21", doc.rel, i,
-                               "소재 선언에 하위 절 번호가 붙었다",
-                               "*\"저기가 갖는다\"* 는 문서 이름까지다 — 절을 못 박으면 "
-                               "그 선언이 거짓이 된다 (체계 §5.6)"))
+            out.append(finding("D21.location_claim_section_number", doc.rel, i,
+                               DL.t("D21.claim_to_document_name")))
     return out
 
 
@@ -3742,11 +3674,10 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
             orphan = [x for x in dict.fromkeys(scen) if x not in taken]
             if orphan:
                 ocd = ocd_entry(root, docs_dir)          # 지적은 진입 파일에 찍는다([DD-RM-87]<!--r448901216770-->)
-                out.append(Finding("D25", ocd.rel if ocd else "documents/OCD", 1,
-                                   f"어느 요구도 받지 않는 시나리오 {len(orphan)}건: "
-                                   f"{' · '.join(orphan)}",
-                                   "그 시나리오가 낳은 요구를 `SyRS` 이행표에 적는다 "
-                                   "(SR-52 · 체계 §4.4.2)"))
+                out.append(finding("D25.orphan_scenario", ocd.rel if ocd else 'documents/OCD', 1,
+                                   DL.t("D25.orphan_scenario_fix"),
+                                   n_orphan=len(orphan),
+                                   v1=' · '.join(orphan)))
     reqs = _live_reqs(root, docs_dir)
     if not reqs:
         return out
@@ -3759,10 +3690,10 @@ def check_chain_gap(root: Path, docs_dir: Path) -> list:
     dead = [r for r in dict.fromkeys(reqs) if r not in covered and r not in boundary]
     if dead:
         sy = syrs_entry(root, docs_dir)
-        out.append(Finding("D25", sy.rel if sy else "documents/SyRS", 1,
-                           f"어느 설계의 이행표에도 없는 요구 {len(dead)}건: {' · '.join(dead)}",
-                           "그 요구를 받는 설계 절을 이행표에 적는다 — 없으면 설계부터 "
-                           "(SR-52 · SDD §10.5)"))
+        out.append(finding("D25.requirement_not_in_design", sy.rel if sy else 'documents/SyRS', 1,
+                           DL.t("D25.requirement_not_in_design_fix"),
+                           n_dead=len(dead),
+                           v1=' · '.join(dead)))
     out += _design_gap(root, docs_dir)
     return out
 
@@ -3797,11 +3728,9 @@ def _design_gap(root: Path, docs_dir: Path) -> list:
         return []
     ent = entry_dirs(root, docs_dir).get(docs_dir / "Implementation")
     where = ent.rel if ent else f"{docs_dir.name}/Implementation"
-    return [Finding("D25", where, 1,
-                    f"어느 구현도 받지 않는 설계 항목 {len(dead)}건: {' · '.join(dead)}",
-                    "그 항목을 이행한 Feature 의 `feature_plan` frontmatter "
-                    "`implements` 에 더한다 — 모르면 비워 두고 그 사실을 적는다 "
-                    "(SR-52 · SDD §10.5)")]
+    return [finding("D25.design_item_unimplemented", where, 1, DL.t("D25.design_item_unimplemented_fix"),
+                    n_dead=len(dead),
+                    v1=' · '.join(dead))]
 
 
 # ── D27 상위 항목 ID 가 실재하지 않는다 (체계 §5.6 · v8.145) ──────────
@@ -3880,10 +3809,8 @@ def check_dangling(root: Path, docs_dir: Path) -> list[Finding]:
                 if x not in pool:
                     bad.append(x)
         if bad:
-            out.append(Finding("D27", doc.rel, 1,
-                               f"실재하지 않는 상위 항목 {' · '.join(bad[:MISMATCH_SHOW])}",
-                               "그 ID 를 가진 절·요구가 상위 문서에 없다 — "
-                               "번호를 맞추거나 상위부터 세운다 (체계 §5.6)"))
+            out.append(finding("D27.nonexistent_parent", doc.rel, 1, DL.t("D27.nonexistent_parent_fix"),
+                               v1=' · '.join(bad[:MISMATCH_SHOW])))
     return out
 
 
@@ -3944,19 +3871,18 @@ def check_scenario_form(doc: Doc) -> list[Finding]:
         fences = sum(1 for i, l in enumerate(body)
                      if not skip[i] and re.match(r"^`{3,}", l))
         if rows or fences:
-            out.append(Finding("D26", doc.rel, a + 1,
-                               f"{name} 절에 라벨 없는 표·펜스가 있다 — 표 {rows}행 · 펜스 {fences}",
-                               "상황을 가르면 `**case**:`, 설명이면 `**예시항목**:` 을 앞에 "
-                               "붙인다 (체계 §4.2.1)"))
+            out.append(finding("D26.unlabeled_table_fence", doc.rel, a + 1,
+                               DL.t("D26.unlabeled_table_fence_fix"),
+                               name=name,
+                               rows=rows,
+                               fences=fences))
         miss = [k for k in SCEN_MUST if not any(l.startswith(k) for l in body)]
         if not any(SCEN_CTX.match(l) for l in body):
             miss.insert(0, "**어떤 상황인가**")   # 차례대로 — 배경이 맨 앞이다
         if miss:
-            out.append(Finding("D26", doc.rel, a + 1,
-                               f"{name} 절에 {' · '.join(miss)} 가 없다",
-                               "필수 여섯이다 — 「어떤 상황인가」가 «왜 이 일이 생기나» 를 "
-                               "답하고, 「어긋날 때」가 요구를 낳으며 「Trigger」는 "
-                               "흐름 1번의 «앞» 이다 (체계 §4.2.1)"))
+            out.append(finding("D26.missing_fields", doc.rel, a + 1, DL.t("D26.missing_fields_fix"),
+                               name=name,
+                               v1=' · '.join(miss)))
     return out
 
 
@@ -3994,12 +3920,11 @@ def check_req_form(doc: Doc) -> list[Finding]:
         body = doc.lines[a:b]
         miss = [k for k in SYRS_MUST if not any(l.startswith(k) for l in body)]
         if not any(l.startswith(k) for k in SYRS_EITHER for l in body):
-            miss.append(" 또는 ".join(SYRS_EITHER))
+            miss.append(DL.t("check_docs.or").join(SYRS_EITHER))
         if miss:
-            out.append(Finding("D48", doc.rel, a + 1,
-                               f"{name} 절에 {' · '.join(miss)} 가 없다",
-                               "「요구」는 늘 있어야 하고, 그 다음은 «검증» 이거나 "
-                               "«근거» 다 — `boundary` 는 왜 안 하는지를 적는다 (체계 §4.3)"))
+            out.append(finding("D48.missing_fields", doc.rel, a + 1, DL.t("D48.missing_fields_fix"),
+                               name=name,
+                               v1=' · '.join(miss)))
     return out
 
 
@@ -4042,10 +3967,9 @@ def check_req_table_form(doc: Doc) -> list[Finding]:
         m = REQ_ID.match(head)
         if not m:
             continue
-        out.append(Finding("D50", doc.rel, i + 1,
-                           f"{m.group(0)} 를 «표 행» 으로 적었다",
-                           "요구 한 건은 소제목 절이다 — 표 행의 닻을 «그대로» "
-                           "제목으로 옮긴다 (체계 §4.3)"))
+        out.append(finding("D50.requirement_as_table_row", doc.rel, i + 1,
+                           DL.t("D50.requirement_as_table_row_fix"),
+                           v1=m.group(0)))
     return out
 
 
@@ -4081,16 +4005,14 @@ def check_declaration_mismatch(root: Path, docs_dir: Path) -> list[Finding]:
         reqs = {x for x in fm_list(doc, "implements") if REQ_ID.fullmatch(x)}
         gone = sorted(table - reqs - boundary)
         if gone:
-            out.append(Finding("D33", doc.rel, doc.fm_end + 1,
-                               f"이행표에만 있는 요구 {' · '.join(gone[:MISMATCH_SHOW])}",
-                               "`implements` 에 없으면 사슬이 «조용히» 준다 — "
-                               "그 손실은 시험 문서의 지적으로 나타난다 (체계 §4.4.2)"))
+            out.append(finding("D33.trace_table_only", doc.rel, doc.fm_end + 1,
+                               DL.t("D33.trace_table_only_fix"),
+                               v1=' · '.join(gone[:MISMATCH_SHOW])))
         extra = sorted(reqs - table - boundary)
         if extra:
-            out.append(Finding("D33", doc.rel, doc.fm_end + 1,
-                               f"선언에만 있는 요구 {' · '.join(extra[:MISMATCH_SHOW])}",
-                               "이행표가 그 요구를 «어느 절이 받는지» 안 적었다 — "
-                               "`Traceability.md` §4 에 행을 더한다"))
+            out.append(finding("D33.declaration_only", doc.rel, doc.fm_end + 1,
+                               DL.t("D33.declaration_only_fix"),
+                               v1=' · '.join(extra[:MISMATCH_SHOW])))
     return out
 
 
@@ -4125,12 +4047,11 @@ def check_decl_section_numbers(root: Path, docs: str = "documents") -> list[Find
         for shown, num, key, _ in _keyed_numbers(cells[2]):
             now = heads.get(key)
             if now and len(now) == 1 and now[0] != num:
-                stale.append(f"{shown} → 지금 §{now[0]}")
+                stale.append(DL.t("check_docs.stale_to_now", shown=shown, now=now[0]))
         if stale:
-            out.append(Finding("D56", doc.rel, i + 1,
-                               "이행 선언 «절» 칸의 보이는 번호가 낡았다 — " + " · ".join(stale[:MISMATCH_SHOW]),
-                               "그 `§N` 을 지금 번호로 고친다 — Tag 도구는 이 칸의 별명을 맞추지 않는다 "
-                               "(SDD_RM §10.10)"))
+            out.append(finding("D56.stale_section_number", doc.rel, i + 1,
+                               DL.t("D56.stale_section_number_fix"),
+                               v1=' · '.join(stale[:MISMATCH_SHOW])))
     return out
 
 
@@ -4164,10 +4085,10 @@ def check_decl_blank_products(root: Path, docs: str = "documents") -> list[Findi
         if len(cells) < 4 or not reqs or "미충족" in cells[2]:
             continue
         if cells[3].strip("*` ") in DECL_BLANK:
-            out.append(Finding("D67", doc.rel, i + 1,
-                               f"이행 선언 «이행물» 칸이 비었다 — {' · '.join(reqs[:MISMATCH_SHOW])} · {cells[1]}",
-                               "그 절이 내놓는 것의 이름을 적는다 — 받는 절이 없으면 «절» 칸을 «미충족» 으로 "
-                               "(SDD_RM §10.12)"))
+            out.append(finding("D67.empty_deliverable_cell", doc.rel, i + 1,
+                               DL.t("D67.empty_deliverable_cell_fix"),
+                               v1=' · '.join(reqs[:MISMATCH_SHOW]),
+                               v2=cells[1]))
     return out
 
 
@@ -4204,9 +4125,12 @@ def check_heading_reqs(root: Path, docs_dir: Path) -> list[Finding]:
             miss = (["implements"] if r not in impl else []) + (["이행 선언"] if table and r not in table else [])
             if miss:
                 rel, ln = heads[r]
-                out.append(Finding("D68", doc.rel, doc.fm_end + 1,
-                                   f"제목에만 있는 요구 {r} — {' · '.join(miss)} 에 없다 ({rel}:{ln})",
-                                   "받는 요구면 그 자리에 더하고, 아니면 제목에서 걷는다 (SDD_RM §10.13)"))
+                out.append(finding("D68.requirement_only_in_heading", doc.rel, doc.fm_end + 1,
+                                   DL.t("D68.requirement_only_in_heading_fix"),
+                                   r=r,
+                                   v1=' · '.join(miss),
+                                   rel=rel,
+                                   ln=ln))
     return out
 
 
@@ -4238,10 +4162,10 @@ def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
         #    `D13` 의 «사슬이 없으면 건너뜀» 보다 «앞» 이다 — 이 판정은 사슬과 무관하다.
         missing = sorted(set(first_row) - header, key=lambda r: (first_row[r], r))
         if missing:
-            out.append(Finding("D61", doc.rel, first_row[missing[0]],
-                               "항목 표의 요구가 머리글 `verifies` 에 없다 — "
-                               + " · ".join(f"{r}(줄 {first_row[r]})" for r in missing[:MISMATCH_SHOW]),
-                               "머리글 `verifies` 에 더하거나 행의 «요구» 칸을 고친다 (SDD_RM §10.11)"))
+            out.append(finding("D61.req_not_in_verifies", doc.rel, first_row[missing[0]],
+                               DL.t("D61.req_not_in_verifies_fix"),
+                               reqs=" · ".join(DL.t("D61.req_at", req=r, line=first_row[r])
+                                               for r in missing[:MISMATCH_SHOW])))
         paths = fm_list(doc, "implements")
         computed: set = set()
         for p in paths:
@@ -4258,10 +4182,9 @@ def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
         if in_rows:                              # 안 적는 프로젝트에서는 조용하다
             ghost = sorted({str(p) for p in paths} - in_rows)
             if ghost:
-                out.append(Finding("D13", doc.rel, 1,
-                                   f"«도는 시험이 없는» Feature {' · '.join(ghost[:MISMATCH_SHOW])}",
-                                   "목록에만 있고 항목 표가 안 가리킨다 — 사슬이 «거짓으로» "
-                                   "이어진다 (체계 §4.7.1)"))
+                out.append(finding("D13.feature_without_running_test", doc.rel, 1,
+                                   DL.t("D13.falsely_linked_chain"),
+                                   v1=' · '.join(ghost[:MISMATCH_SHOW])))
         if not computed:
             continue                             # 사슬이 아직 없다 — `SR-52` 의 몫이다
         only_declared = sorted(declared - computed - boundary)
@@ -4269,10 +4192,9 @@ def check_chain_consistency(root: Path, docs_dir: Path) -> list[Finding]:
         #    곧 커버리지이고 `SR-52`(끊김)의 몫이다. 실측(2026-08-17)에서 그 방향이 3건 떴고
         #    셋 다 「시험 미작성」이었다 — 어긋남이 아니다.
         if only_declared:
-            out.append(Finding("D13", doc.rel, 1,
-                               f"선언에만 있는 요구 {' · '.join(only_declared)}",
-                               "시험이 밝힌 요구가 사슬로 되짚어지지 않는다 — 둘 중 하나가 틀렸다 "
-                               "(SDD §10)"))
+            out.append(finding("D13.declared_only_requirement", doc.rel, 1,
+                               DL.t("D13.not_traceable_by_chain"),
+                               v1=' · '.join(only_declared)))
     return out
 
 
@@ -4307,10 +4229,9 @@ def check_version_entries(root: Path, docs_dir: Path) -> list[Finding]:
                     seen.setdefault(ver, f"{doc.rel}:{n}")
         for ver, where in sorted(seen.items()):
             if ver not in logs:
-                out.append(Finding("D14", where.split(":")[0], int(where.split(":")[-1]),
-                                   f"판 `v{ver}` 을 본문이 쓰는데 변경로그가 없다",
-                                   "그 판이 «무엇을 왜» 바꿨는지는 변경로그만이 갖는다 — "
-                                   "`Changelog/change_log_<날짜>_v<판>_<slug>.md` 를 만든다"))
+                out.append(finding("D14.edition_without_changelog", where.split(':')[0], int(where.split(':')[-1]),
+                                   DL.t("D14.create_changelog"),
+                                   ver=ver))
     return out
 
 
@@ -4519,29 +4440,31 @@ def check_secret_policy(root: Path, docs_dir: Path) -> list[Finding]:
     for grade, g in sorted(policy.items()):
         if g.commit is False and g.export:
             at = next((n for n, ln in enumerate(lines, 1) if f"`{grade}`" in ln), 1)
-            out.append(Finding("D57", prel, at, f"등급 `{grade}` 이 «커밋 안 함» 인데 «내보냄» 이다",
-                               "커밋하지 않는 문서는 다른 저장소로 나갈 길이 없다 — 둘 중 하나를 고친다(SR-154)"))
+            out.append(finding("D57.uncommitted_grade_exported", prel, at,
+                               DL.t("D57.uncommitted_grade_exported_fix"),
+                               grade=grade))
     closed = sorted(grade for grade, g in policy.items() if g.commit is False)
     if not closed:
         return out
     inside = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=str(root),
                             capture_output=True, text=True)
     if inside.returncode != 0 or inside.stdout.strip() != "true":
-        print(f"[check_docs] D58 · D59 건너뜀 — git 밖이라 «커밋 안 함» 등급({' · '.join(closed)})의 "
-              "추적 · 무시 규칙을 잴 수 없다")
+        print(DL.t("check_docs.secret_skip", grades=" · ".join(closed)))
         return out
     for grade in closed:
         frel = (docs_dir / "secret" / grade).relative_to(root).as_posix()
         tracked = subprocess.run(["git", "-c", "core.quotepath=false", "ls-files", "-z", "--", frel],
                                  cwd=str(root), capture_output=True, text=True)
         for t in sorted(x for x in tracked.stdout.split("\0") if x):
-            out.append(Finding("D58", t, 1, f"«커밋 안 함» 등급 `{grade}` 의 파일이 추적 대상이다",
-                               "`git rm --cached` 로 추적에서 빼고 무시 규칙을 확인한다(SR-159)"))
+            out.append(finding("D58.uncommitted_grade_tracked", t, 1,
+                               DL.t("D58.uncommitted_grade_tracked_fix"),
+                               grade=grade))
         ignored = subprocess.run(["git", "check-ignore", "-q", "--", frel + "/"],
                                  cwd=str(root), capture_output=True)
         if ignored.returncode == 1:
-            out.append(Finding("D59", frel, 1, f"«커밋 안 함» 등급 `{grade}` 의 폴더가 무시 규칙 밖이다",
-                               f"루트 `.gitignore` 에 `{frel}/` 한 줄을 더한다(SR-158)"))
+            out.append(finding("D59.uncommitted_grade_not_ignored", frel, 1,
+                               DL.t("D59.uncommitted_grade_not_ignored_fix", frel=frel),
+                               grade=grade))
     return out
 
 
@@ -4555,9 +4478,7 @@ def _secret_ref_anchor(rel: str, line: int, num: str, dest: Path) -> list[Findin
         return []
     if f"<!--t{num}-->" in text or re.search(rf"^tag:\s*t{num}\s*$", text, re.M):
         return []
-    return [Finding("D15", rel, line, f"비밀 참조의 닻이 없다: `r{num}`",
-                    "대상 파일은 있는데 그 번호의 닻이 없다 — 닻을 지웠거나 번호를 잘못 적었다. "
-                    "비밀 문서는 사전에 없으므로 대상 파일에서 찾는다(DD-RM-62)")]
+    return [finding("D15.private_anchor_missing", rel, line, DL.t("D15.private_anchor_lookup"), num=num)]
 
 
 def check_tags(root: Path, docs_dir: Path,
@@ -4648,15 +4569,10 @@ def check_tags(root: Path, docs_dir: Path,
             #    표기가 있는 줄에서 `[` 가 짝을 못 찾으면 그것이 자국이다.
             # 🔴 문은 «정상 Tag 또는 참조 열쇠» 다 (Q-316) — 홀로 깨진 링크는 정상 Tag 가 없다.
             if (TAG_OK.search(line) or REF_KEY.search(line)) and _unbalanced(line):
-                out.append(Finding("D15", doc.rel, i,
-                                   "대괄호가 «닫히지 않은» 채 열쇠가 붙었다",
-                                   "여는 `[` 가 짝을 못 찾았다 — 옛 자동 부착이 "
-                                   "목록 안에 열쇠를 넣어 생긴 자국이다(2026-08-20)"))
+                out.append(finding("D15.unclosed_bracket_key", doc.rel, i, DL.t("D15.old_auto_attach_trace")))
             # 🔴 열쇠가 두 번 붙은 표기 — 하나는 죽은 글자다
             for m in TAG_TWICE.finditer(line):
-                out.append(Finding("D15", doc.rel, i,
-                                   "열쇠가 «두 번» 붙었다",
-                                   "한 자리에 주석이 둘이면 뒤엣것만 읽힌다 — 앞엣것을 지운다"))
+                out.append(finding("D15.key_attached_twice", doc.rel, i, DL.t("D15.remove_first_comment")))
             # 🔴 링크의 «표시 글자» 안에 Tag 를 넣지 않는다 ([체계 §5.3.1]<!--r813540782699--> · v8.111)
             #    괄호가 균형을 이루어 렌더는 깨지지 않는다 — 그래서 «자리» 로 잰다.
             #    박제는 면제한다 — 고칠 수 없는 자리라 경고가 영구히 남는다([체계 §6.4]<!--r612884306329-->).
@@ -4680,10 +4596,7 @@ def check_tags(root: Path, docs_dir: Path,
                         plain_refs.append((m.group(1), doc.rel, i))
                 for a, b in link_text_spans(line):
                     if TAG_OK.search(bare[a:b]):
-                        out.append(Finding("D15", doc.rel, i,
-                                           "링크의 «표시 글자» 안에 Tag 가 들었다",
-                                           "경로는 링크 «안», 열쇠는 링크 «밖» 이다 — "
-                                           "`[별명](경로)<!--r번호-->` 로 편다"))
+                        out.append(finding("D15.tag_in_link_text", doc.rel, i, DL.t("D15.key_outside_link")))
                 # 🔴 판정 축은 «목적지» 다 ([체계 §5.3.1]<!--r813540782699--> · v8.122).
                 #    종전의 「표지 낱말 + §번호」는 표기의 «모양» 을 재어,
                 #    문서명을 백틱으로 감싸면 그대로 빠져나갔다(실측 19건).
@@ -4693,10 +4606,7 @@ def check_tags(root: Path, docs_dir: Path,
                 for m in PLAIN_MD_LINK.finditer(bare):
                     tgt = resolved(doc.path.parent / m.group(1).split("#")[0])
                     if tgt in anchored:
-                        out.append(Finding("D15", doc.rel, i,
-                                           "목적지가 `.md` 인데 열쇠가 없다",
-                                           "`[별명](경로)<!--r번호-->` 로 적는다 — "
-                                           "경로는 파생값이고 열쇠가 정본이다(체계 §5.3.1)"))
+                        out.append(finding("D15.md_link_without_key", doc.rel, i, DL.t("D15.write_with_key")))
             # 🔴 «경로가 붙은 참조» 는 별명을 주장하지 않는다 ([체계 §5.3.1]<!--r813540782699--> · v8.122).
             #    파일 닻은 별명을 갖지 않으므로, 그 자리의 표시 글자는 «관계어» 다 —
             #    `경위`·`계획서`·`진척` 처럼 그 링크가 무슨 역할인지 말할 뿐이다.
@@ -4724,16 +4634,13 @@ def check_tags(root: Path, docs_dir: Path,
                     else:
                         refs.append((num, doc.rel, i))
                     continue
-                why = ("하이픈이 들어 있다 — 검색이 «제외 연산자» 로 읽어 0건이 된다"
-                       if "-" in num else f"번호가 {len(num)}자리다 — 12자리 이상이어야 한다")
-                out.append(Finding("D15", doc.rel, i,
-                                   f"Tag 표기가 규격 밖이다: `{kind}{num}`", why))
+                why = (DL.t("D15.hyphen_why") if "-" in num
+                       else DL.t("D15.short_number_why", digits=len(num)))
+                out.append(finding("D15.tag_out_of_spec", doc.rel, i, why, kind=kind, num=num))
             for m in TAG_WRAPPED.finditer(line):
-                out.append(Finding(
-                    "D15", doc.rel, i,
-                    f"별명과 열쇠 사이에 «{m.group(1)}» 가 끼었다 — 기계가 못 본다",
-                    "화면에는 별명형으로 보이나 `--sync-refs` 가 «건너뛴다». "
-                    "강조는 열쇠 «밖» 으로 옮긴다 — `**[별명]<!--r번호-->**` (체계 §5.3.1)"))
+                out.append(finding("D15.text_between_alias_and_key", doc.rel, i,
+                                   DL.t("D15.move_emphasis_outside"),
+                                   v1=m.group(1)))
     # 🔴 보충 축은 «판정보다 먼저» 훑는다 (2026-08-21).
     #    종전에는 닻 중복·별명 판정이 «끝난 뒤» 담겨, 축을 걸친 닻 중복이 통째로
     #    빠져나갔다 — 미해소 판정만 이 뒤에 있어 그것 하나만 축을 넘고 있었다.
@@ -4761,17 +4668,16 @@ def check_tags(root: Path, docs_dir: Path,
     if is_main:
         for alias, nums in sorted(by_alias.items()):
             if len(nums) > 1:
-                out.append(Finding("D15", docs_dir.name, 1,
-                                   f"별명 `{alias}` 이 번호 {len(nums)}개를 가리킨다",
-                                   "겹침은 «위반이 아니다» — 같은 것을 뜻하는지 "
-                                   "사람이 본다(체계 §5.3.1 · v8.109): "
-                                   + " · ".join(sorted(nums))))
+                out.append(finding("D15.alias_multiple_numbers", docs_dir.name, 1,
+                                   DL.t("D15.overlap_not_violation", v1=' · '.join(sorted(nums))),
+                                   alias=alias,
+                                   n_nums=len(nums)))
         for num, places in sorted(anchors.items()):
             if len(places) > 1:
-                out.append(Finding("D15", places[0].split(":")[0],
-                                   int(places[0].split(":")[-1]),
-                                   f"닻 `t{num}` 이 {len(places)}곳에 있다",
-                                   "번호는 원문 하나를 가리킨다 — " + " · ".join(places[1:])))
+                out.append(finding("D15.duplicate_anchor", places[0].split(':')[0], int(places[0].split(':')[-1]),
+                                   DL.t("D15.number_points_one_source", v1=' · '.join(places[1:])),
+                                   num=num,
+                                   n_places=len(places)))
     # 🔴 닻을 «하나도» 못 거뒀으면 해소를 판정하지 않는다 (SR-65 · DD-RM-13).
     #    닻이 0 이라는 것은 «다 없다» 가 아니라 «여기서는 안 보인다» 는 뜻일 때가 많다 —
     #    검사 축이 저장소 밖이면(session_handoff/) 닻이 사는 자리가 함께 오지 않는다.
@@ -4791,26 +4697,17 @@ def check_tags(root: Path, docs_dir: Path,
         for num, rel, i in refs:
             if num in anchors or num in sibling or num in outside:
                 continue
-            out.append(Finding("D37", rel, i,
-                               f"참조 `r{num}` 을 어느 층에서도 못 풀었다",
-                               "이 루트에도 형제 루트에도 규격 사전에도 캐시에도 없다 — "
-                               "밖의 것이면 `gen_tags.py --root . --external` 로 캐시를 만든다"))
+            out.append(finding("D37.unresolved_ref", rel, i, DL.t("D37.unresolved_ref_fix"), num=num))
     elif refs:
-        out.append(Finding("D15", docs_dir.name, 1,
-                           f"닻을 «거둘 자리» 가 없어 해소를 판정하지 않았다 — 참조 {len(refs)}건",
-                           "이 루트에는 닻이 사는 폴더가 없다 — 저장소 밖 축이면 정상이다"
-                           "(SR-65). 재려면 닻이 사는 자리와 «같은 루트» 에서 돌린다"))
+        out.append(finding("D15.no_anchor_root", docs_dir.name, 1, DL.t("D15.run_from_anchor_root"),
+                           n_refs=len(refs)))
     # 🔴 판정 11 — «밖» 참조가 별명 없이 적혔다 ([SDD_RM §13.2]<!--r847302615594--> · v8.212).
     #    안의 것은 대상이 아니다 — 그 자리는 `검사 D22` 가 갖는다.
     #    밖 판정은 «이 루트의 닻에 없다» 하나로 선다(경로는 규격상 안 붙는다).
     for num, rel, i in plain_refs:
         if num in anchors:
             continue
-        out.append(Finding("D15", rel, i,
-                           f"밖 참조 `r{num}` 에 별명이 없다 — 기계가 못 본다",
-                           "`--sync-refs` 는 `[별명]<!--r번호-->` 만 본다 — "
-                           "평문형은 별명이 영영 안 따라온다. `[별명]<!--r번호-->` 로 편다"
-                           "(체계 §5.3.1). 「대상」 기록 행은 대상이 아니다"))
+        out.append(finding("D15.external_ref_without_alias", rel, i, DL.t("D15.use_alias_form"), num=num))
     out += check_deploy_tags(root, deploy_root)
     return out
 
@@ -4848,10 +4745,9 @@ def check_deploy_tags(root: Path, deploy_root: Path | None) -> list[Finding]:
             for m in TAG_OK.finditer(line):
                 if m.group(1) != "t":
                     continue                       # 참조(r)는 사본에서도 유효하다
-                out.append(Finding("D15", doc.rel, i,
-                                   f"배포된 자리에 닻 `t{m.group(2)}` 이 있다",
-                                   "사본은 읽는 자리다 — 원문은 배포 전 자산에 하나만 "
-                                   "둔다(SR-61). 배포기를 다시 돌리면 낮춰진다"))
+                out.append(finding("D15.anchor_in_deployed_copy", doc.rel, i,
+                                   DL.t("D15.original_in_source_asset"),
+                                   v1=m.group(2)))
     return out
 
 
@@ -4873,10 +4769,11 @@ def check_code_registry(root: Path) -> list[Finding]:
     for name, have in _inline_registries():
         gap = [c for c in order if c not in have]
         if gap:
-            out.append(Finding("D3", "scripts/check_docs.py", 0,
-                               f"{name} 에 없는 검사 코드 {len(gap)}종: {' · '.join(gap)}",
-                               "검사를 신설하면 «등재처 전부» 에 넣는다 — 자리는 "
-                               "`CODE_REGISTRIES` 와 `_inline_registries()` 가 갖는다"))
+            out.append(finding("D3.missing_codes_in_registry", 'scripts/check_docs.py', 0,
+                               DL.t("D3.add_to_all_registries"),
+                               name=name,
+                               n_gap=len(gap),
+                               v1=' · '.join(gap)))
 
     for rel, label, mode in CODE_REGISTRIES:
         f = root / rel
@@ -4887,9 +4784,8 @@ def check_code_registry(root: Path) -> list[Finding]:
             #   부모 폴더의 존재로 가른다. 실사고: 04_공통형식.md → 04_format.md 개명 때
             #   코드 23종 등재 검사가 아무 말 없이 멈춰 있었다.
             if f.parent.is_dir():
-                out.append(Finding("D3", rel, 0,
-                                   f"{label} 파일이 그 자리에 없다 — 옮겼거나 이름이 바뀌었나?",
-                                   "CODE_REGISTRIES 의 경로를 새 위치로 고친다"))
+                out.append(finding("D3.registry_file_missing", rel, 0, DL.t("D3.fix_registry_path"),
+                                   label=label))
             continue
         try:
             lines = f.read_text(encoding="utf-8").splitlines()
@@ -4905,10 +4801,10 @@ def check_code_registry(root: Path) -> list[Finding]:
                 found |= _codes_in_line(line, codes)
         missing = [c for c in order if c not in found]
         if missing:
-            out.append(Finding("D3", rel, 0,
-                               f"{label} 에 없는 검사 코드 {len(missing)}종: {' · '.join(missing)}",
-                               "검사를 신설하면 «등재처 전부» 에 넣는다 — 자리는 "
-                               "`CODE_REGISTRIES` 와 `_inline_registries()` 가 갖는다"))
+            out.append(finding("D3.missing_codes_in_label", rel, 0, DL.t("D3.add_to_all_registries"),
+                               label=label,
+                               n_missing=len(missing),
+                               v1=' · '.join(missing)))
     return out
 
 
@@ -4977,12 +4873,8 @@ def check_multi_anchor(root: Path, docs_dir: Path) -> list[Finding]:
             hits = MULTI_ANCHOR.findall(line)
             if len(hits) < 2:
                 continue
-            out.append(Finding(
-                "D36", d.rel, i,
-                f"한 줄에 닻이 {len(hits)}개 있다 — 접히지 않은 «통과 상태» 다",
-                "`gen_tags.py --fuse-anchors` 로 접는다 — 참조도 함께 옮겨진다 · "
-                "표시 글자가 다르면 안 접힌다 — 다른 것이면 줄을 나누고, 같은 것이면 표시를 맞춘다 "
-                "(체계 §5.3.1 「다중 닻」)"))
+            out.append(finding("D36.unfused_anchors", d.rel, i, DL.t("D36.unfused_anchors_fix"),
+                               n_hits=len(hits)))
     return out
 
 
@@ -5028,11 +4920,11 @@ def check_section_numbers(root: Path, docs_dir: Path) -> list[Finding]:
         for num, rel, i in items:
             if num in seen:
                 first = seen[num]
-                out.append(Finding(
-                    "D32", rel, i,
-                    f"절 번호 §{num} 이 이 폴더에서 이미 쓰였다 — {first[0]}:{first[1]}",
-                    "폴더 하나가 절 번호 공간 하나다 (체계 §4.15) — "
-                    "뒤엣것에 빈 번호를 준다. 절 닻을 «먼저» 심으면 참조가 따라온다"))
+                out.append(finding("D32.duplicate_section_number", rel, i,
+                                   DL.t("D32.duplicate_section_number_fix"),
+                                   num=num,
+                                   v1=first[0],
+                                   v2=first[1]))
             else:
                 seen[num] = (rel, i)
     return out
@@ -5058,9 +4950,8 @@ def check_step_registry(root: Path) -> list[Finding]:
         f = root / rel
         if not f.is_file():
             if f.parent.is_dir():
-                out.append(Finding("D4", rel, 0,
-                                   f"{label} 파일이 그 자리에 없다 — 옮겼거나 이름이 바뀌었나?",
-                                   "STEP_REGISTRIES 의 경로를 새 위치로 고친다"))
+                out.append(finding("D4.registry_file_missing", rel, 0, DL.t("D4.fix_step_registry_path"),
+                                   label=label))
             continue
         try:
             lines = f.read_text(encoding="utf-8").splitlines()
@@ -5070,9 +4961,9 @@ def check_step_registry(root: Path) -> list[Finding]:
         if body is None:
             # 🔴 침묵하면 «등재됐다» 와 «검사가 꺼졌다» 가 같은 초록으로 보인다.
             #    D3 가 04_공통형식.md 개명 때 겪은 자리다.
-            out.append(Finding("D4", rel, 0,
-                               f"{label} 의 절 표지 「{marker}」 를 못 찾았다 — 제목이 바뀌었나?",
-                               "STEP_REGISTRIES 의 표지를 고친다 — 못 찾은 것을 통과로 두지 않는다"))
+            out.append(finding("D4.section_marker_not_found", rel, 0, DL.t("D4.fix_step_marker"),
+                               label=label,
+                               marker=marker))
             continue
         text = chr(10).join(body)
         # 🔴 «확장자를 뗀 이름» 으로 찾는다 (2026-08-13 실측으로 완화).
@@ -5081,9 +4972,10 @@ def check_step_registry(root: Path) -> list[Finding]:
         #    낡음은 이 완화로도 잡힌다 — 낡은 절에는 그 이름이 «아예» 없다.
         missing = [s for s in steps if Path(s).stem not in text]
         if missing:
-            out.append(Finding("D4", rel, 0,
-                               f"{label} 에 없는 check_all 단계 {len(missing)}종: {' · '.join(missing)}",
-                               "단계를 늘리면 «두 skill 절 모두» 에 등재한다"))
+            out.append(finding("D4.missing_steps", rel, 0, DL.t("D4.register_in_both_skills"),
+                               label=label,
+                               n_missing=len(missing),
+                               v1=' · '.join(missing)))
     return out
 
 
@@ -5124,22 +5016,18 @@ def check_hook_commands(root: Path) -> list[Finding]:
     f = root / HOOK_DECL
     if not f.is_file():
         if f.parent.is_dir():          # 축은 있는데 파일만 없다 (`SR-97` (2)·(3))
-            return [Finding("D41", HOOK_DECL, 0,
-                            "hook 선언이 그 자리에 없다 — 옮겼거나 이름이 바뀌었나?",
-                            "`HOOK_DECL` 의 경로를 새 자리로 고친다")]
+            return [finding("D41.decl_missing", HOOK_DECL, 0, DL.t("D41.decl_missing_fix"))]
         return []                      # 그 축이 없는 저장소다 (`SR-97` (1))
     try:
         data = json.loads(f.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        return [Finding("D41", HOOK_DECL, 0, f"hook 선언을 읽을 수 없다 — {exc}",
-                        "JSON 이 깨지면 hook 이 통째로 안 돈다 — 침묵으로 두지 않는다")]
+        return [finding("D41.decl_unreadable", HOOK_DECL, 0, DL.t("D41.decl_unreadable_fix"), exc=exc)]
     out: list[Finding] = []
     for cmd in _hook_commands(data.get("hooks")):
         for rel in PLUGIN_PATH.findall(cmd):
             if not (root / rel).exists():
-                out.append(Finding("D41", HOOK_DECL, 0,
-                                   f"hook 이 «없는» 것을 부른다 — {rel}",
-                                   "그 script 를 옮겼거나 이름을 바꿨다면 이 선언도 고친다"))
+                out.append(finding("D41.missing_target", HOOK_DECL, 0, DL.t("D41.missing_target_fix"),
+                                   rel=rel))
     return out
 
 
@@ -5178,21 +5066,17 @@ def check_deploy_declarations(root: Path) -> list[Finding]:
     try:
         import yaml                    # 이 축이 없는 저장소도 있어 여기서 부른다
     except ImportError:
-        return [Finding("D42", MANIFEST_DECL, 0,
-                        "배포 선언을 읽을 수 없다 — `pyyaml` 이 없다",
-                        "판정을 «침묵» 으로 떨어뜨리지 않는다 — 못 읽었다는 사실을 낸다")]
+        return [finding("D42.no_pyyaml", MANIFEST_DECL, 0, DL.t("D42.no_pyyaml_fix"))]
     try:
         data = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError) as exc:
-        return [Finding("D42", MANIFEST_DECL, 0,
-                        f"배포 선언을 읽을 수 없다 — {exc}", "")]
+        return [finding("D42.decl_unreadable", MANIFEST_DECL, 0, '', exc=exc)]
     out: list[Finding] = []
     for key, rel in _manifest_paths(data.get("rules")):
         if not (root / rel).exists():
-            out.append(Finding("D42", MANIFEST_DECL, 0,
-                               f"배포 선언의 `{key}` 가 «없는» 것을 가리킨다 — {rel}",
-                               "옮겼거나 이름이 바뀌었다면 이 선언도 고친다 — "
-                               "배포기는 스킵 한 줄만 찍고 지나간다"))
+            out.append(finding("D42.missing_target", MANIFEST_DECL, 0, DL.t("D42.missing_target_fix"),
+                               key=key,
+                               rel=rel))
     return out
 
 
@@ -5238,10 +5122,9 @@ def check_head_slots(root: Path, docs: str = "documents") -> list[Finding]:
             for m in HEAD_SLOT.finditer(line):
                 slot, target = m.group(1), m.group(2)
                 if not _slot_target(root, target):
-                    out.append(Finding("D43", rel, i,
-                                       f"머리말의 「{slot}」 이 «없는 문서» 를 가리킨다 — {target}",
-                                       "옮겼거나 이름이 바뀌었다면 이 줄도 고친다 — "
-                                       "링크 검사는 소스에 닿지 않는다"))
+                    out.append(finding("D43.missing_doc", rel, i, DL.t("D43.missing_doc_fix"),
+                                       slot=slot,
+                                       target=target))
     return out
 
 
@@ -5422,7 +5305,7 @@ class Thresholds:
             try:
                 data = json.loads(cfg.read_text(encoding="utf-8"))
             except Exception as e:                      # 설정이 깨졌으면 조용히 넘기지 않는다
-                print(f"[check_docs] {CONFIG_NAME} 를 읽지 못했다 — 기본값을 쓴다: {e}",
+                print(DL.t("check_docs.config_unreadable", name=CONFIG_NAME, error=e),
                       file=sys.stderr)
         from_file = set(data)
         given = {k: v for k, v in cli.items() if v is not None}
@@ -5436,8 +5319,8 @@ class Thresholds:
         return cls(**known, origin=origin)
 
     def describe(self) -> str:
-        return (f"볼드 {self.bold_per10:g}/10줄 · 폭초과 {self.overflow_pct:g}% · "
-                f"표 {self.table_cols}열 · {self.min_lines}줄 이상만")
+        return DL.t("check_docs.thresholds", bold=f"{self.bold_per10:g}",
+                    overflow=f"{self.overflow_pct:g}", cols=self.table_cols, lines=self.min_lines)
 
 def _pad(s: str, width: int) -> str:
     """«읽는 화면» 기준으로 채운다 — 한글은 두 칸이라 `ljust` 가 어긋난다."""
@@ -5450,7 +5333,7 @@ def _marks_brief(v: object) -> str:
     🔴 개수를 «함께» 낸다 — 무엇을 넓혔나와 몇 낱말인가가 둘 다 필요하다.
     """
     if not isinstance(v, dict) or not v:
-        return "(없다)"
+        return DL.t("check_docs.config_none")
     return " · ".join(f"{k}({len(x) if isinstance(x, list) else 0})"
                       for k, x in v.items())
 
@@ -5518,46 +5401,54 @@ def print_config(root: Path, cli: dict) -> int:
     cfg = root / CONFIG_NAME
     found = cfg.is_file()
 
-    print(f"[설정] {root}")
+    none = DL.t("check_docs.config_none")
+    print(DL.t("check_docs.config_head", root=root))
     print()
-    print(f"  파일  {CONFIG_NAME}")
-    print(f"        자리  {cfg}")
-    print("        상태  " + ("있음" if found
-                              else "없음 — 전부 코드 기본값으로 돈다 (오류가 아니다)"))
+    print(DL.t("check_docs.config_file", name=CONFIG_NAME))
+    print(DL.t("check_docs.config_where", path=cfg))
+    print(DL.t("check_docs.config_found" if found else "check_docs.config_missing"))
     print()
     data = _config_data(root)
     # 🔴 여기 두는 것은 «값 내는 법» 뿐이다 — «무엇을 내나» 는 `config_keys()` 가 정한다.
     #    임계값은 `Thresholds` 에서 그대로 꺼내므로 이 표에 적지 않는다.
     shown = {
         "anchor_home": home,
-        "anchor_extra": " · ".join(extra) if extra else "(없다)",
+        "anchor_extra": " · ".join(extra) if extra else none,
         # 🔴 «저장소 사실» 축 — 임계값과 성격이 다르다 (2026-09-02 · SR-75·SR-77).
         #    안 두면 기본값이 «틀린다». 그래서 조정 가능한 것으로 함께 보여야 한다.
         "src_dirs": " · ".join(src_dirs(root)),
         "test_dirs": " · ".join(testing_dirs(root)),
         "ref_marks": _marks_brief(data.get("ref_marks")),
-        "section_marks": " · ".join(str(x) for x in _seclist(root)) or "(없다)",
+        "section_marks": " · ".join(str(x) for x in _seclist(root)) or none,
         # 🔴 «2단» 열쇠 — 나머지와 읽는 법이 다르다 (2026-09-10 · SR-72).
-        ABBR_KEY: " · ".join(sorted(abbr_names(root))) or "(없다)",
+        ABBR_KEY: " · ".join(sorted(abbr_names(root))) or none,
         # 🔴 «저장소 상태» 축 — 기본값이 아예 없다 (2026-09-07 · SR-91 · Phase 204).
-        EDITION_KEY: str(data.get(EDITION_KEY, "")).strip() or "(없다)",
+        EDITION_KEY: str(data.get(EDITION_KEY, "")).strip() or none,
         # 🔴 회귀 시험의 실행 환경 — 없으면 `check_all` 을 띄운 python 이다([DD-RM-78]<!--r116480448600--> · 2026-11-14).
         "test_python": (" ".join(str(x) for x in data["test_python"])
                         if isinstance(data.get("test_python"), list) and data.get("test_python")
-                        else "(없다 — check_all 을 띄운 python)"),
+                        else DL.t("check_docs.config_test_python_none")),
     }
     rows = [(k, shown[k] if k in shown else _fmt_value(getattr(th, k)))
             for k in config_keys()]
     # 🔴 «값» 칸을 실물에 맞춘다 (2026-09-02) — 저장소 사실 축은 목록이라 16칸을 넘고,
     #    고정폭이면 출처 열이 행마다 다른 자리로 밀려 «갈리는지» 를 눈으로 못 읽는다.
     wide = max([16] + [display_width(v) + 2 for _k, v in rows])
-    print("  " + _pad("키", 20) + _pad("값", wide) + "출처")
+    print("  " + _pad(DL.t("check_docs.config_col_key"), 20)
+          + _pad(DL.t("check_docs.config_col_value"), wide) + DL.t("check_docs.config_col_origin"))
     for key, val in rows:
-        print("  " + _pad(key, 20) + _pad(val, wide) + origin.get(key, ORIGIN_DEFAULT))
+        print("  " + _pad(key, 20) + _pad(val, wide) + _origin_shown(origin.get(key, ORIGIN_DEFAULT)))
     print()
-    print("  값을 파일로 «심지» 않는다 — 심으면 그 저장소가 «심은 날» 값에 고정된다.")
-    print(f"  답변 검사(H5)는 «작업공간 루트» 의 {CONFIG_NAME} 을 본다 — 자리가 둘이다.")
+    print(DL.t("check_docs.config_no_plant"))
+    print(DL.t("check_docs.config_answer_root", name=CONFIG_NAME))
     return 0
+
+
+def _origin_shown(origin: str) -> str:
+    """출처 값을 화면 문장으로 — 값 자체는 시험 · 다른 자리가 견주는 상수라 그대로 둔다."""
+    name = {ORIGIN_CLI: "check_docs.origin_cli", ORIGIN_DEFAULT: "check_docs.origin_default",
+            ORIGIN_ABSENT: "check_docs.origin_absent"}.get(origin)
+    return DL.t(name) if name else origin
 
 
 # 지칭어 계열 — 🔴 «자기 설명이 되는 것»(ADR-·SR-·IT-·Phase)은 넣지 않는다.
@@ -5857,17 +5748,19 @@ def check_readability(doc: Doc, th: Thresholds) -> list[Finding]:
     out: list[Finding] = []
     long_enough = m["lines"] >= th.min_lines
     if long_enough and m["bold_per10"] > th.bold_per10:
-        out.append(Finding("W5", doc.rel, 1,
-                           f"볼드 밀도 {m['bold_per10']:.1f}/10줄 — 상한 {th.bold_per10:g}",
-                           "전부 강조하면 강조가 사라진다"))
+        out.append(finding("W5.bold_density", doc.rel, 1, DL.t("W5.why"),
+                           v1=f"{m['bold_per10']:.1f}",
+                           v2=f'{th.bold_per10:g}'))
     if long_enough and m["overflow_pct"] > th.overflow_pct:
-        out.append(Finding("W6", doc.rel, 1,
-                           f"폭 {TERM_WIDTH}칸 초과 {m['overflow_pct']:.1f}% — 상한 {th.overflow_pct:g}%",
-                           "접힌 줄은 들여쓰기를 잃어 계층이 끊긴다"))
+        out.append(finding("W6.width_overflow", doc.rel, 1, DL.t("W6.why"),
+                           TERM_WIDTH=TERM_WIDTH,
+                           v1=f"{m['overflow_pct']:.1f}",
+                           v2=f'{th.overflow_pct:g}'))
     if m["max_cols"] > th.table_cols:
-        out.append(Finding("W7", doc.rel, 1,
-                           f"표 열 {m['max_cols']}개 — 상한 {th.table_cols}",
-                           f"{TERM_WIDTH}칸에서 열당 {TERM_WIDTH // m['max_cols']}칸뿐이다"))
+        out.append(finding("W7.too_many_columns", doc.rel, 1,
+                           DL.t("W7.why", TERM_WIDTH=TERM_WIDTH, v1=TERM_WIDTH // m['max_cols']),
+                           v1=m['max_cols'],
+                           table_cols=th.table_cols))
     return out
 
 
@@ -5955,9 +5848,7 @@ def check_upstream(doc: Doc, root: Path | None = None) -> list[Finding]:
         return []
     if UPSTREAM_NONE.search(head):
         return []                                  # 「없다」를 밝힌 것도 규격을 지킨 것이다
-    return [Finding("L2", doc.rel, 1,
-                    "상위 링크 표기 없음 — 셋 중 하나를 머리글 표에 적는다",
-                    "`상위`(이행) · `변경 대상`(설계 변경) · 없는 이유 한 줄 (체계 §5.9)")]
+    return [finding("L2.missing_upstream_link", doc.rel, 1, DL.t("L2.three_forms"))]
 
 
 FORM_ROW = re.compile(r"^\|\s*\**형태\**\s*\|(.*)\|")      # `SDD_Top` 머리글의 「형태」 행
@@ -6020,10 +5911,10 @@ def check_chain(doc: Doc, root: Path = None,
         prefixes, what = CHAIN_SERIES[kind]
         bad = [x for x in items if not x.startswith(prefixes)]
         if bad:
-            out.append(Finding("D10", doc.rel, 1,
-                               f"implements {' · '.join(repr(x) for x in bad)} 가 계열 밖 — "
-                               f"`{kind}` 는 {what} 을 가리킨다",
-                               "한 칸씩 잇는다 — 건너 가리키면 방사형이 된다 (체계 §5.2.5)"))
+            out.append(finding("D10.implements_off_lineage", doc.rel, 1, DL.t("D10.link_one_step"),
+                               v1=' · '.join((repr(x) for x in bad)),
+                               kind=kind,
+                               what=what))
     # 🔴 상위를 «선언» 했으면 어느 항목이 받는지 표로 밝힌다 ([체계 §4.4.2]<!--r399211200371--> · v8.144).
     #    형태는 층마다 다르고 공통은 «첫 칸이 상위» 라는 것뿐이다 —
     #    `SDD` 는 `SR- | §N`, `SyRS` 는 `OC- | SR-` 다. 그래서 «첫 칸» 만 본다.
@@ -6037,34 +5928,25 @@ def check_chain(doc: Doc, root: Path = None,
             #    ([SDD_RM §10.8]<!--r914058460555-->). 이름은 고치지 않는다 — 옛 이름이 어느 파일인지는 개명 이력이 안다.
             unknown = _unknown_design_names(root, docs) if root and kind == "sdd" else []
             if unknown:
-                out.append(Finding("D10", doc.rel, 1,
-                                   "`implements` 는 있는데 «이행 선언» 이 없다 — 표에 이 저장소에 없는 "
-                                   "설계 이름이 있다: " + " · ".join(f"«{n}»" for n in unknown[:MISMATCH_SHOW]),
-                                   "«어느 설계» 칸은 파일 이름(확장자 뺀 것)으로 적는다 (SDD_RM §10.8)"))
+                out.append(finding("D10.no_declaration_unknown_design", doc.rel, 1, DL.t("D10.use_file_name"),
+                                   v1=' · '.join((f'«{n}»' for n in unknown[:MISMATCH_SHOW]))))
             else:
-                out.append(Finding("D10", doc.rel, 1,
-                                   "`implements` 는 있는데 «이행 선언» 이 없다 — "
-                                   "`Traceability.md` §4 에 그 행이 0이다",
-                                   "어느 항목이 그 상위를 받는지 §4 에 적는다 (체계 §4.4.2)"))
+                out.append(finding("D10.no_declaration_zero_rows", doc.rel, 1, DL.t("D10.write_in_section4")))
         elif mine != rows:
             # 🔴 어느 쪽이 옳은지 판정하지 «않는다» — 다른 것만 알린다 (SR-28 · [체계 §4.4.2]<!--r399211200371-->).
             gap = []
             if mine - rows:
-                gap.append("목록에만 " + " · ".join(sorted(mine - rows)[:MISMATCH_SHOW]))
+                gap.append(DL.t("D10.only_in_list", ids=" · ".join(sorted(mine - rows)[:MISMATCH_SHOW])))
             if rows - mine:
-                gap.append("이행 선언에만 " + " · ".join(sorted(rows - mine)[:MISMATCH_SHOW]))
-            out.append(Finding("D10", doc.rel, 1,
-                               "`implements` 와 이행 선언이 다르다 — " + " / ".join(gap),
-                               "둘은 같은 사실을 두 형태로 적은 것이다 — 한쪽을 맞춘다 "
-                               "(체계 §4.4.2 · v8.145)"))
+                gap.append(DL.t("D10.only_in_declaration", ids=" · ".join(sorted(rows - mine)[:MISMATCH_SHOW])))
+            out.append(finding("D10.implements_declaration_mismatch", doc.rel, 1, DL.t("D10.align_both"),
+                               v1=' / '.join(gap)))
     # 🔴 「형태」 판정은 «진입점 선언» 이 연다 (v8.184) — 종전에는 `type: sdd_top` 이었다.
     if kind == "sdd" and _is_entry(doc) and not items:
         form = next((m for m in (FORM_ROW.match(l) for l in _head_window(doc)) if m), None)
         if form and "사슬형" in form.group(1):
-            out.append(Finding("D10", doc.rel, 1,
-                               "사슬형 `SDD_Top` 인데 implements 가 없다",
-                               "쪼개어 «받은» 설계라면 어느 요구를 받았는지 적는다 "
-                               "(지도형이면 형태 행을 고친다 · 체계 §4.4.1)"))
+            out.append(finding("D10.chain_top_without_implements", doc.rel, 1,
+                               DL.t("D10.state_received_requirement")))
     return out
 
 
@@ -6159,22 +6041,17 @@ def check_head_table_mark(doc: Doc) -> list[Finding]:
         #    🔴 «생성물» 은 뺀다 — 다시 만들면 사라져 붙일 수 없다([체계 §5.1.1]<!--r561244327749-->).
         if span is None or (doc.frontmatter.get("type") or "").strip() in GENERATED_INDEX_TYPES:
             return []
-        return [Finding("D44", doc.rel, span[0] + 1,
-                        "머리글 표에 선언이 없다 — `<!--tag:head_table-->`",
-                        "표 «바로 위» 한 줄에 둔다 — 사람·AI 가 붙인다 (체계 §5.1.1)")]
+        return [finding("D44.no_declaration", doc.rel, span[0] + 1, DL.t("D44.no_declaration_fix"))]
     if len(marks) > 1:
-        out.append(Finding("D44", doc.rel, marks[1] + 1,
-                           f"머리글 표 선언이 {len(marks)}곳에 있다",
-                           "한 문서에 머리글 표는 하나다 — 나머지를 지운다 (체계 §5.1.1)"))
+        out.append(finding("D44.multiple_declarations", doc.rel, marks[1] + 1,
+                           DL.t("D44.multiple_declarations_fix"),
+                           n_marks=len(marks)))
     if span is None:
-        out.append(Finding("D44", doc.rel, marks[0] + 1,
-                           "선언은 있는데 추론이 머리글 표를 «못 찾는다»",
-                           "둘 중 하나가 틀렸다 — 읽고 판단한다 (Q-229 · 대조형)"))
+        out.append(finding("D44.inference_not_found", doc.rel, marks[0] + 1, DL.t("D44.mismatch_fix")))
         return out
     if marks[0] != span[0] - 1:
-        out.append(Finding("D44", doc.rel, marks[0] + 1,
-                           f"선언과 추론이 «다른 표» 를 가리킨다 — 추론은 {span[0] + 1}행",
-                           "둘 중 하나가 틀렸다 — 읽고 판단한다 (Q-229 · 대조형)"))
+        out.append(finding("D44.inference_differs", doc.rel, marks[0] + 1, DL.t("D44.mismatch_fix"),
+                           v1=span[0] + 1))
     return out
 
 
@@ -6196,10 +6073,9 @@ def check_forbidden_rows(doc: Doc) -> list[Finding]:
             continue
         for bad in FORBIDDEN_ROWS:
             if bad in label:
-                out.append(Finding("D24", doc.rel, doc.fm_end + 2 + off,
-                                   f"머리글 표에 「{label}」 행이 있다",
-                                   "`type` 에서 유도되는 값이다 (체계 §5.1.1 · §5.2.2) — "
-                                   "두 곳에 두면 갈린다"))
+                out.append(finding("D24.derived_row", doc.rel, doc.fm_end + 2 + off,
+                                   DL.t("D24.derived_row_fix"),
+                                   label=label))
                 break
     return out
 
@@ -6239,22 +6115,16 @@ def check_exclusion_row(doc: Doc, root: Path) -> list[Finding]:
         body = cells[1] if len(cells) >= 2 else ""
         at = doc.fm_end + 2 + off
         if not any(k in body for k in EXCLUSION_KIND):
-            out.append(Finding("D34", doc.rel, at,
-                               "「제외」 행에 성격이 없다",
-                               "`정의상`·`범위상`·`조건부` 중 하나를 밝힌다 (체계 §5.1.1)"))
+            out.append(finding("D34.no_kind", doc.rel, at, DL.t("D34.no_kind_fix")))
         elif "조건부" in body and not any(t in body for t in EXCLUSION_TRIGGER):
-            out.append(Finding("D34", doc.rel, at,
-                               "「제외」가 조건부인데 트리거가 없다",
-                               "무엇이 차면 뒤집히는지 함께 적는다 — "
-                               "없으면 영영 안 뒤집힌다 (체계 §5.1.1)"))
+            out.append(finding("D34.conditional_no_trigger", doc.rel, at,
+                               DL.t("D34.conditional_no_trigger_fix")))
         # 🔴 실재 대조 — 「제외」했다는 것이 있으면 그 선언은 거짓이다.
         for name in EXCLUDED_PATH.findall(body):
             for cand in (root / "documents" / name, root / name):
                 if cand.exists():
-                    out.append(Finding("D34", doc.rel, at,
-                                       f"「제외」한 `{name}` 이 실재한다",
-                                       "선언이 거짓이다 — 채택했으면 「제외」에서 빼고 "
-                                       "채택 이력으로 옮긴다 (체계 §5.1.1)"))
+                    out.append(finding("D34.excluded_exists", doc.rel, at, DL.t("D34.excluded_exists_fix"),
+                                       name=name))
                     break
         break                                  # 「제외」 행은 하나다
     return out
@@ -6297,15 +6167,14 @@ def check_header_rows(doc: Doc, root: Path | None = None) -> list[Finding]:
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) >= 2 and not cells[1]:
-            out.append(Finding("D12", doc.rel, doc.fm_end + 1,
-                               f"머리글 표의 「{label}」 칸이 비었다",
-                               "해당 없음이면 `—` 로 밝힌다 (DD-RM-14 · 감시 설계 §2.4 — "
-                               "규격 §5.1.1 은 «무엇이 필수인가» 만 갖는다)"))
+            out.append(finding("D12.empty_head_cell", doc.rel, doc.fm_end + 1,
+                               DL.t("D12.mark_not_applicable"),
+                               label=label))
     missing = [w for w in need if not any(w in x for x in labels)]
     if missing:
-        out.append(Finding("D12", doc.rel, doc.fm_end + 1,
-                           f"머리글 표에 「{'」·「'.join(missing)}」 행이 없다",
-                           f"`type: {kind}` 계열의 필수 행이다 (체계 §5.1.1)"))
+        out.append(finding("D12.missing_head_row", doc.rel, doc.fm_end + 1,
+                           DL.t("D12.required_row", kind=kind),
+                           v1='」·「'.join(missing)))
     return out
 
 
@@ -6369,7 +6238,7 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
                 pre = marked[max(0, mt.start() - back):mt.start()]
                 if any(k in pre for k in marks):
                     continue
-                hits.append(f"{tok} → {want} 꼴로")
+                hits.append(DL.t("R1.hit_form", tok=tok, want=want))
         for mt in SECTION_REF.finditer(text):
             num = mt.group(0)[1:]
             if any(s == num or s.startswith(num + ".") for s in mine):
@@ -6379,11 +6248,10 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
                 continue
             if ".md" in pre or pre.rstrip().endswith(")"):
                 continue                          # 바로 앞 링크의 문서명이 표지 노릇을 한다
-            hits.append(f"{mt.group(0)} → 어느 문서의 절인지 밝힌다")
+            hits.append(DL.t("R1.hit_which_doc", ref=mt.group(0)))
         if hits:
-            out.append(Finding("R1", doc.rel, i,
-                               "표지 없는 지칭어: " + " · ".join(dict.fromkeys(hits))[:70],
-                               line.strip()[:60]))
+            out.append(finding("R1.unmarked_reference", doc.rel, i, line.strip()[:60],
+                               v1=' · '.join(dict.fromkeys(hits))[:70]))
     return out
 
 
@@ -6404,7 +6272,7 @@ def _where_list(places: list) -> str:
     """후보 하나의 자리 — 앞의 몇 곳만 보이고 나머지는 수로 줄인다."""
     head = places[:D51_WHERE_SHOW]
     rest = len(places) - len(head)
-    return ", ".join(head) + (f" 외 {rest}" if rest > 0 else "")
+    return ", ".join(head) + (DL.t("check_docs.and_more", rest=rest) if rest > 0 else "")
 
 
 def check_ref_mark_gap(root: Path, docs_dir: Path) -> list[Finding]:
@@ -6459,16 +6327,15 @@ def check_ref_mark_gap(root: Path, docs_dir: Path) -> list[Finding]:
         rep = [(w, n) for w, n in top if n >= CAND_MIN][:CAND_TOP]
         if rep:
             said.append(f"{name}: " + " · ".join(
-                f"{w}({n}회 — {_where_list(where_of.get((name, w), []))})" for w, n in rep))
+                DL.t("D51.word_count", word=w, n=n, where=_where_list(where_of.get((name, w), [])))
+                for w, n in rep))
     if not said:
         return []
     ent = entry_dirs(root, docs_dir).get(docs_dir)
     where = ent.rel if ent else f"{docs_dir.name}"
-    return [Finding("D51", where, 1,
-                    f"표지 사전에 없는 «되풀이 앞말» {len(said)}계열 — " + " / ".join(said),
-                    "이 저장소의 어휘면 `.doccheck.json` 의 `ref_marks` 에 더하고, "
-                    "표지를 안 붙인 것이면 그 자리를 고친다 — 어느 쪽인지는 사람이 읽는다 "
-                    "(SR-80 · SDD §5.7)")]
+    return [finding("D51.unknown_repeated_prefix", where, 1, DL.t("D51.unknown_repeated_prefix_fix"),
+                    n_said=len(said),
+                    v1=' / '.join(said))]
 
 
 # ── R2: 가리키는 절이 실재하는가 ────────────────────────────────
@@ -6656,11 +6523,9 @@ def check_record_row_keys(doc: Doc, root: Path,
         text = unwrap_ref_labels(line, str(root))
         for mt in ref_sec_re(str(root)).finditer(text):
             if _section_live(mt.group(1), mt.group(2), tgts, doc.path) is True:
-                out.append(Finding(
-                    "D16", doc.rel, i,
-                    f"기록 행의 절 참조에 열쇠가 없다: {mt.group(1)} §{mt.group(2)}",
-                    "평문은 그대로 두고 `<!--r번호-->` 를 덧붙인다 — "
-                    "그 절이 이사해도 어디로 갔는지 남는다(체계 §6.2.1)"))
+                out.append(finding("D16.record_ref_without_key", doc.rel, i, DL.t("D16.append_key"),
+                                   v1=mt.group(1),
+                                   v2=mt.group(2)))
                 break
     return out
 
@@ -6723,17 +6588,15 @@ def check_entrypoint_integrity(root: Path, docs_dir: Path) -> list[Finding]:
             if pair.is_dir():
                 declared.add(pair)
             else:
-                out.append(Finding("D39", doc.rel, 1,
-                                   f"`entrypoint: directory` 인데 짝 폴더가 없다 — {f.name[:-3]}/",
-                                   "짝 이름은 규격이다 (체계 §5.7.5) — 폴더를 만들거나 "
-                                   "`file` 로 고친다"))
+                out.append(finding("D39.pair_folder_missing", doc.rel, 1, DL.t("D39.pair_folder_missing_fix"),
+                                   v1=f.name[:-3]))
     for folder, docs in sorted(files.items()):
         if len(docs) > 1:
             names = " · ".join(sorted(d.rel.rsplit("/", 1)[-1] for d in docs))
-            out.append(Finding("D38", sorted(d.rel for d in docs)[0], 1,
-                               f"한 폴더에 `entrypoint: file` 이 {len(docs)}개다 — {names}",
-                               "폴더 하나에 진입점은 하나다 (체계 §5.2) — "
-                               "나머지는 선언을 뺀다"))
+            out.append(finding("D38.multiple_entrypoints", sorted((d.rel for d in docs))[0], 1,
+                               DL.t("D38.multiple_entrypoints_fix"),
+                               n_docs=len(docs),
+                               names=names))
     # 짝 폴더가 있는데 아무도 «자기 것» 이라 선언하지 않았다
     for f in iter_docs(docs_dir):
         if CACHE_DIR in f.parts:
@@ -6747,10 +6610,8 @@ def check_entrypoint_integrity(root: Path, docs_dir: Path) -> list[Finding]:
             continue
         if (doc.frontmatter.get("entrypoint") or "").strip():
             continue
-        out.append(Finding("D40", doc.rel, 1,
-                           f"짝 폴더가 있는데 선언이 없다 — {pair.name}/",
-                           "`entrypoint: directory` 를 적는다 (체계 §5.2) — "
-                           "짝이 아니면 폴더 이름을 바꾼다"))
+        out.append(finding("D40.undeclared_pair_folder", doc.rel, 1, DL.t("D40.undeclared_pair_folder_fix"),
+                           name=pair.name))
     return out
 
 
@@ -6786,10 +6647,10 @@ def check_entry_maps(root: Path, docs_dir: Path) -> list[Finding]:
                             if i > doc.fm_end and not doc.in_changelog[i])
         for k in sorted(pair.glob("*.md")):
             if k.is_file() and not (_name_in(k.name, text) or _name_in(k.stem, text)):
-                out.append(Finding("D62", doc.rel, 1,
-                                   f"짝 폴더의 조각이 지도에 없다 — {pair.name}/{k.name}",
-                                   "진입 파일의 파일 지도(트리 · 절 → 파일 대응표)에 그 조각 이름을 "
-                                   "적는다 (체계 §4.15 · DD-RM-73)"))
+                out.append(finding("D62.piece_missing_from_map", doc.rel, 1,
+                                   DL.t("D62.piece_missing_from_map_fix"),
+                                   name=pair.name,
+                                   name2=k.name))
     return out
 
 
@@ -6829,9 +6690,11 @@ def check_feature_tables(root: Path, docs_dir: Path) -> list[Finding]:
             real = {p.parent.name for p in ud.glob("*/feature_task.md")}
             miss = sorted(real - feats)
             if miss:
-                out.append(Finding("D63", doc.rel, 1,
-                                   f"Feature 표에 없는 `{unit}` 의 Feature {len(miss)}종: {' · '.join(miss)}",
-                                   "그 Feature 를 표에 한 행으로 더한다 — 표를 둔 설계만 본다 (DD-RM-74)"))
+                out.append(finding("D63.features_missing_from_table", doc.rel, 1,
+                                   DL.t("D63.features_missing_from_table_fix"),
+                                   unit=unit,
+                                   n_miss=len(miss),
+                                   v1=' · '.join(miss)))
     return out
 
 
@@ -6849,10 +6712,10 @@ def check_skill_size(doc: Doc, th: "Thresholds") -> list[Finding]:
     n = doc.path.stat().st_size
     if n <= th.skill_read_bytes:
         return []
-    return [Finding("D64", doc.rel, 1,
-                    f"SKILL.md 가 한 번 읽기 상한을 넘었다 — {n:,} 바이트"
-                    f"(어림 {int(n * SKILL_TOKENS_PER_BYTE):,} 토큰) · 상한 {th.skill_read_bytes:,}",
-                    "어떤 때에만 쓰는 절을 references/ 로 뗀다 (DD-RM-75 · doc-split)")]
+    return [finding("D64.skill_over_read_limit", doc.rel, 1, DL.t("D64.skill_over_read_limit_fix"),
+                    v1=f'{n:,}',
+                    v2=f'{int(n * SKILL_TOKENS_PER_BYTE):,}',
+                    v3=f'{th.skill_read_bytes:,}')]
 
 
 # ── D69 고쳐 나가는 문서가 나눌 만큼 커졌다 ([DD-RM-86]<!--r252669589737--> · SR-220 · 2026-11-17) ──
@@ -6887,10 +6750,10 @@ def check_doc_size(doc: Doc, th: "Thresholds") -> list[Finding]:
         return []
     if _in_closed_bundle(doc):
         return []
-    return [Finding("D69", doc.rel, 1,
-                    f"고쳐 나가는 문서가 나눌 만큼 커졌다 — {n:,} 바이트"
-                    f"(어림 {int(n * SKILL_TOKENS_PER_BYTE):,} 토큰) · 문턱 {th.doc_read_bytes:,}",
-                    "나눌지는 사람이 정한다 — skill doc-split 의 «나눌 문서인가» 로 가른다 (DD-RM-86)")]
+    return [finding("D69.doc_large_enough_to_split", doc.rel, 1, DL.t("D69.doc_large_enough_to_split_fix"),
+                    v1=f'{n:,}',
+                    v2=f'{int(n * SKILL_TOKENS_PER_BYTE):,}',
+                    v3=f'{th.doc_read_bytes:,}')]
 
 
 def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
@@ -6919,16 +6782,15 @@ def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
     missing = [u for u in units if f"`{u}/`" not in text]
     if not missing:
         return []
-    return [Finding("D31", rel, 1,
-                    f"설계 지도에 없는 Unit {len(missing)}종: {' · '.join(missing)}",
-                    "그 Unit 을 받는 설계를 만들고 지도 표에 «짝 Unit» 으로 적는다 "
-                    "— 없으면 설계부터 (체계 §3)")]
+    return [finding("D31.unit_not_in_design_map", rel, 1, DL.t("D31.unit_not_in_design_map_fix"),
+                    n_missing=len(missing),
+                    v1=' · '.join(missing))]
 
 
 # D23 이 보고하는 구역 — `_live_queue_rows()` 의 구역 번호 → (이름, 할 일) (Q-290).
 D23_ZONE = {
-    1: ("진행 중", "그 작업을 닫고 이 줄을 완료로 옮긴다"),
-    2: ("예정", "이 줄을 지운다"),
+    1: ("진행 중", "D23.zone_running_fix"),       # (문서의 구역 이름 — 그대로, 할 일 — 알림 이름)
+    2: ("예정", "D23.zone_queue_fix"),
 }
 
 
@@ -7011,12 +6873,11 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
             seen.add(n)
             zone, line_no = live[n]
             where, act = D23_ZONE[zone]
-            out.append(Finding(
-                "D23", rel, line_no,
-                f"ADR 이 닫은 항목이 {where}에 남았다 — Q-{n} ({adr.name})",
-                f"{act} — 판정은 그 ADR 과 완료 항목이 갖는다 (체계 §6.2). "
-                "그 ADR 이 항목을 닫지 않았으면 머리글 표에 관계를 밝힌다 — "
-                "「계기」·「경위」 행, 또는 「대기열」 행에 「일부」 (체계 §4.13.1)"))
+            out.append(finding("D23.adr_closed_item_left", rel, line_no,
+                               DL.t("D23.adr_closed_item_fix", act=DL.t(act)),
+                               where=where,
+                               n=n,
+                               name=adr.name))
     # 🔴 근거 둘째 — 닫힌 작업 계획서가 부른 번호 (2026-08-25).
     #    `feature_plan` 은 대상이 아니다 — 「대기열」 행이 0건이고 Feature 는 닫히지 않는다.
     for plan in sorted((docs_dir / "Works").glob("*/work_plan.md")):
@@ -7036,10 +6897,11 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
                 seen.add(n)
                 zone, line_no = live[n]
                 where, act = D23_ZONE[zone]
-                out.append(Finding(
-                    "D23", rel, line_no,
-                    f"닫힌 작업이 남긴 항목이 {where}에 있다 — Q-{n} ({plan.parent.name})",
-                    f"{act} — 판정은 완료 항목이 갖는다 (체계 §6.2)"))
+                out.append(finding("D23.closed_work_item_left", rel, line_no,
+                                   DL.t("D23.closed_work_item_fix", act=DL.t(act)),
+                                   where=where,
+                                   n=n,
+                                   name=plan.parent.name))
             break
     return out
 
@@ -7114,11 +6976,7 @@ def check_asset_doc_paths(doc: Doc, root: Path,
                 continue                       # 링크 «안» — E3 가 본다
             tgt = root / rel
             if not tgt.is_file():
-                out.append(Finding(
-                    "D47", doc.rel, i,
-                    f"가리키는 실물이 없다: {rel}",
-                    "이름을 맞추거나, 옮겼으면 새 경로로 고친다 — 배포된 자리에서는 "
-                    "이 이름이 유일한 단서다 (SR-106)"))
+                out.append(finding("D47.target_missing", doc.rel, i, DL.t("D47.target_missing_fix"), rel=rel))
                 continue
             # 🔴 열쇠는 코드 스팬 «밖» 에 붙는다 — 안에 넣으면 경로의 일부가 된다.
             tail = line[m.end():m.end() + 8]
@@ -7126,11 +6984,7 @@ def check_asset_doc_paths(doc: Doc, root: Path,
                 continue                       # 이미 열쇠가 있다
             if not str(load(tgt, root).frontmatter.get("tag", "")).strip():
                 continue                       # 닻이 없는 파일 — 붙일 번호가 없다
-            out.append(Finding(
-                "D47", doc.rel, i,
-                f"배포되는 자산이 열쇠 없이 가리킨다: {rel}",
-                "링크로 바꾸고 `--convert-links` 를 돌리거나, 그 자리에 "
-                "`<!--r번호-->` 를 덧붙인다 (SR-106 · SDD §16.4)"))
+            out.append(finding("D47.no_key", doc.rel, i, DL.t("D47.no_key_fix"), rel=rel))
     return out
 
 
@@ -7521,20 +7375,13 @@ def check_body_section_keys(doc: Doc, root: Path,
         what = " · ".join(list(dict.fromkeys(shown))[:4])
         if tail and not anchored:
             # 🔴 꼬리 붙은 번호는 절 번호가 아니다 — 이름표 닻을 심어 토큰 뒤에 붙인다(Q-346 · [DD-RM-49]<!--r960543003900-->)
-            out.append(Finding(
-                "D22", doc.rel, i, f"본문의 절 참조에 열쇠가 없다 — 그 제목에 닻이 없다(꼬리 붙은 번호): {what}",
-                "그 제목에 이름표 닻을 심고 토큰 뒤에 붙인다 — `§7.2-A<!--r번호-->` 꼴. 번호는 "
-                "`gen_tags.py --mint` 로 받는다. 맞는 제목인지 먼저 읽는다 (체계 §5.3.1)"))
+            out.append(finding("D22.no_key_heading_tail_anchor", doc.rel, i, DL.t("D22.plant_label_anchor"),
+                               what=what))
         elif anchored:
-            out.append(Finding(
-                "D22", doc.rel, i, f"본문의 절 참조에 열쇠가 없다: {what}",
-                "맞는 절인지 읽고 `<!--r번호-->` 를 붙인다 — 자기 절이면 `[§N]<!--r번호-->`. "
-                "`--sync-refs` 가 이름·번호를 맞춰 준다 (체계 §5.3.1)"))
+            out.append(finding("D22.no_key", doc.rel, i, DL.t("D22.attach_key"), what=what))
         else:
-            out.append(Finding(
-                "D22", doc.rel, i, f"본문의 절 참조에 열쇠가 없다 — 그 절에 닻이 없다: {what}",
-                "그 절 제목에 닻을 심고 붙인다 — 번호는 `gen_tags.py --mint` 로 받는다. "
-                "맞는 절인지 먼저 읽는다 (체계 §5.3.1)"))
+            out.append(finding("D22.no_key_section_no_anchor", doc.rel, i, DL.t("D22.plant_section_anchor"),
+                               what=what))
     return out
 
 
@@ -7634,8 +7481,7 @@ CODE_MAP_PARTS = ("documents", "Analysis", "code_map")
 CODE_MAP_INDEX = "README.md"
 NARRATIVE_MAP_ROW = re.compile(r"^\|\s*\**\s*서술 지도\s*\**\s*\|")
 MAP_REF = re.compile(r"<!--r(\d{12,})-->")
-MAP_REF_FIX = ("지도 전체 · 색인 · 그 설계의 규범 항목으로 다시 건다 — "
-               "지도는 다시 그리면 옛 절이 옛 판에 남는다(DD-RM-66)")
+MAP_REF_FIX = "D60.map_ref_fix"           # 알림 이름 — 쓰는 자리에서 DL.t 로 꺼낸다
 
 
 @lru_cache(maxsize=None)
@@ -7738,8 +7584,8 @@ def check_map_section_refs(doc, root: Path, docs: str, targets: dict) -> list[Fi
         for m in MAP_REF.finditer(line):
             t = targets.get(m.group(1))
             if t and Path(t) != resolved(doc.path):
-                out.append(Finding("D60", doc.rel, i + 1,
-                                   f"박제 지도의 절을 닻으로 가리킨다 — {_map_shown(root, t)}", MAP_REF_FIX))
+                out.append(finding("D60.anchor_to_frozen_map", doc.rel, i + 1, DL.t(MAP_REF_FIX),
+                                   v1=_map_shown(root, t)))
     return out
 
 
@@ -7761,8 +7607,8 @@ def check_map_section_refs_src(root: Path, docs: str, targets: dict) -> list[Fin
             for m in MAP_REF.finditer(line):
                 t = targets.get(m.group(1))
                 if t:
-                    out.append(Finding("D60", rel, n,
-                                       f"박제 지도의 절을 닻으로 가리킨다 — {_map_shown(root, t)}", MAP_REF_FIX))
+                    out.append(finding("D60.anchor_to_frozen_map", rel, n, DL.t(MAP_REF_FIX),
+                                       v1=_map_shown(root, t)))
     return out
 
 
@@ -7883,20 +7729,17 @@ def check_trace_id_headings(doc: Doc, root: Path,
             if definition and (tid, m.start(1)) == definition:
                 aliases = [a.strip().strip("`~* ") for a in TRACE_ANCHOR_ALIAS.findall(line)]
                 if not re.search(r"<!--t\d{12,}-->", line):
-                    out.append(Finding(
-                        "D53", doc.rel, i + 1,
-                        f"추적 ID 를 정의한 제목에 닻이 없다: {tid}",
-                        f"`gen_tags.py --mint 1` 로 번호를 받아 제목 끝에 `[{tid}]<!--t번호-->` 를 심는다 "
-                        "(SDD_RM §13.13)"))
+                    out.append(finding("D53.trace_id_heading_no_anchor", doc.rel, i + 1,
+                                       DL.t("D53.trace_id_heading_no_anchor_fix", tid=tid),
+                                       tid=tid))
                 elif tid not in aliases:
                     # 🔴 사전과 대괄호를 «함께» 고친다 — 참조 별명은 사전 «문서명» 을 따르고(SR-107),
                     #    닻은 원문이라 생성기가 다시 쓰지 않는다. 한쪽만 고치면 다른 쪽이 옛 이름으로 남는다.
-                    shown = f" (별명 «{aliases[0]}»)" if aliases else ""
-                    out.append(Finding(
-                        "D53", doc.rel, i + 1,
-                        f"추적 ID 를 정의한 제목의 닻 별명이 그 ID 가 아니다: {tid}{shown}",
-                        f"사전(`Tag.md`) 그 번호 행의 «문서명» 과 제목의 닻 대괄호를 함께 `{tid}` 로 고치고 "
-                        "`--sync-refs` 를 돌린다 — 참조의 별명이 따라 바뀐다 (SDD_RM §13.13)"))
+                    shown = DL.t("D53.alias_shown", alias=aliases[0]) if aliases else ""
+                    out.append(finding("D53.trace_id_anchor_alias_mismatch", doc.rel, i + 1,
+                                       DL.t("D53.trace_id_anchor_alias_mismatch_fix", tid=tid),
+                                       tid=tid,
+                                       shown=shown))
             elif tid not in keyed and tid not in cited:
                 cited.append(tid)
         if not cited:
@@ -7912,19 +7755,15 @@ def check_trace_id_headings(doc: Doc, root: Path,
             shown.append(tid)
             missing |= not nums
             ambiguous |= len(nums) > 1
-        note = "보인 표기로 그 ID 를 바꾼다"
+        note = DL.t("D54.fix")
         if ambiguous:
-            note += " — 번호가 여럿인 ID 는 정의처의 닻을 찾아 그 번호를 붙인다"
+            note += DL.t("D54.fix_ambiguous")
         if missing:
             # 🔴 까닭 셋을 «가르지 않고» 함께 적는다 — 밖 저장소의 ID 와 걷힌 정의는 이 루트만 봐서는 안 갈린다.
             #    밖 이름 캐시로 가르면 캐시가 없는 저장소에서 «걷혔다» 가 거짓으로 뜬다([SDD_RM §13.13]<!--r104840435013--> 13.13.6).
-            note += (" — 번호가 안 보이는 까닭은 셋이다: 정의 제목에 닻이 없으면 거기부터(`검사 D53`) · "
-                     "밖 저장소의 ID 면 그 저장소 사전(`Tag.md`)의 번호 · "
-                     "정의 제목이 걷혔으면 철회 꼴로 되살린다(ID 는 지우지 않는다). 제외 표시로 끄지 않는다")
-        out.append(Finding(
-            "D54", doc.rel, i + 1,
-            "추적 ID 를 인용한 제목에 참조 Tag 가 없다: " + " · ".join(shown),
-            note + " (SDD_RM §13.13)"))
+            note += DL.t("D54.fix_missing")
+        out.append(finding("D54.cited_trace_id_no_ref_tag", doc.rel, i + 1, note + ' (SDD_RM §13.13)',
+                           v1=' · '.join(shown)))
     return out
 
 
@@ -7952,13 +7791,10 @@ def check_markers(doc: Doc, anchors: set[str] | None = None) -> list[Finding]:
         for m in MARKER.finditer(line):
             num = m.group(1)
             if anchors is not None and num not in anchors:
-                out.append(Finding("D17", doc.rel, i,
-                                   f"마커의 번호가 닻에 없다 — {num}", line.strip()[:60]))
+                out.append(finding("D17.marker_number_no_anchor", doc.rel, i, line.strip()[:60], num=num))
             if num not in defined and num not in seen:
                 seen.add(num)
-                out.append(Finding("D18", doc.rel, i,
-                                   f"마커에 정의 줄이 없다 — Tag[r{num}] = [별명]<!--r{num}--> 를 펜스 밖에 둔다",
-                                   line.strip()[:60]))
+                out.append(finding("D18.marker_no_definition", doc.rel, i, line.strip()[:60], num=num))
     return out
 
 
@@ -8335,22 +8171,17 @@ def check_lang_coverage(root: Path, docs: str = "documents") -> list[Finding]:
             seen += 1
             known += f.suffix in LANG_EXTS
         if seen and not known:
-            out.append(Finding(
-                "R5", f"{sub}/", 0,
-                f"소스 {seen}개가 있는데 «아는 언어» 가 없다 — "
-                f"{' · '.join(n for n, *_ in SOURCE_LANGS)} 만 읽는다",
-                "SOURCE_LANGS 에 그 언어를 더한다 (SR-19)"))
+            out.append(finding("R5.no_known_language", f'{sub}/', 0, DL.t("R5.add_source_lang"),
+                               seen=seen,
+                               v1=' · '.join((n for n, *_ in SOURCE_LANGS))))
     return out
 
 
 REQUIRED_CONFIGS = (
-    # 자리                              없으면 무엇이 일어나나                      사슬만  장치 설정
-    (".gitattributes",
-     "줄끝이 안 고정돼 `검사 E5` 가 오류를 쏟는다 — 실측 239·85건(2026-09-01)", False, False),
-    ("documents/change_contract.yaml",
-     "이 저장소 고유 규칙이 없어 «공통 규칙만» 돈다", False, False),
-    (".surface_check.json",
-     "표면 검토가 안 돈다 — 표면 검토 대상을 «고칠 때만» 그 사실이 뜬다", True, True),
+    # 자리                              없으면 무엇이 일어나나(알림 이름)          사슬만  장치 설정
+    (".gitattributes", "D35.why_gitattributes", False, False),
+    ("documents/change_contract.yaml", "D35.why_change_contract", False, False),
+    (".surface_check.json", "D35.why_surface_check", True, True),
 )
 # 장치마다 두는 git 밖 설정 — 새 clone 이면 어느 장치든 빠져 있다 ([SDD_RM §5.5]<!--r806728040674--> · 2026-10-27).
 #   🔴 알리기는 한다([SR-76]) · 경고 기준선의 «늘었나» 에서만 뺀다 — 세면 새 clone 의 `check_all` 이 실패한다.
@@ -8385,15 +8216,11 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
         #    hook · 표면 검사기와 같은 함수로 찾는다. 안 그러면 사본을 지운 module 루트에서 늘 운다.
         if device and device_config.find(root, rel) is not None:
             continue
-        out.append(Finding(
-            "D35", rel, 0, f"갖춰야 할 것이 없다 — {why}"
-            + (" · 장치마다 두는 git 밖 설정이라 새 clone 이면 정상이다" if device else ""),
-            "`doc-seed` §4 가 무엇을 어떤 차례로 두는지 갖는다 ([SR-76])"))
+        out.append(finding("D35.missing_device" if device else "D35.missing", rel, 0,
+                           DL.t("D35.missing_fix"), why=DL.t(why)))
     if not str(_config_data(root).get(EDITION_KEY, "")).strip():
-        out.append(Finding(
-            "D35", CONFIG_NAME, 0,
-            f"갖춰야 할 것이 없다 — `{EDITION_KEY}` 가 없어 «어디까지 따라왔나» 를 모른다",
-            "이행 구간을 뽑을 수 없다 — 없는 것은 «최신» 이 아니라 «모름» 이다 ([SR-91])"))
+        out.append(finding("D35.no_edition_key", CONFIG_NAME, 0, DL.t("D35.no_edition_key_fix"),
+                           EDITION_KEY=EDITION_KEY))
     return out
 
 
@@ -8419,11 +8246,9 @@ def check_device_config_split(root: Path, docs: str = "documents") -> list[Findi
         except (OSError, ValueError):
             same = own.read_bytes() == up.read_bytes()   # 못 읽는 JSON 은 바이트로 견준다
         if not same:
-            out.append(Finding(
-                "D66", rel, 0,
-                f"품은 저장소의 장치 설정과 값이 다르다 — {up.as_posix()}",
-                "한 장치에 값이 둘이면 한쪽만 고친 날 옛 값이 불린다 — "
-                "어느 쪽이 맞는지 정해 module 루트의 사본을 지운다 ([SR-204])"))
+            out.append(finding("D66.config_differs_from_host", rel, 0,
+                               DL.t("D66.config_differs_from_host_fix"),
+                               v1=up.as_posix()))
     return out
 
 
@@ -8445,10 +8270,7 @@ def check_root_instruction(root: Path, docs: str = "documents") -> list[Finding]
         return []                       # 체계를 채택하지 않은 저장소 — 이 검사 밖이다(SR-203)
     path = root / ROOT_INSTRUCTION
     if not path.is_file():
-        return [Finding("D65", ROOT_INSTRUCTION, 0,
-                        "저장소 루트에 세션이 저절로 읽는 파일이 없다",
-                        "새 세션이 그 저장소의 절차와 함정의 자리를 모르고 시작한다 — "
-                        "`doc-seed` 가 두는 꼴을 갖는다 ([SR-203])")]
+        return [finding("D65.no_session_file", ROOT_INSTRUCTION, 0, DL.t("D65.no_session_file_why"))]
     doc = load(path, root)
     known = None
     out: list[Finding] = []
@@ -8461,14 +8283,14 @@ def check_root_instruction(root: Path, docs: str = "documents") -> list[Finding]
             if not t or re.match(r"^(https?|mailto|file):", t):
                 continue                # 같은 파일 안 · 바깥 주소 — 이 검사 밖이다
             if not resolved(path.parent / t).exists():
-                out.append(Finding("D65", doc.rel, i, f"가리키는 파일이 없다: {t}",
-                                   "새 세션이 끊긴 길을 믿는다 ([SR-203])"))
+                out.append(finding("D65.target_missing", doc.rel, i, DL.t("D65.target_missing_why"), t=t))
         for m in re.finditer(r"<!--r(\d{12,})-->", bare):
             if known is None:
                 known = set(_anchor_numbers(root)) | _external_index(root)
             if m.group(1) not in known:
-                out.append(Finding("D65", doc.rel, i, f"절 참조의 열쇠가 풀리지 않는다: r{m.group(1)}",
-                                   "가리키던 절이 없어졌거나 다른 가지에만 있다 ([SR-203])"))
+                out.append(finding("D65.section_key_unresolved", doc.rel, i,
+                                   DL.t("D65.section_key_unresolved_why"),
+                                   v1=m.group(1)))
     return out
 
 
@@ -8519,22 +8341,19 @@ def check_edition_drift(root: Path, docs: str = "documents") -> list[Finding]:
         return []                       # `D35` 의 자리다 — 겹쳐 울지 않는다
     have = edition_num(cur)
     if have is None:
-        return [Finding("D46", CONFIG_NAME, 0,
-                        f"규격버전 표기가 «vN.N» 꼴이 아니다 — `{cur}`",
-                        "견줄 수 없으므로 밀렸는지도 모른다 (SR-99)")]
+        return [finding("D46.bad_format", CONFIG_NAME, 0, DL.t("D46.bad_format_fix"), cur=cur)]
     vs = spec_versions()
     if not vs:
-        return [Finding("D46", CONFIG_NAME, 0,
-                        "규격의 판을 읽지 못했다 — 견줄 대상이 없다",
-                        "«최신이다» 가 아니라 «모른다» 다 (SR-91 과 같은 축)")]
+        return [finding("D46.spec_unreadable", CONFIG_NAME, 0, DL.t("D46.spec_unreadable_fix"))]
     rest = [v for v in vs if v > have]
     if not rest:
         return []
     top = vs[-1]
-    return [Finding("D46", CONFIG_NAME, 0,
-                    f"규격버전이 밀렸다 — 적힌 것 `{cur}` · 규격 `v{top[0]}.{top[1]}`"
-                    f" · 남은 판 {len(rest)}개",
-                    "`edition_step.py --root . --next` 가 다음 한 판을 낸다 (SR-99)")]
+    return [finding("D46.behind", CONFIG_NAME, 0, DL.t("D46.behind_fix"),
+                    cur=cur,
+                    v1=top[0],
+                    v2=top[1],
+                    n_rest=len(rest))]
 
 
 def _git_visible(root: Path) -> set | None:
@@ -8594,10 +8413,7 @@ def check_src_coverage(root: Path, docs: str = "documents") -> list[Finding]:
         return []
     top = " · ".join(f"{k}/({v})" for k, v in
                      sorted(seen.items(), key=lambda kv: -kv[1])[:3])
-    return [Finding(
-        "R6", ".doccheck.json", 0,
-        f"소스 {total}개가 «검사 범위 밖» 에 있다 — {top}",
-        "`.doccheck.json` 의 `src_dirs` 에 그 폴더를 넣는다 — 빌드 산출물이면 `.gitignore` 에 넣는다 ([SR-75])")]
+    return [finding("R6.outside_scope", '.doccheck.json', 0, DL.t("R6.add_src_dirs"), total=total, top=top)]
 
 
 def check_source_refs(root: Path, docs: str = "documents") -> list[Finding]:
@@ -8678,7 +8494,7 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents",
                 continue                 # 백틱 안은 예시다 · 시험 파일은 주석 밖이 시험 자료다
             cur = _anchor_heads(rs).get(key)
             if cur and len(cur) == 1 and cur[0] != num:
-                stale.setdefault(i, []).append(f"{shown} → 지금 §{cur[0]}")
+                stale.setdefault(i, []).append(DL.t("check_docs.stale_to_now", shown=shown, now=cur[0]))
     # 🔴 숨은번호가 «어디서도» 안 풀린다 (2026-09-15 · Q-261 · [SDD_RM §20.3.1]<!--r244029596230--> · SR-60).
     #    위 갈래는 닻을 «찾은» 번호만 견준다 — 못 찾으면 잘못 친 번호도 조용히 남았다.
     #    겹치지 않는다: 없는 절은 평문 참조만, 낡은 번호는 닻을 찾은 번호만 본다.
@@ -8697,20 +8513,14 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents",
                     and in_notes(i, m.start())):
                 lost.setdefault(i, []).append(f"r{m.group(1)}")
     for i, shown in sorted(dead.items()):
-        out.append(Finding("R3", rel, i,
-                           "소스가 «없는 절» 을 가리킨다 — " + " · ".join(list(dict.fromkeys(shown))[:4]),
-                           lines[i - 1].strip()[:60]))
+        out.append(finding("R3.missing_section", rel, i, lines[i - 1].strip()[:60],
+                           v1=' · '.join(list(dict.fromkeys(shown))[:4])))
     for i, shown in sorted(stale.items()):
-        out.append(Finding("R3", rel, i,
-                           "숨은번호는 살았는데 보이는 번호가 낡았다 — " + " · ".join(shown[:4]),
-                           "보이는 번호를 지금 번호로 고친다 — 기계는 소스를 고치지 않는다 (SR-60)"))
+        out.append(finding("R3.stale_visible_number", rel, i, DL.t("R3.fix_visible_number"),
+                           v1=' · '.join(shown[:4])))
     for i, nums in sorted(lost.items()):
-        out.append(Finding("R3", rel, i,
-                           "숨은번호 " + " · ".join(f"`{n}`" for n in list(dict.fromkeys(nums))[:4])
-                           + " 이 어디서도 안 풀린다 — 이 루트 · 형제 루트 · 규격 저장소 · 밖 캐시",
-                           "잘못 친 번호면 사전에서 맞는 번호로(`gen_tags.py --resolve`) · "
-                           "루트 문서처럼 닻 자리 밖 파일의 닻이면 그 파일을 `anchor_extra` 에 · "
-                           "다른 저장소의 닻이면 `gen_tags.py --external`"))
+        out.append(finding("R3.unresolved_hidden_number", rel, i, DL.t("R3.resolve_options"),
+                           v1=' · '.join((f'`{n}`' for n in list(dict.fromkeys(nums))[:4]))))
     return out
 
 
@@ -8843,26 +8653,21 @@ def source_file_keys(root: Path, f: Path, docs: str = "documents",
     for (i, kind), shown in sorted(groups.items()):
         what = " · ".join(list(dict.fromkeys(shown))[:4])
         if kind == 1:
-            out.append(Finding(
-                "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다: {what}",
-                "맞는 절인지 읽고 붙인다 — 기계는 소스를 고치지 않는다 (SR-118)"))
+            out.append(finding("D52.source_ref_no_tag", rel, i, DL.t("D52.source_ref_no_tag_fix"), what=what))
         elif kind == 2:
-            out.append(Finding(
-                "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다 — 그 절에 닻이 없다: {what}",
-                "그 절 제목에 닻을 심고 붙인다 — 번호는 `gen_tags.py --mint` 로 받는다 (SR-118)"))
+            out.append(finding("D52.source_ref_section_no_anchor", rel, i,
+                               DL.t("D52.source_ref_section_no_anchor_fix"),
+                               what=what))
         elif kind == 5:
-            out.append(Finding(
-                "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다 — 그 제목에 닻이 없다(꼬리 붙은 번호): {what}",
-                "그 제목에 이름표 닻을 심고 토큰 뒤에 붙인다 — `§7.2-A<!--r번호-->` 꼴. "
-                "번호는 `gen_tags.py --mint` 로 받는다 (SR-118)"))
+            out.append(finding("D52.source_ref_heading_no_anchor_suffixed", rel, i,
+                               DL.t("D52.source_ref_heading_no_anchor_suffixed_fix"),
+                               what=what))
         elif kind == 4:
-            out.append(Finding(
-                "D52", rel, i, f"소스 주석의 절 참조에 숨은번호가 없다 — 박제 문서의 절이다: {what}",
-                "절에 닻을 심지 않는다 — 맞는 절인지 읽고 파일 닻 꼴로 붙인다 (SR-118 · 소스열쇠)"))
+            out.append(finding("D52.source_ref_frozen_doc", rel, i, DL.t("D52.source_ref_frozen_doc_fix"),
+                               what=what))
         else:
-            out.append(Finding(
-                "D52", rel, i, f"소스 주석의 절 참조가 어느 문서의 것인지 모른다: {what}",
-                "읽고 어느 문서의 절인지 밝혀 적은 뒤 붙인다 — 기계는 제안하지 않는다 (SR-118)"))
+            out.append(finding("D52.source_ref_unknown_doc", rel, i, DL.t("D52.source_ref_unknown_doc_fix"),
+                               what=what))
     return out
 
 
@@ -8984,10 +8789,8 @@ def check_doc_symbols(root: Path, docs_dir: Path,
                     sym = g.group(1)
                     if sym in declared or sym in std or sym in names:
                         continue
-                    out.append(Finding(
-                        "R4", doc.rel, i,
-                        f"코드에 없는 심볼 — `{m.group(1)}`",
-                        "이름을 맞추거나, 죽은 이름이면 «백틱을 벗긴다» (체계 §5.6)"))
+                    out.append(finding("R4.missing_symbol", doc.rel, i, DL.t("R4.fix_or_unbacktick"),
+                                       v1=m.group(1)))
     return out
 
 def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Finding]:
@@ -9015,9 +8818,8 @@ def check_section_refs(doc: Doc, root: Path, docs: str = "documents") -> list[Fi
             continue                      # 🔴 남의 설계를 가리킨 `SDD §N` 이 흔하다 — 없으면 판정 불가다
         if _ref_live(r.files, r.num) is False:
             bad.setdefault(r.line, []).append(r.shown)
-    return [Finding("R2", doc.rel, i,
-                    "가리키는 절이 없다: " + " · ".join(list(dict.fromkeys(shown))[:4]),
-                    doc.lines[i - 1].strip()[:60])
+    return [finding("R2.missing_section", doc.rel, i, doc.lines[i - 1].strip()[:60],
+                    v1=' · '.join(list(dict.fromkeys(shown))[:4]))
             for i, shown in sorted(bad.items())]
 
 
@@ -9110,7 +8912,8 @@ def run_scattered(root: Path, docs: str, th: Thresholds | None = None,
     pool = why = None
     futs: list = [None] * len(_REPO_PIECES)
     try:
-        pool = ProcessPoolExecutor(max_workers=len(_REPO_PIECES))
+        # 🔴 자식도 같은 표시 언어로 지적을 만든다 — 안 묶으면 자식이 «지금 폴더» 로 다시 골라 언어가 갈린다(DD-RM-88).
+        pool = ProcessPoolExecutor(max_workers=len(_REPO_PIECES), initializer=DL.bind, initargs=(root,))
         futs = [pool.submit(_repo_piece, k, *args) for k in range(len(_REPO_PIECES))]
     except Exception as e:  # noqa: BLE001 — 띄우지 못한 까닭이 무엇이든 부모가 받는다
         why = e
@@ -9123,8 +8926,8 @@ def run_scattered(root: Path, docs: str, th: Thresholds | None = None,
                     raise RuntimeError(why)
                 out += futs[k].result()
             except Exception as e:  # noqa: BLE001
-                print(f"[check_docs] 흩기 실패 — 저장소 전체 검사의 조각 {k + 1} 을 이 프로세스에서 돈다"
-                      f"({type(e).__name__}: {e})", file=sys.stderr)
+                print(DL.t("check_docs.scatter_failed", part=k + 1, kind=type(e).__name__, error=e),
+                      file=sys.stderr)
                 with run_scope():
                     out += piece(root, docs, th, deploy_root, axis_dirs)
     finally:
@@ -9149,7 +8952,7 @@ def _repo_piece(k: int, root: str, docs: str, th: Thresholds, deploy_root: str |
 def _docs_dir_or_exit(root: Path, docs: str) -> Path:
     docs_dir = root / docs
     if not docs_dir.is_dir():
-        print(f"[check_docs] 문서 디렉토리가 없다: {docs_dir}", file=sys.stderr)
+        print(DL.t("check_docs.no_docs_dir", path=docs_dir), file=sys.stderr)
         sys.exit(2)
     return docs_dir
 
@@ -9336,10 +9139,10 @@ def _example_blocks_judged(text: str, rel: str) -> list[Finding]:
         doc.frontmatter = {"type": fm.group(1)}
         for fname in EXAMPLE_JUDGES[fm.group(1)]:
             for g in globals()[fname](doc):
-                out.append(Finding(
-                    "D49", rel, start + g.line,
-                    f"작성예시가 «{g.code}» 에 걸린다 — {g.message}",
-                    f"{g.note} · 본보기가 낡으면 앞으로 쓸 모든 문서가 그것을 베낀다"))
+                out.append(finding("D49.example_hits_check", rel, start + g.line,
+                                   DL.t("D49.example_hits_check_why", note=g.note),
+                                   code=g.code,
+                                   message=g.message))
     return out
 
 
@@ -9362,17 +9165,16 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
         text = f.read_text(encoding="utf-8")
         out += _example_blocks_judged(text, f"{docs}/{rel}")
         for pat, judge, why, fix in (
-            (SPEC_VERIFY, _y2_bad, "작성예시의 «검증» 이 잴 수 없다",
-             "측정값·재현 절차·분석 링크 중 하나로 (체계 §4.3.2)"),
+            (SPEC_VERIFY, _y2_bad, DL.t("D49.verify_unmeasurable"), DL.t("D49.verify_unmeasurable_fix")),
             (SPEC_REQUIRE, lambda v: bool(MEANS_WORD.search(v)),
-             "작성예시의 «요구» 에 수단이 들어왔다",
-             "「어떻게」는 설계가 갖는다 — 예시가 본보기가 된다"),
+             DL.t("D49.require_has_means"), DL.t("D49.require_has_means_fix")),
         ):
             for m in pat.finditer(text):
                 if judge(m.group(1)):
                     n = text.count(chr(10), 0, m.start()) + 1
-                    out.append(Finding("D49", f"{docs}/{rel}", n,
-                                       f"{why} — {m.group(1)[:40]}", fix))
+                    out.append(finding("D49.example_reason", f'{docs}/{rel}', n, fix,
+                                       why=why,
+                                       v1=m.group(1)[:40]))
     return out
 
 
@@ -9381,94 +9183,29 @@ CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W13", "W14", "W15",
               "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
-CODE_DESC = {
-    "E1": "고아 표 행", "E2": "안 닫힌 코드블록", "E3": "깨진 상대 링크",
-    "E4": "링크 괄호가 닫히지 않았다", "E5": "CR 바이트가 있다 (줄끝은 LF)",
-    "F1": "frontmatter 누락", "F2": "status 규격 밖", "F3": "frontmatter 필드 규격 밖",
-    "F4": "type 규격 밖", "F5": "type × status 조합이 규격 밖",
-    "W1": "표 칸 수 불일치", "W2": "모호 폭 문자", "W3": "골격 문서",
-    "W4": "closed 누락", "W5": "볼드 과다", "W6": "폭 초과", "W7": "표 열 과다",
-    "W8": "Project_Task 양식",
-    "W9": "색 원이 줄 머리에 (강조는 볼드가 맡는다)",
-    "W12": "완료 구간이 찼다 · 초기 구간 옆에 번호 구간이 없다 — 다음 구간을 연다",
-    "W13": "완료 구역을 진입점에 두었다 — 나누지 않았다",
-    "D9": "항목 파일이 구간 색인에 없다",
-    "W14": "최상위 구역이 빠졌다 (머리글 표 · 변경이력 · 용어 요약표)",
-    "W15": "진행 중 항목이 열린 채 오래됐다",
-    "W10": "파일명·폴더명이 영문이 아니다",
-    "W11": "진행 중인데 그 작업이 끝나 있다",
-    "L1": "type ↔ 폴더 불일치", "L2": "상위 링크 표기 누락", "L3": "정정 배너 누락",
-    "L4": "파일명 ↔ type 불일치",
-    "R1": "표지 없는 지칭어", "R2": "가리키는 절이 그 문서에 없다",
-    "D1": "빈 폴더", "D2": "작업 문서 3종 누락",
-    "D3": "검사 코드가 전수 목록에서 빠졌다",
-    "D4": "check_all 단계가 skill 절에서 빠졌다",
-    "D5": "완료 등재가 «경위» 를 가리키지 않는다",
-    "D6": "닫힌 예정 번호를 가리킨다",
-    "D8": "Implementation 에 완료 보고가 있다",
-    "D10": "implements 가 사슬 규격과 어긋난다",
-    "D11": "설계 항목 ID 가 없거나 둘이다",
-    "D12": "계열별 필수 행이 머리글 표에 없다",
-    "D13": "시험의 선언과 사슬 계산값이 어긋난다",
-    "D14": "본문이 쓴 판 번호에 변경로그가 없다",
-    "D15": "Tag 표기가 규격 밖이거나 참조의 닻이 없다",
-    "D16": "기록 행의 절 참조에 열쇠가 없다",
-    "D22": "본문의 절 참조에 열쇠가 없다",
-    "D23": "판정이 난 대기열 항목이 예정·진행 중에 남았다",
-    "D24": "머리글 표에 «두면 안 되는» 행이 있다",
-    "D25": "상위 항목이 사슬에서 멎는다 (받는 아래가 없다)",
-    "D26": "시나리오 절이 규격 밖이다",
-    "D27": "상위 항목 ID 가 실재하지 않는다",
-    "D28": "층 전용 검사 코드가 그 층의 skill 에 없다",
-    "D29": "별명과 목적지가 어긋났다",
-    "D31": "설계 지도에 없는 Unit 이 있다",
-    "D32": "폴더가 된 문서 안에서 절 번호가 겹쳤다",
-    "D36": "한 줄에 닻이 여럿인데 접히지 않았다",
-    "D37": "저장소 «밖» 참조를 어느 층에서도 못 풀었다",
-    "D38": "한 폴더에 진입점 선언이 둘 이상이다",
-    "D39": "`entrypoint: directory` 인데 짝 폴더가 없다",
-    "D40": "짝 폴더가 있는데 진입점 선언이 없다",
-    "D41": "hook 선언이 없는 script 를 부른다",
-    "D42": "배포 선언이 없는 실물을 가리킨다",
-    "D43": "소스 머리말이 죽은 문서를 가리킨다",
-    "D44": "머리글 표 선언이 없거나 추론과 갈렸다",
-    "D46": "규격버전이 밀렸다",
-    "D47": "배포되는 자산의 파일 지목이 열쇠가 없거나 죽었다",
-    "D48": "요구 소제목에 필수 항목이 없다",
-    "D50": "요구를 표 행으로 적었다 (소제목 절이다)",
-    "D51": "표지 사전에 없는 «되풀이 앞말» 이 있다",
-    "D52": "소스 주석의 절 참조에 숨은번호가 없다",
-    "D53": "추적 ID 를 정의한 제목에 닻이 없다",
-    "D54": "추적 ID 를 인용한 제목에 참조 Tag 가 없다",
-    "D55": "새 대기열 번호가 발급한 것 다음이 아니다",
-    "D56": "이행 선언 «절» 칸의 보이는 번호가 열쇠와 갈렸다",
-    "D57": "비밀 등급 정책이 «커밋 안 함» 과 «내보냄» 을 함께 갖는다",
-    "D58": "«커밋 안 함» 등급 폴더의 파일이 추적 대상이다",
-    "D59": "«커밋 안 함» 등급 폴더가 무시 규칙 밖이다",
-    "D60": "살아 있는 문서가 박제 지도의 절을 닻으로 가리킨다",
-    "D61": "시험 항목 표의 요구가 머리글 verifies 에 없다",
-    "D62": "짝 폴더의 조각이 진입 파일의 지도에 없다",
-    "D63": "설계의 Feature 표에 그 Unit 의 Feature 가 빠졌다",
-    "D64": "SKILL.md 가 한 번 읽기 상한을 넘었다",
-    "D65": "저장소에 세션이 저절로 읽는 파일이 없거나 그 안의 길이 끊겼다",
-    "D66": "흡수한 module 루트와 품은 저장소의 장치 설정이 다르다",
-    "D67": "이행 선언 «이행물» 칸이 비었다",
-    "D68": "설계 제목에 병기한 요구가 implements · 이행 선언에 없다",
-    "D69": "고쳐 나가는 문서가 나눌 만큼 커졌다",
-    "D49": "규격의 작성예시가 그 규격의 판정을 못 통과한다",
-    "D33": "이행표와 설계의 implements 가 갈렸다",
-    "D34": "「제외」 행의 성격·트리거·실재",
-    "D35": "갖춰야 할 것이 빠졌다 (설정 파일)",
-    "R3": "소스가 «없는 절» 을 가리키거나 보이는 번호가 낡았다",
-    "R4": "문서가 «없는 코드 심볼» 을 가리킨다",
-    "R5": "소스가 있는데 «아는 언어» 가 없다",
-    "R6": "소스가 «검사 범위 밖» 에 있다",
-    "D17": "마커의 번호가 닻에 없다",
-    "D18": "마커에 정의 줄이 없다",
-    "D19": "설계 항목 범위 표기가 낡았다",
-    "D20": "계획서가 «자기 진행 상태» 를 근거로 걸었다",
-    "D21": "사슬 문서가 «하위 목록» 이나 «절 번호 붙은 정본 포인터» 를 담았다",
-}
+class _CodeDesc(Mapping):
+    """검사 코드 → 한 줄 설명 — 문장은 표시 언어 사전의 `<코드>.desc` 다([DD-RM-89]<!--r100471352443-->).
+
+    🔴 목록(어느 코드에 설명이 있나)은 기준 언어 사전이 정한다 — 언어마다 갈리지 않는다.
+    """
+
+    def _names(self) -> list[str]:
+        book = DL.catalog(DL.DEFAULT_LANGUAGE)
+        return [c for c in CODE_ORDER if f"{c}.desc" in book]
+
+    def __getitem__(self, code: str) -> str:
+        if f"{code}.desc" not in DL.catalog(DL.DEFAULT_LANGUAGE):
+            raise KeyError(code)
+        return DL.t(f"{code}.desc")
+
+    def __iter__(self):
+        return iter(self._names())
+
+    def __len__(self) -> int:
+        return len(self._names())
+
+
+CODE_DESC = _CodeDesc()
 
 
 def report_metrics(root: Path, docs: str, th: Thresholds | None = None) -> None:
@@ -9476,10 +9213,12 @@ def report_metrics(root: Path, docs: str, th: Thresholds | None = None) -> None:
     th = th or Thresholds()
     rows = [metrics_of(load(p, root)) for p in iter_docs(root / docs)]
     live = [r for r in rows if not r["frozen"] and r["lines"] >= th.min_lines]
-    print(f"[metrics] {root}/{docs} — 문서 {len(rows)}개 "
-          f"(갱신형·{th.min_lines}줄 이상 {len(live)}개)")
-    print(f"          현재 임계값: {th.describe()}\n")
-    print(f"{'파일':<46}{'줄':>6}{'볼드/10':>9}{'폭초과%':>9}{'최대열':>7}")
+    print(DL.t("check_docs.metrics_head", root=root, docs=docs, count=len(rows),
+               lines=th.min_lines, live=len(live)))
+    print(DL.t("check_docs.metrics_thresholds", thresholds=th.describe()) + "\n")
+    print(f"{DL.t('check_docs.metrics_col_file'):<46}{DL.t('check_docs.metrics_col_lines'):>6}"
+          f"{DL.t('check_docs.metrics_col_bold'):>9}{DL.t('check_docs.metrics_col_overflow'):>9}"
+          f"{DL.t('check_docs.metrics_col_cols'):>7}")
     print("-" * 78)
     for r in sorted(live, key=lambda x: -x["bold_per10"]):
         print(f"{r['file'][-45:]:<46}{r['lines']:>6}{r['bold_per10']:>9.1f}"
@@ -9491,11 +9230,13 @@ def report_metrics(root: Path, docs: str, th: Thresholds | None = None) -> None:
         vals = sorted(r[key] for r in live)
         return vals[min(int(len(vals) * q), len(vals) - 1)]
 
-    print("\n분위수 (갱신형만)")
-    print(f"{'지표':<14}{'중앙값':>9}{'75%':>9}{'90%':>9}{'최대':>9}")
+    print("\n" + DL.t("check_docs.metrics_quantiles"))
+    print(f"{DL.t('check_docs.metrics_col_metric'):<14}{DL.t('check_docs.metrics_col_median'):>9}"
+          f"{'75%':>9}{'90%':>9}{DL.t('check_docs.metrics_col_max'):>9}")
     print("-" * 50)
-    for key, label in (("bold_per10", "볼드/10줄"), ("overflow_pct", "폭초과%"),
-                       ("max_cols", "표 최대열")):
+    for key, label in (("bold_per10", DL.t("check_docs.metrics_row_bold")),
+                       ("overflow_pct", DL.t("check_docs.metrics_row_overflow")),
+                       ("max_cols", DL.t("check_docs.metrics_row_cols"))):
         print(f"{label:<14}{pct(key,0.5):>9.1f}{pct(key,0.75):>9.1f}"
               f"{pct(key,0.9):>9.1f}{pct(key,1.0):>9.1f}")
 
@@ -9560,7 +9301,7 @@ def subtree_prefixes(root: Path) -> dict[str, str]:
 def report_roots(root: Path, docs: str, rows: list[tuple[Path, list[Finding]]],
                  subtrees: dict[str, str]) -> None:
     """루트별로 «나눠» 낸다. 🔴 합산하지 않는다 — 어느 저장소로 전달될지를 잃는다."""
-    print(f"[check_docs] {root} — 문서 루트 {len(rows)}개")
+    print(DL.t("check_docs.roots_head", root=root, count=len(rows)))
     for n, (base, fs) in enumerate(rows):
         rel = base.relative_to(root).as_posix() if base != root else ""
         label = (f"{rel}/" if rel else "") + f"{docs}/"
@@ -9573,7 +9314,8 @@ def report_roots(root: Path, docs: str, rows: list[tuple[Path, list[Finding]]],
             name = url.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git") if url else head
             mark = f"   (subtree → {name})"
         tee = "└" if n == len(rows) - 1 else "├"
-        print(f"  {tee} {label:<26}{ndocs:>4}개 · 오류 {errs:>3} · 경고 {len(fs) - errs:>4}{mark}")
+        print(f"  {tee} {label:<26}" + DL.t("check_docs.roots_row", docs=f"{ndocs:>4}",
+                                             errors=f"{errs:>3}", warnings=f"{len(fs) - errs:>4}") + mark)
     print()
 
 
@@ -9605,7 +9347,11 @@ CODE_SINCE: dict[str, str] = {
     "D68": "v8.302",       # 설계 제목에만 있는 요구 ([DD-RM-84]<!--r573520322140-->)
     "D69": "v8.305",       # 고쳐 나가는 문서가 나눌 만큼 커졌다 ([DD-RM-86]<!--r252669589737-->)
 }
-HELD_MARK = "[판 거름]"
+HELD_MARK = "[판 거름]"                   # 옛 첫 줄의 머리 — 표지를 달기 전 출력을 읽는 쪽이 쓴다
+# 🔴 거른 지적의 첫 줄은 `check_all.HELD_LINE` 이 다시 읽는다 — 문장이 아니라 언어와 무관한 표지로 찾는다
+#    ([DD-RM-89]<!--r100471352443--> «다시 찾는 표지»). 값(건수 · 이 저장소 · 가장 이른 판)도 표지가 싣는다 —
+#    언어마다 어순이 달라 문장에서 뽑으면 깨진다. 표지는 충분히 길게 둔다.
+HELD_TAG = "[check_docs:held count={count} have={have} early={early}]"
 
 
 def root_edition(root: Path) -> tuple[int, int] | None:
@@ -9645,18 +9391,20 @@ def split_held(root: Path, findings: list[Finding]) -> tuple[list[Finding], list
 def report_held(held: list[tuple[Finding, str]], root: Path) -> None:
     """거른 지적을 따로 낸다 — 코드마다 그 판을 함께 ([SR-189]<!--r928319159156-->).
 
-    🔴 첫 줄의 꼴은 `check_all.HELD_LINE` 이 읽는다 — 바꾸면 함께 고친다.
+    🔴 첫 줄의 표지(`HELD_TAG`)는 `check_all.HELD_LINE` 이 읽는다 — 바꾸면 함께 고친다.
     """
     if not held:
         return
     have = str(_config_data(root).get(EDITION_KEY, "")).strip()
     early = min((s for _, s in held), key=edition_num)
-    print(f"\n  {HELD_MARK} 거른 지적 {len(held)}건 · 이 저장소 {have} · 가장 이른 판 {early} 부터")
+    print("\n  " + DL.t("check_docs.held_head", count=len(held), have=have, early=early)
+          + "  " + HELD_TAG.format(count=len(held), have=have, early=early))
     groups: dict[tuple[str, str], list[Finding]] = {}
     for f, since in held:
         groups.setdefault((f.code, since), []).append(f)
     for (code, since), items in sorted(groups.items()):
-        print(f"     [{code}] {CODE_DESC.get(code, code)} — {len(items)}건 · 이 코드 {since} 부터")
+        print(DL.t("check_docs.held_code", code=code, desc=CODE_DESC.get(code, code),
+                   count=len(items), since=since))
         for f in items:
             loc = f"{f.path}:{f.line}" if f.line else f.path
             print(f"       {loc}")
@@ -9715,8 +9463,7 @@ def _baseline_not_here(mode: str) -> None:
        안 쓰고 아무 말도 안 해 굳혔다고 믿게 했다. 종료 코드는 그대로다.
        표준 오류로 낸다 — `--json` 의 출력이 JSON 으로 남아야 한다.
     """
-    print(f"[기준선] 이 모드({mode})는 기준선을 재지 않는다 — "
-          "--update-baseline 은 기본 모드에서 준다", file=sys.stderr)
+    print(DL.t("check_docs.baseline_not_here", mode=mode), file=sys.stderr)
 
 
 def report_delta(root: Path, docs: str, findings: list[Finding]) -> int:
@@ -9729,23 +9476,21 @@ def report_delta(root: Path, docs: str, findings: list[Finding]) -> int:
         # 🔴 깨진 것과 없는 것을 화면에서 가른다 (2026-11-12 `W4` · [SDD_RM §5.2]<!--r571050023468-->) —
         #    할 일이 다르다(다시 굳힌다 / 처음 굳힌다). 종료 코드는 같다 — 막지 않는다([SR-27]).
         if baseline_path(root, docs).is_file():
-            print(f"\n  [기준선] 깨졌다 — 읽지 못했다 · 다시 굳히려면 --update-baseline "
-                  f"({docs}/{BASELINE_NAME})")
+            print("\n" + DL.t("check_docs.baseline_broken", path=f"{docs}/{BASELINE_NAME}"))
         else:
-            print(f"\n  [기준선] 없다 — 지금 상태를 굳히려면 --update-baseline "
-                  f"({docs}/{BASELINE_NAME})")
+            print("\n" + DL.t("check_docs.baseline_missing", path=f"{docs}/{BASELINE_NAME}"))
         return 0
     up = {c: (base.get(c, 0), n) for c, n in now.items() if n > base.get(c, 0)}
     down = {c: (b, now.get(c, 0)) for c, b in base.items() if now.get(c, 0) < b}
     if not up and not down:
-        print("\n  [기준선] 경고가 늘지 않았다")
+        print("\n" + DL.t("check_docs.baseline_same"))
         return 0
     for code, (b, n) in sorted(up.items()):
         print(f"\n  🔴 [{code}] {CODE_DESC.get(code, code)} — {b} → {n} (+{n - b})")
-        print("     이번에 늘었다. 늘린 쪽이 고치는 것이 가장 싸다(체계 §6.4).")
+        print(DL.t("check_docs.baseline_up"))
     for code, (b, n) in sorted(down.items()):
         print(f"\n  🟢 [{code}] {CODE_DESC.get(code, code)} — {b} → {n} (-{b - n})")
-        print("     줄었다. --update-baseline 으로 굳혀 두면 다시 늘 때 잡힌다.")
+        print(DL.t("check_docs.baseline_down"))
     return 1 if up else 0
 
 
@@ -9757,7 +9502,8 @@ def write_baseline(root: Path, docs: str, findings: list[Finding], stamp: str) -
         "counts": dict(sorted(count_warnings(findings).items())),
     }
     p.write_bytes((json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
-    print(f"[기준선] 기록: 경고 {sum(payload['counts'].values())}건 → {p.parent.name}/{p.name}")
+    print(DL.t("check_docs.baseline_written", count=sum(payload["counts"].values()),
+               path=f"{p.parent.name}/{p.name}"))
 
 
 def report(findings: list[Finding], root: Path, docs: str, held_n: int = 0) -> None:
@@ -9770,17 +9516,18 @@ def report(findings: list[Finding], root: Path, docs: str, held_n: int = 0) -> N
     for f in findings:
         by_code.setdefault(f.code, []).append(f)
 
-    print(f"[check_docs] {root}/{docs} — 문서 {total_docs}개")
+    print(DL.t("check_docs.report_head", root=root, docs=docs, count=total_docs))
     if not findings:
         # 🔴 거른 것이 있으면 «문제 없음» 만 내지 않는다 — 거짓 통과다([SR-189]<!--r928319159156-->).
-        print("  거른 지적 말고는 문제 없음" if held_n else "  문제 없음")
+        print(DL.t("check_docs.report_clean_but_held" if held_n else "check_docs.report_clean"))
         return
     for code in CODE_ORDER:
         items = by_code.get(code)
         if not items:
             continue
-        kind = "오류" if is_error_code(code) else "경고"
-        print(f"\n  [{code}] {CODE_DESC[code]} — {len(items)}건 ({kind})")
+        kind = DL.t("check_docs.kind_error" if is_error_code(code) else "check_docs.kind_warning")
+        print("\n" + DL.t("check_docs.report_code", code=code, desc=CODE_DESC[code],
+                           count=len(items), kind=kind))
         for f in items:
             loc = f"{f.path}:{f.line}" if f.line else f.path
             print(f"     {loc}")
@@ -9831,6 +9578,7 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
+    DL.bind(root)                                   # 지적 · 화면 문장의 표시 언어 — 그 루트의 차례로 한 번 고른다(DD-RM-88)
     # 🔴 형제 루트 층의 범위 = 이 실행의 루트 목록 (v8.250 · [SR-131]<!--r504035265959-->) — `--all-roots` 든 아니든 같은 자다.
     set_run_roots(doc_roots_or_self(root, args.docs))
     cli = {k: getattr(args, k) for k in
@@ -9853,7 +9601,7 @@ def main() -> int:
             print(f"[check_docs] --file {why}")
             return 2
         if not rel.lower().endswith(".md"):
-            print(f"[check_docs] --file 은 .md 만 본다: {rel}")
+            print(DL.t("check_docs.file_md_only", path=rel))
             return 2
         findings = run_one(root, root / rel, th)
         parts = Path(rel).parts

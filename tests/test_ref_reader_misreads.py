@@ -18,6 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import check_answer as A  # noqa: E402
 import check_docs as C  # noqa: E402
 import gen_tags as G  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import message_assert as MA  # noqa: E402 — 문장은 «이름» 으로 단언한다
 
 NL = chr(10)
 GEN = Path(__file__).resolve().parent.parent / "scripts" / "gen_tags.py"
@@ -313,15 +315,16 @@ def test_tail_ref_live_heading_is_not_r2(tmp_path: Path) -> None:
 def test_tail_ref_without_key_is_d22_as_tail(tmp_path: Path) -> None:
     """닻 있는 꼬리 절 — `D22` 가 그 토큰으로 운다(`§4.3` 으로 줄이지 않는다)."""
     doc = _tail_doc(tmp_path, "체계 §4.3-A 를 본다.\n")
-    got = [x.message for x in C.check_body_section_keys(doc, tmp_path)]
-    assert len(got) == 1 and "§4.3-A" in got[0] and "닻이 없다" not in got[0]
+    got = C.check_body_section_keys(doc, tmp_path)
+    assert len(got) == 1 and "§4.3-A" in got[0].message and got[0].name == "D22.no_key"
 
 
 def test_tail_heading_without_anchor_asks_for_name_tag_d22(tmp_path: Path) -> None:
     """닻 없는 꼬리 제목 — 이름표 닻을 심고 토큰 뒤에 붙이라 한다."""
     doc = _tail_doc(tmp_path, "체계 §4.3-B 를 본다.\n")
     got = C.check_body_section_keys(doc, tmp_path)
-    assert len(got) == 1 and "꼬리 붙은 번호" in got[0].message and "이름표 닻" in got[0].note
+    assert len(got) == 1 and got[0].name == "D22.no_key_heading_tail_anchor"
+    assert got[0].note == MA.rendered("D22.plant_label_anchor")
 
 
 def test_tail_ref_with_key_after_token_is_quiet(tmp_path: Path) -> None:

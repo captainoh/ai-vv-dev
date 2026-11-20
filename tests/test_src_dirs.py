@@ -73,7 +73,7 @@ class TestOutOfListIsReported(unittest.TestCase):
             out = C.check_src_coverage(root)
         self.assertEqual(len(out), 1)
         self.assertEqual(out[0].code, "R6")   # 2026-09-10 에 `R4` 에서 갈랐다
-        self.assertIn("검사 범위 밖", out[0].message)
+        self.assertEqual(out[0].name, "R6.outside_scope")
         self.assertIn("app/", out[0].message)
 
     def test_few_sources_are_silent(self):

@@ -34,10 +34,11 @@ def test_new_code_in_source_only_is_caught(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setattr(C, "source_codes", lambda root: set(C.CODE_ORDER) | {"D99"})
     out = C.check_code_registry(ROOT)
     assert out, "새 코드가 소스에만 있는데 조용하다"
-    where = {f.message.split(" 에 없는")[0] for f in out}
-    # 코드 «안» 둘과 문서 등재처가 모두 울어야 한다
-    assert "CODE_ORDER" in where and "CODE_DESC" in where
-    assert any("체계 §5.6" in w or "doc-" in w for w in where)
+    inline = [f.message for f in out if f.name == "D3.missing_codes_in_registry"]
+    docs = [f.message for f in out if f.name == "D3.missing_codes_in_label"]
+    # 코드 «안» 둘과 문서 등재처가 모두 울어야 한다 — 등재처 이름은 값이라 언어와 무관하다
+    assert any("CODE_ORDER" in m for m in inline) and any("CODE_DESC" in m for m in inline)
+    assert any("체계 §5.6" in m or "doc-" in m for m in docs)
     assert all("D99" in f.message for f in out)
 
 

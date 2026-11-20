@@ -137,7 +137,7 @@ class HeaderEmptyCell(unittest.TestCase):
                     HEAD.format(t="sdd", rows="| **상위** | [SyRS](../SyRS/000_SyRS_ai_agent_skills.md) |\n| **형태** |  |"))
         got = [f for f in check_docs.check_header_rows(doc) if f.code == "D12"]
         self.assertEqual(len(got), 1, got)
-        self.assertIn("비었다", got[0].message)
+        self.assertEqual(got[0].name, "D12.empty_head_cell")
 
     def test_dash_means_not_applicable_and_is_clean(self):
         """🔴 `—` 는 «해당 없음» 을 밝힌 것이라 빈 칸이 아니다."""
@@ -177,7 +177,7 @@ class ChainExistence(unittest.TestCase):
             body="본문"))
         got = [f for f in check_docs.check_chain_existence(doc) if f.code == "D21"]
         self.assertEqual(len(got), 1, got)
-        self.assertIn("하위", got[0].message)
+        self.assertEqual(got[0].name, "D21.lower_row_many_docs")
 
     def test_downstream_row_with_one_link_is_clean(self):
         doc = _load("documents/SyRS/000_SyRS_ai_agent_skills.md", HEAD2.format(
@@ -190,7 +190,7 @@ class ChainExistence(unittest.TestCase):
             body="정본은 [`SyRS`](../SyRS/000_SyRS_ai_agent_skills.md) §3 이다"))
         got = [f for f in check_docs.check_chain_existence(doc) if f.code == "D21"]
         self.assertEqual(len(got), 1, got)
-        self.assertIn("정본", got[0].message)
+        self.assertEqual(got[0].name, "D21.pointer_has_section_number")
 
     def test_canonical_pointer_without_section_is_clean(self):
         doc = _load("documents/OCD/OCD.md", HEAD2.format(
@@ -284,4 +284,4 @@ class HeaderWindowAfterFrontmatter(unittest.TestCase):
             t="sdd", rows="| **상위** | [SyRS](../SyRS/000_SyRS_x.md) |\n| **형태** | **사슬형** — 쪼갰다 |"))
         got = [f for f in check_docs.check_chain(doc) if f.code == "D10"]
         self.assertEqual(len(got), 1, got)
-        self.assertIn("사슬형", got[0].message)
+        self.assertEqual(got[0].name, "D10.chain_top_without_implements")

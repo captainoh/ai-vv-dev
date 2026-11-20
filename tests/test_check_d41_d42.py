@@ -81,7 +81,7 @@ class HookCommands(unittest.TestCase):
             r = self._repo(tmp, None)
             got = C.check_hook_commands(r)
             self.assertEqual(len(got), 1)
-            self.assertIn("이름이 바뀌었나", got[0].message)
+            self.assertEqual(got[0].name, "D41.decl_missing")
 
     def test_does_not_count_names_the_comment_talks_about(self):
         """🔴 `$comment` 는 «이야기» 다 — 세면 되돌리기 안내가 전부 지적이 된다."""

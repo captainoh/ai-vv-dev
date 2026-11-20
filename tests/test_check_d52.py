@@ -60,7 +60,7 @@ def test_section_without_anchor_asks_to_mint(tmp_path):
     """닻 없는 절 — 번호를 제안하지 않고 닻부터 심으라 한다."""
     f = _run(tmp_path, "# 체계 §4.3.2 를 따른다\n")
     assert len(f) == 1
-    assert "<!--r" not in f[0].message and "닻" in f[0].message
+    assert "<!--r" not in f[0].message and f[0].name == "D52.source_ref_section_no_anchor"
 
 
 def test_bare_number_and_kind_label_are_undecided(tmp_path):
@@ -232,7 +232,7 @@ def test_tail_heading_without_anchor_asks_for_name_tag(tmp_path):
     """꼬리 제목에 닻이 없으면 이름표 닻을 심고 토큰 뒤에 붙이라 한다."""
     f = _run_tail(tmp_path, "# 체계 §4.3-B 를 따른다\n")
     assert [x.code for x in f] == ["D52"]
-    assert "꼬리 붙은 번호" in f[0].message and "<!--r" not in f[0].message
+    assert f[0].name == "D52.source_ref_heading_no_anchor_suffixed" and "<!--r" not in f[0].message
 
 
 def test_key_after_whole_token_is_quiet(tmp_path):

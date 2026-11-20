@@ -85,6 +85,8 @@ def test_w3_exempts_work_folder_progress(tmp_path):
 
 def test_d12_empty_cell_note_cites_the_design_item():
     """규격 `§5.1.1` 에는 «`—` 로 밝힌다» 가 없다 — 처방은 판정 절차를 가진 설계 항목을 가리킨다."""
-    src = Path(C.__file__).read_text(encoding="utf-8")
+    # 지적 문장은 표시 언어 사전에 산다(DD-RM-89) — 기준 언어 사전의 문장을 본다
+    import display_language as DL
+    src = "\n".join(DL.catalog(DL.DEFAULT_LANGUAGE).values())
     assert "해당 없음이면 `—` 로 밝힌다 (체계 §5.1.1)" not in src
     assert "해당 없음이면 `—` 로 밝힌다 (DD-RM-14" in src

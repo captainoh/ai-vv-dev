@@ -323,7 +323,11 @@ STEP_SINCE = {
 }
 CRASH_MARK = "Traceback (most recent call last)"
 #   🔴 `check_docs.report_held` 의 첫 줄을 읽는다 — 꼴을 바꾸면 함께 고친다.
-HELD_LINE = re.compile(r"\[판 거름\] 거른 지적 (\d+)건 · 이 저장소 (v\d+\.\d+) · 가장 이른 판 (v\d+\.\d+) 부터")
+# 🔴 `check_docs` 의 판 거름 줄은 언어와 무관한 표지로 찾는다 — 문장은 표시 언어를 따라 바뀐다
+#    ([DD-RM-89]<!--r100471352443--> «다시 찾는 표지» · `check_docs.HELD_TAG`). 못 찾으면 거른 지적이 요약에서 빠져
+#    통과로 보인다. 표지를 달기 전의 한국어 줄도 받는다(`HELD_LINE_OLD`).
+HELD_LINE = re.compile(r"\[check_docs:held count=(\d+) have=(v\d+\.\d+) early=(v\d+\.\d+)\]")
+HELD_LINE_OLD = re.compile(r"\[판 거름\] 거른 지적 (\d+)건 · 이 저장소 (v\d+\.\d+) · 가장 이른 판 (v\d+\.\d+) 부터")
 
 
 # 🔴 «없음» 은 저장소 역할에 따라 뜻이 갈린다 ([SR-97] (1) · 판정 차례는 [SDD_RM §14.3]<!--r717259728628-->).
@@ -391,7 +395,7 @@ def step_mark(label: str, rc: int, rows) -> str:
 
 def code_held(out: str) -> tuple[int, str, str] | None:
     """`check_docs` 가 거른 지적 — (건수, 이 저장소, 가장 이른 판). `--all-roots` 면 루트마다 나와 합친다."""
-    hits = HELD_LINE.findall(out or "")
+    hits = HELD_LINE.findall(out or "") or HELD_LINE_OLD.findall(out or "")
     if not hits:
         return None
     from check_docs import edition_num  # noqa: PLC0415

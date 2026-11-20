@@ -142,8 +142,8 @@ def test_without_directive_it_still_fires(tmp_path: Path) -> None:
     """대조군 — 표시가 없으면 그대로 잡혀야 한다."""
     out = _codes(tmp_path, BAD + "\n")
     assert len(out) >= 2
-    assert any("표시 글자" in f.message for f in out)
-    assert any("못 풀었다" in f.message for f in out)
+    assert any(f.name == "D15.tag_in_link_text" for f in out)
+    assert any(f.name == "D37.unresolved_ref" for f in out)
 
 
 def test_fixed_alone_does_not_silence_checks(tmp_path: Path) -> None:
@@ -185,7 +185,7 @@ def test_fixed_next_to_a_link_does_not_silence_checks(tmp_path: Path) -> None:
     그러면 `fixed` 하나가 검사를 끄게 되어 규격(체계 §4.3.1 · v8.114)과 어긋난다.
     """
     out = _codes(tmp_path, f"{LINK}<!--tag:fixed--> 아래 신설\n")
-    assert any("목적지가" in f.message for f in out)
+    assert any(f.name == "D15.md_link_without_key" for f in out)
 
 
 def test_no_check_next_to_a_link_is_quiet(tmp_path: Path) -> None:
@@ -196,7 +196,7 @@ def test_a_real_key_next_to_a_link_is_quiet(tmp_path: Path) -> None:
     """대조군 — 진짜 열쇠는 그대로 통과해야 한다."""
     body = ("## 절 [구성]<!--t478213905566-->\n\n"
             "[체계 §4.1](04_format.md)<!--r478213905566--> 아래\n")
-    assert [f for f in _codes(tmp_path, body) if "열쇠 없이" in f.message] == []
+    assert [f for f in _codes(tmp_path, body) if f.name == "D15.md_link_without_key"] == []
 
 
 # ── 인접 가림은 «원문» 을 지킨다 — 같은 줄의 다른 편집이 가린 구간을 공백으로 덮지 않는다 ──

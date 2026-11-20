@@ -15,8 +15,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import check_docs as C  # noqa: E402
+import message_assert as MA  # noqa: E402 — 지적은 «이름» 으로 단언한다 (DD-RM-90)
 
 LF = chr(10)
+SKIPPED = MA.rendered("D55.how_skipped")     # {how} 자리의 값 — 이름으로 꺼낸다
+BACK = MA.rendered("D55.how_back")
+REISSUE = MA.rendered("D55.reissue")        # {reissue} 자리의 값
+NOT_NEXT = "D55.queue_number_not_next"
+TWICE = "D55.queue_issued_twice"
+ANCHOR = "D55.queue_anchor_reissued"
 
 
 def _git(root: Path, *args: str) -> None:
@@ -75,14 +82,14 @@ def test_건너뛴_번호는_뜬다(tmp_path):
     _add(task, _row(257, "333333333333"))
     out = _run(tmp_path)
     assert len(out) == 1 and out[0].code == "D55"
-    assert "건너뛰었다" in out[0].message and "Q-11" in out[0].message
+    assert out[0].name == NOT_NEXT and SKIPPED in out[0].message and "Q-11" in out[0].message
 
 
 def test_되돌아간_번호도_뜬다(tmp_path):
     task = _seed(tmp_path, BASE)
     _add(task, _row(3, "333333333333"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "되돌아갔다" in out[0].message
+    assert len(out) == 1 and out[0].name == NOT_NEXT and BACK in out[0].message
 
 
 def test_이미_적혀_있던_번호에서는_침묵한다(tmp_path):
@@ -126,8 +133,9 @@ def test_이어지다_끊기면_빈틈부터_운다(tmp_path):
     _add(task, _row(12, "333333333333"))
     _add(task, _row(14, "444444444444"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-14 " in out[0].message and "건너뛰었다" in out[0].message
-    assert "`Q-13`" in out[0].note                  # 안내는 «받은 것 다음» 이다 — 12 가 아니다
+    assert len(out) == 1 and out[0].name == NOT_NEXT
+    assert "Q-14 " in out[0].message and SKIPPED in out[0].message
+    assert "`Q-13`" in out[0].note                 # 안내는 «받은 것 다음» 이다 — 12 가 아니다
 
 
 def test_줄_순서가_거꾸로여도_이어지면_받는다(tmp_path):
@@ -145,7 +153,8 @@ def test_되돌아간_번호가_뒤의_정상_번호를_막지_않는다(tmp_pat
     _add(task, _row(12, "333333333333"))
     _add(task, _row(13, "444444444444"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-3 " in out[0].message and "되돌아갔다" in out[0].message
+    assert len(out) == 1 and out[0].name == NOT_NEXT
+    assert "Q-3 " in out[0].message and BACK in out[0].message
 
 
 def test_같은_번호를_두_줄에_쓰면_둘째가_운다(tmp_path):
@@ -158,11 +167,11 @@ def test_같은_번호를_두_줄에_쓰면_둘째가_운다(tmp_path):
     _add(task, _row(12, "333333333333"))
     _add(task, _row(12, "444444444444"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-12 " in out[0].message and "두 번" in out[0].message
+    assert len(out) == 1 and "Q-12 " in out[0].message and out[0].name == TWICE
     first = next(i for i, l in enumerate(task.read_text(encoding="utf-8").splitlines(), 1)
                  if "333333333333" in l)
     assert out[0].line == first + 2                 # 둘째 줄이 운다 — 처음 줄은 이어짐 판정이 받는다
-    assert f"줄 {first}" in out[0].message          # 먼저 쓴 줄을 함께 알린다
+    assert MA.rendered("D55.was_line", at=first) in out[0].message   # 먼저 쓴 줄을 함께 알린다
     assert "`Q-13`" in out[0].note
 
 
@@ -172,7 +181,7 @@ def test_닻까지_같은_두_줄도_둘째가_운다(tmp_path):
     _add(task, _row(12, "333333333333"))
     _add(task, _row(12, "333333333333"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-12 " in out[0].message and "두 번" in out[0].message
+    assert len(out) == 1 and "Q-12 " in out[0].message and out[0].name == TWICE
 
 
 def test_중복이_이어짐을_막지_않는다(tmp_path):
@@ -182,7 +191,7 @@ def test_중복이_이어짐을_막지_않는다(tmp_path):
     _add(task, _row(12, "444444444444"))
     _add(task, _row(13, "555555555555"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-12 " in out[0].message and "두 번" in out[0].message
+    assert len(out) == 1 and "Q-12 " in out[0].message and out[0].name == TWICE
 
 
 def test_셋_중복은_둘째와_셋째가_운다(tmp_path):
@@ -190,7 +199,7 @@ def test_셋_중복은_둘째와_셋째가_운다(tmp_path):
     for num in ("333333333333", "444444444444", "555555555555"):
         _add(task, _row(12, num))
     out = _run(tmp_path)
-    assert len(out) == 2 and all("두 번" in f.message for f in out)
+    assert len(out) == 2 and all(f.name == TWICE for f in out)
 
 
 def test_되돌아간_번호의_중복은_겹쳐_울리지_않는다(tmp_path):
@@ -199,7 +208,7 @@ def test_되돌아간_번호의_중복은_겹쳐_울리지_않는다(tmp_path):
     _add(task, _row(3, "333333333333"))
     _add(task, _row(3, "444444444444"))
     out = _run(tmp_path)
-    assert len(out) == 2 and all("되돌아갔다" in f.message for f in out)
+    assert len(out) == 2 and all(f.name == NOT_NEXT and BACK in f.message for f in out)
 
 
 def _next_queue(root: Path) -> int:
@@ -285,7 +294,8 @@ def test_새_줄의_사전_행은_빈틈을_메우지_않는다(tmp_path):
     _add(task, _row(12, "333333333333"))
     _add(task, _row(14, "555555555555"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-14 " in out[0].message and "건너뛰었다" in out[0].message
+    assert len(out) == 1 and out[0].name == NOT_NEXT
+    assert "Q-14 " in out[0].message and SKIPPED in out[0].message
     assert out[0].path.endswith("Project_Task.md")
 
 
@@ -295,7 +305,8 @@ def test_닫은_번호가_건너뛰면_사전_행에서_운다(tmp_path):
     tag = _dict(tmp_path, *BASE_DICT, ("Q-50", "333333333333"))
     out = _run(tmp_path)
     assert len(out) == 1 and out[0].code == "D55"
-    assert "Q-50 " in out[0].message and "건너뛰었다" in out[0].message
+    assert out[0].name == "D55.closed_queue_not_next"
+    assert "Q-50 " in out[0].message and SKIPPED in out[0].message
     assert out[0].path.endswith("Tag.md")
     assert out[0].line == _line_of(tag, "333333333333")
     assert "`Q-12`" in out[0].note
@@ -308,7 +319,8 @@ def test_닫은_번호가_건너뛰면_뒤의_새_줄도_운다(tmp_path):
     _add(task, _row(51, "444444444444"))
     out = _run(tmp_path)
     assert sorted(f.path.rsplit("/", 1)[-1] for f in out) == ["Project_Task.md", "Tag.md"]
-    assert all("건너뛰었다" in f.message and "`Q-12`" in f.note for f in out)
+    assert {f.name for f in out} == {NOT_NEXT, "D55.closed_queue_not_next"}
+    assert all(SKIPPED in f.message and "`Q-12`" in f.note for f in out)
 
 
 def test_이미_쓴_번호를_닫으면_이미_발급된_번호에_새_닻(tmp_path):
@@ -321,7 +333,8 @@ def test_이미_쓴_번호를_닫으면_이미_발급된_번호에_새_닻(tmp_p
     tag = _dict(tmp_path, ("Q-5", "999999999999"), *BASE_DICT, ("Q-5", "333333333333"))
     out = _run(tmp_path)
     assert len(out) == 1 and "Q-5 " in out[0].message
-    assert "이미 발급된 번호에 새 닻" in out[0].message and "되돌아갔다" not in out[0].message
+    assert out[0].name == "D55.closed_queue_reissued"
+    assert REISSUE in out[0].message and BACK not in out[0].message
     assert out[0].line == _line_of(tag, "333333333333")
 
 
@@ -331,16 +344,16 @@ def test_닫은_번호와_새_줄이_같은_번호면_새_줄이_운다(tmp_path
     tag = _dict(tmp_path, *BASE_DICT, ("Q-12", "333333333333"), ("Q-12", "444444444444"))
     _add(task, _row(12, "444444444444"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-12 " in out[0].message and "두 번" in out[0].message
+    assert len(out) == 1 and "Q-12 " in out[0].message and out[0].name == TWICE
     assert out[0].path.endswith("Project_Task.md")
-    assert f"사전 줄 {_line_of(tag, '333333333333')}" in out[0].message
+    assert MA.rendered("D55.was_closed", at=_line_of(tag, '333333333333')) in out[0].message
 
 
 def test_닫은_번호끼리_같으면_둘째_사전_행이_운다(tmp_path):
     _seed(tmp_path, BASE)
     tag = _dict(tmp_path, *BASE_DICT, ("Q-12", "333333333333"), ("Q-12", "444444444444"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "두 번" in out[0].message
+    assert len(out) == 1 and out[0].name == "D55.closed_queue_issued_twice"
     assert out[0].line == _line_of(tag, "444444444444")
 
 
@@ -362,7 +375,8 @@ def test_승계하지_않고_닻을_새로_뽑아_닫으면_이미_발급된_번
     tag = _dict(tmp_path, ("Q-10", "111111111111"), ("Q-11", "333333333333"))
     out = _run(tmp_path)
     assert len(out) == 1 and "Q-11 " in out[0].message
-    assert "이미 발급된 번호에 새 닻" in out[0].message and "되돌아갔다" not in out[0].message
+    assert out[0].name == "D55.closed_queue_reissued"
+    assert REISSUE in out[0].message and BACK not in out[0].message
     assert "`tag:`" in out[0].note                  # 승계를 빠뜨린 경우의 고치는 길
     assert out[0].line == _line_of(tag, "333333333333")
 
@@ -411,10 +425,11 @@ def test_이미_발급된_번호를_새_닻으로_새_줄에_쓰면_운다(tmp_p
     _add(task, _row(10, "777777777777"))
     out = _run(tmp_path)
     assert len(out) == 1 and "Q-10 " in out[0].message
-    assert "이미 발급된 번호에 새 닻" in out[0].message
+    assert out[0].name == ANCHOR and REISSUE in out[0].message
     assert out[0].path.endswith("Project_Task.md")
     assert out[0].line == _line_of(task, "777777777777")
-    assert "`Q-12`" in out[0].note and "참조" in out[0].note    # 두 갈래의 고치는 길을 다 준다
+    assert "`Q-12`" in out[0].note                  # 두 갈래의 고치는 길을 다 준다
+    assert out[0].note == MA.rendered("D55.queue_anchor_reissued_fix", nxt=12)
 
 
 def test_발급된_적_없는_작은_번호는_여전히_되돌아갔다(tmp_path):
@@ -422,8 +437,8 @@ def test_발급된_적_없는_작은_번호는_여전히_되돌아갔다(tmp_pat
     task = _seed(tmp_path, BASE)
     _add(task, _row(3, "777777777777"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "되돌아갔다" in out[0].message
-    assert "이미 발급된 번호에 새 닻" not in out[0].message
+    assert len(out) == 1 and out[0].name == NOT_NEXT and BACK in out[0].message
+    assert REISSUE not in out[0].message
 
 
 def test_옛_행의_글만_고치면_조용하다(tmp_path):
@@ -443,7 +458,7 @@ def test_옛_행의_닻을_바꾸면_이미_발급된_번호에_새_닻(tmp_path
     _replace(task, "<!--t222222222222-->", "<!--t999999999999-->")
     out = _run(tmp_path)
     assert len(out) == 1 and "Q-11 " in out[0].message
-    assert "이미 발급된 번호에 새 닻" in out[0].message
+    assert out[0].name == ANCHOR and REISSUE in out[0].message
 
 
 def test_옛_행의_번호를_바꾸면_종전처럼_판정한다(tmp_path):
@@ -451,7 +466,8 @@ def test_옛_행의_번호를_바꾸면_종전처럼_판정한다(tmp_path):
     task = _seed(tmp_path, BASE)
     _replace(task, "[Q-11]<!--t222222222222-->", "[Q-50]<!--t222222222222-->")
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-50 " in out[0].message and "건너뛰었다" in out[0].message
+    assert len(out) == 1 and out[0].name == NOT_NEXT
+    assert "Q-50 " in out[0].message and SKIPPED in out[0].message
 
 
 # ── 번호 장부가 발급한 작은 번호 (Q-449 · SDD_RM §21.3 · DD-RM-79) ─────────────────────
@@ -484,7 +500,8 @@ def test_장부에_없는_작은_번호는_여전히_되돌아갔다(tmp_path):
     _add(task, _row(12, "612121212121"))
     _add(task, _row(13, "613131313131"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-13 " in out[0].message and "되돌아갔다" in out[0].message
+    assert len(out) == 1 and out[0].name == NOT_NEXT
+    assert "Q-13 " in out[0].message and BACK in out[0].message
 
 
 def test_장부가_발급한_작은_번호를_두_줄에_쓰면_둘째가_운다(tmp_path):
@@ -494,7 +511,7 @@ def test_장부가_발급한_작은_번호를_두_줄에_쓰면_둘째가_운다
     _add(task, _row(12, "612121212121"))
     _add(task, _row(12, "699999999999"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "Q-12 " in out[0].message and "두 번" in out[0].message
+    assert len(out) == 1 and "Q-12 " in out[0].message and out[0].name == TWICE
 
 
 def test_같은_변경에서_닫은_장부_번호는_조용하다(tmp_path):
@@ -511,4 +528,4 @@ def test_이미_들어간_장부_번호에_새_닻은_그대로_운다(tmp_path)
     _ledger(tmp_path, 11)
     _add(task, _row(11, "611111111111"))
     out = _run(tmp_path)
-    assert len(out) == 1 and "새 닻" in out[0].message
+    assert len(out) == 1 and out[0].name == ANCHOR and REISSUE in out[0].message

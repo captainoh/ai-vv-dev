@@ -208,7 +208,7 @@ def test_stale_visible_number_still_alerts_once(tmp_path):
     """대조군 — 닻을 찾은 번호는 «낡은 번호» 한 번만 운다. 안 풀림과 겹치지 않는다."""
     f = _setup_keyed(tmp_path, "# [체계 §4.2]<!--r222222222222--> 를 따른다\n")
     assert [x.code for x in f] == ["R3"]
-    assert "낡았다" in f[0].message
+    assert f[0].name == "R3.stale_visible_number"
 
 
 def test_other_axis_is_silent(tmp_path):

@@ -847,6 +847,7 @@ tag: t185390181258
 | Q-515 | `583393369860` | Q-515 |  | 수동 | [entry_2026-11-20_q514_q516_landing_words.md](../Project_Task/completed_781_810/entry_2026-11-20_q514_q516_landing_words.md) | 791차 · 2026-11-20 — 들이기 낱말 정리 셋 —… | 0 |
 | Q-516 | `625855031645` | Q-516 |  | 수동 | [entry_2026-11-20_q514_q516_landing_words.md](../Project_Task/completed_781_810/entry_2026-11-20_q514_q516_landing_words.md) | 791차 · 2026-11-20 — 들이기 낱말 정리 셋 —… | 0 |
 | Q-517 | `978052838792` | Q-517 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-518 | `981854147632` | Q-518 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |
@@ -3487,7 +3488,7 @@ tag: t185390181258
 | walkthrough | `685983754719` |  |  | 수동 | [walkthrough.md](../Works/rule_round_q441/walkthrough.md) | (파일) | 5 |
 | walkthrough | `688802114715` |  |  | 수동 | [walkthrough.md](../Works/ocd_answer_readability/walkthrough.md) | (파일) | 7 |
 | walkthrough | `689564371198` |  |  | 수동 | [walkthrough.md](../Works/multilingual_display_lang/walkthrough.md) | (파일) | 4 |
-| walkthrough | `690325845710` |  |  | 수동 | [walkthrough.md](../Works/multilingual_catalog_base/walkthrough.md) | (파일) | 2 |
+| walkthrough | `690325845710` |  |  | 수동 | [walkthrough.md](../Works/multilingual_catalog_base/walkthrough.md) | (파일) | 3 |
 | walkthrough | `691303279120` |  |  | 수동 | [walkthrough.md](../Works/generated_index_exemption/walkthrough.md) | (파일) | 5 |
 | walkthrough | `692524747765` |  |  | 수동 | [walkthrough.md](../Works/e3_outside_root_note/walkthrough.md) | (파일) | 7 |
 | walkthrough | `696565473600` |  |  | 수동 | [walkthrough.md](../Works/chain_surface_check/walkthrough.md) | (파일) | 5 |

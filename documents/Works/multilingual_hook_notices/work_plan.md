@@ -14,7 +14,7 @@ tag: t942323487127
 | **변경 대상** | `hooks/doc_check_notice.py` · `hooks/session_close_notice.py` · `hooks/session_handoff_notice.py` · `hooks/surface_check_notice.py` · `hooks/stdin_python_guard.py` · `hooks/agy_notice_drain.py` · `hooks/harness.py`(알림 문장을 사전 이름으로 · 표시 언어는 `display_language.resolve(root)` · 다시 찾는 알림에 표지) |
 | **변경 대상** | `scripts/messages/ko.json` · `scripts/messages/en.json`(이름 `H2.*` · `H3.*` · `H7.*` 같은 hook 식별자 — en 문장도 이 묶음) |
 | **변경 대상** | hook 시험 — 자기 출력을 단언하던 줄을 이름 단언으로 · 대본 재생 시험에 영어 알림 대본을 더한다(`tests/message_assert.py`) |
-| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/033_hook_code.md`(«남의 문자열 셋에 묶여 있다» 절 — 표지로 찾는다) · `documents/SDD/020_SDD_rule_monitoring/260_display_language.md`([DD-RM-89]<!--r100471352443--> 표 한 행 — 다시 찾는 표지는 사전 밖) — 사슬 · 멈춘다 |
+| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/033_hook_code.md`(«남의 문자열 셋에 묶여 있다» 절 — 표지로 찾는다) · `documents/SDD/020_SDD_rule_monitoring/260_display_language.md`([DD-RM-89]<!--r100471352443--> 표 한 행 — 다시 찾는 표지는 사전 밖) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(한 항목 — 작업 단계에서 더함) — 사슬 · 멈춘다 |
 | **변경 대상** | `documents/Guide/system_internals.md`(진입 파일 — 문자열 결합 설명 한 자리 · 나누기 전 375 행) · `documents/Guide/system_internals/041_hook_deep_dive.md`(나누기 전 473 · 632 행의 두 자리) — `Q-517` 이 나눴다(완료 796차) |
 | **변경 대상** | `documents/Implementation/rule_monitoring/display_language/feature_task/`(새 Phase 한 편 — 번호는 장부) · `documents/Implementation/rule_monitoring/display_language/feature_plan.md`(만드는 차례 2 의 진행) |
 | **변경 대상** | `documents/Works/multilingual_hook_notices/work_plan.md` · `documents/Works/multilingual_hook_notices/work_task.md` · `documents/Works/multilingual_hook_notices/walkthrough.md` |
@@ -98,7 +98,7 @@ hook 은 «project 안» 에서 돌므로 인자를 받지 않고 그 루트의 
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| (2-3a) | hook 일곱 파일 · 다시 찾는 표지 · 대본 재생 시험 | `rule_monitoring/display_language` 의 새 Phase(번호는 작업 단계에서 장부) |
+| (2-3a) | hook 일곱 파일 · 다시 찾는 표지 · 대본 재생 시험 | `rule_monitoring/display_language` 의 Phase 3(장부 발급 `Phase-rule_monitoring.display_language-3`) |
 
 ## 조정 기록
 
@@ -106,6 +106,7 @@ hook 은 «project 안» 에서 돌므로 인자를 받지 않고 그 루트의 
 |---|---|---|
 | 2026-11-20 | 사람의 원문(조정자 AI 세션이 전함) «Q-509 구현묶음 2-3 계획을 진행해줘.» | 한 계획서를 썼다(커밋하지 않음) · 설계 빈자리(물음 1)를 조정자 AI 세션에게 보고 |
 | 2026-11-20 | 사람의 원문(조정자 창 · 조정자가 전함) «권고대로 모두 가» | 계획서를 2-3a(이 문서) · 2-3b 로 나눴다 · 작업 단계는 `Q-517` 뒤 |
+| 2026-11-20 | 사람의 원문(조정자가 전함) «2-3a 지금 열기» · 조정자 «작업 단계 시작» | 작업 단계를 열었다 · 설계 두 곳에 규범을 쓰고 멈춤 «Q-509 묶음 2-3a SDD 033 + 260» 에서 멈췄다 |
 
 ## 결정
 
@@ -113,6 +114,8 @@ hook 은 «project 안» 에서 돌므로 인자를 받지 않고 그 루트의 
 |---|---|---|
 | 2026-11-20 | «Q-509 구현묶음 2-3 계획을 진행해줘.» | `Q-509` 칸 트리거(사람이 구현 묶음 2-3 계획을 열 때)가 찼다 |
 | 2026-11-20 | «권고대로 모두 가»(조정자 창 · 물음 여섯과 조정자 의견 «답변-47» 에 대한 답) | 물음 1 ~ 6 모두 가) — 위 «물음 — 정함» 절 |
+| 2026-11-20 | «2-3a 지금 열기»(조정자 창) | 2-3a 작업 단계를 지금 연다 — 조정자 물음 «2-3a 작업 단계를 _5 와 폴더 e 로 지금 열까요?» 에 대한 답 |
+| 2026-11-20 | «2-3a 사슬 승인 · 괄호 고침 (권장)»(조정자 창) | 사슬 멈춤 «Q-509 묶음 2-3a SDD 033 + 260» 승인 — `033` 규범의 괄호를 «hook 이 대본에서 자기 · 남의 알림을 다시 찾는 모든 자리 — 위 표 · `H11` 의 자기 출력 · `[마감]` 의 «이미 냈나»» 로 고치고 다시 멈추지 않고 커밋 |
 
 ## 변경이력
 

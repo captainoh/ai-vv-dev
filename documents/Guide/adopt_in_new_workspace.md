@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-10-31
+updated: 2026-11-20
 status: draft
 tag: t915970382932
 source:
@@ -12,7 +12,7 @@ source:
   - skills/change-contract/templates/change_contract.yaml
 ---
 
-# 다른 장치·다른 project 에 이 도구 무리를 들이는 절차
+# 다른 장치·다른 project 에서 이 도구 무리를 쓰기 시작하는 절차(adoption)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -20,6 +20,7 @@ source:
 | **이 문서가 답하는 것** | *"내 장치에 이것을 clone 했다. 이제 무엇을 어떤 순서로 하나"* |
 | **답하지 않는 것** | **규칙** — 정본은 [문서 체계](../documentation_system/README.md)<!--r788597774391--> 다.<br>**옮기는 절차** — [`doc_migration`](doc_migration.md)<!--r386066372161--> 이 갖는다 |
 | **바탕** | 운용 시나리오 [OC-0012](../OCD/000_OCD_ai_agent_skills/030_cli_setup.md)<!--r673771277108-->~[OC-0014](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md)<!--r576518128301--> 를 절차로 편 것 |
+| **용어** | adoption — 다른 project 가 이 체계를 쓰기 시작하게 하는 일 · [용어집](../glossary.md)<!--r181968203246--> |
 
 > **이 문서가 쓰는 기호**([체계 §1.2](../documentation_system/010_notation.md)<!--r786734686802-->):
 > **가장 자주 틀리는 곳** · 🟢 **되고 있음·통과**
@@ -413,6 +414,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-11-20** — 제목의 «들이는 절차» 를 «쓰기 시작하는 절차(adoption)» 로 · 머리글에 «용어» 행 — «들이기 단계»(landing)와 가른다(대기열 `Q-516` · 사람 «가) adoption (권장)»)(Claude Opus 5.5).
 
 - **2026-10-31 (2차)** — 표면 검토 설정 절의 «사슬 문서를 고칠 때만 뜬다» 를 «표면 검토 대상을 고칠 때만» 으로 — 2026-10-28 의 같은 절 고침(체계 `v8.264`)이 한 줄을 남겼다. 경위: [주석 스윕 4회차](../Analysis/comment_sweep_2026-10_r4.md)<!--r389802261845-->
 

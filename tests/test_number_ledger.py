@@ -250,7 +250,7 @@ class Landing(Base):
 
 
 class LandWhere(Base):
-    """`land` 는 들이는 가지가 꺼내진 작업 폴더에만 쓴다(DD-RM-79 · Q-459)."""
+    """`land` 는 들이기 단계에 든 가지가 꺼내진 작업 폴더에만 쓴다(DD-RM-79 · Q-459)."""
 
     write_number = Landing.write_number    # Landing 의 시험은 이어받지 않는다 — 바탕만 같다
 
@@ -379,7 +379,7 @@ type: work_plan
 
 
 class W21Base(Base):
-    """묶음 `W21` — 스케줄 · 상한 · 계획 밖 · 들인 가지 내리기([DD-RM-81] · [DD-RM-82] · [SR-212] · [SR-213])."""
+    """묶음 `W21` — 스케줄 · 상한 · 계획 밖 · 들이기 단계를 마친 가지 내리기([DD-RM-81] · [DD-RM-82] · [SR-212] · [SR-213])."""
 
     def plan(self, name: str, targets: str, deps: str = "없다", chain: str = "없다",
              edition: str = "안 올린다", where: Path | None = None) -> str:
@@ -558,7 +558,7 @@ class ScheduleEmptyWaveOne(W21Base):
 
 
 class FeatureAndClose(W21Base):
-    """없는 Feature 거부(E4) · 들인 가지 내리기와 다시 쓰는 가지 이름(E3 · 관찰 7)."""
+    """없는 Feature 거부(E4) · 들이기 단계를 마친 가지 내리기와 다시 쓰는 가지 이름(E3 · 관찰 7)."""
 
     def setUp(self):
         super().setUp()

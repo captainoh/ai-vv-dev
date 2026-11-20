@@ -13,9 +13,9 @@
   open-branch <가지> [--plan <계획서>] [--allow-overlap <사유>] [--allow-unscheduled <사유>]
   reserve <Q|SR|OC|IT|DD|Phase> --branch <가지> [--abbr RM] [--feature <Unit>/<Feature>] [--purpose …]
   release <별명>                            쓰지 않은 커밋 전 발급을 지운다
-  close-branch <가지>                       들인 가지를 내리고 그 회차를 남긴다
+  close-branch <가지>                       들이기 단계를 마친 가지를 내리고 그 회차를 남긴다
   list                                      누구나 — 주인 · 병렬 가지 · 발급 · 정리할 것
-  land [--branch <가지>]                    들이는 작업자 — 그 가지 몫을 커밋본 자리로 옮겨 적는다
+  land [--branch <가지>]                    들이기 단계의 작업자 — 그 가지 몫을 커밋본 자리로 옮겨 적는다
   candidates [--plan <계획서> …]            병렬 후보 — 세 겹의 확신도
   check                                     `check_all` 20단계 — 들이기 검사 · 계획 밖 파일
 
@@ -25,12 +25,12 @@
   .ledger/pending/closed/<가지>-<때>.json  닫은 회차 — 연 때 · 닫은 때 · 그때의 상한 · 받은 번호
   .ledger/pending/schedule.json            마지막으로 짠 물결 · 들이기 순서
   .ledger/pending/<공간>/<별명>.json       커밋 전 발급
-  .ledger/<공간>/<별명>.json               커밋본 — 들이는 작업자가 «Ledger: …» 로 커밋한다
+  .ledger/<공간>/<별명>.json               커밋본 — 들이기 단계의 작업자가 «Ledger: …» 로 커밋한다
 함께 열 수 상한은 장치 설정(`.surface_check.json` · git 밖)의 열쇠 `parallel_bundle_limit` 이다.
 
 🔴 호출자 확인은 실수 방지이지 인증이 아니다([SR-210]<!--r216233988305-->).
 🔴 막는 것은 «등록된 병렬 가지» 뿐이다 — 핑퐁 가지 · 따르는 저장소 · 기준 가지(원래 작업 폴더가 꺼낸 가지 · DD-RM-79)는 해당 없음이다.
-🔴 `land` 는 들이는 가지가 꺼내진 작업 폴더에만 쓴다 — 원래 작업 폴더에 쓰면 fast-forward 가 멈춘다(Q-459).
+🔴 `land` 는 들이기 단계에 든 가지가 꺼내진 작업 폴더에만 쓴다 — 원래 작업 폴더에 쓰면 fast-forward 가 멈춘다(Q-459).
 """
 from __future__ import annotations
 
@@ -605,7 +605,7 @@ def cmd_open_branch(orig: Path, a) -> int:
     others = [d.get("branch") for d in open_branches(orig) if d.get("branch") != a.branch]
     if len(others) >= lim["value"]:
         print(f"[장부] 거부 — 이 장치의 함께 열 수 상한 {lim['value']} 에 찼다(열린 가지: {', '.join(others)}). "
-              f"들인 가지는 close-branch 로 내린다 · 상한을 바꾸려면 사람의 결정을 받아 limit --set")
+              f"들이기 단계를 마친 가지는 close-branch 로 내린다 · 상한을 바꾸려면 사람의 결정을 받아 limit --set")
         return EXIT_REFUSE
     # 🔴 스케줄을 건너뛴 열기는 사유로만(DD-RM-81)
     sched = read_json(pend(orig) / SCHEDULE)
@@ -788,7 +788,7 @@ def cmd_schedule(orig: Path, a) -> int:
 
 
 def cmd_close_branch(orig: Path, a) -> int:
-    """들인 가지를 내린다 — 그 회차를 `closed/` 에 남기고 정리할 발급을 지운다(DD-RM-79)."""
+    """들이기 단계를 마친 가지를 내린다 — 그 회차를 `closed/` 에 남기고 정리할 발급을 지운다(DD-RM-79)."""
     if not need_owner(orig):
         return EXIT_REFUSE
     bf = pend(orig) / BRANCHES / f"{safe_branch(a.branch)}.json"
@@ -799,7 +799,7 @@ def cmd_close_branch(orig: Path, a) -> int:
             and not (orig / LEDGER / f.parent.name / f.name).is_file()]
     if left:
         print(f"[장부] 거부 — 커밋본이 원래 작업 폴더에 아직 없는 발급: {', '.join(left)}. "
-              f"들였으면 들이는 작업자가 land → «Ledger: …» 커밋 → fast-forward · 쓰지 않을 것이면 release")
+              f"넣었으면 들이기 단계의 작업자가 land → «Ledger: …» 커밋 → fast-forward · 쓰지 않을 것이면 release")
         return EXIT_REFUSE
     d = read_json(bf)
     lim = read_limit(orig)
@@ -896,14 +896,14 @@ def cmd_list(orig: Path, a) -> int:
 
 def cmd_land(root: Path, orig: Path, a) -> int:
     b = a.branch or current_branch(root)
-    # 🔴 들이는 가지가 꺼내진 작업 폴더에만 쓴다 — 원래 작업 폴더에 쓰면 커밋본이 추적 안 된 파일로 남아
+    # 🔴 들이기 단계에 든 가지가 꺼내진 작업 폴더에만 쓴다 — 원래 작업 폴더에 쓰면 커밋본이 추적 안 된 파일로 남아
     #    fast-forward 가 «untracked would be overwritten» 으로 멈춘다(DD-RM-79 · Q-459 · 2026-11-17)
     here = current_branch(root)
     if here != b:
         wt = branch_worktree(orig, b)
         print(f"[장부] 거부 — {root} 는 {here or '가지 없음'} 을 꺼낸 폴더라 {b} 몫을 여기 쓰지 않는다. "
               + (f"그 가지가 꺼내진 작업 폴더에서 부른다: number_ledger.py --root {wt} land"
-                 if wt else f"{b} 를 꺼낸 작업 폴더가 없다 — 들이는 작업자의 떼어 낸 작업 폴더에서 부른다"))
+                 if wt else f"{b} 를 꺼낸 작업 폴더가 없다 — 들이기 단계의 작업자의 떼어 낸 작업 폴더에서 부른다"))
         return EXIT_REFUSE
     n = 0
     for f, d in entries(orig, committed=False):

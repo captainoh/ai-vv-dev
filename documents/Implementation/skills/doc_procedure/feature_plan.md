@@ -97,14 +97,15 @@ skills/
 ├─ doc-verify/SKILL.md    check_docs.py 실행 + 결과 읽기
 ├─ doc-trace/SKILL.md     고친 코드 → 볼 문서 찾기 (역인덱스·변경 계약·grep)
 ├─ doc-ocd/ doc-syrs/ doc-sdd/ doc-impl/   사슬 층별 — 그 층에 무엇을 적나
-├─ doc-migrate/SKILL.md   문서를 «가진» project 를 옮긴다   ┐ 들이기 짝
+├─ doc-migrate/SKILL.md   문서를 «가진» project 를 옮긴다   ┐ adoption 짝
 └─ doc-seed/SKILL.md      문서가 «없는» project 에 심는다   ┘ 게이트가 서로를 가리킨다
 ```
 
 **앞 넷의 방향이 다르다** — `doc-work` 은 **시간**(앞뒤), `doc-place` 는 **자리**,
 `doc-verify` 는 **상태**, `doc-trace` 는 **관계**(코드 → 문서)를 본다.
 
-**사슬 층별 넷은 «어느 층에 적나»** 를 답하고, **들이기 짝 둘은 «남의 project 에 들일 때»** 를 답한다.
+**사슬 층별 넷은 «어느 층에 적나»** 를 답하고, **adoption 짝 둘은 «남의 project 가 이 체계를 쓰기 시작할 때»** 를 답한다
+(adoption — 다른 project 가 이 체계를 쓰기 시작하게 하는 일 · [용어집](../../../glossary.md)<!--r181968203246-->).
 
 > **이 그림이 2026-08-29 까지 «넷» 에 멈춰 있었다** — 그 사이 여섯이 늘었다.
 > 목록이라 자동으로 낡는다. 실물은 `skills/` 가 갖고 여기는 **방향만** 적는 것이 맞다.
@@ -168,6 +169,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-11-20 (`Q-516`)** — 3 절 그림과 그 아래 문장의 «들이기 짝» 을 «adoption 짝» 으로 — «들이기 단계»(landing)와 가른다 · 사람 «가) adoption (권장)» · Phase 없음(낱말만). 경위: [계획서](../../../Works/landing_words_q514_q516/work_plan.md).
 
 - **2026-11-20 (`Q-509` 묶음 1)** — [Phase 276](feature_task/phase_276.md)<!--r498667420045--> — skill description 17개에 영어 «When to use» 한 문장을 더했다(넷은 이미 영어 쓰임이 있어 그대로) · 조율은 [묶음 계획서](../../../Works/multilingual_pre_public/work_plan.md)<!--r348510132018-->(Claude Opus 5.5).
 

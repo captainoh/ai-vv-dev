@@ -328,7 +328,7 @@
     "scripts/check_docs.py": "d37a4326b4809ca13c6c864a627abaaa99705e2eefdfc0663bdc1b7aa242a750",
     "scripts/gen_tags.py": "bc99b83bb362d7147dd9c4ba2a5dcd8ae4e6783b86e5e1f19e0638d741e28a17",
     "install/install.ps1": "9426ae27dca39ee239ef8265ee5ddce356d88ddeeadb5d8184c204165ed33260",
-    ".doccheck.json": "1cefe7d352398497d71a139440a35f4b496bdad46996a8a7f36054c6c6a81842"
+    ".doccheck.json": "faa9b9d963f1e727e6a5c6cbaba6d71f2282a9764d6dcf6638d673c592cc73cb"
   },
   "documents/SDD/030_SDD_skills.md": {
     "skills/": "0dfb3a427ff403630a2d73bacb7a74e913153c4b5cdbc8ab2ce154881641aa09",
@@ -351,7 +351,7 @@
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/040_documents.md": "875bbdb068f1e3ffe76429747cb915a4c555d8fbff2ddf30bfa836ebf9da9c63",
     "documents/documentation_system/041_chain.md": "54ee8bcac9430d1d1381290cca0d029a7d3ba15c50034cb397a527764646446c",
-    "documents/documentation_system/042_non_chain.md": "e124c79eb3a033a76bbf1a21fb20e8103122fb78729ac7a27d051ec029e088c8",
+    "documents/documentation_system/042_non_chain.md": "8d8eefbd49d0b8b702ee1996afff26f9b917908fdabd2420e8b84d47c90a41fe",
     "documents/documentation_system/050_format.md": "3a73da80fc3ecdf08bab9bef24098a091ba696008311919f05193fd849fed241",
     "documents/documentation_system/053_frontmatter.md": "21e342c620bfcad01899d85d2893994b36fc889a0fe0c8076f3feef47b7c230b"
   },
@@ -410,7 +410,7 @@
     "scripts/seed_docs.py": "70a4e9e01be7a4467d1583d8dbb108b8e2b0db342af601e870a49d2838f45cb9"
   },
   "documents/SDD/040_SDD_documentation_system/033_absorb.md": {
-    "documents/documentation_system/042_non_chain.md": "e124c79eb3a033a76bbf1a21fb20e8103122fb78729ac7a27d051ec029e088c8"
+    "documents/documentation_system/042_non_chain.md": "8d8eefbd49d0b8b702ee1996afff26f9b917908fdabd2420e8b84d47c90a41fe"
   },
   "documents/SDD/040_SDD_documentation_system/034_generated.md": {
     "scripts/gen_common.py": "9361b333b7a4baf524ee59be7b9a6ea3f93e26627794335e2cf62ff402ec0b5b"

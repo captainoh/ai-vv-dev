@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 793 | 2026-11-20 | [다국어 지원의 표시 언어 바탕을 들였다 — 고르는 함수 하나 · 알림 사전 틀(ko · en) · 사전 대조와 이름 단언 시험 · 설정 열쇠 `display_language`(`Q-509` 의 일부) · `v8.317`](completed_781_810/entry_2026-11-20_q509_display_language_base.md) | — |
 | 792 | 2026-11-20 | [다국어 지원의 표시 언어를 사슬로 세웠다 — 운용 `OC-0047` · 요구 `SR-222`~`SR-226`(`SR-145` 철회) · 설계 `DD-RM-88`~`90` · `DD-TM-14` · ADR-0045 · 시험 `IT-46`~`48`(`Q-509` 의 일부) · 판 그대로](completed_781_810/entry_2026-11-20_q509_display_language_chain.md)<!--r176932288917--> | — |
 | 791 | 2026-11-20 | [들이기 낱말 정리 셋 — 요구 SR-208 근거에 시점 · 장부 코드의 맨 동사 · 채택 뜻은 `adoption`(`Q-514` · `Q-515` · `Q-516`) · 판 그대로](completed_781_810/entry_2026-11-20_q514_q516_landing_words.md) |  |
 | 790 | 2026-11-20 | [Phase 를 닫을 때 Feature 계획서 변경이력에 Phase 줄을 쓰지 않는다 — Phase 색인이 그 몫이다(`Q-513`) · `v8.316`](completed_781_810/entry_2026-11-20_q513_feature_plan_no_phase_lines.md) | — |

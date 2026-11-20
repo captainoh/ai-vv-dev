@@ -95,7 +95,7 @@ source:
 
 | 묶음 | 스킬 | 왜 한 묶음인가 |
 |---|---|---|
-| **문서 절차** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별<br>**`doc-migrate` · `doc-seed`** — 들이기 짝<br>**`doc-adopt`** — 채택 게이트<br>**`doc-language`** — 본문 언어([DD-DS-30]<!--r821061272031-->)<br>**`doc-split`** — 커진 문서 나누기([나누기절차]<!--r273417193971-->)<br>**`doc-coordinate`** — 여러 저장소의 일을 나눠 맡기기([조정절차]<!--r451867470462-->)<br>**`doc-edition`** — 규격버전 이행 | 같은 체계를 가리키고 **같이 바뀐다**<br>`doc-edition` 은 축이 다르다: 층별 넷은 «한 문서를 쓰는 법» 이고 이것은 «저장소가 규격을 따라가는 법» 이다<br>**`doc-adopt` 는 또 다른 축이다** — «어느 절차로 가나» 를 가른다([채택게이트]<!--r609750303863-->) |
+| **문서 절차** | `doc-work` · `doc-verify` · `doc-place` · `doc-trace`<br>**`doc-ocd` · `doc-syrs` · `doc-sdd` · `doc-impl`** — 사슬 층별<br>**`doc-migrate` · `doc-seed`** — adoption 짝(다른 project 가 이 체계를 쓰기 시작하게 하는 둘 · [용어집](../../glossary.md)<!--r181968203246-->)<br>**`doc-adopt`** — 채택 게이트<br>**`doc-language`** — 본문 언어([DD-DS-30]<!--r821061272031-->)<br>**`doc-split`** — 커진 문서 나누기([나누기절차]<!--r273417193971-->)<br>**`doc-coordinate`** — 여러 저장소의 일을 나눠 맡기기([조정절차]<!--r451867470462-->)<br>**`doc-edition`** — 규격버전 이행 | 같은 체계를 가리키고 **같이 바뀐다**<br>`doc-edition` 은 축이 다르다: 층별 넷은 «한 문서를 쓰는 법» 이고 이것은 «저장소가 규격을 따라가는 법» 이다<br>**`doc-adopt` 는 또 다른 축이다** — «어느 절차로 가나» 를 가른다([채택게이트]<!--r609750303863-->) |
 | **문서 도구** | `change-contract` | 다른 저장소에도 설치된다 — `boundary`가 다르다 |
 | **저장소 운용** | `subtree-absorb` · `wiki-compile` · `wiki-consult` | git·위키 운용 |
 | **변환** | `pandoc-slide-optimizer` | 문서 체계와 무관한 독립 도구 |

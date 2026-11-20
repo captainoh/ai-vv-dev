@@ -9,7 +9,7 @@ implements: [OC-0001, OC-0002, OC-0003, OC-0004, OC-0005, OC-0006,
               OC-0028, OC-0029, OC-0030, OC-0031, OC-0032, OC-0033,
               OC-0034, OC-0035, OC-0036, OC-0037, OC-0038, OC-0039,
               OC-0040, OC-0041, OC-0042, OC-0043, OC-0044,
-              OC-0045, OC-0046]
+              OC-0045, OC-0046, OC-0047]
 updated: 2026-11-17
 status: draft
 entrypoint: directory

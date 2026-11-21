@@ -1,0 +1,9 @@
+{
+  "alias": "Q-520",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261120-e",
+  "issued_at": "2026-11-21T10:59:25",
+  "by": "local_8dfbd7fa-61c5-4183-a0d8-ea68698057b9",
+  "purpose": "PowerShell comment-based help (Get-Help) is Korean only"
+}

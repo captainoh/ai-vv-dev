@@ -841,7 +841,7 @@ tag: t185390181258
 | Q-506 | `849814888794` | Q-506 |  | 수동 | [entry_2026-11-20_q506_ledger_chain_test_items.md](../Project_Task/completed_781_810/entry_2026-11-20_q506_ledger_chain_test_items.md) | (파일) | 2 |
 | Q-507 | `478875126417` | Q-507 |  | 수동 | [entry_2026-11-20_q507_dotname_assets.md](../Project_Task/completed_781_810/entry_2026-11-20_q507_dotname_assets.md) | (파일) | 1 |
 | Q-508 | `299436073638` | Q-508 |  | 수동 | [entry_2026-11-20_q508_split_verify_sibling.md](../Project_Task/completed_781_810/entry_2026-11-20_q508_split_verify_sibling.md) | (파일) | 1 |
-| Q-509 | `753184697201` | Q-509 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 14 |
+| Q-509 | `753184697201` | Q-509 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 15 |
 | Q-510 | `181964704596` | Q-510 |  | 수동 | [entry_2026-11-20_q510_feature_changelog_split.md](../Project_Task/completed_781_810/entry_2026-11-20_q510_feature_changelog_split.md) | (파일) | 1 |
 | Q-511 | `871008752458` | Q-511 |  | 수동 | [entry_2026-11-20_q511_ff_landing_terms.md](../Project_Task/completed_781_810/entry_2026-11-20_q511_ff_landing_terms.md) | (파일) | 0 |
 | Q-512 | `904528514515` | Q-512 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
@@ -852,6 +852,7 @@ tag: t185390181258
 | Q-517 | `978052838792` | Q-517 |  | 수동 | [entry_2026-11-20_q517_system_internals_split.md](../Project_Task/completed_781_810/entry_2026-11-20_q517_system_internals_split.md) | (파일) | 2 |
 | Q-518 | `981854147632` | Q-518 |  | 수동 | [entry_2026-11-20_q518_ledger_new_feature.md](../Project_Task/completed_781_810/entry_2026-11-20_q518_ledger_new_feature.md) | (파일) | 2 |
 | Q-519 | `765510127250` | Q-519 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
+| Q-520 | `719904716000` | Q-520 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |
@@ -2235,7 +2236,7 @@ tag: t185390181258
 | hardcoding_audit | `239298267164` |  |  | 수동 | [hardcoding_audit.md](../Analysis/hardcoding_audit.md) | (파일) | 2 |
 | hooks 계획서 §3 | `122266629520` | hooks 계획서 |  | 자동 | [feature_plan.md](../Implementation/rule_monitoring/hooks/feature_plan.md) | 3. 도입 순서 — 옛 Unit 계획서 §6.x | 1 |
 | hooks_2026-11-11 | `311790527047` |  |  | 수동 | [hooks_2026-11-11.md](../Analysis/code_map/020_rule_monitoring/hooks_2026-11-11.md) | (파일) | 36 |
-| install | `701349874799` |  |  | 수동 | [install.md](../Guide/install.md) | (파일) | 28 |
+| install | `701349874799` |  |  | 수동 | [install.md](../Guide/install.md) | (파일) | 29 |
 | install §1 | `614660224842` | install |  | 자동 | [install.md](../Guide/install.md) | 1. 사전 준비 — 하나라도 없으면 멈춘다 | 6 |
 | install §1.3 | `255062187652` | install |  | 자동 | [install.md](../Guide/install.md) | 1.3 PowerShell 버전 주의 | 2 |
 | install §2 | `823653478601` | install |  | 자동 | [install.md](../Guide/install.md) | 2. 스킬·에이전트·명령 배포 | 2 |
@@ -3155,7 +3156,7 @@ tag: t185390181258
 | subtree-absorb §3 | `692840319059` | subtree-absorb |  | 자동 | [SKILL.md](../../skills/subtree-absorb/SKILL.md) | 3. 🔴 함정 11건 — 전부 실측이다 | 10 |
 | subtree-absorb §4 | `578308113331` | subtree-absorb |  | 자동 | [SKILL.md](../../skills/subtree-absorb/SKILL.md) | 4. 문서 재배치 — `module형` 프로파일 | 2 |
 | subtree_split_death_2026-11-06 | `835895093201` |  |  | 수동 | [subtree_split_death_2026-11-06.md](../Analysis/subtree_split_death_2026-11-06.md) | (파일) | 2 |
-| support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](../Guide/support_and_limits.md) | (파일) | 12 |
+| support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](../Guide/support_and_limits.md) | (파일) | 13 |
 | surface_answer_recheck | `977367766052` |  |  | 수동 | [surface_answer_recheck.md](../Analysis/surface_answer_recheck.md) | (파일) | 4 |
 | surface_c2_target | `380131209114` |  |  | 수동 | [surface_c2_target.md](../Analysis/surface_c2_target.md) | (파일) | 7 |
 | surface_c2_target walkthrough §1.4 | `982835015919` | surface_c2_target walkthrough |  | 자동 | [walkthrough.md](../Works/surface_c2_target/walkthrough.md) | 1.4 새 시험이 «두 번» 물지 않았다 | 1 |
@@ -3507,7 +3508,7 @@ tag: t185390181258
 | walkthrough | `668634487414` |  |  | 수동 | [walkthrough.md](../Works/delegated_approval_q444/walkthrough.md) | (파일) | 6 |
 | walkthrough | `671011575267` |  |  | 수동 | [walkthrough.md](../Works/sdd_ds_tt_split/walkthrough.md) | (파일) | 9 |
 | walkthrough | `673028082474` |  |  | 수동 | [walkthrough.md](../Works/fence_mask_unification/walkthrough.md) | (파일) | 11 |
-| walkthrough | `677775857905` |  |  | 수동 | [walkthrough.md](../Works/multilingual_english_help/walkthrough.md) | (파일) | 4 |
+| walkthrough | `677775857905` |  |  | 수동 | [walkthrough.md](../Works/multilingual_english_help/walkthrough.md) | (파일) | 5 |
 | walkthrough | `678490220372` |  |  | 수동 | [walkthrough.md](../Works/chain_silence_table_titles/walkthrough.md) | (파일) | 3 |
 | walkthrough | `679562722097` |  |  | 수동 | [walkthrough.md](../Works/design_entry_perishables/walkthrough.md) | (파일) | 5 |
 | walkthrough | `679945860448` |  |  | 수동 | [walkthrough.md](../Works/rule_monitoring_feature_split/walkthrough.md) | (파일) | 13 |

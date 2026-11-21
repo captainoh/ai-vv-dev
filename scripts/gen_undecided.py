@@ -146,10 +146,11 @@ def run_root(doc_root: Path, today: str | None, check: bool, top: Path) -> int:
 
 
 def main() -> int:
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
-    ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다(exit 1)")
-    ap.add_argument("--today", help="«지난 날수» 의 기준일 YYYY-MM-DD — 재현 확인에 쓴다")
+    ap.add_argument("--check", action="store_true", help=DL.t("gen_undecided.help.check"))
+    ap.add_argument("--today", help=DL.t("gen_undecided.help.today"))
     a = ap.parse_args()
     top = Path(a.root).resolve()
     DL.bind(top)

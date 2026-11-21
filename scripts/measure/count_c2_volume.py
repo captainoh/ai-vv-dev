@@ -160,13 +160,14 @@ def census(root: Path) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("measure.count_c2_volume.help.description"))
     ap.add_argument("--root", required=True, type=Path)
-    ap.add_argument("--add", nargs="*", default=[], help="더해 볼 낱말")
+    ap.add_argument("--add", nargs="*", default=[], help=DL.t("measure.count_c2_volume.help.add"))
     ap.add_argument("--both", action="store_true",
-                    help="빈 줄을 뺀 «다른 자» 도 함께 보인다 — 견주기 위한 것이다")
+                    help=DL.t("measure.count_c2_volume.help.both"))
     ap.add_argument("--census", action="store_true",
-                    help="후보가 «아닌» 줄에서 때 부사를 전수로 센다")
+                    help=DL.t("measure.count_c2_volume.help.census"))
     a = ap.parse_args()
     root = a.root.resolve()
     DL.bind(root)

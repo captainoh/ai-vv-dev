@@ -49,7 +49,9 @@ description: "Set a project's document body language and translate seeded docume
 }
 ```
 
-**seed 와 검사기는 이 값을 읽지 않는다** — 읽는 것은 문서를 쓰는 AI(이 skill · `doc-work`)다.
+**seed 와 검사기는 본문을 이 언어로 쓰지 않는다** — 본문을 쓰는 것은 문서를 쓰는 AI(이 skill · `doc-work`)다.
+**알림 언어는 따로 정한다** — `.doccheck.json` 의 `display_language` 가 검사 · hook · 도구 알림과 `--help` 의 언어다.
+그 값이 없으면 이 `doc_language` 를 따르고, 그것도 없으면 한국어다(개인 덮어쓰기는 장치 설정 `.surface_check.json` — 감시 설계 [DD-RM-88]<!--r640568254027-->).
 
 ---
 
@@ -129,7 +131,7 @@ description: "Set a project's document body language and translate seeded docume
 | 하지 않는 것 | 왜 |
 |---|---|
 | 규격 문서 · 작성예시를 번역해 내기 | 규격은 한국어 그대로다 — 사람은 스스로 번역해 읽는다 |
-| 검사 · hook 알림 문장의 언어를 바꾸기 | AI 가 읽고 사용자 언어로 전한다 |
+| 검사 · hook 알림 문장의 언어를 바꾸기 | 이 skill 의 몫이 아니다 — 알림 언어는 `display_language` 가 정한다(위 «값을 정한다» 절) |
 | 구조 낱말 자체를 다른 언어로 바꾸기 | 검사가 낱말 그대로 찾는다 — 병기만 덧붙인다 |
 
 ---

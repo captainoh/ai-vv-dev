@@ -133,9 +133,10 @@ def history(root: Path, files: list[str]) -> list[tuple[str, str, str, str]]:
 
 
 def main() -> int:
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True, type=Path)
-    ap.add_argument("--history", action="store_true", help="git 이력에서 별명 갱신을 찾는다")
+    ap.add_argument("--history", action="store_true", help=DL.t("measure.count_record_tables.help.history"))
     a = ap.parse_args()
     DL.bind(a.root.resolve())
 

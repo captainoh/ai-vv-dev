@@ -143,6 +143,24 @@ def bind(root: Path) -> str:
     return _bound
 
 
+def bind_from_argv(argv: list[str] | None = None, flags: tuple[str, ...] = ("--root",)) -> str:
+    """도움말(`--help`)을 만들기 «전» 에 언어를 묶는다 — 인자에서 루트만 먼저 읽는다.
+
+    `argparse` 는 도움말 문장을 인자를 읽기 «전» 에 받는다. 그래서 `bind(root)` 를 기다리면
+    도움말만 지금 폴더의 언어로 나온다. 고르는 함수는 여전히 `resolve` 하나다(DD-RM-88) —
+    여기는 그 앞에서 루트를 찾을 뿐이다. 루트 인자가 없으면 지금 폴더.
+    """
+    args = list(sys.argv[1:] if argv is None else argv)
+    root: str | None = None
+    for i, arg in enumerate(args):
+        for flag in flags:
+            if arg == flag and i + 1 < len(args):
+                root = args[i + 1]
+            elif arg.startswith(flag + "="):
+                root = arg.split("=", 1)[1]
+    return bind(Path(root) if root else Path.cwd())
+
+
 def unbind() -> None:
     """기억한 언어를 지운다 — 시험이 쓴다."""
     global _bound

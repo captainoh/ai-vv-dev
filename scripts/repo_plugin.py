@@ -166,11 +166,12 @@ def status(root: Path, *, user: Path | None = None, engine: Path = ENGINE) -> in
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="저장소마다 꾸러미를 켜고 끄고, 켜졌는지 본다")
+    DL.bind_from_argv(argv, flags=("--repo", "--root"))  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("repo_plugin.help.description"))
     ap.add_argument("action", choices=("enable", "disable", "status"))
-    ap.add_argument("--repo", "--root", dest="repo", required=True, help="대상 저장소의 루트")
-    ap.add_argument("--dry-run", action="store_true", help="바꿀 것만 보이고 쓰지 않는다")
-    ap.add_argument("--user-settings", help="사용자 설정 파일 — 시험이 쓴다")
+    ap.add_argument("--repo", "--root", dest="repo", required=True, help=DL.t("repo_plugin.help.repo"))
+    ap.add_argument("--dry-run", action="store_true", help=DL.t("repo_plugin.help.dry_run"))
+    ap.add_argument("--user-settings", help=DL.t("repo_plugin.help.user_settings"))
     a = ap.parse_args(argv)
     DL.bind(Path(a.repo))
     user = Path(a.user_settings) if a.user_settings else None

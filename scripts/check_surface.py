@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """표면 검사기 — 바뀐 문장을 외부 검토자에게 묻고 답을 대조한다.
 
-설계: `SDD` §1(범주 `D`) · §3.11 · §3.11.1 — `documents/SDD/020_SDD_rule_monitoring/`
+설계: [SDD_RM §1]<!--r199595199472-->(범주 `D`) · [SDD_RM §3.11]<!--r286005509756--> · [SDD_RM §3.11.1]<!--r507957193423--> — `documents/SDD/020_SDD_rule_monitoring/`
 판정 기록: `Decisions/0021_surface_check_by_external_model.md`
 
 흐름
@@ -1379,45 +1379,42 @@ def reviewer_config(root: Path) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("check_surface.help.description"))
     ap.add_argument("--root", required=True, type=Path)
     ap.add_argument("--file", action="append",
-                    help="바뀐 파일 (저장소 상대경로) — 여러 번 주면 흩어 돈다(W18)")
+                    help=DL.t("check_surface.help.file"))
     ap.add_argument("--all", action="store_true",
-                    help="사슬 문서 «전수». 🔴 문서마다 수십 초가 든다")
-    ap.add_argument("--cmd", help="검토자 명령. 없으면 그 저장소의 `.surface_check.json` 의 `cmd` — "
-                                  "그것도 없으면 «건너뛴다»")
+                    help=DL.t("check_surface.help.all"))
+    ap.add_argument("--cmd", help=DL.t("check_surface.help.cmd"))
     ap.add_argument("--rules-root", type=Path, default=None,
-                    help="판정 규칙(`skills/doc-*/SKILL.md`)이 사는 저장소. "
-                         "없으면 «엔진 위치» — 검사 대상과 다른 저장소여도 된다")
+                    help=DL.t("check_surface.help.rules_root"))
     ap.add_argument("--timeout", type=int, default=REVIEW_TIMEOUT,
-                    help=f"검토자 제한 초 (기본 {REVIEW_TIMEOUT})")
-    ap.add_argument("--log", help="회차 기록 파일. 안 주면 hook 과 같은 자리 — 그 저장소 원래 작업 폴더의 부모([DD-RM-72])")
+                    help=DL.t("check_surface.help.timeout", review_timeout=REVIEW_TIMEOUT))
+    ap.add_argument("--log", help=DL.t("check_surface.help.log"))
     ap.add_argument("--no-log", action="store_true",
-                    help="기록을 남기지 않는다 — 시험처럼 회차가 아닌 호출이 쓴다(`Q-397`)")
+                    help=DL.t("check_surface.help.no_log"))
     ap.add_argument("--via", choices=VIAS, default="direct",
-                    help="부른 길 — hook 이 `hook` 을 준다. 손으로 부르면 `direct`(기본)")
-    ap.add_argument("--dry-run", action="store_true", help="프롬프트만 낸다")
+                    help=DL.t("check_surface.help.via"))
+    ap.add_argument("--dry-run", action="store_true", help=DL.t("check_surface.help.dry_run"))
     ap.add_argument("--jobs", type=int, default=SWEEP_JOBS,
-                    help=f"전수에서 동시에 부를 검토자 수 (기본 {SWEEP_JOBS})")
+                    help=DL.t("check_surface.help.jobs", sweep_jobs=SWEEP_JOBS))
     ap.add_argument("--serial", action="store_true",
-                    help="전수를 한 건씩 — 병렬과 맞대 볼 때만 쓴다")
+                    help=DL.t("check_surface.help.serial"))
     ap.add_argument("--sibling", action="store_true",
-                    help="흩은 회차의 형제다 — «다른 검토가 도는 중» 을 묻지 않는다. 부모가 자식에게 준다")
+                    help=DL.t("check_surface.help.sibling"))
     ap.add_argument("--held", action="append", default=[],
-                    help="상태를 쓰지 않을 문서 — hook 이 조정자 AI 세션이 고치지 않은 문서에 준다")
+                    help=DL.t("check_surface.help.held"))
     ap.add_argument("--budget", type=int, default=None,
-                    help="여러 문서를 흩을 때 새 검토를 띄울 수 있는 초 — hook 이 준다")
+                    help=DL.t("check_surface.help.budget"))
     ap.add_argument("--sweep", action="store_true",
-                    help="전수 회차다 — 「바뀐 자리」를 보내지 않는다. 부모가 자식에게 준다")
+                    help=DL.t("check_surface.help.sweep"))
     ap.add_argument("--defer-state", action="store_true",
-                    help="상태를 «쓰지 않고» 표지로 알린다. 전수 fan-out 의 자식과 "
-                         "조정자 AI 세션의 hook H10 이 쓴다")
+                    help=DL.t("check_surface.help.defer_state"))
     ap.add_argument("--log-file-arg",
-                    help="검토자에게 로그 파일을 주는 인자(예: agy 의 `--log-file`). "
-                         "주면 로그를 지켜보다 몫 소진에서 곧바로 끊는다 (`Q-247`)")
+                    help=DL.t("check_surface.help.log_file_arg"))
     ap.add_argument("--reentry", action="store_true",
-                    help="같은 Stop 흐름에 다시 들어온 hook 의 회차다 — 기록 행에 표지를 적는다([DD-RM-51] 5)")
+                    help=DL.t("check_surface.help.reentry"))
     a = ap.parse_args()
     root = a.root.resolve()
     DL.bind(root)                          # 화면 문장의 표시 언어 — 그 루트의 차례로 한 번 고른다(DD-RM-88)

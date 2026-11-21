@@ -194,13 +194,14 @@ def span(root: Path, since: str) -> list[str]:
 
 
 def main() -> int:
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--since", help="이 버전 «다음» 부터 최신까지의 구간을 찍는다")
-    ap.add_argument("--tag", default="", help="새로 만들 때 심을 파일 닻")
+    ap.add_argument("--since", help=DL.t("gen_migration.help.since"))
+    ap.add_argument("--tag", default="", help=DL.t("gen_migration.help.tag"))
     ap.add_argument("--today", default="")
-    ap.add_argument("--start", default="", help="이 버전부터 빈 칸을 «조른다» (래칫)")
+    ap.add_argument("--start", default="", help=DL.t("gen_migration.help.start"))
     a = ap.parse_args()
     root = Path(a.root).resolve()
     DL.bind(root)

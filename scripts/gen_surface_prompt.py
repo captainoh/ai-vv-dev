@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 """표면 검토 프롬프트 생성기 — `SKILL.md` 에서 뽑아 만든다.
 
-설계: `SDD` §1(범주 `D`) · §3.11 — `documents/SDD/020_SDD_rule_monitoring/`
+설계: [SDD_RM §1]<!--r199595199472-->(범주 `D`) · [SDD_RM §3.11]<!--r286005509756--> — `documents/SDD/020_SDD_rule_monitoring/`
 
 왜 생성기인가
-  규칙의 정본은 `SKILL.md` 다([ADR-0021] §3). 프롬프트에 규칙을 손으로 옮겨 적으면
-  사본이 되어 갈라진다. 기계가 매번 다시 뽑으면 낡을 몸이 없다(체계 §5.5).
+  규칙의 정본은 `SKILL.md` 다([ADR-0021 §3]<!--r825763168345-->). 프롬프트에 규칙을 손으로 옮겨 적으면
+  사본이 되어 갈라진다. 기계가 매번 다시 뽑으면 낡을 몸이 없다([체계 §5.5]<!--r486376480671-->).
 
-  🔴 skill 을 «부르는» 방식은 기각됐다 — 통제 비교에서 3/3 → 1/3 이었다([ADR-0021] §3).
+  🔴 skill 을 «부르는» 방식은 기각됐다 — 통제 비교에서 3/3 → 1/3 이었다([ADR-0021 §3]<!--r825763168345-->).
      불러 놓고도 그 기준으로 판정하지 않는다. 그래서 «뽑아서 넣는다».
 
 무엇을 읽나
@@ -21,7 +21,7 @@
 
 가드가 필수다
   없이 돌리면 검토자가 작업공간 규약(작업 원칙 WP-3.3·WP-3.6)을 따라
-  계획서를 먼저 쓰려 한다 — 실측에서 **6회 중 4회가 그 자리에서 멈췄다**([ADR-0021] §2.4).
+  계획서를 먼저 쓰려 한다 — 실측에서 **6회 중 4회가 그 자리에서 멈췄다**([ADR-0021 §2.4]<!--r825763168345-->).
 """
 from __future__ import annotations
 
@@ -29,6 +29,8 @@ import argparse
 import re
 import sys
 from pathlib import Path
+
+import display_language as DL  # 도움말 문장은 언어별 사전에서 꺼낸다
 
 LAYER_SKILL = {"MRS": "doc-ocd", "OCD": "doc-ocd", "SyRS": "doc-syrs", "SDD": "doc-sdd"}
 # 🔴 `MRS` 는 그 층을 이끄는 skill 이 없어 `doc-ocd` 를 빌리되 «공통 물음(`C*`)만» 던진다
@@ -163,13 +165,14 @@ def build(rules: Path, layer: str, target: Path, body: str | None = None) -> str
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    DL.bind_from_argv(flags=())  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("gen_surface_prompt.help.description"))
     # 🔴 옛 `--root`(대상 저장소)는 «없앴다» — 뜻이 뒤바뀌어 조용히 틀리느니
     #    그 인자를 쓰던 명령이 그 자리에서 실패하는 편이 낫다.
     ap.add_argument("--rules-root", type=Path, default=None,
-                    help="판정 규칙이 사는 저장소. 없으면 «엔진 위치»")
+                    help=DL.t("gen_surface_prompt.help.rules_root"))
     ap.add_argument("--layer", required=True, choices=sorted(LAYER_SKILL))
-    ap.add_argument("--target", required=True, help="검토할 문서 경로")
+    ap.add_argument("--target", required=True, help=DL.t("gen_surface_prompt.help.target"))
     a = ap.parse_args()
     print(build(a.rules_root or rules_root(), a.layer, a.target))
     return 0

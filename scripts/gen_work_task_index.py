@@ -222,13 +222,14 @@ def next_phase(path: Path) -> tuple[int, str]:
 
 
 def main() -> int:
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
-    ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
+    ap.add_argument("--check", action="store_true", help=DL.t("gen_work_task.help.check"))
     ap.add_argument("--doc", default=None,
-                    help="Feature 폴더 하나만 (root 기준 상대경로). 없으면 자동 발견")
+                    help=DL.t("gen_work_task.help.doc"))
     ap.add_argument("--next", default=None, metavar="FEATURE",
-                    help="그 Feature 의 다음 빈 Phase 번호를 답한다 — 사람이 ls 로 고르지 않는다")
+                    help=DL.t("gen_work_task.help.next"))
     a = ap.parse_args()
     root = Path(a.root).resolve()
     DL.bind(root)

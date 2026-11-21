@@ -660,12 +660,25 @@ def material_of(root: Path, where: str) -> str:
     """답이 «무엇에서 나왔나» — 낡은 재료로 답하면 조용히 틀린다.
 
     🔴 이 루트는 사전이 아니라 «지금 훑은 것» 이다 — 사전 날짜를 찍으면 거짓이 된다.
+    화면에만 나가는 문장이라 표시 언어로 꺼낸다(`Q-509` 묶음 2-5).
     """
     if where in ("이 루트", "형제 루트"):
-        return "지금 훑음"
+        return DL.t("gen_tags.material.scanned")
     if where == "규격 저장소":
-        return f"규격 사전 {updated_of(spec_dict())}"
-    return f"밖 캐시 {updated_of(root / DOCS / EXT_INDEX)}"
+        return DL.t("gen_tags.material.spec_dict", date=updated_of(spec_dict()))
+    return DL.t("gen_tags.material.cache", date=updated_of(root / DOCS / EXT_INDEX))
+
+
+# 🔴 `resolve_one` 의 «어디서» 값은 코드가 비교에 쓰는 데이터라 한국어 그대로 둔다 —
+#    화면에 낼 때만 이 표로 알림 이름을 찾는다(`Q-509` 묶음 2-5 · 사람 «다섯 다 가 (권고)»).
+WHERE_NAME = {"이 루트": "gen_tags.where.this_root", "형제 루트": "gen_tags.where.sibling_root",
+              "규격 저장소": "gen_tags.where.spec_repo", "캐시": "gen_tags.where.cache"}
+
+
+def where_text(where: str) -> str:
+    """«어디서» 값의 화면 문장 — 표에 없는 값은 그대로 낸다."""
+    name = WHERE_NAME.get(where)
+    return DL.t(name) if name else where
 
 
 def anchor_path(root: Path, rel: str) -> Path:
@@ -1815,46 +1828,46 @@ def _doc_roots(root: Path) -> list[Path]:
 
 
 def main() -> int:
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
-    ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
+    ap.add_argument("--check", action="store_true", help=DL.t("gen_tags.help.check"))
     ap.add_argument("--sync-refs", "--sync-skills", action="store_true",
                     dest="sync_refs",
-                    help="documents/·skills/·profiles/·directives/ 의 절 참조를 사전에 맞춘다")
+                    help=DL.t("gen_tags.help.sync_refs"))
     ap.add_argument("--refs-only", action="store_true", dest="refs_only",
-                    help="`--sync-refs` 로 참조만 맞추고 Tag 사전은 쓰지 않는다 — 병렬 묶음의 작업 단계(DD-TT-04)")
+                    help=DL.t("gen_tags.help.refs_only"))
     ap.add_argument("--rename", action="store_true",
-                    help="회수됨 — `--sync-refs` 로 흡수됐다. 알리고 `--sync-refs` 로 돈다")
+                    help=DL.t("gen_tags.help.rename"))
     # 🔴 «추론» 은 기본에서 뺀다(`DD-TT-04`) — 조회는 열쇠로 대상이 확정되지만
     #    추론은 겹칠 수 있는 값으로 고르므로 틀릴 수 있다.
     ap.add_argument("--auto-key", action="store_true",
-                    help="열쇠 «없는» 절 참조에 열쇠를 붙인다(추론 — 기본에서는 안 한다)")
+                    help=DL.t("gen_tags.help.auto_key"))
     ap.add_argument("--suggest-refs", action="store_true", dest="suggest",
-                    help="붙일 «후보» 만 낸다 — 쓰지 않는다(파일 · 줄 · 제안 표기)")
+                    help=DL.t("gen_tags.help.suggest_refs"))
     ap.add_argument("--convert-links", action="store_true", dest="convert",
-                    help="열쇠 없는 .md 링크에 열쇠를 붙인다(조회)")
+                    help=DL.t("gen_tags.help.convert_links"))
     ap.add_argument("--fuse-anchors", action="store_true", dest="fuse",
-                    help="한 줄에 여럿인 닻을 표시 글자가 같은 것끼리 접고 참조를 옮긴다 · 다르면 알리고 둔다"
-                         "(`--check` 와 함께 부르면 쓰지 않고 찍기만 한다)")
+                    help=DL.t("gen_tags.help.fuse_anchors"))
     ap.add_argument("--plant-anchors", action="store_true", dest="plant",
-                    help="documents/ 의 모든 .md frontmatter 에 파일 닻을 심는다(멱등)")
+                    help=DL.t("gen_tags.help.plant_anchors"))
     ap.add_argument("--plant-head-table", action="store_true", dest="plant_head",
-                    help="머리글 표 위에 `<!--tag:head_table-->` 를 심는다(멱등 · 대조용)")
+                    help=DL.t("gen_tags.help.plant_head_table"))
     ap.add_argument("--mint", type=int, default=0, metavar="N",
-                    help="«절 닻» 에 쓸 새 번호 N 개를 뽑는다 — 쓰지 않고 찍기만 한다")
+                    help=DL.t("gen_tags.help.mint"))
     ap.add_argument("--external", action="store_true", dest="external",
-                    help="밖 이름 캐시(`Tag_external.md`)를 통째로 다시 만든다")
-    ap.add_argument("--context", default="", metavar="r<번호>",
-                    help="번호 하나로 절 본문과 이웃을 함께 본다 (DD-TT-12) — 아무것도 고치지 않는다")
+                    help=DL.t("gen_tags.help.external"))
+    ap.add_argument("--context", default="", metavar=DL.t("gen_tags.help.metavar_number"),
+                    help=DL.t("gen_tags.help.context"))
     ap.add_argument("--lines", type=int, default=CONTEXT_LINES, metavar="N",
-                    help=f"--context 본문 상한 줄 수 (기본 {CONTEXT_LINES})")
+                    help=DL.t("gen_tags.help.lines", context_lines=CONTEXT_LINES))
     ap.add_argument("--neighbors", type=int, default=CONTEXT_NEIGHBORS, metavar="M",
-                    help=f"--context 이웃 상한 건수 (기본 {CONTEXT_NEIGHBORS})")
-    ap.add_argument("--resolve", default="", metavar="r<번호>",
-                    help="번호 하나를 넷의 차례로 풀어 찍는다 — 아무것도 고치지 않는다")
+                    help=DL.t("gen_tags.help.neighbors", context_neighbors=CONTEXT_NEIGHBORS))
+    ap.add_argument("--resolve", default="", metavar=DL.t("gen_tags.help.metavar_number"),
+                    help=DL.t("gen_tags.help.resolve"))
     ap.add_argument("--next-queue", action="store_true", dest="next_queue",
-                    help="다음 대기열 번호 — 발급 최대를 «닻» 으로 센다(조회)")
-    ap.add_argument("--date", default=None, help="머리 frontmatter 의 updated")
+                    help=DL.t("gen_tags.help.next_queue"))
+    ap.add_argument("--date", default=None, help=DL.t("gen_tags.help.date"))
     a = ap.parse_args()
     root = Path(a.root).resolve()
     DL.bind(root)                                    # 화면 알림의 언어 — 루트를 받은 직후 한 번
@@ -1921,7 +1934,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         if where == "미해소":
             print(DL.t("gen_tags.unresolved", num=num))
             return 1
-        print(DL.t("gen_tags.resolved", num=num, where=where))
+        print(DL.t("gen_tags.resolved", num=num, where=where_text(where)))
         print(DL.t("gen_tags.resolved_alias", alias=v["alias"], origin=v["origin"]))
         print(DL.t("gen_tags.resolved_file", file=v["file"], section=v["section"]))
         return 0
@@ -1947,7 +1960,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         if where == "미해소":
             print(DL.t("gen_tags.unresolved", num=num))
             return 1
-        print(DL.t("gen_tags.context_resolved", num=num, where=where,
+        print(DL.t("gen_tags.context_resolved", num=num, where=where_text(where),
                    material=material_of(root, where)))
         print(DL.t("gen_tags.resolved_alias", alias=v["alias"], origin=v["origin"]))
         print(DL.t("gen_tags.resolved_file", file=v["file"], section=v["section"]))

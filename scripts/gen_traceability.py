@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """사슬 집계 생성기 — `documents/Traceability.md` 의 «표 본문» 만 갈아 끼운다.
 
-설계: `SDD` §2 · 체계 §5.2.0(`traceability` · v8.152)
+설계: [SDD_RM §10]<!--r199281884634--> · [체계 §5.2.0]<!--r227778700382-->(`traceability` · v8.152)
 
 왜 생성기인가
   정본은 이미 기계가 읽는 자리에 있다 — `implements`·`verifies`·이행표.
@@ -178,9 +178,10 @@ def generated_lines(text: str) -> set[int]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("gen_trace.help.description"))
     ap.add_argument("--root", required=True, type=Path)
-    ap.add_argument("--check", action="store_true", help="어긋나는지만 본다")
+    ap.add_argument("--check", action="store_true", help=DL.t("gen_trace.help.check"))
     a = ap.parse_args()
     root = a.root.resolve()
     DL.bind(root)

@@ -440,19 +440,18 @@ def process(path, apply):
 
 
 def main():
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser(
-        description="옛 문서의 frontmatter 를 문서 관리 체계 규격으로 정규화한다")
-    ap.add_argument("--root", required=True, help="프로젝트의 documents 디렉토리")
+        description=DL.t("normalize.help.description"))
+    ap.add_argument("--root", required=True, help=DL.t("normalize.help.root"))
     ap.add_argument("--apply", action="store_true",
-                    help="실제로 고친다. 없으면 DRY-RUN")
+                    help=DL.t("normalize.help.apply"))
     ap.add_argument("--git-root", default=None,
-                    help="본문에 날짜가 없을 때 git 최초 커밋일을 구할 저장소. "
-                         "생략하면 --root 에서 위로 올라가며 .git 을 찾는다")
+                    help=DL.t("normalize.help.git_root"))
     ap.add_argument("--git-prefix", default=None,
-                    help="저장소 안에서 documents 가 놓인 위치(기본 'documents'). "
-                         "🔴 사본에서 돌릴 때만 필요하다")
+                    help=DL.t("normalize.help.git_prefix"))
     ap.add_argument("--no-git", action="store_true",
-                    help="git 폴백을 끈다")
+                    help=DL.t("normalize.help.no_git"))
     a = ap.parse_args()
 
     global ROOT, GIT_ROOT, GIT_PREFIX

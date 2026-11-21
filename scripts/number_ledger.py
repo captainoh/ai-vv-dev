@@ -1151,8 +1151,9 @@ def ledger_queue_numbers(root: Path) -> set[int]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--root", default=".", help="저장소(작업 폴더) — 조정자는 늘 준다")
+    DL.bind_from_argv(argv)  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("ledger.help.description"))
+    ap.add_argument("--root", default=".", help=DL.t("ledger.help.root"))
     # 🔴 `--root` 를 명령 «뒤» 에도 받는다 — `check_all` 은 루트를 맨 끝에 붙인다.
     #    명령 쪽 기본값을 두지 않는다(SUPPRESS) — 두면 앞에서 준 값을 덮는다(overwrite).
     common = argparse.ArgumentParser(add_help=False)

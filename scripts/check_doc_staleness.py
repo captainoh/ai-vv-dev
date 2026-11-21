@@ -793,28 +793,26 @@ def _print_report(f: dict) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="문서 신선도(provenance) 검사 — SyRS SR-34")
-    ap.add_argument("--root", default=".", help="프로젝트 루트 (절대경로 하드코딩 금지)")
-    ap.add_argument("--scan", nargs="*", default=DEFAULT_SCAN, help=f"스캔 디렉토리(기본: {DEFAULT_SCAN})")
-    ap.add_argument("--baseline", default=None, help=f"기준선 JSON 경로(기본: <root>/{DEFAULT_BASELINE})")
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("staleness.help.description"))
+    ap.add_argument("--root", default=".", help=DL.t("staleness.help.root"))
+    ap.add_argument("--scan", nargs="*", default=DEFAULT_SCAN, help=DL.t("staleness.help.scan", default_scan=DEFAULT_SCAN))
+    ap.add_argument("--baseline", default=None, help=DL.t("staleness.help.baseline", default_baseline=DEFAULT_BASELINE))
     ap.add_argument("--update", action="store_true",
-                    help="현재 해시를 기준선에 기록·갱신 — 🔴 문서를 «고친 뒤에만» 돌린다")
+                    help=DL.t("staleness.help.update"))
     ap.add_argument("--migrate-baseline", action="store_true",
-                    help="기준선을 줄끝을 접은 값으로 옮기고 고아 키를 걷는다 — 문서 루트마다 한 번 · "
-                         "CRLF 로 받은 작업 사본에서 돌린다 · STALE 수는 그대로다")
-    ap.add_argument("--json", action="store_true", help="JSON 출력")
-    ap.add_argument("--source", metavar="경로", action="append",
-                    help="그 문서의 «이 근거만» 찍는다 — `--file` 과 함께 쓴다 "
-                         "(여러 번 줄 수 있다 · Q-219) · `--all-users` 와 함께면 그 근거를 둔 문서 전부")
+                    help=DL.t("staleness.help.migrate_baseline"))
+    ap.add_argument("--json", action="store_true", help=DL.t("staleness.help.json"))
+    ap.add_argument("--source", metavar=DL.t("staleness.help.metavar_path"), action="append",
+                    help=DL.t("staleness.help.source"))
     ap.add_argument("--all-users", action="store_true", dest="all_users",
-                    help="`--source` 의 근거를 둔 문서 «전부» 의 쌍 — `--update` 없이는 미리보기만 (Q-365)")
-    ap.add_argument("--file", metavar="경로",
-                    help="이 문서 하나만 본다 — `--update` 와 함께면 «부분 갱신» 이다 "
-                         "(Q-126 · 읽은 것만 찍는다)")
+                    help=DL.t("staleness.help.all_users"))
+    ap.add_argument("--file", metavar=DL.t("staleness.help.metavar_path"),
+                    help=DL.t("staleness.help.file"))
     ap.add_argument("--all-roots", action="store_true",
-                    help="흡수한 Unit 의 documents/ 도 «루트마다» 검사 — 기준선도 루트마다")
-    ap.add_argument("--who-uses", nargs="+", metavar="경로",
-                    help="이 경로를 근거로 «선언한» 문서를 찾는다 (역인덱스 · doc-trace 1단)")
+                    help=DL.t("staleness.help.all_roots"))
+    ap.add_argument("--who-uses", nargs="+", metavar=DL.t("staleness.help.metavar_path"),
+                    help=DL.t("staleness.help.who_uses"))
     args = ap.parse_args()
 
     root = Path(args.root).resolve()

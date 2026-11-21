@@ -150,11 +150,12 @@ def discover(root: Path) -> list[Path]:
 
 
 def main() -> int:
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
-    ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다")
+    ap.add_argument("--check", action="store_true", help=DL.t("gen_changelog.help.check"))
     ap.add_argument("--doc", default=None,
-                    help="문서 폴더 하나만 (root 기준 상대경로). 없으면 자동 발견")
+                    help=DL.t("gen_changelog.help.doc"))
     a = ap.parse_args()
     root = Path(a.root).resolve()
     DL.bind(root)

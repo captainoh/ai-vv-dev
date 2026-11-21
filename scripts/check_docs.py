@@ -9535,46 +9535,40 @@ def report(findings: list[Finding], root: Path, docs: str, held_n: int = 0) -> N
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="문서 서식·정합성 검사 (읽기 전용)")
-    ap.add_argument("--root", default=".", help="프로젝트 루트 (절대경로 하드코딩 금지)")
-    ap.add_argument("--docs", default="documents", help="문서 디렉토리 이름")
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("check_docs.help.description"))
+    ap.add_argument("--root", default=".", help=DL.t("check_docs.help.root"))
+    ap.add_argument("--docs", default="documents", help=DL.t("check_docs.help.docs"))
     # 🔴 «자기 축이 열린» 폴더 — 주 축이 그 자리를 판정하지 않는다 (Q-200 · ADR-0035).
     #    정본은 `check_all.CHECKS` 다 — 여기 기본값을 두면 두 벌이 갈라진다.
     ap.add_argument("--axis-dirs", nargs="*", default=[], dest="axis_dirs",
-                    metavar="DIR", help="자기 검사 축이 열린 폴더 (주 축의 보충 판정에서 뺀다)")
-    ap.add_argument("--json", action="store_true", help="기계용 출력")
-    ap.add_argument("--strict", action="store_true", help="경고(W·L·F2·D1)도 실패로 본다")
+                    metavar="DIR", help=DL.t("check_docs.help.axis_dirs"))
+    ap.add_argument("--json", action="store_true", help=DL.t("check_docs.help.json"))
+    ap.add_argument("--strict", action="store_true", help=DL.t("check_docs.help.strict"))
     ap.add_argument("--metrics", action="store_true",
-                    help="가독성 지표 분포만 출력 (임계값 판정 없음)")
+                    help=DL.t("check_docs.help.metrics"))
     ap.add_argument("--print-config", action="store_true", dest="print_config",
-                    help="실효 설정을 «자리·출처» 와 함께 찍는다 — 파일이 없으면 «없음» "
-                         "(SR-72). 🔴 읽기 전용이다 — 어디에도 쓰지 않는다")
-    ap.add_argument("--file", help="이 파일 하나만 검사 (저장소 단위 검사 W4·D1 은 제외)")
+                    help=DL.t("check_docs.help.print_config"))
+    ap.add_argument("--file", help=DL.t("check_docs.help.file"))
     ap.add_argument("--update-baseline", action="store_true",
-                    help=f"지금 경고 건수를 {BASELINE_NAME} 에 굳힌다 (SDD §5.2). "
-                         "🔴 «문서를 실제로 고친 뒤에만» 돌린다 — 고치지 않고 올리면 우회다")
+                    help=DL.t("check_docs.help.update_baseline", baseline_name=BASELINE_NAME))
     ap.add_argument("--deploy-root",
-                    help="배포된 자리 — 그 «폴더» 를 준다(비재귀). 배포본에 닻이 있으면 D15 가 "
-                         "알린다(SDD §13 · DD-RM-11). 안 주면 그 판정을 건너뛴다")
+                    help=DL.t("check_docs.help.deploy_root"))
     ap.add_argument("--all-roots", action="store_true",
-                    help="문서 루트를 «전수»로 돈다 — subtree 를 흡수하면 여럿이다(체계 §2.2). "
-                         "루트마다 임계값과 상대 링크를 따로 판정하고 결과를 나눠 낸다")
+                    help=DL.t("check_docs.help.all_roots"))
     ap.add_argument("--subroots-only", action="store_true",
-                    help="--all-roots 에서 주 루트(--root 자신)를 뺀다 — check_all 8단계가 넘긴다. "
-                         "주 루트는 3단계가 기준선 대조와 함께 본다(SDD §2.3 · Q-240)")
+                    help=DL.t("check_docs.help.subroots_only"))
     g = ap.add_argument_group(
-        "가독성 임계값",
-        f"기본값은 2026-07-31 측정에서 나온 값이다. 저장소마다 분포가 다르므로 "
-        f"여기서 덮어쓰거나 <root>/{CONFIG_NAME} 에 적어 둘 수 있다 "
-        f"(우선순위: 인자 > 설정파일 > 기본값). 조일 때는 --metrics 로 분포를 먼저 본다.")
+        DL.t("check_docs.help.thresholds_title"),
+        DL.t("check_docs.help.thresholds_description", config_name=CONFIG_NAME))
     g.add_argument("--max-bold", type=float, dest="bold_per10",
-                   help=f"W5 볼드 밀도 상한 (/10줄, 기본 {MAX_BOLD_PER_10:g})")
+                   help=DL.t("check_docs.help.max_bold", max_bold_per_10=f"{MAX_BOLD_PER_10:g}"))
     g.add_argument("--max-overflow", type=float, dest="overflow_pct",
-                   help=f"W6 폭 {TERM_WIDTH}칸 초과 비율 상한 (%%, 기본 {MAX_OVERFLOW_PCT:g})")
+                   help=DL.t("check_docs.help.max_overflow", term_width=TERM_WIDTH, max_overflow_pct=f"{MAX_OVERFLOW_PCT:g}"))
     g.add_argument("--max-cols", type=int, dest="table_cols",
-                   help=f"W7 표 열 수 상한 (기본 {MAX_TABLE_COLS})")
+                   help=DL.t("check_docs.help.max_cols", max_table_cols=MAX_TABLE_COLS))
     g.add_argument("--min-lines", type=int, dest="min_lines",
-                   help=f"W5·W6 판정 최소 줄 수 (기본 {MIN_LINES_FOR_METRIC})")
+                   help=DL.t("check_docs.help.min_lines", min_lines_for_metric=MIN_LINES_FOR_METRIC))
     args = ap.parse_args()
 
     root = Path(args.root).resolve()

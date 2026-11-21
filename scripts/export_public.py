@@ -1007,21 +1007,22 @@ def gate_line(g: Gate) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="공개본 내보내기 — 사본 · 정리 · 대응표 · 관문 · 이어짐 · 보내기")
-    ap.add_argument("--repo", type=Path, default=HERE.parent, help="작업 저장소(기본: 이 도구의 저장소)")
+    DL.bind_from_argv(flags=("--repo",))  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("export.help.description"))
+    ap.add_argument("--repo", type=Path, default=HERE.parent, help=DL.t("export.help.repo"))
     ap.add_argument("--out", type=Path, default=None,
-                    help="출력 폴더(저장소 · 작업공간 밖의 빈 폴더) — 주지 않으면 장치 설정 out_root 아래에 회차 폴더를 짓는다")
-    ap.add_argument("--clean", type=Path, nargs="+", default=None, metavar="출력",
-                    help="출력 폴더를 지운다 — 그 출력에만 있는 것을 옮긴 뒤에만(공개용 원격에 닿아야 한다)")
-    ap.add_argument("--config", type=Path, default=None, help="장치 설정(기본: <repo>/local.config.yaml)")
-    ap.add_argument("--push", action="store_true", help="관문을 다 지나면 공개용 원격에 보낸다")
-    ap.add_argument("--no-self", action="store_true", help="공개본 자체 관문을 건너뛴다 — 그러면 보내지 않는다")
+                    help=DL.t("export.help.out"))
+    ap.add_argument("--clean", type=Path, nargs="+", default=None, metavar=DL.t("export.help.metavar_out"),
+                    help=DL.t("export.help.clean"))
+    ap.add_argument("--config", type=Path, default=None, help=DL.t("export.help.config"))
+    ap.add_argument("--push", action="store_true", help=DL.t("export.help.push"))
+    ap.add_argument("--no-self", action="store_true", help=DL.t("export.help.no_self"))
     ap.add_argument("--keep", action="store_true",
-                    help="끝에 규칙 파일 · 기준 사본을 지우지 않는다 — 진단할 때만(값이 개인 정보다)")
+                    help=DL.t("export.help.keep"))
     ap.add_argument("--verify", action="store_true",
-                    help="내보내지 않고 1겹 검증만 — 받은 그대로를 가짜 홈 · 빈 가상환경에서 설치 · 적용 · 검사 · 시험")
+                    help=DL.t("export.help.verify"))
     ap.add_argument("--source", default=None,
-                    help="--verify 가 받을 곳(기본: 공개용 원격) — 공개 뒤에는 --push 없이 내보낸 <out>/copy 를 준다")
+                    help=DL.t("export.help.source"))
     a = ap.parse_args()
     repo = a.repo.resolve()
     DL.bind(repo)

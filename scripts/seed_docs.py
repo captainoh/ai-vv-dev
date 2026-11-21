@@ -685,15 +685,16 @@ def register_triggers(docs: Path, skels: list) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="새 project 에 문서 seed 를 심는다")
-    ap.add_argument("--root", default=".", help="project 루트 (절대경로 하드코딩 금지)")
-    ap.add_argument("--type", choices=sorted(TYPES), help="project 유형 — 사람이 고른다")
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("seed.help.description"))
+    ap.add_argument("--root", default=".", help=DL.t("seed.help.root"))
+    ap.add_argument("--type", choices=sorted(TYPES), help=DL.t("seed.help.type"))
     ap.add_argument("--project-name", metavar="NAME",
-                    help="진입점 이름에 넣을 project 이름 — 안 주면 폴더 이름을 쓴다")
-    ap.add_argument("--dry-run", action="store_true", help="심지 않고 계획만 보여 준다")
-    ap.add_argument("--check", action="store_true", help="본보기가 전수 있는지만 본다")
+                    help=DL.t("seed.help.project_name"))
+    ap.add_argument("--dry-run", action="store_true", help=DL.t("seed.help.dry_run"))
+    ap.add_argument("--check", action="store_true", help=DL.t("seed.help.check"))
     ap.add_argument("--add-feature", metavar="UNIT/FEATURE",
-                    help="문서가 «있는» project 에 Feature 를 연다 — Unit 은 묻는다")
+                    help=DL.t("seed.help.add_feature"))
     args = ap.parse_args()
     DL.bind(Path(args.root).resolve())
 

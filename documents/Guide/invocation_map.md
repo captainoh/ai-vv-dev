@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-20
+updated: 2026-11-21
 status: reviewed
 tag: t888072314972
 source:
@@ -144,6 +144,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | `test_dirs`    | `tests`·`test`              | 다른 이름의 시험 폴더 주석이 `검사 R3` 밖에 남는다 |
 | `anchor_home`  | `documents`                 | 닻을 엉뚱한 자리에서 찾는다       |
 | `anchor_extra` | `profiles`                  | 자기 축 없는 폴더가 안 잡힌다     |
+| `display_language` | `doc_language` → `ko` | 알림 · `--help` 가 본문 언어로 나온다(그것도 없으면 한국어) |
 
 ### 경로-4 : 사람이 **지정하지 않아도** 도는 것
 
@@ -542,6 +543,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-11-21** — `.doccheck.json` 열쇠 표에 `display_language` 행을 더했다(Claude Opus 5.5 · `Q-509` 구현 묶음 2-5).
 
 - **2026-11-20** — `OC-0041` 칸의 «들이는 작업자» → «들이기 단계(landing) 작업자»(대기열 `Q-511` · Claude Opus 5.5).
 

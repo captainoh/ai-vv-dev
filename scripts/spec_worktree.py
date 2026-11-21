@@ -263,14 +263,14 @@ def remove(repo: Path, path: Path, *, dry_run: bool = False) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="규격 저장소의 떼어 낸 작업 폴더(worktree)를 준비하고 지운다")
+    DL.bind_from_argv(argv, flags=("--repo",))  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("spec_worktree.help.description"))
     ap.add_argument("action", choices=("prepare", "remove"))
-    ap.add_argument("--repo", required=True, help="원래 작업 폴더(규격 저장소의 루트)")
-    ap.add_argument("--path", help="떼어 낸 작업 폴더의 자리 — 작업공간 밖 · 없으면 `<작업공간의 부모>/0.spec_worktrees/<가지>`"
-                                   " (지우기에는 반드시 준다)")
-    ap.add_argument("--branch", default="", help="새 가지 이름 — 없으면 `<약자>-worker-<YYYYMMDD>`")
-    ap.add_argument("--dry-run", action="store_true", help="할 것만 보이고 쓰지 않는다")
-    ap.add_argument("--user-settings", help="사용자 설정 파일 — 시험이 쓴다")
+    ap.add_argument("--repo", required=True, help=DL.t("spec_worktree.help.repo"))
+    ap.add_argument("--path", help=DL.t("spec_worktree.help.path"))
+    ap.add_argument("--branch", default="", help=DL.t("spec_worktree.help.branch"))
+    ap.add_argument("--dry-run", action="store_true", help=DL.t("spec_worktree.help.dry_run"))
+    ap.add_argument("--user-settings", help=DL.t("spec_worktree.help.user_settings"))
     a = ap.parse_args(argv)
     DL.bind(Path(a.repo))
     if a.action == "remove":

@@ -486,15 +486,35 @@ def report(root: Path, top: Path, prefix: str, base: str, engine: Path, before_r
     return 0
 
 
+def _help(name: str) -> str:
+    """도움말 문장 — 엔진(사전 자리)을 못 찾았으면 이름을 그대로 낸다(DD-RM-89 «사전에 없는 이름은 이름 자체»)."""
+    return _DL.t(name) if _DL is not None else name
+
+
+def _argv_value(flag: str) -> str | None:
+    """인자에서 그 값만 미리 읽는다 — 도움말을 만들기 «전» 에 엔진 자리를 알아야 한다."""
+    args = sys.argv[1:]
+    for i, arg in enumerate(args):
+        if arg == flag and i + 1 < len(args):
+            return args[i + 1]
+        if arg.startswith(flag + "="):
+            return arg.split("=", 1)[1]
+    return None
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="나눈 뒤 확인 — DD-SK-01")
-    ap.add_argument("--root", default=".", help="저장소(문서 루트의 부모) — 절대경로 하드코딩 금지")
-    ap.add_argument("--entry", help="나눈 뒤의 진입 파일 (루트 기준)")
-    ap.add_argument("--original", help="나누기 전 경로 — 진입 파일 경로를 지키는 꼴이면 생략")
+    try:   # 도움말도 표시 언어로 — 엔진(사전 자리)을 먼저 찾고 인자의 루트로 묶는다(DD-RM-88)
+        _load_dl(find_engine(_argv_value("--engine"))).bind_from_argv()
+    except Fail:
+        pass   # 엔진을 못 찾으면 도움말은 이름으로 나온다 — 실행은 아래 find_engine 이 같은 까닭으로 멈춘다
+    ap = argparse.ArgumentParser(description=_help("split_verify.help.description"))
+    ap.add_argument("--root", default=".", help=_help("split_verify.help.root"))
+    ap.add_argument("--entry", help=_help("split_verify.help.entry"))
+    ap.add_argument("--original", help=_help("split_verify.help.original"))
     ap.add_argument("--parts", nargs="+", metavar="FILE",
-                    help="번호 형제 파일 꼴 — 새로 뗀 파일 (루트 기준). 주면 나뉜 집합이 진입 파일(원래 파일)과 이것들이다")
-    ap.add_argument("--base", default="HEAD", help="나누기 전 상태의 커밋 (기본 HEAD)")
-    ap.add_argument("--engine", help="판정 엔진 폴더 — <ai_agent_skills>/scripts")
+                    help=_help("split_verify.help.parts"))
+    ap.add_argument("--base", default="HEAD", help=_help("split_verify.help.base"))
+    ap.add_argument("--engine", help=_help("split_verify.help.engine"))
     ap.add_argument("--_chain", help=argparse.SUPPRESS)
     a = ap.parse_args()
     try:

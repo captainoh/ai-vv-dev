@@ -21,7 +21,7 @@ tag: t313889720028
 | **변경 대상** | `documents/Works/multilingual_english_help/work_plan.md` · `documents/Works/multilingual_english_help/work_task.md` · `documents/Works/multilingual_english_help/walkthrough.md` |
 | **고치지 않는 것** | 요구 · 설계 · 시험 계획(물음 2 가) — 나) 이면 설계 `260` 한 행이 «변경 대상» 에 든다 · `doc-verify` · `doc-ocd` · `doc-sdd` · `doc-syrs` 의 검사 코드 표(코드가 앞에 있어 언어와 무관하다 — 3 절) · en 안의 문서 구조 낱말과 규격 참조(묶음 3) · 답변 측정의 형식 규칙(`Q-519`) · 표면 검토자에게 보내는 물음과 기록 파일의 값(묶음 3) · `obsidian/chain-review`(`Q-512`) · PowerShell 주석 도움말(물음 3 가) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-509` 칸 남은 몫) · `documents/.doc_provenance.json` · `.ledger/root/` |
-| **들이기 단계에서 생성기가 맞출 파일** | `documents/Implementation/rule_monitoring/display_language/feature_task.md`(Phase 색인) · `documents/Tag.md` · `documents/Traceability.md` · `documents/Works/README.md` |
+| **들이기 단계에서 생성기가 맞출 파일** | `documents/Implementation/rule_monitoring/display_language/feature_task.md`(Phase 색인) · `documents/Tag.md` · `documents/Traceability.md` · `documents/Works/README.md` · `documents/Analysis/code_map/README.md`(지도 색인 — 지도가 본 코드가 바뀐 수 · 작업 단계 `check_all` 17단계가 알려 더함) |
 | **들이기 단계의 배포** | skill 을 고치므로 생성기 «뒤» · `check_all` «앞» 에 `install/sync_all.ps1`(저장소 `CLAUDE.md` §1 불변식 2) |
 | **제공 · 필요** | 제공 — 도구 30개의 `--help` 가 표시 언어로 · 이름 `<도구>.help.*` · 도움말 전 언어 묶기 함수 · skill 이 알림을 언어와 무관하게 가리킨다 · 필요 — 묶음 2-1 의 `display_language.bind` · `t` · `tests/message_assert.py` · 2-4b 의 표지 `[check_surface:round …]` |
 | **사슬 항목** | 없음(물음 2 가 · 추정) — 설계 `DD-RM-88` ~ `90` 을 Feature `rule_monitoring/display_language` 가 이미 받는다 · 나) 이면 `DD-RM-89` 한 행(사슬 멈춤 하나) |
@@ -96,6 +96,7 @@ tag: t313889720028
 | 도움말 문장도 사전의 이름으로 꺼낸다 — 이름 `<도구>.help.<갈래>`(갈래는 인자 이름 · `description`) | [DD-RM-89]<!--r100471352443--> 이름의 꼴 «`<출처>.<갈래>`» · 2-3b · 2-4b 의 도구 이름 출처 |
 | 언어는 도움말을 «만들기 전에» 고른다 — 인자에서 `--root` 만 먼저 읽어 묶는다 · 없으면 지금 폴더 | [DD-RM-88]<!--r640568254027--> «고르는 함수는 하나» — 고르는 함수는 그대로 · 그 앞의 루트 찾기만 더한다 |
 | 한국어 도움말은 글자 그대로 | 설정이 없는 저장소의 출력이 바뀌지 않는다(2-1 ~ 2-4b 와 같다) |
+| **예외(작업 단계에서 더함)** — 모듈 머리 설명(`__doc__`)을 통째로 도움말 설명으로 쓰던 다섯은 그 «첫 줄» 만 사전으로 옮긴다 | 머리 설명의 나머지는 코드를 읽는 사람의 설계 메모(🔴 · 파일 경로 · 근거)다 · 통째로 옮기면 머리 설명과 사전이 두 벌이 되어 갈린다 · `number_ledger` 가 이미 첫 줄만 썼다 · 한국어 `--help` 의 설명 줄이 짧아진다(표본 멈춤에서 보고) |
 | 도움말의 `%` 는 `argparse` 가 다시 쓴다 — `%(default)s` 같은 자리는 사전에 그대로 둔다 · 사전의 자리표시(`{이름}`)와 섞지 않는다 | `argparse` 는 도움말을 `%` 로 한 번 더 채운다 |
 | en 표본은 사람이 본다 · AI 가 쓴다 | 상위 계획서 3 절 «en 문장은 AI 가 쓰고 사람이 표본 확인» |
 
@@ -136,7 +137,7 @@ tag: t313889720028
 
 | # | 항목 | 통과 기준 |
 |---|------|-----------|
-| V1 | 설정 없음 | 이 저장소(→ 한국어)에서 도구 30개의 `--help` 가 옮기기 전과 글자까지 같다 · 회귀 전체 통과 |
+| V1 | 설정 없음 | 이 저장소(→ 한국어)에서 도구 30개의 `--help` 가 옮기기 전과 글자까지 같다(위 예외 다섯의 설명 줄은 첫 줄만) · 회귀 전체 통과 |
 | V2 | 영어로 | 임시 저장소에 `display_language: en` — `--help` 가 영어 · `--root <그 저장소>` 를 줘도 · 하위 명령도 |
 | V3 | 사전 대조 · 이름 단언 | 2-1 의 대조 시험 통과 · 새 시험이 이름으로 단언(`IT-47`) |
 | V4 | skill | 고친 일곱 자리가 영어 출력에서도 찾을 것(코드 · 표지 · 이름)을 준다 · 배포본이 원본과 같다(`check_all` 13단계) |

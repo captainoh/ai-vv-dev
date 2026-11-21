@@ -140,12 +140,13 @@ def sweep(files: list[Path], thresholds: list[int]) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="과거 기록으로 H3 발화율을 잰다")
-    ap.add_argument("--transcripts", required=True, help="*.jsonl 이 있는 디렉터리")
-    ap.add_argument("--limit", type=int, default=0, help="최근 N개만 (0=전부)")
-    ap.add_argument("--verbose", action="store_true", help="세션별 한 줄씩")
-    ap.add_argument("--sweep", nargs="*", type=int, metavar="문턱",
-                    help="문턱을 바꿔 가며 발화율을 잰다 (예: --sweep 1 2 3 5)")
+    DL.bind_from_argv(flags=())  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("replay_hook.help.description"))
+    ap.add_argument("--transcripts", required=True, help=DL.t("replay_hook.help.transcripts"))
+    ap.add_argument("--limit", type=int, default=0, help=DL.t("replay_hook.help.limit"))
+    ap.add_argument("--verbose", action="store_true", help=DL.t("replay_hook.help.verbose"))
+    ap.add_argument("--sweep", nargs="*", type=int, metavar=DL.t("replay_hook.help.metavar_threshold"),
+                    help=DL.t("replay_hook.help.sweep"))
     args = ap.parse_args()
 
     root = Path(args.transcripts)

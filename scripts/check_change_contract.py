@@ -505,14 +505,15 @@ def report(results: list[dict], files: list[str], show_done: bool,
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="변경 계약 검사")
-    ap.add_argument("--root", default=".", help="프로젝트 루트 (절대경로 하드코딩 금지)")
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("contract.help.description"))
+    ap.add_argument("--root", default=".", help=DL.t("contract.help.root"))
     ap.add_argument("--contract", action="append", default=None,
-                    help="규칙 파일. 주면 이것«만» 쓴다(공통 자동 로드 안 함). 여러 번 줄 수 있다")
-    ap.add_argument("--base", default=None, help="비교 기준 브랜치/커밋(예: main). 생략 시 커밋 안 한 변경")
-    ap.add_argument("--all", action="store_true", help="조건을 무시하고 규칙 전체를 본다")
-    ap.add_argument("--show-done", action="store_true", help="이미 고친 항목도 펼쳐 본다")
-    ap.add_argument("--json", action="store_true", help="JSON 출력")
+                    help=DL.t("contract.help.contract"))
+    ap.add_argument("--base", default=None, help=DL.t("contract.help.base"))
+    ap.add_argument("--all", action="store_true", help=DL.t("contract.help.all"))
+    ap.add_argument("--show-done", action="store_true", help=DL.t("contract.help.show_done"))
+    ap.add_argument("--json", action="store_true", help=DL.t("contract.help.json"))
     a = ap.parse_args()
 
     root = Path(a.root).resolve()

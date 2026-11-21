@@ -591,11 +591,12 @@ def run_one(label: str, script: str, args: list[str], root: str) -> tuple[str, i
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="문서 검사 셋을 한 번에 돌린다")
-    ap.add_argument("--root", default=".", help="프로젝트 루트 (절대경로 하드코딩 금지)")
-    ap.add_argument("--quiet", action="store_true", help="요약만 — 각 검사의 본문을 숨긴다")
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("check_all.help.description"))
+    ap.add_argument("--root", default=".", help=DL.t("check_all.help.root"))
+    ap.add_argument("--quiet", action="store_true", help=DL.t("check_all.help.quiet"))
     ap.add_argument("--serial", action="store_true",
-                    help="한 단계씩 순차로 — 병렬과 결과를 맞대 볼 때만 쓴다")
+                    help=DL.t("check_all.help.serial"))
     args = ap.parse_args()
     DL.bind(Path(args.root).resolve())
 

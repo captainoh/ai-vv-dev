@@ -232,16 +232,17 @@ class Relinker:
 
 
 def main():
+    DL.bind_from_argv(flags=("--repo",))  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser(
-        description="문서를 옮긴 뒤 저장소 전체의 경로 참조를 갱신한다")
-    ap.add_argument("--repo", required=True, help="저장소 루트")
+        description=DL.t("relink.help.description"))
+    ap.add_argument("--repo", required=True, help=DL.t("relink.help.repo"))
     ap.add_argument("--map", required=True, type=pathlib.Path,
-                    help="대응표 (YAML 또는 JSON) — 이 스크립트의 docstring 참조")
-    ap.add_argument("--apply", action="store_true", help="실제로 고친다. 없으면 DRY-RUN")
+                    help=DL.t("relink.help.map"))
+    ap.add_argument("--apply", action="store_true", help=DL.t("relink.help.apply"))
     ap.add_argument("--exclude", nargs="*", default=[],
-                    help="건너뛸 경로 조각. 🔴 마이그레이션 계획서 폴더를 반드시 넣어라")
+                    help=DL.t("relink.help.exclude"))
     ap.add_argument("--skip-dirs", nargs="*", default=sorted(SKIP_DIR_DEFAULT),
-                    help=f"기본: {' '.join(sorted(SKIP_DIR_DEFAULT))}")
+                    help=DL.t("relink.help.skip_dirs", dirs=' '.join(sorted(SKIP_DIR_DEFAULT))))
     a = ap.parse_args()
 
     repo = pathlib.Path(a.repo).resolve()

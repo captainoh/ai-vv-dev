@@ -347,16 +347,15 @@ def rotate_log(f: Path) -> None:
 
 
 def _run() -> tuple[int, dict]:
-    ap = argparse.ArgumentParser(description="답변 가독성 측정 (작업 원칙 WP-28·WP-29)")
-    ap.add_argument("--transcript", help="대화 기록(.jsonl). 없으면 stdin JSON 의 transcript_path · transcriptPath")
-    ap.add_argument("--root", default="", help="임계값 설정(.doccheck.json)을 찾을 루트. "
-                    "안 주면 hook payload 에서 공용 모듈이 고른 뿌리(`cwd` · `workspacePaths`), 그것도 없으면 현재 폴더")
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("check_answer.help.description"))
+    ap.add_argument("--transcript", help=DL.t("check_answer.help.transcript"))
+    ap.add_argument("--root", default="", help=DL.t("check_answer.help.root"))
     ap.add_argument("--strict", action="store_true",
-                    help="상한을 넘으면 exit 2 — 🔴 Stop hook 에서 답변을 되돌린다")
-    ap.add_argument("--quiet", action="store_true", help="넘은 것이 없으면 아무것도 출력하지 않는다")
-    ap.add_argument("--log", metavar="경로",
-                    help="측정값을 JSONL 로 누적할 경로 (option · hook 으로 불리면 안 줘도 "
-                         "그 저장소 원래 작업 폴더의 부모에 남긴다 · 손으로 부른 회차는 줄 때만 남긴다)")
+                    help=DL.t("check_answer.help.strict"))
+    ap.add_argument("--quiet", action="store_true", help=DL.t("check_answer.help.quiet"))
+    ap.add_argument("--log", metavar=DL.t("check_answer.help.metavar_path"),
+                    help=DL.t("check_answer.help.log"))
     args = ap.parse_args()
 
     # 🔴 --transcript 가 주어지면 stdin 을 «읽지 않는다».

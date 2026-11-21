@@ -113,7 +113,7 @@ git -C <project> commit -m "Docs: normalize line endings to LF"
    ```powershell
    Copy-Item <ai_agent_skills>/skills/change-contract/templates/change_contract.yaml <project>/documents/change_contract.yaml
    python <ai_agent_skills>/scripts/gen_tags.py --root <project> --plant-anchors
-   python <ai_agent_skills>/scripts/gen_tags.py --root <project> --convert-links   # «사람 판단» 줄을 읽는다
+   python <ai_agent_skills>/scripts/gen_tags.py --root <project> --convert-links   # «사람 판단» 줄을 읽는다(알림 이름 gen_tags.convert_ask)
    python <ai_agent_skills>/scripts/gen_tags.py --root <project> --sync-refs
    python <ai_agent_skills>/scripts/gen_tags.py --root <project>
    python <ai_agent_skills>/scripts/edition_step.py --root <project> --done <현재 규격버전>

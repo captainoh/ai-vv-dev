@@ -218,9 +218,10 @@ def run_root(doc_root: Path, check: bool, top: Path) -> int:
 
 
 def main() -> int:
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
-    ap.add_argument("--check", action="store_true", help="갱신 필요 여부만 본다(exit 1)")
+    ap.add_argument("--check", action="store_true", help=DL.t("gen_code_map.help.check"))
     a = ap.parse_args()
     top = Path(a.root).resolve()
     DL.bind(top)

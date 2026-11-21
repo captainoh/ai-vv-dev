@@ -250,10 +250,11 @@ def run(root: Path, base: str, dirs: list[str], words: list[tuple[str, str]]) ->
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="주석·문서 정합성 스윕 — 후보 추출기 (판정은 사람이 한다)")
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("sweep.help.description"))
     ap.add_argument("--root", default=".")
-    ap.add_argument("--base", required=True, help="기준 커밋 — 이 회차가 «그 뒤에 바뀐 것» 을 센다")
-    ap.add_argument("--words", help="갈래 2 의 낱말 표 (정규식<TAB>무엇이 바뀌었나)")
+    ap.add_argument("--base", required=True, help=DL.t("sweep.help.base"))
+    ap.add_argument("--words", help=DL.t("sweep.help.words"))
     ap.add_argument("--dirs", nargs="+", default=DIRS)
     a = ap.parse_args()
     root = Path(a.root).resolve()

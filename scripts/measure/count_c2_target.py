@@ -174,15 +174,16 @@ def corpus(root: Path) -> collections.Counter:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("measure.count_c2_target.help.description"))
     ap.add_argument("--log", required=True, type=Path)
     ap.add_argument("--root", required=True, type=Path)
     ap.add_argument("--item", default="C2")
     ap.add_argument("--corpus", action="store_true")
     ap.add_argument("--upto", type=int, default=0,
-                    help="로그의 «앞 N줄» 만 읽는다 — 박제를 재현할 때 쓴다")
+                    help=DL.t("measure.count_c2_target.help.upto"))
     ap.add_argument("--rounds", nargs="*", type=Path, default=[],
-                    help="전수 회차의 stdout 파일 — «분모» 는 여기에만 있다")
+                    help=DL.t("measure.count_c2_target.help.rounds"))
     a = ap.parse_args()
     root = a.root.resolve()
     DL.bind(root)

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-20
+updated: 2026-11-21
 status: reviewed
 tag: t471284716543
 entrypoint: directory
@@ -513,6 +513,7 @@ doc-work §2 종료 모드
 | **저장소 «사실»** | `src_dirs`·`test_dirs`·`ref_marks`·`section_marks` | `R4` · `R1` · `R3`(시험 폴더 주석) · `R6` |
 | **저장소 «상태»** | `doc_system_version` — 어디까지 따라왔나 | `D35`(있나) · 이행 도구(값) |
 | **실행 환경** | `test_python` — 회귀 시험을 돌릴 환경을 여는 명령의 앞부분(감시 설계 [DD-RM-78]<!--r116480448600--> · 2026-11-14) | 검사가 아니다 — `check_all` 13단계 |
+| **언어** | `display_language` — 알림 · `--help` 의 언어(없으면 `doc_language` → 한국어 · 개인 덮어쓰기는 장치 설정 · 감시 설계 [DD-RM-88]<!--r640568254027-->) · `doc_language` — 문서 본문 언어(`doc-language`) | 검사가 아니다 — 출력하는 모든 도구가 읽는다 |
 
 **세 갈래의 성격이 다르다** — 위 셋은 *「얼마나 조일까」* 라 안 두면 기본값이 맞고,
 **「사실」은 *「이 저장소가 어떻게 생겼나」* 라 안 두면 기본값이 «틀린다».**
@@ -637,6 +638,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-11-21** — `.doccheck.json` 키 표에 «언어» 행(`display_language` · `doc_language`)을 더했다(Claude Opus 5.5 · `Q-509` 구현 묶음 2-5).
 
 - **2026-11-20 (4차)** — §3.4 — `검사 D3` 이 훑는 자리에 알림 이름으로 만드는 `finding("코드.갈래"` 를 더했다(체계 `v8.319` · `Q-509` 구현 묶음 2-4a).
 

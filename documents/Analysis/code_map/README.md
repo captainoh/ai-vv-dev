@@ -1,6 +1,6 @@
 ---
 type: code_map_index
-updated: 2026-11-20
+updated: 2026-11-21
 status: reviewed
 tag: t616108860493
 ---
@@ -30,7 +30,7 @@ tag: t616108860493
 | `020_rule_monitoring` | [relation](020_rule_monitoring/relation_2026-11-10.md)<!--r430338643583--> | 2026-11-10 | 0 | `e24b0b27` | 16 |
 | `030_skills` | [split_verify](030_skills/split_verify_2026-11-06.md)<!--r390479692027--> | 2026-11-06 | 0 | `c31ecede` | 1 |
 | `030_skills` | [structure](030_skills/structure_2026-11-06.md)<!--r319460195563--> | 2026-11-06 | 0 | `c2401b56` | 44 |
-| `040_documentation_system` | [interfaces](040_documentation_system/interfaces_2026-11-06.md)<!--r178715765211--> | 2026-11-06 | 0 | `1efa5b3f` | 3 |
+| `040_documentation_system` | [interfaces](040_documentation_system/interfaces_2026-11-06.md)<!--r178715765211--> | 2026-11-06 | 0 | `1efa5b3f` | 4 |
 | `040_documentation_system` | [structure](040_documentation_system/structure_2026-11-06.md)<!--r884068697486--> | 2026-11-06 | 0 | `a435cd8f` | 7 |
 | `050_tag_tool` | [interfaces](050_tag_tool/interfaces_2026-11-06.md)<!--r304801288591--> | 2026-11-06 | 0 | `584b10af` | 2 |
 | `050_tag_tool` | [structure](050_tag_tool/structure_2026-11-06.md)<!--r422382165913--> | 2026-11-06 | 0 | `03750f14` | 2 |

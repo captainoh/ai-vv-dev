@@ -455,6 +455,7 @@ tag: t489237488650
 | `multilingual_catalog_base` | [표시 언어의 바탕(Q-509 구현 묶음 2-1)](multilingual_catalog_base/walkthrough.md)<!--r690325845710--> | 2026-11-20 |
 | `multilingual_checker_notices` | [검사 지적 · 도구 사이 결합 표지(Q-509 구현 묶음 2-4a)](multilingual_checker_notices/walkthrough.md)<!--r776116874121--> | 2026-11-20 |
 | `multilingual_display_lang` | [다국어 지원의 표시 언어(Q-509 묶음 2 · 사슬 층)](multilingual_display_lang/walkthrough.md)<!--r689564371198--> | 2026-11-20 |
+| `multilingual_english_help` | [도구 도움말과 영어 사전 마무리(Q-509 구현 묶음 2-5)](multilingual_english_help/walkthrough.md)<!--r677775857905--> | 2026-11-21 |
 | `multilingual_hook_notices` | [hook 의 알림 · 다시 찾는 표지(Q-509 구현 묶음 2-3a)](multilingual_hook_notices/walkthrough.md)<!--r655397110772--> | 2026-11-20 |
 | `multilingual_installer_language` | [설치 안내의 언어(Q-509 구현 묶음 2-2)](multilingual_installer_language/walkthrough.md)<!--r372618558837--> | 2026-11-20 |
 | `multilingual_pre_public` | [다국어 지원의 공개 전 몫(Q-509 묶음 1)](multilingual_pre_public/walkthrough.md)<!--r505030756244--> | 2026-11-20 |

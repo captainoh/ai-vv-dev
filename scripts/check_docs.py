@@ -6792,10 +6792,11 @@ def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
                     v1=' · '.join(missing))]
 
 
-# D23 이 보고하는 구역 — `_live_queue_rows()` 의 구역 번호 → (이름, 할 일) (Q-290).
+# D23 이 보고하는 구역 — `_live_queue_rows()` 의 구역 번호 → (구역 제목의 중립 이름, 할 일) (Q-290).
+#   🔴 알림에 끼우는 구역 이름은 그 루트의 문서 언어 낱말이다 — 표의 이름으로 고른다(DD-RM-92 · Q-509 3-3)
 D23_ZONE = {
-    1: ("진행 중", "D23.zone_running_fix"),       # (문서의 구역 이름 — 그대로, 할 일 — 알림 이름)
-    2: ("예정", "D23.zone_queue_fix"),
+    1: ("section.in_progress", "D23.zone_running_fix"),   # (구역 제목 — 표의 이름, 할 일 — 알림 이름)
+    2: ("section.planned", "D23.zone_queue_fix"),
 }
 
 
@@ -6878,6 +6879,7 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
             seen.add(n)
             zone, line_no = live[n]
             where, act = D23_ZONE[zone]
+            where = SW.written(where)
             out.append(finding("D23.adr_closed_item_left", rel, line_no,
                                DL.t("D23.adr_closed_item_fix", act=DL.t(act)),
                                where=where,
@@ -6902,6 +6904,7 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
                 seen.add(n)
                 zone, line_no = live[n]
                 where, act = D23_ZONE[zone]
+                where = SW.written(where)
                 out.append(finding("D23.closed_work_item_left", rel, line_no,
                                    DL.t("D23.closed_work_item_fix", act=DL.t(act)),
                                    where=where,

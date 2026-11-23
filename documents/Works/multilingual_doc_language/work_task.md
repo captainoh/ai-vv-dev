@@ -57,9 +57,11 @@ tag: t911105280497
 | 3 | `documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md` «SR-146» · `015_chain_seed.md` «SR-227» ~ «SR-229» · «SR-142» · 커밋 `f5108495` | SyRS 층 — `SR-146` 철회 · 새 요구 셋 · `SR-142` 좁힘 · `SR-229` 범위 문단 조건 | 사람 «Q-509 묶음 3 — 위임(사슬 승인 포함)»(2026-11-23) · 조정자 «아래 한 문단을 더하는 조건으로 승인합니다(위임).» |
 | 4 | `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md` «DD-RM-91» · «DD-RM-59» · «DD-RM-60» · `260_display_language.md` «DD-RM-92» · `031_hook_doc.md` «DD-RM-93» · `documents/SDD/040_SDD_documentation_system/031_seed.md` «DD-DS-30» · `documents/Decisions/0046_document_language_structural_words.md` · 커밋 `be901047` | SDD 층 — 새 항목 셋 · 고친 항목 셋 · ADR-0046 · 물음 4 · 6 · 8 표기를 «조정자 위임 결정» 으로 고친 조건 · 미정 둘(표지 낱말 · 본문 구절 맞춤)은 3-1 · 3-3 계획 단계로 미룸 | 사람 «Q-509 묶음 3 — 위임(사슬 승인 포함)»(2026-11-23) · 조정자 «아래 표기 셋을 고치는 조건으로 승인합니다(위임).» |
 | 5 | `documents/Integration_Test/Integration_Test.md` «IT-47» · «IT-49» · «IT-50» · 커밋 `bd5acd38` | 시험 계획 층 — 새 항목 둘 · `IT-47` 넓힘 · `검사 D13` · `D25` 각 +1 을 구현 묶음까지 남김 | 사람 «Q-509 묶음 3 — 위임(사슬 승인 포함)»(2026-11-23) · 조정자 «시험 계획 층» 승인(위임) |
-| 6 | `documents/Works/multilingual_doc_language/` 계획서 · 진척 · 결과 보고 — 사슬 층 마감 · 커밋은 들이기 커밋 | 작업을 닫는다 — 구현 3-1 ~ 3-3 은 새 `Works` 계획서로 · 지시 «작업은 닫지 않는다» 를 거둠 | 사람 «Q-509 묶음 3 — 위임(사슬 승인 포함)»(2026-11-23) · 조정자 «들이기 W4 — 나) 입니다(위임 결정).» |
+| 6 | `documents/Works/multilingual_doc_language/` 계획서 · 진척 · 결과 보고 — 사슬 층 마감 · 커밋 `0cee932a`(들이기 커밋 — 자기 SHA 라 3-1 계획 커밋에서 채웠다) | 작업을 닫는다 — 구현 3-1 ~ 3-3 은 새 `Works` 계획서로 · 지시 «작업은 닫지 않는다» 를 거둠 | 사람 «Q-509 묶음 3 — 위임(사슬 승인 포함)»(2026-11-23) · 조정자 «들이기 W4 — 나) 입니다(위임 결정).» |
 
 ## 변경이력
+
+- **2026-11-23 (3차)** — 최종 평가 목록 6행의 커밋 칸에 `0cee932a` 를 채웠다 — 들이기 커밋 자신에는 자기 SHA 를 넣을 수 없었다(조정자 지시 · 3-1 계획 커밋에 함께)(Claude Opus 5.5).
 
 - **2026-11-23 (2차)** — 사슬 층 마감으로 닫았다(조정자 «들이기 W4 — 나)»)(Claude Opus 5.5).
 

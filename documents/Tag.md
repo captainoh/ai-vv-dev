@@ -2728,7 +2728,7 @@ tag: t299259570106
 | phase_207 | `175595447855` |  |  | 수동 | [phase_207.md](Implementation/documentation_system/doc_rules/feature_task/phase_207.md) | (파일) | 2 |
 | phase_207 | `325817573301` |  |  | 수동 | [phase_207.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_207.md) | (파일) | 2 |
 | phase_207 | `516733773816` |  |  | 수동 | [phase_207.md](Implementation/skills/doc_procedure/feature_task/phase_207.md) | (파일) | 2 |
-| phase_208 | `184973953619` |  |  | 수동 | [phase_208.md](Implementation/documentation_system/doc_rules/feature_task/phase_208.md) | (파일) | 3 |
+| phase_208 | `184973953619` |  |  | 수동 | [phase_208.md](Implementation/documentation_system/doc_rules/feature_task/phase_208.md) | (파일) | 4 |
 | phase_208 | `194403956291` |  |  | 수동 | [phase_208.md](Implementation/skills/doc_procedure/feature_task/phase_208.md) | (파일) | 4 |
 | phase_208 | `711492282138` |  |  | 수동 | [phase_208.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_208.md) | (파일) | 6 |
 | phase_209 | `301918090291` |  |  | 수동 | [phase_209.md](Implementation/skills/doc_procedure/feature_task/phase_209.md) | (파일) | 2 |
@@ -4848,7 +4848,7 @@ tag: t299259570106
 | 체계 §4.9 | `467818249513` | 체계 |  | 자동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.9 Reference / Guide | 8 |
 | 체계 §5 | `492945728626` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5. 공통 형식 | 29 |
 | 체계 §5.0 | `724535839762` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.0 제3자가 읽고 파악할 수 있게 쓴다 (이 문서 v8.… | 28 |
-| 체계 §5.1 | `682374265893` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.1 문서 구조 | 131 |
+| 체계 §5.1 | `682374265893` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.1 문서 구조 | 132 |
 | 체계 §5.1.1 | `561244327749` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.1.1 머리글 표 — 무엇을 담나 (v8.24) | 96 |
 | 체계 §5.10 | `591963742349` | 체계 |  | 자동 | [050_format.md](documentation_system/050_format.md) | 5.10 문서 이동 — 갈래가 둘이다 | 35 |
 | 체계 §5.2 | `703342184161` | 체계 |  | 자동 | [053_frontmatter.md](documentation_system/053_frontmatter.md) | 5.2 frontmatter 규격 (이 문서 v8.283) | 124 |

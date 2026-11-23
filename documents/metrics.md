@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 68건 · 가장 오래된 것 163일** (기준일 2026-11-23)
+**미정 67건 · 가장 오래된 것 163일** (기준일 2026-11-23)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -97,7 +97,6 @@ source:
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-85 | 2026-11-17 | 6 |
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-85 | 2026-11-17 | 6 |
 | [060_helper.md](SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> · 여기 없는 것 — 두 Unit 에 걸치는 것 | 2026-11-19 | 4 |
-| [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 공통 규칙의 언어 — 알림 문장은 사전으로, 구조 낱말은 낱말표로 | 2026-11-23 | 0 |
 
 ## 용어 요약표
 

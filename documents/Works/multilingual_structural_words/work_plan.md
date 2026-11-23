@@ -14,6 +14,7 @@ status: draft
 | **변경 대상** | `scripts/struct_words.py`(구조 낱말표를 읽고 문서 언어로 받을 낱말을 고르는 함수 — 병기 떼기와 같은 줄기) · `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json`(새 구조 낱말표 — 물음 1) |
 | **변경 대상** | `scripts/check_docs.py`(구조 낱말을 찾는 자리가 표의 이름으로 고른다 · `검사 R1` 의 언어 갈래 — 물음 3) |
 | **변경 대상** | `scripts/gen_completed_index.py` · `scripts/gen_module_task.py` · `scripts/gen_undecided.py` · `scripts/gen_works_index.py` · `scripts/gen_work_task_index.py` · `scripts/gen_traceability.py` · `scripts/gen_migration_table.py` · `scripts/gen_common.py` · `scripts/gen_tags.py` · `scripts/number_ledger.py` · `scripts/check_all.py` · `hooks/session_close_notice.py`(문서의 구조 낱말을 찾는 자리만 — 물음 2) |
+| **변경 대상** | `scripts/gen_code_map_index.py`(씨앗 문서의 «변경이력 · 용어 요약표» 제목을 찾아 표 자리를 가르는 자리 — 89 자리 가르기에서 나온 계획 밖 파일 · 조정자 위임 결정 (1)) |
 | **변경 대상** | `tests/test_struct_words.py`(표 고르기) · `tests/test_structural_gloss.py`(영어 낱말 한 벌 · 표에 없는 말) · 새 `tests/test_struct_vocab.py`(낱말표 대조 — 중립 이름 집합이 언어마다 같다) |
 | **변경 대상** | `documents/documentation_system/050_format.md`([체계 §5.1]<!--r682374265893--> 의 «병기는 덧붙여도 된다 · 낱말 자체를 바꾸지는 않는다» 문단) · `documents/documentation_system/042_non_chain.md`(«본문 언어와 번역어 구역» 표의 `doc_language` «누가 읽나» 칸 · 583행 «옮기는 것은 본문뿐이다 — 구조 낱말은 그대로») · `documents/documentation_system/980_glossary.md`(«본문 언어» 행) · 판 올림 걸음의 파일(변경로그 새 파일 · `.doccheck.json` · 이행표 — `doc-edition`) |
 | **변경 대상** | `documents/Guide/invocation_map.md`(«검사는 병기를 떼고 읽는다» — 문서 언어 낱말도) · `documents/Implementation/rule_monitoring/display_language/feature_plan.md`(용어 «문서 본문 언어» → «문서 언어») |
@@ -144,6 +145,7 @@ status: draft
 |---|---|---|
 | 2026-11-23 | 조정자 «Q-509 묶음 3-1(낱말표 바탕) — 이번 걸음은 «Q-509 3-1 계획 멈춤» 까지» — 사람 «Q-509 묶음 3 — 위임(사슬 승인 포함)» 아래 조정자가 3-1 을 연다 · 새 Works 에 계획서 셋 · 자리를 다시 센다 · 사슬 층 work_task 의 최종 평가 6행 커밋 칸을 이 계획 커밋에 함께 | 이 계획서 · 진척 · 결과 보고 골격을 썼다(커밋하지 않음) · 자리를 다시 셌다(3 절) · 물음 다섯(8 절) · 사슬 층 진척의 한 칸을 채웠다 · 조정자에게 보고 |
 | 2026-11-23 | 조정자 «물음 1 ~ 5 모두 «가)» 로 승인합니다(위임).» · «작업 단계 시작» — 번호 `Phase-rule_monitoring.doc_checker-305` · `Phase-documentation_system.doc_rules-208` · 이번 걸음은 «Q-509 3-1 SDD 층» 까지 | 결정 표 · 조정 기록 · 계획 커밋 · 89 자리 가르기 · `DD-RM-60` «미정» 닫기 |
+| 2026-11-23 | 조정자 «Q-509 3-1 SDD 층» 승인(위임) · (1) `gen_code_map_index.py` 더한다(171행이 «가» 갈래 — 빠지면 영어 제목 문서에서 표를 엉뚱한 자리에 끼운다) · (2) 도구가 «쓰는» 구조 낱말 21 은 3-1 에서 바꾸지 않는다(남은 몫 · 받을 자리는 3-2 계획 때) · 이번 걸음은 «Q-509 3-1 낱말표 멈춤» 까지 | «변경 대상» 한 행 · SDD 층 커밋 · 낱말표 ko · en |
 
 ## 결정
 

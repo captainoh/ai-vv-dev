@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-11-20
+updated: 2026-11-23
 status: reviewed
 tag: t259437139087
 source: [scripts/check_change_contract.py, documents/change_contract.common.yaml, skills/change-contract/templates/change_contract.yaml]
@@ -85,6 +85,14 @@ git ls-files --others --exclude-standard    # 추적되지 않는 새 파일
 | `removed_re` | 그 캡처가 **«사라졌을»** 때 | 「닫았다」와 「고쳤다」를 갈라야 할 때 |
 | `exclude` | 조건에 걸리지만 **늘 오탐**인 경로를 뺀다 | 규칙 파일 자신처럼 |
 | `answered_by` | **다른 파일**에 그 물음의 **답이 적혔을** 때 → 침묵 | 「안 하기로 정했다」가 답인 규칙 |
+
+> **`content` 의 꼴 셋** (2026-11-23 · `Q-509` 3-3 · 설계 [DD-RM-05]<!--r442485736559--> «공통 규칙의 언어»)
+>
+> | 꼴 | 어떻게 맞추나 |
+> |---|---|
+> | 낱말 목록 `["현재 버그", …]` | 그 낱말이 바뀐 내용에 들었나 — 지금까지의 꼴 |
+> | 언어마다 목록 `{ko: [...], en: [...]}` | 그 루트의 문서 언어 목록과 한국어 목록을 함께 맞춘다 · 한국어가 아닌 목록은 대소문자를 가리지 않는다 · 목록에 그 언어가 없으면 한국어만 |
+> | 구조 낱말 자리표시 `"\| **{@label.parent}** \|"` | 그 루트가 받는 낱말(문서 언어 · 한국어)로 펼쳐 맞춘다 — 규칙 파일이 자리표시로 밝힌 자리만 펼친다 |
 
 > **`answered_by` 는 방향이 반대다** (2026-09-10 · `v8.197`).
 > 위 조건들은 *「발화할까」* 를 좁히는데, 이것은 *「이미 답했으니 묻지 않는다」* 를 말한다.
@@ -325,6 +333,8 @@ for leaked in ("agent1_build_timeline", "conti_model", "subtitle"):
 ---
 
 ## 변경이력
+
+- **2026-11-23** — §2.2 표 아래 «`content` 의 꼴 셋» — 언어마다 목록 · 구조 낱말 자리표시를 더했다(Claude Opus 5.5 · `Q-509` 구현 묶음 3-3 · 조정자 위임 결정 «6) … 가) 더한다»).
 
 - **2026-11-20 (2차)** — 예시의 `phase-to-feature-plan` 대상을 지금 공통 계약(Phase 색인 `feature_task.md`)에 맞췄다 — 목록 꼴은 주석으로 남겼다(대기열 `Q-513` · 설계 [DD-RM-05]<!--r442485736559-->).
 

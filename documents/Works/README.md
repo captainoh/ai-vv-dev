@@ -459,6 +459,7 @@ tag: t489237488650
 | `multilingual_english_help` | [도구 도움말과 영어 사전 마무리(Q-509 구현 묶음 2-5)](multilingual_english_help/walkthrough.md)<!--r677775857905--> | 2026-11-21 |
 | `multilingual_hook_notices` | [hook 의 알림 · 다시 찾는 표지(Q-509 구현 묶음 2-3a)](multilingual_hook_notices/walkthrough.md)<!--r655397110772--> | 2026-11-20 |
 | `multilingual_installer_language` | [설치 안내의 언어(Q-509 구현 묶음 2-2)](multilingual_installer_language/walkthrough.md)<!--r372618558837--> | 2026-11-20 |
+| `multilingual_notices_records` | [알림과 기록의 문서 언어(Q-509 구현 묶음 3-3)](multilingual_notices_records/walkthrough.md)<!--r306734893215--> | 2026-11-23 |
 | `multilingual_pre_public` | [다국어 지원의 공개 전 몫(Q-509 묶음 1)](multilingual_pre_public/walkthrough.md)<!--r505030756244--> | 2026-11-20 |
 | `multilingual_seed_language` | [심는 도구와 skill 의 문서 언어(Q-509 구현 묶음 3-2)](multilingual_seed_language/walkthrough.md)<!--r257388897872--> | 2026-11-23 |
 | `multilingual_structural_words` | [문서 언어의 바탕(Q-509 구현 묶음 3-1)](multilingual_structural_words/walkthrough.md)<!--r814088765990--> | 2026-11-23 |

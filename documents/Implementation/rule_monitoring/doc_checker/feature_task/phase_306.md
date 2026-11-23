@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t926427638440
 ---
 
-## Phase 306 — `검사 D23` 이 알림에 끼우는 구역 이름을 문서 언어 낱말로 (2026-11-23)
+## Phase 306 ✅ — `검사 D23` 이 알림에 끼우는 구역 이름을 문서 언어 낱말로 (2026-11-23)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t926427638440
 | **지킬 요구** | [SR-229](../../../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> |
 | **조율** | [3-3 계획서](../../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245--> — Q-509 구현 묶음 3-3 |
 | **변경 대상** | `scripts/check_docs.py`(`D23_ZONE`) |
-| **상태** | 진행 중 — 들이기 단계에서 닫는다 |
+| **상태** | **닫았다**(2026-11-23) — [완료 805차](../../../../Project_Task/completed_781_810/entry_2026-11-23_q509_notices_records_language.md)<!--r753184697201--> |
 
 ---
 

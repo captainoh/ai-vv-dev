@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t693115955529
 ---
 
-## Phase 241 — 표면 검토 기록의 실패 · 건너뜀 행에 까닭 이름을 남긴다 (2026-11-23)
+## Phase 241 ✅ — 표면 검토 기록의 실패 · 건너뜀 행에 까닭 이름을 남긴다 (2026-11-23)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t693115955529
 | **지킬 요구** | [SR-223](../../../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> — 같은 까닭은 언어와 상관없이 같은 이름으로 식별된다 |
 | **조율** | [3-3 계획서](../../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245--> — Q-509 구현 묶음 3-3 |
 | **변경 대상** | `scripts/check_surface.py` · `hooks/surface_check_notice.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_surface_log_recheck.py` |
-| **상태** | 진행 중 — 들이기 단계에서 닫는다 |
+| **상태** | **닫았다**(2026-11-23) — [완료 805차](../../../../Project_Task/completed_781_810/entry_2026-11-23_q509_notices_records_language.md)<!--r753184697201--> |
 
 ---
 

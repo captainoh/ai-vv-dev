@@ -50,7 +50,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-23 (`Q-509` 구현 묶음 3-3)** — [Phase 241](feature_task/phase_241.md)<!--r693115955529--> 을 열었다 — 실패 · 건너뜀 행의 까닭 이름(`reason`) · 건너뜀 판정을 이름으로 · `implements` 에 `DD-RM-93`. 조율은 [3-3 계획서](../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245-->.
+- **2026-11-23 (`Q-509` 구현 묶음 3-3)** — [Phase 241](feature_task/phase_241.md)<!--r693115955529--> 을 열고 닫았다(완료 805차) — 실패 · 건너뜀 행의 까닭 이름(`reason`) · 건너뜀 판정을 이름으로 · `implements` 에 `DD-RM-93`. 조율은 [3-3 계획서](../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245-->.
 
 - **2026-11-19 (`Q-480` 의 일부 · `Q-484` · `Q-485` · `Q-486` · `Q-492`)** — [Phase 240](feature_task/phase_240.md)<!--r402463505643--> 을 열었다 — 검토자 명령이 없는 hook 회차의 실패 행 · 기록의 `worktree` 키 · «건너뛴다» 화면 줄 · 시간 초과 «검토 없음» 안내 · 요약 줄 아래 물음 내용(Claude Opus 5.5).
 

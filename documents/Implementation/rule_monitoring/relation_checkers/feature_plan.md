@@ -290,7 +290,7 @@ scripts/check_doc_staleness.py      기본값 셋만 이 저장소 규약에 맞
 
 ## 변경이력
 
-- **2026-11-23 (`Q-509` 구현 묶음 3-3)** — [Phase 238](feature_task/phase_238.md)<!--r318783254888--> 을 열었다 — 공통 규칙의 알림 이름 · 머리글 자리표시 · 언어마다 구절 목록. 조율은 [3-3 계획서](../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245-->.
+- **2026-11-23 (`Q-509` 구현 묶음 3-3)** — [Phase 238](feature_task/phase_238.md)<!--r318783254888--> 을 열고 닫았다(완료 805차) — 공통 규칙의 알림 이름 · 머리글 자리표시 · 언어마다 구절 목록. 조율은 [3-3 계획서](../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245-->.
 
 - **2026-11-20 (`Q-510` 닫음)** — [Phase 236](feature_task/phase_236.md)<!--r802208338995--> 을 열고 닫았다(완료 787차 · `v8.315`) — 계약의 `from_trigger` 가 `has` 와 함께면 목록을 받는다 · 공통 계약 `phase-to-feature-plan` 이 짝 `CHANGELOG.md` 도 본다(감시 설계 [DD-RM-05]<!--r442485736559-->). 경위: [Q-510 계획서](../../../Works/feature_plan_changelog_q510/work_plan.md)<!--r940224524584-->(Claude Opus 5.5).
 

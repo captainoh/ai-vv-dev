@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t318783254888
 ---
 
-## Phase 238 — 변경 계약 공통 규칙이 문서 언어를 따른다 (2026-11-23)
+## Phase 238 ✅ — 변경 계약 공통 규칙이 문서 언어를 따른다 (2026-11-23)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t318783254888
 | **지킬 요구** | 새로 세우지 않는다 — 설계 `DD-RM-05` 의 «공통 규칙의 언어» 문단(3-3 SDD 층에서 «미정» 을 닫았다) |
 | **조율** | [3-3 계획서](../../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245--> — Q-509 구현 묶음 3-3 |
 | **변경 대상** | `scripts/check_change_contract.py` · `documents/change_contract.common.yaml` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_change_contract.py` |
-| **상태** | 진행 중 — 들이기 단계에서 닫는다 |
+| **상태** | **닫았다**(2026-11-23) — [완료 805차](../../../../Project_Task/completed_781_810/entry_2026-11-23_q509_notices_records_language.md)<!--r753184697201--> |
 
 ---
 

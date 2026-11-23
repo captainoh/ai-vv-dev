@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t617364178245
 ---
 
@@ -23,6 +23,7 @@ tag: t617364178245
 | **변경 대상** | `documents/Works/multilingual_notices_records/work_plan.md` · `documents/Works/multilingual_notices_records/work_task.md` · `documents/Works/multilingual_notices_records/walkthrough.md` |
 | **고칠 안만** | 물음 3 가) 면 `documents/Project_Task.md` 의 `Q-521` 칸(알림 쪽 정의 밖 낱말 31 이름을 함께 받는다는 한 줄 — 들이기 단계 공유 파일) · 물음 6 이 다) 면 설계 문단은 고치지 않는다(«미정» 그대로 · 대기열 하나) |
 | **고치지 않는 것** | 변경 계약 고유 규칙(`documents/change_contract.yaml` — 그 project 의 것 · 사슬 층 물음 8 가)) · 표면 검토 내부 등급 값 셋(설계 [DD-RM-93]<!--r998388627912--> «바꾸지 않는다») · 옛 로그 행(고치지 않는다) · 규격 문서 문장(한국어 하나) · 답변 측정(`Q-519`) · 정의 밖 낱말을 표로 옮기기(`Q-521`) |
+| **변경 대상** | (들이기 단계 — 신선도 판정 · 조정자 위임 결정 6 가)) `documents/Reference/change_contract_internals.md`(83행 규칙 열쇠 표에 `content` 의 새 두 꼴) · `documents/Traceability.md`(사슬 집계 — 생성물) · `documents/Works/multilingual_doc_language/work_plan.md` · `documents/Works/multilingual_pre_public/work_plan.md`(`Q-509` 닻이 완료 기록으로 옮겨 참조 경로를 생성기가 맞춤) |
 | **들이기 단계에서 생성기가 맞출 파일** | 각 Feature 의 `feature_task.md`(Phase 색인) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Traceability.md` · `documents/Works/README.md` · `documents/metrics.md` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-509` 칸 닫기 — 물음 8 · `Q-521` 칸 한 줄 — 물음 3) · `documents/Project_Task/` 완료 기록 · `documents/.doc_provenance.json` · `.ledger/root/` |
 | **제공 · 필요** | 제공 — 사전 문장의 구조 낱말 자리표시 `{@<중립 이름>}` · 변경 계약 규칙 알림 이름(`contract.rule.<id>.*`) · 표면 검토 까닭 이름 열쇠 · 필요 — `struct_words.py`(`written` · `bind_root`) · `scripts/struct_vocab/` · skill `doc-edition` |
@@ -167,6 +168,11 @@ tag: t617364178245
 커밋을 되돌린다(`git revert`) · 판 올림 커밋을 함께 되돌린다 · 원래 작업 폴더에서 `sync_all` 을 다시 돈다.
 표면 검토 로그에 이미 쓴 `reason` 열쇠는 남아도 해가 없다 — 옛 읽는 쪽은 글로 찾는다.
 
+## 결과
+
+- **완료 805차** · 판 `v8.322`(이행 없음) · `Q-509` 를 닫았다 — Phase [display_language 7](../../Implementation/rule_monitoring/display_language/feature_task/phase_07.md)<!--r254641647471--> · [surface_checker 241](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_241.md)<!--r693115955529--> · [relation_checkers 238](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_238.md)<!--r318783254888--> · [doc_checker 306](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_306.md)<!--r926427638440-->.
+- 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r306734893215--> 가 갖는다.
+
 ## 조율표
 
 | Phase | 무엇 | 자리 |
@@ -182,6 +188,7 @@ tag: t617364178245
 |---|---|---|
 | 2026-11-23 | 조정자 «이어서 Q-509 묶음 3-3(알림과 기록 — 묶음 3 의 마지막) — 이번 걸음은 «Q-509 3-3 계획 멈춤» 까지입니다.» — 계획서 셋 · 담을 것(81 이름 표 · 변경 계약 · 표면 기록 · `D23_ZONE` · `implements` · 3-1 · 3-2 에서 배운 것 · 판 · Phase · 회귀 · 물음) · 커밋하지 않고 보고 | 이 계획서 · 진척 · 결과 보고 골격 — 81 이름을 다시 세고 이름마다 표로 · `D13` · `D25` 가 `implements` 둘로 풀림을 확인 · 물음 여덟 |
 | 2026-11-23 | 조정자 «Q-509 3-3 계획 멈춤» — 물음 1 ~ 5 · 7 · 8 은 «가)», 물음 6 은 권고 «나)» 로 승인합니다(위임). · «작업 단계 시작» — 장부 가지를 3-3 계획서로 새로 엶(물결 1) · 번호 `Phase-rule_monitoring.display_language-7` · `Phase-rule_monitoring.surface_checker-241` · `Phase-rule_monitoring.relation_checkers-238` · `Phase-rule_monitoring.doc_checker-306` · 차례: 계획 커밋 → SDD 층 멈춤 → 구현 → 작업 멈춤 | 계획 커밋 |
+| 2026-11-23 | 조정자 «Q-509 3-3 작업 멈춤» 승인(위임) — 이어서 «들이기 단계 시작» — 조건: 들이기 커밋 전 회귀 전체 · 6) 규칙 열쇠 표 가) 더한다 · 들이기 차례 1 ~ 8 · 최종 평가 목록은 조정자가 네 진척에서 모은다 | 들이기 |
 
 ## 결정
 
@@ -195,6 +202,8 @@ tag: t617364178245
 | 2026-11-23 | 조정자 «다음 계획부터는 «가)» 로 정할 몫의 파일을 계획 단계 «고칠 안만» 에서 바로 «변경 대상» 으로 올려 주세요.» | 물음의 권고안 몫 파일을 처음부터 «변경 대상» 에 · 판 올림 · 들이기 파일도 미리 |
 
 ## 변경이력
+
+- **2026-11-23 (2차)** — 닫았다 — «결과» 절 · 들이기 조정 기록(Claude Opus 5.5).
 
 - **2026-11-23** — 최초 작성(계획 단계 · 커밋하지 않음 — 조정자 지시: «Q-509 3-3 계획 멈춤» 까지)(Claude Opus 5.5).
 

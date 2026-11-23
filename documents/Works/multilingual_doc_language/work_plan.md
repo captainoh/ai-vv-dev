@@ -30,7 +30,7 @@ tag: t199304331430
 | **판 올림 예측** | 안 올림(추정) — 이 묶음의 작업 단계는 사슬 층이고 문서만 고친다 · 구현 3-1 에서 올림(검사가 새 낱말을 받는다 · 규격 [체계 §5.1]<!--r682374265893--> 문장이 바뀐다) · 3-3 이 기계용 출력 칸(표면 검토 기록)을 바꾸면 그때 또 올림 — 모두 1 ~ 2 회(추정) |
 | **검사 무게** | 사슬 층은 가벼움 — `check_all`(문서만) · 회귀 시험은 돌지 않는다 |
 | **조율** | 자리는 [다중세션운용]<!--r507203020869--> 의 «계획 단계에는 `Works/<issue>/` 에 둔다» 를 따랐다(묶음 1 · 2 와 같다) — 구현 몫이 여러 Unit(`rule_monitoring` · `documentation_system` · `skills`)에 갈리고 묶음 계획 단계라 계획서는 `Works/` · 각 Unit 의 Phase 는 구현 묶음이 연다([체계 §4.8.8]<!--r135776853986-->) |
-| **재료** | [Q-509]<!--r753184697201--> · [묶음 1 계획서](../multilingual_pre_public/work_plan.md)<!--r348510132018--> · [묶음 2 계획서](../multilingual_display_lang/work_plan.md)<!--r650172987148--> · [2-5 결과 보고](../multilingual_english_help/walkthrough.md)<!--r677775857905--> |
+| **재료** | [Q-509](../../Project_Task/completed_781_810/entry_2026-11-23_q509_notices_records_language.md)<!--r753184697201--> · [묶음 1 계획서](../multilingual_pre_public/work_plan.md)<!--r348510132018--> · [묶음 2 계획서](../multilingual_display_lang/work_plan.md)<!--r650172987148--> · [2-5 결과 보고](../multilingual_english_help/walkthrough.md)<!--r677775857905--> |
 | **진척** | [work_task.md](work_task.md)<!--r911105280497--> · 결과는 [walkthrough](walkthrough.md)<!--r211026637198--> |
 
 **최종 업데이트:** 2026-11-23 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123`

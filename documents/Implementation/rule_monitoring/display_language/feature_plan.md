@@ -41,7 +41,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-23 (`Q-509` 구현 묶음 3-3)** — [Phase 7](feature_task/phase_07.md)<!--r254641647471--> 을 열었다 — 사전 문장의 구조 낱말 자리표시 `{@<중립 이름>}` · 곁 대응 · `implements` 에 `DD-RM-92`. 조율은 [3-3 계획서](../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245-->.
+- **2026-11-23 (`Q-509` 구현 묶음 3-3)** — [Phase 7](feature_task/phase_07.md)<!--r254641647471--> 을 열고 닫았다(완료 805차) — 사전 문장의 구조 낱말 자리표시 `{@<중립 이름>}` · 곁 대응 · `implements` 에 `DD-RM-92`. 조율은 [3-3 계획서](../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245-->.
 
 - **2026-11-23** — 용어 요약표의 «표시 언어» 풀이에서 «문서 본문 언어» 를 «문서 언어» 로 맞췄다(Claude Opus 5.5 · `Q-509` 구현 묶음 3-1).
 

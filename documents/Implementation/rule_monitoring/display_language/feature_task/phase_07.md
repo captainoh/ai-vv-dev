@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t254641647471
 ---
 
-## Phase 7 — 알림 문장 안의 구조 낱말을 문서 언어 낱말로 끼운다 (2026-11-23)
+## Phase 7 ✅ — 알림 문장 안의 구조 낱말을 문서 언어 낱말로 끼운다 (2026-11-23)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t254641647471
 | **지킬 요구** | [SR-229](../../../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> — 알림이 구조 낱말을 가리키면 그 project 의 문서 언어 낱말로 가리킨다 |
 | **조율** | [3-3 계획서](../../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245--> — Q-509 구현 묶음 3-3 |
 | **변경 대상** | `scripts/display_language.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `scripts/edition_step.py` · `tests/test_message_catalog.py` · 새 `tests/test_notice_struct_words.py` |
-| **상태** | 진행 중 — 들이기 단계에서 닫는다 |
+| **상태** | **닫았다**(2026-11-23) — [완료 805차](../../../../Project_Task/completed_781_810/entry_2026-11-23_q509_notices_records_language.md)<!--r753184697201--> · 판 `v8.322` |
 
 ---
 

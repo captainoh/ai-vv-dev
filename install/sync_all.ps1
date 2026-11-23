@@ -1,8 +1,15 @@
 #requires -Version 5.1
+
 <#
 .SYNOPSIS
+  Sync wrapper for three CLIs (Claude, Antigravity, Codex) — install.ps1 deploy, validation and Claude follow-up guidance in one cycle.
   3개 CLI(Claude·Antigravity·Codex) 동기화 래퍼. install.ps1 배포 + 검증 + Claude 후속안내를 한 사이클로 묶는다.
 .DESCRIPTION
+  Redeploys all three CLIs with one command after editing, recommends closing the CLIs first,
+  shows a -DryRun preview before a real -Prune, and runs -Validate after deploying.
+  It automates only the file-system deploy. Claude loads the plugin from the directory source,
+  so run /reload-plugins in a session to pick up edits.
+
   완화책 적용(documents/Analysis/multi_cli_concurrent_conflict.md §7 — 아래 번호는 그 문서의 절):
    - §2 런타임 버전 스큐: 편집 후 '단일 명령'으로 3-CLI 재배포해 Codex만 앞서가는 불일치를 줄인다.
    - §4 실행 중 재배포 race: 시작 시 CLI 종료 권고를 출력한다.
@@ -11,10 +18,13 @@
     install.ps1 배포 대상이 아니며, 세션에서 /reload-plugins 만 실행하면 편집/신규가 반영된다(자동 실행 불가).
     [정정 2026-06-22] 과거 'plugin 캐시 스냅샷 → marketplace update+재설치' 안내는 오류였음(typed_manifest_design §10.4.3 rev.17).
 .PARAMETER DryRun
+  Print the plan only (deploy preview). Validation and real prune are not run.
   실제 변경 없이 계획만 출력(배포 미리보기). 이 경우 검증·prune 실삭제는 수행하지 않는다.
 .PARAMETER Prune
+  Cleans up stale deployed items. Shows a -DryRun preview first, automatically.
   source 에서 삭제·개명되어 사라진 stale 배포물을 정리한다. 실삭제 전 자동으로 -DryRun 미리보기를 먼저 출력한다.
 .PARAMETER SkipValidate
+  Skip -Validate (duplicate names, dangling junctions) after deploying.
   배포 후 -Validate(중복 name·댕글링 junction 점검)를 생략한다.
 .EXAMPLE
   pwsh install/sync_all.ps1            # 배포 + 검증 + Claude 안내

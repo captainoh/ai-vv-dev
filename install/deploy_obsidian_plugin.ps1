@@ -1,8 +1,15 @@
 #requires -Version 5.1
+
 <#
 .SYNOPSIS
+  Builds the Chain Review Obsidian plugin and places it in your vaults — separate from the CLI deploy (sync_all).
   Chain Review(검토 화면) Obsidian 플러그인을 짓고 보관함에 놓는다 — CLI 배포(sync_all)와 따로다.
 .DESCRIPTION
+  (1) Reads the vaults from obsidian.vaults in local.config.yaml (or -Vault).
+  (2) Runs npm ci (first time only) and npm run build in obsidian/chain-review.
+  (3) Places main.js, manifest.json and styles.css in .obsidian/plugins/aas-chain-review/ of each vault — data.json (your settings) is left alone.
+  (4) You turn the plugin on in Obsidian settings (including turning off community-plugin restricted mode).
+
   설계: documents/SDD/030_SDD_skills.md §5.5.12 (DD-SK-13)
   (1) 놓을 보관함을 local.config.yaml 의 obsidian.vaults 에서 읽는다(-Vault 가 있으면 그것)
   (2) obsidian/chain-review 에서 npm ci(처음 한 번 꾸러미를 내려받는다) · npm run build
@@ -10,8 +17,10 @@
       — 그 폴더의 data.json(사람의 설정)은 건드리지 않는다
   (4) 플러그인을 켜는 것은 사람이 Obsidian 설정에서 한다(커뮤니티 플러그인 «제한 모드» 끄기 포함)
 .PARAMETER Vault
+  Vault folder(s). When given, local.config.yaml is not read — use it for a test vault.
   보관함 폴더(여럿 가능). 주면 local.config.yaml 을 읽지 않는다 — 시험용 보관함에 놓을 때 쓴다.
 .PARAMETER SkipBuild
+  Place the existing main.js without building.
   짓지 않고 이미 있는 main.js 를 놓는다.
 .EXAMPLE
   pwsh install/deploy_obsidian_plugin.ps1 -WhatIf     # 어디에 무엇을 놓을지 먼저 본다

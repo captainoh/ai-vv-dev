@@ -1,8 +1,16 @@
 #requires -Version 7.0
+
 <#
 .SYNOPSIS
+  Applies the working-style profile (profiles/) — reproduces rules, settings and MCP on a new machine.
   작업방식 프로필(profiles/) 적용기. 새 장치에 규약·설정·MCP 를 재현한다.
 .DESCRIPTION
+  Unlike install.ps1 (a file-system deployer), this script is an applicator:
+  profile assets do not take effect by placing files — settings.patch.json must be merged,
+  mcp/servers.yaml must run `claude mcp add`, and CLAUDE.template.md goes to the workspace root.
+  It never edits ~/.claude.json directly (machine and account values live in that file).
+  Needs PowerShell 7 (ConvertFrom-Json -AsHashtable).
+
   설계: documents/Works/workspace_profile_portability/work_plan.md
 
   install.ps1 이 '파일시스템 배포기'인 것과 달리, 이 스크립트는 '적용기'다.
@@ -18,14 +26,20 @@
     5.1 에서 PSCustomObject 를 재귀 병합하는 코드는 길고 깨지기 쉬워, 버전을 명시적으로
     요구해 실패를 이른 시점에 분명하게 만든다.
 .PARAMETER WorkspaceRoot
+  Workspace root (required) — the ${WORKSPACE_ROOT} value and where CLAUDE.md and .claude/ are placed.
   작업공간 루트(필수). ${WORKSPACE_ROOT} 치환값이자 CLAUDE.md·.claude/ 의 배치 기준.
 .PARAMETER DryRun
+  Print what would be done without changing anything.
   실제 변경 없이 수행할 작업만 출력.
 .PARAMETER SkipMcp
+  Skip the MCP registration step.
   MCP 등록 단계를 건너뛴다.
 .PARAMETER Validate
+  Check the result (settings keys, CLAUDE.md placement, MCP connection).
   적용 결과 점검(설정 키 존재·CLAUDE.md 배치·MCP 연결).
 .PARAMETER Language
+  Language code of the on-screen guidance (e.g. en, ko) — only languages with a catalog in scripts/messages/. English if not given.
+  What is applied (templates, fragments) does not depend on the language.
   안내 문장의 언어 코드(예: en · ko) — scripts/messages/ 에 사전이 있는 언어만. 주지 않으면 영어([DD-TM-14]<!--r171647537070-->).
   적용하는 내용(템플릿 · 조각)은 언어와 무관하다 — 바뀌는 것은 화면 안내뿐이다.
 .EXAMPLE

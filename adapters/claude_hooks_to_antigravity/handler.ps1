@@ -1,8 +1,15 @@
 #requires -Version 5.1
+
 <#
 .SYNOPSIS
+  Transform handler: Claude hook declarations (hooks/hooks.json) -> Antigravity hook declarations (~/.gemini/config/hooks.json).
   transform 핸들러: Claude hook 선언(hooks/hooks.json) → Antigravity hook 선언(~/.gemini/config/hooks.json).
 .DESCRIPTION
+  Contract: deterministic transform, generate only, DO-NOT-EDIT mark, never the reverse direction.
+  Differs from the Codex side in four places: hook names at the top level, flat events,
+  the harness wraps commands itself, and no SessionStart/SessionEnd.
+  The interpreter name is chosen on the deploying machine.
+
   설계: SDD §18.5.2 (documents/SDD/020_SDD_rule_monitoring/180_harness_port.md)
   계약: 결정적 변환 · 생성만 · DO-NOT-EDIT 표시 · 역방향 금지 (claude_hooks_to_codex 와 같은 계약)
 
@@ -12,8 +19,12 @@
    3) 명령을 harness 가 cmd /c 로 «감싸 준다» — 우리가 감싸면 두 번 감긴다.
    4) SessionStart·SessionEnd 가 «없다». 앞엣것은 PreInvocation 으로 근사하고 뒤엣것은 버린다.
   해석기 이름은 배포하는 장치에서 고른다 — 실행기(sh)는 생성물에 남기지 않는다([DD-RM-85]<!--r679743071955-->).
-.PARAMETER Src   hooks/ 디렉터리 (SoT)
-.PARAMETER Dest  출력 루트 (예: ~/.gemini/config)
+.PARAMETER Src
+  hooks/ directory (source of truth)
+  hooks/ 디렉터리 (SoT)
+.PARAMETER Dest
+  output root (e.g. ~/.gemini/config)
+  출력 루트 (예: ~/.gemini/config)
 #>
 [CmdletBinding()]
 param(

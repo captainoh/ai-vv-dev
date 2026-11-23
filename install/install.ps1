@@ -1,26 +1,39 @@
 #requires -Version 5.1
+
 <#
 .SYNOPSIS
+  ai_agent_skills deployer (Windows). Reads manifest.yaml and deploys idempotently to each AI CLI's global paths.
   ai_agent_skills 배포기 (Windows). manifest.yaml을 읽어 각 AI CLI 글로벌 경로로 멱등 배포한다.
 .DESCRIPTION
+  Modes: junction | merge-block | transform | copy (fallback).
+  The repository is the single source; global paths get only junctions, merge blocks and transform outputs.
+
   설계: documents/SDD/010_SDD_deploy.md (rev.4)
   모드: junction | merge-block | transform | copy(fallback)
   배포 모드: junction | merge-block | transform
   - repo = 단일 실체. 글로벌엔 Junction/병합블록/변환산출물만 생성.
 .PARAMETER DryRun
+  Print what would be done without changing anything.
   실제 변경 없이 수행할 작업만 출력.
 .PARAMETER Validate
+  Check frontmatter schema, duplicate names and dangling junctions.
   frontmatter 스키마 / 중복 name / 댕글링 junction 점검.
 .PARAMETER ManifestPath
+  Path to manifest.yaml (default: repository root).
   manifest.yaml 경로(기본: repo 루트).
 .PARAMETER LinkSpecRepoInto
+  Links the spec repository into that workspace. The place must be given — the tool does not choose it.
+  Idempotent: does nothing if it already points there. Checks three risks first (backup folder, repository tracking, target exists).
   규격 저장소를 그 «작업공간» 안으로 링크한다(SR-103 · SDD §15.3). 자리는 «반드시» 준다 — 도구가 고르지 않는다.
   멱등: 이미 같은 곳을 가리키면 아무것도 하지 않는다. 위험 셋을 먼저 본다(백업 폴더 · 저장소 추적 · 대상 실재).
 .PARAMETER Prune
+  Removes stale deployed items whose source was deleted or renamed (explicit option, off by default).
+  With -DryRun it only prints the removal candidates.
   source에서 삭제·개명되어 사라진 stale 배포물을 target에서 제거(명시 옵션, 기본 비활성).
   안전장치: junction=링크만 제거(실폴더 보존) · copy=managed 전용경로 실폴더 제거 · transform=DO-NOT-EDIT 헤더의 SoT가 사라진 산출물만 제거.
   -DryRun 과 함께 쓰면 삭제 후보만 출력.
 .PARAMETER Language
+  Language code of the on-screen guidance (e.g. en, ko) — only languages with a catalog in scripts/messages/. English if not given.
   안내 문장의 언어 코드(예: en · ko) — scripts/messages/ 에 사전이 있는 언어만. 주지 않으면 영어([DD-TM-14]<!--r171647537070-->).
 .EXAMPLE
   pwsh install/install.ps1 -DryRun

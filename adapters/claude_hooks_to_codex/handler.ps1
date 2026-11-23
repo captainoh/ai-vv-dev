@@ -1,8 +1,15 @@
 #requires -Version 5.1
+
 <#
 .SYNOPSIS
+  Transform handler: Claude hook declarations (hooks/hooks.json) -> Codex hook declarations (~/.codex/hooks.json).
   transform 핸들러: Claude hook 선언(hooks/hooks.json) → Codex hook 선언(~/.codex/hooks.json).
 .DESCRIPTION
+  Contract: deterministic transform, generate only, DO-NOT-EDIT mark, never the reverse direction.
+  Moves four axes: top-level keys, matchers, commands (${CLAUDE_PLUGIN_ROOT} as an absolute path),
+  and drops arguments that use ${CLAUDE_PROJECT_DIR}. Timeouts are copied as they are.
+  The interpreter name is chosen on the deploying machine.
+
   설계: SDD §18.5.2 (documents/SDD/020_SDD_rule_monitoring/180_harness_port.md)
   계약: 결정적 변환 · 생성만 · DO-NOT-EDIT 표시 · 역방향 금지 (agents_to_codex_toml 과 같은 계약)
 
@@ -13,8 +20,12 @@
    4) ${CLAUDE_PROJECT_DIR} 를 쓰는 인자는 «뺀다» — payload 의 cwd 가 대신한다(§18.5.1).
   그리고 시간 상한(timeout)은 원본에 있으면 그 값 그대로 옮긴다 — 없으면 칸을 만들지 않는다(§18.5.2).
   해석기 이름은 배포하는 장치에서 고른다 — POSIX 칸(command)만 그 이름 · Windows 칸은 python 그대로([DD-RM-85]<!--r679743071955-->).
-.PARAMETER Src   hooks/ 디렉터리 (SoT)
-.PARAMETER Dest  출력 루트 (예: ~/.codex)
+.PARAMETER Src
+  hooks/ directory (source of truth)
+  hooks/ 디렉터리 (SoT)
+.PARAMETER Dest
+  output root (e.g. ~/.codex)
+  출력 루트 (예: ~/.codex)
 #>
 [CmdletBinding()]
 param(

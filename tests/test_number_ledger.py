@@ -1040,6 +1040,37 @@ class ChainItems(W21Base):
         self.assertEqual(got, {"SR-12", "SR-123", "DD-RM-81", "OC-0041", "IT-45"})
 
 
+class EnglishRowNames(unittest.TestCase):
+    """장부가 읽는 계획서 머리글 행 이름은 표 `label.*` 이다 — 문서 언어 낱말과 한국어 낱말을 함께 받는다(DD-RM-91).
+
+    🔴 칸의 값(«올림» · «안 올림»)은 구조 낱말이 아니라 값이라 옮기지 않는다 — 행 이름만 영어로 읽힌다.
+    """
+
+    def setUp(self):
+        L.SW.bind("en")
+        self.addCleanup(L.SW.bind, L.SW.BASE_LANGUAGE)
+
+    def test_four_rows_read_by_english_name(self):
+        rows = {"Provides · Needs": " Provides — `newcmd` · Needs — `oldcmd` ",
+                "Chain Items": " SR-12 · IT-45 ",
+                "Edition Bump Forecast": " 올린다 — 한 판 "}
+        self.assertEqual(L.plan_deps(rows), ({"newcmd"}, {"oldcmd"}))
+        self.assertEqual(L.plan_chain(rows), {"SR-12", "IT-45"})
+        self.assertIs(L.plan_bumps(rows), True)
+
+    def test_korean_names_still_read_when_bound_to_english(self):
+        rows = {"제공 · 필요": " 제공 — `a` · 필요 — 없다 ", "사슬 항목": " DD-RM-91 "}
+        self.assertEqual(L.plan_deps(rows), ({"a"}, set()))
+        self.assertEqual(L.plan_chain(rows), {"DD-RM-91"})
+
+    def test_shared_row_by_english_name(self):
+        with tempfile.TemporaryDirectory() as td:
+            plan = Path(td) / "work_plan.md"
+            plan.write_text("| **Shared Files Fixed at Landing** | `docs_dir/` |\n", encoding="utf-8")
+            _, dirs = L.plan_shared(Path(td), plan, {})
+        self.assertIn("docs_dir/", dirs)
+
+
 class NewFeature(W21Base):
     """새 Feature 의 첫 Phase — 계획서 «변경 대상» 에 그 Feature 아래 경로가 있으면 받는다([DD-RM-79] · `Q-518`).
 

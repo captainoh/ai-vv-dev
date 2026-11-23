@@ -363,21 +363,29 @@ def plan_rows(plan: Path) -> dict[str, str]:
     return out
 
 
+def _first(cell: str, name: str) -> int:
+    """칸 안에서 그 이름의 낱말이 처음 나오는 자리 — 없으면 -1."""
+    low = cell.casefold()
+    hits = [i for i in (low.find(w.casefold()) for w in SW.words(name)) if i >= 0]
+    return min(hits) if hits else -1
+
+
 def plan_deps(rows: dict[str, str]) -> tuple[set[str], set[str]]:
     """«제공 · 필요» 행 — 백틱 낱말. «제공» 뒤 · «필요» 뒤로 가른다.
 
     🔴 행은 «이름» 으로 찾는다 — 두 낱말이 «함께» 든 행만([SDD_RM §25.7]<!--r429800395921--> · Q-452).
        낱말 하나로 찾으면 위에 있는 «필요한 번호» 행을 읽어 «제공» 이 오류 없이 사라졌다(2026-11-16 재현).
     """
-    cell = next((v for k, v in rows.items() if "제공" in k and "필요" in k), "")
-    ip, ineed = cell.find("제공"), cell.find("필요")
+    # 행 이름 · 칸 안의 가름 낱말은 표의 이름으로 찾는다 — 문서 언어 낱말 · 한국어 낱말(DD-RM-91)
+    cell = next((v for k, v in rows.items() if SW.has(k, "label.provides") and SW.has(k, "label.needs")), "")
+    ip, ineed = _first(cell, "label.provides"), _first(cell, "label.needs")
     prov = cell[ip:(ineed if ineed > ip else None)] if ip >= 0 else ""
     need = cell[ineed:(ip if ip > ineed else None)] if ineed >= 0 else ""
     return set(TICK.findall(prov)), set(TICK.findall(need))
 
 
 def plan_chain(rows: dict[str, str]) -> set[str]:
-    return set(CHAIN_ID.findall(next((v for k, v in rows.items() if "사슬" in k), "")))
+    return set(CHAIN_ID.findall(next((v for k, v in rows.items() if SW.has(k, "label.chain_items")), "")))
 
 
 def plan_bumps(rows: dict[str, str]) -> bool | None:
@@ -386,7 +394,8 @@ def plan_bumps(rows: dict[str, str]) -> bool | None:
     🔴 칸 «어디든» 의 낱말로 읽지 않는다([SDD_RM §25.7]<!--r429800395921--> · Q-452) — 칸에 인용한 남의
        «안 올림» 예측이 이 묶음의 판 올림을 뒤집었다(2026-11-16 재현 · 같은 날 다른 묶음의 계획 단계).
     """
-    cell = next((v for k, v in rows.items() if "판 올림" in k), None)
+    # 🔴 행 이름만 표로 찾는다 — 칸의 값(«올림» · «안 올림»)은 구조 낱말이 아니라 값이라 한국어로 읽는다
+    cell = next((v for k, v in rows.items() if SW.has(k, "label.edition_forecast")), None)
     if cell is None:
         return None
     head = cell.split("—", 1)[0].strip()
@@ -480,7 +489,7 @@ def plan_targets(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], s
     return _resolve(repo, plan.parent, cell, num_to_path)
 
 
-SHARED_ROW = "들이기 단계에서 고칠 공유 파일"
+SHARED_ROW = "label.shared_files"               # 표의 이름 — 한국어 낱말 «들이기 단계에서 고칠 공유 파일»(DD-RM-91)
 
 
 def plan_shared(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], tuple[str, ...]]:
@@ -488,7 +497,8 @@ def plan_shared(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], tu
 
     🔴 겹침 판정에는 넣지 않는다 — 공유 파일은 모든 묶음이 들이기에서 고친다([SDD_RM §25.8]<!--r185256378122-->).
     """
-    cell = plan_rows(plan).get(SHARED_ROW)
+    names = SW.words(SHARED_ROW)
+    cell = " · ".join(v for k, v in plan_rows(plan).items() if SW.strip_gloss(k).strip() in names) or None
     if cell is None:
         return set(), ()
     files, _ = _resolve(repo, plan.parent, cell, num_to_path)

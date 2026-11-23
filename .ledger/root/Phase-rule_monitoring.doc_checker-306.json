@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-306",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261123",
+  "issued_at": "2026-11-23T11:43:19",
+  "by": "local_2b9c9ef3-4bdf-49ea-ba64-01550748aeac",
+  "purpose": "Q-509 3-3 rule_monitoring/doc_checker"
+}

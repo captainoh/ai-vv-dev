@@ -1,0 +1,119 @@
+# -*- coding: utf-8 -*-
+"""심는 도구가 문서 언어의 구조 낱말로 심는다 — 한국어 작성예시의 본문은 그대로.
+
+설계: documents/SDD/040_SDD_documentation_system/031_seed.md §3.27<!--r821061272031--> (DD-DS-30)
+요구: SR-228 — 심는 도구는 문서 언어의 구조 낱말로 심고, 그 언어의 낱말이 없으면 한국어로 심는다
+시험 계획: IT-49 의 심기 몫
+
+🔴 판정선 넷 — 영어 구조 낱말로 심긴다 · 본문은 한국어 작성예시 · 지적이 한국어로 심은 한 벌과 같다 ·
+   표에 없는 언어면 한국어로 심고 한 줄 알린다.
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from collections import Counter
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+import check_docs as C  # noqa: E402
+import struct_words as W  # noqa: E402
+
+_HEAD = re.compile(r"^#{1,6}\s+(?:\d+\.\s*)?(.+?)\s*$")
+
+
+def seed(root: Path, lang: str | None) -> str:
+    root.mkdir(parents=True)
+    # 🔴 한국어 한 벌에도 설정 파일을 둔다 — 설정이 있어야 도는 검사(`검사 D65`)가 두 벌에서 같게 돈다
+    (root / ".doccheck.json").write_text(json.dumps({"doc_language": lang or "ko"}), encoding="utf-8")
+    out = []
+    for argv in (["--type", "tool"], ["--add-feature", "sample"]):
+        r = subprocess.run([sys.executable, "-X", "utf8", str(SCRIPTS / "seed_docs.py"), "--root", str(root), *argv],
+                           capture_output=True, text=True, encoding="utf-8")
+        assert r.returncode == 0, (argv, r.stdout, r.stderr)
+        out.append(r.stdout)
+    for script, *args in (["gen_work_task_index.py"], ["gen_completed_index.py"], ["gen_traceability.py"],
+                          ["gen_tags.py", "--sync-refs"], ["gen_tags.py"]):
+        subprocess.run([sys.executable, "-X", "utf8", str(SCRIPTS / script), "--root", str(root), *args],
+                       capture_output=True, text=True, encoding="utf-8")
+    return "\n".join(out)
+
+
+def headings(docs: Path) -> set[str]:
+    found: set[str] = set()
+    for p in docs.rglob("*.md"):
+        fence = False
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if line.lstrip().startswith(("```", "~~~")):
+                fence = not fence
+                continue
+            m = _HEAD.match(line)
+            if m and not fence:
+                found.add(m.group(1))
+    return found
+
+
+def bound_findings(root: Path) -> Counter:
+    C.bind_languages(root)
+    try:
+        with redirect_stdout(StringIO()):
+            got = C.run(root, "documents")
+        return Counter(f.code for f in got if not f.code.startswith("R1"))
+    finally:
+        C.DL.unbind()
+        W.bind(W.BASE_LANGUAGE)
+        C._build_struct_patterns()
+
+
+class SeedLanguage(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls._td = Path(tempfile.mkdtemp())
+        cls.ko = cls._td / "ko"
+        cls.en = cls._td / "en"
+        cls.xx = cls._td / "xx"
+        seed(cls.ko, None)
+        seed(cls.en, "en")
+        cls.xx_out = seed(cls.xx, "xx")
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        shutil.rmtree(cls._td, ignore_errors=True)
+
+    def test_영어_구조_낱말로_심긴다(self):
+        en = headings(self.en / "documents")
+        self.assertIn("Change History", en)
+        self.assertNotIn("변경이력", en)
+        ko = headings(self.ko / "documents")
+        self.assertIn("변경이력", ko)
+
+    def test_머리글_열쇠도_영어(self):
+        text = "\n".join(p.read_text(encoding="utf-8") for p in (self.en / "documents").rglob("*.md"))
+        self.assertIn("| **Entry Point** |", text)
+        self.assertNotIn("| **진입점** |", text)
+
+    def test_본문은_한국어_작성예시_그대로(self):
+        """구조 낱말만 바뀐다 — 한국어 본문 글자가 남아 있어야 한다(옮기는 것은 AI 몫)."""
+        text = "\n".join(p.read_text(encoding="utf-8") for p in (self.en / "documents").rglob("*.md"))
+        self.assertRegex(text, r"[가-힣]{4,}")
+
+    def test_지적이_한국어로_심은_한_벌과_같다(self):
+        self.assertEqual(bound_findings(self.en), bound_findings(self.ko))
+
+    def test_표에_없는_언어면_한국어로_심고_알린다(self):
+        self.assertIn("변경이력", headings(self.xx / "documents"))
+        self.assertIn("«xx»", self.xx_out)
+
+
+if __name__ == "__main__":
+    unittest.main()

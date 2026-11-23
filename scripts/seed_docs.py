@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from check_docs import NAME_SHAPE, implementation_units  # noqa: E402
 import display_language as DL  # noqa: E402
+import struct_words as SW  # noqa: E402 — 구조 낱말은 심을 때 문서 언어로 고른다(DD-DS-30)
 
 TEMPLATES = HERE.parent / "documents" / "documentation_system" / "templates.md"
 
@@ -381,6 +382,16 @@ OPS, SKELETON, FEATURE = "ops", "skeleton", "feature"
 
 def walk(block: str, place: str, doc_type: str, kind: str | None = None,
          rename: tuple[str | None, str] | None = None, origin: str | None = None) -> str:
+    """심을 블록을 고치고 «마지막 걸음» 으로 구조 낱말을 문서 언어로 바꾼다(DD-DS-30 · SR-228).
+
+    🔴 고침(제외 · 상위 행 · 변경이력 제목 등)은 한국어 작성예시에 건다 — 작성예시는 늘 한국어다(SR-144).
+       그 뒤 한 번에 바꾸면 고치는 자리마다 언어를 다루지 않는다.
+    """
+    return SW.localize(_walk(block, place, doc_type, kind, rename, origin))
+
+
+def _walk(block: str, place: str, doc_type: str, kind: str | None = None,
+         rename: tuple[str | None, str] | None = None, origin: str | None = None) -> str:
     """본보기에서 뽑은 펜스를 «심는 자리의 사실» 로 바꾼다 — 심는 길 둘이 이것 «하나» 를 부른다.
 
     🔴 길마다 걷기를 따로 두지 않는다 (`Q-308` · 2026-10-21).
@@ -697,6 +708,10 @@ def main() -> int:
                     help=DL.t("seed.help.add_feature"))
     args = ap.parse_args()
     DL.bind(Path(args.root).resolve())
+    want = SW.doc_language(Path(args.root).resolve())
+    # 🔴 표에 그 언어가 없으면 한국어 구조 낱말로 심고 «말한다» — 조용하면 그 언어로 심겼다고 믿는다(SR-228)
+    if SW.bind(want) != want:
+        print(DL.t("seed.struct_language_missing", lang=want))
 
     tpl = templates_by_type()
     if args.check:

@@ -159,6 +159,43 @@ def heading_name_re(*names: str, level: int) -> str:
     return rf"^#{{{level}}}\s*(?:\d+\.\s*)?{alt(*names)}{GLOSS}\s*$"
 
 
+_LOC_HEAD = re.compile(r"^(#{1,6}[ \t]+(?:\d+\.[ \t]*)?)(\S.*?)([ \t]*)$")
+_LOC_LABEL = re.compile(r"^(\|[ \t]*\*\*)([^*|]+?)(\*\*[ \t]*\|)")
+_FENCE = re.compile(r"^[ \t]*(```|~~~)")
+
+
+def localize(block: str, lang: str | None = None) -> str:
+    """한국어 작성예시의 구조 낱말을 그 언어 표의 «쓰는 낱말» 로 바꾼다(DD-DS-30 · 심을 때 고른다).
+
+    🔴 줄 «전체» 가 표의 한국어 낱말인 제목과 머리글 열쇠 칸만 바꾼다 — 문장 안의 낱말은 본문이라 건드리지 않는다.
+    🔴 코드 펜스 안은 건드리지 않는다 — 예시다.
+    🔴 고를 수 없는 언어(표가 없거나 빈칸)면 그대로 돌려준다 — 한국어로 심는다(SR-228).
+    """
+    lang = lang or _bound
+    if lang == BASE_LANGUAGE or lang not in available():
+        return block
+    base = table(BASE_LANGUAGE)
+    heads = {w: n for n, ws in base.items() if n.startswith("section.") for w in ws}
+    labels = {w: n for n, ws in base.items() if n.startswith("label.") for w in ws}
+    out: list[str] = []
+    fence = False
+    for line in block.split("\n"):
+        if _FENCE.match(line):
+            fence = not fence
+            out.append(line)
+            continue
+        if not fence:
+            m = _LOC_HEAD.match(line)
+            if m and m.group(2) in heads:
+                line = f"{m.group(1)}{written(heads[m.group(2)], lang)}{m.group(3)}"
+            else:
+                m = _LOC_LABEL.match(line)
+                if m and m.group(2).strip() in labels:
+                    line = f"{m.group(1)}{written(labels[m.group(2).strip()], lang)}{m.group(3)}{line[m.end():]}"
+        out.append(line)
+    return "\n".join(out)
+
+
 def has(text: str, *names: str, lang: str | None = None) -> bool:
     """칸의 낱말이 그 이름들의 낱말을 «포함» 하나 — 머리글 행 판정의 «낱말 포함» 규칙."""
     low = strip_gloss(text).casefold()

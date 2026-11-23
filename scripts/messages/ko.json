@@ -1525,6 +1525,7 @@
   "seed.units_list": "  있는 Unit: {units}",
   "seed.units_none": "(없다)",
   "seed.will_make_dir": "  만들 것  {path}/",
+  "seed.struct_language_missing": "  구조 낱말표에 «{lang}» 이 없어 구역 제목 · 머리글 열쇠를 한국어로 심었다 — 본문은 지금처럼 doc-language 로 옮긴다(SR-228)",
   "seed.will_plant": "  심을 것  {path}  ({kind})",
   "seed.will_plant_contract": "  심을 것  {path}  (규칙 파일 빈 껍데기)",
   "seed.will_skeleton": "  골격 예정  {path}  ({kind})",

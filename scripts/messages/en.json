@@ -1525,6 +1525,7 @@
   "seed.units_list": "  existing Units: {units}",
   "seed.units_none": "(none)",
   "seed.will_make_dir": "  to create  {path}/",
+  "seed.struct_language_missing": "  the structural word table has no «{lang}», so section titles and head-table keys were planted in Korean — translate the body with doc-language as before (SR-228)",
   "seed.will_plant": "  to plant  {path}  ({kind})",
   "seed.will_plant_contract": "  to plant  {path}  (empty rules-file shell)",
   "seed.will_skeleton": "  skeleton planned  {path}  ({kind})",

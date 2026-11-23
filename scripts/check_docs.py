@@ -9133,8 +9133,9 @@ _REPO_PIECES = (_run_repo_front, _run_repo_back)
 #   🔴 변경 계약도 신선도도 이것을 못 잡았다 — 둘 다 «함께 고쳤나» 를 묻고
 #      «무엇으로 고쳤나» 는 안 묻는다. **이 검사만 시간이 안 들어간다.**
 SPEC_EXAMPLE_DOCS = ("documentation_system/templates.md",)
-SPEC_VERIFY = re.compile(r"^\*\*검증\*\*:\s*(.+?)\s*$", re.M)
-SPEC_REQUIRE = re.compile(r"^\*\*요구\*\*:\s*(.+?)\s*$", re.M)
+# 줄머리 낱말은 낱말표가 갖는다(DD-RM-91 · SR-231) — 어느 언어로 적었든 받는다
+SPEC_VERIFY = re.compile(r"^\*\*" + SW.alt_any("line.requirement.verification") + r"\*\*:\s*(.+?)\s*$", re.M)
+SPEC_REQUIRE = re.compile(r"^\*\*" + SW.alt_any("line.requirement.requirement") + r"\*\*:\s*(.+?)\s*$", re.M)
 
 
 # 🔴 «예시 블록» 을 떼어 이미 있는 판정기에 먹인다 (체계 v8.207).

@@ -479,6 +479,7 @@
   "R1.desc": "표지 없는 지칭어",
   "R1.hit_form": "{tok} → {want} 꼴로",
   "R1.hit_which_doc": "{ref} → 어느 문서의 절인지 밝힌다",
+  "R1.skipped_doc_language": "[R1:skip] 문서 언어가 {lang} 라 표지 없는 지칭어(R1)를 재지 않았다 — 지칭어 표지 사전이 한국어뿐이다(DD-RM-60)",
   "R1.unmarked_reference": "표지 없는 지칭어: {v1}",
   "R2.desc": "가리키는 절이 그 문서에 없다",
   "R2.missing_section": "가리키는 절이 없다: {v1}",

@@ -73,6 +73,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from struct_words import GLOSS, strip_gloss  # noqa: E402 — 구조 낱말의 병기를 떼고 견준다(DD-RM-59)
+import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
 # 문서 루트를 훑는 자리는 비밀 등급 폴더를 빼고 훑는다(DD-RM-61) — 자리마다 거르지 않는다
 from doc_scope import is_secret, read_policy, secret_link_target  # noqa: E402
 from doc_scope import iter_docs as _walk_docs  # noqa: E402 — 이 모듈은 아래 `iter_docs` 로 감싸 쓴다(한 실행 캐시)
@@ -5955,23 +5956,23 @@ def check_chain(doc: Doc, root: Path = None,
 #    계열을 늘릴 때 «양쪽을 함께» 고친다. 기계 대조는 두지 않았다(지금은 과설계다).
 # 🔴 라벨은 «낱말 포함» 으로 본다 — 「이 절의 변경 이력」도 「변경이력」 행이다([체계 §5.1.1]<!--r561244327749-->).
 #    실측(2026-08-17): 같은 `rule_file` 에서 두 표기가 12 : 10 으로 갈려 있었다.
-HEADER_ROWS = {
-    "rule_file":       ("진입점", "이 파일", "용어", "변경"),
-    "moc":             ("진입점", "성격"),
-    "glossary":        ("진입점", "성격"),
-    "changelog":       ("진입점", "성격"),
-    "changelog_index": ("진입점", "성격"),
-    "changelog_entry": ("대상", "색인", "성격"),
-    "decision":        ("성격",),
-    "completed":       ("진입점", "성격"),
-    "completed_entry": ("구간", "경위", "성격"),
-    "sdd":             ("진입점",),               # 「ID 접두」는 조건부 — 아래
+HEADER_ROWS = {   # 값은 구조 낱말표의 이름이다(DD-RM-91) — 낱말은 `SW.has` 가 문서 언어로 고른다
+    "rule_file":       ("label.entry_point", "label.this_file", "label.terms", "label.changes"),
+    "moc":             ("label.entry_point", "label.nature"),
+    "glossary":        ("label.entry_point", "label.nature"),
+    "changelog":       ("label.entry_point", "label.nature"),
+    "changelog_index": ("label.entry_point", "label.nature"),
+    "changelog_entry": ("label.target", "label.index", "label.nature"),
+    "decision":        ("label.nature",),
+    "completed":       ("label.entry_point", "label.nature"),
+    "completed_entry": ("label.range", "label.background", "label.nature"),
+    "sdd":             ("label.entry_point",),               # 「ID 접두」는 조건부 — 아래
     # Implementation 계열 (v8.158) — 「상위」·「변경 대상」은 `검사 L2` 가 재므로 겹쳐 넣지 않는다.
     # 🔴 `phase` 는 «일부러» 없다 — 그 계열의 최다 행 「변경 대상」을 L2 가 이미 잰다.
-    "feature_plan":    ("진척",),                 # 진척서로 내려가는 길
-    "feature_task":    ("진입점",),               # 계획서로 올라가는 길
+    "feature_plan":    ("label.progress",),                 # 진척서로 내려가는 길
+    "feature_task":    ("label.entry_point",),               # 계획서로 올라가는 길
     # 씨앗과 생성 구역의 경계를 머리글이 밝힌다 (v8.152).
-    "traceability":    ("성격", "생성"),
+    "traceability":    ("label.nature", "label.generated"),
 }
 ROW_LABEL = re.compile(rf"^\|\s*\**([^|*]+?)\**{GLOSS}\s*\|")
 
@@ -6083,7 +6084,7 @@ def check_forbidden_rows(doc: Doc) -> list[Finding]:
 # ── D34 「제외」 행의 규격 ([체계 §5.1.1]<!--r561244327749--> · 2026-09-01) ─────────────
 #   🔴 «있을 때만» 잰다 — 제외할 것이 없는 저장소가 있다.
 #      필수 행으로 두면 그런 저장소에서 «빈 선언» 을 유도한다(`검사 D12` 의 ID 접두와 같은 규율).
-EXCLUSION_LABEL = "제외"
+EXCLUSION_LABEL = "label.excluded"           # 구조 낱말표의 이름(DD-RM-91)
 EXCLUSION_KIND = ("정의상", "범위상", "조건부")
 EXCLUSION_TRIGGER = ("트리거", "조건이 차", "조건이 찬")
 # 선언 안에서 «경로» 로 읽을 것 — 사슬 산출물의 이름이다.
@@ -6109,7 +6110,7 @@ def check_exclusion_row(doc: Doc, root: Path) -> list[Finding]:
     out: list[Finding] = []
     for off, line in enumerate(head):
         label = row_label(line)
-        if label is None or EXCLUSION_LABEL not in label:
+        if label is None or not SW.has(label, EXCLUSION_LABEL):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         body = cells[1] if len(cells) >= 2 else ""
@@ -6151,11 +6152,11 @@ def check_header_rows(doc: Doc, root: Path | None = None) -> list[Finding]:
     #    🔴 `file` 만이다 — 「형태」는 «계열의 진입점»(사슬형/지도형)이 밝히는 것이고,
     #       `directory`(폴더가 된 설계의 진입점)는 그 갈림을 갖지 않는다.
     if kind == "sdd" and (doc.frontmatter.get("entrypoint") or "").strip() == "file":
-        need = ["형태"]
+        need = ["label.form"]
     # 🔴 «절 노드» 의 조각은 「ID 접두」를 진입점에 위임한다 (v8.181 · ADR-DS-0028).
     #    조각마다 선언을 두면 정본이 열넷으로 갈린다 — 용어표를 위임한 것과 같은 축이다.
     if kind == "sdd" and not _is_fragment(root, doc)             and any(DESIGN_ID.search(l) for l in doc.lines if l.startswith("#")):
-        need.append("ID 접두")                    # 항목을 부여한 설계만
+        need.append("label.id_prefix")                    # 항목을 부여한 설계만
     out: list[Finding] = []
     # 🔴 라벨만 보면 «있는데 빈» 행을 통과시킨다 (2026-08-25).
     #    `—` 는 「해당 없음」을 밝힌 것이라 빈 칸이 아니다.
@@ -6163,14 +6164,14 @@ def check_header_rows(doc: Doc, root: Path | None = None) -> list[Finding]:
         label = row_label(line)
         if label is None:
             continue
-        if not any(w in label for w in need):
+        if not SW.has(label, *need):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) >= 2 and not cells[1]:
             out.append(finding("D12.empty_head_cell", doc.rel, doc.fm_end + 1,
                                DL.t("D12.mark_not_applicable"),
                                label=label))
-    missing = [w for w in need if not any(w in x for x in labels)]
+    missing = [SW.written(n) for n in need if not any(SW.has(x, n) for x in labels)]
     if missing:
         out.append(finding("D12.missing_head_row", doc.rel, doc.fm_end + 1,
                            DL.t("D12.required_row", kind=kind),
@@ -6191,6 +6192,10 @@ def check_references(doc: Doc, root: Path | None = None) -> list[Finding]:
        두 문자열의 «길이를 맞춰» 인덱스를 공유한다 — 하나는 내용을 비우고 하나는 백틱만 지운다.
     """
     if doc.frozen_lines:
+        return []
+    # 🔴 문서 언어가 한국어가 아닌 루트에서는 재지 않는다 — 표지 사전이 한국어뿐이다(DD-RM-60).
+    #    건너뛴 사실은 `main` 이 한 줄로 남긴다(`[R1:skip]`) — 조용히 사라지면 «통과» 로 읽힌다.
+    if SW.bound() != SW.BASE_LANGUAGE:
         return []
     mine = own_sections(doc)
     defined = own_identifiers(doc)
@@ -6468,7 +6473,7 @@ def _completed_zone(doc: Doc) -> list[bool]:
     on = False
     for i, line in enumerate(doc.lines):
         if line.startswith("## "):
-            on = "완료" in line
+            on = SW.has(line[3:], "section.done")
         flags[i] = on
     return flags
 
@@ -8913,7 +8918,7 @@ def run_scattered(root: Path, docs: str, th: Thresholds | None = None,
     futs: list = [None] * len(_REPO_PIECES)
     try:
         # 🔴 자식도 같은 표시 언어로 지적을 만든다 — 안 묶으면 자식이 «지금 폴더» 로 다시 골라 언어가 갈린다(DD-RM-88).
-        pool = ProcessPoolExecutor(max_workers=len(_REPO_PIECES), initializer=DL.bind, initargs=(root,))
+        pool = ProcessPoolExecutor(max_workers=len(_REPO_PIECES), initializer=bind_languages, initargs=(root,))
         futs = [pool.submit(_repo_piece, k, *args) for k in range(len(_REPO_PIECES))]
     except Exception as e:  # noqa: BLE001 — 띄우지 못한 까닭이 무엇이든 부모가 받는다
         why = e
@@ -9534,6 +9539,46 @@ def report(findings: list[Finding], root: Path, docs: str, held_n: int = 0) -> N
             print(f"       {f.message}" + (f"   ← {f.note}" if f.note else ""))
 
 
+#   ── 구조 낱말은 표에서 고른다 (DD-RM-91 · documents/SDD/020_SDD_rule_monitoring/220_structural_words.md §22.5<!--r358318052856-->) ──
+#   🔴 위의 상수는 «한국어 표» 로 지은 것이고, 루트의 문서 언어를 안 뒤 여기서 다시 짓는다.
+#      자리마다 낱말을 박지 않는다 — 한 자리만 빠져도 경계를 잃는다(같은 설계의 «어기면»).
+#   🔴 «틀린 이름» 을 짚는 느슨한 자리(`CHANGELOG_HEADING`)는 모든 언어의 낱말과 옛 틀린 이름을 받는다 —
+#      바른 이름인가는 엄격한 자리(`STRICT_CHANGELOG`)가 그 루트의 문서 언어로 가른다(`검사 W14`).
+_WRONG_CHANGELOG_NAMES = r"개정\s*이력|Change\s*log|Changelog"
+
+
+def _build_struct_patterns() -> None:
+    """그 루트의 문서 언어로 구조 낱말 정규식을 다시 짓는다 — `SW.bind_root` «뒤» 에 부른다."""
+    global CHANGELOG_HEADING, GLOSSARY_HEADING, STRICT_CHANGELOG, COMPLETED_SECTION, COMPLETED_HEAD
+    global TRACE_ROW, DOWN_ROW, RECORD_ROW, RECORD_HEAD, UPSTREAM_LABEL, FORM_ROW, QUEUE_CELL, ADR_ORIGIN_CELL
+    CHANGELOG_HEADING = re.compile(
+        rf"^ {{0,3}}(#{{1,6}})\s*({SW.alt_any('section.changelog')}|{_WRONG_CHANGELOG_NAMES})", re.I)
+    GLOSSARY_HEADING = re.compile(rf"^ {{0,3}}#{{1,6}}\s*(?:📖\s*)?{SW.alt('section.glossary')}", re.I)
+    STRICT_CHANGELOG = re.compile(rf"^ {{0,3}}#{{1,6}}\s*{SW.alt('section.changelog')}{GLOSS}\s*$", re.I)
+    COMPLETED_SECTION = re.compile(rf"^#{{2,3}}\s*\d*\.?\s*{SW.alt('section.done')}", re.I)
+    COMPLETED_HEAD = re.compile(rf"^##\s+(?:\d+\.\s*)?{SW.alt('section.done')}", re.I)
+    TRACE_ROW = re.compile(rf"^\|\s*\**{SW.alt('label.background')}\**\s*\|(.*)\|", re.I)
+    DOWN_ROW = re.compile(rf"^\|\s*\*\*{SW.alt('label.child')}\*\*\s*\|(.*)\|", re.I)
+    RECORD_ROW = re.compile(
+        rf"^\|\s*\*{{0,2}}({SW.alt('label.target', 'label.change_target', 'label.changed_places', 'label.applies_to')})"
+        rf"\*{{0,2}}\s*\|", re.I)
+    RECORD_HEAD = RECORD_ROW
+    UPSTREAM_LABEL = re.compile(rf"^[|>].*\*\*({SW.alt('label.parent', 'label.change_target')}){GLOSS}\*\*", re.I)
+    FORM_ROW = re.compile(rf"^\|\s*\**{SW.alt('label.form')}\**\s*\|(.*)\|", re.I)
+    QUEUE_CELL = re.compile(rf"^\|\s*\*{{0,2}}{SW.alt('label.queue')}\*{{0,2}}\s*\|", re.I)
+    ADR_ORIGIN_CELL = re.compile(rf"^\|\s*\*{{0,2}}{SW.alt('label.origin', 'label.background')}\*{{0,2}}\s*\|", re.I)
+
+
+def bind_languages(root: Path) -> None:
+    """표시 언어(알림)와 문서 언어(구조 낱말)를 그 루트로 묶는다 — 일꾼 프로세스의 시작에도 쓴다."""
+    DL.bind(root)
+    SW.bind_root(root)
+    _build_struct_patterns()
+
+
+_build_struct_patterns()
+
+
 def main() -> int:
     DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser(description=DL.t("check_docs.help.description"))
@@ -9572,7 +9617,7 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(args.root).resolve()
-    DL.bind(root)                                   # 지적 · 화면 문장의 표시 언어 — 그 루트의 차례로 한 번 고른다(DD-RM-88)
+    bind_languages(root)                            # 표시 언어(DD-RM-88)와 구조 낱말의 문서 언어(DD-RM-91)를 그 루트로 한 번 묶는다
     # 🔴 형제 루트 층의 범위 = 이 실행의 루트 목록 (v8.250 · [SR-131]<!--r504035265959-->) — `--all-roots` 든 아니든 같은 자다.
     set_run_roots(doc_roots_or_self(root, args.docs))
     cli = {k: getattr(args, k) for k in
@@ -9641,6 +9686,9 @@ def main() -> int:
     else:
         report(findings, root, args.docs, len(held))
         report_held(held, held_root)
+    # 🔴 `검사 R1` 을 건너뛴 사실을 남긴다(DD-RM-60) — 기계용 출력은 꼴을 바꾸지 않으려고 stderr 로.
+    if SW.bound() != SW.BASE_LANGUAGE:
+        print(DL.t("R1.skipped_doc_language", lang=SW.bound()), file=sys.stderr if args.json else sys.stdout)
 
     # 경고 기준선 — 기본 모드에서만 본다 ([SDD_RM §5.2]<!--r571050023468-->).
     #   🔴 --file 은 한 파일만 보므로 저장소 총계를 판정할 수 없고,

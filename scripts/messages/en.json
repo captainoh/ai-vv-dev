@@ -479,6 +479,7 @@
   "R1.desc": "reference without a kind marker",
   "R1.hit_form": "{tok} → in the form {want}",
   "R1.hit_which_doc": "{ref} → say which document's section it is",
+  "R1.skipped_doc_language": "[R1:skip] document language is {lang}, so references without a kind marker (R1) were not checked — the marker dictionary is Korean only (DD-RM-60)",
   "R1.unmarked_reference": "reference without a kind marker: {v1}",
   "R2.desc": "referenced section not in that document",
   "R2.missing_section": "referenced section does not exist: {v1}",

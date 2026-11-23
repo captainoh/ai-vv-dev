@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-21
+updated: 2026-11-23
 status: reviewed
 tag: t925536952542
 source:
@@ -41,7 +41,8 @@ source:
 | macOS · Linux 진입 | `install.sh` 는 배포하지 않는다 — `install.ps1` 을 부르는 법과 언어를 고르는 법만 영어로 알리고 0 이 아닌 종료 코드로 끝난다(2026-11-20 · bash 배포기를 걷었다) | macOS · Linux 에서도 배포기는 `install.ps1` 이다([install §1]<!--r614660224842-->) |
 | 설치 안내의 언어 | 설치 · 동기화 · 적용 스크립트의 안내는 인자 없이 돌리면 영어다(2026-11-20) | `-Language ko` 처럼 언어 코드를 준다 — 고를 수 있는 것은 `scripts/messages/` 의 사전 파일이다 |
 | 알림 · 도움말의 언어 | 저장소 안에서 도는 검사 · hook · 도구의 알림과 `--help` 는 그 저장소의 표시 언어로 나온다 — 정하지 않으면 문서 본문 언어(`doc_language`), 그것도 없으면 한국어다(2026-11-21) | 저장소 루트 `.doccheck.json` 에 `"display_language": "en"` 을 적는다 — 혼자만 바꾸려면 장치 설정 `.surface_check.json` 에 같은 열쇠를 적는다 |
-| PowerShell 의 `Get-Help` | 설치 · 적용 스크립트의 주석 도움말(`Get-Help`)은 한국어뿐이다 — 사전을 쓸 수 없는 자리다(2026-11-21 · 대기열 [Q-520]<!--r719904716000-->) | 실행 안내는 `-Language` 로 고른다 — 인자 설명은 [설치 안내](install.md)<!--r701349874799--> 의 옵션 표가 갖는다 |
+| PowerShell 의 `Get-Help` | 설치 · 적용 · 어댑터 스크립트(`install/` · `adapters/` 아홉)의 주석 도움말은 한 블록에 영어 문단 먼저 · 한국어 문단 다음이다(2026-11-23 · 대기열 [Q-520]<!--r719904716000-->) — 주석 도움말은 알림 사전 밖이라 표시 언어를 따르지 않고 두 언어를 다 보인다 | 실행 안내는 `-Language` 로 고른다 — 인자 설명은 [설치 안내](install.md)<!--r701349874799--> 의 옵션 표가 갖는다 |
+| Windows PowerShell 5.1 의 한국어 | 스크립트 파일에 BOM 이 없어 5.1 은 한국어를 깨뜨린다 — 도움말의 한국어 문단이 깨지고, `install.ps1` · Antigravity hook 어댑터는 5.1 에서 구문 분해부터 실패한다(2026-11-23 실측) | PowerShell 7(`pwsh`)로 돌린다 — 도움말의 영어 문단은 5.1 에서도 읽힌다 |
 | Claude 설정 폴더 바꾸기 | Claude Code 의 환경변수 CLAUDE_CONFIG_DIR 로 설정 폴더를 바꿔도 `install.ps1` 은 전역 지침을 기본 폴더(`~/.claude`)에 심는다 — 바꾼 폴더의 Claude 에는 지침이 안 닿고, `doc-adopt` 의 «배포기가 돌았나» 확인도 기본 폴더를 본다(2026-10-27 관찰) | 기본 설정 폴더로 쓴다. plugin(`/plugin install`)은 바꾼 폴더 안에 깔리므로 skill · hook 은 돈다 |
 | 저장소 이름 | 문서 · 지침 · 마커 문자열이 이 저장소를 `ai_agent_skills` 라 부른다 | 작업 저장소의 이름이다. 코드는 폴더 이름을 경로로 쓰지 않으므로 어느 이름으로 clone 해도 된다.<br>**skill 의 `<ai_agent_skills>/…` 는 자리표다 — «clone 한 이 저장소 폴더»(공개본이면 `ai-vv-dev`)로 읽는다.** 경로 뒤의 숨은 번호(`<!--r…-->`)로 제자리를 찾을 수도 있다 |
 | 다른 저장소로 가는 링크 | 완료 기록 · 체계 문서 몇 곳이 `github.com/captainoh/` 의 다른 저장소(`triangle_game` · `md_to_video` · 작업 저장소)를 가리킨다 — 비공개라 열리지 않는다 | 만든 사람의 기록이다 — 그 경위는 링크 글자와 둘레 문장이 갖는다 |
@@ -75,6 +76,8 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 번호만 실려 있다 — 뺀 문서의 경로 · 제목은 싣지 않는다.
 
 ## 변경이력
+
+- **2026-11-23** — «PowerShell 의 `Get-Help`» 행을 두 언어 한 블록으로 고치고 «주석 도움말은 알림 사전 밖» 을 밝혔다 · «Windows PowerShell 5.1 의 한국어» 행을 더했다(Claude Opus 5.5 · `Q-520`).
 
 - **2026-11-21 (2차)** — «PowerShell 의 `Get-Help`» 행에 대기열 `Q-520` 링크를 더했다(Claude Opus 5.5).
 

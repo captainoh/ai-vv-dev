@@ -2215,7 +2215,7 @@ tag: t299259570106
 | feature_plan | `265737517530` |  |  | 수동 | [feature_plan.md](Implementation/documentation_system/seed_tool/feature_plan.md) | (파일) | 16 |
 | feature_plan | `281039382772` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/hooks/feature_plan.md) | (파일) | 23 |
 | feature_plan | `287958951528` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/helpers/feature_plan.md) | (파일) | 1 |
-| feature_plan | `307752692152` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/display_language/feature_plan.md) | (파일) | 8 |
+| feature_plan | `307752692152` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/display_language/feature_plan.md) | (파일) | 9 |
 | feature_plan | `318201048385` |  |  | 수동 | [feature_plan.md](Implementation/skills/pandoc_slide/feature_plan.md) | (파일) | 3 |
 | feature_plan | `324600648514` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/spec_layer/feature_plan.md) | (파일) | 1 |
 | feature_plan | `391690730822` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/relation_checkers/feature_plan.md) | (파일) | 23 |
@@ -2370,7 +2370,7 @@ tag: t299259570106
 | phase_07 | `169462772734` |  |  | 수동 | [phase_07.md](Implementation/deploy/public_export/feature_task/phase_07.md) | (파일) | 6 |
 | phase_07 | `189434838864` |  |  | 수동 | [phase_07.md](Implementation/documentation_system/seed_tool/feature_task/phase_07.md) | (파일) | 5 |
 | phase_07 | `253807689126` |  |  | 수동 | [phase_07.md](Implementation/tag_tool/gen_tags/feature_task/phase_07.md) | (파일) | 2 |
-| phase_07 | `254641647471` |  |  | 수동 | [phase_07.md](Implementation/rule_monitoring/display_language/feature_task/phase_07.md) | (파일) | 4 |
+| phase_07 | `254641647471` |  |  | 수동 | [phase_07.md](Implementation/rule_monitoring/display_language/feature_task/phase_07.md) | (파일) | 5 |
 | phase_07 | `276698982779` |  |  | 수동 | [phase_07.md](Implementation/deploy/asset_sync/feature_task/phase_07.md) | (파일) | 5 |
 | phase_07 | `588579989662` |  |  | 수동 | [phase_07.md](Implementation/documentation_system/doc_rules/feature_task/phase_07.md) | (파일) | 2 |
 | phase_07 | `679339673640` |  |  | 수동 | [phase_07.md](Implementation/skills/doc_procedure/feature_task/phase_07.md) | (파일) | 3 |
@@ -2386,6 +2386,7 @@ tag: t299259570106
 | phase_08 | `792134624974` |  |  | 수동 | [phase_08.md](Implementation/documentation_system/seed_tool/feature_task/phase_08.md) | (파일) | 4 |
 | phase_08 | `810372828323` |  |  | 수동 | [phase_08.md](Implementation/deploy/profile_bootstrap/feature_task/phase_08.md) | (파일) | 4 |
 | phase_08 | `881724109878` |  |  | 수동 | [phase_08.md](Implementation/deploy/public_export/feature_task/phase_08.md) | (파일) | 4 |
+| phase_08 | `977347636274` |  |  | 수동 | [phase_08.md](Implementation/rule_monitoring/display_language/feature_task/phase_08.md) | (파일) | 3 |
 | phase_08_judged_doc | `985215099938` |  |  | 수동 | [phase_08_judged_doc.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_08_judged_doc.md) | (파일) | 2 |
 | phase_09 | `133361874521` |  |  | 수동 | [phase_09.md](Implementation/deploy/public_export/feature_task/phase_09.md) | (파일) | 6 |
 | phase_09 | `151647614729` |  |  | 수동 | [phase_09.md](Implementation/deploy/asset_sync/feature_task/phase_09.md) | (파일) | 5 |
@@ -4101,7 +4102,7 @@ tag: t299259570106
 | work_plan | `809232459814` |  |  | 수동 | [work_plan.md](Works/tag_design_code_sync/work_plan.md) | (파일) | 2 |
 | work_plan | `809845313226` |  |  | 수동 | [work_plan.md](Works/skeleton_result_pointer/work_plan.md) | (파일) | 2 |
 | work_plan | `811537145680` |  |  | 수동 | [work_plan.md](Works/indented_zone_anchors/work_plan.md) | (파일) | 3 |
-| work_plan | `811808145454` |  |  | 수동 | [work_plan.md](Works/powershell_help_language/work_plan.md) | (파일) | 1 |
+| work_plan | `811808145454` |  |  | 수동 | [work_plan.md](Works/powershell_help_language/work_plan.md) | (파일) | 2 |
 | work_plan | `812224051588` |  |  | 수동 | [work_plan.md](Works/sdd_pilot_feedback_round4/work_plan.md) | (파일) | 11 |
 | work_plan | `813886507332` |  |  | 수동 | [work_plan.md](Works/deploy_chain/work_plan.md) | (파일) | 4 |
 | work_plan | `814695142493` |  |  | 수동 | [work_plan.md](Works/stale_sweep_2026-09/work_plan.md) | (파일) | 3 |
@@ -4495,7 +4496,7 @@ tag: t299259570106
 | work_task | `627015467201` |  |  | 수동 | [work_task.md](Works/module_field_spec/work_task.md) | (파일) | 2 |
 | work_task | `628783521269` |  |  | 수동 | [work_task.md](Works/document_set_fixation/work_task.md) | (파일) | 2 |
 | work_task | `632118580199` |  |  | 수동 | [work_task.md](Works/doc_consistency_sweep/work_task.md) | (파일) | 1 |
-| work_task | `634561295101` |  |  | 수동 | [work_task.md](Works/powershell_help_language/work_task.md) | (파일) | 1 |
+| work_task | `634561295101` |  |  | 수동 | [work_task.md](Works/powershell_help_language/work_task.md) | (파일) | 2 |
 | work_task | `636557762209` |  |  | 수동 | [work_task.md](Works/comment_code_consistency/work_task.md) | (파일) | 3 |
 | work_task | `637781731401` |  |  | 수동 | [work_task.md](Works/sdd_pilot_feedback_round3/work_task.md) | (파일) | 3 |
 | work_task | `641819221981` |  |  | 수동 | [work_task.md](Works/seed_output_check/work_task.md) | (파일) | 2 |

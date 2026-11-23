@@ -1,0 +1,9 @@
+{
+  "alias": "SR-230",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261123-2",
+  "issued_at": "2026-11-23T14:13:00",
+  "by": "local_2b9c9ef3-4bdf-49ea-ba64-01550748aeac",
+  "purpose": "Q-519 답변 측정 형식 규칙 표시 언어"
+}

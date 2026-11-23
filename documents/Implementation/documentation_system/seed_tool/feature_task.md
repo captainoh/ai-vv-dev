@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-10-21
+updated: 2026-11-23
 status: draft
 entrypoint: directory
 tag: t846729299149
@@ -38,6 +38,7 @@ tag: t846729299149
 | 12 | [`--add-feature` 가 한 단 자리를 열고, 검사기가 한 단 Feature 를 Unit 으로 읽지 않는다 (`Q-312` · 2026-10-21)](feature_task/phase_12.md)<!--r989139968944--> | 🟢 |
 | 13 | [seed 가 변경이력 첫 줄을 심는 날짜와 심은 명령으로 쓴다 (`Q-313` · 2026-10-21)](feature_task/phase_13.md)<!--r623832952613--> | 🟢 |
 | 14 | [seed 가 열쇠 붙은 참조를 코드 꼴이 아니라 대괄호 별명 꼴로 남긴다 (`Q-314` · 2026-10-21)](feature_task/phase_14.md)<!--r985441114980--> | 🟢 |
+| 15 | [seed 가 구조 낱말을 문서 언어 표의 낱말로 심는다 (2026-11-23)](feature_task/phase_15.md)<!--r548476110429--> | 🟡 |
 
 ## 변경이력
 

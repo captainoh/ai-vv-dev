@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-11-23
 status: skeleton
+tag: t257388897872
 ---
 
 # 결과 보고 — 심는 도구와 skill 의 문서 언어(Q-509 구현 묶음 3-2)

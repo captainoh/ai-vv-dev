@@ -227,7 +227,7 @@ python <ai_agent_skills>\scripts\check_all.py --root <project> --quiet
 | 2 | **검토기 실행 명령** | 사슬 문서를 둘 때 | *「이 장치에서 쓰는 검토기와 그 실행 명령」* 을 묻는다 |
 | 3 | **따를 규격버전** | 채택 직후 첫 값 | 규격 저장소의 **최신 판**을 보이고 그 값으로 할지 묻는다 |
 | 4 | **project 이름** | 폴더 이름이 규격 밖일 때만 | 도구가 **멈추고 안내한다** — `--project-name` |
-| 5 | **문서 본문 언어** | seed 직후 | *「문서 본문을 어느 언어로 쓰나」* 를 묻는다 — 한국어가 아니면 [`doc-language`](../doc-language/SKILL.md) 로 넘긴다 |
+| 5 | **문서 본문 언어** | seed «앞» | *「문서 본문을 어느 언어로 쓰나」* 를 묻는다 — 한국어가 아니면 값을 먼저 적고 심은 뒤 본문은 [`doc-language`](../doc-language/SKILL.md) 로 넘긴다 |
 
 ```powershell
 # 1) 유형 — 인자 없이 부르면 심지 않고 셋과 «각각이 만들 것» 을 보여 준다
@@ -243,6 +243,7 @@ Get-ChildItem <ai_agent_skills>\documents\documentation_system\Changelog | Selec
   함정 여섯은 [`doc-edition`](../doc-edition/SKILL.md) 이 갖는다
 - **4 는 신설 직후가 고치기 가장 싼 시점이다** — `My-App 2026` 같은 폴더 이름은 **파일명에 공백이 든다**
 - **5 를 AI 가 짐작하지 않는다** — 사용자와 나눈 말이 영어여도 문서 언어는 따로 묻는다. 값은 `.doccheck.json` 의 `doc_language` 에 적힌다
+- **5 는 seed «앞» 에 적는다** — seed 가 그 값을 읽어 구조 낱말(구역 제목 · 머리글 표 열쇠)을 그 언어 표의 낱말로 심는다([DD-DS-30](../../documents/SDD/040_SDD_documentation_system/031_seed.md)<!--r821061272031-->). 심은 뒤에 적으면 구조 낱말이 한국어로 남는다
 
 ---
 

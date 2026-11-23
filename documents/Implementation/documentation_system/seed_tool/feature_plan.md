@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-10-23
 status: draft
 tag: t265737517530
-implements: [DD-DS-13, DD-DS-14, DD-DS-15]
+implements: [DD-DS-13, DD-DS-14, DD-DS-15, DD-DS-30]
 source:
   - documents/SDD/040_SDD_documentation_system/031_seed.md
 ---
@@ -62,6 +62,8 @@ source:
 **통과 4 · 오류 1 · 건너뜀 7**. 이 값이 V1·V2 의 비교 대상이다.
 
 ## 변경이력
+
+- **2026-11-23 (`Q-509` 구현 묶음 3-2)** — [Phase 15](feature_task/phase_15.md)<!--r548476110429--> 를 열었다 — seed 가 구조 낱말을 문서 언어 표의 낱말로 심는다(마지막 걸음 · 표에 없는 언어면 한국어 · 알림 한 줄) · `implements` 에 [DD-DS-30](../../../SDD/040_SDD_documentation_system/031_seed.md)<!--r700056190012--> 을 더했다. 조율은 [3-2 계획서](../../../Works/multilingual_seed_language/work_plan.md)<!--r738344412240-->.
 
 - **2026-10-23** — seed 가 `Project_Task` 의 변경이력 구역 몸통을 안내 문장 하나로 바꿔 심는다(`changelog_note()` · `PROJECT_TASK_CHANGELOG_NOTE`) — 날짜 항목을 심지 않는다. 설계 [DD-DS-13]<!--r612952399365--> 표에 한 행.
   작업 자리는 [doc_rules Phase 180](../doc_rules/feature_task/phase_180.md)<!--r469879916833--> 다 — 규격 · 작성예시와 한 변경이라 그쪽 Phase 하나로 했다(`Q-319`).

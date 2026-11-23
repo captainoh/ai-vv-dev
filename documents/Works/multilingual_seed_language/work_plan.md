@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-23
 status: draft
+tag: t738344412240
 ---
 
 # 묶음 Q-509-3-2 — 심는 도구와 skill 이 문서 언어의 구조 낱말을 쓴다 · 계획
@@ -16,6 +17,7 @@ status: draft
 | **변경 대상** | `skills/doc-language/SKILL.md`(머리 · 6 · 8 · 30 · 70 · 80 · 88 ~ 99 · 124 · 125 · 135 · 145 행 — «구조 낱말은 그대로 · 병기만» 을 «구조 낱말은 심을 때 이미 그 언어 · 표의 낱말만 · 병기는 덧붙일 수 있다» 로) · `skills/doc-adopt/SKILL.md`(문서 언어 갈래 한 문단) · `skills/doc-work/references/skeleton.md`(33행 «본문 언어» 행) |
 | **변경 대상** | `documents/documentation_system/042_non_chain.md`(본문 언어 표 `doc_language` «누가 읽나» 칸의 «seed 는 읽지 않는다» · 그 아래 «seed 가 한국어 작성예시로 심은 뒤에 옮긴다» 줄) · `documents/documentation_system/980_glossary.md`(«본문 언어» 행의 seed 구절) · 판 올림 걸음의 파일(`doc-edition`) |
 | **변경 대상** | `documents/Implementation/documentation_system/seed_tool/feature_plan.md`(`implements` 에 `DD-DS-30` · 변경이력) · `documents/Implementation/documentation_system/seed_tool/feature_task/`(새 Phase — 번호는 장부) · `documents/Implementation/skills/doc_procedure/feature_task/`(새 Phase — skill 셋 · 번호는 장부) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/documentation_system/doc_rules/feature_task/`(새 Phase — 규격 문장 · 판 · 번호는 장부) · `documents/Implementation/documentation_system/doc_rules/feature_plan.md`(변경이력) |
+| **변경 대상** | (물음 1 · 3 «가)» 의 몫 — 작업 단계에서 더했다) `scripts/struct_words.py`(`localize`) · `scripts/messages/ko.json` · `scripts/messages/en.json`(`seed.struct_language_missing`) · `scripts/gen_tags.py` · `scripts/gen_undecided.py` · `scripts/gen_module_task.py` · `scripts/gen_work_task_index.py` · `scripts/normalize_frontmatter.py`(쓰는 구조 낱말) · `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/number_ledger.py` · `tests/test_number_ledger.py`(장부가 읽는 행 이름) |
 | **변경 대상** | `documents/Works/multilingual_seed_language/work_plan.md` · `documents/Works/multilingual_seed_language/work_task.md` · `documents/Works/multilingual_seed_language/walkthrough.md` |
 | **고칠 안만** | 물음 1 가) 면: `scripts/gen_tags.py` · `scripts/gen_undecided.py` · `scripts/gen_module_task.py` · `scripts/gen_completed_index.py` · `scripts/gen_common.py` · `scripts/gen_traceability.py` · `scripts/gen_work_task_index.py` · `scripts/normalize_frontmatter.py`(도구가 문서에 «쓰는» 구조 낱말 — 3-1 진척의 자리 표 «다» 갈래 · 규격 저장소에만 쓰는 `gen_migration_table.py` · `export_public.py` 는 뺀다) |
 | **고칠 안만** | 물음 3 가) 면: `scripts/number_ledger.py` · `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json`(장부가 읽는 계획서 머리글 행 이름을 표의 `label.*` 로) · 알림이 필요하면 `scripts/messages/ko.json` · `scripts/messages/en.json`(3-3 과 같은 파일) |
@@ -27,8 +29,8 @@ status: draft
 | **판 올림 예측** | 올림(추정) — 문서 언어가 `ko` 가 아닌 project 에서 심는 도구의 산출물이 바뀐다 · 규격 문장(본문 언어 표 · 용어집)이 바뀐다 · 이행은 «없음»(이미 심은 문서는 그대로 읽힌다 · `doc_language` 가 없거나 `ko` 면 산출물이 글자 그대로) |
 | **검사 무게** | 무거움 — 회귀 전체(`scripts/` · `tests/` · `skills/` 를 고친다) · 심기 시험 · `check_all` · `sync_all`(skill 셋을 고친다 — copy 배포 `skills-gemini` 대조) |
 | **조율** | 자리가 셋이라 조율형이다([체계 §4.8.8]<!--r135776853986-->) — `documentation_system/seed_tool` · `skills/doc_procedure` · `documentation_system/doc_rules` · 아래 «조율표» |
-| **재료** | [사슬 층 계획서](../multilingual_doc_language/work_plan.md)(6 절 3-2 행 · «고칠 안만») · [3-1 결과 보고](../multilingual_structural_words/walkthrough.md)(«남은 것») · 3-1 진척 «89 자리 가르기» · 요구 [SR-228]<!--r792114348500--> · 설계 [DD-DS-30]<!--r821061272031--> · 시험 [IT-49]<!--r640883089997--> |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **재료** | [사슬 층 계획서](../multilingual_doc_language/work_plan.md)<!--r199304331430-->(6 절 3-2 행 · «고칠 안만») · [3-1 결과 보고](../multilingual_structural_words/walkthrough.md)<!--r814088765990-->(«남은 것») · 3-1 진척 «89 자리 가르기» · 요구 [SR-228]<!--r792114348500--> · 설계 [DD-DS-30]<!--r821061272031--> · 시험 [IT-49]<!--r640883089997--> |
+| **진척** | [work_task.md](work_task.md)<!--r888940535202--> · 결과는 [walkthrough](walkthrough.md)<!--r257388897872--> |
 
 **최종 업데이트:** 2026-11-23 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123`
 
@@ -129,7 +131,7 @@ status: draft
 
 ## 결정
 
-**앞선 결정은 다시 묻지 않는다** — 정본은 [사슬 층 계획서](../multilingual_doc_language/work_plan.md) · [3-1 계획서](../multilingual_structural_words/work_plan.md) 결정 표와 진척의 최종 평가 목록이다.
+**앞선 결정은 다시 묻지 않는다** — 정본은 [사슬 층 계획서](../multilingual_doc_language/work_plan.md)<!--r199304331430--> · [3-1 계획서](../multilingual_structural_words/work_plan.md)<!--r409426803102--> 결정 표와 진척의 최종 평가 목록이다.
 
 | 날짜 | 원문 | 무엇을 정했나 |
 |---|---|---|

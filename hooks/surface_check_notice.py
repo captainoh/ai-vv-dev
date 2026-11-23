@@ -476,7 +476,7 @@ def _main() -> int:
             if reentry:                    # 🔴 재진입에서는 말하지 않는다 — 기록만(위 5) · 기록 행은 문서 언어(묶음 3)
                 _keep_reentry_failure(root, rel, _m("H10.fail.checker_failed", code=code,
                                                     detail=(last or [_m("H10.no_reason")])[0][:120]),
-                                      name="H10.fail.checker_failed")
+                                      "H10.fail.checker_failed")   # 이름은 자리로 넘긴다 — 시험의 가짜 함수가 자리 인자만 받는다
                 return
             reason = (last[0] if last else _m("H10.no_reason"))[:120]
             said.append(_m("H10.checker_failed", doc=rel, code=code, reason=reason))
@@ -498,7 +498,7 @@ def _main() -> int:
         """
         if reentry:
             _keep_reentry_failure(root, rel, _m("H10.fail.checker_not_called", error=type(e).__name__),
-                                  name="H10.fail.checker_not_called")
+                                  "H10.fail.checker_not_called")
             return
         said.append(_m("H10.checker_uncallable", doc=rel))
         if mine is not None and _norm(root / rel) not in mine:

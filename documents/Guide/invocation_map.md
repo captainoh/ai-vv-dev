@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-21
+updated: 2026-11-23
 status: reviewed
 tag: t888072314972
 source:
@@ -228,7 +228,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |`OC-0013` seed| **`doc-seed`**|`seed_docs.py` · `edition_step.py`|
 |`OC-0014` 옮기기|**`doc-migrate`**|`normalize_frontmatter` · `relink_docs`|
 |셋을 **가른다**|**`doc-adopt`**|`check_docs.py --print-config`|
-|`OC-0038` 다른 언어|**`doc-language`**(2026-10-26)|`check_docs.py` — 옮기기 전후의 지적을 견준다 · 검사는 병기를 떼고 읽는다|
+|`OC-0038` 다른 언어|**`doc-language`**(2026-10-26)|`check_docs.py` — 옮기기 전후의 지적을 견준다 · 검사는 병기를 떼고, 구조 낱말은 문서 언어 낱말과 한국어 낱말을 함께 받는다(2026-11-23 · 구조 낱말표)|
 
 > **무엇이 따라오고 무엇이 «안 오나» 는 [환경 이동성](environment_portability.md)<!--r563313518715--> 이 갖는다** — 경계는 그 문서 [environment_portability §4]<!--r684467553309--> 가 갖는다.
 > **이 저장소는 「재현」만 한다** — 지금 장치의 상태를 떠서 보내지 «않는다».
@@ -543,6 +543,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-11-23** — 시나리오 → 진입점 표의 `OC-0038` 행에 «구조 낱말은 문서 언어 낱말과 한국어 낱말을 함께 받는다» 를 더했다(Claude Opus 5.5 · `Q-509` 구현 묶음 3-1 · 설계 DD-RM-91).
 
 - **2026-11-21** — `.doccheck.json` 열쇠 표에 `display_language` 행을 더했다(Claude Opus 5.5 · `Q-509` 구현 묶음 2-5).
 

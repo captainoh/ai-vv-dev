@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-deploy.asset_sync-14",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261123-3",
+  "issued_at": "2026-11-23T17:45:16",
+  "by": "local_2b9c9ef3-4bdf-49ea-ba64-01550748aeac",
+  "purpose": "Q-523 #requires 7"
+}

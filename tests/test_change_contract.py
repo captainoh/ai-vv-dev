@@ -1117,3 +1117,66 @@ class EngineBasics(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(HAVE_GIT, "git 이 없다 — 이 시험은 «바뀐 줄» 을 git 으로 얻는다")
+class CommonRuleLanguage(unittest.TestCase):
+    """공통 규칙의 언어 — 설계 [DD-RM-05] «공통 규칙의 언어»(Q-509 3-3).
+
+    🔴 판정선 셋 — 머리글 맞춤은 문서 언어 낱말로도 걸린다 · 본문 구절은 문서 언어 목록 + 한국어 목록 ·
+       알림 글은 공통 규칙만 사전 이름으로(한국어 표시는 규칙 파일 글 그대로 · 고유 규칙은 파일 글).
+    """
+
+    def setUp(self):
+        import display_language as DL
+        import struct_words as SW
+        self.DL, self.SW = DL, SW
+        self.addCleanup(SW.bind, SW.BASE_LANGUAGE)
+        self.addCleanup(DL.unbind)
+
+    def _lang(self, r: "_Repo", lang: str) -> None:
+        r.write(".doccheck.json", '{"doc_language": "%s"}' % lang)
+        self.SW.bind_root(r.root)
+
+    def test_영어_머리글로_설계를_신설해도_걸린다(self):
+        with _Repo() as r:
+            self._lang(r, "en")
+            r.commit()
+            r.write("documents/SDD/010_SDD_new.md", "# New\n\n| Item | Value |\n|---|---|\n| **Parent** | SyRS |\n")
+            self.assertIn("design-header-to-syrs", r.fired())
+
+    def test_영어_본문_구절은_영어_문서에서_걸린다(self):
+        with _Repo() as r:
+            self._lang(r, "en")
+            r.write("documents/a.md", "# A\n")
+            r.commit()
+            r.write("documents/a.md", "# A\n\nCurrent bug: the export drops rows.\n")
+            self.assertIn("doc-claims-bug", r.fired())
+
+    def test_한국어_문서는_영어_구절로_걸리지_않는다(self):
+        with _Repo() as r:
+            self._lang(r, "ko")
+            r.write("documents/a.md", "# A\n")
+            r.commit()
+            r.write("documents/a.md", "# A\n\nCurrent bug: the export drops rows.\n")
+            self.assertNotIn("doc-claims-bug", r.fired())
+            r.write("documents/a.md", "# A\n\n현재 버그: 행이 빠진다.\n")
+            self.assertIn("doc-claims-bug", r.fired())
+
+    def test_알림_글은_공통_규칙만_사전에서(self):
+        import yaml
+        raw = {x["id"]: x for x in yaml.safe_load(COMMON_CONTRACT.read_text(encoding="utf-8"))["rules"]}
+        with _Repo() as r:
+            r.write(".doccheck.json", '{"display_language": "ko"}')
+            self.DL.bind(r.root)
+            got = {x["id"]: x for x in evaluate(r.root, load_rules([COMMON_CONTRACT]), [], None, force_all=True)}
+            self.assertEqual(got["doc-claims-bug"]["title"], raw["doc-claims-bug"]["title"])     # 한국어는 글 그대로
+            self.assertEqual(got["doc-claims-bug"]["items"][0]["what"], raw["doc-claims-bug"]["then"][0]["what"])
+            r.write(".doccheck.json", '{"display_language": "en"}')
+            self.DL.bind(r.root)
+            got = {x["id"]: x for x in evaluate(r.root, load_rules([COMMON_CONTRACT]), [], None, force_all=True)}
+            self.assertTrue(got["doc-claims-bug"]["title"].startswith("Wrote "))
+            own = r.write("own.yaml", "rules:\n  - id: doc-claims-bug\n    title: 고유 규칙 글\n"
+                          "    when: {files: ['documents/**']}\n    then: [{path: a.md, what: 고유 할 일}]\n")
+            got = {x["id"]: x for x in evaluate(r.root, load_rules([COMMON_CONTRACT, own]), [], None, force_all=True)}
+            self.assertEqual(got["doc-claims-bug"]["title"], "고유 규칙 글")                    # 고유 규칙은 파일 글

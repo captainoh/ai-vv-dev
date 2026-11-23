@@ -47,6 +47,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import display_language as DL  # noqa: E402 — 화면 문장은 사전에서 꺼낸다
+import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
 
 try:
     import yaml
@@ -74,14 +75,66 @@ def load_rules(paths: list[Path]) -> dict:
     order: list[str] = []
     for p in paths:
         data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        common = p.resolve() == COMMON_CONTRACT.resolve()
         for rule in data.get("rules") or []:
             rid = rule.get("id")
             if not rid:
                 continue
+            rule = {**rule, "_common": common}   # 알림 이름은 공통 규칙만 쓴다([DD-RM-05] «공통 규칙의 언어»)
             if rid not in merged:
                 order.append(rid)
             merged[rid] = rule
     return {"rules": [merged[r] for r in order]}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 공통 규칙의 언어 — [DD-RM-05] «공통 규칙의 언어» (Q-509 3-3)
+# ─────────────────────────────────────────────────────────────────────────────
+#  🔴 알림 문장은 사전 이름으로 — 공통 규칙만. 이름은 규칙 id 에서 짓는다(`contract.rule.<id>.title` · `.then<n>`).
+#     사전에 이름이 없거나 고유 규칙이면 규칙 파일의 글을 그대로 낸다(고유 규칙은 그 project 의 것).
+#  🔴 구조 낱말은 규칙 파일이 `{@<중립 이름>}` 로 밝힌 자리만 펼친다 — 글자로 짐작하지 않는다.
+#  🔴 본문 구절은 언어마다 목록(`content: {ko: [...], en: [...]}`) — 문서 언어 목록 + 한국어 목록을 함께 맞춘다.
+#     한국어가 아닌 목록은 대소문자를 가리지 않는다 — 문장 첫머리의 대문자로 놓치지 않게.
+def _rule_name(rule: dict, part: str) -> str:
+    return f"contract.rule.{str(rule.get('id', '')).replace('-', '_')}.{part}"
+
+
+def _rule_text(rule: dict, part: str, fallback: Any) -> Any:
+    if not rule.get("_common"):
+        return fallback
+    name = _rule_name(rule, part)
+    text = DL.t(name)
+    return fallback if text == name else text
+
+
+def _expand(words: list[str]) -> list[str]:
+    """`{@<중립 이름>}` 자리표시를 그 루트가 받는 낱말(문서 언어 · 한국어) 전부로 펼친다."""
+    out: list[str] = []
+    for w in words:
+        slots = DL.STRUCT_SLOT.findall(w)
+        if not slots:
+            out.append(w)
+            continue
+        variants = [w]
+        for slot in dict.fromkeys(slots):
+            try:
+                choices = SW.words(slot)
+            except KeyError:
+                choices = []
+            variants = [v.replace("{@" + slot + "}", c) for v in variants for c in choices]
+        out += variants
+    return list(dict.fromkeys(out))
+
+
+def _content_hit(raw: Any, blob: str) -> bool:
+    """`content` 의 낱말이 바뀐 글에 하나라도 들었나 — 목록이든 언어마다의 목록이든."""
+    if isinstance(raw, dict):
+        lang = SW.bound()
+        exact = _expand([str(x) for x in raw.get(SW.BASE_LANGUAGE) or []])
+        folded = _expand([str(x) for x in raw.get(lang) or []]) if lang != SW.BASE_LANGUAGE else []
+        low = blob.casefold()
+        return any(c in blob for c in exact) or any(c.casefold() in low for c in folded)
+    return any(c in blob for c in _expand([str(x) for x in raw]))
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -410,7 +463,7 @@ def evaluate(root: Path, contract: dict, files: list[str], base: str | None,
                 blob = "\n".join(changed_text(root, f, base) for f in trig)
                 if symbols and not any(s in blob for s in symbols):
                     continue
-                if content and not any(c in blob for c in content):
+                if content and not _content_hit(content, blob):
                     continue
                 if content_re and not any(p.search(blob) for p in content_re):
                     continue
@@ -429,14 +482,16 @@ def evaluate(root: Path, contract: dict, files: list[str], base: str | None,
         # 트리거 파일 중 가장 최근 수정 시각 — git 이 못 보는 경로의 판정 기준
         trig_mtime = max((_mtime(root, f) for f in trig), default=0.0)
         items = []
-        for t in rule.get("then") or []:
+        for n, t in enumerate(rule.get("then") or [], 1):
+            if t.get("what"):
+                t = {**t, "what": _rule_text(rule, f"then{n}", t["what"])}
             if t.get("from_trigger"):              # 트리거마다 대상 — 항목이 트리거 수만큼 선다
                 items += _trigger_items(root, t, trig, files)
                 continue
             p = (t.get("path") or "").replace("\\", "/")
             state = _path_state(root, p, files, trig_mtime)
             items.append({**t, "path": p, "state": state, "done": state in DONE_STATES})
-        out.append({"id": rule.get("id"), "title": rule.get("title"),
+        out.append({"id": rule.get("id"), "title": _rule_text(rule, "title", rule.get("title")),
                     "triggered_by": trig, "items": items, "note": rule.get("note")})
     return out
 
@@ -518,6 +573,7 @@ def main() -> int:
 
     root = Path(a.root).resolve()
     DL.bind(root)
+    SW.bind_root(root)   # 규칙의 구조 낱말 · 구절 목록은 그 루트의 문서 언어로 고른다([DD-RM-05])
 
     if a.contract:                                  # 명시하면 그것만 — 시험·특수 용도
         paths = [Path(p) for p in a.contract]

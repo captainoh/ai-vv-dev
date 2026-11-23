@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t811808145454
 ---
 
@@ -11,7 +11,7 @@ tag: t811808145454
 | 항목 | 내용 |
 |------|------|
 | **승인** | 사람 «Q-520 을 진행하고자 함.» · «위임(사슬 승인 포함)»(2026-11-23 · 조정자 물음 «Q-520 에 위임을 줄까요?» 의 답) — 계획 물음과 사슬 층 승인은 조정자 AI 세션 · 끝에 «최종 평가 — Q-520» 로 사람에게 |
-| **대기열** | [Q-520]<!--r719904716000--> 전체 |
+| **대기열** | [Q-520](../../Project_Task/completed_781_810/entry_2026-11-23_q520_powershell_help_language.md)<!--r719904716000--> 전체 |
 | **변경 대상** | (물음 1 가) · 물음 2 가)) `install/bootstrap_profile.ps1` · `install/deploy_obsidian_plugin.ps1` · `install/enable_repo_plugin.ps1` · `install/install.ps1` · `install/prepare_spec_worktree.ps1` · `install/sync_all.ps1` · `adapters/agent_md_to_codex_toml/handler.ps1` · `adapters/claude_hooks_to_antigravity/handler.ps1` · `adapters/claude_hooks_to_codex/handler.ps1`(도움말 블록 — 영어 먼저 · 한국어 다음 · `#requires` 와 블록 사이 빈 줄) |
 | **변경 대상** | (물음 5 가)) 새 `tests/test_powershell_help.py`(`Get-Help` 가 블록을 읽고 두 언어가 다 든다) |
 | **변경 대상** | `documents/Guide/support_and_limits.md`(«PowerShell 의 `Get-Help`» 행 — 두 언어 · 5.1 의 한국어 표시) · `documents/Guide/install.md`(도움말을 보는 법 한 줄 — 있으면) · `documents/Implementation/rule_monitoring/display_language/feature_plan.md`(변경이력) · `documents/Implementation/rule_monitoring/display_language/feature_task/`(새 Phase — 번호는 장부) |
@@ -25,7 +25,7 @@ tag: t811808145454
 | **판 올림 예측** | 안 올림(추정) — 고치는 것은 규격 저장소의 설치 · 어댑터 스크립트 도움말이라 따르는 저장소의 검사 · 도구 결과가 달라지지 않는다 · 물음 4 나) 면 다시 판정 |
 | **검사 무게** | 보통 — 회귀 전체(`tests/` 를 더하고 스크립트를 고친다) · `check_all` · `sync_all`(배포되는 `adapters/` 를 고친다) · PowerShell 구문 검사(`[Parser]::ParseFile()`) |
 | **조율** | 자리가 하나다 — Phase 는 `rule_monitoring/display_language`(묶음 2-5 의 `--help` 와 같은 자리) · 계획 단계는 `Works/<issue>/` |
-| **재료** | [Q-520]<!--r719904716000--> 칸 · [2-5 계획서](../multilingual_english_help/work_plan.md)<!--r313889720028--> 물음 3 · [2-5 결과 보고](../multilingual_english_help/walkthrough.md)<!--r677775857905--> «남은 것» · [Guide 의 «PowerShell 의 `Get-Help`» 행](../../Guide/support_and_limits.md)<!--r925536952542--> · [설치 안내](../../Guide/install.md)<!--r701349874799--> |
+| **재료** | [Q-520](../../Project_Task/completed_781_810/entry_2026-11-23_q520_powershell_help_language.md)<!--r719904716000--> 칸 · [2-5 계획서](../multilingual_english_help/work_plan.md)<!--r313889720028--> 물음 3 · [2-5 결과 보고](../multilingual_english_help/walkthrough.md)<!--r677775857905--> «남은 것» · [Guide 의 «PowerShell 의 `Get-Help`» 행](../../Guide/support_and_limits.md)<!--r925536952542--> · [설치 안내](../../Guide/install.md)<!--r701349874799--> |
 | **진척** | [work_task.md](work_task.md)<!--r634561295101--> · 결과는 [walkthrough](walkthrough.md)<!--r897140872828--> |
 
 **최종 업데이트:** 2026-11-23 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123-2`
@@ -168,13 +168,18 @@ tag: t811808145454
 |---|---|---|
 | 2026-11-23 | 위임 — 계획 물음 · 사슬 층 승인은 조정자 AI 세션 · 최종 평가 목록 · 끝에 «최종 평가 — Q-520» | 사람 «위임(사슬 승인 포함)»(조정자 물음 «Q-520 에 위임을 줄까요?» 의 답 · 조정자 AI 세션이 전함) |
 | 2026-11-23 | 물음 1 ~ 5 모두 «가)» — 영어 먼저 + 한국어 · `#requires` 뒤 결함을 이 일에서 고침 · BOM 안 넣음 + Guide 한 줄 · 주석 도움말은 알림이 아님(사슬 · 판 안 고침 · Guide 두 행이 이 판단을 밝힘) · 새 시험(5.1 이 없으면 그 몫만 건너뛰고 사유를 보임) | 조정자 ««Q-520 계획 멈춤» — 물음 1 ~ 5 모두 «가)» 로 승인합니다(위임).» |
+| 2026-11-23 | 작업 멈춤 승인 · 들이기 — 판 안 올림 · 5.1 결함은 대기열 `Q-523`(고치기는 사람이 정함) | 조정자 ««Q-520 작업 멈춤» 승인(위임) — 이어서 «들이기 단계 시작»» · 위임 결정 «대기열 등록» |
 | 2026-11-23 | 장부 — 가지를 이 계획서로 다시 엶(물결 1) · 번호 `Phase-rule_monitoring.display_language-8` · 스크립트 동작(인자 · 실행 흐름)은 바꾸지 않는다 — 바뀌게 되면 멈춤 | 조정자 |
 
 ## 결과
 
-(작업이 끝나면 채운다)
+**2026-11-23 닫았다** — 스크립트 아홉의 도움말 블록을 영어 먼저 · 한국어 다음으로 · `#requires` 뒤 결함 일곱을 고침 · 시험 `test_powershell_help` · Guide 두 행 · 완료 807차.
+**판을 올리지 않는다** — 규격 저장소 자신의 설치 · 어댑터 스크립트 도움말만 바뀌어 따르는 저장소의 검사 · 도구 결과가 달라지지 않는다(사슬 · 규격 조각 · 검사기 그대로).
+계획과 달라진 것은 [결과 보고](walkthrough.md)<!--r897140872828--> 가 갖는다 — 5.1 에서 두 스크립트가 구문 분해부터 실패한다(대기열 [Q-523]<!--r856549192986-->).
 
 ## 변경이력
+
+- **2026-11-23 (4차)** — 들이기로 닫았다 — «결과» 절(판 안 올림) · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-23 (3차)** — 물음 1 ~ 5 «가)» 를 «결정» 절에(Claude Opus 5.5).
 

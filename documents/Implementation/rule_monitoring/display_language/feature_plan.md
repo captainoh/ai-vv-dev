@@ -41,7 +41,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-23 (`Q-520`)** — [Phase 8](feature_task/phase_08.md)<!--r977347636274--> 을 열었다 — PowerShell 주석 도움말을 영어 먼저 · 한국어 다음 한 블록으로 · `#requires` 바로 뒤라 `Get-Help` 가 못 읽던 블록 일곱을 고침 · 시험 `test_powershell_help` · 주석 도움말은 알림 사전 밖이라 `implements` 는 그대로(Claude Opus 5.5 · 작업자 AI 세션 `aas-worker-20261123-2`).
+- **2026-11-23 (`Q-520`)** — [Phase 8](feature_task/phase_08.md)<!--r977347636274--> 을 열고 닫았다(판 그대로 · 완료 807차) — PowerShell 주석 도움말을 영어 먼저 · 한국어 다음 한 블록으로 · `#requires` 바로 뒤라 `Get-Help` 가 못 읽던 블록 일곱을 고침 · 시험 `test_powershell_help` · 주석 도움말은 알림 사전 밖이라 `implements` 는 그대로(Claude Opus 5.5 · 작업자 AI 세션 `aas-worker-20261123-2`).
 
 - **2026-11-23 (`Q-509` 구현 묶음 3-3)** — [Phase 7](feature_task/phase_07.md)<!--r254641647471--> 을 열고 닫았다(완료 805차) — 사전 문장의 구조 낱말 자리표시 `{@<중립 이름>}` · 곁 대응 · `implements` 에 `DD-RM-92`. 조율은 [3-3 계획서](../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245-->.
 

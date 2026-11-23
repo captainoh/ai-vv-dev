@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t977347636274
 ---
 
-## Phase 8 — PowerShell 주석 도움말을 두 언어로 · `Get-Help` 가 블록을 읽게 한다 (2026-11-23)
+## Phase 8 ✅ — PowerShell 주석 도움말을 두 언어로 · `Get-Help` 가 블록을 읽게 한다 (2026-11-23)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t977347636274
 | **대기열** | `Q-520` 전체 |
 | **이행** | 설계 항목 없음 — 주석 도움말은 알림 사전 밖이다(조정자 위임 결정 — Q-520 계획 물음 4 가) · 사슬 문서를 고치지 않는다 |
 | **변경 대상** | `install/bootstrap_profile.ps1` · `install/deploy_obsidian_plugin.ps1` · `install/enable_repo_plugin.ps1` · `install/install.ps1` · `install/prepare_spec_worktree.ps1` · `install/sync_all.ps1` · `adapters/agent_md_to_codex_toml/handler.ps1` · `adapters/claude_hooks_to_antigravity/handler.ps1` · `adapters/claude_hooks_to_codex/handler.ps1` · 새 `tests/test_powershell_help.py` |
-| **상태** | 작업 단계 끝 — 들이기 전(멈춤 «Q-520 작업 멈춤») |
+| **상태** | 닫았다(2026-11-23) — 조정자 위임 승인 «Q-520 작업 멈춤» · [완료 807차](../../../../Project_Task/completed_781_810/entry_2026-11-23_q520_powershell_help_language.md)<!--r719904716000--> · 판 그대로 · 배포는 원래 작업 폴더에서 `fast-forward` 뒤 `sync_all` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123-2` |
 
 ### 조정 기록
@@ -52,7 +52,7 @@ tag: t977347636274
 
 - **5.1 에서 두 스크립트가 구문 분해부터 실패한다** — BOM 없는 파일의 한국어를 5.1 이 ANSI 로 읽어 코드 안의 한국어 주석 · 문자열 근처에서 깨진다.
   도움말 블록의 한국어를 빼도 그대로이고 BOM 을 넣으면 풀린다(2026-11-23 스크래치 실험) — 도움말이 아니라 스크립트 실행의 결함이라 이 Phase 밖이다(스크립트 동작은 바꾸지 않는다).
-  Guide 에 «Windows PowerShell 5.1 의 한국어» 행을 두고 조정자 AI 세션에게 올렸다.
+  Guide 에 «Windows PowerShell 5.1 의 한국어» 행을 두고 조정자 AI 세션에게 올렸다 — 대기열 [Q-523]<!--r856549192986--> 로 등록됐다(조정자 위임 결정).
 
 ## 용어 요약표
 

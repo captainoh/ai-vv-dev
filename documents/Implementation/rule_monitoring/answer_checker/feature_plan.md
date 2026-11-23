@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-11-19
+updated: 2026-11-23
 status: draft
 tag: t768323328709
-implements: [DD-RM-03, DD-RM-72]
+implements: [DD-RM-03, DD-RM-72, DD-RM-94]
 source:
   - documents/SDD/020_SDD_rule_monitoring/032_hook_answer.md
 ---
@@ -43,6 +43,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-23 (`Q-519`)** — [Phase 87](feature_task/phase_87.md)<!--r688905268324--> 을 열었다 — 답변의 언어: 표지는 언어마다 낱말을 다 받는다 · 기록 `lang` 칸 · 지적 문장 사전 · `implements` 에 [DD-RM-94]<!--r793592764664-->(Claude Opus 5.5 · 작업자 AI 세션 `aas-worker-20261123-2`).
 
 - **2026-11-19 (`Q-494`)** — [Phase 86](feature_task/phase_86.md)<!--r765438623786--> 을 열고 닫았다(완료 780차) — 답변 기록 행에 `repo`(원래 작업 폴더 이름) · `worktree`(떼어 낸 폴더에서만) 칸 · 감시 설계 [DD-RM-72]<!--r405974970011--> 를 따른다(Claude Opus 5.5).
 

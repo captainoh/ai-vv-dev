@@ -48,6 +48,9 @@ tag: t121542632590
 - **2026-11-23** — 걸음 4: 새 시험 항목 `IT-51`(답변의 언어 — 두 표시 언어 project × 세 답변 + 섞어 씀 · 지적 문장 언어 · 기록 언어 칸 · 흔한 영어 낱말 · 두 벌 차이) · `verifies` 에 `SR-230` · `IT-23` 그대로 · 시험 계획 변경이력. SDD 층 커밋 `80746ac1`.
   `check_all`: `검사 D13` +1(`SR-230` 이 시험 선언에만 있다 — 구현 계획서가 `DD-RM-94` 를 받으면 풀림) · `D25` +1(`DD-RM-94` — 구현에서 풀림) · `W5` +1 · `W6` +2 는 전부터 · 신선도 쌍 1(`Guide/invocation_map.md` ← `Traceability.md`)을 판정해 찍었다 · 시험 계획은 표면 검토 대상이 아니다 · 멈춤 «Q-519 시험 계획 층»(커밋하지 않음).
 - **2026-11-23** — 조정자 위임 승인 «Q-519 시험 계획 층» · 시험 계획 층 커밋 · 구현에 들어갔다(번호 `Phase-rule_monitoring.answer_checker-87`).
+- **2026-11-23** — 구현([Phase 87](../../Implementation/rule_monitoring/answer_checker/feature_task/phase_87.md)<!--r688905268324-->): 낱말표 «지칭어 표지» 갈래(ko 는 `check_docs` 상수와 같게 · en 은 «체계» = `system`) · `check_answer` 가 모든 언어 낱말을 받고 새 라틴 낱말은 낱말 경계로 · 기록 `lang` · 지적 문장 사전 일곱 이름 · 시험 `AnswerLanguage` 다섯 · 계획서 `implements` 에 `DD-RM-94` · 안내서 깊이 보기 한 문단. 시험 계획 층 커밋 `c2fede1b` · 코드 `ee97d722` · 시험 `c5dc9fdb`.
+  흔한 말: 글자 포함으로 받던 첫 판에서 한국어 문장 여섯이 표지로 읽혔다 — 낱말 경계로 넷 · `check` → `check code` 로 하나를 풀었다 · `plan` 홀로 선 한국어 문장 하나가 남아 조정자 AI 세션에게 올렸다.
+  회귀 전체 3094 통과 · 2 건너뜀 · 1 xfail(종료 0) · `check_all`: `검사 D13` · `D25` 0 으로 돌아왔다 · `W5` +1 · `W6` +2 는 전부터 · 신선도 쌍 12 를 판정해 찍었다(거짓이 된 문장 없음) · 멈춤 «Q-519 작업 멈춤».
 
 ## 조정 기록
 
@@ -68,7 +71,7 @@ tag: t121542632590
 | 3 | `documents/SDD/020_SDD_rule_monitoring/032_hook_answer.md` «DD-RM-94» · «DD-RM-03» · `220_structural_words.md` «DD-RM-60» · «DD-RM-91» · `050_thresholds.md` «DD-RM-07» · «DD-RM-27» · 진입 `implements` · `Traceability.md` §4.2 · SDD 층 커밋 `80746ac1` | SDD 층 — 답변 측정의 언어(표지 언어 합집합 · 문서 검사는 안 씀 · 셈과 상한은 언어로 안 가름 · `lang` 칸 · 지적 문장 사전) · 영어 표지 낱말 목록은 낱말표 파일이 정본 | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-519 SDD 층» 승인(위임)» |
 | 4 | 영어 표지 낱말(구현의 낱말표 파일 — 구현 커밋에서 채운다) | «체계» → `system`(절 표지 · 판 번호 계열) · 나머지 `plan` · `specification` · `this document` · `principle` · `check` · `hook` · `variant` · `sample` · `blueprint` · «check» · «plan» 은 시험으로 흔한 말 위험을 잰다 | 조정자 «받되 한 곳을 바꿉니다(위임 결정)» — en 알림 사전이 이미 «system §» 꼴 |
 | 5 | 낱말표 ko 갈래 ↔ `check_docs` 상수(`REF_CLASSES` · `SECTION_MARKS`) — 구현 시험 | 두 벌로 두고 시험이 차이를 짚는다 · `check_docs` 는 고치지 않는다 | 조정자 «두 벌 + 시험으로 묶음 — 받습니다» |
-| 6 | `documents/Integration_Test/Integration_Test.md` «IT-51» · `verifies` · 시험 계획 층 커밋(SHA 는 다음 커밋에서 채운다) | 시험 계획 층 — `IT-51` 신설(두 표시 언어 × 세 답변 + 섞어 씀 · 지적 문장 언어 · 기록 언어 칸 · 흔한 영어 낱말 · 두 벌 차이) · `IT-23` 그대로 | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-519 시험 계획 층» 승인(위임)» |
+| 6 | `documents/Integration_Test/Integration_Test.md` «IT-51» · `verifies` · 시험 계획 층 커밋 `c2fede1b` | 시험 계획 층 — `IT-51` 신설(두 표시 언어 × 세 답변 + 섞어 씀 · 지적 문장 언어 · 기록 언어 칸 · 흔한 영어 낱말 · 두 벌 차이) · `IT-23` 그대로 | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-519 시험 계획 층» 승인(위임)» |
 
 ## 변경이력
 

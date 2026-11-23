@@ -31,3 +31,135 @@ def strip_gloss(text: str) -> str:
 def heading_re(word: str, level: int) -> str:
     """번호와 병기를 모두 받는 제목 정규식 — `## 3. 완료 (Done)` 도 `## 완료` 로 본다."""
     return rf"^#{{{level}}}\s*(?:\d+\.\s*)?{re.escape(word)}{GLOSS}\s*$"
+
+
+# ── 구조 낱말표 — 중립 이름 → 언어마다의 낱말 (DD-RM-91 · documents/SDD/020_SDD_rule_monitoring/220_structural_words.md §22.5<!--r358318052856-->) ──
+#   🔴 낱말은 표가 갖는다 — 자리마다 낱말을 박지 않고 이름으로 고른다.
+#   🔴 받는 낱말 = 그 문서 루트의 문서 언어 낱말 + 한국어 낱말(+ 병기는 GLOSS 가 받는다).
+#      한국어로 써 온 project 가 언어를 바꿔도 옛 문서가 지적을 받지 않아야 한다.
+#   🔴 표의 값이 목록이면 첫째가 «쓰는 낱말» 이고 나머지는 받기만 하는 옛 꼴이다.
+#   🔴 빈칸이 있는 언어는 고를 수 없는 언어로 본다 — 한국어 낱말만 받는다.
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+VOCAB_DIR = Path(__file__).resolve().parent / "struct_vocab"
+BASE_LANGUAGE = "ko"
+PROJECT_CONFIG = ".doccheck.json"
+LANGUAGE_KEY = "doc_language"
+
+_vocab_dir = VOCAB_DIR
+_tables: dict[str, dict[str, list[str]]] = {}
+_bound = BASE_LANGUAGE
+
+
+def use_vocab_dir(folder: Path) -> None:
+    """표 폴더를 바꾼다 — 시험이 쓴다."""
+    global _vocab_dir
+    _vocab_dir = Path(folder)
+    _tables.clear()
+
+
+def table(lang: str) -> dict[str, list[str]]:
+    """그 언어의 표 — 이름 → 낱말 목록(첫째가 쓰는 낱말). 없거나 깨졌으면 빈 dict."""
+    if lang not in _tables:
+        out: dict[str, list[str]] = {}
+        try:
+            raw = json.loads((_vocab_dir / f"{lang}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raw = {}
+        if isinstance(raw, dict):
+            for name, value in raw.items():
+                words = [value] if isinstance(value, str) else value if isinstance(value, list) else []
+                words = [w.strip() for w in words if isinstance(w, str) and w.strip()]
+                if words:
+                    out[name] = words
+        _tables[lang] = out
+    return _tables[lang]
+
+
+def available() -> list[str]:
+    """고를 수 있는 언어 — 표가 있고 한국어 표와 이름 집합이 같은 언어."""
+    base = set(table(BASE_LANGUAGE))
+    langs = sorted(p.stem for p in _vocab_dir.glob("*.json")) if _vocab_dir.is_dir() else []
+    return [lg for lg in langs if set(table(lg)) == base]
+
+
+def doc_language(root: Path) -> str:
+    """그 루트의 문서 언어 — `<root>/.doccheck.json` 의 `doc_language` · 없으면 한국어."""
+    try:
+        data = json.loads((Path(root) / PROJECT_CONFIG).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return BASE_LANGUAGE
+    value = data.get(LANGUAGE_KEY) if isinstance(data, dict) else None
+    return value.strip() if isinstance(value, str) and value.strip() else BASE_LANGUAGE
+
+
+def bind(lang: str) -> str:
+    """받을 낱말의 문서 언어를 묶는다 — 고를 수 없는 언어면 한국어. 묶은 언어를 돌려준다."""
+    global _bound
+    _bound = lang if lang in available() else BASE_LANGUAGE
+    return _bound
+
+
+def bind_root(root: Path) -> str:
+    """그 루트의 문서 언어로 묶는다."""
+    return bind(doc_language(root))
+
+
+def bound() -> str:
+    """지금 묶인 문서 언어."""
+    return _bound
+
+
+def words(name: str, lang: str | None = None) -> list[str]:
+    """그 이름으로 받는 낱말 — 문서 언어 낱말 먼저, 그다음 한국어 낱말. 겹치면 한 번."""
+    lang = lang or _bound
+    base = table(BASE_LANGUAGE)
+    if name not in base:
+        raise KeyError(f"구조 낱말표에 없는 이름: {name}")
+    out: list[str] = []
+    if lang != BASE_LANGUAGE and lang in available():
+        out += table(lang)[name]
+    out += base[name]
+    return list(dict.fromkeys(out))
+
+
+def written(name: str, lang: str | None = None) -> str:
+    """그 이름을 «쓸» 낱말 — 문서 언어 표의 첫째 · 고를 수 없으면 한국어의 첫째."""
+    lang = lang or _bound
+    use = lang if lang in available() else BASE_LANGUAGE
+    return table(use)[name][0] if name in table(use) else table(BASE_LANGUAGE)[name][0]
+
+
+def alt(*names: str, lang: str | None = None) -> str:
+    """이름들의 받는 낱말을 정규식 갈래로 — 낱말 안의 띄어쓰기는 `\\s*` 로 받는다."""
+    seen: list[str] = []
+    for n in names:
+        for w in words(n, lang):
+            if w not in seen:
+                seen.append(w)
+    parts = sorted((r"\s*".join(map(re.escape, w.split())) for w in seen), key=len, reverse=True)
+    return "(?:" + "|".join(parts) + ")"
+
+
+def alt_any(*names: str) -> str:
+    """이름들의 낱말을 «고를 수 있는 모든 언어» 에서 모은 정규식 갈래 — 틀린 이름을 짚는 느슨한 자리가 쓴다."""
+    seen: list[str] = []
+    for lg in available():
+        for n in names:
+            for w in table(lg).get(n, []):
+                if w not in seen:
+                    seen.append(w)
+    parts = sorted((r"\s*".join(map(re.escape, w.split())) for w in seen), key=len, reverse=True)
+    return "(?:" + "|".join(parts) + ")"
+
+
+def heading_name_re(*names: str, level: int) -> str:
+    """이름들의 낱말을 받는 제목 정규식 — 번호 · 병기를 받는다(`heading_re` 의 표 판)."""
+    return rf"^#{{{level}}}\s*(?:\d+\.\s*)?{alt(*names)}{GLOSS}\s*$"
+
+
+def has(text: str, *names: str, lang: str | None = None) -> bool:
+    """칸의 낱말이 그 이름들의 낱말을 «포함» 하나 — 머리글 행 판정의 «낱말 포함» 규칙."""
+    low = strip_gloss(text).casefold()
+    return any(w.casefold() in low for n in names for w in words(n, lang))

@@ -26,7 +26,7 @@
   "label.terms": "Terms",
   "label.this_file": "This File",
   "section.breaks": "Breaks",
-  "section.changelog": ["Change History", "Changelog", "Change log"],
+  "section.changelog": "Change History",
   "section.done": "Done",
   "section.glossary": "Glossary",
   "section.in_progress": "In Progress",

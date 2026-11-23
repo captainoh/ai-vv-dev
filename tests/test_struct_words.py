@@ -51,5 +51,60 @@ class HeadingRe(unittest.TestCase):
                 self.assertIsNone(rx.match(line))
 
 
+class TableChoice(unittest.TestCase):
+    """구조 낱말표로 받을 낱말을 고른다 — 설계 DD-RM-91(SDD_RM §22.5) «받는 낱말» · «옛 꼴» · «문서 언어를 읽는 차례»."""
+
+    def tearDown(self) -> None:
+        W.bind(W.BASE_LANGUAGE)
+
+    def test_한국어로_묶이면_한국어_낱말만(self):
+        W.bind("ko")
+        self.assertEqual(W.words("label.parent"), ["상위"])
+
+    def test_영어로_묶이면_영어_먼저_한국어도_받는다(self):
+        self.assertEqual(W.bind("en"), "en")
+        self.assertEqual(W.words("label.parent"), ["Parent", "상위"])
+
+    def test_고를_수_없는_언어면_한국어(self):
+        self.assertEqual(W.bind("xx"), "ko")
+        self.assertEqual(W.words("section.done"), ["완료"])
+
+    def test_쓰는_낱말은_목록의_첫째(self):
+        self.assertEqual(W.written("section.changelog", "ko"), "변경이력")
+        self.assertEqual(W.written("section.changelog", "en"), "Change History")
+
+    def test_옛_꼴은_받기만_한다(self):
+        self.assertIn("변경 이력", W.words("section.changelog", "ko"))
+        self.assertNotEqual(W.written("section.changelog", "ko"), "변경 이력")
+
+    def test_표에_없는_이름은_오류(self):
+        with self.assertRaises(KeyError):
+            W.words("label.no_such_name")
+
+    def test_제목_정규식(self):
+        W.bind("en")
+        rx = re.compile(W.heading_name_re("section.done", level=2), re.I)
+        for line in ("## Done", "## 3. Done", "## 완료", "## 완료 (Done)"):
+            with self.subTest(line=line):
+                self.assertIsNotNone(rx.match(line))
+        for line in ("## Finished", "### Done"):
+            with self.subTest(line=line):
+                self.assertIsNone(rx.match(line))
+
+    def test_낱말_포함_판정(self):
+        W.bind("en")
+        self.assertTrue(W.has("Entry Point (진입점)", "label.entry_point"))
+        self.assertTrue(W.has("진입점", "label.entry_point"))
+        self.assertFalse(W.has("Entrance", "label.entry_point"))
+
+    def test_문서_언어를_설정에서_읽는다(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            self.assertEqual(W.doc_language(Path(td)), "ko")
+            (Path(td) / ".doccheck.json").write_text(json.dumps({"doc_language": "en"}), encoding="utf-8")
+            self.assertEqual(W.bind_root(Path(td)), "en")
+
+
 if __name__ == "__main__":
     unittest.main()

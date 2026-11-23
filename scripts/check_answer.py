@@ -52,7 +52,89 @@ from check_docs import (          # noqa: E402  — 지표 정의의 정본은 �
     LOOKBACK, Thresholds, count_cells, display_width, fence_mask, strip_quote, strip_tags,
     keyed_alias_view, mask_spans,
 )
-import display_language as DL  # noqa: E402 — 화면 알림은 사전에서 꺼낸다(DD-RM-89) · 측정 규칙의 낱말은 Q-519 몫
+import display_language as DL  # noqa: E402 — 화면 알림 · 지적 문장은 사전에서 꺼낸다(DD-RM-89 · DD-RM-94)
+import struct_words as SW  # noqa: E402 — 지칭어 표지 낱말은 낱말표의 «지칭어 표지» 갈래가 갖는다(DD-RM-91 · DD-RM-94)
+
+
+# ── 답변의 언어 (DD-RM-94 · documents/SDD/020_SDD_rule_monitoring/032_hook_answer.md §3.2.1<!--r793592764664-->) ──
+#   🔴 표지 낱말은 언어를 고르지 않는다 — 낱말표의 고를 수 있는 언어마다 낱말을 «모두» 받는다(SR-230).
+#      답변 글의 언어나 표시 언어로 좁히면 다른 언어로 읽는 사람에게 옳게 쓴 답변이 걸린다.
+#   🔴 문서 검사(`check_docs`)는 이 합집합을 쓰지 않는다 — 문서는 그 루트의 문서 언어로 받는다(DD-RM-60).
+#   🔴 한국어 낱말의 지금 정본은 `check_docs` 의 상수다 — 낱말표 ko 갈래는 그것과 같아야 하고 시험이 맞댄다
+#      (두 벌 + 시험 · 2026-11-23 조정자 위임 결정 · `check_docs` 는 고치지 않는다).
+REF_MARK_NAMES = {          # `check_docs.REF_CLASSES` 의 계열 이름 → 낱말표 이름
+    "작업 원칙": "mark.ref.principle",
+    "검사 코드": "mark.ref.check_code",
+    "hook": "mark.ref.hook",
+    "변종·표본": "mark.ref.variant_sample",
+    "판 번호": "mark.ref.edition",
+}
+SECTION_MARK_NAME = "mark.section"
+
+
+def language_marks(classes: list, sec_marks: tuple) -> tuple[list, tuple, frozenset]:
+    """표지 낱말에 낱말표의 «고를 수 있는 모든 언어» 낱말을 더한다 — 더하기만 한다(DD-RM-27 규율 1).
+
+    셋째 값은 «새로 더해진» 낱말이다 — `has_mark` 가 그 낱말만 낱말 경계로 읽는다.
+    """
+    langs = SW.available()
+    have = {w for _n, _p, ms, _w in classes for w in ms} | set(sec_marks)
+    out = []
+    for name, pat, marks, want in classes:
+        key = REF_MARK_NAMES.get(name)
+        extra = [w for lg in langs for w in (SW.table(lg).get(key, []) if key else [])]
+        out.append((name, pat, tuple(dict.fromkeys(tuple(marks) + tuple(extra))), want))
+    secs = [w for lg in langs for w in SW.table(lg).get(SECTION_MARK_NAME, [])]
+    merged = tuple(dict.fromkeys(tuple(sec_marks) + tuple(secs)))
+    added = frozenset(w for _n, _p, ms, _w in out for w in ms) | frozenset(merged)
+    return out, merged, added - have
+
+
+def has_mark(pre: str, marks, added: frozenset) -> bool:
+    """창 안에 표지가 있나 — 🔴 새로 더한 라틴 글자 낱말은 «낱말 경계» 로만 받는다(2026-11-23 · IT-51 흔한 말).
+
+    한국어 낱말 · 원래 있던 낱말은 종전대로 글자 포함으로 본다 — 한국어 답변의 판정을 바꾸지 않는다.
+    경계 없이 받으면 `checkout` · `explanation` · `filesystem` 이 표지로 읽혀 지적을 놓친다(2026-11-23 실측).
+    """
+    for k in marks:
+        if k in added and _LATIN.search(k):
+            if re.search(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", pre):
+                return True
+        elif k in pre:
+            return True
+    return False
+
+
+def _display_lang() -> str:
+    """지적 문장을 낼 표시 언어 — 묶은 것이 없으면 지금 폴더로 한 번 고른다(`DL.t` 와 같은 물러섬)."""
+    return DL._bound if DL._bound is not None else DL.bind(Path.cwd())
+
+
+def marker_example(name: str, want: str) -> str:
+    """지적 문장 안의 예시 표지 — 표시 언어의 «쓰는 낱말» + 예시 번호(`작업 원칙 WP-28` · `principle WP-28`)."""
+    key = REF_MARK_NAMES.get(name)
+    if not key:
+        return want
+    return f"{SW.written(key, _display_lang())} {want.split()[-1]}"
+
+
+_HANGUL = re.compile(r"[가-힣]")
+_LATIN = re.compile(r"[A-Za-z]")
+
+
+def answer_language(body: list[str]) -> str:
+    """답변 언어 — 기록 칸 `lang` 전용이다. 🔴 판정에 쓰지 않는다(DD-RM-94).
+
+    글자가 든 줄 가운데 한글이 든 줄의 비율로 가른다 — 0.6 이상 `ko` · 0.1 이하 `en` · 그 사이 `mixed`.
+    한국어 답변에도 경로 · 표 행처럼 한글 없는 줄이 섞이므로 «한 줄이라도» 로 가르지 않는다.
+    """
+    ko = sum(1 for l in body if _HANGUL.search(l))
+    en = sum(1 for l in body if not _HANGUL.search(l) and _LATIN.search(l))
+    total = ko + en
+    if total == 0:
+        return "mixed"
+    ratio = ko / total
+    return "ko" if ratio >= 0.6 else "en" if ratio <= 0.1 else "mixed"
 
 
 def is_real_user_turn(entry: dict) -> bool:
@@ -112,6 +194,7 @@ def measure(text: str, root: Path | None = None) -> dict:
     """
     classes, sec_marks = (workspace_marks(root) if root is not None
                           else (REF_CLASSES, SECTION_MARKS))
+    classes, sec_marks, added = language_marks(classes, sec_marks)   # 언어마다 낱말 — 고르지 않는다(DD-RM-94)
     # 🔴 창이 표지보다 좁으면 넣어도 안 읽힌다 — check_docs 와 같은 규칙이다 ([SDD_RM §5.6]<!--r957812193192-->)
     back = max([LOOKBACK] + [len(k) + 2 for k in sec_marks]
                + [len(k) + 2 for _n, _p, ms, _w in classes for k in ms])
@@ -140,13 +223,14 @@ def measure(text: str, root: Path | None = None) -> dict:
         for _name, pat, marks, want in classes:
             for m in pat.finditer(clean):
                 pre = marked[max(0, m.start() - back):m.start()]
-                if not any(k in pre for k in marks):
-                    bare.append(f"{m.group(0)} → {want} 꼴로")
+                if not has_mark(pre, marks, added):
+                    bare.append(DL.t("check_answer.finding.bare_ref", ref=m.group(0),
+                                     example=marker_example(_name, want)))
         for m in SECTION_REF.finditer(clean):
             pre = marked[max(0, m.start() - back):m.start()]
-            if any(k in pre for k in sec_marks) or ".md" in pre or pre.rstrip().endswith(")"):
+            if has_mark(pre, sec_marks, added) or ".md" in pre or pre.rstrip().endswith(")"):
                 continue
-            bare.append(f"{m.group(0)} → 어느 문서의 절인지 밝힌다")
+            bare.append(DL.t("check_answer.finding.bare_section", ref=m.group(0)))
 
     return {
         "lines": len(body),
@@ -157,6 +241,7 @@ def measure(text: str, root: Path | None = None) -> dict:
                             and not l.lstrip().startswith("|")) / n * 100,
         "max_cols": cols,
         "bare_refs": list(dict.fromkeys(bare)),
+        "lang": answer_language(body),   # 기록 전용 — 판정에 쓰지 않는다(DD-RM-94)
     }
 
 
@@ -173,15 +258,18 @@ def judge(m: dict, th: Thresholds) -> tuple[list[str], list[str]]:
 
     long_enough = m["lines"] >= th.min_lines
     if long_enough and m["bold_per10"] > th.bold_per10:
-        notice.append(f"[W5] 볼드 {m['bold_per10']:.1f}/10줄 — 상한 {th.bold_per10:g}")
+        notice.append(DL.t("check_answer.finding.w5", value=f"{m['bold_per10']:.1f}",
+                           limit=f"{th.bold_per10:g}"))
     if long_enough and m["overflow_pct"] > th.overflow_pct:
-        notice.append(f"[W6] 폭 {TERM_WIDTH}칸 초과 {m['overflow_pct']:.1f}% — 상한 {th.overflow_pct:g}%")
+        notice.append(DL.t("check_answer.finding.w6", width=TERM_WIDTH, value=f"{m['overflow_pct']:.1f}",
+                           limit=f"{th.overflow_pct:g}"))
     if m["max_cols"] > th.table_cols:
-        notice.append(f"[W7] 표 열 {m['max_cols']}개 — 상한 {th.table_cols}")
+        notice.append(DL.t("check_answer.finding.w7", value=m["max_cols"], limit=th.table_cols))
     if m["bare_refs"]:
         head = " · ".join(m["bare_refs"][:4])
-        more = f" 외 {len(m['bare_refs']) - 4}건" if len(m["bare_refs"]) > 4 else ""
-        feedback.append(f"[R1] 표지 없는 지칭어 {len(m['bare_refs'])}건 — {head}{more}")
+        more = (DL.t("check_answer.finding.more", count=len(m["bare_refs"]) - 4)
+                if len(m["bare_refs"]) > 4 else "")
+        feedback.append(DL.t("check_answer.finding.r1", count=len(m["bare_refs"]), head=head, more=more))
     return feedback, notice
 
 
@@ -309,6 +397,7 @@ def write_log(path: str, m: dict, feedback: list[str], notice: list[str],
         "overflow_pct": round(m["overflow_pct"], 1),
         "max_cols": m["max_cols"],
         "bare_refs": len(m["bare_refs"]),
+        "lang": m.get("lang", "mixed"),   # 답변 언어 — 판정에 쓰지 않는다(DD-RM-94)
         "codes": [s[1:s.index("]")] for s in feedback + notice if "]" in s],
     }
     try:

@@ -37,5 +37,11 @@
   "section.in_progress": "진행 중",
   "section.phase_list": "Phase 목록",
   "section.planned": "예정",
-  "section.status_by_stage": "단별 현황"
+  "section.status_by_stage": "단별 현황",
+  "mark.ref.check_code": ["검사", "코드"],
+  "mark.ref.edition": ["체계", "설계도", "SDD", "이 문서"],
+  "mark.ref.hook": ["hook", "훅"],
+  "mark.ref.principle": ["작업 원칙", "원칙"],
+  "mark.ref.variant_sample": ["변종", "표본"],
+  "mark.section": ["체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "이 문서", "ADR"]
 }

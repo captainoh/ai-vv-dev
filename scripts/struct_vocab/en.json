@@ -37,5 +37,11 @@
   "section.in_progress": "In Progress",
   "section.phase_list": "Phase List",
   "section.planned": "Planned",
-  "section.status_by_stage": "Status by Stage"
+  "section.status_by_stage": "Status by Stage",
+  "mark.ref.check_code": ["check code"],
+  "mark.ref.edition": ["system", "blueprint", "SDD", "this document"],
+  "mark.ref.hook": ["hook"],
+  "mark.ref.principle": ["principle"],
+  "mark.ref.variant_sample": ["variant", "sample"],
+  "mark.section": ["system", "SyRS", "SDD", "MRS", "OCD", "plan", "specification", "this document", "ADR"]
 }

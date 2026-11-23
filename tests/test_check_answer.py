@@ -177,3 +177,120 @@ class LogPersistence(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ── IT-51 — 답변의 언어 (SR-230 · DD-RM-94 · 2026-11-23 · 대기열 Q-519) ────────────────────
+import shutil  # noqa: E402
+
+import display_language as DL  # noqa: E402
+import struct_words as SW  # noqa: E402
+from check_docs import REF_CLASSES, SECTION_MARKS  # noqa: E402
+
+KO_MARK = "체계 §5.6 을 본다.\n검사 W5 가 운다."
+EN_MARK = "See system §5.6.\nThe check code W5 fires."
+NO_MARK_EN = "See §5.6.\nIt is W5 here."   # 🔴 `W5.` 처럼 점이 붙으면 검사 코드로 안 문다(2026-09-02 · check_docs)
+NO_MARK_KO = "§5.6 을 본다.\nW5 가 운다."
+MIXED = "체계 §5.6 을 본다.\nThe check code W5 fires."
+# 흔한 영어 낱말이 «다른 뜻» 으로 번호 앞 창 안에 놓인 한국어 문장 — 표지로 읽히면 지적을 놓친다
+COMMON = [
+    "git checkout 한 뒤 W5 가 떴다.",
+    "explanation 을 붙인 §3 을 본다.",
+    "filesystem 경로는 §4.2 에 있다.",
+    "planned 작업은 v8.3 부터다.",
+    "sampled 값은 V1 이다.",
+    "pre-commit check 뒤 W5 가 떴다.",
+]
+
+
+def ko_mark_drift() -> list[str]:
+    """낱말표 ko «지칭어 표지» 갈래와 `check_docs` 상수의 차이 — 두 벌을 시험이 묶는다(DD-RM-94)."""
+    out: list[str] = []
+    ko = SW.table("ko")
+    for name, _pat, marks, _want in REF_CLASSES:
+        key = C.REF_MARK_NAMES.get(name)
+        if key is None:
+            out.append(f"이름 대응이 없다: {name}")
+        elif list(ko.get(key, [])) != list(marks):
+            out.append(f"{key}: 낱말표 {ko.get(key)} · 상수 {list(marks)}")
+    if list(ko.get(C.SECTION_MARK_NAME, [])) != list(SECTION_MARKS):
+        out.append(f"{C.SECTION_MARK_NAME}: 낱말표 {ko.get(C.SECTION_MARK_NAME)} · 상수 {list(SECTION_MARKS)}")
+    return out
+
+
+class AnswerLanguage(unittest.TestCase):
+    """IT-51 — 표지는 언어마다의 낱말을 다 받고, 지적 문장은 표시 언어로, 기록 언어 칸은 판정과 무관하다."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.roots = {}
+        for lang in ("ko", "en"):
+            root = Path(self.tmp.name) / lang
+            root.mkdir()
+            (root / ".doccheck.json").write_text(json.dumps({"display_language": lang}), encoding="utf-8")
+            self.roots[lang] = root
+        DL.unbind()
+
+    def tearDown(self):
+        DL.unbind()
+        self.tmp.cleanup()
+
+    def _bare(self, lang: str, text: str) -> list[str]:
+        DL.bind(self.roots[lang])
+        return C.measure(text)["bare_refs"]
+
+    def test_both_languages_accept_both_markers(self):
+        """SR-230 검증 — 두 project 모두 한국어 표지 · 영어 표지 · 섞어 쓴 답변은 0 · 표지 없음만 걸린다."""
+        for lang in ("ko", "en"):
+            with self.subTest(display=lang):
+                self.assertEqual([], self._bare(lang, KO_MARK))
+                self.assertEqual([], self._bare(lang, EN_MARK))
+                self.assertEqual([], self._bare(lang, MIXED))
+                self.assertEqual(2, len(self._bare(lang, NO_MARK_EN)))
+
+    def test_findings_follow_display_language(self):
+        """지적 문장은 그 project 의 표시 언어 · 예시 표지는 그 언어의 낱말이다."""
+        DL.bind(self.roots["ko"])
+        feedback, _ = C.judge(C.measure("W5 가 운다."), C.Thresholds())
+        self.assertIn("표지 없는 지칭어", feedback[0])
+        self.assertIn("검사 W2", feedback[0])
+        DL.bind(self.roots["en"])
+        feedback, _ = C.judge(C.measure("W5 fires."), C.Thresholds())
+        self.assertIn("without a marker", feedback[0])
+        self.assertIn("check code W2", feedback[0])
+        self.assertTrue(feedback[0].startswith("[R1]"), "검사 코드는 언어와 무관한 이름 그대로다")
+
+    def test_lang_field_does_not_change_judgment(self):
+        """기록 줄의 언어 칸은 ko · en · mixed 이고 지적은 언어 칸과 무관하게 같다."""
+        DL.bind(self.roots["ko"])
+        ko, en = C.measure(NO_MARK_KO), C.measure(NO_MARK_EN)
+        mixed = C.measure(MIXED)
+        self.assertEqual(("ko", "en", "mixed"), (ko["lang"], en["lang"], mixed["lang"]))
+        self.assertEqual(len(ko["bare_refs"]), len(en["bare_refs"]))
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "a.jsonl"
+            for m in (ko, en, mixed):
+                C.write_log(str(log), m, *C.judge(m, C.Thresholds()))
+            rows = [json.loads(l) for l in log.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(["ko", "en", "mixed"], [r["lang"] for r in rows])
+        self.assertEqual(rows[0]["codes"], rows[1]["codes"])
+
+    def test_common_english_words_do_not_act_as_markers(self):
+        """흔한 영어 낱말을 다른 뜻으로 놓은 한국어 문장에서 지칭어 표지 지적이 그대로 난다."""
+        for text in COMMON:
+            with self.subTest(text=text):
+                self.assertEqual(1, len(self._bare("ko", text)), "흔한 낱말이 표지로 읽혔다")
+
+    def test_korean_marker_words_match_check_docs_constants(self):
+        """두 벌(낱말표 ko 갈래 · `check_docs` 상수)이 같다 — 다르게 두면 시험이 짚는다."""
+        self.assertEqual([], ko_mark_drift())
+        with tempfile.TemporaryDirectory() as d:
+            for p in SW.VOCAB_DIR.glob("*.json"):
+                shutil.copy(p, Path(d) / p.name)
+            ko = json.loads((Path(d) / "ko.json").read_text(encoding="utf-8"))
+            ko["mark.ref.hook"] = ["hook"]
+            (Path(d) / "ko.json").write_text(json.dumps(ko, ensure_ascii=False), encoding="utf-8")
+            SW.use_vocab_dir(Path(d))
+            try:
+                self.assertTrue(any("mark.ref.hook" in x for x in ko_mark_drift()))
+            finally:
+                SW.use_vocab_dir(SW.VOCAB_DIR)

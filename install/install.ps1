@@ -65,7 +65,7 @@ function Write-Warn($m) { Write-Host "    (!) $m"    -ForegroundColor Yellow }
 
 # --- 0. 플랫폼 상수 — 윈도우 전제를 «한 자리» 에 모은다 (2026-09-18) ---
 # 🔴 Junction 은 Windows 전용이다 — POSIX 에서는 SymbolicLink 라야 선다.
-#    $IsWindows 는 pwsh 6+ 에만 있다. 5.1 에서는 $null 이므로 «윈도우» 로 읽어야 한다.
+#    $IsWindows 가 참이면(또는 값이 없으면) «윈도우» 로 읽어 Junction 을 쓴다.
 $script:LinkItemType = if ($null -eq $IsWindows -or $IsWindows) { 'Junction' } else { 'SymbolicLink' }
 # 🔴 macOS·Linux 의 pwsh 에는 USERPROFILE 이 «없다» — 비면 '~' 가 빈 문자열이 되어
 #    홈이 아니라 «현재 폴더 밑» 에 배포한다(2026-09-18 실측).

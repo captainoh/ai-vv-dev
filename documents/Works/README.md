@@ -460,6 +460,7 @@ tag: t489237488650
 | `multilingual_hook_notices` | [hook 의 알림 · 다시 찾는 표지(Q-509 구현 묶음 2-3a)](multilingual_hook_notices/walkthrough.md)<!--r655397110772--> | 2026-11-20 |
 | `multilingual_installer_language` | [설치 안내의 언어(Q-509 구현 묶음 2-2)](multilingual_installer_language/walkthrough.md)<!--r372618558837--> | 2026-11-20 |
 | `multilingual_pre_public` | [다국어 지원의 공개 전 몫(Q-509 묶음 1)](multilingual_pre_public/walkthrough.md)<!--r505030756244--> | 2026-11-20 |
+| `multilingual_seed_language` | [심는 도구와 skill 의 문서 언어(Q-509 구현 묶음 3-2)](multilingual_seed_language/walkthrough.md)<!--r257388897872--> | 2026-11-23 |
 | `multilingual_structural_words` | [문서 언어의 바탕(Q-509 구현 묶음 3-1)](multilingual_structural_words/walkthrough.md)<!--r814088765990--> | 2026-11-23 |
 | `multilingual_surface_notices` | [표면 검사기 · 답변 측정의 알림(Q-509 구현 묶음 2-4b)](multilingual_surface_notices/walkthrough.md)<!--r588542967270--> | 2026-11-21 |
 | `multilingual_tool_notices` | [장부 · 생성기 · 도구의 화면 알림(Q-509 구현 묶음 2-3b)](multilingual_tool_notices/walkthrough.md)<!--r276915383342--> | 2026-11-20 |

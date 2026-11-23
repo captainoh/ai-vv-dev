@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t548476110429
 ---
 
-## Phase 15 — seed 가 구조 낱말을 문서 언어 표의 낱말로 심는다 (2026-11-23)
+## Phase 15 ✅ — seed 가 구조 낱말을 문서 언어 표의 낱말로 심는다 (2026-11-23)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t548476110429
 | **지킬 요구** | [SR-228](../../../../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742--> — 심는 도구는 문서 언어의 구조 낱말로 심고, 그 언어의 낱말이 없으면 한국어로 심는다 |
 | **조율** | [3-2 계획서](../../../../Works/multilingual_seed_language/work_plan.md)<!--r738344412240--> — Q-509 구현 묶음 3-2 |
 | **변경 대상** | `scripts/seed_docs.py` · `scripts/struct_words.py`(`localize`) · `scripts/messages/ko.json` · `scripts/messages/en.json`(알림 한 이름) · 생성기 다섯(`gen_tags` · `gen_undecided` · `gen_module_task` · `gen_work_task_index` · `normalize_frontmatter`) · 새 시험 `tests/test_seed_language.py` |
-| **상태** | 진행 중 — 들이기 단계에서 닫는다 |
+| **상태** | **닫았다**(2026-11-23) — [완료 804차](../../../../Project_Task/completed_781_810/entry_2026-11-23_q509_seed_doc_language.md)<!--r529163668866--> · 판 `v8.321` |
 
 ---
 

@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t288102977509
 ---
 
-## Phase 209 — seed 도 문서 언어를 읽는다 (2026-11-23)
+## Phase 209 ✅ — seed 도 문서 언어를 읽는다 (2026-11-23 · 체계 v8.321)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -13,7 +13,7 @@ tag: t288102977509
 | **변경 대상** | `documents/documentation_system/042_non_chain.md`(본문 언어 표의 `doc_language` «누가 읽나» · 절차 줄) · `documents/documentation_system/980_glossary.md`(«본문 언어» 행) · 판 올림 걸음의 파일 |
 | **계기** | 조율형 [3-2 계획서](../../../../Works/multilingual_seed_language/work_plan.md)<!--r738344412240--> · 설계 [DD-DS-30](../../../../SDD/040_SDD_documentation_system/031_seed.md)<!--r700056190012--> |
 | **성격** | 규격이 코드를 따라간다 — 같은 묶음의 `seed_tool` Phase 15 가 seed 에 문서 언어를 읽게 했다 |
-| **상태** | 진행 중 — 판 올림과 함께 들이기 단계에서 닫는다 |
+| **상태** | **닫았다**(2026-11-23) — 판 `v8.321` · 이행 없음 · [완료 804차](../../../../Project_Task/completed_781_810/entry_2026-11-23_q509_seed_doc_language.md)<!--r529163668866--> |
 
 ---
 
@@ -25,7 +25,8 @@ tag: t288102977509
 
 ### 판
 
-- 들이기 단계에서 판정한다 — 따르는 저장소에서 seed 의 결과가 달라진다(`doc_language` 가 `ko` 가 아닌 루트만).
+- 올렸다 — `v8.321` · 변경로그 한 건 · 설정 열쇠 · 본문 표기(본문 언어 절차 줄 · 용어집 행) — 따르는 저장소에서 seed · 생성기 · 장부의 결과가 달라진다(`doc_language` 가 `ko` 가 아닌 루트만).
+- 이행은 «없음» — 한국어 루트는 결과가 바이트 그대로이고, 이미 심은 문서는 그대로 읽힌다.
 
 ## 용어 요약표
 

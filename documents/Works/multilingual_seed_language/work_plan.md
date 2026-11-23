@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t738344412240
 ---
 
@@ -23,6 +23,7 @@ tag: t738344412240
 | **고칠 안만** | 물음 3 가) 면: `scripts/number_ledger.py` · `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json`(장부가 읽는 계획서 머리글 행 이름을 표의 `label.*` 로) · 알림이 필요하면 `scripts/messages/ko.json` · `scripts/messages/en.json`(3-3 과 같은 파일) |
 | **고치지 않는 것** | 알림 사전 안의 구조 낱말 자리표시 · 변경 계약 · 표면 검토 기록 — 3-3 · 작성예시(`templates.md`) 번역 — [SR-144]<!--r110601899456--> · 사슬 문서의 요구 · 설계 본문(묶음 3 사슬 층이 끝냈다) · 본문 번역 — 지금처럼 `doc-language` 가 AI 몫으로 |
 | **들이기 단계에서 생성기가 맞출 파일** | 각 Feature 의 `feature_task.md`(Phase 색인) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Traceability.md` · `documents/Works/README.md` · `documents/metrics.md` · `documents/documentation_system/Changelog/` 색인 · `documents/documentation_system/migration_table.md` |
+| **변경 대상** | (들이기 단계 — 판 올림 걸음과 신선도 판정으로 고친 곳) `.doccheck.json` · `documents/documentation_system/Changelog/change_log_2026-11-23_v8.321_seed_doc_language.md` · `documents/documentation_system/migration_table.md` · `documents/Guide/system_internals.md` · `documents/Guide/invocation_map.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-509` 칸 남은 몫) · `documents/.doc_provenance.json` · `.ledger/root/` |
 | **제공 · 필요** | 제공 — 심는 도구의 문서 언어 구조 낱말(`seed_docs.py`) · skill 셋의 새 규칙 · 필요 — `struct_words.py`(`written` · `bind_root` · `available`) · `scripts/struct_vocab/` · skill `doc-edition` |
 | **사슬 항목** | 없음(새 번호) — 요구 [SR-228]<!--r792114348500--> · 설계 [DD-DS-30]<!--r821061272031--> 을 «받는다»(`seed_tool` 의 `implements`) · 물음 2 가 나) 면 설계 [DD-RM-91]<!--r358318052856--> 개정(사슬 문서 멈춤) |
@@ -114,6 +115,11 @@ tag: t738344412240
 
 커밋을 되돌린다(`git revert`) · 판 올림 커밋을 함께 되돌린다 · 원래 작업 폴더에서 `sync_all` 을 다시 돈다.
 
+## 결과
+
+- **완료 804차** · 판 `v8.321`(이행 없음) — Phase [seed_tool 15](../../Implementation/documentation_system/seed_tool/feature_task/phase_15.md)<!--r548476110429--> · [doc_procedure 278](../../Implementation/skills/doc_procedure/feature_task/phase_278.md)<!--r843690894960--> · [doc_rules 209](../../Implementation/documentation_system/doc_rules/feature_task/phase_209.md)<!--r288102977509--> · 새 대기열 `Q-521`.
+- 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r257388897872--> 가 갖는다.
+
 ## 조율표
 
 | Phase | 무엇 | 자리 |
@@ -128,6 +134,7 @@ tag: t738344412240
 |---|---|---|
 | 2026-11-23 | 조정자 «Q-509 묶음 3-2(seed 와 skill) — 이번 걸음은 «Q-509 3-2 계획 멈춤» 까지» — 사람 «Q-509 묶음 3 — 위임(사슬 승인 포함)» 아래 조정자가 3-2 를 연다 · 남은 몫 둘의 받을 곳을 물음으로 · 장부 가지는 닫혔고 계획을 마치면 3-2 계획서로 새로 연다 | 이 계획서 · 진척 · 결과 보고 골격을 썼다(커밋하지 않음) · 물음 넷(7 절) · 정의 밖 낱말 셋 갈래를 찾았다(3 절) · 조정자에게 보고 |
 | 2026-11-23 | 조정자 «물음 1 ~ 4 모두 «가)» 로 승인합니다(위임).» · «작업 단계 시작» — 장부 가지를 3-2 계획서로 새로 엶 · 번호 `Phase-documentation_system.seed_tool-15` · `Phase-skills.doc_procedure-278` · `Phase-documentation_system.doc_rules-209` · 이번 걸음은 «Q-509 3-2 작업 멈춤» 까지 | 결정 표 · 계획 커밋 · 작업 단계 |
+| 2026-11-23 | 조정자 ««Q-509 3-2 작업 멈춤» 승인(위임) — 이어서 «들이기 단계 시작»» — 판 `v8.321` 올림 예측 · 대기열 `Q-521` · 늦게 더한 «변경 대상» 행 받음 · 장부 설계 238행 안 고침 · 들이기 차례 1 ~ 7 | 판 `v8.321` · `Q-521` 칸 · 신선도 쌍 판정(Guide 두 줄 고침) · Phase 셋과 작업 문서 셋 닫음 · 완료 804차 |
 
 ## 결정
 
@@ -140,6 +147,8 @@ tag: t738344412240
 | 2026-11-23 | 조정자 «물음 1 ~ 4 모두 «가)» 로 승인합니다(위임).» | 생성기 21 은 3-2 에서(문서 언어가 없거나 `ko` 면 생성물 바이트 그대로 — 이 저장소에서 diff 0 확인) · 정의 밖 낱말은 묶음 3 뒤 대기열(들이기 단계에서 등록) + `doc-language` 한 줄 · 장부가 읽는 머리글 행 이름은 표 `label.*`(ko · en 둘 다) · 표에 그 언어가 없으면 심기 출력에 한 줄 |
 
 ## 변경이력
+
+- **2026-11-23 (2차)** — 닫았다 — «결과» 절 · 조정 기록 한 행(Claude Opus 5.5).
 
 - **2026-11-23** — 최초 작성(계획 단계 · 커밋하지 않음 — 조정자 지시: «Q-509 3-2 계획 멈춤» 까지)(Claude Opus 5.5).
 

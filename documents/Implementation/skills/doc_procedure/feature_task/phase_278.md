@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t843690894960
 ---
 
-## Phase 278 — skill 셋이 «구조 낱말은 심을 때 이미 그 언어» 를 가르친다 (2026-11-23)
+## Phase 278 ✅ — skill 셋이 «구조 낱말은 심을 때 이미 그 언어» 를 가르친다 (2026-11-23)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -13,7 +13,7 @@ tag: t843690894960
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 설계 [DD-DS-30](../../../../SDD/040_SDD_documentation_system/031_seed.md)<!--r700056190012--> |
 | **조율** | [3-2 계획서](../../../../Works/multilingual_seed_language/work_plan.md)<!--r738344412240--> — Q-509 구현 묶음 3-2 |
 | **변경 대상** | `skills/doc-language/SKILL.md` · `skills/doc-adopt/SKILL.md` · `skills/doc-work/references/skeleton.md` |
-| **상태** | 진행 중 — 들이기 단계에서 닫는다 |
+| **상태** | **닫았다**(2026-11-23) — [완료 804차](../../../../Project_Task/completed_781_810/entry_2026-11-23_q509_seed_doc_language.md)<!--r529163668866--> |
 
 ---
 

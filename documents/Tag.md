@@ -401,7 +401,7 @@ tag: t299259570106
 | DD-RM-91 | `358318052856` | DD-RM-91 |  | 수동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.5 구조 낱말표 — 중립 이름 · 언어마다의 낱말 — … | 38 |
 | DD-RM-92 | `997882335865` | DD-RM-92 |  | 수동 | [260_display_language.md](SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.4 알림이 가리키는 구조 낱말 — 문서 언어 낱말로 끼… | 12 |
 | DD-RM-93 | `998388627912` | DD-RM-93 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 실패 까닭은 언어와 무관한 이름으로도 남긴다 — 이행 (DD… | 9 |
-| DD-RM-94 | `793592764664` | DD-RM-94 |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2.1 답변의 언어 — 표지는 언어마다의 낱말을 다 받고… | 11 |
+| DD-RM-94 | `793592764664` | DD-RM-94 |  | 수동 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md) | 3.2.1 답변의 언어 — 표지는 언어마다의 낱말을 다 받고… | 12 |
 | DD-SK-01 | `359949656133` | DD-SK-01 |  | 수동 | [050_procedures.md](SDD/030_SDD_skills/050_procedures.md) | 5.4.1 나눈 뒤 확인 도구 ( · · · DD-SK-01) | 26 |
 | DD-SK-02 | `519361379610` | DD-SK-02 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.1 메시지 꼴 넷 ( · · · DD-SK-02) | 17 |
 | DD-SK-03 | `486446433449` | DD-SK-03 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.2 지시서 칸 ( · · · DD-SK-03) | 29 |
@@ -3198,7 +3198,7 @@ tag: t299259570106
 | system_internals §2 | `805596481912` | system_internals |  | 자동 | [system_internals.md](Guide/system_internals.md) | 2. 층 B (1) — `hooks/` · 자동으로 도는 것 | 1 |
 | system_internals §3 | `692619498322` | system_internals |  | 자동 | [system_internals.md](Guide/system_internals.md) | 3. 층 B (2) — `scripts/` · 사람이 부르는… | 1 |
 | system_internals §4 | `636886810659` | system_internals |  | 자동 | [system_internals.md](Guide/system_internals.md) | 4. 호출 순서 — 다섯 장면 | 2 |
-| system_internals §4.10 | `348729244924` | system_internals |  | 자동 | [042_checker_deep_dive.md](Guide/system_internals/042_checker_deep_dive.md) | 4.10 깊이 보기 — `check_answer.py` (`… | 1 |
+| system_internals §4.10 | `348729244924` | system_internals |  | 자동 | [042_checker_deep_dive.md](Guide/system_internals/042_checker_deep_dive.md) | 4.10 깊이 보기 — `check_answer.py` (`… | 2 |
 | system_internals §6 | `942569657480` | system_internals |  | 자동 | [system_internals.md](Guide/system_internals.md) | 6. 설정과 상태 — 무엇이 어디에 있나 | 2 |
 | system_internals §6.1 | `748235408284` | system_internals |  | 자동 | [system_internals.md](Guide/system_internals.md) | 6.1 사람이 쓰는 설정 — 다섯 | 4 |
 | system_internals §7 | `349391284521` | system_internals |  | 자동 | [system_internals.md](Guide/system_internals.md) | 7. 요구 대응 — 어느 부품이 무엇을 이행하나 | 1 |

@@ -43,6 +43,7 @@ from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 from doc_scope import iter_docs, secret_link_spans  # noqa: E402
 import gen_traceability  # noqa: E402 — 사람 칸을 가진 생성물의 «생성 구간» 은 그 생성기가 낸다
 import display_language as DL  # noqa: E402 — 화면 알림 문장은 언어별 사전에서 꺼낸다
+import struct_words as SW  # noqa: E402 — 쓰는 구조 낱말은 문서 언어 표의 첫째(DD-RM-91)
 
 DOCS = "documents"
 INDEX = "Tag.md"
@@ -353,9 +354,9 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
     #    README 에 파일 닻이 없으면 붙일 번호가 없다 — 지어내지 않는다(전환도 붙일 것이 없다).
     readme_key = next((a["num"] for a in anchors
                        if a.get("is_file") and a.get("file") == "README.md"), "")
-    head = HEADER.format(date=date, readme=fix("README.md"),
+    head = SW.localize(HEADER.format(date=date, readme=fix("README.md"),
                          readme_key=f"<!--r{readme_key}-->" if readme_key else "", spec=spec,
-                         tagline=("tag: " + tag + chr(10)) if tag else "")
+                         tagline=("tag: " + tag + chr(10)) if tag else ""))   # 머리의 구조 낱말은 문서 언어로(DD-RM-91)
     return head + NL + body + NL
 
 
@@ -528,7 +529,7 @@ def build_external(root: Path, date: str) -> tuple[Path, int, bool]:
     body = NL.join(rows) if items else "**담을 밖 번호가 없다.**"
     # 🔴 진입점 링크에 열쇠를 찍는다 — 사전 템플릿과 같은 까닭이다(Q-275).
     key = _readme_key(root / DOCS / "README.md")
-    text = EXT_HEADER.format(date=date, readme_key=f"<!--r{key}-->" if key else "") + NL + body + NL
+    text = SW.localize(EXT_HEADER.format(date=date, readme_key=f"<!--r{key}-->" if key else "")) + NL + body + NL
     out = root / DOCS / EXT_INDEX
     old = read_doc(out) if out.is_file() else ""
     changed = old != text
@@ -1871,6 +1872,7 @@ def main() -> int:
     a = ap.parse_args()
     root = Path(a.root).resolve()
     DL.bind(root)                                    # 화면 알림의 언어 — 루트를 받은 직후 한 번
+    SW.bind_root(root)                               # 쓰는 구조 낱말의 문서 언어(DD-RM-91)
     # 🔴 `--rename` 은 `--sync-refs` 로 흡수됐다 (2026-09-14 · [SDD_tag_tool §4]<!--r525482671308--> · Q-253) — 이름만 남긴다.
     #    옛 `rename()` 은 사람 칸을 지우고 · 닻 대괄호를 참조에 밀고 · 기록 행 · 코드 펜스 · 관계어까지 덮었다.
     #    `--sync-refs` 가 못 하는데 그것만 하던 일은 없었다. 지우면 손으로 부르던 명령이 인자 오류로 멈춘다.

@@ -84,7 +84,7 @@ def render(doc_root: Path, today: str | None, old: Path) -> str:
             "| 기준일 | «지난 날수» 를 센 날 — 견주기는 이 날로 다시 지어 표지만 바뀌었나를 본다 |", ""]
     # 🔴 두 제목 앞에 빈 줄 — 절 함수는 그대로 두고 이 틀에서만 띄운다(2026-11-04 · 시범 되먹임).
     #    절 함수를 건드리면 그 함수를 싣는 따르는 저장소의 metrics 생성기 대조가 깬다.
-    return ("\n".join(fm + head) + "\n" + undecided_section(doc_root, today)
+    return SW.localize("\n".join(fm + head) + "\n" + undecided_section(doc_root, today)
             + "\n" + "\n".join(tail))
 
 

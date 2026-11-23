@@ -299,6 +299,12 @@ def entry_table(text: str, rows: dict[str, str],
 
 def index_of(module: str, section: str, files: dict[str, str],
              num: str = "", head_num: str = "") -> str:
+    """발췌 쪽 색인 — 머리의 구조 낱말은 문서 언어 표의 첫째로 쓴다(DD-RM-91)."""
+    return SW.localize(_index_of(module, section, files, num, head_num))
+
+
+def _index_of(module: str, section: str, files: dict[str, str],
+             num: str = "", head_num: str = "") -> str:
     """발췌 쪽 색인 — 원본이 없는 생성물이라 «자기 닻» 을 갖는다(v8.249). 항목 행에는 열쇠가 없다(사본).
 
     🔴 짝 폴더 `<구간>/` 의 진입점이라 선언을 단다(v8.278 · Q-338) — 없으면 구간마다 `검사 D40` 이 운다.

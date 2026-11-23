@@ -30,6 +30,7 @@ import re
 import sys
 from pathlib import Path
 import display_language as DL  # noqa: E402
+import struct_words as SW  # noqa: E402 — 쓰는 구조 낱말은 문서 언어 표의 첫째(DD-RM-91)
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 
@@ -183,7 +184,7 @@ def splice(cur: str, table: str) -> str:
         return head + table + "\n".join(lines[i:])
     marker = "\n---\n"
     at = cur.find(marker, cur.find(marker) + 1)      # 두 번째 `---` = frontmatter 다음
-    block = "\n## Phase 목록\n\n" + table
+    block = SW.localize("\n## Phase 목록\n\n") + table           # 쓰는 구조 낱말은 문서 언어로(DD-RM-91)
     if at == -1:
         return cur.rstrip("\n") + "\n" + block
     at += len(marker)
@@ -233,6 +234,7 @@ def main() -> int:
     a = ap.parse_args()
     root = Path(a.root).resolve()
     DL.bind(root)
+    SW.bind_root(root)                                  # 쓰는 구조 낱말의 문서 언어(DD-RM-91)
 
     if a.next is not None:
         feat = Path(a.next) if Path(a.next).is_absolute() else root / a.next

@@ -38,6 +38,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import display_language as DL  # noqa: E402
+import struct_words as SW  # noqa: E402 — 쓰는 구조 낱말은 문서 언어 표의 첫째(DD-RM-91)
 
 # ── [체계 §5.2]<!--r703342184161--> 규격 필드 — 이 순서로 출력한다 ──────────────────
 SPEC_ORDER = [
@@ -411,7 +412,7 @@ def process(path, apply):
     #    실측 2026-08-01: 체계 문서에서 낱말 하나를 찾자 결과 40건이 전부 변경이력 구간이었다.
     tail = []
     if changelog or created:
-        tail += ["---", "", "## 변경이력", ""]
+        tail += ["---", "", SW.localize("## 변경이력"), ""]            # 쓰는 구조 낱말은 문서 언어로(DD-RM-91)
         for it in changelog:
             tail += [f"- {it}", ""]
         if created and not any(created in it for it in changelog):
@@ -457,6 +458,7 @@ def main():
     global ROOT, GIT_ROOT, GIT_PREFIX
     root = ROOT = pathlib.Path(a.root)
     DL.bind(root)
+    SW.bind_root(root)                                  # 쓰는 구조 낱말의 문서 언어(DD-RM-91)
     if not root.is_dir():
         print(DL.t("normalize.not_dir", root=root))
         return 2

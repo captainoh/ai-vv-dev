@@ -174,6 +174,9 @@ def bound_findings(root: Path) -> Counter:
     try:
         return findings(root)
     finally:
+        # 🔴 둘 다 되돌린다 — `bind_languages` 는 표시 언어도 묶는다(문서 언어가 표시 언어의 셋째 차례).
+        #    안 되돌리면 같은 프로세스의 뒤 시험이 영어 알림을 받는다(2026-11-23 회귀에서 한 건 깨졌다).
+        C.DL.unbind()
         W.bind(W.BASE_LANGUAGE)
         C._build_struct_patterns()
 

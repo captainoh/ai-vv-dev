@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t216745567149
 ---
 
@@ -11,7 +11,7 @@ tag: t216745567149
 | 항목 | 내용 |
 |------|------|
 | **승인** | 사람 «Q-519를 진행하고자 함.» · «위임(사슬 승인 포함)»(2026-11-23 · 조정자 물음 «Q-519 에 위임을 줄까요?» 의 답) — 계획 물음과 사슬 층 승인은 조정자 AI 세션 · 끝에 «최종 평가 — Q-519» 로 사람에게 |
-| **대기열** | [Q-519]<!--r765510127250--> 전체 — 사슬 층 넷과 구현(물음 8) |
+| **대기열** | [Q-519](../../Project_Task/completed_781_810/entry_2026-11-23_q519_answer_marker_language.md)<!--r765510127250--> 전체 — 사슬 층 넷과 구현(물음 8) |
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`(새 요구 하나 — [SR-39]<!--r152053730242--> 곁 · 넓히지 않고 신설) · `documents/SyRS/CHANGELOG.md`(한 줄) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/032_hook_answer.md`([DD-RM-03]<!--r198367223677--> «무엇을 검사하는가» 에 언어 한 문단 · 새 설계 항목 하나 — 물음 1 · 3 · 4 · 5) · `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md`([DD-RM-60]<!--r590342272312--> 의 «다시 열 조건» 좁힘 · [DD-RM-91]<!--r358318052856--> «지칭어 표지» 행에 언어별 낱말 — 물음 2) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md`([DD-RM-27]<!--r957812193192--> 표지 합집합에 «언어 합집합» 한 줄 — 물음 1) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/980_glossary.md`(새 낱말이 생길 때만) |
@@ -32,7 +32,7 @@ tag: t216745567149
 | **판 올림 예측** | 올림(추정) — 구현에서 따르는 저장소의 답변 측정이 영어 표지를 받고 지적 문장이 표시 언어로 나온다 · 이행은 «없음»(한국어 답변은 판정 그대로) · 사슬 층 걸음은 문서만이라 안 올림 |
 | **검사 무게** | 사슬 층은 가벼움(`check_all` · 문서만) · 구현은 무거움 — 회귀 전체(`scripts/` · `tests/` 를 고친다) · 사전 대조 · `check_all` · `sync_all`(배포되는 검사기를 고친다) |
 | **조율** | 자리가 하나다 — 구현은 `rule_monitoring/answer_checker` 의 Phase 하나(낱말표 파일은 그 Phase 가 함께 고친다) · 계획 단계는 [다중세션운용]<!--r507203020869--> 의 «계획 단계에는 `Works/<issue>/` 에 둔다» 를 따랐다 |
-| **재료** | [Q-519]<!--r765510127250--> 칸 · [묶음 2-4 계획서](../multilingual_checker_notices/work_plan.md)<!--r797597550677--> 물음 3 · [묶음 3 사슬 층 계획서](../multilingual_doc_language/work_plan.md)<!--r199304331430--> 8 절 · 설계 [DD-RM-60]<!--r590342272312--> · [DD-RM-91]<!--r358318052856--> · [DD-RM-03]<!--r198367223677--> · 요구 [SR-39]<!--r152053730242--> · [SR-229]<!--r785721819214--> |
+| **재료** | [Q-519](../../Project_Task/completed_781_810/entry_2026-11-23_q519_answer_marker_language.md)<!--r765510127250--> 칸 · [묶음 2-4 계획서](../multilingual_checker_notices/work_plan.md)<!--r797597550677--> 물음 3 · [묶음 3 사슬 층 계획서](../multilingual_doc_language/work_plan.md)<!--r199304331430--> 8 절 · 설계 [DD-RM-60]<!--r590342272312--> · [DD-RM-91]<!--r358318052856--> · [DD-RM-03]<!--r198367223677--> · 요구 [SR-39]<!--r152053730242--> · [SR-229]<!--r785721819214--> |
 | **진척** | [work_task.md](work_task.md)<!--r121542632590--> · 결과는 [walkthrough](walkthrough.md)<!--r840978045991--> |
 
 **최종 업데이트:** 2026-11-23 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123-2`
@@ -195,7 +195,8 @@ tag: t216745567149
 
 ## 결과
 
-(작업이 끝나면 채운다)
+**2026-11-23 닫았다** — 사슬 층 넷(운용은 고치지 않음 · 요구 `SR-230` · 설계 `DD-RM-94` · 시험 `IT-51`)과 구현(answer_checker Phase 87)을 한 번에 들였다 · 판 `v8.323`(이행 없음) · 완료 806차.
+계획과 달라진 것은 [결과 보고](walkthrough.md)<!--r840978045991--> 가 갖는다 — 영어 «체계» 는 `system` · `check` 는 `check code` 로 좁힘 · 라틴 낱말은 낱말 경계 · `Guide/system_internals.md` 를 «변경 대상» 에 더함.
 
 ## 결정
 
@@ -207,6 +208,8 @@ tag: t216745567149
 | 2026-11-23 | 장부 — 가지 `aas-worker-20261123-2` 를 이 계획서로 다시 엶(물결 1) · 번호 `SR-230` · `DD-RM` · `IT` · Phase 는 그 층에서 필요한 수를 보고하면 받는다 | 조정자 |
 
 ## 변경이력
+
+- **2026-11-23 (3차)** — 들이기로 닫았다 — «결과» 절 · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-23 (2차)** — 물음 1 ~ 8 «가)» 와 조건 둘을 «결정» 절에 · 7 절 걸음 1 과 8 절 차례에 조건을 반영 · «변경 대상» 에 `Traceability.md`(조정자 지시)(Claude Opus 5.5).
 

@@ -129,7 +129,8 @@ LOWER = {
 # ── 문법 셋 — [체계 §4.2.1]<!--r405384134579--> · [체계 §4.3.2]<!--r659516901937--> · [체계 §4.3.3]<!--r489388981619--> (2026-08-25) ──
 #   🔴 «좁히는» 규칙이다. 넓히면 오탐이 늘어 검사가 죽는다(ADR-0021).
 FLOW = re.compile(r"^\d+\.\s")                      # 번호 매긴 흐름
-PREMISE = re.compile(r"^\*\*(전제|어긋날 때)\*\*")   # 전제 · 어긋날 때
+import struct_words as SW  # noqa: E402 — 줄머리 낱말은 낱말표가 갖는다(DD-RM-91 · SR-231)
+PREMISE = re.compile(r"^\*\*" + SW.alt_any("line.scenario.precondition", "line.scenario.when_off") + r"\*\*")   # 전제 · 어긋날 때
 HEADING = re.compile(r"^#{2,6}\s")
 #   흐름 줄도 «갈래·기준» 을 안으면 그 줄이 위반이다 ([체계 §4.2.1]<!--r405384134579-->).
 CRIT = re.compile(r"[,·]|이면|경우|이내|이상|이하|아니면|둘 다|각각")

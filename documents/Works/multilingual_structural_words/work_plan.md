@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-23
-status: draft
+status: closed
+tag: t409426803102
 ---
 
 # 묶음 Q-509-3-1 — 문서 언어의 바탕(구조 낱말표 · 검사기와 생성기가 표로 읽기) · 계획
@@ -30,8 +31,8 @@ status: draft
 | **판 올림 예측** | 올림(추정) — 검사와 생성기가 받는 구조 낱말이 넓어지고 규격 [체계 §5.1]<!--r682374265893--> 문장이 바뀐다 · 이행은 «없음»(표에 한국어 낱말이 그대로 있어 따르는 저장소의 문서가 그대로 읽힌다) |
 | **검사 무게** | 무거움 — 회귀 전체(`scripts/` · `tests/` 를 고친다) · 관문 시험 두 벌 · `check_all` · `sync_all` 은 skill 을 안 고치므로 판정대로 |
 | **조율** | 자리가 둘이라 조율형이다([체계 §4.8.8]<!--r135776853986-->) — `rule_monitoring/doc_checker` 와 `documentation_system/doc_rules` · 아래 «조율표» |
-| **재료** | [사슬 층 계획서](../multilingual_doc_language/work_plan.md)(6 절 3-1 행 · «고칠 안만») · 설계 [DD-RM-91]<!--r358318052856--> · [DD-RM-59]<!--r789832679673--> · [DD-RM-60]<!--r590342272312--> · [ADR-0046](../../Decisions/0046_document_language_structural_words.md) · 시험 [IT-49]<!--r640883089997--> |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **재료** | [사슬 층 계획서](../multilingual_doc_language/work_plan.md)<!--r199304331430-->(6 절 3-1 행 · «고칠 안만») · 설계 [DD-RM-91]<!--r358318052856--> · [DD-RM-59]<!--r789832679673--> · [DD-RM-60]<!--r590342272312--> · [ADR-0046](../../Decisions/0046_document_language_structural_words.md)<!--r175151561383--> · 시험 [IT-49]<!--r640883089997--> |
+| **진척** | [work_task.md](work_task.md)<!--r618863599372--> · 결과는 [walkthrough](walkthrough.md)<!--r814088765990--> |
 
 **최종 업데이트:** 2026-11-23 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123`
 
@@ -61,7 +62,7 @@ status: draft
 |---|---|---|
 | 구조 낱말이 든 코드 문자열(주석 · docstring 제외) | **89 · 21 파일** — `check_docs.py` 40 · `check_all.py` 7 · `seed_docs.py` 7 · `gen_module_task.py` 6 · `gen_undecided.py` 5 · `gen_completed_index.py` 3 · 그 밖 15 파일 21 | `ast` 로 문자열 상수만 · 관문 시험의 낱말 23 을 `\s*` 를 받는 꼴로 찾았다 — «생성» · «완료» 처럼 흔한 낱말은 구조 낱말이 아닌 글에도 걸려 **상한이다**(추정) · 사슬 계획 3 절의 626 은 한국어 문자열 전부였다 |
 | 공용 함수를 이미 지나는 자리 | 3 파일 — `check_docs.py` · `doc_scope.py` · `gen_completed_index.py` | `struct_words` 를 가져오는 파일 |
-| 그때의 자리 목록 | 박제 지도 [checks 2026-11-08 22.2 절](../../Analysis/code_map/020_rule_monitoring/checks_2026-11-08.md) — 네 자리(`STRICT_CHANGELOG` · `UPSTREAM_LABEL` · `ROW_LABEL` · `DONE_HEAD`) | 설계 때 쓴 지도라 코드와 대조하지 않은 것이다 |
+| 그때의 자리 목록 | 박제 지도 [checks 2026-11-08 22.2 절](../../Analysis/code_map/020_rule_monitoring/checks_2026-11-08.md)<!--r676488795941--> — 네 자리(`STRICT_CHANGELOG` · `UPSTREAM_LABEL` · `ROW_LABEL` · `DONE_HEAD`) | 설계 때 쓴 지도라 코드와 대조하지 않은 것이다 |
 | 관문 시험이 아는 낱말 | 23 — 구역 제목 8 · 머리글 열쇠 15 | `tests/test_structural_gloss.py` |
 
 - **자리 목록이 전부라고 단정하지 않는다** — 작업 단계 첫 걸음에서 89 자리를 하나씩 «문서의 구조 낱말을 찾는가» 로 가르고, `gen_tags --context` 로 그 자리를 가리키는 설계 · 시험까지 훑는다. 가른 표는 진척에 남긴다.
@@ -132,6 +133,11 @@ status: draft
 
 커밋을 되돌린다(`git revert`) · 판 올림 커밋을 함께 되돌린다 · 원래 작업 폴더에서 `sync_all` 을 다시 돈다.
 
+## 결과
+
+- **완료 803차** · 판 `v8.320`(이행 없음) — Phase [doc_checker 305](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_305.md)<!--r266826134152--> · [doc_rules 208](../../Implementation/documentation_system/doc_rules/feature_task/phase_208.md)<!--r184973953619-->.
+- 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r814088765990--> 가 갖는다.
+
 ## 조율표
 
 | Phase | 무엇 | 자리 |
@@ -151,7 +157,7 @@ status: draft
 
 ## 결정
 
-**앞선 결정은 다시 묻지 않는다** — 정본은 [사슬 층 계획서](../multilingual_doc_language/work_plan.md) 결정 표와 진척의 최종 평가 목록이다.
+**앞선 결정은 다시 묻지 않는다** — 정본은 [사슬 층 계획서](../multilingual_doc_language/work_plan.md)<!--r199304331430--> 결정 표와 진척의 최종 평가 목록이다.
 
 | 날짜 | 원문 | 무엇을 정했나 |
 |---|---|---|
@@ -161,6 +167,8 @@ status: draft
 | 2026-11-23 | 조정자 «물음 1 ~ 5 모두 «가)» 로 승인합니다(위임).» | 낱말표는 `scripts/struct_vocab/<언어>.json` · 옮길 자리는 전부(가른 표를 먼저 · 계획 밖 파일이면 멈춤) · `DD-RM-60` «미정» 은 문서 언어가 `ko` 가 아니면 `검사 R1` 을 돌리지 않는 것으로 닫되 다시 열 조건을 적고 건너뛴 사실을 남긴다 · 새 지적 없음(W14 · D12 · L2 가 짚는지 시험 한 벌로 확인 · 안 짚으면 멈춤) · 영어 낱말은 AI 가 쓰고 조정자가 전수 확인(«Q-509 3-1 낱말표 멈춤») |
 
 ## 변경이력
+
+- **2026-11-23 (2차)** — 닫았다 — «결과» 절(Claude Opus 5.5).
 
 - **2026-11-23** — 최초 작성(계획 단계 · 커밋하지 않음 — 조정자 지시: «Q-509 3-1 계획 멈춤» 까지)(Claude Opus 5.5).
 

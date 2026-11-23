@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-11-20
+updated: 2026-11-23
 status: reviewed
 tag: t300343585831
 ---
@@ -375,6 +375,7 @@ tag: t300343585831
 | v8.317 | **이행 없음**(2026-11-20). 규격 표에 설정 열쇠 `display_language`(알림 언어 · project 단위)를 더했다 — 열쇠가 없으면 알림은 `doc_language` 를, 그것도 없으면 한국어를 따라 지금과 같다. 알림 언어를 본문 언어와 다르게 쓰려면 `.doccheck.json` 에 그 열쇠를 적는다 |
 | v8.318 | **이행 없음**(2026-11-20). 번호 장부 `reserve Phase` 가 원래 작업 폴더에 아직 없는 새 Feature 의 첫 Phase 를 발급한다 — 그 가지의 계획서 «변경 대상» 에 `documents/Implementation/<Unit>/<Feature>/` 아래 경로가 있어야 한다 · `--feature` 는 지금처럼 두 마디만 받는다. 알아야 할 것 — 병렬 가지에서 새 Feature 를 만들면 계획서에 `…/<Feature>/feature_task/` 를 적고 `open-branch --plan` 으로 연다 · 원래 작업 폴더에 빈 폴더를 만들어 우회하지 않는다 |
 | v8.319 | **이행 없음**(2026-11-20). 기계용 출력(`--json`)의 지적에 `name` 칸이 더해졌을 뿐 있던 칸은 그대로다. 지적을 문장으로 가르던 자리가 있으면 `name` 으로 바꿀 수 있다 |
+| v8.320 | **이행 없음**(2026-11-23). 구조 낱말을 구조 낱말표(`scripts/struct_vocab/`)의 문서 언어 낱말로 쓸 수 있게 되었다 — 한국어 낱말은 그대로 읽힌다. `doc_language` 가 `ko` 가 아닌 루트에서는 `검사 R1` 이 돌지 않고 `[R1:skip]` 한 줄을 낸다. |
 
 ---
 

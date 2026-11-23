@@ -1,19 +1,20 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
+tag: t266826134152
 ---
 
-## Phase 305 — 구조 낱말을 낱말표로 고른다 · 문서 언어가 ko 가 아니면 `검사 R1` 을 건너뛴다 (2026-11-23)
+## Phase 305 ✅ — 구조 낱말을 낱말표로 고른다 · 문서 언어가 ko 가 아니면 `검사 R1` 을 건너뛴다 (2026-11-23)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md) · 설계 [DD-RM-91]<!--r358318052856-->(구조 낱말표) · [DD-RM-59]<!--r789832679673-->(병기 공용 함수) · [DD-RM-60]<!--r590342272312-->(본문 언어와 무관 · `검사 R1` 의 언어 갈래) |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 설계 [DD-RM-91]<!--r358318052856-->(구조 낱말표) · [DD-RM-59]<!--r789832679673-->(병기 공용 함수) · [DD-RM-60]<!--r590342272312-->(본문 언어와 무관 · `검사 R1` 의 언어 갈래) |
 | **지킬 요구** | [SR-227]<!--r572360175051--> — 구조 낱말을 문서 언어의 낱말로 써도 한국어 낱말 · 병기와 같은 구조로 읽힌다 |
-| **조율** | [3-1 계획서](../../../../Works/multilingual_structural_words/work_plan.md) — 조율표 «3-1 가» |
+| **조율** | [3-1 계획서](../../../../Works/multilingual_structural_words/work_plan.md)<!--r409426803102--> — 조율표 «3-1 가» |
 | **변경 대상** | `scripts/struct_words.py` · `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/check_docs.py` · `scripts/gen_common.py` · `scripts/gen_completed_index.py` · `scripts/gen_module_task.py` · `scripts/gen_code_map_index.py` · `scripts/gen_undecided.py` · `scripts/number_ledger.py` · `scripts/messages/ko.json` · `scripts/messages/en.json`(알림 한 이름) · 시험 셋 |
-| **상태** | 작업 끝 · 들이기 전(2026-11-23) — 닫는 것은 들이기 커밋 |
+| **상태** | **닫았다**(2026-11-23) — 완료 803차 · 판 `v8.320` |
 
 ---
 
@@ -36,7 +37,9 @@ status: draft
 
 ### 결과
 
-(들이기 때 채운다)
+- 회귀 전체 3067 통과(2026-11-23 · 2회차 — 1회차의 한 실패는 관문 시험의 뒷정리 누락이라 시험을 고쳤다).
+- `check_all` 새 오류 0 · 남긴 경고 `검사 D13` · `D25`(3-3 몫) · 장부 «계획 밖» 둘(장부 가지의 plan 이 사슬 층 계획서라서).
+- 남은 몫 — 도구가 문서에 «쓰는» 구조 낱말 21 · 머리글 칸 값 낱말 — 3-2 계획 때 받을 자리를 정한다.
 
 ## 용어 요약표
 

@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-11-20
+updated: 2026-11-23
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-23 | `v8.320` | [구조 낱말을 문서 언어의 낱말로 써도 된다 — 구조 낱말표](Changelog/change_log_2026-11-23_v8.320_structural_word_tables.md)<!--r389886398077--> | [체계 §5.1]<!--r682374265893--> 의 병기 문단 · 본문 언어 표(`doc_language` 를 읽는 쪽) · 용어 요약표 «본문 언어» 행 · `check_docs` · 생성기 · 장부가 구조 낱말을 찾는 자리 · `검사 R1` |
 | 2026-11-20 | `v8.319` | [검사 지적이 알림 이름을 갖는다 — 기계용 출력에 `name` 칸](Changelog/change_log_2026-11-20_v8.319_finding_notice_names.md)<!--r107098670299--> | `check_docs` 의 지적 · 기계용 출력(`--json`) · [체계 §5.6]<!--r111260224460--> 의 `검사 D3` 행(소스를 훑는 자리) · 용어 요약표 «알림 이름» 행 |
 | 2026-11-20 | `v8.318` | [번호 장부가 계획서에 적힌 새 Feature 의 첫 Phase 를 발급한다](Changelog/change_log_2026-11-20_v8.318_ledger_new_feature.md)<!--r408562067484--> | `scripts/number_ledger.py`(`reserve Phase`) · 감시 설계 [DD-RM-79]<!--r220421373998--> |
 | 2026-11-20 | `v8.317` | [설정 열쇠 `display_language` 를 규격 표에 더한다](Changelog/change_log_2026-11-20_v8.317_display_language.md)<!--r111126116923--> | [체계 §4.12.1]<!--r989667223799--> «본문 언어와 번역어 구역» 표 — `display_language` 행 신설 · `doc_language` 행의 읽는 쪽 칸 |

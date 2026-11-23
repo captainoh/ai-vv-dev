@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-20
+updated: 2026-11-23
 status: draft
 tag: t174149657386
 implements: [DD-TM-03, DD-TM-14]
@@ -54,6 +54,8 @@ source:
 경위는 [Phase 01](feature_task/phase_01.md)<!--r635848204116--> 이 갖는다.
 
 ## 변경이력
+
+- **2026-11-23 (Q-523)** — [Phase 03](feature_task/phase_03.md)<!--r345444154460--> 을 열었다 — 어댑터 셋의 첫 줄 `#requires -Version 7.0`(요구 SR-12) · 계획은 [Q-523 계획서](../../../Works/powershell51_parse_failure/work_plan.md)<!--r677443126089-->.
 
 - **2026-09-12** — [Phase 01](feature_task/phase_01.md)<!--r635848204116--> — 자리를 열고 지난 이력을 모았다(`Q-32`).
 

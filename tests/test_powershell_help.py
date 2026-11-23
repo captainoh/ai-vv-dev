@@ -7,8 +7,9 @@
 길: 한 블록에 영어 문단 먼저 · 한국어 문단 다음(조정자 위임 결정 — Q-520 계획 물음 1 가).
 주석 도움말은 알림 사전 밖이다(물음 4 가) — 사전 대조 시험이 아니라 이 시험이 지킨다.
 
+5.1 은 지원하지 않는다(대기열 Q-523 · 2026-11-23) — 도움말 몫은 pwsh 7 만 보고,
+5.1 몫은 «실행 스크립트가 `#requires -Version 7` 로 먼저 거절하는가» 를 본다.
 5.1 은 Windows 에 `powershell.exe` 가 있을 때만 본다 — 없으면 그 몫만 건너뛰고 사유를 남긴다.
-5.1 에서 스크립트 자체가 구문 분해에 실패하는 파일(BOM 없는 파일의 한국어 — 이 시험 밖의 결함)은 사유를 밝혀 건너뛴다.
 """
 from __future__ import annotations
 
@@ -81,18 +82,28 @@ def test_get_help_reads_block_with_both_languages_pwsh(rel):
     _assert_help(_probe(PWSH, rel), rel)
 
 
+@pytest.mark.parametrize("rel", SCRIPTS)
+def test_script_requires_powershell_7(rel):
+    """실행 스크립트는 모두 7 이상이다 — Windows PowerShell 5.1 은 지원하지 않는다(Q-523 계획 물음 1 가).
+
+    5.1 은 BOM 없는 파일의 한국어를 ANSI 코드 페이지로 읽어 구문 분해부터 깨지거나(한국어 · 영어 Windows),
+    오류 없이 코드 줄을 주석에 붙인다(Codex hook 어댑터 · 2026-11-23 실측) — 판 선언이 그 전에 거절한다.
+    """
+    first = (ROOT / rel).read_text(encoding="utf-8").splitlines()[0]
+    assert re.match(r"#requires\s+-Version\s+7", first, re.I), f"{rel}: 첫 줄이 `#requires -Version 7` 이 아니다: {first[:60]}"
+
+
 @pytest.mark.skipif(PS51 is None, reason="Windows PowerShell 5.1(powershell.exe)이 없다 — 5.1 몫만 건너뛴다")
 @pytest.mark.parametrize("rel", SCRIPTS)
-def test_get_help_reads_block_with_both_languages_ps51(rel):
-    if _requires_7(rel):
-        pytest.skip(f"{rel} 은 #requires -Version 7 — 5.1 에서 돌지 않는 스크립트다")
-    got = _probe(PS51, rel)
-    if got.get("PARSE", "0") != "0":
-        pytest.skip(f"{rel}: 5.1 이 BOM 없는 파일의 한국어를 ANSI 로 읽어 스크립트 구문 분해가 실패한다"
-                    f"(오류 {got.get('PARSE')}) — 이 시험 밖의 결함(Q-520 결과 보고 «남은 것»)")
-    syn = got.get("SYN", "")
-    assert syn and not _SYNTAX.match(syn), f"{rel}: 5.1 의 Get-Help 가 블록을 안 읽는다: {syn[:80]}"
-    assert re.search(r"[A-Za-z]{4,}", syn), f"{rel}: 5.1 에서 영어 개요가 안 읽힌다"
+def test_ps51_refuses_before_running(rel):
+    """5.1 로 부르면 구문 오류가 아니라 «#requires 7» 거절이 먼저 나온다 — 아무것도 돌지 않는다(Q-523)."""
+    if not _requires_7(rel):
+        pytest.fail(f"{rel}: `#requires -Version 7` 이 없어 5.1 로 실행하지 않는다 — 판 선언부터 고친다")
+    r = subprocess.run([PS51, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / rel)],
+                       capture_output=True, timeout=120, stdin=subprocess.DEVNULL)
+    out = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert r.returncode != 0, f"{rel}: 5.1 이 거절하지 않았다(종료 0)"
+    assert "ScriptRequiresUnmatchedPSVersion" in out, f"{rel}: 5.1 의 거절이 #requires 가 아니다: {out[-200:]}"
 
 
 def test_help_block_is_not_glued_to_requires():

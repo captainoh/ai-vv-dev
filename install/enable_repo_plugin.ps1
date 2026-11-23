@@ -1,3 +1,5 @@
+#requires -Version 7.0
+
 <#
 .SYNOPSIS
   Turns the plugin on or off per repository — changes only one key in that repository's local settings.

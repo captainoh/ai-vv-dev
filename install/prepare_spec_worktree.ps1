@@ -1,3 +1,5 @@
+#requires -Version 7.0
+
 <#
 .SYNOPSIS
   Prepares a detached working folder (worktree) of the spec repository, or removes just that one folder.

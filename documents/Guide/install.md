@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-20
+updated: 2026-11-23
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -56,7 +56,7 @@ winget install --id=astral-sh.uv -e         # 선택 — mcp-video 를 쓸 때�
 | 패키지 | 쓰이는 곳 |
 |---|---|
 | **Git** | repo clone / pull |
-| **PowerShell** 5.1+ *(pwsh 7+ 권장)* | `install.ps1` 실행 |
+| **PowerShell 7+**(`pwsh`) | `install.ps1` 등 실행 스크립트 전부 — Windows PowerShell 5.1 은 지원하지 않는다([install §1.3]<!--r255062187652-->) |
 | **powershell-yaml** | `manifest.yaml`·`local.config.yaml` 파싱 — **없으면 즉시 에러** |
 | **Python 3.9 이상** | 스킬 `scripts/` · 검사기 · 시험 실행 — macOS 기본 `python3`(3.9.6)에서 전체 시험이 통과했다(2026-10-28 공개 전 Mac 회차) |
 | **PyYAML** | 검사기(`check_all` 의 변경 계약 · 문서 검사)가 규칙 · 설정 파일을 읽는다 — **없으면 1단계에서 멈춘다** |
@@ -88,8 +88,10 @@ git --version && python3 --version && pwsh -v
 
 ### 1.3 PowerShell 버전 주의 [install §1.3]<!--t255062187652-->
 
-- `install.ps1` 은 **5.1 에서도** 돈다.
-- `bootstrap_profile.ps1` 은 **7.0 이상**이 필요하다 — 설정 병합에 `ConvertFrom-Json -AsHashtable`(6.0+ 전용)을 쓴다.
+- `install/` · `adapters/` 의 실행 스크립트는 모두 **PowerShell 7.0 이상**이 필요하다 — 첫 줄이 `#requires -Version 7.0` 이다(2026-11-23 · 대기열 `Q-523`).
+- Windows PowerShell 5.1 은 지원하지 않는다 — 5.1 로 돌리면 실행 전에 «#requires 7.0» 으로 거절된다.
+  BOM 없는 스크립트의 한국어 주석을 5.1 이 깨뜨려 구문 분해부터 실패하고, 배포기는 그 전부터 5.1 에서 돌지 않았다.
+- `bootstrap_profile.ps1` 은 설정 병합에 `ConvertFrom-Json -AsHashtable`(6.0+ 전용)도 쓴다.
 - Windows 기본 `powershell.exe` 는 5.1 이므로 **반드시 `pwsh`** 로 실행한다.
 
 ### 1.4 대상 AI CLI — 최소 1개
@@ -347,6 +349,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-11-23** — 필수 패키지 표의 PowerShell 행과 [install §1.3]<!--r255062187652--> 을 «PowerShell 7 이상 · 5.1 은 지원하지 않음» 으로 고쳤다 — 실행 스크립트 첫 줄이 `#requires -Version 7.0` 이 되었다(Claude Opus 5.5 · `Q-523`).
 
 - **2026-11-20 (2차)** — 배포기 · 적용기 옵션 표에 `-Language` 행 · Quick Start 에 한 문장 · `install.sh` 설명을 «영어 진입 몇 줄» 로(Claude Opus 5.5 · `Q-509` 묶음 2-2).
 

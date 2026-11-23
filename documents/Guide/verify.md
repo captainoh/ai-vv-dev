@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-19
+updated: 2026-11-23
 status: reviewed
 tag: t285635143294
 source: [install/install.ps1, install/bootstrap_profile.ps1, install/sync_all.ps1, profiles/workspace/CLAUDE.template.md]
@@ -136,9 +136,9 @@ Validation passed.
 **원인**: `/plugin install` 을 먼저 실행했다.
 **조치**: **`marketplace add` → `install`** 순서로 다시 → [install §3](install.md)<!--r927160511843-->
 
-### 4-3. `bootstrap_profile.ps1` 이 버전 오류를 낸다
+### 4-3. 설치 스크립트가 «#requires 7.0» 버전 오류를 낸다
 
-**원인**: `powershell.exe`(5.1)로 실행했다.
+**원인**: `powershell.exe`(5.1)로 실행했다 — `install/` · `adapters/` 의 실행 스크립트는 모두 7.0 이상이 필요하다.
 **조치**: **`pwsh`** 로 실행 → [install §1.3](install.md)<!--r255062187652-->
 
 ### 4-4. `powershell-yaml 모듈 필요` 오류
@@ -201,6 +201,8 @@ Install-Module powershell-yaml -Scope CurrentUser
 ---
 
 ## 변경이력
+
+- **2026-11-23** — 4-3 을 `bootstrap_profile.ps1` 하나에서 «설치 스크립트 전부» 로 넓혔다 — 실행 스크립트 첫 줄이 `#requires -Version 7.0` 이 되었다(Claude Opus 5.5 · `Q-523`).
 
 - **2026-11-20** — 영어 «Quick Start (English)» 절을 앞에 더했다 — 확인 셋을 짧게 · 단계는 번호 절로 링크한다(Claude Opus 5.5 · `Q-509` 묶음 1 · [묶음 계획서](../Works/multilingual_pre_public/work_plan.md)<!--r348510132018-->).
 

@@ -188,8 +188,8 @@ cp949 는 두 바이트 글자라, UTF-8 한글의 **마지막 바이트**(0x81~
 
 | 자리 | 무엇을 고치나 | 번호 |
 |---|---|---|
-| `deploy/asset_sync` | `install.ps1` · `sync_all.ps1` · `deploy_obsidian_plugin.ps1` · `enable_repo_plugin.ps1` · `prepare_spec_worktree.ps1` 첫 줄 · 안내서 · 시험 | Phase 하나(장부) |
-| `deploy/adapters` | 변환 어댑터 셋의 첫 줄 | Phase 하나(장부) |
+| `deploy/asset_sync` | `install.ps1` · `sync_all.ps1` · `deploy_obsidian_plugin.ps1` · `enable_repo_plugin.ps1` · `prepare_spec_worktree.ps1` 첫 줄 · 안내서 · 시험 | [Phase 14](../../Implementation/deploy/asset_sync/feature_task/phase_14.md)<!--r232019503661-->(장부 `Phase-deploy.asset_sync-14`) |
+| `deploy/adapters` | 변환 어댑터 셋의 첫 줄 | [Phase 03](../../Implementation/deploy/adapters/feature_task/phase_03.md)<!--r345444154460-->(장부 `Phase-deploy.adapters-3`) |
 
 - `deploy_obsidian_plugin.ps1` 은 `skills/doc_procedure` 가 «대상» 에, `enable_repo_plugin.ps1` 은 `deploy/profile_bootstrap` 이 «대상» 에 적는다 — 첫 줄 하나라 `asset_sync` Phase 하나에 모으고 두 Feature 에는 Phase 를 열지 않는다(물음 3 가)).
 

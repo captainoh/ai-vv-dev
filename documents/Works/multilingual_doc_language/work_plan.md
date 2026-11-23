@@ -15,7 +15,7 @@ status: draft
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md`([SR-146]<!--r117557327120--> 철회 표시 — 지우지 않는다) · `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md`(새 요구 — [SR-141]<!--r707159108785--> ~ [SR-143]<!--r711315136367--> 곁) · `documents/SyRS/CHANGELOG.md`(한 줄) · `documents/SyRS/000_SyRS_ai_agent_skills.md`(`implements` 가 바뀔 때만) · `documents/Traceability.md`(§4.1 «운용 → 요구» 선언 행 — 새 요구가 생길 때) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md`([DD-RM-59]<!--r789832679673--> 개정 · 낱말표 새 항목 · §22.4 의 철회된 [SR-145]<!--r951162587216--> 인용 문장) · `documents/SDD/020_SDD_rule_monitoring/260_display_language.md`(알림 안 구조 낱말 자리 · 다시 찾는 표지 행) · `documents/SDD/020_SDD_rule_monitoring/040_relation.md`(변경 계약 공통 규칙의 문장 · 낱말) · `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md`(표면 검토 기록 행의 값) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/980_glossary.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring.md`(진입 지도 — 새 절 파일이 생길 때만) |
-| **변경 대상** | `documents/SDD/040_SDD_documentation_system/031_seed.md`([DD-DS-30]<!--r821061272031--> — seed · 검사기가 `doc_language` 를 읽는다) · `documents/SDD/040_SDD_documentation_system/CHANGELOG.md` |
+| **변경 대상** | `documents/SDD/040_SDD_documentation_system/031_seed.md`([DD-DS-30]<!--r821061272031--> — seed · 검사기가 `doc_language` 를 읽는다) · `documents/SDD/040_SDD_documentation_system/CHANGELOG.md` · `documents/SDD/040_SDD_documentation_system.md`(`implements` 에 새 요구 한 값 — 걸음 3 에서 더함) |
 | **변경 대상** | `documents/Decisions/0046_document_language_structural_words.md`(새 ADR — 번호는 들일 때 기준 가지의 다음 번호로 다시 본다) · `documents/Integration_Test/Integration_Test.md`(새 시험 항목) |
 | **변경 대상** | `documents/Works/multilingual_doc_language/work_plan.md` · `documents/Works/multilingual_doc_language/work_task.md` · `documents/Works/multilingual_doc_language/walkthrough.md` |
 | **고칠 안만** | 구현 묶음 3-1 ~ 3-3 의 파일(6 절 표) — 각 묶음이 자기 계획 단계에서 «변경 대상» 으로 확정한다 · 설계 파일은 사슬 층 걸음 3 에서 확정한다 — 위 후보 밖이 되면 멈추고 알린다 |
@@ -104,9 +104,9 @@ status: draft
 
 | 묶음 | 무엇 | 자리(Phase) |
 |---|---|---|
-| 3-1 | 낱말표 바탕 — 중립 이름 · 언어별 낱말표(ko · en) · `struct_words.py` 가 `doc_language` 로 표를 골라 받는 꼴을 넓힌다 · `check_docs.py` 와 생성기의 자리 · 관문 시험을 en 낱말로 넓힘 · 규격 [체계 §5.1]<!--r682374265893--> 문장 · 낱말표 대조 시험 | `rule_monitoring/doc_checker` · `documentation_system/doc_rules` |
+| 3-1 | 낱말표 바탕 — 중립 이름 · 언어별 낱말표(ko · en) · `struct_words.py` 가 `doc_language` 로 표를 골라 받는 꼴을 넓힌다 · `check_docs.py` 와 생성기의 자리 · 관문 시험을 en 낱말로 넓힘 · 규격 [체계 §5.1]<!--r682374265893--> 문장 · 낱말표 대조 시험 · 정할 «미정»: 영어 문서의 지칭어 표지 낱말(감시 설계 `DD-RM-60`) | `rule_monitoring/doc_checker` · `documentation_system/doc_rules` |
 | 3-2 | seed 와 skill — `seed_docs.py` 가 문서 언어 낱말로 심는다 · `doc-language` · `doc-adopt` · `doc-work` 골격 문단의 «구조 낱말은 그대로» 문장 | `documentation_system/seed_tool` · `skills/doc_procedure` |
-| 3-3 | 알림과 기록 — en 사전 81 이름의 구조 낱말을 자리표시로(그 project 의 문서 언어 낱말을 끼운다) · 변경 계약 공통 규칙(문장은 알림 사전 이름 · 맞춤 낱말은 낱말표) · 표면 검토 기록의 까닭 이름 · 다시 찾는 표지 | `rule_monitoring/display_language` · `rule_monitoring/relation_checkers` · `rule_monitoring/surface_checker` |
+| 3-3 | 알림과 기록 — en 사전 81 이름의 구조 낱말을 자리표시로(그 project 의 문서 언어 낱말을 끼운다) · 변경 계약 공통 규칙(문장은 알림 사전 이름 · 맞춤 낱말은 낱말표) · 표면 검토 기록의 까닭 이름 · 다시 찾는 표지 · 정할 «미정»: 변경 계약 공통 규칙의 본문 구절 맞춤(감시 설계의 변경 계약 절 «공통 규칙의 언어») | `rule_monitoring/display_language` · `rule_monitoring/relation_checkers` · `rule_monitoring/surface_checker` |
 
 - **차례**: 사슬 층 → 3-1 → 3-2 · 3-3. 근거: 3-2 · 3-3 이 모두 3-1 의 낱말표를 쓴다.
 - **3-2 와 3-3 은 겹치는 파일이 없다(추정)** — 함께 열 수 있다. 다만 둘 다 `scripts/messages/*.json` 을 건드릴 수 있어 3-2 계획 단계에서 다시 본다.
@@ -190,7 +190,8 @@ status: draft
 | 2026-11-23 | 조정자 AI 세션 «물음 1 ~ 6 · 8 은 모두 «가)» 로 승인합니다(위임). 물음 7(Q-519)은 사람의 답을 기다립니다.» — 결정 표 · 조정 기록에 적되 커밋하지 않는다 · 물음 7 의 답과 «작업 단계 시작» 때 커밋 | 결정 표에 한 행 · 진척 «최종 평가 목록» 에 한 행 · 커밋하지 않음 · 물음 7 대기 |
 | 2026-11-23 | 사람 «Q-519 따로 둔다»(조정자 AI 세션이 전함) · 조정자 «작업 단계 시작» — 장부 병렬 가지 `aas-worker-20261123` 물결 1 · 이번 걸음은 «Q-509 묶음 3 OCD 층» 멈춤까지 · «판 올림 예측» 첫 마디를 «안 올림» 으로 · 계획서 커밋(push 없음) | 물음 7 을 적고 «판 올림 예측» 첫 마디를 고쳐 계획서 셋을 커밋(`5415e715`) · 사슬 층 걸음 1 — `OC-0038` 고침 · 표면 물음 5 · 지적 0 · 멈춤 «Q-509 묶음 3 OCD 층» 보고 |
 | 2026-11-23 | 조정자 «Q-509 묶음 3 OCD 층 — 아래 한 줄을 고치는 조건으로 승인합니다(위임).» — 전제의 «문서 본문 언어와 따로 정하고» → «문서 언어와 따로 정하고» · 계획서에 3-1 · 3-2 후보 자리를 더한다 · 번호 `SR-227` · `SR-228` · `SR-229` · 이번 걸음은 «Q-509 묶음 3 SyRS 층 — SR-146 철회 승인» 까지 | 한 줄 고침 · 후보 자리를 «고칠 안만» 두 행으로 · OCD 층 커밋(`af116f71`) · 사슬 층 걸음 2 — `SR-146` 철회 · `SR-227` ~ `SR-229` 신설 · `SR-142` 한 절 걷음 · 멈춤 «Q-509 묶음 3 SyRS 층 — SR-146 철회 승인» 보고 |
-| 2026-11-23 | 조정자 «아래 한 문단을 더하는 조건으로 승인합니다(위임).» — `SR-229` 에 «규격 문서의 문장은 이 요구 밖이다» 문단 · 번호 `DD-RM-91` ~ `DD-RM-93` · 이번 걸음은 «Q-509 묶음 3 SDD 층» 까지 | 문단을 더하고 SyRS 층 커밋 · 사슬 층 걸음 3 으로 |
+| 2026-11-23 | 조정자 «아래 한 문단을 더하는 조건으로 승인합니다(위임).» — `SR-229` 에 «규격 문서의 문장은 이 요구 밖이다» 문단 · 번호 `DD-RM-91` ~ `DD-RM-93` · 이번 걸음은 «Q-509 묶음 3 SDD 층» 까지 | 문단을 더하고 SyRS 층 커밋(`f5108495`) · 사슬 층 걸음 3 — `DD-RM-91` ~ `DD-RM-93` 신설 · `DD-RM-59` · `DD-RM-60` · `DD-DS-30` 개정 · 새 ADR-0046 · 멈춤 «Q-509 묶음 3 SDD 층» 보고 |
+| 2026-11-23 | 조정자 «아래 표기 셋을 고치는 조건으로 승인합니다(위임).» — 물음 4 · 6 · 8 의 «사람 결정» → «조정자 위임 결정» · 미정 둘은 3-1 · 3-3 계획 단계 · 시험 계획 층은 새 IT 둘 + `IT-47` 개정(위임) · 번호 `IT-49` · `IT-50` · 이번 걸음은 «Q-509 묶음 3 시험 계획 층» 까지 | 표기 셋 고침 · 3-1 · 3-3 행에 «미정» 한 줄씩 · SDD 층 커밋 · 사슬 층 걸음 4 로 |
 
 ## 결정
 

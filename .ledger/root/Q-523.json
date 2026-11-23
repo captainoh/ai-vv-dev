@@ -1,0 +1,9 @@
+{
+  "alias": "Q-523",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261123-2",
+  "issued_at": "2026-11-23T16:01:53",
+  "by": "local_2b9c9ef3-4bdf-49ea-ba64-01550748aeac",
+  "purpose": "Windows PowerShell 5.1 이 BOM 없는 스크립트의 한국어를 cp949 로 읽어 install.ps1 등 구문 분해 실패"
+}

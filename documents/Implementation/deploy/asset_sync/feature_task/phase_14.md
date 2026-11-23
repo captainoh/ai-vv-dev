@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t232019503661
 ---
 
@@ -14,7 +14,7 @@ tag: t232019503661
 | **대기열** | `Q-523 의 일부` |
 | **이행** | 요구 [SR-12]<!--r581489737230-->(검증 «필요 런타임 버전을 `#requires` 로 밝힌다») — 설계는 고치지 않는다(계획 물음 2 가) |
 | **변경 대상** | `install/install.ps1` · `install/sync_all.ps1` · `install/deploy_obsidian_plugin.ps1` · `install/enable_repo_plugin.ps1` · `install/prepare_spec_worktree.ps1`(첫 줄) · `tests/test_powershell_help.py` · `documents/Guide/install.md` · `documents/Guide/support_and_limits.md` · `documents/Guide/verify.md` |
-| **상태** | 작업 단계 — 들이기 전 |
+| **상태** | 닫았다(2026-11-23) — 완료 809차 · 판 그대로(`v8.324`) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123-3` |
 
 ### 조정 기록
@@ -30,8 +30,13 @@ tag: t232019503661
 
 ### 2. 결과
 
-(작업 멈춤 보고 뒤 채운다)
+- 설치 스크립트 다섯의 첫 줄이 `#requires -Version 7.0` 이다 — 5.1 로 부르면 모두 `ScriptRequiresUnmatchedPSVersion` 으로 실행 전에 거절한다(2026-11-23 실측) · pwsh 7 구문 분해 오류 0.
+- 안내서 셋(`install.md` · `support_and_limits` · `verify.md`)이 «PowerShell 7 이상 · 5.1 은 지원하지 않음» 으로 같은 말을 한다 — 루트 `README.md` 는 이미 `pwsh` 였다.
+- 시험 `test_powershell_help` 가 첫 줄 판 선언과 5.1 의 거절을 본다 — 건너뜀 셋이 사라졌다.
+- 들이기 전에 `install.ps1` 68 행 주석(«5.1 에서는 `$null`»)을 그 줄이 하는 일만 적게 고쳤다(조정자 위임 결정 · 동작 무관).
 
 ### 변경이력
+
+- **2026-11-23 (2차)** — 결과를 채우고 닫았다 · 완료 809차(Claude Opus 5.5).
 
 - **2026-11-23** — 열었다(Claude Opus 5.5).

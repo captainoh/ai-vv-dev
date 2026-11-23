@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-20
+updated: 2026-11-23
 status: draft
 entrypoint: directory
 tag: t825890082287
@@ -19,6 +19,7 @@ tag: t825890082287
 |--:|---|:--:|
 | 1 | [자리를 열고 흩어진 이력을 모았다 🟢 (2026-09-12)](feature_task/phase_01.md)<!--r635848204116--> | 🟢 |
 | 2 | [변환 어댑터의 안내를 설치 때 고른 언어로 `Q-509` 구현 묶음 2-2 (2026-11-20)](feature_task/phase_02.md)<!--r986129979563--> | 🟢 |
+| 3 | [변환 어댑터는 PowerShell 7 이상: 첫 줄 `#requires -Version 7.0` `Q-523` (2026-11-23)](feature_task/phase_03.md)<!--r345444154460--> | 🟢 |
 
 ## 변경이력
 

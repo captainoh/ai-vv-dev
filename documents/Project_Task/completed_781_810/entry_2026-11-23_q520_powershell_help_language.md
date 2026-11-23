@@ -11,7 +11,7 @@ tag: t719904716000
 | 항목 | 내용 |
 |------|------|
 | **구간** | [781~810차](../completed_781_810.md)<!--r835097036277--> — 색인은 그 문서가 갖는다 |
-| **닫은 칸** | `Q-520` — 이 파일이 그 닻을 이었다 · 찾은 결함은 [Q-523]<!--r856549192986-->(Windows PowerShell 5.1 의 구문 분해 실패)이 받는다 |
+| **닫은 칸** | `Q-520` — 이 파일이 그 닻을 이었다 · 찾은 결함은 [Q-523](entry_2026-11-23_q523_powershell7_only.md)<!--r856549192986-->(Windows PowerShell 5.1 의 구문 분해 실패)이 받는다 |
 | **경위** | [계획서](../../Works/powershell_help_language/work_plan.md)<!--r811808145454-->(결정 표) · [진척](../../Works/powershell_help_language/work_task.md)<!--r634561295101-->(조정 기록 · 최종 평가 목록) · [결과 보고](../../Works/powershell_help_language/walkthrough.md)<!--r897140872828--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
@@ -29,7 +29,7 @@ tag: t719904716000
 | 결정 | 조정자 위임 결정(사람 «위임(사슬 승인 포함)») — 계획 물음 1 ~ 5 가) · 작업 멈춤 승인 · 새 결함은 대기열 `Q-523` |
 | Phase | [display_language Phase 8](../../Implementation/rule_monitoring/display_language/feature_task/phase_08.md)<!--r977347636274--> |
 | 판 | 그대로(`v8.323`) — 규격 저장소 자신의 설치 · 어댑터 스크립트 도움말만 바뀌어 따르는 저장소의 검사 · 도구 결과가 달라지지 않는다 |
-| 남은 것 | Windows PowerShell 5.1 이 BOM 없는 파일의 한국어를 ANSI 로 읽어 `install.ps1` · Antigravity hook 어댑터가 구문 분해부터 실패한다 — 고치기 전부터다 · [Q-523]<!--r856549192986--> |
+| 남은 것 | Windows PowerShell 5.1 이 BOM 없는 파일의 한국어를 ANSI 로 읽어 `install.ps1` · Antigravity hook 어댑터가 구문 분해부터 실패한다 — 고치기 전부터다 · [Q-523](entry_2026-11-23_q523_powershell7_only.md)<!--r856549192986--> |
 | 남은 검사 | `W5` +1 · `W6` +2 — 전부터 있던 것 |
 | 사람의 최종 평가 | 최종 평가 목록은 [진척](../../Works/powershell_help_language/work_task.md)<!--r634561295101--> 에 있다 — 조정자가 «최종 평가 — Q-520» 로 사람에게 올린다 |
 

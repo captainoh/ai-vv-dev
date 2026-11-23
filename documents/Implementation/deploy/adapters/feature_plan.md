@@ -55,7 +55,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-23 (Q-523)** — [Phase 03](feature_task/phase_03.md)<!--r345444154460--> 을 열었다 — 어댑터 셋의 첫 줄 `#requires -Version 7.0`(요구 SR-12) · 계획은 [Q-523 계획서](../../../Works/powershell51_parse_failure/work_plan.md)<!--r677443126089-->.
+- **2026-11-23 (Q-523)** — [Phase 03](feature_task/phase_03.md)<!--r345444154460--> 을 열고 닫았다(완료 809차) — 어댑터 셋의 첫 줄 `#requires -Version 7.0`(요구 SR-12) · 계획은 [Q-523 계획서](../../../Works/powershell51_parse_failure/work_plan.md)<!--r677443126089-->.
 
 - **2026-09-12** — [Phase 01](feature_task/phase_01.md)<!--r635848204116--> — 자리를 열고 지난 이력을 모았다(`Q-32`).
 

@@ -2,7 +2,7 @@
   "documents/Guide/adopt_in_new_workspace.md": {
     "scripts/seed_docs.py": "f193c74b425c711c6b3e695368ea55fdb881a8f685a0fd994251454394a2822e",
     "scripts/check_all.py": "91f90a8c8f1a530ed460788d5aec3087c25d93ff3eb3caed227fa07bdd11327b",
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "scripts/check_docs.py": "8d8f15270e9e2073d36291f031c175cb0512b3f48d5ec8eed6b60477219b6a8b",
     "scripts/check_doc_staleness.py": "5f00de03ba7c77609f2d096cdea6fc7f78c4e52f621a67d17c1f9a9a63c4ed66",
     "skills/change-contract/templates/change_contract.yaml": "cf4905aeabd612470f29a7fe8fe17059da04606b66075267a68969ab14515fed"
@@ -21,14 +21,14 @@
   },
   "documents/Guide/environment_portability.md": {
     "install/bootstrap_profile.ps1": "bb33e6dd575f267e8cc08df592f47d41c3c2cb628b36df18c558b706a840e1bf",
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "profiles/mcp/servers.yaml": "0fee1fb9ef41a9bc3eae0fb6453d93ba3f93c3bd7fa957e1cb186385e033755c",
     "profiles/workspace/CLAUDE.template.md": "30c9479a739fe0bbf195c6dac32fbc69ae06bb44fe64968ff5c161cb21e94bad",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     ".gitignore": "5f7424fa0e9fe3d55c773072fbd767d8100602fb35e824345e1ada1c607f1a9d"
   },
   "documents/Guide/install.md": {
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "install/bootstrap_profile.ps1": "bb33e6dd575f267e8cc08df592f47d41c3c2cb628b36df18c558b706a840e1bf",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "local.config.example.yaml": "04355f3cb48609afb9fcd9e5ac6c5dda0661cbf813c7950a6904406fe533a962"
@@ -99,14 +99,14 @@
     "scripts/gen_works_index.py": "d7958e75c5e4143173efad75006a955a9a2ea89446c8e4b819b2a43f96e55059"
   },
   "documents/Guide/verify.md": {
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "install/bootstrap_profile.ps1": "bb33e6dd575f267e8cc08df592f47d41c3c2cb628b36df18c558b706a840e1bf",
     "install/sync_all.ps1": "7efbac2b86a9c4a2b20eba404c5051da50c5b42965bc2b7f137bcc0e180f1d6e",
     "profiles/workspace/CLAUDE.template.md": "30c9479a739fe0bbf195c6dac32fbc69ae06bb44fe64968ff5c161cb21e94bad"
   },
   "documents/Guide/workflow.md": {
     "install/sync_all.ps1": "7efbac2b86a9c4a2b20eba404c5051da50c5b42965bc2b7f137bcc0e180f1d6e",
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3"
   },
   "documents/Implementation/deploy/adapters/feature_plan.md": {
@@ -117,7 +117,7 @@
   },
   "documents/Implementation/deploy/asset_sync/feature_plan.md": {
     "documents/SDD/010_SDD_deploy.md": "0d0252015b2a12b6b2fd418b95100f58859fc4f0bfa3876d0602ee5cbe5c391e",
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "install/sync_all.ps1": "7efbac2b86a9c4a2b20eba404c5051da50c5b42965bc2b7f137bcc0e180f1d6e",
     "install/lib/": "5357af14121fe2022d169e1535e653e4380e4f3ee6fec75c0892d721a75d5fea",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
@@ -269,13 +269,13 @@
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3"
   },
   "documents/SDD/010_SDD_deploy.md": {
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "install/bootstrap_profile.ps1": "bb33e6dd575f267e8cc08df592f47d41c3c2cb628b36df18c558b706a840e1bf",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "adapters/": "baeb0b33db471d783ac020875d50e1f663b2b184d2ff080cda8a9d558edd1e97"
   },
   "documents/SDD/010_SDD_deploy/030_deployer.md": {
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "install/sync_all.ps1": "7efbac2b86a9c4a2b20eba404c5051da50c5b42965bc2b7f137bcc0e180f1d6e",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "adapters/": "baeb0b33db471d783ac020875d50e1f663b2b184d2ff080cda8a9d558edd1e97",
@@ -388,7 +388,7 @@
   },
   "documents/SDD/020_SDD_rule_monitoring/110_eol.md": {
     "tests/test_eol_write.py": "ccce77394ceaa37ee810d856faad47391930d471c50fb40558327b863ae68f28",
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "install/bootstrap_profile.ps1": "bb33e6dd575f267e8cc08df592f47d41c3c2cb628b36df18c558b706a840e1bf",
     "adapters/agent_md_to_codex_toml/handler.ps1": "93cec56e5d66544d127fbb9d87f97c7b2756f0bf289a85d9e2aae9d478770ee8",
     "adapters/claude_hooks_to_antigravity/handler.ps1": "b78b374f4e5e53a770ce7b498b36c680758a1d6bd49c3f22e33e2871ad027057",
@@ -409,12 +409,12 @@
   "documents/SDD/020_SDD_rule_monitoring/150_spec_repo_link.md": {
     "hooks/hooks.json": "656e1ee1dfe625dbfc1fc5e19164bd9bdeedfdca354a3ea959187a243df7bbab",
     "hooks/session_handoff_notice.py": "dd3fe752ad0102050712c953276f0c4bad6ec58325f903775f72b3a4de7481ca",
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3"
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe"
   },
   "documents/SDD/020_SDD_rule_monitoring/160_skill_tag_layer.md": {
     "scripts/check_docs.py": "8d8f15270e9e2073d36291f031c175cb0512b3f48d5ec8eed6b60477219b6a8b",
     "scripts/gen_tags.py": "457867be8c99dd793aa29aa38e713fb65bad2721ddefbd0b2280c242edee1347",
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     ".doccheck.json": "52fdadd195a05b5f122ac32fd87d3c73f9525a3207ba723cfe0ca1f7d50c977d"
   },
   "documents/SDD/020_SDD_rule_monitoring/170_spec_example.md": {
@@ -561,7 +561,7 @@
   },
   "documents/SyRS/000_SyRS_ai_agent_skills.md": {
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
-    "install/install.ps1": "9b352d6d86b81fb665867697619a7a48ad20e1ebb95deafd0454c086a847aac3",
+    "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "install/bootstrap_profile.ps1": "bb33e6dd575f267e8cc08df592f47d41c3c2cb628b36df18c558b706a840e1bf"
   },
   "documents/documentation_system/templates.md": {

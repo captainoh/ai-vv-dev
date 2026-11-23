@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t677443126089
 ---
 
@@ -11,7 +11,7 @@ tag: t677443126089
 | 항목 | 내용 |
 |------|------|
 | **승인** | 사람 «Q-523 를 새로운 작업자에서 실행하는 것이 적절한지 분석하고, 적절하면 실행해줘.»(2026-11-23 · 조정자 AI 세션이 전함) · «위임(사슬 승인 포함)»(2026-11-23 · 조정자 물음 «Q-523 에 위임을 줄까요?» 의 답) — 계획 물음과 사슬 층 승인은 조정자 AI 세션 · 최종 평가 목록 · 끝에 «최종 평가 — Q-523» 로 사람에게 |
-| **대기열** | [Q-523]<!--r856549192986--> 전체 |
+| **대기열** | [Q-523](../../Project_Task/completed_781_810/entry_2026-11-23_q523_powershell7_only.md)<!--r856549192986--> 전체 |
 | **변경 대상** | (물음 1 다)) `install/install.ps1` · `install/sync_all.ps1` · `install/deploy_obsidian_plugin.ps1` · `adapters/agent_md_to_codex_toml/handler.ps1` · `adapters/claude_hooks_to_antigravity/handler.ps1` · `adapters/claude_hooks_to_codex/handler.ps1`(첫 줄 `#requires -Version 5.1` → `#requires -Version 7.0`) · `install/enable_repo_plugin.ps1` · `install/prepare_spec_worktree.ps1`(첫 줄에 `#requires -Version 7.0` 과 빈 줄 하나 — 지금 `#requires` 가 없다) |
 | **변경 대상** | (물음 4 가)) `tests/test_powershell_help.py`(5.1 몫을 «5.1 이 `#requires` 로 먼저 거절한다» 로 바꾼다 · 실행 스크립트마다 `#requires -Version 7` 이 있다는 PowerShell 없는 확인) |
 | **변경 대상** | `documents/Guide/install.md`(«필수 패키지» 표의 «PowerShell» 행 · [install §1.3]<!--r255062187652--> «PowerShell 버전 주의») · `documents/Guide/support_and_limits.md`(«Windows PowerShell 5.1 의 한국어» 행) · `documents/Guide/verify.md`(«`bootstrap_profile.ps1` 이 버전 오류를 낸다» — 모든 실행 스크립트로 · 조정자 조건의 `grep`) · `documents/Implementation/deploy/asset_sync/feature_plan.md`(변경이력) · `documents/Implementation/deploy/asset_sync/feature_task/`(새 Phase — 번호는 장부) · `documents/Implementation/deploy/adapters/feature_plan.md`(변경이력) · `documents/Implementation/deploy/adapters/feature_task/`(새 Phase — 번호는 장부) |
@@ -26,7 +26,7 @@ tag: t677443126089
 | **판 올림 예측** | 안 올림(추정) — 고치는 것은 규격 저장소 자신의 설치 · 어댑터 스크립트 첫 줄과 안내서라 따르는 저장소의 검사 · 도구 결과가 달라지지 않는다 · 물음 1 이 나) 거나 물음 2 가 나) 여도 같다(추정) |
 | **검사 무게** | 보통 — 회귀 전체(시험을 고치고 배포되는 `adapters/` 를 고친다) · `check_all` · `sync_all`(들이기 단계) · PowerShell 구문 검사(`[Parser]::ParseFile()` — pwsh 7 · 5.1) |
 | **조율** | 자리가 둘이다 — `deploy/asset_sync`(배포기 · 동기화) · `deploy/adapters`(변환 어댑터) — 이 계획서가 조율표(7 절)를 갖고 두 Phase 가 이 계획서를 가리킨다 |
-| **재료** | [Q-523]<!--r856549192986--> 칸 · [완료 807차](../../Project_Task/completed_781_810/entry_2026-11-23_q520_powershell_help_language.md)<!--r719904716000--> «남은 것» · [Q-520 결과 보고](../powershell_help_language/walkthrough.md)<!--r897140872828--> 행 2 · [Q-520 계획서](../powershell_help_language/work_plan.md)<!--r811808145454--> 3 절 실험 · [Guide «Windows PowerShell 5.1 의 한국어» 행](../../Guide/support_and_limits.md)<!--r925536952542--> · [설치 안내](../../Guide/install.md)<!--r701349874799--> «필수 패키지» 표 · [install §1.3]<!--r255062187652--> |
+| **재료** | [Q-523](../../Project_Task/completed_781_810/entry_2026-11-23_q523_powershell7_only.md)<!--r856549192986--> 칸 · [완료 807차](../../Project_Task/completed_781_810/entry_2026-11-23_q520_powershell_help_language.md)<!--r719904716000--> «남은 것» · [Q-520 결과 보고](../powershell_help_language/walkthrough.md)<!--r897140872828--> 행 2 · [Q-520 계획서](../powershell_help_language/work_plan.md)<!--r811808145454--> 3 절 실험 · [Guide «Windows PowerShell 5.1 의 한국어» 행](../../Guide/support_and_limits.md)<!--r925536952542--> · [설치 안내](../../Guide/install.md)<!--r701349874799--> «필수 패키지» 표 · [install §1.3]<!--r255062187652--> |
 | **진척** | [work_task.md](work_task.md)<!--r910037926962--> · 결과는 [walkthrough](walkthrough.md)<!--r180594896487--> |
 
 **최종 업데이트:** 2026-11-23 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123-3`
@@ -252,7 +252,15 @@ cp949 는 두 바이트 글자라, UTF-8 한글의 **마지막 바이트**(0x81~
 | 2026-11-23 | 작업 멈춤 승인 · 들이기 — 판 안 올림 · `install/install.ps1` 68 행 주석(«5.1 에서는 `$null`»)을 들이기 전에 고침(5.1 이야기를 빼고 그 줄이 지금 하는 일만) · `deploy_obsidian_plugin` 의 한국어 안내는 «남은 몫» 그대로 | 조정자 ««Q-523 작업 멈춤» 승인(위임) — 이어서 «들이기 단계 시작»» · 위임 결정 «68 행 주석 … 들이기 전에 고칩니다» |
 | 2026-11-23 | 장부 — 가지를 이 계획서로 엶(물결 1 · 들이기 차례는 `Q-521` 다음) · 번호 `Phase-deploy.asset_sync-14` · `Phase-deploy.adapters-3` | 조정자 |
 
+## 결과
+
+**2026-11-23 닫았다** — 실행 스크립트 여덟의 첫 줄 `#requires -Version 7.0` · 안내서 셋 «PowerShell 7 이상 · 5.1 은 지원하지 않음» · 시험 `test_powershell_help`(첫 줄 판 선언 · 5.1 의 거절) · `install.ps1` 68 행 주석 · Phase 둘 · 완료 809차.
+**판을 올리지 않는다**(`v8.324` 그대로) — 규격 저장소 자신의 설치 · 어댑터 스크립트 첫 줄과 안내서만 바뀌어 따르는 저장소의 검사 · 도구 결과가 달라지지 않는다(사슬 · 규격 조각 · 검사기 그대로).
+계획과 달라진 것은 [결과 보고](walkthrough.md)<!--r180594896487--> 가 갖는다.
+
 ## 변경이력
+
+- **2026-11-23 (4차)** — 들이기로 닫았다 — «결과» 절(판 안 올림) · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-23 (3차)** — 물음 1 ~ 5 «가)» · 조건 · 장부 번호를 «결정» 절에 · «변경 대상» 에 `Guide/verify.md` 를 더함(Claude Opus 5.5).
 

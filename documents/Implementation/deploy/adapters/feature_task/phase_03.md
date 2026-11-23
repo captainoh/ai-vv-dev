@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t345444154460
 ---
 
@@ -14,7 +14,7 @@ tag: t345444154460
 | **대기열** | `Q-523 의 일부` |
 | **이행** | 요구 [SR-12]<!--r581489737230-->(검증 «필요 런타임 버전을 `#requires` 로 밝힌다») — 설계는 고치지 않는다(계획 물음 2 가) |
 | **변경 대상** | `adapters/agent_md_to_codex_toml/handler.ps1` · `adapters/claude_hooks_to_antigravity/handler.ps1` · `adapters/claude_hooks_to_codex/handler.ps1`(첫 줄) |
-| **상태** | 작업 단계 — 들이기 전 |
+| **상태** | 닫았다(2026-11-23) — 완료 809차 · 판 그대로(`v8.324`) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123-3` |
 
 ### 조정 기록
@@ -29,8 +29,10 @@ tag: t345444154460
 
 ### 2. 결과
 
-(작업 멈춤 보고 뒤 채운다)
+- 어댑터 셋의 첫 줄이 `#requires -Version 7.0` 이다 — 5.1 로 부르면 모두 실행 전에 거절한다(2026-11-23 실측) · 생성물의 내용과 변환 시험은 그대로 통과한다.
 
 ### 변경이력
+
+- **2026-11-23 (2차)** — 결과를 채우고 닫았다 · 완료 809차(Claude Opus 5.5).
 
 - **2026-11-23** — 열었다(Claude Opus 5.5).

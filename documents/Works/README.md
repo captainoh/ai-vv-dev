@@ -495,6 +495,7 @@ tag: t489237488650
 | `placement_judgment_gaps` | [「자리 판정」 규칙이 신규 기능을 다루게 한다](placement_judgment_gaps/walkthrough.md)<!--r917113965683--> | 2026-09-22 |
 | `plain_ref_check` | [밖 참조의 «평문형» 을 기계가 짚게 한다 — 결과](plain_ref_check/walkthrough.md)<!--r865220421415--> | 2026-09-12 |
 | `plain_section_key_widening` | [평문 절 참조를 갱신형 본문까지 쟀다](plain_section_key_widening/walkthrough.md)<!--r576540220932--> | 2026-08-25 |
+| `powershell51_parse_failure` | [Q-523 Windows PowerShell 5.1 에서 설치 스크립트 구문 분해 실패](powershell51_parse_failure/walkthrough.md)<!--r180594896487--> | 2026-11-23 |
 | `powershell_help_language` | [Q-520 PowerShell 주석 도움말을 표시 언어로](powershell_help_language/walkthrough.md)<!--r897140872828--> | 2026-11-23 |
 | `prefix_ref_retirement` | [접두형 은퇴](prefix_ref_retirement/walkthrough.md)<!--r882629775530--> | 2026-08-22 |
 | `principles_template_compression` | [작업 원칙 템플릿 압축](principles_template_compression/walkthrough.md)<!--r970511110931--> | 2026-09-16 |

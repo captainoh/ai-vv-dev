@@ -143,11 +143,20 @@ def inherited_frontmatter(path: Path,
 #   🔴 «문서 루트마다 제 목록» 이다(2026-11-04 사람이 정함) — `<루트>/documents/` 안만 본다.
 #      흡수한 module 루트(`<루트>/backend/documents/`)는 그 밖이라 저절로 빠진다 — 두 번 세지 않는다.
 
-UNDECIDED_MARK = re.compile(r"\*\*미정\*\*\((\d{4}-\d{2}-\d{2})\)")
+UNDECIDED_NAME = "marker.undecided"   # 낱말표 이름(DD-RM-91 · SR-231) — 문서 언어 낱말과 한국어 낱말을 다 받는다
+
+
+def undecided_mark(lang: str | None = None) -> "re.Pattern":
+    """«미정» 표지 꼴 `**미정**(날짜)` — 낱말은 표가 고른다."""
+    return re.compile(r"\*\*" + SW.alt(UNDECIDED_NAME, lang=lang) + r"\*\*\((\d{4}-\d{2}-\d{2})\)")
+
+
 _FENCE = re.compile(r"^\s*(```|~~~)")
 _INLINE_CODE = re.compile(r"`[^`\n]*`")
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
+
+UNDECIDED_MARK = undecided_mark("ko")   # 옛 이름 — 한국어 꼴(부르는 쪽이 문서 언어를 모를 때)
 
 
 def _changelog_head() -> "re.Pattern[str]":
@@ -206,6 +215,7 @@ def collect_undecided(doc_root: Path) -> list[Undecided]:
     docs = doc_root / "documents"
     if not docs.is_dir():
         return []
+    mark = undecided_mark(SW.doc_language(doc_root))
     found: list[Undecided] = []
     for p in _sdd_docs(docs):
         text = _read_lf(p)
@@ -229,7 +239,7 @@ def collect_undecided(doc_root: Path) -> list[Undecided]:
                 continue
             if in_log:
                 continue
-            for m in UNDECIDED_MARK.finditer(_INLINE_CODE.sub("", line)):
+            for m in mark.finditer(_INLINE_CODE.sub("", line)):
                 found.append(Undecided(rel, heading, m.group(1), key))
     return sorted(found, key=lambda u: (u.date, u.rel, u.where))
 

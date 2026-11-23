@@ -11,7 +11,7 @@ tag: t529163668866
 | 항목 | 내용 |
 |------|------|
 | **구간** | [781~810차](../completed_781_810.md)<!--r835097036277--> — 색인은 그 문서가 갖는다 |
-| **닫은 칸** | 없다 — [Q-509](entry_2026-11-23_q509_notices_records_language.md)<!--r753184697201--> 의 일부(구현 묶음 3-2)만 끝났다 · 칸은 남은 몫(구현 묶음 3-3)으로 갱신했다 · 새 칸 [Q-521]<!--r891109666103--> 을 세웠다 |
+| **닫은 칸** | 없다 — [Q-509](entry_2026-11-23_q509_notices_records_language.md)<!--r753184697201--> 의 일부(구현 묶음 3-2)만 끝났다 · 칸은 남은 몫(구현 묶음 3-3)으로 갱신했다 · 새 칸 [Q-521](entry_2026-11-23_q521_out_of_definition_words.md)<!--r891109666103--> 을 세웠다 |
 | **경위** | [계획서](../../Works/multilingual_seed_language/work_plan.md)<!--r738344412240-->(결정 표 · 조정 기록) · [진척](../../Works/multilingual_seed_language/work_task.md)<!--r888940535202-->(최종 평가 목록) · [결과 보고](../../Works/multilingual_seed_language/walkthrough.md)<!--r257388897872--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
@@ -28,7 +28,7 @@ tag: t529163668866
 | Phase | [seed_tool Phase 15](../../Implementation/documentation_system/seed_tool/feature_task/phase_15.md)<!--r548476110429--> · [doc_procedure Phase 278](../../Implementation/skills/doc_procedure/feature_task/phase_278.md)<!--r843690894960--> · [doc_rules Phase 209](../../Implementation/documentation_system/doc_rules/feature_task/phase_209.md)<!--r288102977509--> |
 | 판 | `v8.321` — 본문 언어 표 · 용어집 문장 · 이행 없음 |
 | 남은 검사 | `검사 D13`(`SR-229`) · `D25`(`DD-RM-92` · `93`) — 받는 구현이 구현 묶음 3-3 이다 · `W5` +1 · `W6` +2 — 3-1 들이기 때부터 있던 것 |
-| 남은 몫 | 정의 밖 낱말(`제외` 칸 값 넷 · 운용 시나리오 줄머리 라벨 다섯) — [Q-521]<!--r891109666103--> · 구현 묶음 3-3 — `Q-509` 칸 |
+| 남은 몫 | 정의 밖 낱말(`제외` 칸 값 넷 · 운용 시나리오 줄머리 라벨 다섯) — [Q-521](entry_2026-11-23_q521_out_of_definition_words.md)<!--r891109666103--> · 구현 묶음 3-3 — `Q-509` 칸 |
 
 ## 용어 요약표
 

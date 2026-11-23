@@ -1756,7 +1756,11 @@ def _stale_while_running(root: Path, docs_dir: Path, rel: str, line_no: int,
 
 # 차단 요소 칸 — «첫머리» 만 재는 값 셋 ([체계 §4.13.1]<!--r498091526149--> · v8.139)
 BLOCK_MARKUP = re.compile(r"<[^>]*>|[*`]")
-BLOCK_VALUE = re.compile(r"(차단 없음|차단:|트리거:)")
+# 🔴 값 셋은 낱말표의 정의 밖 갈래가 갖는다(DD-RM-91 · SR-231) — 문서 언어 낱말과 한국어 낱말을 다 받는다.
+def _block_value() -> "re.Pattern":
+    none = [re.escape(w) for w in SW.words("value.blocker.none")]
+    lead = [re.escape(w) + ":" for n in ("value.blocker.blocked", "value.blocker.trigger") for w in SW.words(n)]
+    return re.compile("(" + "|".join(sorted(none + lead, key=len, reverse=True)) + ")")
 # 🔴 «두 표기» 를 다 받는다 ([체계 §4.13.1]<!--r498091526149--> · v8.141) — 첫 칸이 `[Q-3]<!--t…-->` 로 바뀌었고
 #    박제에는 평문 「예정 3」이 1000건 넘게 남는다. 한쪽만 받으면 그쪽이 통째로 안 보인다.
 #    🔴 `Q-` 에 낱말 경계를 둔다 — 없으면 다른 계열의 «안쪽» 을 함께 문다.
@@ -2182,7 +2186,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
             cells = line.strip().strip("|").split("|")
             if len(cells) > 2:
                 head = BLOCK_MARKUP.sub("", cells[2]).strip()
-                if head and not BLOCK_VALUE.match(head):
+                if head and not _block_value().match(head):
                     out.append(finding("W8.blocker_head_invalid", rel, i, DL.t("W8.blocker_forms"),
                                        v1=head[:20]))
         elif sec == 2 and DATE_ITEM.match(line):
@@ -2259,7 +2263,7 @@ def _completed_archive(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
 
 
 TRACE_ROW = re.compile(r"^\|\s*\**경위\**\s*\|(.*)\|")     # 항목 파일 머리글의 「경위」 행
-NONE_MARK = ("없음", "없다")
+NONE_MARK = "value.completed.none"   # 낱말표 이름(DD-RM-91) — 낱말은 `SW.words` 가 고른다
 
 
 def _entry_files(root: Path, docs_dir: Path) -> list[Finding]:
@@ -2292,7 +2296,7 @@ def _entry_files(root: Path, docs_dir: Path) -> list[Finding]:
                 break
         if row is None:
             out.append(finding("D5.missing_history_row", rel, 1, DL.t("D5.add_history_row")))
-        elif not (_has_trace(row) or any(n in row for n in NONE_MARK)):
+        elif not (_has_trace(row) or any(n in row for n in SW.words(NONE_MARK))):
             out.append(finding("D5.history_row_links_output_only", rel, 1, DL.t("D5.write_none_with_reason")))
     return out
 
@@ -3822,15 +3826,27 @@ def check_dangling(root: Path, docs_dir: Path) -> list[Finding]:
 #      (체계 v8.175). 그래서 여러 줄에 걸친 전제도 하나로 센다.
 # 🔴 «흐름» 도 라벨이다 (2026-09-05 · 체계 `v8.178`) — 종전에는 번호 목록으로만
 #    짐작해, 여섯 중 하나만 «이름이 없는» 항목이었다.
-SCEN_MUST = ("**행위자**", "**Trigger**", "**전제**", "**흐름**", "**어긋날 때**")
+# 🔴 줄머리 낱말은 낱말표의 정의 밖 갈래가 갖는다(DD-RM-91 · SR-231) — 이름만 여기 둔다.
+SCEN_MUST = ("line.scenario.actors", "line.scenario.trigger", "line.scenario.precondition",
+             "line.scenario.flow", "line.scenario.when_off")
 # 🔴 배경만 «꼴» 이 다르다 (v8.190) — 본문이 아니라 «읽기 전에 두는 틀» 이라
 #    인용 블록으로 쓴다. 인용 표시가 없어도 받는다 — 있는데 «꼴» 로 거절하면
 #    빠진 것과 구별이 안 된다. 꼴 판정은 표면 검사 `O1` 의 몫이다.
-SCEN_CTX = re.compile(r"^>?\s*\*\*어떤\s*상황인가")
-SCEN_SKIP = ("**case**", "**예시항목**")
+SCEN_CTX = "line.scenario.context"
+SCEN_SKIP = ("line.scenario.case", "line.scenario.example")
 #   항목이 시작되는 자리 — 위 일곱 라벨과 번호 매긴 흐름
-SCEN_LABEL = re.compile(
-    r"^(?:\*\*(?:행위자|Trigger|전제|흐름|어긋날\s*때|case|예시항목)\*\*|\d+\.\s)")
+def _bold(*names: str) -> tuple[str, ...]:
+    """그 이름들의 받는 낱말을 굵은 줄머리 꼴(`**낱말**`)로."""
+    return tuple(f"**{w}**" for n in names for w in SW.words(n))
+
+
+def _scen_label() -> "re.Pattern":
+    """항목이 시작되는 자리 — 줄머리 일곱과 번호 매긴 흐름(낱말은 표가 고른다)."""
+    return re.compile(r"^(?:\*\*" + SW.alt(*SCEN_MUST, *SCEN_SKIP) + r"\*\*|\d+\.\s)")
+
+
+def _scen_ctx() -> "re.Pattern":
+    return re.compile(r"^>?\s*\*\*" + SW.alt(SCEN_CTX))
 
 
 def _scen_skip_mask(body: list[str]) -> list[bool]:
@@ -3840,9 +3856,10 @@ def _scen_skip_mask(body: list[str]) -> list[bool]:
        그 구간의 표·펜스는 규격이 허용한 것이라 검사에서 뺀다.
     """
     mask, cur = [], False
+    label, skip = _scen_label(), _bold(*SCEN_SKIP)
     for line in body:
-        if SCEN_LABEL.match(line):
-            cur = line.startswith(SCEN_SKIP)
+        if label.match(line):
+            cur = line.startswith(skip)
         mask.append(cur)
     return mask
 
@@ -3877,9 +3894,10 @@ def check_scenario_form(doc: Doc) -> list[Finding]:
                                name=name,
                                rows=rows,
                                fences=fences))
-        miss = [k for k in SCEN_MUST if not any(l.startswith(k) for l in body)]
-        if not any(SCEN_CTX.match(l) for l in body):
-            miss.insert(0, "**어떤 상황인가**")   # 차례대로 — 배경이 맨 앞이다
+        miss = [f"**{SW.written(n)}**" for n in SCEN_MUST
+                if not any(l.startswith(_bold(n)) for l in body)]
+        if not any(_scen_ctx().match(l) for l in body):
+            miss.insert(0, f"**{SW.written(SCEN_CTX)}**")   # 차례대로 — 배경이 맨 앞이다
         if miss:
             out.append(finding("D26.missing_fields", doc.rel, a + 1, DL.t("D26.missing_fields_fix"),
                                name=name,
@@ -3887,10 +3905,10 @@ def check_scenario_form(doc: Doc) -> list[Finding]:
     return out
 
 
-SYRS_MUST = ("**요구**",)
+SYRS_MUST = ("line.requirement.requirement",)   # 낱말표 이름(DD-RM-91 · SR-231)
 # 🔴 「검증」이 아니라 「근거」를 갖는 계열이 있다 — `boundary` 는 «왜 안 하나» 를 적는다.
 #    한쪽만 요구하면 `§3` 이 통째로 걸려, 없는 검증 절차를 지어내게 만든다.
-SYRS_EITHER = ("**검증**", "**근거**")
+SYRS_EITHER = ("line.requirement.verification", "line.requirement.rationale")
 
 
 def check_req_form(doc: Doc) -> list[Finding]:
@@ -3919,9 +3937,10 @@ def check_req_form(doc: Doc) -> list[Finding]:
         if withdrawn:
             continue
         body = doc.lines[a:b]
-        miss = [k for k in SYRS_MUST if not any(l.startswith(k) for l in body)]
-        if not any(l.startswith(k) for k in SYRS_EITHER for l in body):
-            miss.append(DL.t("check_docs.or").join(SYRS_EITHER))
+        miss = [f"**{SW.written(n)}**" for n in SYRS_MUST
+                if not any(l.startswith(_bold(n)) for l in body)]
+        if not any(l.startswith(_bold(*SYRS_EITHER)) for l in body):
+            miss.append(DL.t("check_docs.or").join(f"**{SW.written(n)}**" for n in SYRS_EITHER))
         if miss:
             out.append(finding("D48.missing_fields", doc.rel, a + 1, DL.t("D48.missing_fields_fix"),
                                name=name,
@@ -4083,7 +4102,7 @@ def check_decl_blank_products(root: Path, docs: str = "documents") -> list[Findi
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         reqs = REQ_WORD.findall(cells[0])
-        if len(cells) < 4 or not reqs or "미충족" in cells[2]:
+        if len(cells) < 4 or not reqs or any(w in cells[2] for w in SW.words("value.declaration.unmet")):
             continue
         if cells[3].strip("*` ") in DECL_BLANK:
             out.append(finding("D67.empty_deliverable_cell", doc.rel, i + 1,
@@ -6085,8 +6104,9 @@ def check_forbidden_rows(doc: Doc) -> list[Finding]:
 #   🔴 «있을 때만» 잰다 — 제외할 것이 없는 저장소가 있다.
 #      필수 행으로 두면 그런 저장소에서 «빈 선언» 을 유도한다(`검사 D12` 의 ID 접두와 같은 규율).
 EXCLUSION_LABEL = "label.excluded"           # 구조 낱말표의 이름(DD-RM-91)
-EXCLUSION_KIND = ("정의상", "범위상", "조건부")
-EXCLUSION_TRIGGER = ("트리거", "조건이 차", "조건이 찬")
+# 🔴 값은 낱말표의 정의 밖 갈래가 갖는다(DD-RM-91 · SR-231) — 이름만 여기 둔다.
+EXCLUSION_KIND = ("value.exclusion.by_definition", "value.exclusion.by_scope", "value.exclusion.conditional")
+EXCLUSION_TRIGGER = "value.exclusion.trigger"
 # 선언 안에서 «경로» 로 읽을 것 — 사슬 산출물의 이름이다.
 EXCLUDED_PATH = re.compile(r"`([A-Za-z_][A-Za-z0-9_]*)/?`")
 
@@ -6115,9 +6135,10 @@ def check_exclusion_row(doc: Doc, root: Path) -> list[Finding]:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         body = cells[1] if len(cells) >= 2 else ""
         at = doc.fm_end + 2 + off
-        if not any(k in body for k in EXCLUSION_KIND):
+        if not any(w in body for n in EXCLUSION_KIND for w in SW.words(n)):
             out.append(finding("D34.no_kind", doc.rel, at, DL.t("D34.no_kind_fix")))
-        elif "조건부" in body and not any(t in body for t in EXCLUSION_TRIGGER):
+        elif (any(w in body for w in SW.words("value.exclusion.conditional"))
+              and not any(t in body for t in SW.words(EXCLUSION_TRIGGER))):
             out.append(finding("D34.conditional_no_trigger", doc.rel, at,
                                DL.t("D34.conditional_no_trigger_fix")))
         # 🔴 실재 대조 — 「제외」했다는 것이 있으면 그 선언은 거짓이다.
@@ -9112,8 +9133,9 @@ _REPO_PIECES = (_run_repo_front, _run_repo_back)
 #   🔴 변경 계약도 신선도도 이것을 못 잡았다 — 둘 다 «함께 고쳤나» 를 묻고
 #      «무엇으로 고쳤나» 는 안 묻는다. **이 검사만 시간이 안 들어간다.**
 SPEC_EXAMPLE_DOCS = ("documentation_system/templates.md",)
-SPEC_VERIFY = re.compile(r"^\*\*검증\*\*:\s*(.+?)\s*$", re.M)
-SPEC_REQUIRE = re.compile(r"^\*\*요구\*\*:\s*(.+?)\s*$", re.M)
+# 줄머리 낱말은 낱말표가 갖는다(DD-RM-91 · SR-231) — 어느 언어로 적었든 받는다
+SPEC_VERIFY = re.compile(r"^\*\*" + SW.alt_any("line.requirement.verification") + r"\*\*:\s*(.+?)\s*$", re.M)
+SPEC_REQUIRE = re.compile(r"^\*\*" + SW.alt_any("line.requirement.requirement") + r"\*\*:\s*(.+?)\s*$", re.M)
 
 
 # 🔴 «예시 블록» 을 떼어 이미 있는 판정기에 먹인다 (체계 v8.207).

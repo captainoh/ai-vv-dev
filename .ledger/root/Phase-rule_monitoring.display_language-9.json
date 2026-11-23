@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.display_language-9",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261123-2",
+  "issued_at": "2026-11-23T16:44:55",
+  "by": "local_2b9c9ef3-4bdf-49ea-ba64-01550748aeac",
+  "purpose": "Q-521 rule_monitoring/display_language"
+}

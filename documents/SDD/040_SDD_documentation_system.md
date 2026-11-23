@@ -8,7 +8,7 @@ implements: [SR-50, SR-52, SR-53, SR-55, SR-56,
              SR-57, SR-58, SR-59, SR-60, SR-61, SR-67, SR-68, SR-69, SR-71,
              SR-78, SR-79,
              SR-91, SR-92, SR-93, SR-94, SR-95, SR-109, SR-113,
-             SR-120, SR-121, SR-126, SR-127, SR-130, SR-142, SR-143, SR-228,
+             SR-120, SR-121, SR-126, SR-127, SR-130, SR-142, SR-143, SR-228, SR-232,
              SR-153, SR-156, SR-158, SR-180, SR-185, SR-186]
 source:
   - documents/documentation_system/README.md

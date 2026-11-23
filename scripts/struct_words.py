@@ -177,9 +177,10 @@ def localize(block: str, lang: str | None = None) -> str:
     base = table(BASE_LANGUAGE)
     heads = {w: n for n, ws in base.items() if n.startswith("section.") for w in ws}
     labels = {w: n for n, ws in base.items() if n.startswith("label.") for w in ws}
+    lines = block.split("\n")
     out: list[str] = []
     fence = False
-    for line in block.split("\n"):
+    for i, line in enumerate(lines):
         if _FENCE.match(line):
             fence = not fence
             out.append(line)
@@ -191,9 +192,55 @@ def localize(block: str, lang: str | None = None) -> str:
             else:
                 m = _LOC_LABEL.match(line)
                 if m and m.group(2).strip() in labels:
-                    line = f"{m.group(1)}{written(labels[m.group(2).strip()], lang)}{m.group(3)}{line[m.end():]}"
+                    name = labels[m.group(2).strip()]
+                    rest = line[m.end():]
+                    if name == "label.excluded":            # 제외 칸의 값 — 정의 밖 낱말(SR-232)
+                        for n in _EXCLUSION_VALUES:
+                            for w in base.get(n, []):
+                                rest = rest.replace(w, written(n, lang))
+                    line = f"{m.group(1)}{written(name, lang)}{m.group(3)}{rest}"
+            line = _localize_out_of_definition(line, lines[i + 1] if i + 1 < len(lines) else "", base, lang)
         out.append(line)
     return "\n".join(out)
+
+
+# ── 정의 밖 낱말도 심을 때 고른다 (SR-232 · DD-DS-30 · DD-RM-91) ──────────────────────
+#   🔴 자리마다 «꼴» 이 정해져 있다 — 줄 앞 굵은 줄머리 · 표 머리 행의 칸 · 칸 첫머리의 값 · 표지.
+#      문장 안의 같은 낱말은 본문이라 건드리지 않는다(구조 낱말과 같은 규율).
+_EXCLUSION_VALUES = ("value.exclusion.by_definition", "value.exclusion.by_scope",
+                     "value.exclusion.conditional", "value.exclusion.trigger")
+_LOC_LINE = re.compile(r"^(>?[ \t]*\*\*)([^*]+?)(\.?\*\*)")
+_LOC_SEP = re.compile(r"^\|?[ \t]*:?-{3,}")
+_LOC_BLOCKER = (("value.blocker.none", ""), ("value.blocker.blocked", ":"), ("value.blocker.trigger", ":"))
+
+
+def _localize_out_of_definition(line: str, nxt: str, base: dict, lang: str) -> str:
+    """한 줄의 정의 밖 낱말을 그 언어 표의 «쓰는 낱말» 로 — 줄머리 · 표 머리 열 이름 · 차단 칸 값 · «미정» 표지."""
+    m = _LOC_LINE.match(line)
+    if m:
+        for n, ws in base.items():
+            if n.startswith(("line.", "marker.")) and m.group(2).strip() in ws:
+                return f"{m.group(1)}{written(n, lang)}{m.group(3)}{line[m.end():]}"
+    if line.lstrip().startswith("|"):
+        cells = line.split("|")
+        if _LOC_SEP.match(nxt.strip()):                    # 표 머리 행 — 열 이름
+            # «차단 요소» 는 머리글 열쇠이자 예정 표의 열 이름이다 — 같은 낱말로 둔다
+            cols = {w: n for n, ws in base.items() if n.startswith("column.") or n == "label.blocker" for w in ws}
+            cells = [c.replace(c.strip(), written(cols[c.strip()], lang)) if c.strip() in cols else c
+                     for c in cells]
+        else:                                              # 칸 첫머리의 값(차단 칸)
+            for k, c in enumerate(cells):
+                lead = c.lstrip().lstrip("*")
+                hit = next(((n, w, tail) for n, tail in _LOC_BLOCKER for w in base.get(n, [])
+                            if lead.startswith(w + tail) and (tail or lead[len(w):len(w) + 1] in ("", " ", "*"))),
+                           None)
+                if hit:
+                    n, w, tail = hit
+                    cells[k] = c.replace(w + tail, written(n, lang) + tail, 1)
+        line = "|".join(cells)
+    for w in base.get("marker.undecided", []):                 # «미정» 표지 `**미정**(날짜)`
+        line = line.replace(f"**{w}**(", f"**{written('marker.undecided', lang)}**(")
+    return line
 
 
 def has(text: str, *names: str, lang: str | None = None) -> bool:

@@ -129,7 +129,8 @@ LOWER = {
 # ── 문법 셋 — [체계 §4.2.1]<!--r405384134579--> · [체계 §4.3.2]<!--r659516901937--> · [체계 §4.3.3]<!--r489388981619--> (2026-08-25) ──
 #   🔴 «좁히는» 규칙이다. 넓히면 오탐이 늘어 검사가 죽는다(ADR-0021).
 FLOW = re.compile(r"^\d+\.\s")                      # 번호 매긴 흐름
-PREMISE = re.compile(r"^\*\*(전제|어긋날 때)\*\*")   # 전제 · 어긋날 때
+import struct_words as SW  # noqa: E402 — 줄머리 낱말은 낱말표가 갖는다(DD-RM-91 · SR-231)
+PREMISE = re.compile(r"^\*\*" + SW.alt_any("line.scenario.precondition", "line.scenario.when_off") + r"\*\*")   # 전제 · 어긋날 때
 HEADING = re.compile(r"^#{2,6}\s")
 #   흐름 줄도 «갈래·기준» 을 안으면 그 줄이 위반이다 ([체계 §4.2.1]<!--r405384134579-->).
 CRIT = re.compile(r"[,·]|이면|경우|이내|이상|이하|아니면|둘 다|각각")
@@ -269,8 +270,9 @@ def candidates(text: str, layer: str) -> dict[str, list[int]]:
 #      실제로 그렇게 됐다(2026-09-09) — `check_docs.py` 의 파서 셋은 고치고 이쪽을 놓쳤다.
 #   🔴 표 갈래를 회수하지 «않는다» — 따르는 저장소가 아직 표 꼴이다.
 ITEM_HEAD = re.compile(r"^#{3,4}\s+(?:~~)?\*{0,2}(SR-(\d+))")
-REQ_LABEL = "**요구**"
-VER_LABEL = ("**검증**", "**근거**")
+# 줄머리 낱말은 낱말표가 갖는다(DD-RM-91 · SR-231) — 어느 언어로 적었든 받는다
+REQ_LABEL = re.compile(r"^\*\*" + SW.alt_any("line.requirement.requirement") + r"\*\*")
+VER_LABEL = re.compile(r"^\*\*" + SW.alt_any("line.requirement.verification", "line.requirement.rationale") + r"\*\*")
 
 
 def _syrs_items(lines: list[tuple[int, str]]) -> list[tuple]:
@@ -292,9 +294,9 @@ def _syrs_items(lines: list[tuple[int, str]]) -> list[tuple]:
             continue
         if cur is None:
             continue
-        if l.startswith(REQ_LABEL):
+        if REQ_LABEL.match(l):
             slot = 2
-        elif l.startswith(VER_LABEL):
+        elif VER_LABEL.match(l):
             slot, cur[3] = 4, i
         elif l.startswith("#"):          # 다른 제목 — 이 항목 밖이다
             slot = None

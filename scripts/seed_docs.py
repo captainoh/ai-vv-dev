@@ -529,7 +529,8 @@ def queue_rows(skels: list, anchors: list[str] | None = None, start: int = 1) ->
             first = f"[Q-{n}]"
         rows.append(f"| {first} "
                     f"| **{p.name} 를 채운다** — 지금은 골격이라 사슬만 이어져 있다 "
-                    f"| **트리거:** {TRIGGERS.get(t, TRIGGER_FALLBACK)} |")
+                    # 🔴 «트리거» 는 차단 칸의 값이다 — 문서 언어 낱말로 심는다(SR-232 · DD-DS-30)
+                    f"| **{SW.written('value.blocker.trigger')}:** {TRIGGERS.get(t, TRIGGER_FALLBACK)} |")
     return "\n".join(rows)
 
 

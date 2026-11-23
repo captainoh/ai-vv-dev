@@ -512,7 +512,7 @@ tag: t299259570106
 | OC-0007 | `149941077295` | OC-0007 |  | 수동 | [020_tag_use.md](OCD/000_OCD_ai_agent_skills/020_tag_use.md) | OC-0007 · Tag 를 붙인다 — 닻을 심고 별명을 정… | 23 |
 | OC-0008 | `318574220963` | OC-0008 |  | 수동 | [030_cli_setup.md](OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0008 · 작업 규약을 여러 CLI 로 배포하고, 배… | 17 |
 | OC-0009 | `331327709630` | OC-0009 |  | 수동 | [020_tag_use.md](OCD/000_OCD_ai_agent_skills/020_tag_use.md) | OC-0009 · 별명이 없는 표기를 만난다 — 평문과 열쇠… | 9 |
-| OC-0010 | `863950727441` | OC-0010 |  | 수동 | [010_chain_reading.md](OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0010 · AI 의 답변을 사람이 읽는다 | 16 |
+| OC-0010 | `863950727441` | OC-0010 |  | 수동 | [010_chain_reading.md](OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0010 · AI 의 답변을 사람이 읽는다 | 19 |
 | OC-0011 | `666798926173` | OC-0011 |  | 수동 | [010_chain_reading.md](OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0011 · 문서를 고치면 그 자리에서 «문장» 이 검… | 22 |
 | OC-0012 | `673771277108` | OC-0012 |  | 수동 | [030_cli_setup.md](OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0012 · 새 장치에 작업공간을 세운다 | 28 |
 | OC-0013 | `569795094030` | OC-0013 |  | 수동 | [060_adopt_publish.md](OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | OC-0013 · 빈 project 에 seed 를 심는다 | 30 |
@@ -549,7 +549,7 @@ tag: t299259570106
 | OC-0044 | `242783410934` | OC-0044 |  | 수동 | [030_cli_setup.md](OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0044 · 저장소마다 plugin 을 골라 켠다 — … | 12 |
 | OC-0045 | `890061885889` | OC-0045 |  | 수동 | [030_cli_setup.md](OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0045 · AI 세션이 여러 줄 python 을 셸로… | 3 |
 | OC-0046 | `881055387316` | OC-0046 |  | 수동 | [030_cli_setup.md](OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0046 · 새 AI 세션이 그 저장소를 처음 연다 —… | 14 |
-| OC-0047 | `910835128044` | OC-0047 |  | 수동 | [060_adopt_publish.md](OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | OC-0047 · 표시 언어를 project 가 정하고 개인… | 9 |
+| OC-0047 | `910835128044` | OC-0047 |  | 수동 | [060_adopt_publish.md](OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | OC-0047 · 표시 언어를 project 가 정하고 개인… | 12 |
 | OCD §3.1 | `150939892605` | OCD |  | 자동 | [010_chain_reading.md](OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | 3.1 운용 시나리오 — 사슬을 따라 읽고 쓴다 — 추적 ·… | 0 |
 | OCD §3.2 | `375069648003` | OCD |  | 자동 | [020_tag_use.md](OCD/000_OCD_ai_agent_skills/020_tag_use.md) | 3.2 운용 시나리오 — Tag 를 읽고 붙인다 | 0 |
 | OCD §3.3 | `217348726955` | OCD |  | 자동 | [030_cli_setup.md](OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | 3.3 운용 시나리오 — CLI 배포 · 장치 · plugi… | 0 |
@@ -1106,14 +1106,15 @@ tag: t299259570106
 | SR-220 | `829492292534` | SR-220 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-220 · 고쳐 나가는 문서가 나눌 만큼 커지면 기계가… | 12 |
 | SR-221 | `217810825784` | SR-221 |  | 수동 | [014_anchor_scope.md](SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md) | SR-221 · 병렬로 연 작업이 들이기 단계에서 넣는 새 … | 20 |
 | SR-222 | `381887520336` | SR-222 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-222 · 표시 언어는 project 설정이 정하고 장… | 17 |
-| SR-223 | `691588210526` | SR-223 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-223 · 알림은 표시 언어로 나오고, 언어가 달라도 … | 16 |
+| SR-223 | `691588210526` | SR-223 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-223 · 알림은 표시 언어로 나오고, 언어가 달라도 … | 18 |
 | SR-224 | `564806331812` | SR-224 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-224 · 고를 수 있는 언어마다 모든 알림 문장이 있다 | 7 |
 | SR-225 | `303428930019` | SR-225 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-225 · 언어를 더할 때 코드를 고치지 않는다 | 17 |
 | SR-226 | `269511672715` | SR-226 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-226 · project 밖에서 도는 설치 안내는 설치… | 15 |
-| SR-227 | `572360175051` | SR-227 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-227 · 구조 낱말을 문서 언어의 낱말로 써도 한국어… | 14 |
+| SR-227 | `572360175051` | SR-227 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-227 · 구조 낱말을 문서 언어의 낱말로 써도 한국어… | 16 |
 | SR-228 | `792114348500` | SR-228 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-228 · 심는 도구는 문서 언어의 구조 낱말로 심고,… | 10 |
 | SR-229 | `785721819214` | SR-229 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-229 · 도구가 내는 글이 구조 낱말을 가리킬 때는 … | 15 |
 | SR-23 | `696691495862` | SR-23 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-23 · 개인 대화 이력·자동 메모리 내용 이식 | 6 |
+| SR-230 | `919976871681` | SR-230 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-230 · 답변이 어느 언어로 쓰였든 지칭어 표지를 알… | 4 |
 | SR-24 | `817421952459` | SR-24 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-24 · MCP 의 장치 종속 값 이식 | 5 |
 | SR-25 | `850340688487` | SR-25 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-25 · 외부 배포 플러그인 관리 | 13 |
 | SR-26 | `363013313210` | SR-26 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-26 · 프로젝트 소스 코드 이식 | 20 |
@@ -1129,7 +1130,7 @@ tag: t299259570106
 | SR-36 | `819939602229` | SR-36 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-36 · 되풀이되는 절차를 skill 로 제공한다 | 140 |
 | SR-37 | `955597073367` | SR-37 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-37 · 세션 «시작» 절차를 harness 가 띄운다 | 62 |
 | SR-38 | `901241810152` | SR-38 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-38 · 세션 «종료» 시 handoff 필요 «판정 … | 47 |
-| SR-39 | `152053730242` | SR-39 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-39 · AI 답변의 가독성 규격 이탈을 기계가 «잰다» | 85 |
+| SR-39 | `152053730242` | SR-39 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-39 · AI 답변의 가독성 규격 이탈을 기계가 «잰다» | 87 |
 | SR-40 | `260158705239` | SR-40 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-40 · 문서가 «새로» 생기면 «배치와 양식을 검토하… | 57 |
 | SR-41 | `659844952337` | SR-41 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-41 · 환기를 받고 «절차를 밟았는지» 를 되짚는다 | 71 |
 | SR-42 | `398065835275` | SR-42 |  | 수동 | [011_compliance_watch.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-42 · 시험이 밝힌 요구와 사슬을 거꾸로 올라간 요구… | 55 |
@@ -3788,7 +3789,7 @@ tag: t299259570106
 | work_plan | `208957558778` |  |  | 수동 | [work_plan.md](Works/doc_system_relocate/work_plan.md) | (파일) | 3 |
 | work_plan | `208970626981` |  |  | 수동 | [work_plan.md](Works/head_table_declaration/work_plan.md) | (파일) | 7 |
 | work_plan | `213213563302` |  |  | 수동 | [work_plan.md](Works/public_release/work_plan.md) | (파일) | 31 |
-| work_plan | `216745567149` |  |  | 수동 | [work_plan.md](Works/answer_measure_by_language/work_plan.md) | (파일) | 1 |
+| work_plan | `216745567149` |  |  | 수동 | [work_plan.md](Works/answer_measure_by_language/work_plan.md) | (파일) | 2 |
 | work_plan | `218628221406` |  |  | 수동 | [work_plan.md](Works/skill_layer_fill/work_plan.md) | (파일) | 11 |
 | work_plan | `221500495826` |  |  | 수동 | [work_plan.md](Works/chain_review_newtab/work_plan.md) | (파일) | 6 |
 | work_plan | `222199335838` |  |  | 수동 | [work_plan.md](Works/delegated_approval_q444/work_plan.md) | (파일) | 8 |

@@ -309,12 +309,12 @@ def log_file(root: Path) -> Path:
     return (harness.log_home(root) or root.parent) / LOG_NAME
 
 
-def _keep_reentry_failure(root: Path, rel: str, why: str) -> None:
+def _keep_reentry_failure(root: Path, rel: str, why: str, name: str = "") -> None:
     """재진입 회차에서 검사기가 죽었다 — 말하지 않는 대신 기록에 남긴다([SR-45] · [DD-RM-51]<!--r518019415053--> 5)."""
-    _keep_hook_failure(root, rel, why, reentry=True)
+    _keep_hook_failure(root, rel, why, reentry=True, name=name)
 
 
-def _keep_hook_failure(root: Path, rel: str, why: str, reentry: bool = False) -> None:
+def _keep_hook_failure(root: Path, rel: str, why: str, reentry: bool = False, name: str = "") -> None:
     """hook 이 검사기를 거치지 않고 끝낸 회차를 한 행 남긴다 — 검사기의 `keep_failure` 와 같은 꼴이다.
 
     🔴 검토자 명령이 없는 회차도 여기로 온다 (Q-480 `B60` · 2026-11-19) — 종전에는 사람에게만 말하고
@@ -331,6 +331,8 @@ def _keep_hook_failure(root: Path, rel: str, why: str, reentry: bool = False) ->
             data["worktree"] = root.name
         if reentry:
             data["reentry"] = True
+        if name:                           # 🔴 까닭 이름 — 검사기의 실패 행과 같은 열쇠(DD-RM-93 · Q-509 3-3)
+            data["reason"] = name
         f = log_file(root)
         with f.open("a", encoding="utf-8", newline="") as fh:
             fh.write(json.dumps(data, ensure_ascii=False) + NL)
@@ -427,7 +429,7 @@ def _main() -> int:
         # 🔴 스위치가 아니라 «부를 것이 없다» 는 사실이다 ([SR-45]).
         # 🔴 화면에만 두지 않는다 (Q-480 `B60`) — 문서마다 실패 행을 남겨 «돌지 못한 회차» 로 센다.
         for rel in docs:
-            _keep_hook_failure(root, rel, "검토자가 설정되지 않았다", reentry=reentry)
+            _keep_hook_failure(root, rel, _m("H10.fail.no_reviewer"), reentry=reentry, name="H10.fail.no_reviewer")
         return harness.feedback(_m("H10.no_reviewer", count=len(docs), config=CONFIG),
                                 block=True, harness=h, payload=payload)
 
@@ -472,7 +474,9 @@ def _main() -> int:
         if code != 0 and not lines:
             last = (err or "").strip().splitlines()[-1:]
             if reentry:                    # 🔴 재진입에서는 말하지 않는다 — 기록만(위 5) · 기록 행은 문서 언어(묶음 3)
-                _keep_reentry_failure(root, rel, f"검사기가 실패했다(exit {code}) — {(last or ['까닭이 없다'])[0][:120]}")
+                _keep_reentry_failure(root, rel, _m("H10.fail.checker_failed", code=code,
+                                                    detail=(last or [_m("H10.no_reason")])[0][:120]),
+                                      name="H10.fail.checker_failed")
                 return
             reason = (last[0] if last else _m("H10.no_reason"))[:120]
             said.append(_m("H10.checker_failed", doc=rel, code=code, reason=reason))
@@ -493,7 +497,8 @@ def _main() -> int:
            기록을 남기지 않았다(2026-11-19 코드 대조 · [DD-RM-51]<!--r518019415053--> 표 5행).
         """
         if reentry:
-            _keep_reentry_failure(root, rel, f"검사기를 부르지 못했다 — {type(e).__name__}")
+            _keep_reentry_failure(root, rel, _m("H10.fail.checker_not_called", error=type(e).__name__),
+                                  name="H10.fail.checker_not_called")
             return
         said.append(_m("H10.checker_uncallable", doc=rel))
         if mine is not None and _norm(root / rel) not in mine:

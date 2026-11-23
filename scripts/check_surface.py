@@ -509,7 +509,10 @@ LOG_ZERO_MAX = 300     # 회전 상한(지적 0 회차 행) — 답 행을 밀�
 LOG_CHECK_BYTES = 512 * 1024   # 이보다 작으면 줄을 세지 않는다 — 싼 검사 먼저
 
 SKIPPED_KEY = "skipped"        # 건너뜀 행의 키 — 실패 행의 `failure` 와 «키로» 가른다
-REVIEWING_WHY = "다른 검토가 도는 중"
+REVIEWING_WHY = "다른 검토가 도는 중"   # 2026-11-07 전 옛 행을 글로 찾는 표지 — 옛 행은 고치지 않는다(DD-RM-93)
+REASON_KEY = "reason"          # 실패 · 건너뜀 행의 까닭 이름 — 알림 사전 이름 꼴 · 다시 읽기는 이 이름으로(DD-RM-93 · Q-509 3-3)
+REVIEWING_NAME = "check_surface.fail.reviewing"
+BUDGET_NAME = "check_surface.fail.budget"
 REENTRY_KEY = "reentry"        # 재진입 회차 표지 — hook H10 이 같은 Stop 흐름에 다시 들어와 부른 회차([DD-RM-51]<!--r518019415053--> 5)
 _REENTRY = False               # `--reentry` 가 켠다 — 기록 행에만 쓴다(판정은 바꾸지 않는다)
 FINDINGS_KEY = "findings"      # 회차 행의 지적 수 — 0 이면 분모만 세는 행이다([감시범주]<!--r199595199472--> 회차 층 · `Q-397`)
@@ -539,7 +542,8 @@ def _is_skipped_row(line: str) -> bool:
         return False
     if not isinstance(row, dict):
         return False
-    return SKIPPED_KEY in row or REVIEWING_WHY in str(row.get("failure", ""))
+    return (SKIPPED_KEY in row or row.get(REASON_KEY) == REVIEWING_NAME
+            or REVIEWING_WHY in str(row.get("failure", "")))
 
 
 def rows_to_keep(lines: list[str]) -> list[str]:
@@ -665,7 +669,7 @@ def keep_answer(path: str | None, source: str, judged: str,
 
 def keep_failure(path: str | None, source: str, judged: str,
                  reason: str, prompt_bytes: int, fresh: int,
-                 repo: str = "", key: str = "failure", worktree: str = "") -> None:
+                 repo: str = "", key: str = "failure", worktree: str = "", name: str = "") -> None:
     """검토가 «돌지 못한» 회차를 남긴다 ([SR-45] · Phase 23 · 2026-09-01).
 
     🔴 «다른 검토가 도는 중» 은 `key=SKIPPED_KEY` 로 남긴다 (`Q-369` · 2026-11-07) —
@@ -695,6 +699,8 @@ def keep_failure(path: str | None, source: str, judged: str,
                 "at": datetime.now().isoformat(timespec="seconds")}
         if worktree:                       # 🔴 떼어 낸 작업 폴더면 그 이름 (Q-484) — `keep_answer` 와 같다
             data["worktree"] = worktree
+        if name:                           # 🔴 까닭 이름 — 글은 표시 언어를 따르므로 다시 읽기는 이 이름으로(DD-RM-93)
+            data[REASON_KEY] = name
         if _REENTRY:                       # 🔴 재진입 회차는 화면에 말하지 않으므로 기록이 유일한 흔적이다
             data[REENTRY_KEY] = True
         row = json.dumps(data, ensure_ascii=False)
@@ -1077,18 +1083,20 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
         # 🔴 띄우기 «전» 에 두 가지를 본다 (W18) — 둘 다 «검토 없이 지나갔다» 로 남긴다([SR-45]).
         #    시간 예산: 도구가 hook 을 끊기 전에 새 물결을 멈춘다. 몫 소진: 남은 형제가 저마다 실패하지 않게.
         if budget is not None and time.time() - start > budget:
-            why = f"시간 예산 {budget}초를 넘었다 — 새 검토를 띄우지 않는다"
+            name = BUDGET_NAME
+            why = DL.t(name, budget=budget)
         elif a.cmd and quota_until(a.cmd):
-            why = f"몫 소진 중 — 초기화 {hhmm(quota_until(a.cmd) or 0)} 까지 부르지 않는다"
+            name = "check_surface.fail.quota"
+            why = DL.t(name, until=hhmm(quota_until(a.cmd) or 0))
         else:
-            why = None
+            name, why = "", None
         if why:
             keep_failure(a.log, rel, rel, why, 0, 0, repo_name(root) if a.log else root.name,
-                         worktree=worktree_name(root) if a.log else "")
+                         worktree=worktree_name(root) if a.log else "", name=name)
             # 🔴 예산 건너뜀은 «커밋 전에 직접 돌린다» 를 함께 말한다 (2026-11-16 · [DD-RM-17]<!--r286005509756-->) —
             #    상태를 찍지 않아 미커밋이면 다음 회차가 다시 묻지만, 커밋하면 다시 묻지 않는다.
             hint = (DL.t("check_surface.budget_hint", rel=rel)
-                    if why.startswith("시간 예산") else "")
+                    if name == BUDGET_NAME else "")   # 🔴 글이 아니라 이름으로 가른다 — 글은 표시 언어다
             return rel, 0, DL.t("check_surface.passed_unreviewed", why=why, rel=rel) + hint, None
         cmd = [*base, "--file", rel]
         part = f"{a.log}.part{i:03d}" if a.log else None
@@ -1218,7 +1226,8 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if not skill.is_file():
         # 🔴 조용히 지나가지 않는다 ([SR-45]) — 규칙이 없는 것은 «통과» 가 아니다.
         print(DL.t("check_surface.no_rules", skill=skill, rel=rel))
-        keep_failure(log, rel, rel, f"판정 규칙이 없다 — {skill}", 0, 0, repo, worktree=wt)
+        keep_failure(log, rel, rel, DL.t("check_surface.fail.no_rule", skill=skill), 0, 0, repo, worktree=wt,
+                     name="check_surface.fail.no_rule")
         return 0
 
     # 🔴 읽기 실패는 «빈 상태» 가 아니다 (W18) — 이 회차는 전부 새것으로 묻되 상태를 쓰지 않는다.
@@ -1276,8 +1285,8 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if not cmd:
         # 🔴 조용히 지나가지 않는다 ([SR-45]).
         print(DL.t("check_surface.no_reviewer", rel=rel, count=len(fresh)))
-        keep_failure(log, rel, rel, "검토자가 설정되지 않았다", len(prompt), len(fresh),
-                     repo, worktree=wt)
+        keep_failure(log, rel, rel, DL.t("check_surface.fail.no_reviewer"), len(prompt), len(fresh),
+                     repo, worktree=wt, name="check_surface.fail.no_reviewer")
         return 0
 
     # 🔴 검토자 «안» 의 hook 이면 부르지 않는다 (`Q-247` · 2026-09-13) — 사슬을 끊는다.
@@ -1289,16 +1298,17 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    🔴 흩은 형제는 묻지 않는다 — 전수 · `--file` 여럿 · hook 모두(W18 · [DD-RM-51]<!--r518019415053-->).
     #       형제 프로세스가 각자 표지를 두므로 서로를 막게 된다. 겹침은 상태 쓰기 보호가 받는다.
     if not (sweep or sibling) and reviewing_now(root):
-        keep_failure(log, rel, rel, f"{REVIEWING_WHY} — 검토자 안의 hook 일 수 있다",
-                     len(prompt), len(fresh), repo, key=SKIPPED_KEY, worktree=wt)
+        keep_failure(log, rel, rel, DL.t(REVIEWING_NAME),
+                     len(prompt), len(fresh), repo, key=SKIPPED_KEY, worktree=wt, name=REVIEWING_NAME)
         print(DL.t("check_surface.reviewing_skip", rel=rel) + "  " + SKIP_TAG)
         return 0
     # 🔴 몫이 소진 중이면 부르지 않는다 (`Q-247`) — 부르면 Stop 마다 몇 분씩 막힌다.
     until = quota_until(cmd)
     if until:
-        why = f"몫 소진 중 — 초기화 {hhmm(until)} 까지 부르지 않는다"
+        why = DL.t("check_surface.fail.quota", until=hhmm(until))
         print(DL.t("check_surface.lines_unreviewed", why=why, rel=rel, count=len(fresh)))
-        keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo, worktree=wt)
+        keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo, worktree=wt,
+                     name="check_surface.fail.quota")
         return 0
 
     with reviewing(root):
@@ -1311,7 +1321,8 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         if hint:
             print(hint)
         # 🔴 화면에만 두지 «않는다» — 나중에 실패율을 셀 수 있어야 한다([SR-45] · Phase 23)
-        keep_failure(log, rel, rel, out, len(prompt), len(fresh), repo, worktree=wt)
+        keep_failure(log, rel, rel, DL.t("check_surface.fail.reviewer_failed", detail=out), len(prompt), len(fresh),
+                     repo, worktree=wt, name="check_surface.fail.reviewer_failed")   # 글은 검토자 출력 그대로
         return 0
 
     asked = re.findall(r"^([A-Z]\d)\s+\(", prompt, re.M)
@@ -1352,7 +1363,8 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         why = update_state(root, [(rel, digest, answer_flagged(text, out))])
         if why:
             print(DL.t("check_surface.state_not_written", why=why))
-            keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo, worktree=wt)
+            keep_failure(log, rel, rel, DL.t("check_surface.fail.state_not_written", detail=why), len(prompt), len(fresh),
+                         repo, worktree=wt, name="check_surface.fail.state_not_written")
     return 0
 
 

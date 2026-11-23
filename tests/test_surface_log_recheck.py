@@ -127,6 +127,40 @@ class SkippedRow(Base):
         self.assertRegex(_rows(log)[0]["at"], r"^\d{4}-\d\d-\d\dT")
 
 
+class ReasonName(Base):
+    """실패 · 건너뜀 행의 까닭 이름 — 표시 언어가 달라도 같은 이름 · 옛 행은 글로도(DD-RM-93 · IT-47 · Q-509 3-3)."""
+
+    def _skip_row(self, lang: str) -> dict:
+        import display_language as DL
+        (self.root / ".doccheck.json").write_text('{"display_language": "%s"}' % lang, encoding="utf-8")
+        DL.bind(self.root)
+        self.addCleanup(DL.unbind)
+        self.write(_doc(2))
+        log = self.root.parent / f"log_{lang}.jsonl"
+        with mock.patch.object(S, "reviewing_now", lambda r: True),                 mock.patch.object(S, "run_external", side_effect=AssertionError("불렀다")),                 redirect_stdout(io.StringIO()):
+            S.run_one(self.root, REL, "agy", 30, False, log=str(log))
+        return _rows(log)[0]
+
+    def test_표시_언어가_달라도_같은_이름(self):
+        ko, en = self._skip_row("ko"), self._skip_row("en")
+        self.assertEqual(ko[S.REASON_KEY], S.REVIEWING_NAME)
+        self.assertEqual(en[S.REASON_KEY], S.REVIEWING_NAME)
+        self.assertNotEqual(ko["skipped"], en["skipped"])       # 글만 표시 언어를 따른다
+
+    def test_다시_읽기는_이름으로_옛_행은_글로도(self):
+        new_en = json.dumps({"failure": "another review is running", S.REASON_KEY: S.REVIEWING_NAME})
+        old_ko = json.dumps({"failure": "다른 검토가 도는 중 — 검토자 안의 hook 일 수 있다"})
+        real = json.dumps({"failure": "시간 초과", S.REASON_KEY: "check_surface.fail.reviewer_failed"})
+        self.assertTrue(S._is_skipped_row(new_en))
+        self.assertTrue(S._is_skipped_row(old_ko))
+        self.assertFalse(S._is_skipped_row(real))
+
+    def test_실패_행에도_이름(self):
+        log = self.root.parent / "log.jsonl"
+        S.keep_failure(str(log), "a.md", "a.md", "글", 1, 1, name="check_surface.fail.no_reviewer")
+        self.assertEqual(_rows(log)[0][S.REASON_KEY], "check_surface.fail.no_reviewer")
+
+
 class Rotation(Base):
     """회전은 답과 실패를 건너뜀 행보다 먼저 지킨다."""
 

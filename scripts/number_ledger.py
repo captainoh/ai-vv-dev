@@ -48,6 +48,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import display_language as DL  # noqa: E402
+import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
 
 LEDGER = ".ledger"
 PENDING = "pending"
@@ -470,7 +471,10 @@ def plan_targets(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], s
     """계획서 머리글 «변경 대상» 칸 — 계획 겹(중)."""
     if not plan.is_file():
         return set(), {str(plan)}
-    cell = plan_rows(plan).get("변경 대상")
+    rows = plan_rows(plan)
+    # 🔴 «변경 대상» 행은 표의 이름으로 찾는다 — 문서 언어 낱말 · 한국어 낱말 · 병기를 받는다(DD-RM-91)
+    names = SW.words("label.change_target")
+    cell = " · ".join(v for k, v in rows.items() if SW.strip_gloss(k).strip() in names) or None
     if cell is None:
         return set(), {DL.t("ledger.no_target_row")}
     return _resolve(repo, plan.parent, cell, num_to_path)
@@ -1193,6 +1197,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     root = Path(a.root).resolve()
     DL.bind(root)
+    SW.bind_root(root)                                  # 구조 낱말의 문서 언어(DD-RM-91)
     if a.cmd == "check":
         return cmd_check(root, a)
     orig = original_root(root)

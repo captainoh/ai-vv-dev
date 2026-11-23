@@ -237,7 +237,8 @@ def section_title(section: str) -> str:
 # 진입점 `module_task.md` 의 «완료» 표 — 행만 생성기가 쓴다 (체계 §4.14.2 · v8.245 · Q-295).
 #   🔴 종전에는 진입점 전체가 «사람 몫» 이라 표가 멈췄다 — 고칠 절차도 재는 검사도 없었다
 #      (`triangle_game` 실측 2026-10-10: 표 «2건» · 구간 폴더 24건).
-DONE_HEAD = re.compile(r"^##\s+완료\s*$")
+import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
+DONE_HEAD = re.compile(SW.heading_name_re("section.done", level=2), re.I)
 DONE_COLS = ["구간", "기간", "항목", "파일"]
 ROW_SECTION = re.compile(rf"\]\((?:\./)?{MODULE_DIR}/(completed_[0-9]+_(?:[0-9]+|early))\.md\)")
 
@@ -441,6 +442,9 @@ def main() -> int:
     a = ap.parse_args()
     root = Path(a.root).resolve()
     DL.bind(root)
+    global DONE_HEAD
+    SW.bind_root(root)                                  # 구조 낱말의 문서 언어(DD-RM-91)
+    DONE_HEAD = re.compile(SW.heading_name_re("section.done", level=2), re.I)
     # 🔴 루트마다 돈다 — 발췌본은 «그 module 것» 이다(체계 §4.14.2)
     codes = [run(r, apply=not a.check) for r in _doc_roots(root)]
     return max(codes) if codes else 0

@@ -147,7 +147,12 @@ UNDECIDED_MARK = re.compile(r"\*\*미정\*\*\((\d{4}-\d{2}-\d{2})\)")
 _FENCE = re.compile(r"^\s*(```|~~~)")
 _INLINE_CODE = re.compile(r"`[^`\n]*`")
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
-_CHANGELOG_HEAD = re.compile(r"^##\s+변경이력")
+import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
+
+
+def _changelog_head() -> "re.Pattern[str]":
+    """변경이력 제목 — 묶인 문서 언어의 낱말과 한국어 낱말을 받는다(DD-RM-91)."""
+    return re.compile(rf"^##\s+{SW.alt('section.changelog')}", re.I)
 _ITEM_ID = re.compile(r"\((DD-[A-Z]+-\d+)\)")
 _TAG_IN_HEADING = re.compile(r"\s*\[[^\]\n]+\]<!--[tr]\d{12,}-->")
 _FM_TYPE = re.compile(r"^type:\s*(\S+)\s*$", re.MULTILINE)
@@ -219,7 +224,7 @@ def collect_undecided(doc_root: Path) -> list[Undecided]:
                 continue
             if h := _HEADING.match(line):
                 if len(h.group(1)) <= 2:
-                    in_log = bool(_CHANGELOG_HEAD.match(line))
+                    in_log = bool(_changelog_head().match(line))
                 heading = _where(h.group(2))
                 continue
             if in_log:

@@ -168,7 +168,8 @@ def _doc_roots(root: Path) -> list[Path]:
         return [root]
 
 
-_SEED_TAIL = re.compile(r"^## (변경이력|용어 요약표)", re.M)
+import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
+_SEED_TAIL = re.compile(rf"^## (?:{SW.alt('section.changelog', 'section.glossary')})", re.M | re.I)
 
 
 def split_seed(cur: str) -> tuple[str, str]:
@@ -225,6 +226,9 @@ def main() -> int:
     a = ap.parse_args()
     top = Path(a.root).resolve()
     DL.bind(top)
+    global _SEED_TAIL
+    SW.bind_root(top)                                   # 구조 낱말의 문서 언어(DD-RM-91)
+    _SEED_TAIL = re.compile(rf"^## (?:{SW.alt('section.changelog', 'section.glossary')})", re.M | re.I)
     roots = _doc_roots(top)
     if not any(r.joinpath(DOCS, *MAP_DIR, INDEX).is_file() for r in roots):
         print(DL.t("gen_code_map.no_target", path=f"{DOCS}/{'/'.join(MAP_DIR)}/{INDEX}"),

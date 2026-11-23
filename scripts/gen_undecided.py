@@ -32,6 +32,7 @@ import sys
 from pathlib import Path
 
 import display_language as DL  # noqa: E402
+import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
 from gen_common import (inherited_frontmatter, same_ignoring_updated, undecided_basis_date,
                         undecided_section, write_generated, _sdd_docs)  # noqa: E402
 
@@ -154,6 +155,7 @@ def main() -> int:
     a = ap.parse_args()
     top = Path(a.root).resolve()
     DL.bind(top)
+    SW.bind_root(top)                                   # 구조 낱말의 문서 언어(DD-RM-91) — gen_common 의 변경이력 제목
     rc = 0
     for r in _doc_roots(top):
         rc |= run_root(r, a.today, a.check, top)

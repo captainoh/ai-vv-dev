@@ -36,6 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import display_language as DL              # noqa: E402  화면 문장은 사전에서 꺼낸다
 import gen_migration_table as M            # noqa: E402  구간·이행표 — SSOT
+import struct_words as SW                  # noqa: E402  곁 대응 — 규격 문장의 구조 낱말 → 문서 언어 낱말(DD-RM-92)
 from check_docs import (CONFIG_NAME, EDITION_KEY, _config_data,   # noqa: E402
                         doc_roots_or_self)
 
@@ -120,6 +121,27 @@ def print_roots(root: Path, others: list[tuple[Path, str, int]]) -> None:
         shown = v or DL.t("edition.root_none")
         print(f"     {name:<12} {shown}{mark}")
 
+_MARKS = (("«", "»"), ("「", "」"), ("`", "`"), ("**", "**"))
+
+
+def struct_pairs(text: str, lang: str) -> list[tuple[str, str]]:
+    """규격 문장이 표시로 감싸 가리킨 구조 낱말의 «한국어 → 그 언어의 쓰는 낱말» 짝 — 곁 대응(DD-RM-92).
+
+    🔴 문장은 바꾸지 않는다 — 짝만 돌려준다. 표시(«» · 「」 · 백틱 · 굵은 글씨) 안의 낱말만 본다 — 맨 글자는 본문일 수 있다.
+    🔴 문서 언어가 한국어이거나 고를 수 없는 언어면 빈 목록이다.
+    """
+    if lang == SW.BASE_LANGUAGE or lang not in SW.available():
+        return []
+    out: list[tuple[str, str]] = []
+    for name, words in SW.table(SW.BASE_LANGUAGE).items():
+        for w in words:
+            if any(f"{a}{w}{b}" in text for a, b in _MARKS):
+                pair = (w, SW.written(name, lang))
+                if pair not in out and pair[0] != pair[1]:
+                    out.append(pair)
+    return out
+
+
 def procedure(version: str) -> str:
     """이행표에서 그 판의 실행 절차 칸."""
     return M.existing(spec_root() / M.TABLE_REL).get(version, "").strip()
@@ -176,6 +198,10 @@ def nxt(root: Path) -> int:
     proc = procedure(v)
     print(DL.t("edition.procedure", procedure=proc) if proc else
           DL.t("edition.procedure_empty"))
+    # 🔴 규격 문장은 한국어 그대로 보인다 — 문서 언어가 한국어가 아니면 곁에 구조 낱말 대응을 함께(DD-RM-92 «규격 문서 문장»)
+    pairs = struct_pairs(proc, SW.doc_language(root)) if proc else []
+    if pairs:
+        print(DL.t("edition.struct_pairs", pairs=" · ".join(f"{k} → {v}" for k, v in pairs)))
     print(DL.t("edition.when_done", root=root, version=v))
     warn_other_roots(root)
     return 0

@@ -44,6 +44,15 @@ class Catalogs(unittest.TestCase):
             for lang, book in self.books.items():
                 self.assertEqual(_fields(book[name]), _fields(text), f"{lang}:{name} 의 자리표시가 다르다")
 
+    def test_구조_낱말_자리표시는_표의_이름이다(self):
+        """`{@<중립 이름>}` 은 구조 낱말표에 있는 이름이어야 한다 — 없으면 채워지지 않고 그대로 나온다(DD-RM-92 · DD-RM-90)."""
+        import struct_words as W
+        names = set(W.table(W.BASE_LANGUAGE))
+        for lang, book in self.books.items():
+            for name, text in book.items():
+                for slot in DL.STRUCT_SLOT.findall(text):
+                    self.assertIn(slot, names, f"{lang}:{name} 의 자리표시 {{@{slot}}} 가 구조 낱말표에 없다")
+
     def test_빈_문장이_없다(self):
         for lang, book in self.books.items():
             for name, text in book.items():

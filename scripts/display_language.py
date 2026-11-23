@@ -17,10 +17,12 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
 import device_config
+import struct_words  # 구조 낱말 자리표시를 문서 언어 낱말로 채운다(DD-RM-92)
 
 DEFAULT_LANGUAGE = "ko"
 PROJECT_CONFIG = ".doccheck.json"
@@ -62,6 +64,22 @@ def catalog(lang: str) -> dict[str, str]:
     return _books[lang]
 
 
+# 구조 낱말 자리표시 — `{@<중립 이름>}` (DD-RM-92 · 3-3 물음 1 가)
+#   🔴 다른 자리표시(`{name}`)보다 «먼저» 채운다 — 채운 낱말에는 중괄호가 없어 뒤의 채우기와 부딪히지 않는다.
+#   🔴 표에 없는 이름은 그대로 둔다 — 사전 대조 시험이 짚는다(DD-RM-90).
+STRUCT_SLOT = re.compile(r"\{@([a-z_]+(?:\.[a-z_]+)+)\}")
+
+
+def fill_struct(text: str, doc_lang: str | None) -> str:
+    """문장 안의 구조 낱말 자리표시를 그 문서 언어 표의 «쓰는 낱말» 로 바꾼다 — 고를 수 없는 언어면 한국어 낱말."""
+    def one(m: re.Match) -> str:
+        try:
+            return struct_words.written(m.group(1), doc_lang or struct_words.BASE_LANGUAGE)
+        except KeyError:
+            return m.group(0)
+    return STRUCT_SLOT.sub(one, text) if "{@" in text else text
+
+
 class _Keep(dict):
     """넘기지 않은 자리표시는 그대로 둔다 — 값이 빠졌다는 것이 보이게."""
 
@@ -69,15 +87,17 @@ class _Keep(dict):
         return "{" + key + "}"
 
 
-def message(name: str, lang: str, /, **values: object) -> str:
+def message(name: str, lang: str, /, *, doc_lang: str | None = None, **values: object) -> str:
     """알림 이름으로 그 언어의 문장을 꺼내 자리표시를 채운다.
 
     그 언어에 사전이 없으면 한국어 사전을 쓰고, 이름이 없으면 이름 자체를 낸다.
+    구조 낱말 자리표시는 `doc_lang`(없으면 묶인 문서 언어 · 그것도 없으면 한국어)의 낱말로 먼저 채운다(DD-RM-92).
     """
     book = catalog(lang) if lang in available() else catalog(DEFAULT_LANGUAGE)
     text = book.get(name)
     if text is None:
         return name
+    text = fill_struct(text, doc_lang if doc_lang is not None else _doc_bound)
     try:
         return text.format_map(_Keep({k: str(v) for k, v in values.items()}))
     except (ValueError, IndexError):
@@ -126,7 +146,7 @@ def resolve(root: Path) -> str:
 
 def say(name: str, root: Path, /, **values: object) -> str:
     """그 루트의 표시 언어로 알림 문장을 꺼낸다 — 출력하는 자리가 부른다."""
-    return message(name, resolve(root), **values)
+    return message(name, resolve(root), doc_lang=struct_words.doc_language(Path(root)), **values)
 
 
 # ── 도구가 한 번 고르고 여러 번 꺼낸다 ──────────────────────────────────────
@@ -134,12 +154,14 @@ def say(name: str, root: Path, /, **values: object) -> str:
 #    고르는 함수는 여전히 `resolve` 하나다(DD-RM-88) — 여기는 그 답을 기억해 둘 뿐이다.
 #    `bind` 를 부르지 않은 채(시험이 함수를 바로 부를 때) `t` 를 부르면 지금 폴더로 한 번 고른다.
 _bound: str | None = None
+_doc_bound: str | None = None   # 그 루트의 문서 언어 — 구조 낱말 자리표시를 채울 때만 쓴다(DD-RM-92)
 
 
 def bind(root: Path) -> str:
-    """그 루트의 표시 언어를 골라 기억한다 — 고른 언어를 돌려준다."""
-    global _bound
+    """그 루트의 표시 언어를 골라 기억한다 — 고른 언어를 돌려준다. 문서 언어도 함께 기억한다(둘은 다른 축이다)."""
+    global _bound, _doc_bound
     _bound = resolve(root)
+    _doc_bound = struct_words.doc_language(Path(root))
     return _bound
 
 
@@ -163,8 +185,9 @@ def bind_from_argv(argv: list[str] | None = None, flags: tuple[str, ...] = ("--r
 
 def unbind() -> None:
     """기억한 언어를 지운다 — 시험이 쓴다."""
-    global _bound
+    global _bound, _doc_bound
     _bound = None
+    _doc_bound = None
 
 
 def t(name: str, /, **values: object) -> str:

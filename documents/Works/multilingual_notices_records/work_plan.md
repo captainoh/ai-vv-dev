@@ -84,7 +84,7 @@ tag: t617364178245
 
 | 이름 | 구조 낱말 자리표시 | 남길 것 | 옮길 것 |
 |---|---|---|---|
-| `D15.use_alias_form` | `label.target`(«대상» 기록 행) | `[별명]` 표기 틀 — 4.2 (나) | — |
+| `D15.use_alias_form` | `label.target`(«대상» 기록 행) | — | `[별명]` 표기 틀 → `[alias]` — 4.2 (나) 와 같은 갈래 |
 | `D20.use_queue_row` | `label.queue` | — | — |
 | `D21.lower_row_many_docs` | `label.child` | — | — |
 | `D23.adr_closed_item_fix` | `label.origin` · `label.background` · `label.queue` | «일부»(대기열 칸의 값 — 정의 밖) | — |

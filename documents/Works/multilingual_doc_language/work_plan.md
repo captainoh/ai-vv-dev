@@ -19,7 +19,9 @@ status: draft
 | **변경 대상** | `documents/Decisions/0046_document_language_structural_words.md`(새 ADR — 번호는 들일 때 기준 가지의 다음 번호로 다시 본다) · `documents/Integration_Test/Integration_Test.md`(새 시험 항목) |
 | **변경 대상** | `documents/Works/multilingual_doc_language/work_plan.md` · `documents/Works/multilingual_doc_language/work_task.md` · `documents/Works/multilingual_doc_language/walkthrough.md` |
 | **고칠 안만** | 구현 묶음 3-1 ~ 3-3 의 파일(6 절 표) — 각 묶음이 자기 계획 단계에서 «변경 대상» 으로 확정한다 · 설계 파일은 사슬 층 걸음 3 에서 확정한다 — 위 후보 밖이 되면 멈추고 알린다 |
-| **고치지 않는 것** | 규격 문서 번역 — [SR-144]<!--r110601899456--> 그대로 · skill 본문 — 한국어 하나 · 표시 언어의 알림 문장 — 묶음 2 가 끝냈다 · 폴더 이름 어휘(`Works` · `Implementation` · `Project_Task` · `completed_`) — [ADR-0023](../../Decisions/0023_reject_externalizing_spec_vocabulary.md)<!--r266369460375--> 그대로 · `obsidian/chain-review`(`Q-512`) · PowerShell 주석 도움말(`Q-520`) |
+| **고칠 안만** | 3-1 후보: `documents/documentation_system/042_non_chain.md`(583행 «옮기는 것은 본문뿐이다 — 구조 낱말은 그대로») · `documents/documentation_system/980_glossary.md` · `documents/SDD/020_SDD_rule_monitoring/980_glossary.md` · `documents/Implementation/rule_monitoring/display_language/feature_plan.md`(«문서 본문 언어» 낱말 — «문서 언어» 로 맞출지 그 층에서 판정 · 설계 용어집은 사슬 층 걸음 3 에서 봐도 된다) |
+| **고칠 안만** | 3-2 후보: `skills/doc-language/SKILL.md`(6 · 124행) · `skills/doc-work/references/skeleton.md`(33행 «구조 낱말은 그대로») |
+| **고치지 않는 것** | 규격 문서 번역 — [SR-144]<!--r110601899456--> 그대로 · skill 본문 — 한국어 하나 · 표시 언어의 알림 문장 — 묶음 2 가 끝냈다 · 폴더 이름 어휘(`Works` · `Implementation` · `Project_Task` · `completed_`) — [ADR-0023](../../Decisions/0023_reject_externalizing_spec_vocabulary.md)<!--r266369460375--> 그대로 · `obsidian/chain-review`(`Q-512`) · PowerShell 주석 도움말(`Q-520`) · `documents/Decisions/0045_display_language_message_catalog.md`(73행 — 박제 ADR) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-509` 칸 — 남은 몫 줄) · `documents/.doc_provenance.json` · `.ledger/root/` |
 | **들이기 단계에서 생성기가 맞출 파일** | `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Traceability.md` · `documents/Works/README.md` |
 | **제공 · 필요** | 제공 — 사슬 항목(`OC-0038` 개정 · `SR-146` 철회 · 새 `SR` · 새 · 개정 `DD` · 새 `IT` · 새 ADR) · 필요 — 장부의 번호 · skill `doc-ocd` · `doc-syrs` · `doc-sdd` · `scripts/struct_words.py`(`strip_gloss`) · `scripts/display_language.py`(언어를 고르는 함수) |
@@ -186,7 +188,8 @@ status: draft
 |---|---|---|
 | 2026-11-23 | 사람 «원격 가지도 지워주고, 새 session group 에서 Q-509 묶음을 진행해줘.» · «Q-509 묶음 3 — 위임(사슬 승인 포함)»(조정자 AI 세션이 전함) — 이번 걸음은 «Q-509 묶음 3 계획 멈춤» 까지 · 계획서 셋을 쓰고 커밋하지 않은 채 보고 | 이 계획서 · 진척 · 결과 보고 골격을 썼다(커밋하지 않음) · 남은 몫을 다시 셌다(3 절) · 물음 여덟(10 절) · 조정자 AI 세션에게 보고 |
 | 2026-11-23 | 조정자 AI 세션 «물음 1 ~ 6 · 8 은 모두 «가)» 로 승인합니다(위임). 물음 7(Q-519)은 사람의 답을 기다립니다.» — 결정 표 · 조정 기록에 적되 커밋하지 않는다 · 물음 7 의 답과 «작업 단계 시작» 때 커밋 | 결정 표에 한 행 · 진척 «최종 평가 목록» 에 한 행 · 커밋하지 않음 · 물음 7 대기 |
-| 2026-11-23 | 사람 «Q-519 따로 둔다»(조정자 AI 세션이 전함) · 조정자 «작업 단계 시작» — 장부 병렬 가지 `aas-worker-20261123` 물결 1 · 이번 걸음은 «Q-509 묶음 3 OCD 층» 멈춤까지 · «판 올림 예측» 첫 마디를 «안 올림» 으로 · 계획서 커밋(push 없음) | 물음 7 을 적고 «판 올림 예측» 첫 마디를 고쳐 계획서 셋을 커밋 · 사슬 층 걸음 1 로 |
+| 2026-11-23 | 사람 «Q-519 따로 둔다»(조정자 AI 세션이 전함) · 조정자 «작업 단계 시작» — 장부 병렬 가지 `aas-worker-20261123` 물결 1 · 이번 걸음은 «Q-509 묶음 3 OCD 층» 멈춤까지 · «판 올림 예측» 첫 마디를 «안 올림» 으로 · 계획서 커밋(push 없음) | 물음 7 을 적고 «판 올림 예측» 첫 마디를 고쳐 계획서 셋을 커밋(`5415e715`) · 사슬 층 걸음 1 — `OC-0038` 고침 · 표면 물음 5 · 지적 0 · 멈춤 «Q-509 묶음 3 OCD 층» 보고 |
+| 2026-11-23 | 조정자 «Q-509 묶음 3 OCD 층 — 아래 한 줄을 고치는 조건으로 승인합니다(위임).» — 전제의 «문서 본문 언어와 따로 정하고» → «문서 언어와 따로 정하고» · 계획서에 3-1 · 3-2 후보 자리를 더한다 · 번호 `SR-227` · `SR-228` · `SR-229` · 이번 걸음은 «Q-509 묶음 3 SyRS 층 — SR-146 철회 승인» 까지 | 한 줄 고침 · 후보 자리를 «고칠 안만» 두 행으로 · OCD 층 커밋 · 사슬 층 걸음 2 로 |
 
 ## 결정
 

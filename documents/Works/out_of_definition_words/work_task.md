@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t326025102912
 ---
 
@@ -10,8 +10,8 @@ tag: t326025102912
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 구현 — 멈춤 «Q-521 작업 멈춤» |
-| **다음 작업** | 조정자 AI 세션의 «Q-521 작업 멈춤» 승인 → 들이기(판 올림 · 완료 기록 · `Q-521` 칸 닫기) |
+| **현재 단계** | 끝 — 완료 808차 · 판 `v8.324` |
+| **다음 작업** | 없음 — 조정자가 «최종 평가 — Q-521» 로 사람에게 올린다 |
 | **차단 요소** | 없음 |
 
 ---
@@ -23,7 +23,7 @@ tag: t326025102912
 | 1 | 계획 단계 — 계획 · 진척 · 결과 보고 골격 · 다시 세기 · 멈춤 «Q-521 계획» | 끝(2026-11-23 · 물음 1 ~ 5 조정자 위임 «가)» · 계획 커밋) |
 | 2 | 사슬 층 — `OCD` 그대로 · `SyRS`(`SR-231`) · `SDD` · 시험 계획 — 층마다 멈춤 | 끝(2026-11-23 · `SR-231` ~ `SR-233` · [DD-RM-91] · [DD-RM-92] · [DD-DS-30] · `IT-52` · 조정자 위임 승인) |
 | 3 | 구현 — Phase 셋(`doc_checker` 307 · `seed_tool` 16 · `display_language` 9) · 멈춤 «Q-521 작업 멈춤» | 끝(2026-11-23 · 멈춤 «Q-521 작업 멈춤») |
-| 4 | 들이기 — 판 올림 · 완료 기록 · `Q-521` 칸 닫기 | 대기 |
+| 4 | 들이기 — 판 올림 · 완료 기록 · `Q-521` 칸 닫기 | 끝(2026-11-23 · `v8.324` · 완료 808차) |
 
 ## 기록
 
@@ -43,10 +43,11 @@ tag: t326025102912
 - **2026-11-23** — 시험 계획 층: `IT-52` 신설(읽기 · 심기 · 알림이 가리키는 낱말 · 표에 없는 말 · 한국어 project 판정 그대로 — 셋이 영어 문서 project 한 벌을 함께 써서 한 항목) · `verifies` 에 `SR-231` ~ `SR-233` · 시험 계획 변경이력. SyRS · SDD 커밋 `d92dfa36`.
   `check_all`: `D13` · `D25` 0 · `W5` +1 · `W6` +2 는 전부터 · 신선도 쌍 1 찍음 · 시험 계획은 표면 검토 대상이 아니다 · 멈춤 «Q-521 시험 계획 층»(커밋하지 않음).
 - **2026-11-23** — 조정자 위임 승인 «Q-521 시험 계획 층» · 시험 계획 층 커밋 · 구현에 들어갔다(번호 `Phase-rule_monitoring.doc_checker-307` · `Phase-documentation_system.seed_tool-16` · `Phase-rule_monitoring.display_language-9`).
+- **2026-11-23** — 조정자 위임 승인 «Q-521 작업 멈춤» · 들이기. [DD-RM-91] «읽는 자리» 문단을 실물에 맞춤(`9827d4b6` · 표면 직접 회차 물음 2 · 지적 0) · 판 `v8.324`(이행 없음) · Phase 셋 닫음 · 결과 보고 · 완료 808차 · `Q-521` 칸 닫음.
 - **2026-11-23** — 구현. 시험 계획 층 커밋 `3c2f1f7c`.
   검사(`0fa4431f`) — 낱말표 두 벌에 정의 밖 이름 27 · 검사 자리 `D34` · `D26` · `D48` · `D49` · `D67` · `W8` · `D5` · «미정» 목록 · `surface_candidates` 가 표의 이름으로 고른다 · `D10` · `D56` · `D61` 은 칸 차례로 읽어 고칠 자리가 없었다.
   심기(`0f31a248`) — `localize` 가 줄머리 · 머리글 열 이름 · 차단 값 · 제외 값을 바꾸고 예정 행은 차단 값을 표에서 고른다.
-  알림(`91b6994a`) — 31 이름 가운데 19 를 자리표시로 · 12 는 남겼다(갈래 8 · 9 · 10 이 7 · 표에 없는 낱말 5) — [Phase 9](../../Implementation/rule_monitoring/display_language/feature_task/phase_09.md) 1 절.
+  알림(`91b6994a`) — 31 이름 가운데 19 를 자리표시로 · 12 는 남겼다(갈래 8 · 9 · 10 이 7 · 표에 없는 낱말 5) — [Phase 9](../../Implementation/rule_monitoring/display_language/feature_task/phase_09.md)<!--r810482728515--> 1 절.
   시험(`73ff26a6`) — 새 `tests/test_out_of_definition_words.py` 7 건([IT-52]) · 문서(Phase 셋 · `doc-language` skill 84 · 88행).
   한국어 project 그대로 — 이 저장소 지적 48 · 심은 project 셋(제품형 34 · 도구형 11 · module형 9)의 지적이 바꾸기 전과 같고, 심은 문서는 무작위 Tag 번호 말고 바이트 같다.
   `feature_plan` 셋은 이미 해당 설계 항목을 `implements` 에 가졌다 — 고치지 않았다.
@@ -56,6 +57,11 @@ tag: t326025102912
 - 갈래 8 — 비밀 등급 정책 표의 값(«커밋 안 함» · «내보냄») · 정책 문서가 드물어 옮기지 않는다(조정자 위임 결정 물음 2 가).
 - 갈래 9 — Tag 사전의 «문서명» 열 · 사전은 생성물이라 사람이 쓰지 않는다(같은 결정).
 - 갈래 10 — 진척의 «부딪힘 풀이» 표 · 병렬 작업자 몫이라 옮기지 않는다(같은 결정).
+- 알림 31 이름 가운데 자리표시로 옮기지 않은 12(조정자 위임 결정 — 작업 멈춤 승인) —
+  갈래 8(비밀 등급 정책 값): `D57.uncommitted_grade_exported` · `D58.uncommitted_grade_tracked` · `D59.uncommitted_grade_not_ignored` ·
+  갈래 9(Tag 사전 «문서명» 열): `D53.trace_id_anchor_alias_mismatch_fix` · `D53.trace_id_heading_no_anchor_fix` · `D55.closed_fix` ·
+  갈래 10(«부딪힘 풀이» 표): `H1.ledger_landing` ·
+  표에 없는 낱말: `D21.owner_only`(«어디가 갖나») · `D28.no_self_check_section`(«자기검사» 절) · `D69.doc_large_enough_to_split_fix`(skill 절 이름) · `L3.place_banner`(배너 문구) · `D61.req_not_in_verifies_fix`(시험 항목 표의 «요구» 칸 — 칸 차례로 읽는다).
 
 ## 조정 기록
 
@@ -67,6 +73,7 @@ tag: t326025102912
 | 2026-11-23 | 조정자 ««Q-521 SyRS 층» 승인(위임) — SR-231 그대로 받고, 물음은 가) 입니다(위임 결정). SR-232 를 더해 SyRS 층을 가지에 커밋하고(push · main 들이기 없음) SDD 층으로 갑니다.» · 번호 `SR-232` · `IT-52` | `SR-232` · SyRS 층 커밋 · `SDD` 층 |
 | 2026-11-23 | 조정자 ««Q-521 SDD 층» 승인(위임) — 물음은 가) 입니다(위임 결정). SR-233 과 DD-RM-92 한 행을 더해 SyRS · SDD 를 가지에 커밋하고 시험 계획 층으로 갑니다.» · 번호 `SR-233` | `SR-233` · [DD-RM-92] 행 · SyRS · SDD 커밋 · 시험 계획 층 |
 | 2026-11-23 | 조정자 ««Q-521 시험 계획 층» 승인(위임) — SR-233 · DD-RM-92 행 · IT-52 그대로 가지에 커밋하고 구현으로 갑니다. 이번 걸음은 «Q-521 작업 멈춤»(구현 · 회귀 끝 · 들이기 전)까지입니다.» · 번호 Phase 셋 · 조건: 한국어 project 의 지적 · 생성물이 바뀌지 않음을 보고에 | 시험 계획 층 커밋 · 구현 · 멈춤 «Q-521 작업 멈춤» |
+| 2026-11-23 | 조정자 ««Q-521 작업 멈춤» 승인(위임) — 이어서 «들이기 단계 시작»: 사슬 층과 구현을 한 번에 main 에 들이고 Q-521 을 닫습니다(판 v8.324 예측).» · 남긴 12 받음 · 정할 것: DD-RM-91 «읽는 자리» 문단을 실물에 맞춰 다듬는다(문장 꼴 지정) | [DD-RM-91] 다듬기 · 판 `v8.324` · 닫기 · 완료 808차 · 장부 land · 원래 작업 폴더 ff · push · `sync_all` |
 
 ## 최종 평가 목록
 
@@ -77,8 +84,13 @@ tag: t326025102912
 | 3 | `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md` «DD-RM-91» · `260_display_language.md` «DD-RM-92» · `documents/SDD/040_SDD_documentation_system/031_seed.md` «DD-DS-30» · `015_chain_seed.md` «SR-233» · `Traceability.md` §4.1 · §4.2 · SyRS · SDD 커밋 `d92dfa36` | SDD 층 — 정의 밖 갈래 · 범위 일곱 · 읽는 자리 이름 고르기 · seed 심기 · 알림 자리표시 · `SR-233` 신설(`SR-229` 꼴) | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-521 SDD 층» 승인(위임) — 물음은 가) 입니다(위임 결정).» |
 | 4 | `scripts/struct_vocab/en.json`(구현 때) · 계획서 «결정» | 영어 낱말 표 — en 알림 사전에 이미 있는 말에 맞춤(«What situation» · «When it goes wrong» · Requirement · Verification · Rationale · Section · Deliverable · unmet · Undecided · Blocker · Fulfilment declaration) · 새 말(Actors · Precondition · Flow · Example item · Design · No blocker · Blocked · by definition · by scope · conditional) | 조정자 «영어 낱말 최종 표 받습니다 — «사전과 같은 말» 을 길이보다 앞세운 판단»(위임) |
 | 5 | `documents/Integration_Test/Integration_Test.md` «IT-52» · `verifies` · 시험 계획 층 커밋 `3c2f1f7c` | 시험 계획 층 — `IT-52` 한 항목(읽기 · 심기 · 알림 · 표에 없는 말 · 한국어 판정 그대로) | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-521 시험 계획 층» 승인(위임)» |
+| 6 | 구현 커밋 `0fa4431f` · `0f31a248` · `91b6994a` · `73ff26a6` · `93075b86` · Phase 셋 | 작업 멈춤 — 검사 · 심기 · 알림 19 · 시험 · 한국어 project 그대로 | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-521 작업 멈춤» 승인(위임)» |
+| 7 | `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md` «DD-RM-91» «읽는 자리» 문단 · `SDD_RM` 변경이력 · 커밋 `9827d4b6` | `검사 D10` · `D56` · `D61` 을 목록에서 빼고 «칸을 차례로 읽는다» 한 줄 | 조정자 «DD-RM-91 «읽는 자리» 문단은 실물에 맞춰 다듬습니다 — 설계가 사실과 다르면 다음 사람이 없는 자리를 찾습니다.»(위임 결정) |
+| 8 | 이 진척 «남은 몫» · [Phase 9](../../Implementation/rule_monitoring/display_language/feature_task/phase_09.md)<!--r810482728515--> 1 절 | 알림 31 가운데 12 를 한국어로 남김 — 갈래 8 ~ 10 의 7 · 표에 없는 낱말 5 | 조정자 «알림 31 가운데 19 만 옮기고 12 … 를 남긴 판단 받습니다»(위임) |
 
 ## 변경이력
+
+- **2026-11-23 (7차)** — 작업 멈춤 승인 · 들이기 · 남은 12 · 최종 평가 6 ~ 8 · 닫음(Claude Opus 5.5).
 
 - **2026-11-23 (6차)** — 구현 기록 · 멈춤 «Q-521 작업 멈춤»(Claude Opus 5.5).
 

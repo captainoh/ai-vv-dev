@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t264341611623
 ---
 
-## Phase 16 — seed 가 정의 밖 낱말도 문서 언어 표의 낱말로 심는다 (2026-11-23)
+## Phase 16 ✅ — seed 가 정의 밖 낱말도 문서 언어 표의 낱말로 심는다 (2026-11-23)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -15,7 +15,7 @@ tag: t264341611623
 | **조율** | [Q-521 계획서](../../../../Works/out_of_definition_words/work_plan.md)<!--r788719572744--> — 이 Phase 는 그 작업의 심기 몫이다 |
 | **변경 대상** | `scripts/struct_words.py`(`localize`) · `scripts/seed_docs.py`(예정 행의 차단 칸 값) |
 | **시험** | [IT-52]<!--r158644599342--> — `tests/test_out_of_definition_words.py` |
-| **상태** | 작업 멈춤 «Q-521 작업 멈춤»(2026-11-23) — 들이기 전 |
+| **상태** | 닫았다(2026-11-23) — 조정자 위임 승인 «Q-521 작업 멈춤» · [완료 808차](../../../../Project_Task/completed_781_810/entry_2026-11-23_q521_out_of_definition_words.md)<!--r891109666103--> · 판 `v8.324` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123-2` |
 
 ### 조정 기록

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t788719572744
 ---
 
@@ -11,7 +11,7 @@ tag: t788719572744
 | 항목 | 내용 |
 |------|------|
 | **승인** | 사람 «Q-521을 진행하고자 함.» · «위임(사슬 승인 포함)»(2026-11-23 · 조정자 물음 «Q-521 에 위임을 줄까요?» 의 답) — 계획 물음과 사슬 층 승인은 조정자 AI 세션 · 끝에 «최종 평가 — Q-521» 로 사람에게 |
-| **대기열** | [Q-521]<!--r891109666103--> 전체 |
+| **대기열** | [Q-521](../../Project_Task/completed_781_810/entry_2026-11-23_q521_out_of_definition_words.md)<!--r891109666103--> 전체 |
 | **변경 대상** | (물음 1 가)) `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md`(새 요구 하나 — [SR-227]<!--r572360175051--> 곁 · 넓히지 않고 신설) · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md`(§4.1 · §4.2 행) |
 | **변경 대상** | (물음 1 가)) `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md`([DD-RM-91]<!--r358318052856--> 표에 «정의 밖 낱말» 갈래 · 새 설계 항목 하나 또는 [DD-RM-91]<!--r358318052856--> 의 한 행) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring.md`(`implements`) · `documents/Integration_Test/Integration_Test.md`(새 시험 항목 하나) |
 | **변경 대상** | (구현 — 물음 2 가) · 4 가)) `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json`(새 갈래 이름) · `scripts/check_docs.py`(`검사 D26` · `D34` · `D48` · `D49` · `D61` · `D10` · `D56` · `D67` · `W8` · `D5` 가 표의 낱말을 받게) · `scripts/gen_common.py`(«미정» 표지) · `scripts/surface_candidates.py`(같은 낱말을 찾는 자리) · `scripts/seed_docs.py`(심을 때 문서 언어 낱말) · `scripts/messages/ko.json` · `scripts/messages/en.json`(31 이름의 낱말을 자리표시로 — 3-3 꼴 `{@<이름>}`) |
@@ -28,7 +28,7 @@ tag: t788719572744
 | **판 올림 예측** | 올림(추정) — 문서 언어가 `ko` 가 아닌 루트에서 검사가 영어 값 · 줄머리 · 열 이름을 받고 seed 가 그 낱말로 심는다 · 이행은 «없음»(한국어 낱말은 그대로 받는다) · 사슬 층은 안 올림 · 물음 1 나) 면 안 올림 |
 | **검사 무게** | 사슬 층은 가벼움 · 구현은 무거움 — 회귀 전체 · 사전 대조 · `check_all` · `sync_all`(skill `doc-language` 를 고친다) |
 | **조율** | 자리가 여럿이다(`rule_monitoring/doc_checker` · `rule_monitoring/display_language` · `documentation_system/seed_tool`) — 조율형([체계 §4.8.8]<!--r135776853986-->) · 계획 단계는 `Works/<issue>/` |
-| **재료** | [Q-521]<!--r891109666103--> 칸 · [3-2 계획서](../multilingual_seed_language/work_plan.md)<!--r738344412240--> 물음 2 · [3-3 계획서](../multilingual_notices_records/work_plan.md)<!--r617364178245--> 4.2 절 · 요구 [SR-227]<!--r572360175051--> · 설계 [DD-RM-91]<!--r358318052856--> · skill `doc-language` 84 · 88행 |
+| **재료** | [Q-521](../../Project_Task/completed_781_810/entry_2026-11-23_q521_out_of_definition_words.md)<!--r891109666103--> 칸 · [3-2 계획서](../multilingual_seed_language/work_plan.md)<!--r738344412240--> 물음 2 · [3-3 계획서](../multilingual_notices_records/work_plan.md)<!--r617364178245--> 4.2 절 · 요구 [SR-227]<!--r572360175051--> · 설계 [DD-RM-91]<!--r358318052856--> · skill `doc-language` 84 · 88행 |
 | **진척** | [work_task.md](work_task.md)<!--r326025102912--> · 결과는 [walkthrough](walkthrough.md)<!--r116553522273--> |
 
 **최종 업데이트:** 2026-11-23 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123-2`
@@ -171,9 +171,13 @@ tag: t788719572744
 
 ## 결과
 
-(작업이 끝나면 채운다)
+**2026-11-23 닫았다** — 사슬 층 셋(`SR-231` ~ `SR-233` · [DD-RM-91] · [DD-RM-92] · [DD-DS-30] · `IT-52`) · 검사 · 심기 · 알림 19 이름 · 시험 `test_out_of_definition_words` · 판 `v8.324`(이행 없음) · 완료 808차.
+한국어 project 의 지적 · 심은 문서는 그대로다.
+계획과 달라진 것은 [결과 보고](walkthrough.md)<!--r116553522273--> 가 갖는다 — 알림 31 가운데 19 만 표의 낱말을 가리켰고, 설계의 «읽는 자리» 문단을 실물에 맞춰 다듬었다.
 
 ## 변경이력
+
+- **2026-11-23 (4차)** — 결과 · 닫음(Claude Opus 5.5).
 
 - **2026-11-23 (3차)** — 물음 1 ~ 5 «가)» 와 영어 낱말 확인 자리를 «결정» 절에(Claude Opus 5.5).
 

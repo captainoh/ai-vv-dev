@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-11-23
-status: draft
+status: closed
 tag: t284685492776
 ---
 
-## Phase 307 — 검사가 글자 그대로 읽는 정의 밖 낱말을 낱말표의 이름으로 고른다 (2026-11-23)
+## Phase 307 ✅ — 검사가 글자 그대로 읽는 정의 밖 낱말을 낱말표의 이름으로 고른다 (2026-11-23)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -15,7 +15,7 @@ tag: t284685492776
 | **조율** | [Q-521 계획서](../../../../Works/out_of_definition_words/work_plan.md)<!--r788719572744--> — 이 Phase 는 그 작업의 검사 몫이다 |
 | **변경 대상** | `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/check_docs.py` · `scripts/gen_common.py` · `scripts/surface_candidates.py` |
 | **시험** | [IT-52]<!--r158644599342--> — `tests/test_out_of_definition_words.py` |
-| **상태** | 작업 멈춤 «Q-521 작업 멈춤»(2026-11-23) — 들이기 전 |
+| **상태** | 닫았다(2026-11-23) — 조정자 위임 승인 «Q-521 작업 멈춤» · [완료 808차](../../../../Project_Task/completed_781_810/entry_2026-11-23_q521_out_of_definition_words.md)<!--r891109666103--> · 판 `v8.324` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261123-2` |
 
 ### 조정 기록

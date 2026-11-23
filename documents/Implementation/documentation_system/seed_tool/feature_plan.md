@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-10-23
+updated: 2026-11-23
 status: draft
 tag: t265737517530
 implements: [DD-DS-13, DD-DS-14, DD-DS-15, DD-DS-30]

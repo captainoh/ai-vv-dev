@@ -82,13 +82,17 @@ tag: t326025102912
 | 1 | `documents/Works/out_of_definition_words/work_plan.md` 7 절 물음 1 ~ 5 · «결정» 절 · 계획 커밋 `e2568f58` | 새 요구 하나 · 범위 1 ~ 7(8 ~ 10 은 남은 몫) · OCD 그대로 · 구현 하나(Phase 둘 또는 셋) · 정의 안 둘을 표에 | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-521 계획 멈춤» — 물음 1 ~ 5 모두 «가)» 로 승인합니다(위임).» |
 | 2 | `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md` «SR-231» · «SR-232» · `documents/Traceability.md` §4.1 · SyRS 층 커밋 `5d69b529` | SyRS 층 — `SR-231`(검사가 읽는 정의 밖 낱말도 문서 언어로) · `SR-232`(심는 도구도 그 낱말로 — `SR-228` 꼴) · `OCD` 고치지 않음 | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-521 SyRS 층» 승인(위임) — SR-231 그대로 받고, 물음은 가) 입니다(위임 결정).» |
 | 3 | `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md` «DD-RM-91» · `260_display_language.md` «DD-RM-92» · `documents/SDD/040_SDD_documentation_system/031_seed.md` «DD-DS-30» · `015_chain_seed.md` «SR-233» · `Traceability.md` §4.1 · §4.2 · SyRS · SDD 커밋 `d92dfa36` | SDD 층 — 정의 밖 갈래 · 범위 일곱 · 읽는 자리 이름 고르기 · seed 심기 · 알림 자리표시 · `SR-233` 신설(`SR-229` 꼴) | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-521 SDD 층» 승인(위임) — 물음은 가) 입니다(위임 결정).» |
-| 4 | `scripts/struct_vocab/en.json`(구현 때) · 계획서 «결정» | 영어 낱말 표 — en 알림 사전에 이미 있는 말에 맞춤(«What situation» · «When it goes wrong» · Requirement · Verification · Rationale · Section · Deliverable · unmet · Undecided · Blocker · Fulfilment declaration) · 새 말(Actors · Precondition · Flow · Example item · Design · No blocker · Blocked · by definition · by scope · conditional) | 조정자 «영어 낱말 최종 표 받습니다 — «사전과 같은 말» 을 길이보다 앞세운 판단»(위임) |
+| 4 | `scripts/struct_vocab/en.json`(구현 때) · 계획서 «결정» · 구현 커밋 `0fa4431f` | 영어 낱말 표 — en 알림 사전에 이미 있는 말에 맞춤(«What situation» · «When it goes wrong» · Requirement · Verification · Rationale · Section · Deliverable · unmet · Undecided · Blocker · Fulfilment declaration) · 새 말(Actors · Precondition · Flow · Example item · Design · No blocker · Blocked · by definition · by scope · conditional) | 조정자 «영어 낱말 최종 표 받습니다 — «사전과 같은 말» 을 길이보다 앞세운 판단»(위임) |
 | 5 | `documents/Integration_Test/Integration_Test.md` «IT-52» · `verifies` · 시험 계획 층 커밋 `3c2f1f7c` | 시험 계획 층 — `IT-52` 한 항목(읽기 · 심기 · 알림 · 표에 없는 말 · 한국어 판정 그대로) | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-521 시험 계획 층» 승인(위임)» |
 | 6 | 구현 커밋 `0fa4431f` · `0f31a248` · `91b6994a` · `73ff26a6` · `93075b86` · Phase 셋 | 작업 멈춤 — 검사 · 심기 · 알림 19 · 시험 · 한국어 project 그대로 | 사람 «위임(사슬 승인 포함)»(2026-11-23) · 조정자 ««Q-521 작업 멈춤» 승인(위임)» |
 | 7 | `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md` «DD-RM-91» «읽는 자리» 문단 · `SDD_RM` 변경이력 · 커밋 `9827d4b6` | `검사 D10` · `D56` · `D61` 을 목록에서 빼고 «칸을 차례로 읽는다» 한 줄 | 조정자 «DD-RM-91 «읽는 자리» 문단은 실물에 맞춰 다듬습니다 — 설계가 사실과 다르면 다음 사람이 없는 자리를 찾습니다.»(위임 결정) |
-| 8 | 이 진척 «남은 몫» · [Phase 9](../../Implementation/rule_monitoring/display_language/feature_task/phase_09.md)<!--r810482728515--> 1 절 | 알림 31 가운데 12 를 한국어로 남김 — 갈래 8 ~ 10 의 7 · 표에 없는 낱말 5 | 조정자 «알림 31 가운데 19 만 옮기고 12 … 를 남긴 판단 받습니다»(위임) |
+| 8 | 이 진척 «남은 몫» · [Phase 9](../../Implementation/rule_monitoring/display_language/feature_task/phase_09.md)<!--r810482728515--> 1 절 · 들이기 커밋 `49b0a51a` | 알림 31 가운데 12 를 한국어로 남김 — 갈래 8 ~ 10 의 7 · 표에 없는 낱말 5 | 조정자 «알림 31 가운데 19 만 옮기고 12 … 를 남긴 판단 받습니다»(위임) |
+
+**2026-11-23 사람 «둘 다 최종 평가 통과»** — 위 행 전체(조정자 물음 «Q-521 · Q-523 의 최종 평가를 어떻게 할까요?» 의 답).
 
 ## 변경이력
+
+- **2026-11-23 (8차)** — 닫힌 문서에 사람의 최종 평가 결과만 더했다 — «둘 다 최종 평가 통과» · 행 4 · 8 의 커밋 칸에 `0fa4431f` · `49b0a51a`(Claude Opus 5.5 · 작업자 AI 세션 `aas-worker-20261123-3` 이 조정자 지시로 대신 적음).
 
 - **2026-11-23 (7차)** — 작업 멈춤 승인 · 들이기 · 남은 12 · 최종 평가 6 ~ 8 · 닫음(Claude Opus 5.5).
 

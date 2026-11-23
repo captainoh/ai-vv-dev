@@ -258,6 +258,7 @@ tag: t489237488650
 | `anchor_lookup_timing` | [닻 번호를 «언제» 조회하나](anchor_lookup_timing/walkthrough.md)<!--r363056982653--> | 2026-08-26 |
 | `answer_log_and_req_tests` | [답변 로그와 요구 시험](answer_log_and_req_tests/walkthrough.md)<!--r636409573526--> | 2026-08-15 |
 | `answer_log_eol` | [답변 로그 줄끝 · 원인 축을 «형태» 로](answer_log_eol/walkthrough.md)<!--r787973084758--> | 2026-09-01 |
+| `answer_measure_by_language` | [Q-519 답변 측정의 형식 규칙을 언어마다](answer_measure_by_language/walkthrough.md)<!--r840978045991--> | 2026-11-23 |
 | `antigravity_alignment` | [Antigravity 쪽 정합을 실물로 다시 잰다(묶음 `W7`)](antigravity_alignment/walkthrough.md)<!--r598075761715--> | 2026-11-13 |
 | `antigravity_hook_port` | [감시 hook 을 Antigravity 로 넓혔다](antigravity_hook_port/walkthrough.md)<!--r880407384922--> | 2026-09-11 |
 | `antigravity_hook_timeout_q457` | [Antigravity hook 시간 상한이 평면 이벤트에도 듣나 `Q-457`](antigravity_hook_timeout_q457/walkthrough.md)<!--r709958103184--> | 2026-11-17 |

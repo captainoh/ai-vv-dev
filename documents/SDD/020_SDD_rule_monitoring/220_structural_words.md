@@ -102,7 +102,7 @@ source: [scripts/check_docs.py, scripts/gen_completed_index.py, scripts/struct_w
 
 - **공용 함수([SDD_RM §22.1]<!--r371928992937-->)는 표를 받아 견준다** — 병기를 떼는 일과 언어 낱말을 고르는 일을 같은 함수 줄기에 둔다. 자리마다 따로 고르지 않는다.
 - 하지 않는 것: project 가 낱말을 덮어쓰지 않는다 · 폴더 이름 어휘(`Works` · `Implementation` 등)는 이 표가 아니다([ADR-0023](../../Decisions/0023_reject_externalizing_spec_vocabulary.md)<!--r266369460375-->).
-- 왜 이 구조인가, 버린 대안은 무엇인가는 새 ADR([0046](../../Decisions/0046_document_language_structural_words.md))이 갖는다.
+- 왜 이 구조인가, 버린 대안은 무엇인가는 새 ADR([0046](../../Decisions/0046_document_language_structural_words.md)<!--r175151561383-->)이 갖는다.
 - 확인할 자리: `scripts/struct_words.py` — 표를 읽는 함수와 표 파일은 구현이 정한다.
 
 ## 변경이력

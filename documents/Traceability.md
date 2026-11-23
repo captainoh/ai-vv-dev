@@ -1,6 +1,6 @@
 ---
 type: traceability
-updated: 2026-11-20
+updated: 2026-11-23
 status: reviewed
 tag: t180225282494
 ---
@@ -27,20 +27,22 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 47 | 47 | 0 |
-| SyRS | 217 | 217 | 0 |
-| SDD | 162 | 162 | 0 |
-| Impl | 20 | 12 | 8 |
-| Test | 48 | — | — |
+| SyRS | 219 | 219 | 0 |
+| SDD | 165 | 162 | 3 |
+| Impl | 20 | 13 | 7 |
+| Test | 50 | — | — |
 
 ## 2. 끊긴 자리
 
 | 항목 | 어디서 멎나 |
 |---|---|
+| `DD-RM-91` | SDD — 아래가 받지 않았다 |
+| `DD-RM-92` | SDD — 아래가 받지 않았다 |
+| `DD-RM-93` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/edition_migration` | Impl — 아래가 받지 않았다 |
-| `Implementation/documentation_system/seed_tool` | Impl — 아래가 받지 않았다 |
 | `Implementation/rule_monitoring/spec_layer` | Impl — 아래가 받지 않았다 |
 | `Implementation/skills/pandoc_slide` | Impl — 아래가 받지 않았다 |
 | `Implementation/skills/repo_ops` | Impl — 아래가 받지 않았다 |

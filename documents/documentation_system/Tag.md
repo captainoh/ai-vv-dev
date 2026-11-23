@@ -395,7 +395,7 @@ tag: t185390181258
 | DD-RM-85 | `679743071955` | DD-RM-85 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.5.5 hook 이 부르는 python 은 «장치에서»… | 25 |
 | DD-RM-86 | `252669589737` | DD-RM-86 |  | 수동 | [020_overview.md](../SDD/020_SDD_rule_monitoring/020_overview.md) | `검사 D69` — 고쳐 나가는 문서가 나눌 만큼 커졌다 (… | 13 |
 | DD-RM-87 | `448901216770` | DD-RM-87 |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.14 `OCD` 도 «진입 파일 + 조각» 으로 읽는다… | 12 |
-| DD-RM-88 | `640568254027` | DD-RM-88 |  | 수동 | [260_display_language.md](../SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.1 표시 언어를 고르는 차례 — 이행 (DD-RM-88) | 37 |
+| DD-RM-88 | `640568254027` | DD-RM-88 |  | 수동 | [260_display_language.md](../SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.1 표시 언어를 고르는 차례 — 이행 (DD-RM-88) | 39 |
 | DD-RM-89 | `100471352443` | DD-RM-89 |  | 수동 | [260_display_language.md](../SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.2 알림 사전과 알림 이름 — · 이행 (DD-RM-8… | 38 |
 | DD-RM-90 | `368846094551` | DD-RM-90 |  | 수동 | [260_display_language.md](../SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.3 사전 대조와 이름 단언 — 이행 (DD-RM-90) | 26 |
 | DD-RM-91 | `358318052856` | DD-RM-91 |  | 수동 | [220_structural_words.md](../SDD/020_SDD_rule_monitoring/220_structural_words.md) | 22.5 구조 낱말표 — 중립 이름 · 언어마다의 낱말 — … | 38 |
@@ -860,7 +860,7 @@ tag: t185390181258
 | Q-517 | `978052838792` | Q-517 |  | 수동 | [entry_2026-11-20_q517_system_internals_split.md](../Project_Task/completed_781_810/entry_2026-11-20_q517_system_internals_split.md) | (파일) | 2 |
 | Q-518 | `981854147632` | Q-518 |  | 수동 | [entry_2026-11-20_q518_ledger_new_feature.md](../Project_Task/completed_781_810/entry_2026-11-20_q518_ledger_new_feature.md) | (파일) | 2 |
 | Q-519 | `765510127250` | Q-519 |  | 수동 | [entry_2026-11-23_q519_answer_marker_language.md](../Project_Task/completed_781_810/entry_2026-11-23_q519_answer_marker_language.md) | (파일) | 6 |
-| Q-520 | `719904716000` | Q-520 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
+| Q-520 | `719904716000` | Q-520 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
 | Q-521 | `891109666103` | Q-521 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | Q-522 | `877745460275` | Q-522 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 52 |
@@ -1021,7 +1021,7 @@ tag: t185390181258
 | SR-141 | `707159108785` | SR-141 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-141 · 검사와 생성기가 구조 낱말 뒤의 다른 언어 … | 9 |
 | SR-142 | `886899020309` | SR-142 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-142 · project 가 문서 본문 언어를 설정으로… | 10 |
 | SR-143 | `711315136367` | SR-143 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-143 · 한 project 안에서 같은 말은 같은 번… | 7 |
-| SR-144 | `110601899456` | SR-144 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-144 · 규격 문서와 작성예시를 다른 언어로 번역해 … | 7 |
+| SR-144 | `110601899456` | SR-144 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-144 · 규격 문서와 작성예시를 다른 언어로 번역해 … | 10 |
 | SR-145 | `951162587216` | SR-145 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | ~~SR-145~~ · 검사 · hook 알림 문장의 언어를… | 8 |
 | SR-146 | `117557327120` | SR-146 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | ~~SR-146~~ · 구조 낱말 자체를 다른 언어로 바꾸는… | 10 |
 | SR-147 | `873251336250` | SR-147 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-147 · 공개를 위해 작업 저장소의 이력을 다시 쓰는… | 6 |
@@ -1107,11 +1107,11 @@ tag: t185390181258
 | SR-22 | `173552441202` | SR-22 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-22 · 자격증명 이식 | 7 |
 | SR-220 | `829492292534` | SR-220 |  | 수동 | [011_compliance_watch.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md) | SR-220 · 고쳐 나가는 문서가 나눌 만큼 커지면 기계가… | 12 |
 | SR-221 | `217810825784` | SR-221 |  | 수동 | [014_anchor_scope.md](../SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md) | SR-221 · 병렬로 연 작업이 들이기 단계에서 넣는 새 … | 20 |
-| SR-222 | `381887520336` | SR-222 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-222 · 표시 언어는 project 설정이 정하고 장… | 17 |
-| SR-223 | `691588210526` | SR-223 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-223 · 알림은 표시 언어로 나오고, 언어가 달라도 … | 19 |
-| SR-224 | `564806331812` | SR-224 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-224 · 고를 수 있는 언어마다 모든 알림 문장이 있다 | 9 |
-| SR-225 | `303428930019` | SR-225 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-225 · 언어를 더할 때 코드를 고치지 않는다 | 17 |
-| SR-226 | `269511672715` | SR-226 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-226 · project 밖에서 도는 설치 안내는 설치… | 15 |
+| SR-222 | `381887520336` | SR-222 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-222 · 표시 언어는 project 설정이 정하고 장… | 19 |
+| SR-223 | `691588210526` | SR-223 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-223 · 알림은 표시 언어로 나오고, 언어가 달라도 … | 20 |
+| SR-224 | `564806331812` | SR-224 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-224 · 고를 수 있는 언어마다 모든 알림 문장이 있다 | 11 |
+| SR-225 | `303428930019` | SR-225 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-225 · 언어를 더할 때 코드를 고치지 않는다 | 21 |
+| SR-226 | `269511672715` | SR-226 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-226 · project 밖에서 도는 설치 안내는 설치… | 16 |
 | SR-227 | `572360175051` | SR-227 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-227 · 구조 낱말을 문서 언어의 낱말로 써도 한국어… | 16 |
 | SR-228 | `792114348500` | SR-228 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-228 · 심는 도구는 문서 언어의 구조 낱말로 심고,… | 10 |
 | SR-229 | `785721819214` | SR-229 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-229 · 도구가 내는 글이 구조 낱말을 가리킬 때는 … | 15 |
@@ -2257,7 +2257,7 @@ tag: t185390181258
 | hardcoding_audit | `239298267164` |  |  | 수동 | [hardcoding_audit.md](../Analysis/hardcoding_audit.md) | (파일) | 2 |
 | hooks 계획서 §3 | `122266629520` | hooks 계획서 |  | 자동 | [feature_plan.md](../Implementation/rule_monitoring/hooks/feature_plan.md) | 3. 도입 순서 — 옛 Unit 계획서 §6.x | 1 |
 | hooks_2026-11-11 | `311790527047` |  |  | 수동 | [hooks_2026-11-11.md](../Analysis/code_map/020_rule_monitoring/hooks_2026-11-11.md) | (파일) | 36 |
-| install | `701349874799` |  |  | 수동 | [install.md](../Guide/install.md) | (파일) | 29 |
+| install | `701349874799` |  |  | 수동 | [install.md](../Guide/install.md) | (파일) | 30 |
 | install §1 | `614660224842` | install |  | 자동 | [install.md](../Guide/install.md) | 1. 사전 준비 — 하나라도 없으면 멈춘다 | 6 |
 | install §1.3 | `255062187652` | install |  | 자동 | [install.md](../Guide/install.md) | 1.3 PowerShell 버전 주의 | 2 |
 | install §2 | `823653478601` | install |  | 자동 | [install.md](../Guide/install.md) | 2. 스킬·에이전트·명령 배포 | 2 |
@@ -3187,7 +3187,7 @@ tag: t185390181258
 | subtree-absorb §3 | `692840319059` | subtree-absorb |  | 자동 | [SKILL.md](../../skills/subtree-absorb/SKILL.md) | 3. 🔴 함정 11건 — 전부 실측이다 | 10 |
 | subtree-absorb §4 | `578308113331` | subtree-absorb |  | 자동 | [SKILL.md](../../skills/subtree-absorb/SKILL.md) | 4. 문서 재배치 — `module형` 프로파일 | 2 |
 | subtree_split_death_2026-11-06 | `835895093201` |  |  | 수동 | [subtree_split_death_2026-11-06.md](../Analysis/subtree_split_death_2026-11-06.md) | (파일) | 2 |
-| support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](../Guide/support_and_limits.md) | (파일) | 13 |
+| support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](../Guide/support_and_limits.md) | (파일) | 14 |
 | surface_answer_recheck | `977367766052` |  |  | 수동 | [surface_answer_recheck.md](../Analysis/surface_answer_recheck.md) | (파일) | 4 |
 | surface_c2_target | `380131209114` |  |  | 수동 | [surface_c2_target.md](../Analysis/surface_c2_target.md) | (파일) | 7 |
 | surface_c2_target walkthrough §1.4 | `982835015919` | surface_c2_target walkthrough |  | 자동 | [walkthrough.md](../Works/surface_c2_target/walkthrough.md) | 1.4 새 시험이 «두 번» 물지 않았다 | 1 |
@@ -3542,7 +3542,7 @@ tag: t185390181258
 | walkthrough | `668634487414` |  |  | 수동 | [walkthrough.md](../Works/delegated_approval_q444/walkthrough.md) | (파일) | 6 |
 | walkthrough | `671011575267` |  |  | 수동 | [walkthrough.md](../Works/sdd_ds_tt_split/walkthrough.md) | (파일) | 9 |
 | walkthrough | `673028082474` |  |  | 수동 | [walkthrough.md](../Works/fence_mask_unification/walkthrough.md) | (파일) | 11 |
-| walkthrough | `677775857905` |  |  | 수동 | [walkthrough.md](../Works/multilingual_english_help/walkthrough.md) | (파일) | 6 |
+| walkthrough | `677775857905` |  |  | 수동 | [walkthrough.md](../Works/multilingual_english_help/walkthrough.md) | (파일) | 7 |
 | walkthrough | `678490220372` |  |  | 수동 | [walkthrough.md](../Works/chain_silence_table_titles/walkthrough.md) | (파일) | 3 |
 | walkthrough | `679562722097` |  |  | 수동 | [walkthrough.md](../Works/design_entry_perishables/walkthrough.md) | (파일) | 5 |
 | walkthrough | `679945860448` |  |  | 수동 | [walkthrough.md](../Works/rule_monitoring_feature_split/walkthrough.md) | (파일) | 13 |
@@ -3659,6 +3659,7 @@ tag: t185390181258
 | walkthrough | `893056375369` |  |  | 수동 | [walkthrough.md](../Works/spec_committed_read/walkthrough.md) | (파일) | 5 |
 | walkthrough | `895949552665` |  |  | 수동 | [walkthrough.md](../Works/queue_tag_anchor/walkthrough.md) | (파일) | 7 |
 | walkthrough | `895995405505` |  |  | 수동 | [walkthrough.md](../Works/deploy_codex_q497_q502/walkthrough.md) | (파일) | 6 |
+| walkthrough | `897140872828` |  |  | 수동 | [walkthrough.md](../Works/powershell_help_language/walkthrough.md) | (파일) | 2 |
 | walkthrough | `899041879730` |  |  | 수동 | [walkthrough.md](../Works/tag_id_index/walkthrough.md) | (파일) | 6 |
 | walkthrough | `902216622927` |  |  | 수동 | [walkthrough.md](../Works/rule_touchup_q450_q451/walkthrough.md) | (파일) | 5 |
 | walkthrough | `903452242635` |  |  | 수동 | [walkthrough.md](../Works/foldered_doc_spec_relocate/walkthrough.md) | (파일) | 4 |
@@ -3840,7 +3841,7 @@ tag: t185390181258
 | work_plan | `305543469793` |  |  | 수동 | [work_plan.md](../Works/sdd_code_derived_cells/work_plan.md) | (파일) | 6 |
 | work_plan | `310384798581` |  |  | 수동 | [work_plan.md](../Works/doc_ref_hidden_key/work_plan.md) | (파일) | 4 |
 | work_plan | `312502896950` |  |  | 수동 | [work_plan.md](../Works/tag_link_residue/work_plan.md) | (파일) | 3 |
-| work_plan | `313889720028` |  |  | 수동 | [work_plan.md](../Works/multilingual_english_help/work_plan.md) | (파일) | 3 |
+| work_plan | `313889720028` |  |  | 수동 | [work_plan.md](../Works/multilingual_english_help/work_plan.md) | (파일) | 5 |
 | work_plan | `315855591900` |  |  | 수동 | [work_plan.md](../Works/source_key_resolution/work_plan.md) | (파일) | 6 |
 | work_plan | `315918316459` |  |  | 수동 | [work_plan.md](../Works/syrs_means_and_verification/work_plan.md) | (파일) | 3 |
 | work_plan | `316072529133` |  |  | 수동 | [work_plan.md](../Works/check_code_registry_source/work_plan.md) | (파일) | 0 |
@@ -4100,6 +4101,7 @@ tag: t185390181258
 | work_plan | `809232459814` |  |  | 수동 | [work_plan.md](../Works/tag_design_code_sync/work_plan.md) | (파일) | 2 |
 | work_plan | `809845313226` |  |  | 수동 | [work_plan.md](../Works/skeleton_result_pointer/work_plan.md) | (파일) | 2 |
 | work_plan | `811537145680` |  |  | 수동 | [work_plan.md](../Works/indented_zone_anchors/work_plan.md) | (파일) | 3 |
+| work_plan | `811808145454` |  |  | 수동 | [work_plan.md](../Works/powershell_help_language/work_plan.md) | (파일) | 1 |
 | work_plan | `812224051588` |  |  | 수동 | [work_plan.md](../Works/sdd_pilot_feedback_round4/work_plan.md) | (파일) | 11 |
 | work_plan | `813886507332` |  |  | 수동 | [work_plan.md](../Works/deploy_chain/work_plan.md) | (파일) | 4 |
 | work_plan | `814695142493` |  |  | 수동 | [work_plan.md](../Works/stale_sweep_2026-09/work_plan.md) | (파일) | 3 |
@@ -4493,6 +4495,7 @@ tag: t185390181258
 | work_task | `627015467201` |  |  | 수동 | [work_task.md](../Works/module_field_spec/work_task.md) | (파일) | 2 |
 | work_task | `628783521269` |  |  | 수동 | [work_task.md](../Works/document_set_fixation/work_task.md) | (파일) | 2 |
 | work_task | `632118580199` |  |  | 수동 | [work_task.md](../Works/doc_consistency_sweep/work_task.md) | (파일) | 1 |
+| work_task | `634561295101` |  |  | 수동 | [work_task.md](../Works/powershell_help_language/work_task.md) | (파일) | 1 |
 | work_task | `636557762209` |  |  | 수동 | [work_task.md](../Works/comment_code_consistency/work_task.md) | (파일) | 3 |
 | work_task | `637781731401` |  |  | 수동 | [work_task.md](../Works/sdd_pilot_feedback_round3/work_task.md) | (파일) | 3 |
 | work_task | `641819221981` |  |  | 수동 | [work_task.md](../Works/seed_output_check/work_task.md) | (파일) | 2 |

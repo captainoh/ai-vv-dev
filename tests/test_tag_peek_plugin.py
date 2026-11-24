@@ -1,0 +1,96 @@
+"""Tag Peek 편집기 plugin 을 회귀 한 입구에 들인다 — 설계 050 §16 (DD-TT-14).
+
+plugin 은 빌드 없는 `main.js` 하나라 원본이 곧 보관함에 놓이는 파일이다.
+원본에 딸린 검사 도구(`tools/logic_check.js`)가 해석기를 Obsidian 없이 돌린다 — 이 고리가 그것을 부르고 결과를 맞댄다.
+🔴 시험 루트는 저장소의 추적 문서에서 시험 자료(`tests/`)를 뺀 사본이다 — 검사 도구의 고정 기준(그래프 크기 등)은
+   작은 보관함으로 서지 않고, 저장소 전체는 `tests/` 가 일부러 베낀 닻이 «번호 충돌» 로, `documents/` 만은
+   `profiles/` 의 닻을 못 찾는 것으로 깬다(2026-11-24 실측).
+🔴 Node 가 없거나 22 보다 낮으면 까닭을 적고 건너뛴다 — 회귀를 깨지 않는다.
+"""
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+PLUGIN = REPO / "obsidian" / "tag-peek"
+MAIN_JS = PLUGIN / "main.js"
+LOGIC_CHECK = PLUGIN / "tools" / "logic_check.js"
+DEPLOY = REPO / "install" / "deploy_obsidian_plugin.ps1"
+NODE_MIN = (22, 0)
+
+
+def node_version():
+    node = shutil.which("node")
+    if not node:
+        return None
+    try:
+        out = subprocess.run([node, "--version"], capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    m = re.match(r"v(\d+)\.(\d+)", out.strip())
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+NODE = node_version()
+HAS_NODE = NODE is not None and NODE >= NODE_MIN
+HAS_GIT = shutil.which("git") is not None
+NODE_REASON = f"Node {NODE_MIN[0]} 이상이 없다(있는 것: {NODE}) — 해석기 시험을 건너뛴다"
+
+
+class TagPeekShapeTest(unittest.TestCase):
+    """Node 없이도 도는 꼴 확인."""
+
+    def test_manifest_id_and_desktop_flag(self):
+        m = json.loads((PLUGIN / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(m["id"], "tag-peek", "id 는 폴더 이름과 원본 코드의 캐시 경로가 쓰는 tag-peek 이어야 한다")
+        self.assertIs(m["isDesktopOnly"], False, "manifest 값은 원본 그대로다")
+
+    def test_versions_has_manifest_version(self):
+        m = json.loads((PLUGIN / "manifest.json").read_text(encoding="utf-8"))
+        v = json.loads((PLUGIN / "versions.json").read_text(encoding="utf-8"))
+        self.assertIn(m["version"], v, "versions.json 이 manifest 의 판을 가져야 한다")
+
+    def test_cache_path_matches_id(self):
+        src = MAIN_JS.read_text(encoding="utf-8")
+        self.assertIn('".obsidian/plugins/tag-peek/index-cache.json"', src, "캐시 경로가 id 와 맞아야 한다")
+
+    def test_deploy_script_places_both_plugins(self):
+        src = DEPLOY.read_text(encoding="utf-8")
+        self.assertRegex(src, r"Id\s*=\s*'aas-chain-review'.*Build\s*=\s*\$true")
+        self.assertRegex(src, r"Id\s*=\s*'tag-peek'.*Build\s*=\s*\$false")
+
+
+@unittest.skipUnless(HAS_NODE, NODE_REASON)
+class TagPeekNodeTest(unittest.TestCase):
+    def test_main_js_parses(self):
+        r = subprocess.run(["node", "--check", str(MAIN_JS)], capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+
+    @unittest.skipUnless(HAS_GIT, "git 이 없다 — 추적 문서 목록을 git 에서 받는다")
+    def test_logic_check_on_repo_documents_without_tests(self):
+        files = subprocess.run(["git", "ls-files", "-z", "--", "*.md"], cwd=REPO,
+                               capture_output=True, check=True, timeout=120).stdout.decode("utf-8").split("\0")
+        files = [f for f in files if f and not f.startswith("tests/")]
+        self.assertGreater(len(files), 100, "추적 문서가 너무 적다 — git 목록을 받지 못했다")
+        with tempfile.TemporaryDirectory(prefix="tag_peek_root_") as tmp:
+            root = Path(tmp)
+            for f in files:
+                src = REPO / f
+                if not src.is_file():
+                    continue
+                dst = root / f
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
+            r = subprocess.run(["node", str(LOGIC_CHECK), "--plugin", str(MAIN_JS), "--root", str(root)],
+                               capture_output=True, timeout=600, cwd=tmp)
+        out = r.stdout.decode("utf-8", errors="replace")
+        fails = [l for l in out.splitlines() if "FAIL" in l]
+        self.assertEqual(r.returncode, 0, "\n".join(fails[:20]) or out[-2000:])
+
+
+if __name__ == "__main__":
+    unittest.main()

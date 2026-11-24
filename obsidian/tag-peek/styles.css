@@ -1,0 +1,436 @@
+/*
+ * Tag Peek — 표시
+ *
+ * 색은 전부 Obsidian 테마 변수에서 가져온다. 라이트·다크가 저절로 따라온다.
+ * 조정하고 싶으면 아래 네 값만 바꾼다.
+ */
+
+.markdown-preview-view,
+.markdown-rendered {
+  --tag-peek-color: var(--text-accent);
+  --tag-peek-line: var(--text-accent);
+  --tag-peek-dead: var(--text-error);
+  --tag-peek-hover-bg: var(--text-selection);
+}
+
+/* ------------------------------------------------------------------ *
+ * 기본 — 형태 2(그냥 글자였던 것)와 형태 3(원래 링크)이 «같은 모양» 으로 보인다.
+ * 규격이 둘을 한 표기로 보므로 화면에서도 갈리지 않게 한다.
+ * ------------------------------------------------------------------ */
+
+.tag-peek-ref {
+  cursor: pointer;
+  color: var(--tag-peek-color);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--tag-peek-line);
+  /* 밑줄이 글자에 붙지 않게 아주 살짝 띄운다 */
+  padding-bottom: 0.05em;
+  transition: background-color 90ms ease-in-out;
+}
+
+.tag-peek-ref:hover {
+  background-color: var(--tag-peek-hover-bg);
+  border-bottom-style: solid;
+}
+
+/* 원래 <a> 였던 자리(형태 3)의 테마 밑줄을 지워 이중선이 되지 않게 한다 */
+a.tag-peek-ref,
+a.tag-peek-ref:hover {
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * 파일 닻 — 절이 아니라 «문서 전체» 를 가리킨다. 밑줄을 굵게 해 구분한다.
+ * ------------------------------------------------------------------ */
+
+.tag-peek-ref.tag-peek-file {
+  border-bottom-style: dashed;
+}
+
+/* ------------------------------------------------------------------ *
+ * 닻 없는 참조 — 막다른 길이지만 «번호» 는 보여 준다(툴팁).
+ * 눈에 띄되 읽기를 방해하지 않을 만큼만.
+ * ------------------------------------------------------------------ */
+
+.tag-peek-ref.tag-peek-dead {
+  cursor: help;
+  color: inherit;
+  border-bottom: 1px dotted var(--tag-peek-dead);
+  opacity: 0.85;
+}
+
+.tag-peek-ref.tag-peek-dead:hover {
+  background-color: transparent;
+  border-bottom-style: dotted;
+}
+
+/* ------------------------------------------------------------------ *
+ * 표 안에서는 밑줄이 행 높이를 밀어 올린다 — 그 자리만 여백을 줄인다.
+ * ------------------------------------------------------------------ */
+
+table .tag-peek-ref {
+  padding-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * 소스 모드 — 편집 화면의 표시
+ *
+ * 여기서는 «표기 전체»(대괄호·경로·숨은 주석까지)에 표시가 걸린다.
+ * 글을 고치는 화면이므로 읽기 뷰보다 «조용해야» 한다 —
+ * 색을 바꾸지 않고 밑줄만 아주 옅게 둔다. 손을 올리면 그때 또렷해진다.
+ * ------------------------------------------------------------------ */
+
+.cm-editor .tag-peek-ref.tag-peek-src {
+  color: inherit;
+  cursor: text; /* 맨 클릭은 커서를 놓는 동작이다 — 그렇게 보여야 한다 */
+  border-bottom: 1px dotted var(--text-faint);
+  padding-bottom: 0;
+  background: none;
+}
+
+.cm-editor .tag-peek-ref.tag-peek-src:hover {
+  background-color: var(--background-modifier-hover);
+  border-bottom-color: var(--tag-peek-line, var(--text-accent));
+}
+
+.cm-editor .tag-peek-ref.tag-peek-src.tag-peek-dead {
+  border-bottom-color: var(--text-error);
+}
+
+/* 인쇄·PDF 에는 표시를 남기지 않는다 — 클릭할 수 없는 자리다 */
+@media print {
+  .tag-peek-ref {
+    border-bottom: none;
+    color: inherit;
+    background: none;
+  }
+  .tag-peek-popover {
+    display: none;
+  }
+}
+
+/* ================================================================== *
+ * 팝업 — 절 단위 미리보기
+ *
+ * 색·그림자·모서리는 전부 Obsidian 변수에서 가져온다. 테마를 바꾸면 따라온다.
+ * 자리는 JS 가 정한다(화면 밖으로 나가면 뒤집는다) — 그래서 position: fixed 다.
+ * ================================================================== */
+
+/*
+ * 크기는 «설정» 이 정한다 — JS 가 --tag-peek-w / -h / -font 를 body 에 내보낸다.
+ * 여기 적힌 값은 그 변수가 아직 없을 때만 쓰이는 바닥값이다.
+ * 폭은 «고정», 높이는 «최대» 다 — 내용이 짧은 표 행 미리보기가 빈 상자가 되지 않도록.
+ */
+.tag-peek-popover {
+  position: fixed;
+  top: -9999px; /* 자리를 잡기 «전» 에 화면에 번쩍이지 않게 밖에 둔다 */
+  left: -9999px;
+  z-index: var(--layer-popover, 30);
+
+  width: min(var(--tag-peek-w, 520px), calc(100vw - 24px));
+  max-height: min(var(--tag-peek-h, 440px), calc(100vh - 24px));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  box-shadow: var(--shadow-l, 0 8px 24px rgba(0, 0, 0, 0.25));
+  cursor: pointer;
+}
+
+/* 자리를 잡은 뒤에만 보인다 */
+.tag-peek-popover.is-placed {
+  animation: tag-peek-fade 90ms ease-out;
+}
+
+@keyframes tag-peek-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 머리 — «어디로 가는가» 를 먼저 말한다 */
+.tag-peek-pop-head {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  font-size: var(--font-ui-smaller, 12px);
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tag-peek-pop-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 14px;
+  font-size: calc(var(--font-text-size, 16px) * var(--tag-peek-font, 1));
+  cursor: pointer;
+}
+
+/* 미리보기 안에서는 첫 제목이 위 여백을 만들 이유가 없다 */
+.tag-peek-pop-body > :first-child {
+  margin-top: 0;
+}
+.tag-peek-pop-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* 넓은 것은 팝업을 밀지 말고 «자기 안에서» 넘치게 둔다 */
+.tag-peek-pop-body table,
+.tag-peek-pop-body pre {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tag-peek-pop-more {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-faint);
+  background-color: var(--background-secondary);
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* 팝업 «안» 의 표기는 장식하지 않는다(중첩 팝업 방지) — 그래도 글자는 구분되게 둔다 */
+.tag-peek-popover .tag-peek-ref {
+  cursor: inherit;
+}
+
+/* ------------------------------------------------------------------ *
+ * 크기 손잡이 — 오른쪽 아래 모서리를 끈다.
+ * 평소에는 흐릿하게 두고, 팝업에 손이 올라왔을 때만 또렷해진다.
+ * ------------------------------------------------------------------ */
+
+.tag-peek-pop-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  z-index: 1;
+  opacity: 0.25;
+  transition: opacity 120ms ease-in-out;
+  /* 두 줄짜리 빗금 — 그림 파일 없이 «끌 수 있다» 를 알린다 */
+  background: linear-gradient(
+    135deg,
+    transparent 0 45%,
+    var(--text-faint) 45% 55%,
+    transparent 55% 70%,
+    var(--text-faint) 70% 80%,
+    transparent 80%
+  );
+}
+
+.tag-peek-popover:hover .tag-peek-pop-grip {
+  opacity: 0.8;
+}
+
+/* 끄는 동안 본문 글자가 잡히면 드래그가 «선택» 으로 새어 나간다.
+   :active 는 드래그 도중 유지가 보장되지 않아 JS 가 클래스를 붙인다. */
+.tag-peek-popover.is-resizing {
+  user-select: none;
+}
+
+.tag-peek-popover.is-resizing .tag-peek-pop-grip {
+  opacity: 1;
+}
+
+/* ================================================================== */
+/* Tag Graph (v0.5.0)                                                  */
+/* ================================================================== */
+
+.tag-graph-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.tag-graph-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.tag-graph-presets {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tag-graph-presets button {
+  padding: 2px 9px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tag-graph-presets button.is-on {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.tag-graph-opts {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.tag-graph-opts label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tag-graph-opts input[type="number"] {
+  width: 54px;
+  padding: 1px 4px;
+}
+
+.tag-graph-stat {
+  margin-left: auto;
+  font-size: 11px;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.tag-graph-filters {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.tag-graph-chips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.tag-graph-chips .t {
+  opacity: 0.6;
+}
+
+.tag-graph-chips .empty {
+  opacity: 0.4;
+}
+
+.tag-graph-chips .chip {
+  background: var(--background-modifier-hover);
+  border-radius: 10px;
+  padding: 1px 8px;
+  cursor: pointer;
+}
+
+.tag-graph-chips .chip:hover {
+  background: var(--background-modifier-active-hover);
+}
+
+.tag-graph-search {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.tag-graph-search input {
+  width: 100%;
+  font-size: 12px;
+  padding: 2px 6px;
+}
+
+.tag-graph-hits {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.tag-graph-hit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.tag-graph-hit:hover {
+  background: var(--background-modifier-hover);
+}
+
+.tag-graph-hit .s {
+  width: 34px;
+  opacity: 0.55;
+  flex: none;
+}
+
+.tag-graph-hit .l {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tag-graph-hit .n {
+  opacity: 0.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.tag-graph-hit .b {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 0 6px;
+  cursor: pointer;
+  flex: none;
+}
+
+.tag-graph-hit .b:hover {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.tag-graph-canvas {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.tag-graph-canvas canvas {
+  display: block;
+  cursor: grab;
+}
+
+.tag-graph-canvas canvas:active {
+  cursor: grabbing;
+}
+
+.tag-graph-info {
+  padding: 4px 10px;
+  font-size: 11px;
+  opacity: 0.75;
+  border-top: 1px solid var(--background-modifier-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

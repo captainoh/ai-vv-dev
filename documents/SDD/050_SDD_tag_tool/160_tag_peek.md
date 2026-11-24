@@ -4,6 +4,7 @@ updated: 2026-11-24
 status: draft
 tag: t571907436441
 source:
+  - obsidian/tag-peek/
   - install/deploy_obsidian_plugin.ps1
 ---
 

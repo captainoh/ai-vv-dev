@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-23
+updated: 2026-11-24
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -295,13 +295,18 @@ Select-String -Path profiles/mcp/servers.yaml -Pattern '^\s*- name:|^\s*command:
 
 ---
 
-## 5. 검토 화면 — Obsidian 플러그인 (선택) [install §5]<!--t397175342639-->
+## 5. 검토 화면 · Tag Peek — Obsidian 플러그인 둘 (선택) [install §5]<!--t397175342639-->
 
-사람이 사슬 문서의 변경을 작업 폴더 여럿에 걸쳐 한 창에서 낱말 단위로 보는 플러그인이다(«Chain Review» · 설계 [DD-SK-13]<!--r437301324414-->).
-읽기만 한다 — git 에 쓰지 않고, AI 를 부르지 않고, 네트워크를 쓰지 않는다.
-CLI 배포(`sync_all`)와 따로다 — Node 가 없는 장치에서는 이 절을 건너뛴다.
+형제 플러그인 둘을 한 스크립트가 함께 놓는다. 둘 다 읽기만 한다 — AI 를 부르지 않고 네트워크를 쓰지 않는다.
 
-**준비** — Node 22.18 이상 · npm · Obsidian 데스크톱 · 이 장치에서 Obsidian 으로 한 번 연 보관함.
+| 플러그인 | 하는 일 | 짓기 |
+|---|---|---|
+| **Chain Review**(`aas-chain-review` · 설계 [DD-SK-13]<!--r437301324414-->) | 사슬 문서의 변경을 작업 폴더 여럿에 걸쳐 한 창에서 낱말 단위로 본다 — git 에 쓰지 않는다 · 데스크톱 전용 | Node 로 짓는다 |
+| **Tag Peek**(`tag-peek` · 설계 [DD-TT-14]<!--r678006650716-->) | 읽는 화면에서 참조 번호를 가리키면 그 절이 팝업으로 뜨고, 누르면 그 절로 간다 · Tag 그래프 | 짓지 않는다 |
+
+CLI 배포(`sync_all`)와 따로다. Node 가 없는 장치에서는 Chain Review 만 건너뛰고(스크립트가 까닭을 알린다) Tag Peek 은 놓는다.
+
+**준비** — Obsidian 데스크톱 · 이 장치에서 Obsidian 으로 한 번 연 보관함 · Chain Review 까지 놓으려면 Node 22.18 이상과 npm.
 
 **(1) 놓을 보관함을 적는다** — `local.config.yaml`(git 밖)에 적는다. 꼴은 `local.config.example.yaml` 의 `obsidian.vaults` 다.
 
@@ -311,20 +316,22 @@ obsidian:
     - D:/path/to/vault
 ```
 
-**(2) 먼저 보고 놓는다** — 처음 한 번 `npm ci` 가 꾸러미 둘(`esbuild` · `obsidian` 형 정의)을 내려받는다.
+**(2) 먼저 보고 놓는다** — Chain Review 를 처음 지을 때 한 번 `npm ci` 가 꾸러미 둘(`esbuild` · `obsidian` 형 정의)을 내려받는다.
 
 ```powershell
 pwsh install/deploy_obsidian_plugin.ps1 -WhatIf   # 어디에 무엇을 놓을지만 본다
 pwsh install/deploy_obsidian_plugin.ps1
 ```
 
-보관함의 `.obsidian/plugins/aas-chain-review/` 에 `main.js` · `manifest.json` · `styles.css` 를 놓는다.
-그 폴더의 `data.json`(화면에서 고른 설정)은 건드리지 않는다. 코드를 고친 뒤에는 같은 명령을 다시 돌린다.
+보관함의 `.obsidian/plugins/aas-chain-review/` 와 `.obsidian/plugins/tag-peek/` 에 각각 `main.js` · `manifest.json` · `styles.css` 를 놓는다.
+그 폴더의 다른 파일(`data.json` — 화면에서 고른 설정 · Tag Peek 의 `index-cache.json` — 색인 캐시)은 건드리지 않는다. 코드를 고친 뒤에는 같은 명령을 다시 돌린다.
 
-**(3) 켠다 — 사람이 한다** — Obsidian 설정 › 커뮤니티 플러그인 › «제한 모드» 끄기 › «Chain Review» 켜기.
+**(3) 켠다 — 사람이 한다** — Obsidian 설정 › 커뮤니티 플러그인 › «제한 모드» 끄기 › «Chain Review» · «Tag Peek» 켜기.
 제한 모드는 보관함 전체의 설정이라 AI 가 바꾸지 않는다.
 
-**(4) 쓴다** — 명령 팔레트의 «검토 화면 열기»(본 창 탭) · «검토 화면을 새 창으로». 플러그인 설정의 «저장소» 를 비워 두면 보관함 바로 아래의 git 저장소를 읽는다.
+**(4) 쓴다 — Tag Peek** — 읽기 화면에서 참조 표기 위에 mouse pointer 를 올리면 그 절이 팝업으로 뜨고, 누르면 그 절로 간다. 왼쪽 ribbon 의 갈래 아이콘 또는 명령 «Tag 그래프 열기» 로 Tag 로 이어진 관계를 본다.
+
+**(4) 쓴다 — Chain Review** — 명령 팔레트의 «검토 화면 열기»(본 창 탭) · «검토 화면을 새 창으로». 플러그인 설정의 «저장소» 를 비워 두면 보관함 바로 아래의 git 저장소를 읽는다.
 떼어 낸 작업 폴더는 git 이 알려 주므로 적지 않는다.
 diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가장 가까운 마크다운 제목이 보인다.
 문서는 머리의 단추 둘로 연다 — «Obsidian 에서» 는 보관함이 symlink 로 그 파일에 닿을 때만 켜지고(떼어 낸 작업 폴더의 파일은 흐리다), «VSCode 에서» 는 `vscode://` 주소로 연다.
@@ -349,6 +356,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-11-24** — [install §5]<!--r397175342639--> 를 형제 플러그인 둘(Chain Review · Tag Peek)로 넓혔다 — 한 스크립트가 함께 놓고 Node 가 없으면 Chain Review 만 건너뛴다(설계 [DD-SK-13]<!--r437301324414--> · [DD-TT-14]<!--r678006650716--> · Claude Opus 5.5 · `Q-522`).
 
 - **2026-11-23** — 필수 패키지 표의 PowerShell 행과 [install §1.3]<!--r255062187652--> 을 «PowerShell 7 이상 · 5.1 은 지원하지 않음» 으로 고쳤다 — 실행 스크립트 첫 줄이 `#requires -Version 7.0` 이 되었다(Claude Opus 5.5 · `Q-523`).
 

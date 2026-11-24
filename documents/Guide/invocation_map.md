@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-23
+updated: 2026-11-24
 status: reviewed
 tag: t888072314972
 source:
@@ -205,7 +205,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |`OC-0007`|닻을 심고 별명을 정한다|`gen_tags --plant-anchors` · `--sync-refs` · `검사 D53`|
 |`OC-0009`|별명 없는 표기를 만난다|`gen_tags --resolve` · `검사 D15`|
 |`OC-0031`|별명에 절 이름이 아닌 말(꼬리)을 붙인다|`Tag.md` 의 `Tail_Nickname` 칸 → `gen_tags --sync-refs`|
-|`OC-0034`|인용을 따라가 원문을 확인한다|`gen_tags --context`|
+|`OC-0034`|인용을 따라가 원문을 확인한다|`gen_tags --context`(AI · 셸) · 편집기 plugin «Tag Peek»(사람 · 읽는 화면 — `install/deploy_obsidian_plugin.ps1` 이 놓는다)|
 
 ### 묶음 3 · 배포
 
@@ -543,6 +543,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-11-24** — 시나리오 → 진입점 표의 `OC-0034` 행에 사람이 읽는 화면의 진입점 «Tag Peek»(편집기 plugin · 설계 [DD-TT-14]<!--r678006650716-->)을 더했다(Claude Opus 5.5 · `Q-522`).
 
 - **2026-11-23 (2차)** — 시나리오 → 진입점 표의 `OC-0038` 행에 «`seed_docs.py` 가 구조 낱말을 문서 언어 표의 낱말로 심는다» 를 더했다(Claude Opus 5.5 · `Q-509` 구현 묶음 3-2).
 

@@ -1,0 +1,9 @@
+{
+  "id": "tag-peek",
+  "name": "Tag Peek",
+  "version": "0.5.1",
+  "minAppVersion": "1.4.0",
+  "description": "문서 체계의 «Tag» 표기(숨은 번호)를 따라가는 플러그인. 참조에 올려놓으면 그 번호의 닻이 있는 «절» 이 팝업으로 뜨고, 누르면 그 자리로 이동한다. Tag 로 이어진 관계를 «그래프» 로도 본다.",
+  "author": "local",
+  "isDesktopOnly": false
+}

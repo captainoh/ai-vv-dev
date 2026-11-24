@@ -15,7 +15,7 @@ clis:
     # root: "~/.gemini/config/plugins/local-skills"
     enabled: true
 
-# 검토 화면(Chain Review) Obsidian 플러그인을 놓을 보관함 — install/deploy_obsidian_plugin.ps1 이 읽는다.
+# 형제 Obsidian 플러그인 둘(검토 화면 Chain Review · Tag Peek)을 놓을 보관함 — install/deploy_obsidian_plugin.ps1 이 읽는다.
 # 절차: documents/Guide/install.md 의 «검토 화면» 절. 아래 값은 가짜다 — 쓰려면 주석을 풀고 이 장치의 보관함 폴더를 적는다.
 # obsidian:
 #   vaults:

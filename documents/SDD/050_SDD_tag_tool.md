@@ -7,6 +7,7 @@ tag: t400381723350
 implements: [SR-53, SR-55, SR-56, SR-57, SR-87, SR-88, SR-89, SR-90, SR-58, SR-59, SR-60, SR-81, SR-82, SR-83, SR-84, SR-85, SR-86, SR-107, SR-108, SR-117, SR-124, SR-131, SR-155, SR-157, SR-197, SR-234]
 source:
   - scripts/gen_tags.py
+  - obsidian/tag-peek/
 ---
 
 # Tag 도구 — 설계 (무엇으로 이루어져 있나)

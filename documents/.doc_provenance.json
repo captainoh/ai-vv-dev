@@ -11,7 +11,7 @@
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "install/bootstrap_profile.ps1": "bb33e6dd575f267e8cc08df592f47d41c3c2cb628b36df18c558b706a840e1bf",
     "scripts/check_docs.py": "8d8f15270e9e2073d36291f031c175cb0512b3f48d5ec8eed6b60477219b6a8b",
-    "documents/SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md": "10551238135ab53fe9e659b5a241a342835f17cf63657b5801251ac79e28a87d",
+    "documents/SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md": "a0fa3377e45fefdb9c3ebe8d387d2467f8c2e73d644ebd71ae69985535640cf4",
     "documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md": "6afaa77097aae76e04aac755fc1562669bc4116de8e3c797a010300c9e5d33f0"
   },
   "documents/Guide/doc_migration.md": {
@@ -34,14 +34,14 @@
     "local.config.example.yaml": "04355f3cb48609afb9fcd9e5ac6c5dda0661cbf813c7950a6904406fe533a962"
   },
   "documents/Guide/invocation_map.md": {
-    "documents/OCD/000_OCD_ai_agent_skills.md": "805f3a9e4b71950e65ea91d9fbaa0402401402f05a1d30374b2163f3223ec0db",
-    "documents/Traceability.md": "9f37ab9c3e4d5407d1c11218d07e3de71e0aa4bddb612843d01405b0e9c3f256",
+    "documents/OCD/000_OCD_ai_agent_skills.md": "f688c98c178f93a029c9bcb42c6b9887ad354660a407c87d94909da413582694",
+    "documents/Traceability.md": "4db3d1104a91418bb35d0f460458dd6a4f9ccc97b784b3004a4d6cf6457354a8",
     "hooks/hooks.json": "656e1ee1dfe625dbfc1fc5e19164bd9bdeedfdca354a3ea959187a243df7bbab",
     "scripts/check_all.py": "91f90a8c8f1a530ed460788d5aec3087c25d93ff3eb3caed227fa07bdd11327b",
     "scripts/edition_step.py": "2f5dedeca4f6b233357f8c6df54193ea5e173e9264e8d67c0ec2c65b9b19959b",
     "scripts/seed_docs.py": "f193c74b425c711c6b3e695368ea55fdb881a8f685a0fd994251454394a2822e",
     "skills/doc-work/SKILL.md": "696329d0c329a3dfe7802e181c6a00450b3985a89763171f1d9e1c99112bfbce",
-    "documents/OCD/000_OCD_ai_agent_skills/": "52f6a52372eaa751f9c19325d16c917cb4694ddf0e8df491d86bf6fd6c9fed88"
+    "documents/OCD/000_OCD_ai_agent_skills/": "acf55dcc67cafc5d789b688a49fb775be6e5645bf30c51952b2081b3396d6079"
   },
   "documents/Guide/landing_and_fast_forward.md": {
     "skills/doc-coordinate/SKILL.md": "ad7b6a7bcb2dfaa8b82061a57485454a457f00d319bb3778833e21091779ad40",

@@ -14,15 +14,17 @@ tag: t357139138716
 | **대기열** | [Q-522]<!--r877745460275--> 전체 |
 | **변경 대상** | `obsidian/tag-peek/main.js` · `obsidian/tag-peek/manifest.json` · `obsidian/tag-peek/styles.css` · `obsidian/tag-peek/versions.json` · `obsidian/tag-peek/DESIGN.md` · `obsidian/tag-peek/tools/logic_check.js`(새 파일 여섯 — docs_vault 원본과 같은 git 객체 · 4 절) |
 | **변경 대상** | `install/deploy_obsidian_plugin.ps1`(plugin 둘을 표로 · tag-peek 은 짓지 않고 놓는다 · 도움말 · 6 절) · `local.config.example.yaml`(`obsidian.vaults` 주석 한 줄) · `scripts/check_all.py`(`TEST_DIRS` 의 `"obsidian/"` 줄에 `.js` · `.css` · 7 절) · `tests/test_tag_peek_plugin.py`(새 시험 · 7 절) |
+| **변경 대상** | (2026-11-24 운용 층 — «결정» 절 «OCD 에 (예, Obsidian)») `documents/OCD/000_OCD_ai_agent_skills.md`(§2 새 소절 «운용 환경») · `documents/OCD/000_OCD_ai_agent_skills/020_tag_use.md`([OC-0034]<!--r221341513087--> 전제 한 줄) · `documents/OCD/CHANGELOG.md` |
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md`(새 요구 하나 — [SR-124]<!--r865187812113--> 뒤 · 5.2 절) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행) · `documents/SyRS/CHANGELOG.md` |
 | **변경 대상** | `documents/SDD/050_SDD_tag_tool/`(새 조각 하나 — 새 설계 항목 · 5.3 절) · `documents/SDD/050_SDD_tag_tool.md`(조각 표 한 행) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> 의 «배포» 규범 한 항목 · `source:`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Traceability.md`([Traceability §4.1]<!--r439845527745--> · [Traceability §4.2]<!--r770347958625--> 행) |
-| **변경 대상** | `documents/Guide/install.md`([install §5]<!--r397175342639--> — 놓는 plugin 둘) · `documents/Implementation/tag_tool/tag_peek/feature_plan.md` · `documents/Implementation/tag_tool/tag_peek/feature_task/`(새 Feature 와 첫 Phase — 번호는 장부 · 물음 5) |
+| **변경 대상** | `documents/Guide/invocation_map.md`(운용 `OC-0034` 행의 진입점에 tag-peek — 작업 단계 · 2026-11-24 요구 층 신선도 검사가 찾았다) · `documents/Guide/install.md`([install §5]<!--r397175342639--> — 놓는 plugin 둘) · `documents/Implementation/tag_tool/tag_peek/feature_plan.md` · `documents/Implementation/tag_tool/tag_peek/feature_task/`(새 Feature 와 첫 Phase — 번호는 장부 · 물음 5) |
 | **변경 대상** | `documents/Works/tag_peek_sibling_plugin/work_plan.md` · `documents/Works/tag_peek_sibling_plugin/work_task.md` · `documents/Works/tag_peek_sibling_plugin/walkthrough.md` |
 | **고칠 안만** | 물음 3 나) 면 `documents/OCD/000_OCD_ai_agent_skills/020_tag_use.md`([OC-0034]<!--r221341513087--> «어긋날 때» 한 줄) · `documents/OCD/CHANGELOG.md` · 물음 4 나) 면 `documents/SDD/030_SDD_skills/` 새 조각(설계 항목을 `DD-SK` 로) · `documents/SDD/030_SDD_skills.md` · 물음 2 나) 면 `obsidian/tag-peek/DESIGN.md` 를 들이지 않는다 |
 | **고치지 않는 것** | docs_vault 저장소 전부(원본 · `README.md` · 미커밋 `dev_documents/implementation_plan.md`) · tag-peek 의 코드 동작(«JS 그대로») · `obsidian/chain-review/` · `install/sync_all.ps1` · 규격 문서(`documents/documentation_system/`) · 검사기 · `Integration_Test.md`(물음 3) · 화면 글자의 다국어(`Q-512`) |
 | **들이기 단계에서 생성기가 맞출 파일** | `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/Implementation/tag_tool/tag_peek/feature_task.md`(Phase 색인) · `documents/Traceability.md` 의 생성 부분 |
-| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-522` 칸 닫기) · `documents/Project_Task/` 완료 기록 · `documents/.doc_provenance.json` · `.ledger/root/` |
+| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(새 대기열 후보 하나 등록 — «결정» 절 «대기열 후보» · `Q-522` 칸 닫기 · 닫기 전에 그 칸 «합치지 않는 까닭» 첫째 «tag-peek 은 모바일에서 돌고» 를 «manifest 가 휴대폰을 막지 않음(`isDesktopOnly false`) · 쓰임은 확인하지 않음» 으로 — 조정자 지시 2026-11-24) · `documents/Project_Task/` 완료 기록 · `documents/.doc_provenance.json` · `.ledger/root/` |
 | **제공 · 필요** | 제공 — Obsidian plugin `tag-peek`(id 는 물음 1) · `deploy_obsidian_plugin.ps1` 이 놓는 plugin 표 · 시험 `test_tag_peek_plugin` · 필요 — `node`(시험 · 22 이상 — 없으면 시험이 건너뛴다) · docs_vault 원본의 git 객체(읽기만) |
+| **받은 번호** | 장부(2026-11-24 · 조정자 AI 세션 발급) — `SR-234` · `DD-TT-14` · `Phase-tag_tool.tag_peek-1`(Feature `tag_tool/tag_peek` 새로 선다) |
 | **사슬 항목** | 새 요구 하나(`SR` — [SR-124]<!--r865187812113--> 는 넓히지 않는다) · 새 설계 항목 하나(물음 4 가) 면 `DD-TT`) · 고침 [DD-SK-13]<!--r437301324414-->(배포 규범) · 운용 [OC-0034]<!--r221341513087--> 는 고치지 않음(물음 3 가)) · 시험 항목 없음 |
 | **판 올림 예측** | 안 올림(추정) — 규격과 검사기를 고치지 않는다 · `check_all` 의 시험 고르기 한 줄은 이 저장소의 회귀를 언제 돌릴지만 바꾼다 · 새 plugin 과 배포 스크립트 변경은 따르는 저장소의 검사 결과를 바꾸지 않는다(11 절) |
 | **검사 무게** | 보통 — 회귀 전체(`tests/` 새 시험 · `scripts/check_all.py` 를 고친다) · `check_all` · PowerShell 구문 검사(`[Parser]::ParseFile()` — 배포 스크립트) · 배포 스크립트 `-WhatIf` · 표면 검토(사슬 문서 — `SyRS` 조각 · 설계 조각 둘 · `Traceability.md`) |
@@ -59,7 +61,7 @@ docs_vault 의 tag-peek plugin(Tag 참조 팝업 · Tag 그래프 · manifest �
 | 위임 | «위임 없음» — 물음 «저는 «위임 없음»(사슬 문서 운용 · 요구 · 설계 · 시험 계획마다 멈춰 사람이 승인)으로 읽었습니다. 맞습니까?» 의 답 | 계획 멈춤 · 사슬 층 멈춤마다 사람의 승인을 받는다(9 절) |
 | docs_vault 원본 | «그대로 두고 나중에» | Q-522 는 이 저장소에만 쓴다 · 이 저장소 판으로 배포해 쓰기 시작한 뒤 원본 정리는 사람이 따로 정한다 |
 | Q-512 와 함께 | «따로 둔다» | Q-522 는 옮기기와 배포만 · 화면 글자 다국어는 Q-512 를 열 때 두 plugin 을 함께 본다 |
-| TS 여부 | «JS 그대로» | 모바일에서 도는 지금 동작을 그대로 들인다 · TS 이전은 필요하면 새 대기열 |
+| TS 여부 | «JS 그대로» | TS 로 옮기지 않고 지금의 JS 를 그대로 들인다 · TS 이전은 필요하면 새 대기열 — 지시서가 곁에 붙인 «모바일에서 도는 지금 동작을» 은 조정 쪽 풀이이지 사람의 말이 아니다(«결정» 절 2026-11-24 휴대폰) |
 
 **앞서 정한 정책(원문)**: «조정자가 승인한 것은 git 의 commit 및 push 작업을 너가 직접 수행하도록 한다.»
 
@@ -156,7 +158,7 @@ tag-peek 은 사람이 **읽는 화면 안에서** 그 절을 보는 약속이�
 - 사람은 문서를 읽는 화면에서 참조 번호가 가리키는 절의 내용을 그 자리에서 보고, 한 걸음으로 그 절로 옮겨 간다.
 - 그 수단은 이 저장소에서 받는다 — 공개본 사용자도 같다.
 - 보는 동안 문서를 고치지 않는다.
-- 데스크톱과 휴대폰에서 같은 수단을 쓴다 — 휴대폰에서 끄지 않는다(걸음 2 가 터치에서 서지 않는 한계는 «왜» 에 적는다).
+- (이 초안에 있던 휴대폰 문장은 요구 층 승인 전에 뺐다 — «결정» 절 2026-11-24 휴대폰.)
 
 **함께 고치는 것**: `070_sources.md` 원천 표 한 행(사람의 말 2026-11-23 «형제 plugin · 새 대기열» · 2026-11-24 «Q-522 열기») · `SyRS` 변경이력 · [Traceability §4.1]<!--r439845527745--> 에 `OC-0034` → 새 요구 한 행.
 **자리**: `014_anchor_scope.md` 의 `SR-124` 뒤 — 같은 운용 `OC-0034` 를 받는 요구 곁이다.
@@ -216,6 +218,8 @@ tag-peek 은 사람이 **읽는 화면 안에서** 그 절을 보는 약속이�
 
 **스크립트 쪽 길은 같다 — 다른 것은 «휴대폰에 닿는 길» 이고 그것은 스크립트 밖이다.**
 
+> **사람은 휴대폰 쓰임을 말한 적이 없다**(2026-11-24 확인 — «결정» 절). 이 절은 manifest 의 성질(`isDesktopOnly: false` — 휴대폰을 막지 않음)만 다룬다 · 휴대폰에서의 쓰임은 확인하지 않았다.
+
 - 스크립트는 이 장치의 보관함 폴더(`obsidian.vaults` 또는 `-Vault`)에만 쓴다 — 휴대폰에 직접 놓는 길은 없다.
 - 휴대폰의 Obsidian 은 보관함 동기화(사람이 고른 수단)로 같은 `.obsidian/plugins/<id>/` 가 닿으면 그 plugin 을 싣는다 — `isDesktopOnly: false` 인 tag-peek 은 싣고, `true` 인 chain-review 는 싣지 않는다.
   - 확신도: `isDesktopOnly` 의 뜻은 Obsidian manifest 필드의 일반 지식이다 · 이 사람의 휴대폰이 어느 수단으로 보관함을 받는지는 확인하지 않았다.
@@ -272,6 +276,7 @@ chain-review 의 `main.js` 는 빌드 결과라 git 밖이다(`.gitignore`) — 
 ## 8. 계획 점검 물음 둘([doc-work §1.5]<!--r402430726297-->)
 
 - **바꾸는 진입점 · 명령을 설명하는 안내서가 있나** — 있다: [install §5]<!--r397175342639--> · `local.config.example.yaml` 의 `obsidian` 주석 · 스크립트 도움말 · [DD-SK-13]<!--r437301324414--> 배포 항목. 넷 다 «변경 대상» 에 들었다.
+  - 놓친 것 하나(2026-11-24 요구 층): `Guide/invocation_map.md` 의 운용 `OC-0034` 행 — 진입점 표라 새 수단이 들면 고친다. 신선도 검사가 `Traceability.md` 를 근거로 짚어 찾았다 · «변경 대상» 에 더했다.
   - 근거: `deploy_obsidian_plugin` · `aas-chain-review` 를 저장소 전체에서 `grep` 했다(2026-11-24) — 나머지는 박제(`Works` · 완료 기록 · Phase · `Analysis`)라 고치지 않는다.
 - **바꾸는 함수를 바꿔 끼우는(mock) 시험이 있나** — `tests/test_powershell_help.py` 가 배포 스크립트의 도움말을 읽는다(26 행 목록) · 배포 스크립트를 실행하거나 바꿔 끼우는 시험은 없다 · `TEST_DIRS` 를 이름으로 부르는 시험은 작업 단계에서 다시 본다.
 
@@ -280,9 +285,9 @@ chain-review 의 `main.js` 는 빌드 결과라 git 밖이다(`.gitignore`) — 
 | 멈춤 | 고치는 것 | 승인 |
 |---|---|---|
 | **«Q-522 계획 멈춤»**(지금) | 이 계획서 · 진척 · 결과 보고 골격 | 사람 |
-| «Q-522 운용 승인» | 물음 3 나) 일 때만 — `OC-0034` 한 줄 · `OCD` 변경이력 | 사람 |
-| «Q-522 요구 승인» | `SyRS` 조각 · 원천 표 · 변경이력 · [Traceability §4.1]<!--r439845527745--> | 사람 |
-| «Q-522 설계 승인» | 새 설계 조각 · 조각 표 · [DD-SK-13]<!--r437301324414--> 배포 항목 · 변경이력 둘 · [Traceability §4.2]<!--r770347958625--> | 사람 |
+| «Q-522 운용 승인» | (2026-11-24 운용 층을 엶 — «결정» 절) `OCD` §2 «운용 환경» 소절 · `OC-0034` 전제 한 줄 · `OCD` 변경이력 · 그것을 받게 맞춘 `SR-234` | 사람 |
+| «Q-522 SyRS 승인» | `SyRS` 조각 · 원천 표 · 변경이력 · [Traceability §4.1]<!--r439845527745--> | 사람 |
+| «Q-522 SDD 승인» | 새 설계 조각 · 조각 표 · [DD-SK-13]<!--r437301324414--> 배포 항목 · 변경이력 둘 · [Traceability §4.2]<!--r770347958625--> | 사람 |
 | «Q-522 시험 계획 승인» | 물음 3 이 나) 이고 `Integration_Test` 를 열 때만 | 사람 |
 | «Q-522 작업 멈춤» | plugin 파일 여섯 · 배포 스크립트 · 설정 예시 · 시험 · `check_all` 한 줄 · 안내서 · Feature 와 Phase | 사람 |
 | 들이기 | 완료 기록 · `Q-522` 칸 닫기 · `sync_all` · `land` | 조정자의 «들이기 단계 시작» |
@@ -319,7 +324,7 @@ chain-review 의 `main.js` 는 빌드 결과라 git 밖이다(`.gitignore`) — 
 
 - **가) 권고 — `tag-peek` 그대로.**
   - 근거: `main.js` 가 캐시 · 자가 진단 경로를 `.obsidian/plugins/tag-peek/…` 로 박아 둔다(97 · 100 · 101 행) — id 를 바꾸면 코드를 고쳐야 해 «JS 그대로» 와 부딪힌다.
-  - 근거: 보관함의 지금 설정(`data.json`)과 휴대폰에 닿은 폴더가 그대로 이어진다.
+  - 근거: 보관함의 지금 설정(`data.json`)이 그대로 이어진다. (처음 적은 «휴대폰에 닿은 폴더» 는 확인하지 않은 쓰임이라 뺐다 — «결정» 절 2026-11-24 휴대폰.)
   - 결과: docs_vault 에 놓으면 그 저장소의 추적 파일을 덮어쓴다 — 지금은 같은 객체라 차이가 없다(6.3 절).
 - 나) `aas-tag-peek`(형제의 `aas-` 앞머리) — 코드 세 줄을 고친다 · 한 보관함에 둘이 켜질 수 있다.
 
@@ -364,6 +369,34 @@ chain-review 의 `main.js` 는 빌드 결과라 git 밖이다(`.gitignore`) — 
 - 그 앞의 물음(원문): «너가 «Q-522 계획 멈춤 — 물음 1 ~ 5 모두 가) 를 추천 했는데,  "가)"는 무엇을 의미 하는가?» — 작업자 AI 세션이 다섯 «가)» 의 내용을 표로 풀어 답한 뒤에 받은 답이다.
 - 읽은 것(작업 원칙 [WP-34]<!--r605497362601-->): 물음 1 ~ 5 모두 가) — id `tag-peek` 그대로 · `DESIGN.md` 를 같은 객체로 들임 · 운용 · 시험 계획 층 안 고침 · 설계 `050_SDD_tag_tool`(`DD-TT`) · 새 Feature `tag_tool/tag_peek`.
 - 결과: «고칠 안만» 행의 물음 2 나) · 3 나) · 4 나) 갈래는 쓰지 않는다 · 멈춤 «Q-522 운용 승인» · «Q-522 시험 계획 승인» 은 서지 않는다.
+**2026-11-24 «Q-522 운용 승인» · «Q-522 SyRS 승인» — 사람(조정자 창 · 조정자 전달).**
+
+- 사람의 원문: «둘 승인 · SR-217 따로» → 조정자가 멈춤 이름으로 되물은 확인 ««둘 승인 · SR-217 따로» 를 이렇게 읽었습니다: «Q-522 운용 승인 — OCD §2 운용 환경 소절과 OC-0034 전제 한 줄 그대로» + «Q-522 SyRS 승인 — SR-234 지금 문장 그대로(편집기의 보관함 · 휴대폰 없음 · 공개본 포함)» + SR-217 은 이번에 고치지 않고 대기열 후보로. … 맞습니까?» 에 «맞음 — 운용·SyRS 승인».
+- 결과: 운용 · 요구 층을 커밋한다(push 는 들이기 단계) · 운용 [OC-0041]<!--r300445387112-->(조정자 AI 세션이 여러 저장소의 일을 나눠 맡긴다 — 흐름 7 에 요구 [SR-217]<!--r437315466820--> 가 이어져 있다)과 `SR-217` 은 고치지 않고 아래 «대기열 후보» 로 둔다.
+
+**대기열 후보 — 등록은 들이기 단계(`Project_Task.md`)**
+
+- 무엇: 운용 `OC-0041` 흐름 7 과 요구 `SR-217` 이 `OCD` 의 운용 환경 소절([운용환경](../../OCD/000_OCD_ai_agent_skills.md)<!--r125139101341-->)을 가리키게 한다.
+- 지금 무엇이 깨지나: 검토 화면도 같은 편집기 환경에 기대는데 `OC-0041` · `SR-217` 이 그 환경을 가리키지 않아, 운용 · 요구 층에서는 «어느 편집기 안에서 보나» 가 비고 그 이름이 설계 [DD-SK-13]<!--r437301324414-->(«Obsidian 데스크톱 플러그인»)에서 처음 나온다 — 낱말이 근거 없이 새어 들지는 않았다(`SR-217` 검증은 «보관함» 을 쓰지 않는다 · 2026-11-24 읽음).
+- 트리거: 사람이 열 때 · 또는 `OC-0041` · `SR-217` 을 다음에 고칠 때.
+- 정한 것: 사람 «SR-217 따로»(2026-11-24).
+
+**2026-11-24 운용 층을 연다 — «OCD 에 (예, Obsidian)»(조정자 전달).**
+
+- 사람의 물음(조정자 창): «이 plugin은 obsidian 용임. 이 내용이 운영개념부터 SyRS까지 어는부분에서 기술되어 있나?» — 조정자 확인: `OCD` · `SyRS` 본문 어디에도 Obsidian 이 없었다 · `SR-234` 검증의 «보관함» 은 근거 없이 새어 든 낱말이었다.
+- 사람의 원문: «OCD 에 (예, Obsidian)» — 조정자 권고 «OCD 에 ‹사람은 문서를 편집기(예, Obsidian)의 보관함으로 읽는다› 는 운용 환경을 한 곳에만 적는다. 요구는 지금처럼 수단 없이 두고 이 줄을 받는다.» 를 고른 답.
+- 결과: 물음 3 가)(운용 · 시험 계획 층 안 고침)를 운용 층에 한해 바꾼다 — 시험 계획 층은 그대로 안 고친다 · 멈춤 «Q-522 운용 승인» 이 선다 · «Q-522 SyRS 승인» 은 그 뒤로.
+- 자리 판정(작업자 AI 세션 · `doc-ocd` skill 의 «세 갈래 판정» 과 «절 구성» 표의 «전제 · 제약»): 흐름이 아니라 시나리오들이 기대는 전제라 새 `OC` 번호를 두지 않고 `OCD` §2 «운용 범위와 제약» 에 소절 «운용 환경» 을 둔다 · `OC-0034` 는 전제 한 줄로 그 소절을 가리킨다 · 형제 plugin 의 운용 [OC-0041]<!--r300445387112--> · 요구 [SR-217]<!--r437315466820--> 는 이번에 고치지 않는다(사람에게 물음).
+
+**2026-11-24 휴대폰 — «Q-522 SyRS 승인» 전에 사람이 정했다(조정자 전달).**
+
+- 사람의 물음(이 창): «"휴대폰에서도 간다" 는 요구는 어디서 나온 것인가?»
+- 사람의 원문(조정자 창): «휴대폰 빼기로 결정 함. 단 휴대폰 이라는 말이 어디서 유래한 것인지 원인을 분석하고자 함. 분석전에 어떤한 동작도 하지 말것.» → 분석 뒤 «휴대폰 빼기 전달».
+- 유래(조정 쪽 분석 · 작업자 AI 세션 확인): 2026-11-23 옛 조정자 AI 세션이 manifest 의 `isDesktopOnly: false` 를 «모바일에서 돈다» 로 읽어 대기열 칸의 «합치지 않는 까닭» 첫째로 올렸다 → 2026-11-24 지시서가 그 풀이를 «JS 그대로» 곁에 표지 없이 붙였다 → 작업자 AI 세션이 그것을 사람의 결정의 근거로 읽고 요구 문장과 이 계획 5.2 · 12 절에 올렸다. 사람은 휴대폰 쓰임을 말한 적이 없다.
+- 결과: `SR-234` 에서 휴대폰 문장 · 휴대폰 검증 줄 · «왜» 의 휴대폰 줄 · 제목 끝을 뺐다 · «JS 그대로» 는 TS 로 옮기지 않는다는 결정으로만 읽는다 · 휴대폰에서 실릴 수 있다는 것은 요구에 적지 않는다(필요하면 설계 층에 코드의 성질로만) · `Project_Task.md` 칸의 문구는 들이기 단계에서 고친다.
+
+**2026-11-24 계획 멈춤**
+
 - 인정한 실수: 12 절 답의 예를 표지만으로 적었다([출력 스타일 §5]<!--r319000880698--> · 작업 원칙 [WP-29]<!--r890902799592-->) — 같은 날 답의 예를 내용으로 고쳤다.
 
 ## 결과
@@ -371,6 +404,10 @@ chain-review 의 `main.js` 는 빌드 결과라 git 밖이다(`.gitignore`) — 
 (마감 때 채운다)
 
 ## 변경이력
+
+- **2026-11-24 (4차)** — 운용 층을 엶(«결정» 절) — «변경 대상» 에 `OCD` 세 파일 · 9 절 «Q-522 운용 승인» 행.
+
+- **2026-11-24 (3차)** — 요구 층: 받은 번호 · 멈춤 이름(«Q-522 SyRS 승인» · «Q-522 SDD 승인») · `Guide/invocation_map.md` 를 «변경 대상» 에 · 휴대폰 결정(«결정» 절)에 따라 2 절 «JS 그대로» 풀이 · 5.2 초안 · 6.1 · 12 절 물음 1 근거를 고치고 `Project_Task.md` 칸 문구 고침을 들이기 몫에 더함.
 
 - **2026-11-24 (2차)** — «Q-522 계획 멈춤» 사람 승인 «가)안으로 진행할 것» 을 «결정» 에 적음 · 12 절 답의 예를 표지 대신 내용으로 고침.
 

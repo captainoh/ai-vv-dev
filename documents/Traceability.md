@@ -27,9 +27,9 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 47 | 47 | 0 |
-| SyRS | 223 | 223 | 0 |
-| SDD | 166 | 166 | 0 |
-| Impl | 20 | 13 | 7 |
+| SyRS | 224 | 224 | 0 |
+| SDD | 167 | 167 | 0 |
+| Impl | 21 | 13 | 8 |
 | Test | 52 | — | — |
 
 ## 2. 끊긴 자리
@@ -43,6 +43,7 @@ tag: t180225282494
 | `Implementation/rule_monitoring/spec_layer` | Impl — 아래가 받지 않았다 |
 | `Implementation/skills/pandoc_slide` | Impl — 아래가 받지 않았다 |
 | `Implementation/skills/repo_ops` | Impl — 아래가 받지 않았다 |
+| `Implementation/tag_tool/tag_peek` | Impl — 아래가 받지 않았다 |
 
 ## 3. 판단
 

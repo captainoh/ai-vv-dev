@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-11-24
-status: draft
+status: closed
 tag: t755549945338
 ---
 
@@ -14,7 +14,7 @@ tag: t755549945338
 | **대기열** | `Q-522 의 일부` |
 | **이행** | 설계 [DD-TT-14]<!--r678006650716--> · [DD-SK-13]<!--r437301324414--> 배포 항목 — 요구 [SR-234]<!--r238752481558--> |
 | **변경 대상** | `obsidian/tag-peek/`(새 파일 여섯) · `install/deploy_obsidian_plugin.ps1` · `local.config.example.yaml` · `scripts/check_all.py` · `tests/test_tag_peek_plugin.py` · `documents/Guide/install.md` · `documents/Guide/invocation_map.md` · `documents/SDD/050_SDD_tag_tool.md` · `documents/SDD/050_SDD_tag_tool/160_tag_peek.md`(`source:`) |
-| **상태** | 진행 — 작업 단계(2026-11-24) |
+| **상태** | 닫았다(2026-11-24) — 완료 810차 · 판 그대로(`v8.324`) |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261124` |
 
 ### 조정 기록
@@ -37,5 +37,7 @@ tag: t755549945338
 - 원본 그대로 들인 `tools/logic_check.js` 의 시험 표본 문자열 9 곳이 옛 절 번호를 써 `검사 R3` 이 운다 — 같은 객체를 지키려고 고치지 않았다(받는 길은 들이기 때 조정자가 정한다).
 
 ### 변경이력
+
+- **2026-11-24 (2차)** — 결과를 채우고 닫았다 · 완료 810차(Claude Opus 5.5).
 
 - **2026-11-24** — 열었다(Claude Opus 5.5).

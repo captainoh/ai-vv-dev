@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-11-23
+updated: 2026-11-24
 status: reviewed
 tag: t835097036277
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 810 | 2026-11-24 | [tag-peek 을 형제 plugin `obsidian/tag-peek` 으로 들이고 배포 스크립트가 두 plugin 을 함께 놓는다(`Q-522` 닫음) · 판 그대로](completed_781_810/entry_2026-11-24_q522_tag_peek_sibling.md)<!--r877745460275--> | — |
 | 809 | 2026-11-23 | [설치 · 적용 · 어댑터 스크립트는 PowerShell 7 이상 · Windows PowerShell 5.1 지원을 접었다(`Q-523` 닫음) · 판 그대로](completed_781_810/entry_2026-11-23_q523_powershell7_only.md)<!--r856549192986--> | — |
 | 808 | 2026-11-23 | [검사가 글자 그대로 읽는 정의 밖 낱말도 문서 언어로 읽고 · 심고 · 가리킨다(`Q-521` 닫음) · `v8.324`](completed_781_810/entry_2026-11-23_q521_out_of_definition_words.md)<!--r891109666103--> | — |
 | 807 | 2026-11-23 | [PowerShell 주석 도움말을 영어 먼저 · 한국어 다음 한 블록으로 · `Get-Help` 가 블록을 읽게 고쳤다(`Q-520` 닫음) · 판 그대로](completed_781_810/entry_2026-11-23_q520_powershell_help_language.md)<!--r719904716000--> | — |

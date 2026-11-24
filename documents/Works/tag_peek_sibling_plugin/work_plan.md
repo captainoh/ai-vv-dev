@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-24
-status: draft
+status: closed
 tag: t357139138716
 ---
 
@@ -11,7 +11,7 @@ tag: t357139138716
 | 항목 | 내용 |
 |------|------|
 | **승인** | 사람 «Q-522 열기»(2026-11-24 · 조정자 AI 세션이 전함) · 위임 «위임 없음» — 계획 멈춤과 사슬 층(운용 · 요구 · 설계 · 시험 계획)마다 사람이 승인한다 |
-| **대기열** | [Q-522]<!--r877745460275--> 전체 |
+| **대기열** | [Q-522](../../Project_Task/completed_781_810/entry_2026-11-24_q522_tag_peek_sibling.md)<!--r877745460275--> 전체 |
 | **변경 대상** | `obsidian/tag-peek/main.js` · `obsidian/tag-peek/manifest.json` · `obsidian/tag-peek/styles.css` · `obsidian/tag-peek/versions.json` · `obsidian/tag-peek/DESIGN.md` · `obsidian/tag-peek/tools/logic_check.js`(새 파일 여섯 — docs_vault 원본과 같은 git 객체 · 4 절) |
 | **변경 대상** | `install/deploy_obsidian_plugin.ps1`(plugin 둘을 표로 · tag-peek 은 짓지 않고 놓는다 · 도움말 · 6 절) · `local.config.example.yaml`(`obsidian.vaults` 주석 한 줄) · `scripts/check_all.py`(`TEST_DIRS` 의 `"obsidian/"` 줄에 `.js` · `.css` · 7 절) · `tests/test_tag_peek_plugin.py`(새 시험 · 7 절) |
 | **변경 대상** | (2026-11-24 운용 층 — «결정» 절 «OCD 에 (예, Obsidian)») `documents/OCD/000_OCD_ai_agent_skills.md`(§2 새 소절 «운용 환경») · `documents/OCD/000_OCD_ai_agent_skills/020_tag_use.md`([OC-0034]<!--r221341513087--> 전제 한 줄) · `documents/OCD/CHANGELOG.md` |
@@ -31,7 +31,7 @@ tag: t357139138716
 | **검사 무게** | 보통 — 회귀 전체(`tests/` 새 시험 · `scripts/check_all.py` 를 고친다) · `check_all` · PowerShell 구문 검사(`[Parser]::ParseFile()` — 배포 스크립트) · 배포 스크립트 `-WhatIf` · 표면 검토(사슬 문서 — `SyRS` 조각 · 설계 조각 둘 · `Traceability.md`) |
 | **조율** | 자리가 둘이다 — 이 계획 단계는 `Works/` · 작업 단계에서 새 Feature `tag_tool/tag_peek` 에 Phase 하나(물음 5) — Phase 가 이 계획서를 가리킨다 |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-24) — 한 작업의 산물 · 검증 문서 아님 · 성격 섞임 없음 · 사슬을 여는 신규 기능이라 «계속 산다» 쪽(Feature Phase)이고, 계획 단계는 `Works/<issue>/` 에 둔다 — 자리가 둘이라 조율형(형제 plugin 의 [`chain_review_app`](../chain_review_app/work_plan.md)<!--r574612527439--> 과 같은 꼴) |
-| **재료** | [Q-522]<!--r877745460275--> 칸 · 등록 커밋 `ab5898c0` 메시지 · 형제 plugin 의 계획 [`chain_review_app`](../chain_review_app/work_plan.md)<!--r574612527439--> · 설계 [DD-SK-13]<!--r437301324414--> · 요구 [SR-217]<!--r437315466820--> · docs_vault `.obsidian/plugins/tag-peek/`(HEAD `f7e9676` · 읽기만) |
+| **재료** | [Q-522](../../Project_Task/completed_781_810/entry_2026-11-24_q522_tag_peek_sibling.md)<!--r877745460275--> 칸 · 등록 커밋 `ab5898c0` 메시지 · 형제 plugin 의 계획 [`chain_review_app`](../chain_review_app/work_plan.md)<!--r574612527439--> · 설계 [DD-SK-13]<!--r437301324414--> · 요구 [SR-217]<!--r437315466820--> · docs_vault `.obsidian/plugins/tag-peek/`(HEAD `f7e9676` · 읽기만) |
 | **진척** | [work_task.md](work_task.md)<!--r975421211330--> · 결과는 [walkthrough](walkthrough.md)<!--r143019131306--> |
 
 **최종 업데이트:** 2026-11-24 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261124`(떼어 낸 작업 폴더 · 바탕 `ef1a2fa8` · 판 `v8.324`)
@@ -40,7 +40,7 @@ tag: t357139138716
 
 ## 1. 배경 · 목적
 
-**대기열 칸 요지**(2026-11-23 등록 · 전문은 [Q-522]<!--r877745460275--> 칸):
+**대기열 칸 요지**(2026-11-23 등록 · 전문은 [Q-522](../../Project_Task/completed_781_810/entry_2026-11-24_q522_tag_peek_sibling.md)<!--r877745460275--> 칸):
 docs_vault 의 tag-peek plugin(Tag 참조 팝업 · Tag 그래프 · manifest 판 `0.5.1`)을 이 저장소의 형제 plugin `obsidian/tag-peek` 으로 들이고, 배포 스크립트가 두 plugin 을 함께 놓게 한다.
 사슬부터 세운다 · 검토 화면 plugin «Chain Review» 와 한 plugin 으로 합치지 않는다.
 
@@ -420,9 +420,13 @@ chain-review 의 `main.js` 는 빌드 결과라 git 밖이다(`.gitignore`) — 
 
 ## 결과
 
-(마감 때 채운다)
+- 완료 810차 — 운용 «운용 환경» 소절 · 요구 `SR-234` · 설계 `DD-TT-14` · `DD-SK-13` 배포 항목 · 구현(6 파일 객체 같음 6/6 · 배포 스크립트 · 시험) — 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r143019131306--> 1 절.
+- 판: **안 올림** — 11 절 예측대로(규격 · 검사기 판정을 고치지 않았다 · `check_all` 의 시험 고르기 한 줄은 이 저장소 회귀의 때만 바꾼다 · 들이기 때 `doc-edition` 기준으로 다시 판정).
+- 받은 경고(조정 쪽 판단): `D19` +1 · `R3` +9 — 기준선 파일은 고치지 않았다(`--update-baseline` 이 무관한 `W5` · `W6` 까지 굳혀서) · 사유는 완료 항목과 진척.
 
 ## 변경이력
+
+- **2026-11-24 (5차)** — 닫았다 — «결과» · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-24 (4차)** — 운용 층을 엶(«결정» 절) — «변경 대상» 에 `OCD` 세 파일 · 9 절 «Q-522 운용 승인» 행.
 

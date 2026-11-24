@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-11-23
+updated: 2026-11-24
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -687,6 +687,7 @@ tag: t489237488650
 | `tag_nest_prevention` | [중첩형을 «만드는» 쪽을 막았다](tag_nest_prevention/walkthrough.md)<!--r732999639198--> | 2026-08-23 |
 | `tag_notation_by_position` | [표기의 개수가 아니라 «자리» 를 규격으로 삼았다](tag_notation_by_position/walkthrough.md)<!--r209713855481--> | 2026-08-22 |
 | `tag_path_rule` | [Tag 경로 규칙 재편](tag_path_rule/walkthrough.md)<!--r712809825131--> | 2026-08-22 |
+| `tag_peek_sibling_plugin` | [Q-522 tag-peek 형제 plugin](tag_peek_sibling_plugin/walkthrough.md)<!--r143019131306--> | 2026-11-24 |
 | `tag_regex_path_blind` | [Tag 정규식 경로형 대응](tag_regex_path_blind/walkthrough.md)<!--r819789941618--> | 2026-08-22 |
 | `tag_skip_marking` | [남은 28건에 제외 표시](tag_skip_marking/walkthrough.md)<!--r723841559817--> | 2026-08-22 |
 | `tag_skip_retraction` | [기계 지시의 옛 이름 `tag:skip` 회수](tag_skip_retraction/walkthrough.md)<!--r435711442356--> | 2026-09-03 |

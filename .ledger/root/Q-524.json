@@ -1,0 +1,9 @@
+{
+  "alias": "Q-524",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261124",
+  "issued_at": "2026-11-24T11:27:26",
+  "by": "local_f1d79f62-55e8-4b83-a4a0-ae9439de9b3d",
+  "purpose": "SR-217 and OC-0041 flow 7 take the OCD operating-environment subsection"
+}

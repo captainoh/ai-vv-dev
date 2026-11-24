@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-tag_tool.tag_peek-1",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261124",
+  "issued_at": "2026-11-24T07:51:50",
+  "by": "local_f1d79f62-55e8-4b83-a4a0-ae9439de9b3d",
+  "purpose": "Q-522 tag-peek first phase"
+}

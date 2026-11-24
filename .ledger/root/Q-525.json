@@ -1,0 +1,9 @@
+{
+  "alias": "Q-525",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261124",
+  "issued_at": "2026-11-24T11:27:28",
+  "by": "local_f1d79f62-55e8-4b83-a4a0-ae9439de9b3d",
+  "purpose": "docs_vault tag-peek original cleanup"
+}

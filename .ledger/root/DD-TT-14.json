@@ -1,0 +1,9 @@
+{
+  "alias": "DD-TT-14",
+  "kind": "DD",
+  "space": "root",
+  "branch": "aas-worker-20261124",
+  "issued_at": "2026-11-24T07:51:49",
+  "by": "local_f1d79f62-55e8-4b83-a4a0-ae9439de9b3d",
+  "purpose": "Q-522 tag-peek design item"
+}

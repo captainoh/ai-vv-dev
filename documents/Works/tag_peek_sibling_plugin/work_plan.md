@@ -21,7 +21,8 @@ tag: t357139138716
 | **변경 대상** | `documents/Works/tag_peek_sibling_plugin/work_plan.md` · `documents/Works/tag_peek_sibling_plugin/work_task.md` · `documents/Works/tag_peek_sibling_plugin/walkthrough.md` |
 | **고칠 안만** | 물음 3 나) 면 `documents/OCD/000_OCD_ai_agent_skills/020_tag_use.md`([OC-0034]<!--r221341513087--> «어긋날 때» 한 줄) · `documents/OCD/CHANGELOG.md` · 물음 4 나) 면 `documents/SDD/030_SDD_skills/` 새 조각(설계 항목을 `DD-SK` 로) · `documents/SDD/030_SDD_skills.md` · 물음 2 나) 면 `obsidian/tag-peek/DESIGN.md` 를 들이지 않는다 |
 | **고치지 않는 것** | docs_vault 저장소 전부(원본 · `README.md` · 미커밋 `dev_documents/implementation_plan.md`) · tag-peek 의 코드 동작(«JS 그대로») · `obsidian/chain-review/` · `install/sync_all.ps1` · 규격 문서(`documents/documentation_system/`) · 검사기 · `Integration_Test.md`(물음 3) · 화면 글자의 다국어(`Q-512`) |
-| **들이기 단계에서 생성기가 맞출 파일** | `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/Implementation/tag_tool/tag_peek/feature_task.md`(Phase 색인) · `documents/Traceability.md` 의 생성 부분 |
+| **작업 단계에서 함께 맞출 것** | 설계 `050_SDD_tag_tool.md` · `050_SDD_tag_tool/160_tag_peek.md` 의 `source:` 에 `obsidian/tag-peek/` — 코드가 들어온 뒤(설계 층에서는 없는 경로라 신선도가 «MISSING» 으로 운다 · 2026-11-24) |
+| **들이기 단계에서 생성기가 맞출 파일** | `documents/metrics.md`(«미정» 목록 — 설계를 고쳐 신선도가 짚었다 · `gen_undecided.py`) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/Implementation/tag_tool/tag_peek/feature_task.md`(Phase 색인) · `documents/Traceability.md` 의 생성 부분 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(새 대기열 후보 하나 등록 — «결정» 절 «대기열 후보» · `Q-522` 칸 닫기 · 닫기 전에 그 칸 «합치지 않는 까닭» 첫째 «tag-peek 은 모바일에서 돌고» 를 «manifest 가 휴대폰을 막지 않음(`isDesktopOnly false`) · 쓰임은 확인하지 않음» 으로 — 조정자 지시 2026-11-24) · `documents/Project_Task/` 완료 기록 · `documents/.doc_provenance.json` · `.ledger/root/` |
 | **제공 · 필요** | 제공 — Obsidian plugin `tag-peek`(id 는 물음 1) · `deploy_obsidian_plugin.ps1` 이 놓는 plugin 표 · 시험 `test_tag_peek_plugin` · 필요 — `node`(시험 · 22 이상 — 없으면 시험이 건너뛴다) · docs_vault 원본의 git 객체(읽기만) |
 | **받은 번호** | 장부(2026-11-24 · 조정자 AI 세션 발급) — `SR-234` · `DD-TT-14` · `Phase-tag_tool.tag_peek-1`(Feature `tag_tool/tag_peek` 새로 선다) |
@@ -206,7 +207,7 @@ tag-peek 은 사람이 **읽는 화면 안에서** 그 절을 보는 약속이�
 |---|---|
 | `$PluginSrc` · `$PluginId` · `$Payload` 가 plugin 하나 | plugin 표 둘 — 원본 폴더 · id · 놓을 파일 · 짓나 |
 | 짓기 걸음이 늘 돈다(`-SkipBuild` 로만 끈다) | 짓는 plugin(chain-review)만 짓는다 · tag-peek 은 짓지 않는다 |
-| Node 가 없으면 멈춘다 | 그대로 둘지, 짓는 plugin 만 건너뛰고 tag-peek 은 놓을지는 설계 층에서 정한다 — 지금 «Node 가 없는 장치에서는 이 절을 건너뛴다»([install §5]<!--r397175342639-->) |
+| Node 가 없으면 멈춘다 | 짓는 plugin(검토 화면)만 건너뛰고 까닭을 알리며 Tag Peek 은 놓는다(사람 «Node 갈래 → Tag Peek 만 놓기» 2026-11-24 · [DD-SK-13]<!--r437301324414--> 배포 항목) · [install §5]<!--r397175342639--> 의 «Node 가 없는 장치에서는 이 절을 건너뛴다» 를 작업 단계에서 맞춘다 |
 | 놓을 파일 셋 · `data.json` 을 안 건드린다 | tag-peek 도 `main.js` · `manifest.json` · `styles.css` 셋 — `data.json` · `index-cache.json` · `selfcheck.md` 를 안 건드린다 · `versions.json` · `DESIGN.md` · `tools/` 는 놓지 않는다(docs_vault `README.md` «필수는 셋뿐이다») |
 | 안내문 머리 `[chain-review]` | plugin 이름을 붙인다 — 글은 한국어 한 벌 그대로(3.1 절) |
 | 도움말(`.SYNOPSIS` 영 · 한) — Chain Review 하나 | 둘을 놓는다고 고친다 · 영어 · 한국어 두 벌 꼴 유지(시험 `test_powershell_help` 가 이 파일을 읽는다) |
@@ -369,6 +370,18 @@ chain-review 의 `main.js` 는 빌드 결과라 git 밖이다(`.gitignore`) — 
 - 그 앞의 물음(원문): «너가 «Q-522 계획 멈춤 — 물음 1 ~ 5 모두 가) 를 추천 했는데,  "가)"는 무엇을 의미 하는가?» — 작업자 AI 세션이 다섯 «가)» 의 내용을 표로 풀어 답한 뒤에 받은 답이다.
 - 읽은 것(작업 원칙 [WP-34]<!--r605497362601-->): 물음 1 ~ 5 모두 가) — id `tag-peek` 그대로 · `DESIGN.md` 를 같은 객체로 들임 · 운용 · 시험 계획 층 안 고침 · 설계 `050_SDD_tag_tool`(`DD-TT`) · 새 Feature `tag_tool/tag_peek`.
 - 결과: «고칠 안만» 행의 물음 2 나) · 3 나) · 4 나) 갈래는 쓰지 않는다 · 멈춤 «Q-522 운용 승인» · «Q-522 시험 계획 승인» 은 서지 않는다.
+**2026-11-24 «Q-522 SDD 승인» — 사람(조정자 창 · 조정자 전달).**
+
+- 사람의 원문: «SDD 승인» — 조정자 물음 «설계 층을 «Q-522 SDD 승인 — DD-TT-14 · DD-SK-13 배포 항목(Node 없으면 Tag Peek 만 놓기) 지금 문장 그대로» 로 승인하실지 …» 의 답.
+- 결과: 미커밋 설계 층 전체를 그대로 커밋한다(push 는 들이기 단계) · 작업 단계로 넘어간다 · 실제 배포와 화면 확인은 사람 몫(작업자는 `-WhatIf` 까지).
+
+**2026-11-24 설계 층 물음 1 — Node 가 없는 장치(조정자 전달) · 두 번 정했다.**
+
+- 첫 원문: «Node 없으면 멈추기» — 작업자 AI 세션의 물음(권고 «짓는 plugin 만 건너뛰고 Tag Peek 은 놓기» · 다른 길 «지금처럼 아무것도 놓지 않고 멈추기»)에 대한 답.
+  결과: [DD-SK-13]<!--r437301324414--> 배포 항목을 «Node 가 없으면 어느 플러그인도 놓지 않고 그 까닭을 알리며 멈춘다» 로 고쳤다(미커밋) · 조정 쪽 읽기 — 설계 층 승인이 아니다.
+- 번복 원문: «결정 번복하고자 함.» → 조정자 물음 «어느 결정을 번복하시나요?» 의 답 «Node 갈래 → Tag Peek 만 놓기».
+  결과: 첫 원문의 반영을 되돌려 배포 항목을 «Node 가 없어 지을 수 없으면 짓는 플러그인만 건너뛰고 그 까닭을 알리며, 짓지 않는 플러그인은 그대로 놓는다» 로 두었다 — 이 갈래의 출처는 이제 사람의 결정이다 · `DD-TT-14` 는 그대로 · 6 절 표의 Node 행을 맞췄다 · «Q-522 SDD 승인» 에서 다시 멈춘다.
+
 **2026-11-24 «Q-522 운용 승인» · «Q-522 SyRS 승인» — 사람(조정자 창 · 조정자 전달).**
 
 - 사람의 원문: «둘 승인 · SR-217 따로» → 조정자가 멈춤 이름으로 되물은 확인 ««둘 승인 · SR-217 따로» 를 이렇게 읽었습니다: «Q-522 운용 승인 — OCD §2 운용 환경 소절과 OC-0034 전제 한 줄 그대로» + «Q-522 SyRS 승인 — SR-234 지금 문장 그대로(편집기의 보관함 · 휴대폰 없음 · 공개본 포함)» + SR-217 은 이번에 고치지 않고 대기열 후보로. … 맞습니까?» 에 «맞음 — 운용·SyRS 승인».

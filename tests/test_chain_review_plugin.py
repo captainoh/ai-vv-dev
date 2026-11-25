@@ -132,6 +132,18 @@ class BordersAndTimers(unittest.TestCase):
         self.assertGreaterEqual(borders, 3, "경계 셋(나무 · 이력 · 좌우 두 칸)")
         self.assertEqual(text.count("handle.focus();"), borders, "경계마다 누를 때 초점을 준다")
 
+    def test_sizes_follow_the_window_the_leaf_is_in(self):
+        """창 폭이 바뀌면 두 칸 경계선이 따라온다(2026-11-25 결함) — 크기 감시를 몸통이 든 창의 것으로 · onResize 로도."""
+        text = VIEW_TS.read_text(encoding="utf-8")
+        m = re.search(r"\n  onResize\(\): void \{(.*?)\n  \}", text, re.S)
+        self.assertIsNotNone(m, "Obsidian 이 잎의 크기가 바뀔 때 부르는 onResize 가 있다")
+        self.assertIn("this.relayout()", m.group(1))
+        self.assertIn("this.watchSize()", m.group(1))
+        self.assertIn("body.ownerDocument.defaultView", text, "크기 감시는 몸통이 지금 든 창의 것으로 만든다")
+        self.assertNotIn("new this.win.ResizeObserver", text)
+        tree = re.search(r"private applyTreeWidth\(.*?\n  \}", text, re.S)
+        self.assertIn("this.relayoutDiff()", tree.group(0), "나무 경계를 옮기면 diff 쪽 경계 · 색 표시도 다시 놓는다")
+
     def test_reading_timer_is_cleared_where_it_started(self):
         """진행 표시 타이머는 건 창에서 푼다 — 잎이 새 창으로 옮겨져도(«읽는 중 5/4 · …초» 가 멈추지 않던 결함)."""
         text = VIEW_TS.read_text(encoding="utf-8")

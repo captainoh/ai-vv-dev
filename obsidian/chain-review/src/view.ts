@@ -194,13 +194,47 @@ export class ChainReviewView extends ItemView {
     // Re-hold the kept width when the window or pane changes size (design DD-SK-13 — both panes keep a minimum).
     // From the leaf's own window, so it runs in a pop-out too.
     this.applyHistoryHeight(this.plugin.settings.historyHeight);
-    this.resizeObs = new this.win.ResizeObserver(() => {
-      this.applyTreeWidth(this.plugin.settings.treeWidth);
-      this.applyHistoryHeight(this.plugin.settings.historyHeight);
-      if (this.splitBorderEl) this.applySplitRatio(this.plugin.settings.splitRatio); // re-holds the minimums, re-places marks
-      else this.placeMarks(); // row heights change with the width (wrapped lines)
-    });
+    this.watchSize();
+  }
+
+  /**
+   * Re-place everything that depends on sizes: the tree width and history height (held in their minimums), and —
+   * through applyTreeWidth — the column border and the change marks of the diff.
+   */
+  private relayout(): void {
+    this.applyTreeWidth(this.plugin.settings.treeWidth);
+    this.applyHistoryHeight(this.plugin.settings.historyHeight);
+  }
+
+  /** The diff's width-dependent parts: the side-by-side border (re-holding its minimums) or else the marks alone. */
+  private relayoutDiff(): void {
+    if (this.splitBorderEl) this.applySplitRatio(this.plugin.settings.splitRatio);
+    else this.placeMarks(); // row heights change with the width (wrapped lines)
+  }
+
+  /** The window the size observer belongs to — an observer only runs in its own window's rendering. */
+  private resizeWin: Window | null = null;
+
+  /**
+   * Watch the body's size with an observer of the window the body is in now. A leaf opened «in a new window» is
+   * built in the main window and then moved; an observer made there never hears the pop-out's resizes
+   * (2026-11-25: the column border stayed put when the window width changed).
+   */
+  private watchSize(): void {
+    const body = this.bodyEl;
+    if (!body) return;
+    const win = (body.ownerDocument.defaultView ?? this.win) as Window & typeof globalThis;
+    if (this.resizeObs && this.resizeWin === win) return;
+    this.resizeObs?.disconnect();
+    this.resizeWin = win;
+    this.resizeObs = new win.ResizeObserver(() => this.relayout());
     this.resizeObs.observe(body);
+  }
+
+  /** Obsidian calls this when the leaf's size changes, in whichever window it is. */
+  onResize(): void {
+    this.watchSize(); // the leaf may have moved to another window since the observer was made
+    this.relayout();
   }
 
   async onClose(): Promise<void> {
@@ -220,6 +254,7 @@ export class ChainReviewView extends ItemView {
     const w = clampTreeWidth(want, this.bodyEl?.clientWidth ?? 0);
     this.leftEl.style.width = w === null ? "" : `${w}px`;
     this.leftEl.style.flex = w === null ? "" : "0 0 auto";
+    this.relayoutDiff(); // the diff's width follows the tree's — the body's size may not change at all
     return w;
   }
 

@@ -25,7 +25,7 @@ tag: t515171758089
 | **고칠 안만** | 물음 2 나) 면 `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`([OC-0041]<!--r300445387112--> 흐름 7 의 구절 하나) · `documents/OCD/CHANGELOG.md` · 물음 3 나) 면 요구 하나 더(바뀌지 않은 파일도 본다) · 물음 4 나) 면 `scripts/messages/` 대신 `obsidian/chain-review/messages/`(새 폴더) |
 | **고치지 않는 것** | [SR-217]<!--r437315466820--> 문장(넓히지 않는다 — 그 자리는 `Q-524` 가 고친다) · [SR-222]<!--r381887520336--> · [SR-225]<!--r303428930019--> 문장 · `scripts/display_language.py`(Python 쪽 고르는 함수) · `obsidian/tag-peek/` · `install/sync_all.ps1` · 규격 문서(`documents/documentation_system/`) · 검사기 · `Integration_Test.md`(물음 5) · 다른 저장소 |
 | **들이기 단계에서 생성기가 맞출 파일** | `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(Phase 색인) · `documents/Traceability.md` 의 생성 부분 · `documents/metrics.md` |
-| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-512` 칸 · 새 대기열 칸 닫기) · `documents/Project_Task/` 완료 기록 · `documents/.doc_provenance.json` · `.ledger/root/` |
+| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-528` 칸 등록 — 사람 «대기열로 올림» · `Q-512` 칸 · 새 대기열 칸 닫기) · `documents/Project_Task/` 완료 기록 · `documents/.doc_provenance.json` · `.ledger/root/` |
 | **제공 · 필요** | 제공 — 검토 화면의 커밋 이력 보기(그래프 · 커밋별 바뀐 파일) · «파일 전체» 보기 · 오른쪽 탭(«변경» · «진행 상태» — 이름은 가안) · 작업 폴더마다 진행 상태 보기 · 화면 글의 사전 이름 `chain_review.*` · 배포 안내의 사전 이름 · 필요 — `git log`(이미 허용 목록에 있다) · 사전 `scripts/messages/<언어>.json` 의 꼴([DD-RM-89]<!--r100471352443--> 가 정한 이름 꼴 `<출처>.<갈래>`) · `node` 22 이상(엔진 시험 · 빌드) |
 | **사슬 항목** | 새 요구 셋(`SR` — [SR-217]<!--r437315466820--> · [SR-222]<!--r381887520336--> 를 넓히지 않는다 · 물음 3 나) 면 넷) · 새 설계 항목 셋(`DD-SK`) · 고침 [DD-SK-13]<!--r437301324414-->(화면 배치 · 읽는 파일 범위 · «가지의 커밋» · 오른쪽 탭) · 운용 [OC-0041]<!--r300445387112--> 는 물음 2 · 시험 항목 없음(물음 5) |
 | **판 올림 예측** | 안 올림(추정) — 규격과 검사기를 고치지 않는다 · plugin · 배포 스크립트 · 사전의 새 이름은 따르는 저장소의 검사 결과를 바꾸지 않는다(10 절) |
@@ -641,6 +641,8 @@ Phase 를 열 때 그 Phase 가 이 계획서를 가리키고, 이 표의 Phase 
 (마감 때 채운다.)
 
 ## 변경이력
+
+- **2026-11-25 (12차)** — 머리 «들이기 단계에서 고칠 공유 파일» 에 `Project_Task.md` 의 `Q-528` 칸 등록을 더했다(사람 «대기열로 올림» · 조정자 전달).
 
 - **2026-11-25 (11차)** — 16.6 절: «Q-512 계획 보완 멈춤»(보완 3) 승인(사람 «모두 권고대로» — 물음 22 ~ 26 가)).
 

@@ -231,14 +231,14 @@
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "cd84f2ea73d5f5559c2662b3fcb6f592ac311a5d85748a1e5db4190a78c11221",
     "skills/pandoc-slide-optimizer/SKILL.md": "9a46604790f5bfaaeede7eaba2393cf7e72f718976dc523adb28a05a54fdff63",
-    "documents/SDD/030_SDD_skills/": "e2ef1fa22bf2c52f63703f8022584038201e08a11e0ff98c2312fd828da780f8"
+    "documents/SDD/030_SDD_skills/": "e2c7f83fecae4c549608a934a277c1220540b9089ae570dfd9adf400bc603232"
   },
   "documents/Implementation/skills/repo_ops/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "cd84f2ea73d5f5559c2662b3fcb6f592ac311a5d85748a1e5db4190a78c11221",
     "skills/subtree-absorb/SKILL.md": "ab8573f73ce0b9802feb58559f952d807350c0f5ed4667069cfda43fe9d0b43d",
     "skills/wiki-compile/SKILL.md": "c2af3a15a0d8e222e4e8df655d0e9d4d2c36c83c6b8e1b7acb7636a4dfd34be1",
     "skills/wiki-consult/SKILL.md": "03cdb2b38b056bef361576b6e24937c7b570e6fa89cfe01674bcac1e680d430b",
-    "documents/SDD/030_SDD_skills/": "e2ef1fa22bf2c52f63703f8022584038201e08a11e0ff98c2312fd828da780f8"
+    "documents/SDD/030_SDD_skills/": "e2c7f83fecae4c549608a934a277c1220540b9089ae570dfd9adf400bc603232"
   },
   "documents/Implementation/tag_tool/gen_tags/feature_plan.md": {
     "documents/SDD/050_SDD_tag_tool/010_core.md": "de083a5be566d83ba4d8bdac7af90c1b6fb6b02744c07cbf554d3c8022677682",

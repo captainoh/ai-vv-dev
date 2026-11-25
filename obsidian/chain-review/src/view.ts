@@ -327,7 +327,24 @@ export class ChainReviewView extends ItemView {
     this.renderHistory();
   }
 
+  /**
+   * Draw the history pane. A failure stays in this pane — it must not stop the tree, the diff or the reading
+   * status (2026-11-25 hand check: one drawing error left both the history and the diff empty).
+   */
   renderHistory(): void {
+    try {
+      this.drawHistory();
+    } catch (e) {
+      console.error("[chain-review] history drawing failed", e);
+      this.historyEl.empty();
+      this.historyEl.createDiv({
+        cls: "cr-error",
+        text: this.plugin.t("chain_review.history_failed", { error: String((e as Error)?.message ?? e) }),
+      });
+    }
+  }
+
+  private drawHistory(): void {
     const el = this.historyEl;
     el.empty();
     const reports = this.review?.reports ?? [];
@@ -388,12 +405,12 @@ export class ChainReviewView extends ItemView {
     const x = (col: number) => col * GRAPH_COLUMN + GRAPH_COLUMN / 2;
     const svg = parent.createSvg("svg", { cls: "cr-graph", attr: { width: w, height: H, viewBox: `0 0 ${w} ${H}` } });
     for (const [from, to] of row.up) {
-      svg.createSvg("line", { cls: `cr-g cr-g-${to % 6}`, attr: { x1: x(from), y1: 0, x2: x(to), y2: H / 2 } });
+      svg.createSvg("line", { cls: ["cr-g", `cr-g-${to % 6}`], attr: { x1: x(from), y1: 0, x2: x(to), y2: H / 2 } });
     }
     for (const [from, to] of row.down) {
-      svg.createSvg("line", { cls: `cr-g cr-g-${to % 6}`, attr: { x1: x(from), y1: H / 2, x2: x(to), y2: H } });
+      svg.createSvg("line", { cls: ["cr-g", `cr-g-${to % 6}`], attr: { x1: x(from), y1: H / 2, x2: x(to), y2: H } });
     }
-    svg.createSvg("circle", { cls: `cr-g-dot cr-g-${row.col % 6}`, attr: { cx: x(row.col), cy: H / 2, r: 3.5 } });
+    svg.createSvg("circle", { cls: ["cr-g-dot", `cr-g-${row.col % 6}`], attr: { cx: x(row.col), cy: H / 2, r: 3.5 } });
   }
 
   /** A commit's changed files — read when it is expanded (design DD-SK-13 «읽는 때»), filtered like the tree. */

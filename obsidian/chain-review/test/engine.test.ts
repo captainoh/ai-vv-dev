@@ -816,3 +816,12 @@ test("layout: history height keeps both left panes; layout value falls back to o
   assert.equal(asLayout("split"), "split");
   assert.equal(asLayout("x"), "inline");
 });
+
+test("screen: no createSvg gets a class string with a space (Obsidian adds it as one token and throws)", () => {
+  // 2026-11-25 hand check: `cls: "cr-g cr-g-0"` on createSvg threw in classList.add and left history and diff empty.
+  // Obsidian is not loaded here, so this reads the source: give several classes as an array.
+  const src = readFileSync(path.resolve(import.meta.dirname, "..", "src", "view.ts"), "utf8");
+  const calls = [...src.matchAll(/createSvg\([^;]*?cls:\s*(["`])([^"`]*)\1/g)];
+  assert.ok(calls.length > 0, "the graph still draws with createSvg");
+  for (const m of calls) assert.ok(!/\s/.test(m[2]), `createSvg cls with a space: ${m[2]}`);
+});

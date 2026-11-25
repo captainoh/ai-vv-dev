@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-25
-status: draft
+status: closed
 ---
 
-## Phase 279 — 검토 화면의 화면 글을 사전 이름으로 (진행 중)
+## Phase 279 ✅ — 검토 화면의 화면 글을 사전 이름으로 (2026-11-25)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -13,7 +13,7 @@ status: draft
 | **조율** | [계획서](../../../../Works/chain_review_layout_i18n/work_plan.md)<!--r515171758089--> — `Q-512` · `Q-526` 의 Phase 넷 중 첫째 |
 | **요구** | [SR-236]<!--r256496416803--> · [SR-238]<!--r448547996114--> |
 | **변경 대상** | `obsidian/chain-review/src/engine/i18n.ts`(새) · `obsidian/chain-review/src/messages.d.ts`(새) · `tests/test_chain_review_plugin.py` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/engine/collect.ts` · `obsidian/chain-review/esbuild.config.mjs` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` |
-| **상태** | **진행 중**(2026-11-25) |
+| **상태** | **닫았다**(2026-11-25) — 설계 보완 승인(사람 «보완 승인 권고대로») 뒤 |
 
 ---
 
@@ -48,7 +48,8 @@ status: draft
 | `chain_review.*` 만 실은 `main.js`(두 언어) | 58.9 KB |
 
 **권고: `chain_review.*` 만 싣는다**(지금 코드가 그렇게 한다) — 사전 전체면 언어마다 약 175 KB 가 더해져 플러그인이 일곱 배 가까이 커진다.
-설계 문장 꼴은 보완 승인을 받은 뒤 고친다.
+설계 문장은 보완 승인(사람 «보완 승인 권고대로» · 2026-11-25)을 받아 고쳤다.
+이 Phase 가 요구 [SR-236]<!--r256496416803--> · [SR-238]<!--r448547996114--> 을 충족시킨다(설계 [DD-SK-15]<!--r396503242110-->).
 
 ## 용어 요약표
 

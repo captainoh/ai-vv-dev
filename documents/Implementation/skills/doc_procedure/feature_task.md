@@ -163,7 +163,7 @@ tag: t662879854391
 | 276 | [skill description 에 영어 «When to use» 를 더한다 `Q-509` 묶음 1 (2026-11-20)](feature_task/phase_276.md)<!--r498667420045--> | 🟢 |
 | 277 | [`doc-impl` «Phase 를 닫을 때» 가 계획서에 Phase 줄을 쓰지 않는다 `Q-513` (2026-11-20)](feature_task/phase_277.md)<!--r607303008244--> | 🟢 |
 | 278 | [Phase 278 ✅ — skill 셋이 «구조 낱말은 심을 때 이미 그 언어» 를 가르친다 (2026-11-23)](feature_task/phase_278.md)<!--r843690894960--> | 🟢 |
-| 279 | [검토 화면의 화면 글을 사전 이름으로 (진행 중)](feature_task/phase_279.md) | 🟡 |
+| 279 | [Phase 279 ✅ — 검토 화면의 화면 글을 사전 이름으로 (2026-11-25)](feature_task/phase_279.md) | 🟢 |
 
 ## 관찰 기록
 

@@ -224,9 +224,9 @@
     "skills/doc-coordinate/SKILL.md": "ad7b6a7bcb2dfaa8b82061a57485454a457f00d319bb3778833e21091779ad40",
     "skills/doc-coordinate/references/handover.md": "5a497ee7608abad073e5a528b3f16e77b0e31739e935d79a34cdf6dcd5236041",
     "skills/doc-coordinate/references/worker_names.md": "91ec5f610f8706d97e5f19b972627e043d4199cb07e5c13d871cd503a818e381",
-    "obsidian/chain-review/src/": "406f7da843a6cd4205765c3bbdd9cf1c137ed6c9b6b04ad93ea3310a61335c9a",
+    "obsidian/chain-review/src/": "dfae8493db377768ed0c8ecfaf4acdc1bfb37ea5840e799a2d80d60d132a8fd8",
     "install/deploy_obsidian_plugin.ps1": "0e46027b1ba250a3b9818575d4c46c78587a091497eebb3ddc5aeb94527c2fb7",
-    "documents/SDD/030_SDD_skills/": "e2ef1fa22bf2c52f63703f8022584038201e08a11e0ff98c2312fd828da780f8"
+    "documents/SDD/030_SDD_skills/": "e2c7f83fecae4c549608a934a277c1220540b9089ae570dfd9adf400bc603232"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "cd84f2ea73d5f5559c2662b3fcb6f592ac311a5d85748a1e5db4190a78c11221",
@@ -481,7 +481,7 @@
   "documents/SDD/030_SDD_skills.md": {
     "skills/": "f480ea7c93e995d4575b4440946f42c948fa3f4d0967bee42a3cf2ccc74fd784",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
-    "obsidian/chain-review/src/": "406f7da843a6cd4205765c3bbdd9cf1c137ed6c9b6b04ad93ea3310a61335c9a",
+    "obsidian/chain-review/src/": "dfae8493db377768ed0c8ecfaf4acdc1bfb37ea5840e799a2d80d60d132a8fd8",
     "install/deploy_obsidian_plugin.ps1": "0e46027b1ba250a3b9818575d4c46c78587a091497eebb3ddc5aeb94527c2fb7"
   },
   "documents/SDD/030_SDD_skills/010_scope.md": {
@@ -492,7 +492,7 @@
     "skills/": "f480ea7c93e995d4575b4440946f42c948fa3f4d0967bee42a3cf2ccc74fd784"
   },
   "documents/SDD/030_SDD_skills/0512_chain_review.md": {
-    "obsidian/chain-review/src/": "406f7da843a6cd4205765c3bbdd9cf1c137ed6c9b6b04ad93ea3310a61335c9a",
+    "obsidian/chain-review/src/": "dfae8493db377768ed0c8ecfaf4acdc1bfb37ea5840e799a2d80d60d132a8fd8",
     "install/deploy_obsidian_plugin.ps1": "0e46027b1ba250a3b9818575d4c46c78587a091497eebb3ddc5aeb94527c2fb7"
   },
   "documents/SDD/030_SDD_skills/055_coordinate.md": {

@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-25
-status: draft
+status: closed
 ---
 
-## Phase 280 — 검토 화면의 배치와 커밋 이력 (진행 중)
+## Phase 280 ✅ — 검토 화면의 배치와 커밋 이력 (2026-11-25)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -13,7 +13,7 @@ status: draft
 | **조율** | [계획서](../../../../Works/chain_review_layout_i18n/work_plan.md)<!--r515171758089--> — `Q-512` · `Q-526` 의 Phase 넷 중 둘째 |
 | **요구** | [SR-235]<!--r979282020761--> |
 | **변경 대상** | `obsidian/chain-review/src/engine/history.ts`(새) · `obsidian/chain-review/src/engine/collect.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` |
-| **상태** | **진행 중**(2026-11-25) — 코드 · 시험 끝 · 사람의 손 확인과 «미정» 보완 승인 기다림 |
+| **상태** | **닫았다**(2026-11-25) — 사람의 손 확인 끝(«Q-512 작업 멈춤 — 손 확인 끝» · 볼 것 일곱 통과) · 커밋 상한 보완 승인(«커밋 상한 200 승인») |
 
 ---
 
@@ -44,7 +44,9 @@ status: draft
 | 2,000 | 116 ms | 3.6 ms |
 
 **권고: 200** — 엔진은 2,000 개도 빠르다. 상한을 정하는 것은 화면이 커밋마다 그리는 줄 수다.
-화면 그리기 시간은 Obsidian 밖에서 잴 수 없어 재지 않았다(추정) — 사람의 손 확인에서 함께 본다.
+화면 그리기 시간은 Obsidian 밖에서 잴 수 없어 재지 않았다(추정) — 사람의 손 확인에서 함께 보았다.
+설계 문장은 보완 승인(사람 «커밋 상한 200 승인» · 2026-11-25)을 받아 고쳤다.
+이 Phase 가 요구 [SR-235]<!--r979282020761--> 를 충족시킨다(설계 [DD-SK-14]<!--r884316655371-->).
 
 ### 계획과 다른 것
 

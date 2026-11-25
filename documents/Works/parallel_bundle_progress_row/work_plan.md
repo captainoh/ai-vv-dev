@@ -13,14 +13,14 @@ tag: t852508766722
 | **승인** | 사람 «Q-528를 새 작업자에서 진행하고자 함.» · 위임 «위임 없음» · 범위 «계획 단계까지»(2026-11-25 · 조정자 AI 세션이 전함 · 전문은 2 절) — 계획 멈춤과 바뀌는 층마다 사람이 승인한다 · 길 고르기도 사람이 한다 · 계획 멈춤의 답 «모두 권고대로»(2026-11-25 · 10 절) |
 | **대기열** | [Q-528]<!--r545913943905--> 전체 |
 | **변경 대상** | `documents/Works/parallel_bundle_progress_row/work_plan.md` · `documents/Works/parallel_bundle_progress_row/work_task.md` · `documents/Works/parallel_bundle_progress_row/walkthrough.md` |
-| **변경 대상** | 나) 의 요구 층: `documents/SyRS/000_SyRS_ai_agent_skills/`(새 요구 하나 — 들 조각은 요구 층에서 정한다 · [SR-208]<!--r747468997534--> 문장은 고치지 않는다) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md` |
+| **변경 대상** | 나) 의 요구 층: `documents/SyRS/000_SyRS_ai_agent_skills/`(새 요구 하나 — 들 조각은 요구 층에서 정한다 · [SR-208]<!--r747468997534--> 문장은 고치지 않는다) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` — 요구 층에서 든 조각: `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`([SR-240]<!--r517239630283--> · [SR-214]<!--r217327201802--> 뒤) |
 | **변경 대상** | 나) 의 설계 층: `documents/SDD/030_SDD_skills/055_coordinate.md`([DD-SK-05]<!--r682768128807--> 고침) · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
 | **변경 대상** | 나) 의 작업 단계: `documents/documentation_system/042_non_chain.md`([묶음병렬]<!--r397045887537--> 표 · [체계 §4.14.1]<!--r402119987912--> 의 병렬 갈래 한 문장) · 체계 변경이력의 자리(판을 안 올릴 때의 자리는 작업 단계에서 `doc-edition` 으로 확인) · `skills/doc-coordinate/SKILL.md` · `skills/doc-work/references/worker_side.md` · `skills/doc-work/SKILL.md`([doc-work §1.6]<!--r960668980829--> 한 문장) · `documents/Implementation/documentation_system/doc_rules/feature_plan.md` · `documents/Implementation/documentation_system/doc_rules/feature_task/`(새 Phase 하나) · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task/`(새 Phase 하나) |
 | **고치지 않는 것** | 검사기 · 번호 장부 코드(`scripts/number_ledger.py`) · 준비 스크립트(`install/prepare_spec_worktree.ps1`) · 검토 화면 plugin — 권고 길(나))에서는 셋 다 손대지 않는다 · 박제 문서 · 다른 저장소 |
-| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-528` 칸 닫기 · 완료 한 줄) · `documents/Project_Task/` 완료 기록 · 생성물(Tag 사전 · `Works/README.md` · Phase 색인 · 추적표) · 기준선 |
+| **들이기 단계에서 고칠 공유 파일** | `documents/Traceability.md`([Traceability §4.1]<!--r439845527745--> 의 [OC-0002]<!--r797636100554--> 행에 [SR-240]<!--r517239630283--> · [Traceability §4.2]<!--r770347958625--> 행 — `Q-527` 과 겹쳐 들이기 단계로 미뤘다 · 조정자 2026-11-25) · `documents/Project_Task.md`(`Q-528` 칸 닫기 · 완료 한 줄) · `documents/Project_Task/` 완료 기록 · 생성물(Tag 사전 · `Works/README.md` · Phase 색인 · 추적표) · 기준선 |
 | **제공 · 필요** | 제공 — 고른 길의 규칙 문장(체계 · skill · 설계) · 필요 — 번호 장부 `list`(조회만) · `git merge --ff-only`(이미 쓰는 들이기 길) |
 | **사슬 항목** | 고른 길 나) — 새 요구 하나(`SR`) · 설계 [DD-SK-05]<!--r682768128807--> 고침 · 운용 [OC-0002]<!--r797636100554--> 는 고치지 않는다(병렬 묶음에도 서게 된다) · 시험 항목 없음 · 고르기 전 길마다의 것: 가) 운용 [OC-0002]<!--r797636100554--> 고침 · 나) 새 요구 하나(`SR`) · 설계 [DD-SK-05]<!--r682768128807--> 고침 · 다) 새 요구 하나 · 감시 설계 [DD-RM-79]<!--r220421373998--> 고침과 새 설계 항목 |
-| **판 올림 예측** | 고른 길 나) · 검사 없이(물음 5) — 안 올림(추정) · 9 절 |
+| **판 올림 예측** | 안 올림 — 추정 · 고른 길 나) · 검사 없이(물음 5) · 9 절 |
 | **검사 무게** | 이 계획 단계는 가벼움(문서만 · `check_all`) · 작업 단계는 길마다 — 가) 가벼움 · 나) 중간(사슬 층 둘 · 표면 검토) · 다) 무거움(생성기 · 회귀 · 판 올림) |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-25 · 1 · 1-b단계) — 한 작업의 산물이고, 계획 단계라 Phase 번호가 아직 없어 `Works/<issue>/` 에 둔다([묶음병렬]<!--r397045887537--> 의 «계획서 · 진척의 자리» 행) |
 | **재료** | [Q-528]<!--r545913943905--> 칸 · 조정자 지시서(2026-11-25) · 체계 [묶음병렬]<!--r397045887537--> · [체계 §4.14.1]<!--r402119987912--> · [체계 §4.14]<!--r358220900784--> · 운용 [OC-0002]<!--r797636100554--> · 요구 [SR-208]<!--r747468997534--> · 설계 [DD-SK-05]<!--r682768128807--> · 감시 설계 [DD-RM-79]<!--r220421373998--> · `scripts/number_ledger.py` · `.gitignore` · 임시 저장소 실측(4 절) |
@@ -201,6 +201,8 @@ tag: t852508766722
 - 나) 를 들인 뒤 되돌리면 규격 · skill · 설계의 문장을 앞 판의 것으로 돌리고, main 에 남은 착수 줄은 그 묶음의 들이기 단계가 지운다.
 
 ## 변경이력
+
+- **2026-11-25 (3차)** — 판 올림 예측 칸의 첫 마디를 «안 올림» 으로(장부가 읽는 꼴 · 조정자 지시) · 요구 층에서 든 조각을 «변경 대상» 에 · `Traceability.md` 를 들이기 단계의 공유 파일로 옮겼다(`Q-527` 과 겹침)(Claude Opus 5.5).
 
 - **2026-11-25 (2차)** — 계획 멈춤의 답 «모두 권고대로» 를 10.1 절에 적고, 머리글의 «고칠 안만» 을 고른 길 나) 의 «변경 대상» 행으로 바꿨다(Claude Opus 5.5).
 

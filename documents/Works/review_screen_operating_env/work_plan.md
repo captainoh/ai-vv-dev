@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-25
-status: draft
+status: closed
 tag: t950660868388
 ---
 
@@ -11,7 +11,7 @@ tag: t950660868388
 | 항목 | 내용 |
 |------|------|
 | **승인** | 사람 «tag-peek 확인 아직 안 했음 · Q-524 위임 없음으로 열어줘»(2026-11-25 · 조정자 AI 세션이 전함) · 위임 없음 — 계획 멈춤과 바뀌는 사슬 층(운용 · 요구)마다 사람이 승인한다 |
-| **대기열** | [Q-524]<!--r378428476237--> 전체 |
+| **대기열** | [Q-524](../../Project_Task/completed_811_840/entry_2026-11-25_q524_review_screen_operating_env.md)<!--r378428476237--> 전체 |
 | **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`([OC-0041]<!--r300445387112--> 흐름 7 한 자리 · `updated` · 5.1 절) · `documents/OCD/CHANGELOG.md` |
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`([SR-217]<!--r437315466820--> 의 «요구» 첫 문장 · «수단을 요구에 박지 않았다» 줄 · «검증» 한 줄 · `updated` · 5.2 절) · `documents/SyRS/CHANGELOG.md` |
 | **변경 대상** | `documents/Works/review_screen_operating_env/work_plan.md` · `documents/Works/review_screen_operating_env/work_task.md` · `documents/Works/review_screen_operating_env/walkthrough.md` |
@@ -23,7 +23,7 @@ tag: t950660868388
 | **판 올림 예측** | 안 올림(추정) — 규격과 검사기를 고치지 않는다 · 이 저장소 자신의 사슬 문장 두 자리만 바뀌어 따르는 저장소의 검사 결과가 바뀌지 않는다(10 절) |
 | **검사 무게** | 가벼움 — 코드를 고치지 않아 회귀 전체는 들지 않는다 · `check_all` 한 번(뒤에서 · 결과를 파일로) · 표면 검토(사슬 문서 — `OCD` 조각 · `SyRS` 조각) · 신선도 짝 판정(설계 [DD-SK-13]<!--r437301324414--> 가 [SR-217]<!--r437315466820--> 를 근거로 삼으면 «읽고 그대로» 로 찍는다) |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-25 · 1단계 · 1-b단계) — 한 작업의 산물 · 코드를 고치지 않고 이 작업으로 끝난다 → `Works/<issue>/` · 자리 하나라 조율형이 아니다 · Feature Phase 를 열지 않는다 |
-| **재료** | [Q-524]<!--r378428476237--> 칸 · [완료 810차](../../Project_Task/completed_781_810/entry_2026-11-24_q522_tag_peek_sibling.md)<!--r877745460275--> · [Q-522 계획](../tag_peek_sibling_plugin/work_plan.md)<!--r357139138716--> · `OCD/CHANGELOG.md` 2026-11-24 항목 · `SyRS/070_sources.md` 의 [SR-217]<!--r437315466820--> 원천 행 · skill `doc-ocd` · `doc-syrs` · `doc-sdd` |
+| **재료** | [Q-524](../../Project_Task/completed_811_840/entry_2026-11-25_q524_review_screen_operating_env.md)<!--r378428476237--> 칸 · [완료 810차](../../Project_Task/completed_781_810/entry_2026-11-24_q522_tag_peek_sibling.md)<!--r877745460275--> · [Q-522 계획](../tag_peek_sibling_plugin/work_plan.md)<!--r357139138716--> · `OCD/CHANGELOG.md` 2026-11-24 항목 · `SyRS/070_sources.md` 의 [SR-217]<!--r437315466820--> 원천 행 · skill `doc-ocd` · `doc-syrs` · `doc-sdd` |
 | **진척** | [work_task.md](work_task.md)<!--r531717483052--> · 결과는 [walkthrough](walkthrough.md)<!--r161868640953--> |
 
 **최종 업데이트:** 2026-11-25 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261125`(떼어 낸 작업 폴더 · 바탕 `354b4e71` · 판 `v8.324`)
@@ -32,7 +32,7 @@ tag: t950660868388
 
 ## 1. 배경 · 목적
 
-**대기열 칸 요지**(전문은 [Q-524]<!--r378428476237--> 칸):
+**대기열 칸 요지**(전문은 [Q-524](../../Project_Task/completed_811_840/entry_2026-11-25_q524_review_screen_operating_env.md)<!--r378428476237--> 칸):
 운용 [OC-0041]<!--r300445387112--> 흐름 7(사람은 승인 전에 검토 화면으로 변경을 직접 연다)과 요구 [SR-217]<!--r437315466820--> 이
 [운용환경](../../OCD/000_OCD_ai_agent_skills.md)<!--r125139101341-->(사람은 저장소의 문서를 편집기(예, Obsidian)의 보관함으로 열어 읽는다)을 가리키게 한다.
 
@@ -232,14 +232,18 @@ Q-522 도 같은 꼴(사슬 문장 · plugin)에서 «체계 v8.324 그대로» 
   - 읽기(조정자 AI 세션): 멈춤 이름과 «권고대로» 가 함께 왔고 권고가 한 줄(«흐름 7 안에서 받고 · SR-217 은 요구 · 검증까지 고치고 · DD-SK-13 은 그대로»)로 묶여 있어 그 한 줄의 승인으로 읽었다.
   - 정해진 것: 물음 1 가)(흐름 7 안) · 물음 2 가)(요구 첫 문장 · 수단 줄 · 검증 손 확인 한 줄) · 물음 3 가)(설계 [DD-SK-13]<!--r437301324414--> 그대로 — 설계 층 멈춤 없음).
   - 조정 쪽 판단(사람의 원문이 아니다): 검증 손 확인을 누가 언제 하나는 미정이다 — 진척에 자리만 두고 마감 보고에서 «미정» 으로 올린다.
+- **2026-11-25 검증 손 확인** — 사람 «(1) Q-524 손 확인 — tag-peek 확인 때 함께.»(조정자 AI 세션이 전함) — 사람이 Q-522 사람 몫(tag-peek 배포 · 화면 확인) 때 함께 한 번 한다 · 아직 하지 않았다.
 
 ## 결과
 
 - 운용 층 `bb98b0bd` · 요구 층 `2686223a` — 둘 다 5.1 · 5.2 절 후보 문장 그대로 들어갔다 · 설계 · 시험 계획 · 추적 · 코드는 안 바뀜(계획대로).
 - 계획과 다른 것은 [결과 보고](walkthrough.md)<!--r161868640953--> 1 절이 갖는다 — 신선도가 짚은 `Guide/invocation_map.md`(판정: 고칠 것 없음 · 찍기는 들이기 단계)가 그중 하나다.
-- 남은 것: 검증 «손으로 한 번» 의 누가 · 언제(미정 · 사람의 물음) · 들이기 단계.
+- 남은 것: 검증 «손으로 한 번» — 사람이 tag-peek 확인 때 함께(«결정» 절) · 아직 하지 않았다.
+- 닫음: [완료 811차](../../Project_Task/completed_811_840/entry_2026-11-25_q524_review_screen_operating_env.md)<!--r378428476237-->.
 
 ## 변경이력
+
+- **2026-11-25 (4차)** — 들이기 — 손 확인의 결정을 적고 닫았다(`status: closed`).
 
 - **2026-11-25 (3차)** — «결과» 절을 채웠다(마감 · «Q-524 작업 멈춤»).
 

@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-11-24
+updated: 2026-11-25
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -534,6 +534,7 @@ tag: t489237488650
 | `repo_session_entry_w16` | [새 세션이 저장소에 들어오는 자리 · 남은 넷(묶음 `W16`)](repo_session_entry_w16/walkthrough.md)<!--r580180511327--> | 2026-11-14 |
 | `repo_session_plugin_scope` | [저장소마다 plugin 을 켜는 운영](repo_session_plugin_scope/walkthrough.md)<!--r918747455517--> | 2026-11-11 |
 | `requirement_origin_placement` | [신설 경위는 그 문서의 변경이력](requirement_origin_placement/walkthrough.md)<!--r871194615260--> | 2026-08-27 |
+| `review_screen_operating_env` | [Q-524 검토 화면 운용 · 요구가 운용 환경 소절을 받는다](review_screen_operating_env/walkthrough.md)<!--r161868640953--> | 2026-11-25 |
 | `rm_chain_cleanup` | [감시 층 개편의 사슬 뒷정리(묶음 W3)](rm_chain_cleanup/walkthrough.md)<!--r550003689170--> | 2026-11-12 |
 | `roundtrip_contained_divergence` | [왕복이 «이미 담긴 갈림» 을 가르고 기준점을 옮긴다](roundtrip_contained_divergence/walkthrough.md)<!--r973528283961--> | 2026-09-14 |
 | `roundtrip_guard_ahead` | [왕복 견줌이 «갈린 것» 과 «앞선 것» 을 가른다](roundtrip_guard_ahead/walkthrough.md)<!--r667580038982--> | 2026-09-11 |

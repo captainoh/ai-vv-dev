@@ -224,9 +224,9 @@
     "skills/doc-coordinate/SKILL.md": "ad7b6a7bcb2dfaa8b82061a57485454a457f00d319bb3778833e21091779ad40",
     "skills/doc-coordinate/references/handover.md": "5a497ee7608abad073e5a528b3f16e77b0e31739e935d79a34cdf6dcd5236041",
     "skills/doc-coordinate/references/worker_names.md": "91ec5f610f8706d97e5f19b972627e043d4199cb07e5c13d871cd503a818e381",
-    "obsidian/chain-review/src/": "45712194382905cfe53029de52b97b04cf846a06a26cfd033979cdd2a0043c22",
+    "obsidian/chain-review/src/": "a655e0cf48fc924ab5ef0cc681d1a612a78735e756959642bb7e354c2e825ff2",
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21",
-    "documents/SDD/030_SDD_skills/": "8b818c549561ec0fe90df3c4253b135b398a3d81d5ff30e59920717774749ef8"
+    "documents/SDD/030_SDD_skills/": "60ba0d4aea1c07797dd9abb5048e0f7fa9b8f62ea04c460ac148450c8184b5d0"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "83af9d896897c44c21123ce1407dcfdb4d9459d24fbec1434f788a18ef2f224a",

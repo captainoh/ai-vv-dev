@@ -55,3 +55,59 @@ export function clampHistoryHeight(want: number | null, leftHeight: number): num
 /** Column width and row height of the commit graph, in pixels — the screen draws, the engine lays out. */
 export const GRAPH_COLUMN = 12;
 export const GRAPH_ROW = 22;
+
+// ---------- change marks beside the diff scrollbar (design DD-SK-13) ----------
+
+/** What one drawn diff row is: added, removed, changed (both old and new line, words differ) or unchanged. */
+export type RowKind = "add" | "del" | "chg" | "ctx";
+
+/** The kind of a drawn row from its old/new line numbers and whether any word inside was added or removed. */
+export function rowKind(oldNo: number | null, newNo: number | null, wordsChanged: boolean): RowKind {
+  if (oldNo === null && newNo !== null) return "add";
+  if (newNo === null && oldNo !== null) return "del";
+  return wordsChanged ? "chg" : "ctx";
+}
+
+/** A drawn row's place in the scrolled content, in pixels. */
+export interface DrawnRow {
+  top: number;
+  height: number;
+  kind: RowKind;
+}
+
+/** One mark on the bar: where (0..1 of the bar), how tall (0..1), what kind. */
+export interface Mark {
+  top: number;
+  height: number;
+  kind: Exclude<RowKind, "ctx">;
+  /** Pixel offset in the content to scroll to. */
+  target: number;
+}
+
+/**
+ * Marks for the bar, placed by drawn-row order (design DD-SK-13 — one bar, side by side too, hunk view too).
+ * Touching rows of the same kind become one mark; unchanged rows give none.
+ */
+export function rulerMarks(rows: readonly DrawnRow[], total: number): Mark[] {
+  if (total <= 0) return [];
+  const marks: Mark[] = [];
+  let cur: { top: number; bottom: number; kind: Exclude<RowKind, "ctx"> } | null = null;
+  const flush = () => {
+    if (!cur) return;
+    marks.push({ top: cur.top / total, height: (cur.bottom - cur.top) / total, kind: cur.kind, target: cur.top });
+    cur = null;
+  };
+  for (const r of rows) {
+    if (r.kind === "ctx") {
+      flush();
+      continue;
+    }
+    if (cur && cur.kind === r.kind && r.top <= cur.bottom + 1) cur.bottom = Math.max(cur.bottom, r.top + r.height);
+    else {
+      flush();
+      cur = { top: r.top, bottom: r.top + r.height, kind: r.kind };
+    }
+  }
+  flush();
+  return marks;
+}

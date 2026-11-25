@@ -6,7 +6,8 @@ import * as path from "node:path";
 import { Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampTreeWidth } from "./engine/layout.ts";
+import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampTreeWidth, rowKind, rulerMarks } from "./engine/layout.ts";
+import type { RowKind } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
 import { ProgressBook } from "./engine/progress.ts";
@@ -45,6 +46,10 @@ export class ChainReviewView extends ItemView {
   treeEl!: HTMLElement;
   historyEl!: HTMLElement;
   diffEl!: HTMLElement;
+  diffRowEl!: HTMLElement;
+  rulerEl!: HTMLElement;
+  /** The rows drawn in the diff, with their kind — the bar's marks are placed from them. */
+  private drawnRows: Array<{ el: HTMLElement; kind: RowKind }> = [];
   progressEl!: HTMLElement;
   tabChanges!: HTMLElement;
   tabProgress!: HTMLElement;
@@ -178,7 +183,10 @@ export class ChainReviewView extends ItemView {
     this.tabProgress = tabs.createEl("button", { cls: "cr-tab", text: this.plugin.t("chain_review.tab_progress"), attr: { role: "tab" } });
     this.tabChanges.addEventListener("click", () => void this.showTab("changes"));
     this.tabProgress.addEventListener("click", () => void this.showTab("progress"));
-    this.diffEl = right.createDiv({ cls: "cr-diff" });
+    // The diff and, beside its scrollbar, the bar of change marks (design DD-SK-13).
+    this.diffRowEl = right.createDiv({ cls: "cr-diff-row" });
+    this.diffEl = this.diffRowEl.createDiv({ cls: "cr-diff" });
+    this.rulerEl = this.diffRowEl.createDiv({ cls: "cr-ruler" });
     this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
     this.progressEl = right.createDiv({ cls: "cr-progress" });
     this.applyTab();
@@ -189,6 +197,7 @@ export class ChainReviewView extends ItemView {
     this.resizeObs = new this.win.ResizeObserver(() => {
       this.applyTreeWidth(this.plugin.settings.treeWidth);
       this.applyHistoryHeight(this.plugin.settings.historyHeight);
+      this.placeMarks(); // row heights change with the width (wrapped lines)
     });
     this.resizeObs.observe(body);
   }
@@ -533,6 +542,8 @@ export class ChainReviewView extends ItemView {
     if (keep) return;
     this.selected = null;
     this.diffEl.empty();
+    this.drawnRows = [];
+    this.rulerEl.empty();
     this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
     this.renderTree();
     this.renderHistory();
@@ -543,7 +554,7 @@ export class ChainReviewView extends ItemView {
   /** Show the kept tab's pane and mark its button. */
   private applyTab(): void {
     const progress = this.plugin.settings.rightTab === "progress";
-    this.diffEl.toggleClass("is-hidden", progress);
+    this.diffRowEl.toggleClass("is-hidden", progress);
     this.progressEl.toggleClass("is-hidden", !progress);
     this.tabChanges.toggleClass("is-active", !progress);
     this.tabProgress.toggleClass("is-active", progress);
@@ -573,17 +584,18 @@ export class ChainReviewView extends ItemView {
     const book = new ProgressBook(this.review, { stageWords: this.plugin.stageWords() });
     const box = el.ownerDocument.createElement("div"); // this leaf's own document — a pop-out has its own
     for (const rep of this.review.reports) {
-      const repoEl = box.createDiv({ cls: "cr-prog-repo" });
-      repoEl.createDiv({ cls: "cr-prog-repo-name", text: path.basename(rep.repo) });
+      const repoEl = this.foldable(box, "cr-prog-repo", `r\0${rep.repo}`, "cr-prog-repo-name", path.basename(rep.repo));
       for (const wt of rep.worktrees) {
-        const wtEl = repoEl.createDiv({ cls: "cr-prog-wt" });
-        wtEl.createDiv({
-          cls: "cr-prog-wt-name",
-          text: this.plugin.t(wt.isMain ? "chain_review.worktree_label_original" : "chain_review.worktree_label", {
+        const wtEl = this.foldable(
+          repoEl,
+          "cr-prog-wt",
+          `w\0${wt.path}`,
+          "cr-prog-wt-name",
+          this.plugin.t(wt.isMain ? "chain_review.worktree_label_original" : "chain_review.worktree_label", {
             branch: wt.branch ?? this.plugin.t("chain_review.detached"),
             folder: path.basename(wt.path),
           }),
-        });
+        );
         let read: { works: WorkProgress[]; unlisted: boolean };
         try {
           read = await book.read(rep.repo, wt.path);
@@ -596,20 +608,19 @@ export class ChainReviewView extends ItemView {
           wtEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_none") });
           continue;
         }
-        for (const w of read.works) this.renderWork(wtEl, w);
+        for (const w of read.works) this.renderWork(wtEl, wt.path, w);
       }
     }
     el.empty();
     el.appendChild(box);
   }
 
-  private renderWork(parent: HTMLElement, w: WorkProgress): void {
-    const workEl = parent.createDiv({ cls: "cr-prog-work" });
-    workEl.createDiv({ cls: "cr-prog-folder", text: w.folder.rel });
+  private renderWork(parent: HTMLElement, wtPath: string, w: WorkProgress): void {
+    const workKey = `k\0${wtPath}\0${w.folder.rel}`;
+    const workEl = this.foldable(parent, "cr-prog-work", workKey, "cr-prog-folder", w.folder.rel);
     if (w.problem) workEl.createDiv({ cls: "cr-error", text: this.plugin.say(w.problem) });
     for (const d of w.docs) {
-      const docEl = workEl.createDiv({ cls: "cr-prog-doc" });
-      docEl.createDiv({ cls: "cr-prog-title", text: d.title ?? path.posix.basename(d.rel) });
+      const docEl = this.foldable(workEl, "cr-prog-doc", `${workKey}\0${d.rel}`, "cr-prog-title", d.title ?? path.posix.basename(d.rel));
       docEl.createDiv({
         cls: "cr-prog-meta",
         text: this.plugin.t("chain_review.progress_meta", { file: path.posix.basename(d.rel), status: d.status ?? "-", updated: d.updated ?? "-" }),
@@ -619,6 +630,24 @@ export class ChainReviewView extends ItemView {
       if (d.cut) docEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_cut") });
     }
     if (w.overCap > 0) workEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_over_cap", { count: w.overCap }) });
+  }
+
+  /**
+   * Progress folds closed by the person — kept while this view lives, so re-reads (refresh, auto re-read) keep them;
+   * a new view starts expanded (design DD-SK-16 — four levels: repository, work folder of git, work folder, document).
+   */
+  private progressClosed = new Set<string>();
+
+  /** A foldable block: a <details> whose summary is plain text. Open unless the person closed it. */
+  private foldable(parent: HTMLElement, cls: string, key: string, summaryCls: string, summary: string): HTMLElement {
+    const d = parent.createEl("details", { cls: `cr-fold ${cls}` });
+    d.open = !this.progressClosed.has(key);
+    d.createEl("summary", { cls: summaryCls, text: summary });
+    d.addEventListener("toggle", () => {
+      if (d.open) this.progressClosed.delete(key);
+      else this.progressClosed.add(key);
+    });
+    return d;
   }
 
   /** A table whose cells are plain text — the first row is the header. Markdown marks are not interpreted. */
@@ -776,6 +805,8 @@ export class ChainReviewView extends ItemView {
     const s = this.selected;
     if (!s || !this.review) return;
     el.empty();
+    this.drawnRows = [];
+    this.rulerEl.empty();
     const head = el.createDiv({ cls: "cr-diff-head" });
     head.createSpan({ cls: "cr-diff-title", text: s.file.path });
     const where = s.commit
@@ -856,6 +887,7 @@ export class ChainReviewView extends ItemView {
       }
       const body = el.createDiv({ cls: split ? "cr-split" : "cr-inline" });
       for (const line of h.lines) {
+        const kind = rowKind(line.oldNo, line.newNo, line.segments.some((g) => g.kind !== "ctx"));
         if (split) {
           const side = toSide(line);
           const left = body.createDiv({ cls: side.left === null ? "cr-cell cr-none" : side.right === null ? "cr-cell cr-row-del" : "cr-cell" });
@@ -864,14 +896,40 @@ export class ChainReviewView extends ItemView {
           const right = body.createDiv({ cls: side.right === null ? "cr-cell cr-none" : side.left === null ? "cr-cell cr-row-add" : "cr-cell" });
           this.lineNo(right, side.rightNo);
           this.renderSegments(right.createSpan({ cls: "cr-text" }), side.right ?? []);
+          this.drawnRows.push({ el: left, kind }); // one grid row — the left cell gives its place
         } else {
           // A whole removed or added line gets a line tint (the person's pictures) — words inside stay marked.
           const row = body.createDiv({ cls: line.newNo === null ? "cr-line cr-row-del" : line.oldNo === null ? "cr-line cr-row-add" : "cr-line" });
           this.lineNo(row, line.oldNo);
           this.lineNo(row, line.newNo);
           this.renderSegments(row.createSpan({ cls: "cr-text" }), line.segments);
+          this.drawnRows.push({ el: row, kind });
         }
       }
+    }
+    this.placeMarks();
+  }
+
+  /**
+   * Put the change marks on the bar beside the diff scrollbar (design DD-SK-13): placed by the drawn rows'
+   * places in the scrolled content, three colours, a click scrolls there. Re-placed when the size changes.
+   */
+  private placeMarks(): void {
+    const bar = this.rulerEl;
+    if (!bar) return;
+    bar.empty();
+    const total = this.diffEl.scrollHeight;
+    const rows = this.drawnRows
+      .filter((r) => r.el.isConnected)
+      .map((r) => ({ top: r.el.offsetTop, height: r.el.offsetHeight, kind: r.kind }));
+    for (const m of rulerMarks(rows, total)) {
+      const mark = bar.createDiv({ cls: ["cr-mark", `cr-mark-${m.kind}`] });
+      mark.style.top = `${(m.top * 100).toFixed(3)}%`;
+      mark.style.height = `max(3px, ${(m.height * 100).toFixed(3)}%)`;
+      mark.title = this.plugin.t(`chain_review.mark_${m.kind}`);
+      mark.addEventListener("click", () => {
+        this.diffEl.scrollTo({ top: Math.max(0, m.target - this.diffEl.clientHeight / 3) });
+      });
     }
   }
 

@@ -263,3 +263,19 @@
     var(--background-modifier-border) 4px 5px
   );
 }
+
+/* The bar of change marks beside the diff scrollbar (design DD-SK-13) — click a mark to scroll there. */
+.cr-diff-row { flex: 1; min-height: 0; display: flex; }
+.cr-right > .cr-diff-row.is-hidden { display: none; }
+.cr-diff { position: relative; } /* rows' offsetTop is measured within the scrolled diff */
+.cr-ruler {
+  position: relative;
+  flex: 0 0 12px;
+  background: var(--background-secondary);
+  border-left: 1px solid var(--background-modifier-border);
+}
+.cr-mark { position: absolute; left: 2px; right: 2px; border-radius: 1px; cursor: pointer; }
+.cr-mark-add { background: var(--color-green); }
+.cr-mark-del { background: var(--color-red); }
+.cr-mark-chg { background: var(--color-blue); }
+.cr-fold > summary { cursor: pointer; }

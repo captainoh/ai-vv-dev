@@ -23,7 +23,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampTreeWidth, viewChoices } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampTreeWidth, rowKind, rulerMarks, viewChoices } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
@@ -1077,4 +1077,29 @@ test("watch: a real change in a work folder brings a notice; an ignored one does
   } finally {
     rmSync(fx.root, { recursive: true, force: true });
   }
+});
+
+// ---------- change marks beside the scrollbar (design DD-SK-13) ----------
+
+test("marks: row kinds — added, removed, changed (words differ on a line on both sides), unchanged", () => {
+  assert.equal(rowKind(null, 3, true), "add");
+  assert.equal(rowKind(4, null, true), "del");
+  assert.equal(rowKind(4, 3, true), "chg");
+  assert.equal(rowKind(4, 3, false), "ctx");
+});
+
+test("marks: placed by drawn-row order, touching rows of a kind joined, unchanged rows give none", () => {
+  const rows = [
+    { top: 0, height: 20, kind: "ctx" as const },
+    { top: 20, height: 20, kind: "add" as const },
+    { top: 40, height: 40, kind: "add" as const }, // a wrapped line is taller — still joined
+    { top: 80, height: 20, kind: "del" as const },
+    { top: 100, height: 20, kind: "ctx" as const },
+    { top: 120, height: 20, kind: "chg" as const },
+  ];
+  const m = rulerMarks(rows, 200);
+  assert.deepEqual(m.map((x) => x.kind), ["add", "del", "chg"]);
+  assert.deepEqual(m.map((x) => [x.top, x.height, x.target]), [[0.1, 0.3, 20], [0.4, 0.1, 80], [0.6, 0.1, 120]]);
+  assert.deepEqual(rulerMarks([], 200), []);
+  assert.deepEqual(rulerMarks(rows, 0), [], "nothing drawn — no marks");
 });

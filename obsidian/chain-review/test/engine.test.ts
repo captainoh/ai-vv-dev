@@ -28,6 +28,7 @@ import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT, historyTips, layoutGraph, parseLog, readHistory } from "../src/engine/history.ts";
+import { ProgressBook, parseHead, phaseNames, readWork, workFoldersOf } from "../src/engine/progress.ts";
 
 /** A made-up hidden anchor — built from pieces so the doc checker does not read it as a reference. */
 const FAKE = "<!--" + "r" + "1234567890" + "12" + "-->";
@@ -824,4 +825,97 @@ test("screen: no createSvg gets a class string with a space (Obsidian adds it as
   const calls = [...src.matchAll(/createSvg\([^;]*?cls:\s*(["`])([^"`]*)\1/g)];
   assert.ok(calls.length > 0, "the graph still draws with createSvg");
   for (const m of calls) assert.ok(!/\s/.test(m[2]), `createSvg cls with a space: ${m[2]}`);
+});
+
+// ---------- progress view (design DD-SK-16) ----------
+
+const WT_DOC = [
+  "---", "type: work_task", "updated: 2026-11-25", "status: draft", "---", "",
+  "# 진척 — 일 X", "", "<!--tag:head_table-->", "| 항목 | 내용 |", "|---|---|",
+  "| **현재 단계** | 2 — 멈춤 «X 승인» |", "| **차단 요소** | 없음 \\| 정말 |", "", "## 조정 기록", "",
+  "| 날짜 | 누가 |", "|---|---|", "| 1 | 2 |", "", "## 단계", "", "| # | 단계 | 상태 |", "|:-:|---|---|",
+  "| 1 | 계획 | 끝 |", "| 2 | 작업 | 진행 |", "", "## 기록", "", "본문.", "",
+].join("\n");
+
+const phaseDoc = (n: number, status: string) =>
+  `---\ntype: phase\nupdated: 2026-11-25\nstatus: ${status}\n---\n\n## Phase ${n} — 일\n\n| 항목 | 내용 |\n|---|---|\n| **상태** | ${status} |\n`;
+
+test("progress: work folders from changed paths; phase names newest first", () => {
+  assert.deepEqual(
+    workFoldersOf([
+      "documents/Works/x/walkthrough.md",
+      "documents/Works/x/work_plan.md",
+      "documents/Implementation/skills/doc/feature_task/phase_02.md",
+      "documents/Implementation/skills/feature_plan.md", // no Feature level
+      "documents/SyRS/000.md",
+      "documents/Works/README.md", // not inside a work folder
+    ]),
+    [
+      { rel: "documents/Implementation/skills/doc", kind: "feature" },
+      { rel: "documents/Works/x", kind: "works" },
+    ],
+  );
+  assert.deepEqual(phaseNames(["phase_9.md", "phase_100.md", "notes.md", "phase_01_skeleton.md", "phase_10.md"]), [
+    "phase_100.md", "phase_10.md", "phase_9.md", "phase_01_skeleton.md",
+  ]);
+});
+
+test("progress: the head — title, status, updated, every head-table row, and the stage table by its heading word", () => {
+  const d = parseHead("documents/Works/x/work_task.md", WT_DOC, true, ["단계", "Stages"]);
+  assert.equal(d.title, "진척 — 일 X");
+  assert.equal(d.status, "draft");
+  assert.equal(d.updated, "2026-11-25");
+  assert.deepEqual(d.head, [["항목", "내용"], ["**현재 단계**", "2 — 멈춤 «X 승인»"], ["**차단 요소**", "없음 | 정말"]]);
+  assert.deepEqual(d.stage, [["#", "단계", "상태"], ["1", "계획", "끝"], ["2", "작업", "진행"]]);
+  assert.equal(d.cut, false);
+  assert.equal(parseHead("documents/Works/x/work_task.md", WT_DOC, true, []).stage, null); // no words → no stage table
+  const cut = parseHead("documents/Works/x/work_task.md", WT_DOC.slice(0, WT_DOC.indexOf("| 2 | 작업")), false, ["단계"]);
+  assert.equal(cut.cut, true); // the stage table ran into the byte cap
+});
+
+test("progress: only work_task.md and open phase files are read; closed phases and other files are not", async () => {
+  const fx = plant();
+  try {
+    const wt = fx.wtBranch;
+    put(wt, "documents/Works/x/work_task.md", WT_DOC);
+    put(wt, "documents/Works/x/secret.md", "---\nstatus: draft\n---\n# 비밀\n");
+    put(wt, "documents/Implementation/skills/doc/feature_task/phase_01.md", phaseDoc(1, "closed"));
+    put(wt, "documents/Implementation/skills/doc/feature_task/phase_02.md", phaseDoc(2, "draft"));
+    put(wt, "documents/Implementation/skills/doc/feature_plan.md", "# 계획\n");
+    g(wt, "add", "-A");
+    g(wt, "commit", "-q", "-m", "base docs");
+    put(wt, "documents/Works/x/walkthrough.md", "# 결과\n"); // the change touches work x — work_task.md itself is unchanged
+    put(wt, "documents/Implementation/skills/doc/feature_plan.md", "# 계획 고침\n");
+    const before = snapshot(path.join(fx.repo, ".git"));
+    const review = new Review([fx.repo]);
+    await review.refresh();
+    const book = new ProgressBook(review, { stageWords: ["단계"] });
+    const { works } = await book.read(fx.repo, wt);
+    assert.deepEqual(works.map((w) => w.folder.rel), ["documents/Implementation/skills/doc", "documents/Works/x"]);
+    const feat = works[0];
+    assert.deepEqual(feat.docs.map((d) => d.rel), ["documents/Implementation/skills/doc/feature_task/phase_02.md"]);
+    const work = works[1];
+    assert.deepEqual(work.docs.map((d) => d.rel), ["documents/Works/x/work_task.md"]);
+    assert.equal(work.docs[0].stage?.length, 3);
+    assert.deepEqual(snapshot(path.join(fx.repo, ".git")), before, "progress reads write nothing under .git");
+    await assert.rejects(book.read(fx.repo, path.join(fx.root, "nowhere")), PathRefused);
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("progress: caps — documents past the count cap are counted; a missing work_task.md says so", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "chain-review-prog-"));
+  try {
+    for (let i = 1; i <= 5; i++) put(root, `documents/Implementation/u/f/feature_task/phase_0${i}.md`, phaseDoc(i, "draft"));
+    const r = await readWork(root, { rel: "documents/Implementation/u/f", kind: "feature" }, { docCap: 2 });
+    assert.deepEqual(r.docs.map((d) => path.posix.basename(d.rel)), ["phase_05.md", "phase_04.md"]);
+    assert.equal(r.overCap, 3);
+    const none = await readWork(root, { rel: "documents/Works/gone", kind: "works" });
+    assert.deepEqual(none.problem, { name: "chain_review.progress_missing", args: { why: "work_task.md" } });
+    const big = await readWork(root, { rel: "documents/Implementation/u/f", kind: "feature" }, { headBytes: 40 });
+    assert.ok(big.docs.every((d) => d.cut), "a head over the byte cap is marked cut");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

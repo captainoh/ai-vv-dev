@@ -9,8 +9,11 @@ import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.t
 import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampTreeWidth } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
+import { ProgressBook } from "./engine/progress.ts";
+import type { WorkProgress } from "./engine/progress.ts";
 import type { Hunk, Segment } from "./engine/worddiff.ts";
 import type ChainReviewPlugin from "./main.ts";
+import type { RightTab } from "./main.ts";
 
 export const VIEW_TYPE = "aas-chain-review";
 
@@ -41,6 +44,9 @@ export class ChainReviewView extends ItemView {
   treeEl!: HTMLElement;
   historyEl!: HTMLElement;
   diffEl!: HTMLElement;
+  progressEl!: HTMLElement;
+  tabChanges!: HTMLElement;
+  tabProgress!: HTMLElement;
   statusEl!: HTMLElement;
 
   constructor(leaf: WorkspaceLeaf, plugin: ChainReviewPlugin) {
@@ -154,8 +160,17 @@ export class ChainReviewView extends ItemView {
     this.buildHistoryBorder(this.leftEl.createDiv({ cls: "cr-hsplit-handle" }));
     this.historyEl = this.leftEl.createDiv({ cls: "cr-history" });
     this.buildBorder(body.createDiv({ cls: "cr-split-handle" }));
-    this.diffEl = body.createDiv({ cls: "cr-diff" });
+    // Right: two tabs — the change view and the progress view (design DD-SK-13 · DD-SK-16). The chosen tab is kept.
+    const right = body.createDiv({ cls: "cr-right" });
+    const tabs = right.createDiv({ cls: "cr-tabs", attr: { role: "tablist" } });
+    this.tabChanges = tabs.createEl("button", { cls: "cr-tab", text: this.plugin.t("chain_review.tab_changes"), attr: { role: "tab" } });
+    this.tabProgress = tabs.createEl("button", { cls: "cr-tab", text: this.plugin.t("chain_review.tab_progress"), attr: { role: "tab" } });
+    this.tabChanges.addEventListener("click", () => void this.showTab("changes"));
+    this.tabProgress.addEventListener("click", () => void this.showTab("progress"));
+    this.diffEl = right.createDiv({ cls: "cr-diff" });
     this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
+    this.progressEl = right.createDiv({ cls: "cr-progress" });
+    this.applyTab();
     this.applyTreeWidth(this.plugin.settings.treeWidth);
     // Re-hold the kept width when the window or pane changes size (design DD-SK-13 — both panes keep a minimum).
     // From the leaf's own window, so it runs in a pop-out too.
@@ -451,6 +466,98 @@ export class ChainReviewView extends ItemView {
     }
   }
 
+  // ---------- right tabs and progress view (design DD-SK-13 · DD-SK-16) ----------
+
+  /** Show the kept tab's pane and mark its button. */
+  private applyTab(): void {
+    const progress = this.plugin.settings.rightTab === "progress";
+    this.diffEl.toggleClass("is-hidden", progress);
+    this.progressEl.toggleClass("is-hidden", !progress);
+    this.tabChanges.toggleClass("is-active", !progress);
+    this.tabProgress.toggleClass("is-active", progress);
+    this.tabChanges.setAttr("aria-selected", String(!progress));
+    this.tabProgress.setAttr("aria-selected", String(progress));
+  }
+
+  /** Switch tabs and keep the choice. Opening the progress tab reads progress (design DD-SK-16 «읽는 때»). */
+  private async showTab(tab: RightTab): Promise<void> {
+    if (this.plugin.settings.rightTab !== tab) {
+      this.plugin.settings.rightTab = tab;
+      await this.plugin.saveSettings();
+    }
+    this.applyTab();
+    if (tab === "progress") await this.renderProgress();
+  }
+
+  /**
+   * Read and draw the progress of the work each work folder is changing — repository → work folder of git →
+   * work folder (Works / Feature) → its documents' heads. Everything goes in as text.
+   */
+  async renderProgress(): Promise<void> {
+    const el = this.progressEl;
+    if (!this.review) return;
+    el.empty();
+    el.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_reading") });
+    const book = new ProgressBook(this.review, { stageWords: this.plugin.stageWords() });
+    const box = el.ownerDocument.createElement("div"); // this leaf's own document — a pop-out has its own
+    for (const rep of this.review.reports) {
+      const repoEl = box.createDiv({ cls: "cr-prog-repo" });
+      repoEl.createDiv({ cls: "cr-prog-repo-name", text: path.basename(rep.repo) });
+      for (const wt of rep.worktrees) {
+        const wtEl = repoEl.createDiv({ cls: "cr-prog-wt" });
+        wtEl.createDiv({
+          cls: "cr-prog-wt-name",
+          text: this.plugin.t(wt.isMain ? "chain_review.worktree_label_original" : "chain_review.worktree_label", {
+            branch: wt.branch ?? this.plugin.t("chain_review.detached"),
+            folder: path.basename(wt.path),
+          }),
+        });
+        let read: { works: WorkProgress[]; unlisted: boolean };
+        try {
+          read = await book.read(rep.repo, wt.path);
+        } catch (e) {
+          wtEl.createDiv({ cls: "cr-error", text: String((e as Error).message ?? e) });
+          continue;
+        }
+        if (read.unlisted) wtEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_unlisted") });
+        if (read.works.length === 0) {
+          wtEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_none") });
+          continue;
+        }
+        for (const w of read.works) this.renderWork(wtEl, w);
+      }
+    }
+    el.empty();
+    el.appendChild(box);
+  }
+
+  private renderWork(parent: HTMLElement, w: WorkProgress): void {
+    const workEl = parent.createDiv({ cls: "cr-prog-work" });
+    workEl.createDiv({ cls: "cr-prog-folder", text: w.folder.rel });
+    if (w.problem) workEl.createDiv({ cls: "cr-error", text: this.plugin.say(w.problem) });
+    for (const d of w.docs) {
+      const docEl = workEl.createDiv({ cls: "cr-prog-doc" });
+      docEl.createDiv({ cls: "cr-prog-title", text: d.title ?? path.posix.basename(d.rel) });
+      docEl.createDiv({
+        cls: "cr-prog-meta",
+        text: this.plugin.t("chain_review.progress_meta", { file: path.posix.basename(d.rel), status: d.status ?? "-", updated: d.updated ?? "-" }),
+      });
+      if (d.head) this.textTable(docEl, d.head);
+      if (d.stage) this.textTable(docEl, d.stage);
+      if (d.cut) docEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_cut") });
+    }
+    if (w.overCap > 0) workEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_over_cap", { count: w.overCap }) });
+  }
+
+  /** A table whose cells are plain text — the first row is the header. Markdown marks are not interpreted. */
+  private textTable(parent: HTMLElement, rows: string[][]): void {
+    const table = parent.createEl("table", { cls: "cr-prog-table" });
+    rows.forEach((r, i) => {
+      const tr = table.createEl("tr");
+      for (const c of r) tr.createEl(i === 0 ? "th" : "td", { text: c });
+    });
+  }
+
   private ticker: number | null = null;
 
   private stopTicker(): void {
@@ -501,6 +608,7 @@ export class ChainReviewView extends ItemView {
         }),
       );
       if (this.selected) await this.renderDiff();
+      if (this.plugin.settings.rightTab === "progress") await this.renderProgress();
     } catch (e) {
       this.stopTicker();
       this.statusEl.setText(this.plugin.t("chain_review.read_failed", { error: String((e as Error).message ?? e) }));

@@ -228,3 +228,27 @@
 .cr-empty { color: var(--text-muted); padding: 12px 0; font-family: var(--font-interface); }
 .cr-error { color: var(--text-error); white-space: pre-wrap; }
 .cr-note { color: var(--text-warning); margin-left: 12px; font-size: var(--font-ui-smaller); }
+
+/* Right: two tabs — change view and progress view (design DD-SK-13 · DD-SK-16). */
+.cr-right { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.cr-tabs { display: flex; gap: 2px; padding: 4px 8px 0; border-bottom: 1px solid var(--background-modifier-border); }
+.cr-tab {
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+.cr-tab.is-active { background: var(--background-secondary); color: var(--text-normal); font-weight: var(--font-semibold); }
+.cr-right > .is-hidden { display: none; }
+.cr-progress { flex: 1; overflow: auto; padding: 8px 12px; font-size: var(--font-ui-small); }
+.cr-prog-repo-name { font-weight: var(--font-semibold); margin: 6px 0 2px; }
+.cr-prog-wt { margin-left: 10px; }
+.cr-prog-wt-name { color: var(--text-muted); margin: 4px 0; }
+.cr-prog-work { margin: 4px 0 10px 12px; }
+.cr-prog-folder { font-family: var(--font-monospace); color: var(--text-accent); }
+.cr-prog-doc { margin: 6px 0 6px 10px; padding-left: 8px; border-left: 2px solid var(--background-modifier-border); }
+.cr-prog-title { font-weight: var(--font-semibold); }
+.cr-prog-meta { color: var(--text-faint); font-size: var(--font-ui-smaller); }
+.cr-prog-table { border-collapse: collapse; margin: 4px 0; }
+.cr-prog-table th, .cr-prog-table td { border: 1px solid var(--background-modifier-border); padding: 2px 6px; vertical-align: top; }
+.cr-prog-table th { background: var(--background-secondary); }

@@ -19,6 +19,8 @@ import type { Book, Msg } from "./engine/i18n.ts";
 
 export type { Layout } from "./engine/layout.ts";
 
+export type RightTab = "changes" | "progress";
+
 export interface ChainReviewSettings {
   /** Repository folders, one absolute path each. Empty → every git repository right under the vault. */
   repos: string[];
@@ -29,11 +31,13 @@ export interface ChainReviewSettings {
   treeWidth: number | null;
   /** Height of the history pane under the tree, set by dragging the border. Null → the stylesheet's default. */
   historyHeight: number | null;
+  /** The right pane's tab — change view or progress view (design DD-SK-13), kept across openings. */
+  rightTab: RightTab;
   /** Display language (design DD-SK-15) — a catalog file name such as "en". Empty → follow the editor's UI language. */
   displayLanguage: string;
 }
 
-const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", treeWidth: null, historyHeight: null, displayLanguage: "" };
+const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", treeWidth: null, historyHeight: null, rightTab: "changes", displayLanguage: "" };
 
 export default class ChainReviewPlugin extends Plugin {
   settings: ChainReviewSettings = { ...DEFAULTS };
@@ -59,6 +63,7 @@ export default class ChainReviewPlugin extends Plugin {
     if (typeof this.settings.treeWidth !== "number" || !Number.isFinite(this.settings.treeWidth)) this.settings.treeWidth = null;
     if (typeof this.settings.historyHeight !== "number" || !Number.isFinite(this.settings.historyHeight)) this.settings.historyHeight = null;
     this.settings.layout = asLayout(this.settings.layout);
+    if (this.settings.rightTab !== "progress") this.settings.rightTab = "changes";
   }
 
   async saveSettings(): Promise<void> {
@@ -89,6 +94,14 @@ export default class ChainReviewPlugin extends Plugin {
     for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) {
       if (leaf.view instanceof ChainReviewView) leaf.view.rebuild();
     }
+  }
+
+  /**
+   * Heading words that name a progress document's stage section, in every carried language (design DD-SK-16).
+   * The way to find the stage table is still undecided in the design — until then no stage table is shown.
+   */
+  stageWords(): string[] {
+    return [];
   }
 
   /** Languages with a carried catalog — the setting offers these. */

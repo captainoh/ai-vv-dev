@@ -326,6 +326,25 @@ export class Review {
     return { wt, file };
   }
 
+  /**
+   * Old and new text of one listed file, for the rendered form (design DD-SK-18 — the engine compares them itself).
+   * Uncommitted: `HEAD` and the file on disk; branch commits: the base and `HEAD`. A side that does not exist is "".
+   * Only `show` and a read of the listed path — the file list and the git allow-list stay as they are.
+   */
+  async texts(repo: string, worktree: string, lane: Lane, rel: string): Promise<{ old: string; neu: string }> {
+    const { wt, file } = this.lookup(repo, worktree, lane, rel);
+    let old: string | null;
+    let neu: string | null;
+    if (lane === "uncommitted") {
+      old = file.status === "U" || file.status === "A" ? null : await readHeadText(wt.path, "HEAD", rel);
+      neu = file.status === "D" ? null : await readFile(safeRelPath(wt.path, rel), "utf8");
+    } else {
+      old = file.status !== "A" && wt.base ? await readHeadText(wt.path, wt.base, rel) : null;
+      neu = file.status !== "D" ? await readHeadText(wt.path, "HEAD", rel) : null;
+    }
+    return { old: old ?? "", neu: neu ?? "" };
+  }
+
   /** Word-level diff of one listed file. `context` widens it to the whole file (design DD-SK-13 «파일 전체»). */
   async diff(repo: string, worktree: string, lane: Lane, rel: string, context = 3): Promise<Hunk[]> {
     const { wt, file } = this.lookup(repo, worktree, lane, rel);

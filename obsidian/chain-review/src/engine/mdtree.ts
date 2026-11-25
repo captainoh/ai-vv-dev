@@ -26,8 +26,9 @@ export interface Block {
   level?: number;
   /** item, quote: nesting depth from 0 */
   depth?: number;
-  /** item: numbered list */
+  /** item: numbered list, and its mark as written (`-`, `1.`) */
   ordered?: boolean;
+  marker?: string;
   /** quote: the call-out kind on its first line (`> [!NOTE]`), lower case */
   callout?: string;
   /** row: the table it belongs to (rows of one table share it) and whether it is the header row */
@@ -135,7 +136,7 @@ export function parseBlocks(text: string): Block[] {
     if (m) {
       para = null;
       const col = r.length - m[3].length; // the item text runs to the end of the line
-      item = { kind: "item", from: line, to: line, depth: Math.floor(m[1].replace(/\t/g, "  ").length / 2), ordered: /\d/.test(m[2]), inline: parseInline(m[3], line, col, false) };
+      item = { kind: "item", from: line, to: line, depth: Math.floor(m[1].replace(/\t/g, "  ").length / 2), ordered: /\d/.test(m[2]), marker: m[2], inline: parseInline(m[3], line, col, false) };
       blocks.push(item);
       continue;
     }
@@ -341,6 +342,12 @@ export function textLines(text: string): string[] {
   if (rows.length > 0 && rows[rows.length - 1] === "" && text.endsWith("\n")) rows.pop();
   return text === "" ? [] : rows;
 }
+
+/**
+ * Lines above which the rendered form is not drawn — the raw view is kept with a note (design DD-SK-18 size cap).
+ * The value is «미정» in the design until a hand check draws the largest chain document; this one is provisional.
+ */
+export const RENDER_LINE_CAP = 20_000;
 
 /** Edit distance beyond which the line comparison stops and treats the middle as one replaced run. */
 export const LINE_DIFF_LIMIT = 2000;

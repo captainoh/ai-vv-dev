@@ -288,6 +288,16 @@ test("collects both work folders, both lanes, chain filter, word diff — and wr
     const featSegs = featDiff.flatMap((h) => h.lines.flatMap((l) => l.segments));
     assert.ok(featSegs.some((s) => s.kind === "add" && s.text.includes("고쳤다")));
 
+    // old and new text for the rendered form (design DD-SK-18): HEAD and the file on disk, base and HEAD
+    const ocd = await review.texts(fx.repo, fx.repo, "uncommitted", "documents/OCD/000_OCD.md");
+    assert.ok(ocd.old.includes("사람이 검토 화면을 연다.") && ocd.neu.includes("<script>alert(1)</script>"));
+    assert.equal((await review.texts(fx.repo, fx.repo, "uncommitted", "documents/SyRS/010_fragment.md")).old, ""); // untracked
+    assert.equal((await review.texts(fx.repo, fx.repo, "uncommitted", "documents/Traceability.md")).neu, ""); // deleted
+    const featTexts = await review.texts(fx.repo, fx.wtBranch, "committed", "documents/SyRS/000_SyRS.md");
+    assert.ok(featTexts.old.includes("요구 하나.") && featTexts.neu.includes("요구 하나를 고쳤다."));
+    assert.equal((await review.texts(fx.repo, fx.wtBranch, "committed", "documents/SDD/010_new.md")).old, ""); // added on the branch
+    await assert.rejects(review.texts(fx.repo, fx.repo, "uncommitted", "notes.md"), PathRefused); // not in the list
+
     // path guard
     await assert.rejects(review.diff(fx.repo, fx.repo, "uncommitted", "notes.md"), PathRefused); // not changed
     await assert.rejects(review.diff(fx.repo, fx.repo, "uncommitted", "../x.md"), PathRefused);
@@ -754,6 +764,11 @@ test("history: a commit compares with its first parent — merge too; a root com
     await book.commitFiles(fx.repo, fx.sha.c); // a file list is read on expand, before its diff
     const hunks = await book.diff(fx.repo, fx.sha.c, "documents/SDD/000_SDD.md");
     assert.ok(hunks.length > 0);
+    // Old and new text of a commit's file (design DD-SK-18): the root commit's file has no old side.
+    const t = await book.texts(fx.repo, fx.sha.c, "documents/SDD/000_SDD.md");
+    assert.ok(t.neu.length > 0);
+    assert.equal((await book.texts(fx.repo, fx.sha.root, "documents/SyRS/000_SyRS.md")).old, "");
+    await assert.rejects(book.texts(fx.repo, fx.sha.c, "notes.md"), PathRefused);
   } finally {
     rmSync(fx.root, { recursive: true, force: true });
   }

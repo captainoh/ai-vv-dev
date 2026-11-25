@@ -299,3 +299,36 @@
   outline: none;
 }
 .cr-split > .cr-cell { min-width: 0; } /* a long line must not hold a column wider than its share */
+
+/* The rendered form (design DD-SK-18) — fixed elements only, theme variables only. */
+.cr-r { padding: 4px 12px 24px; line-height: var(--line-height-normal); }
+.cr-r .cr-r-h { margin: 0.8em 0 0.3em; }
+.cr-r .cr-r-p { margin: 0.4em 0; }
+.cr-r-item { margin: 0.15em 0; }
+.cr-r-mark { display: inline-block; min-width: 1.4em; color: var(--text-muted); }
+.cr-r-table { border-collapse: collapse; margin: 0.4em 0; }
+.cr-r-table th, .cr-r-table td { border: 1px solid var(--background-modifier-border); padding: 2px 6px; vertical-align: top; }
+.cr-r-table th { background: var(--background-secondary); }
+.cr-r-quote { border-left: 3px solid var(--background-modifier-border); padding: 2px 8px; margin: 0.2em 0; color: var(--text-muted); }
+.cr-r-callout { border-left-color: var(--color-blue); background: var(--background-secondary); }
+.cr-r-callout-kind { font-size: var(--font-ui-smaller); font-weight: var(--font-semibold); margin-right: 0.5em; color: var(--color-blue); }
+.cr-r-code { background: var(--background-secondary); padding: 6px 8px; margin: 0.4em 0; font-family: var(--font-monospace); font-size: var(--font-ui-small); white-space: pre-wrap; }
+.cr-r-front { color: var(--text-muted); }
+.cr-r-link { color: var(--text-accent); text-decoration: underline dotted; cursor: help; }
+.cr-r-hit { background-color: rgba(var(--color-blue-rgb), 0.22); }
+.cr-r-markup { margin-left: 0.6em; font-size: var(--font-ui-smaller); color: var(--color-blue); border: 1px solid var(--color-blue); border-radius: 3px; padding: 0 4px; }
+.cr-r-changed { margin: 0.4em 0; }
+.cr-r-old { background-color: rgba(var(--color-red-rgb), 0.06); border-left: 3px solid var(--color-red); padding-left: 8px; }
+.cr-r-new { background-color: rgba(var(--color-green-rgb), 0.06); border-left: 3px solid var(--color-green); padding-left: 8px; }
+.cr-r-old:empty, .cr-r-new:empty { display: none; }
+.cr-r-split { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+.cr-r-split > .cr-r-old:empty, .cr-r-split > .cr-r-new:empty { display: block; background: var(--background-secondary-alt); border-left-color: transparent; }
+
+/* The heading list beside the rendered form (design DD-SK-18). */
+.cr-toc { flex: 0 0 220px; overflow: auto; border-left: 1px solid var(--background-modifier-border); padding: 4px 6px; font-size: var(--font-ui-small); }
+.cr-toc.is-hidden { display: none; }
+.cr-toc-fold > summary { cursor: pointer; font-weight: var(--font-semibold); }
+.cr-toc-item { cursor: pointer; padding: 1px 0; border-left: 3px solid transparent; }
+.cr-toc-item:hover { background: var(--background-modifier-hover); }
+.cr-toc-item.is-changed { border-left-color: var(--color-blue); }
+.cr-toc:has(> .cr-toc-fold:not([open])) { flex-basis: auto; }

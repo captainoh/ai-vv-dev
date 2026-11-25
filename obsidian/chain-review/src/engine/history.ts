@@ -201,6 +201,20 @@ export class HistoryBook {
     if (!file) throw new PathRefused(`not in the commit's file list: ${rel}`);
     return commitDiff(r, c, file, context);
   }
+
+  /**
+   * Old and new text of one listed file of a loaded commit, for the rendered form (design DD-SK-18 — the engine
+   * compares them itself): the first parent's version and the commit's version, read with `show`; missing → "".
+   */
+  async texts(repo: string, sha: string, rel: string): Promise<{ old: string; neu: string }> {
+    const { repo: r, c } = this.commit(repo, sha);
+    const list = this.files.get(`${r}\0${sha}`);
+    const file = Array.isArray(list) ? list.find((f) => f.path === rel) : undefined;
+    if (!file) throw new PathRefused(`not in the commit's file list: ${rel}`);
+    const old = file.status !== "A" && c.parents[0] ? await readHeadText(r, c.parents[0], rel) : null;
+    const neu = file.status !== "D" ? await readHeadText(r, c.sha, rel) : null;
+    return { old: old ?? "", neu: neu ?? "" };
+  }
 }
 
 /** The tree a commit is compared with: its first parent, or the empty tree for a root commit. */

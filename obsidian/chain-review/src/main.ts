@@ -31,6 +31,8 @@ export interface ChainReviewSettings {
   layout: Layout;
   /** «Whole file» on or off — kept apart from the layout (design DD-SK-13). */
   wholeFile: boolean;
+  /** The rendered form on or off (design DD-SK-18) — off at first, so the raw view is what a view opens with. */
+  rendered: boolean;
   /** Re-read without «refresh» when watched places change (design DD-SK-17) — on at first. */
   autoRefresh: boolean;
   /** Tree width in pixels, set by dragging the border. Null → the stylesheet's default. */
@@ -45,7 +47,7 @@ export interface ChainReviewSettings {
   displayLanguage: string;
 }
 
-const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", wholeFile: false, autoRefresh: true, treeWidth: null, historyHeight: null, splitRatio: null, rightTab: "changes", displayLanguage: "" };
+const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", wholeFile: false, rendered: false, autoRefresh: true, treeWidth: null, historyHeight: null, splitRatio: null, rightTab: "changes", displayLanguage: "" };
 
 export default class ChainReviewPlugin extends Plugin {
   settings: ChainReviewSettings = { ...DEFAULTS };
@@ -75,6 +77,7 @@ export default class ChainReviewPlugin extends Plugin {
     this.settings.layout = view.layout;
     this.settings.wholeFile = view.wholeFile;
     if (typeof this.settings.autoRefresh !== "boolean") this.settings.autoRefresh = true;
+    this.settings.rendered = this.settings.rendered === true;
     if (this.settings.rightTab !== "progress") this.settings.rightTab = "changes";
   }
 

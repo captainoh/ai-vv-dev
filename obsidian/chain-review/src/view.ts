@@ -14,6 +14,8 @@ import { ProgressBook } from "./engine/progress.ts";
 import { Gatherer, OwnedInterval, startWatching, watchPlaces } from "./engine/watch.ts";
 import type { WorkProgress } from "./engine/progress.ts";
 import type { Hunk, Segment } from "./engine/worddiff.ts";
+import { RENDER_LINE_CAP, marksIn, renderPlan, textLines, textPieces } from "./engine/mdtree.ts";
+import type { Block, Inline, RenderPlan } from "./engine/mdtree.ts";
 import type ChainReviewPlugin from "./main.ts";
 import type { RightTab } from "./main.ts";
 
@@ -53,6 +55,12 @@ export class ChainReviewView extends ItemView {
    * (text, line numbers) — a re-read puts the reading row back from it (design DD-SK-17).
    */
   private drawnRows: Array<{ el: HTMLElement; kind: RowKind; place: RowPlace }> = [];
+  /** The heading list beside the rendered form (design DD-SK-18). */
+  tocEl!: HTMLElement;
+  /** The heading list is open — kept while this view lives (design DD-SK-18). */
+  private tocOpen = true;
+  /** Drawn heading elements of the rendered form by source line — the heading list scrolls to them. */
+  private headingEls = new Map<number, HTMLElement>();
   /** Tree folds the person changed — kept while this view lives, so redraws do not undo them (design DD-SK-17). */
   private treeOpen = new Map<string, boolean>();
   /** The tree's scroll to put back while a re-read redraws it (design DD-SK-17); null when not re-reading. */
@@ -170,6 +178,20 @@ export class ChainReviewView extends ItemView {
       void this.renderDiff();
     });
 
+    // The rendered form — the third choice (design DD-SK-13 · DD-SK-18). It is always the whole file, so «whole file»
+    // is not used while it is on.
+    const renderLabel = bar.createEl("label", { cls: "cr-check" });
+    const rendered = renderLabel.createEl("input", { type: "checkbox" });
+    rendered.checked = this.plugin.settings.rendered;
+    renderLabel.createSpan({ text: this.plugin.t("chain_review.layout_rendered") });
+    whole.disabled = rendered.checked;
+    rendered.addEventListener("change", async () => {
+      this.plugin.settings.rendered = rendered.checked;
+      await this.plugin.saveSettings();
+      whole.disabled = rendered.checked;
+      void this.renderDiff();
+    });
+
     const pop = bar.createEl("button", { text: this.plugin.t("chain_review.open_window") });
     pop.addEventListener("click", () => void this.plugin.openView("window"));
 
@@ -193,6 +215,8 @@ export class ChainReviewView extends ItemView {
     // The diff and, beside its scrollbar, the bar of change marks (design DD-SK-13).
     this.diffRowEl = right.createDiv({ cls: "cr-diff-row" });
     this.diffEl = this.diffRowEl.createDiv({ cls: "cr-diff" });
+    // The heading list of the rendered form sits between the diff and the bar of change marks (design DD-SK-18).
+    this.tocEl = this.diffRowEl.createDiv({ cls: "cr-toc is-hidden" });
     this.rulerEl = this.diffRowEl.createDiv({ cls: "cr-ruler" });
     this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
     this.progressEl = right.createDiv({ cls: "cr-progress" });
@@ -936,6 +960,29 @@ export class ChainReviewView extends ItemView {
     }
     const countsEl = head.createSpan({ cls: "cr-counts" });
 
+    // The rendered form (design DD-SK-18): the engine reads old and new text and compares them itself.
+    this.tocEl.empty();
+    this.tocEl.addClass("is-hidden");
+    this.headingEls.clear();
+    if (this.plugin.settings.rendered) {
+      let texts: { old: string; neu: string };
+      try {
+        texts = s.commit && this.book ? await this.book.texts(s.repo, s.commit.sha, s.file.path) : await this.review.texts(s.repo, s.worktree, s.lane, s.file.path);
+      } catch (e) {
+        el.createDiv({ cls: "cr-error", text: String((e as Error).message ?? e) });
+        return;
+      }
+      const lines = Math.max(textLines(texts.old).length, textLines(texts.neu).length);
+      if (lines <= RENDER_LINE_CAP) {
+        this.drawRendered(el, renderPlan(texts.old, texts.neu), countsEl);
+        this.placeMarks();
+        this.putReadingBack(keep);
+        return;
+      }
+      // Too large to draw: the raw view, with the reason (design DD-SK-18 size cap).
+      el.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.rendered_too_big", { lines, cap: RENDER_LINE_CAP }) });
+    }
+
     let hunks: Hunk[];
     try {
       // «Whole file» is the same diff with every line as context (design DD-SK-13 — changed files only).
@@ -1006,6 +1053,146 @@ export class ChainReviewView extends ItemView {
     } else {
       this.placeMarks();
       this.putReadingBack(keep);
+    }
+  }
+
+  // ---------- the rendered form (design DD-SK-18) ----------
+
+  /**
+   * Draw a rendering plan: unchanged groups once, changed groups old above new (one line) or in two columns (side by
+   * side). Every element is a fixed kind; every text goes in as text. Fills the heading list.
+   */
+  private drawRendered(el: HTMLElement, plan: RenderPlan, countsEl: HTMLElement): void {
+    const sum = (side: RenderPlan["oldSide"]) => [...side.marks.values()].flat().reduce((n, r) => n + (r.to - r.from), 0);
+    countsEl.createSpan({ cls: "cr-n-add", text: " " + this.plugin.t("chain_review.chars_added", { n: sum(plan.newSide) }) });
+    countsEl.createSpan({ cls: "cr-n-del", text: " " + this.plugin.t("chain_review.chars_removed", { n: sum(plan.oldSide) }) });
+    countsEl.title = this.plugin.t("chain_review.chars_title");
+    const split = this.plugin.settings.layout === "split";
+    const body = el.createDiv({ cls: "cr-r" });
+    for (const g of plan.groups) {
+      if (g.kind === "same") {
+        const box = body.createDiv({ cls: "cr-r-same" });
+        this.drawBlocks(box, g.blocks, plan, plan.newSide, true);
+        const first = g.blocks[0];
+        if (first) this.drawnRows.push({ el: box, kind: "ctx", place: { text: blockText(first), oldNo: null, newNo: first.from } });
+        continue;
+      }
+      const wrap = body.createDiv({ cls: split ? "cr-r-changed cr-r-split" : "cr-r-changed" });
+      const oldBox = wrap.createDiv({ cls: "cr-r-old" });
+      const newBox = wrap.createDiv({ cls: "cr-r-new" });
+      this.drawBlocks(oldBox, g.old, plan, plan.oldSide, false);
+      this.drawBlocks(newBox, g.neu, plan, plan.newSide, true);
+      const kind: RowKind = g.old.length && g.neu.length ? "chg" : g.old.length ? "del" : "add";
+      const lead = g.neu[0] ?? g.old[0];
+      this.drawnRows.push({ el: wrap, kind, place: { text: lead ? blockText(lead) : "", oldNo: g.old[0]?.from ?? null, newNo: g.neu[0]?.from ?? null } });
+    }
+    this.drawToc(plan.headings);
+  }
+
+  /** Blocks of one side into `parent` — consecutive table rows share a table, list items keep their mark. */
+  private drawBlocks(parent: HTMLElement, blocks: Block[], plan: RenderPlan, side: RenderPlan["oldSide"], headings: boolean): void {
+    const kind: "add" | "del" = headings ? "add" : "del"; // the new side (and unchanged blocks) colours added words
+    let table: { id: number; el: HTMLElement } | null = null;
+    for (const b of blocks) {
+      if (b.kind !== "row") table = null;
+      let host: HTMLElement;
+      switch (b.kind) {
+        case "heading":
+          host = parent.createEl(`h${Math.min(Math.max(b.level ?? 1, 1), 6)}` as "h1", { cls: "cr-r-h" });
+          this.drawInline(host, b.inline ?? [], side, kind);
+          if (headings) this.headingEls.set(b.from, host);
+          break;
+        case "para":
+          host = parent.createEl("p", { cls: "cr-r-p" });
+          this.drawInline(host, b.inline ?? [], side, kind);
+          break;
+        case "item":
+          host = parent.createDiv({ cls: "cr-r-item" });
+          host.style.paddingLeft = `${1.2 * ((b.depth ?? 0) + 1)}em`;
+          host.createSpan({ cls: "cr-r-mark", text: b.ordered ? b.marker ?? "1." : "•" });
+          this.drawInline(host, b.inline ?? [], side, kind);
+          break;
+        case "row": {
+          if (!table || table.id !== b.table) table = { id: b.table ?? 0, el: parent.createEl("table", { cls: "cr-r-table" }) };
+          host = table.el.createEl("tr");
+          for (const c of b.cells ?? []) this.drawInline(host.createEl(b.header ? "th" : "td"), c, side, kind);
+          break;
+        }
+        case "quote":
+          host = parent.createDiv({ cls: b.callout ? "cr-r-quote cr-r-callout" : "cr-r-quote" });
+          host.style.marginLeft = `${(b.depth ?? 0) * 1.2}em`;
+          if (b.callout) host.createSpan({ cls: "cr-r-callout-kind", text: b.callout.toUpperCase() });
+          this.drawInline(host, b.inline ?? [], side, kind);
+          break;
+        case "code":
+        case "front": {
+          host = parent.createEl("pre", { cls: b.kind === "front" ? "cr-r-code cr-r-front" : "cr-r-code" });
+          for (const l of b.lines ?? []) {
+            const row = host.createDiv();
+            this.drawPiece(row, { text: l.text, line: l.line, col: 0, len: l.text.length }, side, kind);
+            if (l.text === "") row.appendText(" ");
+          }
+          break;
+        }
+        case "hr":
+          host = parent.createEl("hr");
+          break;
+      }
+      if (plan.markupOnly.has(b)) host.createSpan({ cls: "cr-r-markup", text: this.plugin.t("chain_review.rendered_markup_only") });
+    }
+  }
+
+  /** Inline pieces as fixed elements — text as text, coloured ranges as spans, links as text with the address beside. */
+  private drawInline(parent: HTMLElement, xs: Inline[], side: RenderPlan["oldSide"], kind: "add" | "del"): void {
+    for (const x of xs) {
+      if (x.k === "text") this.drawPiece(parent, x, side, kind);
+      else if (x.k === "code") this.drawPiece(parent.createEl("code"), x, side, kind);
+      else if (x.k === "anchor") {
+        const a = parent.createSpan({ cls: marksIn(x, side.marks).length ? "cr-anchor cr-r-hit" : "cr-anchor", text: "#" });
+        a.title = x.text;
+      } else if (x.k === "strong") this.drawInline(parent.createEl("strong"), x.children, side, kind);
+      else if (x.k === "em") this.drawInline(parent.createEl("em"), x.children, side, kind);
+      else if (x.k === "link") {
+        const l = parent.createSpan({ cls: "cr-r-link" });
+        l.title = x.href; // the address beside — a click does nothing (design DD-SK-18)
+        this.drawInline(l, x.children, side, kind);
+      } else if (x.k === "br") parent.createEl("br");
+    }
+  }
+
+  /** One text piece with its coloured ranges (design DD-SK-18 — words laid by source line and column). */
+  private drawPiece(parent: HTMLElement, p: { text: string; line: number; col: number; len: number }, side: RenderPlan["oldSide"], kind: "add" | "del"): void {
+    const ranges = marksIn(p, side.marks);
+    let at = 0;
+    for (const r of ranges) {
+      if (r.from > at) parent.appendText(p.text.slice(at, r.from));
+      parent.createSpan({ cls: `cr-seg cr-${kind}`, text: p.text.slice(r.from, r.to) });
+      at = r.to;
+    }
+    if (at < p.text.length) parent.appendText(p.text.slice(at));
+  }
+
+  /** The heading list: open or closed as the person left it, changed sections marked, a click scrolls there. */
+  private drawToc(heads: RenderPlan["headings"]): void {
+    const toc = this.tocEl;
+    toc.empty();
+    if (heads.length === 0) return;
+    toc.removeClass("is-hidden");
+    const d = toc.createEl("details", { cls: "cr-toc-fold" });
+    d.open = this.tocOpen;
+    d.addEventListener("toggle", () => (this.tocOpen = d.open));
+    d.createEl("summary", { text: this.plugin.t("chain_review.rendered_toc") });
+    const list = d.createDiv({ cls: "cr-toc-list" });
+    for (const h of heads) {
+      const item = list.createDiv({ cls: h.changed ? "cr-toc-item is-changed" : "cr-toc-item" });
+      item.style.paddingLeft = `${(h.level - 1) * 0.9 + 0.3}em`;
+      this.appendAnchored(item, h.text);
+      if (h.changed) item.title = this.plugin.t("chain_review.rendered_toc_changed");
+      item.addEventListener("click", () => {
+        const target = this.headingEls.get(h.line);
+        if (!target) return;
+        this.diffEl.scrollTop += target.getBoundingClientRect().top - this.diffEl.getBoundingClientRect().top;
+      });
     }
   }
 
@@ -1172,4 +1359,10 @@ function rowPlace(oldNo: number | null, newNo: number | null, segs: Segment[]): 
 interface ReadingPlace {
   place: RowPlace;
   offset: number;
+}
+
+/** The drawn text of a block — its text pieces, or its lines for a code block — to find it again after a re-read. */
+function blockText(b: Block): string {
+  if (b.kind === "code" || b.kind === "front") return (b.lines ?? []).map((l) => l.text).join("\n");
+  return textPieces(b).map((p) => p.text).join("");
 }

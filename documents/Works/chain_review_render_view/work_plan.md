@@ -21,6 +21,7 @@ tag: t137208864380
 | **변경 대상** | `documents/Guide/install.md`([install §5]<!--r397175342639--> 표의 Chain Review 한 줄) · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task/`(새 Phase 넷 — 289 · 290 · 291 과 결함 292 · 7 절 · 14 절) |
 | **변경 대상** | 결함 둘째(14 절 — Phase 293 · 새로 더해진 파일의 옛 쪽에 줄 번호가 붙음): `obsidian/chain-review/src/engine/worddiff.ts` · `obsidian/chain-review/test/engine.test.ts` |
 | **변경 대상** | 결함 셋째(14 절 — Phase 294 · 섞인 덩어리에서 빈 줄 · 붙은 줄 때문에 원문 보기 줄 번호가 밀림 — 엔진의 줄 맞대기를 줄 번호 매기기에만 쓸 수 있나 본다): `obsidian/chain-review/src/engine/worddiff.ts` · `obsidian/chain-review/src/engine/collect.ts` · `obsidian/chain-review/src/engine/history.ts` · `obsidian/chain-review/test/engine.test.ts` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> 줄 번호 규범 — 판정 뒤) |
+| **변경 대상** | 보완 Tag Peek · 링크(16 절 — Phase 295 · 조정자 승인 · 위임 2026-11-25): `obsidian/tag-peek/main.js` · `tests/test_tag_peek_plugin.py` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/open.ts` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 사슬: `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`([SR-241]<!--r484713883674--> 한 구절 · 새 요구 둘) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-18]<!--r633947974302--> · [DD-SK-13]<!--r437301324414--> 보완 4) · `documents/SDD/030_SDD_skills.md`(`implements`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool/160_tag_peek.md`([DD-TT-14]<!--r678006650716-->) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/Traceability.md` |
 | **변경 대상** | 289 diff 길 가)(조정자 승인 · 위임 2026-11-25): `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-18]<!--r633947974302--> 규범 한 줄 · «미정» 꼴 목록을 규범으로) · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
 | **변경 대상** | 결함(14 절 — 다시 읽을 때 변경 탭이 맨 위로 튐): `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/engine/layout.ts`(읽던 자리 찾기를 엔진에 두면 — 이름은 작업 단계) · `obsidian/chain-review/test/engine.test.ts` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-17]<!--r453156745323--> 한 규범) |
 | **고칠 안만** | 물음 3 나) 면 `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`([OC-0041]<!--r300445387112--> 흐름 7 의 구절 하나) · `documents/OCD/CHANGELOG.md` · 물음 2 나) 면 위 «변경 대상» 의 엔진 새 파일 둘 대신 `obsidian/chain-review/package.json` · `obsidian/chain-review/package-lock.json`(꾸러미 하나 더) |
@@ -548,6 +549,12 @@ K3 · K4 는 렌더 규범의 문장에는 없다 — 그러나 렌더가 그 �
 | 18 | 바깥 주소(`http` · `https`)를 브라우저로 여나 | **연다** — Obsidian 과 같다 · 다른 꼴은 열지 않는다 · 대안: 열지 않고 주소만 말풍선 |
 | 19 | Tag Peek 잇기 · 링크 열기를 원문 보기에도 두나 | **꾸민 꼴에만** — 사람이 «markdown rendering 모드에서» 라고 했다 · 원문 보기는 글자 그대로가 목적이다 |
 | 20 | 요구를 새로 둘(D · E) 두고 [SR-241]<!--r484713883674--> 에 한 구절을 더하나 | **그렇다** — 넓히지 않고 신설(`doc-syrs §4.4`) · 번호 둘을 장부에서 받는다 |
+
+**답(2026-11-25 · 조정자 승인 · 위임)** — 물음 15 ~ 20 모두 권고대로 · [DD-SK-13]<!--r437301324414--> 보완 4(줄 번호는 원문 글에 맞춘다) 승인.
+- 15: Tag Peek(`obsidian/tag-peek/main.js`)을 고쳐 새 창에서도 되게 한다 — 설계 [DD-TT-14]<!--r678006650716--> · `tests/test_tag_peek_plugin.py` 를 «변경 대상» 에 · 기존 동작(본 창 · 보관함 문서)이 바뀌지 않는지 시험 · 늘 흔들리던 시간 시험(60 ms)도 본다 — 원인이 부하면 그대로 두고 기록.
+- 16: 떼어 낸 작업 폴더 문서의 번호 팝업이 보관함 판 절을 보이는 것을 받는다 · 설계에 적는다.
+- 17 · 18 · 19: 보관함 밖 링크는 VSCode · `http` · `https` 는 기본 브라우저(그 밖 꼴은 열지 않음) · 꾸민 꼴에만.
+- 20: 새 요구 [SR-244]<!--r446085433917-->(링크 열기 · D) · [SR-245]<!--r165113563100-->(꾸민 꼴의 참조 번호 · E) · [SR-241]<!--r484713883674--> 한 구절.
 
 ## 변경이력
 

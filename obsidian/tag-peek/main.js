@@ -586,17 +586,22 @@ module.exports = class TagPeekPlugin extends Plugin {
     this.registerEvent(this.app.workspace.on("layout-change", () => this.hidePopover()));
 
     // 팝업 «밖» 이 스크롤되면 자리가 어긋난다 — 안에서 읽는 중이면 그대로 둔다
-    this.registerDomEvent(
-      document,
-      "scroll",
-      (ev) => {
-        if (!this.popEl) return;
-        const t = ev.target instanceof HTMLElement ? ev.target : null;
-        if (t && t.closest && t.closest("." + POP_CLASS)) return;
-        this.hidePopover();
-      },
-      true
-    );
+    this.registerDomEvent(document, "scroll", (ev) => this.onScroll(ev), true);
+
+    /* --- 새 창(pop-out)에서도 같다(설계 DD-TT-14 · 2026-11-25) ----------------
+     * 위의 위임 리스너는 «본 창» 의 document 에만 걸린다. 새 창은 문서가 따로라
+     * 그 창의 참조를 가리켜도 아무 일이 없었다 — 창이 열릴 때 그 창에도 건다.
+     * 본 창의 동작은 그대로다.
+     * ------------------------------------------------------------------ */
+    this.hookedWindows = new Set([window]);
+    this.registerEvent(this.app.workspace.on("window-open", (_ww, win) => this.hookWindow(win)));
+    this.app.workspace.onLayoutReady(() => {
+      // 보관함을 열 때 이미 떠 있던 새 창(복원된 배치)도 건다
+      this.app.workspace.iterateAllLeaves((leaf) => {
+        const win = leaf.view && leaf.view.containerEl && leaf.view.containerEl.win;
+        if (win) this.hookWindow(win);
+      });
+    });
 
     this.addCommand({
       id: "rebuild-index",
@@ -708,10 +713,46 @@ module.exports = class TagPeekPlugin extends Plugin {
    * 설정이 바뀌면 «다음 팝업» 이 아니라 지금 떠 있는 것까지 곧바로 따라온다.
    */
   applyStyle() {
-    const s = document.body.style;
-    s.setProperty("--tag-peek-w", this.settings.width + "px");
-    s.setProperty("--tag-peek-h", this.settings.maxHeight + "px");
-    s.setProperty("--tag-peek-font", this.settings.fontScale / 100 + "em");
+    // 본 창과 건 새 창 모두 — 새 창의 팝업도 같은 크기를 읽는다(설계 DD-TT-14)
+    for (const win of this.hookedWindows || [window]) {
+      if (!win.document || !win.document.body) continue;
+      const s = win.document.body.style;
+      s.setProperty("--tag-peek-w", this.settings.width + "px");
+      s.setProperty("--tag-peek-h", this.settings.maxHeight + "px");
+      s.setProperty("--tag-peek-font", this.settings.fontScale / 100 + "em");
+    }
+  }
+
+  /**
+   * 새 창 하나에 본 창과 같은 위임 리스너를 건다(설계 DD-TT-14) — 한 창에 한 번만.
+   * registerDomEvent 로 걸어 plugin 을 끄면 함께 풀린다.
+   */
+  hookWindow(win) {
+    if (!win || !win.document || this.hookedWindows.has(win)) return;
+    this.hookedWindows.add(win);
+    const doc = win.document;
+    this.registerDomEvent(doc, "click", (ev) => this.onClick(ev), true);
+    this.registerDomEvent(doc, "mouseover", (ev) => this.onHover(ev), true);
+    this.registerDomEvent(doc, "mouseout", (ev) => this.onHoverOut(ev), true);
+    this.registerDomEvent(doc, "keydown", (ev) => {
+      if (ev.key === "Escape") this.hidePopover();
+    });
+    this.registerDomEvent(doc, "mouseup", () => this.endResizeSafety(), true);
+    this.registerDomEvent(win, "blur", () => {
+      this.endResizeSafety();
+      this.hidePopover();
+    });
+    this.registerDomEvent(doc, "scroll", (ev) => this.onScroll(ev), true);
+    this.registerDomEvent(win, "unload", () => this.hookedWindows.delete(win));
+    this.applyStyle();
+  }
+
+  /** 팝업 «밖» 이 스크롤되면 자리가 어긋난다 — 안에서 읽는 중이면 그대로 둔다 */
+  onScroll(ev) {
+    if (!this.popEl) return;
+    const t = ev.target instanceof HTMLElement ? ev.target : null;
+    if (t && t.closest && t.closest("." + POP_CLASS)) return;
+    this.hidePopover();
   }
 
   /** 색인 캐시 — `data.json`(설정)과 «다른 파일» 이다. */
@@ -1013,6 +1054,11 @@ module.exports = class TagPeekPlugin extends Plugin {
   }
 
   /** 표시를 걸고 목적지를 data-* 로 남긴다. 클릭은 위임 리스너가 받는다. */
+  /**
+   * 참조 요소 하나에 표지를 단다 — 이 plugin 의 후처리기가 쓰고, 형제 plugin 검토 화면(Chain Review)도
+   * 이 plugin 을 이름(`tag-peek`)으로 찾아 이 함수 하나로 부른다(설계 DD-TT-14 · 2026-11-25).
+   * `ref` 는 `{ num }` 만 있으면 된다 — 서명을 바꾸면 검토 화면의 참조 번호 표지가 조용히 빠진다.
+   */
   attach(node, ref) {
     node.classList.add(REF_CLASS);
     node.dataset.tagPeekNum = ref.num;
@@ -1178,6 +1224,8 @@ module.exports = class TagPeekPlugin extends Plugin {
 
     const { md, more } = buildPreview(dest, raw, this.settings.maxLines);
 
+    // 팝업은 가리킨 참조가 든 창의 문서에 붙인다 — 새 창이면 그 창이다(설계 DD-TT-14)
+    const document = node.ownerDocument || window.document;
     const pop = document.createElement("div");
     pop.className = POP_CLASS;
 
@@ -1237,6 +1285,8 @@ module.exports = class TagPeekPlugin extends Plugin {
 
   /** 화면 밖으로 나가면 뒤집는다 — 아래가 좁으면 위로, 오른쪽이 좁으면 왼쪽으로. */
   positionPopover(pop, node) {
+    // 창의 크기는 그 참조가 든 창의 것이다 — 새 창이면 그 창(설계 DD-TT-14)
+    const window = (node.ownerDocument && node.ownerDocument.defaultView) || globalThis.window;
     const r = node.getBoundingClientRect();
     const p = pop.getBoundingClientRect();
     const gap = 6;

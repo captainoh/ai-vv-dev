@@ -16,6 +16,7 @@ import type { WorkProgress } from "./engine/progress.ts";
 import type { Hunk, Segment } from "./engine/worddiff.ts";
 import { RENDER_LINE_CAP, marksIn, renderPlan, textLines, textPieces } from "./engine/mdtree.ts";
 import type { Block, Inline, RenderPlan } from "./engine/mdtree.ts";
+import { classifyLink } from "./engine/open.ts";
 import type ChainReviewPlugin from "./main.ts";
 import type { RightTab } from "./main.ts";
 
@@ -61,6 +62,8 @@ export class ChainReviewView extends ItemView {
   private tocOpen = true;
   /** Drawn heading elements of the rendered form by source line — the heading list scrolls to them. */
   private headingEls = new Map<number, HTMLElement>();
+  /** The rendered form's heading list — a `#…` link finds its heading here (design DD-SK-18). */
+  private renderHeads: RenderPlan["headings"] = [];
   /** Tree folds the person changed — kept while this view lives, so redraws do not undo them (design DD-SK-17). */
   private treeOpen = new Map<string, boolean>();
   /** The tree's scroll to put back while a re-read redraws it (design DD-SK-17); null when not re-reading. */
@@ -1164,11 +1167,17 @@ export class ChainReviewView extends ItemView {
       else if (x.k === "anchor") {
         const a = parent.createSpan({ cls: marksIn(x, side.marks).length ? "cr-anchor cr-r-hit" : "cr-anchor", text: "#" });
         a.title = x.text;
+        this.labelForTagPeek(a, x.text);
       } else if (x.k === "strong") this.drawInline(parent.createEl("strong"), x.children, side, kind);
       else if (x.k === "em") this.drawInline(parent.createEl("em"), x.children, side, kind);
       else if (x.k === "link") {
         const l = parent.createSpan({ cls: "cr-r-link" });
-        l.title = x.href; // the address beside — a click does nothing (design DD-SK-18)
+        l.title = x.href; // the address beside; a click opens it by where it points (design DD-SK-18 · SR-244)
+        const href = x.href;
+        l.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          void this.openLink(href);
+        });
         this.drawInline(l, x.children, side, kind);
       } else if (x.k === "br") parent.createEl("br");
     }
@@ -1186,10 +1195,72 @@ export class ChainReviewView extends ItemView {
     if (at < p.text.length) parent.appendText(p.text.slice(at));
   }
 
+  /**
+   * A reference number (`<!--r…-->`) gets the sibling plugin Tag Peek's label, so pointing at it shows its section and
+   * a click goes there (design DD-SK-18 · DD-TT-14 — found by name, one call). No Tag Peek: the mark stays as it is.
+   */
+  private labelForTagPeek(el: HTMLElement, anchor: string): void {
+    const m = /^<!--r(\d{12,})-->$/.exec(anchor);
+    if (!m) return;
+    const peek = (this.app as unknown as { plugins?: { getPlugin?: (id: string) => unknown } }).plugins?.getPlugin?.("tag-peek") as
+      | { attach?: (node: HTMLElement, ref: { num: string }) => void }
+      | null
+      | undefined;
+    if (!peek || typeof peek.attach !== "function") return;
+    try {
+      peek.attach(el, { num: m[1] });
+    } catch (e) {
+      console.error("[chain-review] Tag Peek label failed", e); // the mark stays a plain mark
+    }
+  }
+
+  /**
+   * Open a link of the rendered form by where it points (design DD-SK-18 · SR-244): a text file of the same work folder
+   * the way «문서 열기» does (Obsidian when the vault reaches it, else VSCode), a heading of the same document in the
+   * rendered form, http and https in the default browser; anything else is refused with the reason. Nothing is read.
+   */
+  private async openLink(href: string): Promise<void> {
+    const s = this.selected;
+    if (!s) return;
+    const t = classifyLink(href, s.file.path, !!s.commit);
+    if (t.kind === "refuse") {
+      new Notice(this.plugin.t(`chain_review.link_refused_${t.reason}`, { href }));
+      return;
+    }
+    if (t.kind === "url") {
+      this.win.open(t.url, "_blank");
+      return;
+    }
+    if (t.kind === "heading") {
+      this.scrollToHeading(t.heading);
+      return;
+    }
+    const abs = path.join(s.worktree, ...t.rel.split("/"));
+    try {
+      if (!(await this.plugin.openInObsidian(abs))) await this.plugin.openInVSCode(abs);
+    } catch (e) {
+      new Notice(String((e as Error).message ?? e));
+    }
+  }
+
+  /** Scroll the rendered form to the heading a `#…` link names — compared without marks, case and spacing. */
+  private scrollToHeading(name: string): void {
+    const key = (t: string) => t.replace(/<!--[^>]*-->/g, "").replace(/[*_`]/g, "").replace(/[\s-]+/g, " ").trim().toLowerCase();
+    const want = key(name);
+    const hit = this.renderHeads.find((h) => key(h.text) === want);
+    const target = hit ? this.headingEls.get(hit.line) : undefined;
+    if (!target) {
+      new Notice(this.plugin.t("chain_review.link_heading_missing", { heading: name }));
+      return;
+    }
+    this.diffEl.scrollTop += target.getBoundingClientRect().top - this.diffEl.getBoundingClientRect().top;
+  }
+
   /** The heading list: open or closed as the person left it, changed sections marked, a click scrolls there. */
   private drawToc(heads: RenderPlan["headings"]): void {
     const toc = this.tocEl;
     toc.empty();
+    this.renderHeads = heads;
     if (heads.length === 0) return;
     toc.removeClass("is-hidden");
     const d = toc.createEl("details", { cls: "cr-toc-fold" });

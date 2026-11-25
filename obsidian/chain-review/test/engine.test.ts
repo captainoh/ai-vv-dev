@@ -24,7 +24,7 @@ import {
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
 import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, findReadingRow, rowKind, rulerMarks, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
-import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
+import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
@@ -1300,4 +1300,18 @@ test("worddiff: line numbers from the old and new text — glued rows and mixed 
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("open: links of the rendered form are sorted from the address alone (design DD-SK-18 · SR-244)", () => {
+  const doc = "documents/Works/x/work_plan.md";
+  assert.deepEqual(classifyLink("../../Project_Task.md", doc, false), { kind: "file", rel: "documents/Project_Task.md", heading: null });
+  assert.deepEqual(classifyLink("work_task.md#단계", doc, false), { kind: "file", rel: "documents/Works/x/work_task.md", heading: "단계" });
+  assert.deepEqual(classifyLink("%EA%B3%84%ED%9A%8D.md", doc, false), { kind: "file", rel: "documents/Works/x/계획.md", heading: null });
+  assert.deepEqual(classifyLink("#1. 배경", doc, false), { kind: "heading", heading: "1. 배경" });
+  assert.deepEqual(classifyLink("https://example.com/a", doc, false), { kind: "url", url: "https://example.com/a" });
+  for (const bad of ["javascript:alert(1)", "file:///C:/x.md", "obsidian://open?x"]) assert.deepEqual(classifyLink(bad, doc, false), { kind: "refuse", reason: "scheme" });
+  assert.deepEqual(classifyLink("../../../../../etc/passwd.md", doc, false), { kind: "refuse", reason: "outside" });
+  assert.deepEqual(classifyLink("../../../scripts/run.ps1", doc, false), { kind: "refuse", reason: "not_text" });
+  assert.deepEqual(classifyLink("work_task.md", doc, true), { kind: "refuse", reason: "commit" });
+  assert.deepEqual(classifyLink("  ", doc, false), { kind: "refuse", reason: "empty" });
 });

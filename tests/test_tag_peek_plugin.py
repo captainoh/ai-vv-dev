@@ -58,6 +58,23 @@ class TagPeekShapeTest(unittest.TestCase):
         src = MAIN_JS.read_text(encoding="utf-8")
         self.assertIn('".obsidian/plugins/tag-peek/index-cache.json"', src, "캐시 경로가 id 와 맞아야 한다")
 
+    def test_new_windows_get_the_same_listeners(self):
+        # 설계 DD-TT-14 «새 창(pop-out)에서도 같다» — 창이 열릴 때 그 창 문서에도 위임 리스너를 걸고,
+        # 팝업은 가리킨 참조가 든 창에 붙인다. 본 창의 리스너는 그대로다.
+        src = MAIN_JS.read_text(encoding="utf-8")
+        self.assertIn('this.app.workspace.on("window-open"', src)
+        self.assertRegex(src, r"hookWindow\(win\)\s*\{[\s\S]*registerDomEvent\(doc, \"mouseover\"")
+        self.assertIn("const document = node.ownerDocument || window.document;", src)
+        self.assertIn('this.registerDomEvent(document, "mouseover", (ev) => this.onHover(ev), true);', src)
+
+    def test_sibling_review_screen_entry_is_attach_with_num(self):
+        # 설계 DD-TT-14 — 형제 검토 화면은 이름으로 찾아 attach(요소, {num}) 하나로 부른다(검토 화면 view.ts 와 맞댄다)
+        src = MAIN_JS.read_text(encoding="utf-8")
+        self.assertRegex(src, r"\n  attach\(node, ref\) \{\n    node\.classList\.add\(REF_CLASS\);\n    node\.dataset\.tagPeekNum = ref\.num;")
+        view = (REPO / "obsidian" / "chain-review" / "src" / "view.ts").read_text(encoding="utf-8")
+        self.assertIn('getPlugin?.("tag-peek")', view)
+        self.assertIn("peek.attach(el, { num: m[1] });", view)
+
     def test_deploy_script_places_both_plugins(self):
         src = DEPLOY.read_text(encoding="utf-8")
         self.assertRegex(src, r"Id\s*=\s*'aas-chain-review'.*Build\s*=\s*\$true")

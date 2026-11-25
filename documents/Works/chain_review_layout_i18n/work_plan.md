@@ -21,6 +21,7 @@ tag: t515171758089
 | **변경 대상** | `documents/Works/chain_review_layout_i18n/work_plan.md` · `documents/Works/chain_review_layout_i18n/work_task.md` · `documents/Works/chain_review_layout_i18n/walkthrough.md` |
 | **변경 대상** | 보완(2026-11-25 · 14 절 — 보기 옵션 · 자동 갱신): `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/engine/watch.ts`(새 — 지켜보기 · 몰아 읽기 · 이름은 작업 단계) · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 사슬: `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`(새 요구 하나) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> 고침 · [DD-SK-16]<!--r346509778346--> 읽는 때 한 줄 · 새 설계 항목 하나) · `documents/SDD/030_SDD_skills.md`(`implements`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Traceability.md` · `documents/Project_Task.md`(`Q-527` 칸 — 이번 보완에서 등록) · `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json`(구조 낱말 `section.stages` 하나 — 사람 «구조 낱말 더함» 으로 받음) |
 | **변경 대상** | 보완 2(2026-11-25 · 15 절 — 접기 · 변경 위치 색 표시): `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 사슬: `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> · [DD-SK-16]<!--r346509778346--> 한 문장씩) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_285.md`(새) |
+| **변경 대상** | 보완 3(2026-11-25 · 16 절 — 좌우 두 칸 폭): `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 사슬: `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> 경계 규범 한 구절) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_286.md`(새) |
 | **고칠 안만** | 물음 2 나) 면 `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`([OC-0041]<!--r300445387112--> 흐름 7 의 구절 하나) · `documents/OCD/CHANGELOG.md` · 물음 3 나) 면 요구 하나 더(바뀌지 않은 파일도 본다) · 물음 4 나) 면 `scripts/messages/` 대신 `obsidian/chain-review/messages/`(새 폴더) |
 | **고치지 않는 것** | [SR-217]<!--r437315466820--> 문장(넓히지 않는다 — 그 자리는 `Q-524` 가 고친다) · [SR-222]<!--r381887520336--> · [SR-225]<!--r303428930019--> 문장 · `scripts/display_language.py`(Python 쪽 고르는 함수) · `obsidian/tag-peek/` · `install/sync_all.ps1` · 규격 문서(`documents/documentation_system/`) · 검사기 · `Integration_Test.md`(물음 5) · 다른 저장소 |
 | **들이기 단계에서 생성기가 맞출 파일** | `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(Phase 색인) · `documents/Traceability.md` 의 생성 부분 · `documents/metrics.md` |
@@ -566,6 +567,61 @@ Phase 를 열 때 그 Phase 가 이 계획서를 가리키고, 이 표의 Phase 
 **사람의 원문**(조정자 전달): «모두 권고대로» — 조정 쪽 읽기: 열린 멈춤이 «Q-512 계획 보완 멈춤» 하나뿐이라 그 승인이고 물음 15 ~ 21 모두 가).
 15 펼친 채 · 16 창이 열린 동안만 기억 · 17 네 단 · 18 세 색 · 19 막대 하나 · 그려진 줄 차례 · 20 덩어리 보기에서도 · 21 요구 신설 없음.
 
+## 16. 보완 3(2026-11-25) — 좌우 나란히의 두 칸 폭 조절
+
+**경위**: Phase 285 손 확인 끝과 함께 사람이 요청 하나를 냈고, 뜻 · 범위를 물어 이 계획에 넣었다(«위임 없음»).
+
+**사람의 원문**(2026-11-25 · 조정자 전달): «'좌우 나란히'로 볼때 창 폭을 조절할 수 있게 했으면 함.» · 뜻 물음의 답 «옛·새 두 칸 사이 경계» · 범위 물음의 답 «Q-512 에 더함».
+
+### 16.1 무엇
+
+- **무엇**: «좌우 나란히» 보기에서 옛 파일(왼쪽) · 새 파일(오른쪽) 두 칸 사이 경계를 끌어 두 칸의 폭 비율을 바꾼다.
+- **지금**: 두 칸은 늘 반반이다(격자 두 열 `1fr 1fr`). 한쪽 글이 길면 접힌 줄이 늘어 맞대 보기 어렵다.
+- **경계의 자리**: diff 칸 전체 높이에 걸친 세로 경계 하나 — 덩어리마다 따로 두지 않는다. 비율 하나가 그 문서의 모든 덩어리에 걸린다(물음 26).
+- **색 막대와의 자리**: 스크롤 막대 곁 색 막대는 diff 칸 전체 오른쪽에 그대로 하나다 — 두 칸 경계와 겹치지 않는다(설계 [DD-SK-13]<!--r437301324414--> «좌우 나란히에서도 막대는 하나» 를 따른다 · 물음 아님).
+
+### 16.2 층마다 — 운용 · 요구 · 설계 · 시험 계획
+
+| 층 | 판정 |
+|---|---|
+| 운용 | 안 바뀜 |
+| 요구 | **안 바뀜**(권고) — 요구 [SR-217]<!--r437315466820--> «지운 글과 더한 글을 낱말 단위로 본다» 를 보이는 수단이다(`doc-syrs` «약속인가 수단인가») · 보기 방식은 요구가 약속한 적이 없다(14.1 · 15.3 과 같은 판정) |
+| 설계 | [DD-SK-13]<!--r437301324414--> 의 경계 규범(«나무와 diff 의 경계는 … 끌어(키보드로도) 바꾸고 … 기억한다 — 두 칸 모두 최소 폭 … 왼쪽 위 · 아래 두 칸의 경계도 같다») 에 «좌우 나란히의 옛 · 새 두 칸 경계도 같다» 를 더한다 |
+| 시험 계획 | 안 엶 — 비율 조이기는 엔진 시험 · 화면은 손 확인 |
+
+- 확신도: 요구 판정은 이 세션의 읽기다 — 앞의 두 보완과 같은 기준을 썼다.
+
+### 16.3 출처 — 새 약속마다
+
+| 새 약속 | 출처 |
+|---|---|
+| 좌우 두 칸 사이 경계를 끌어 폭 비율을 바꾼다 | 사람 «'좌우 나란히'로 볼때 창 폭을 조절할 수 있게 했으면 함.» · «옛·새 두 칸 사이 경계» |
+| 비율 기억 · 최소 폭 · 키보드 · 비율 하나 | **사람이 말하지 않음**(물음 22 ~ 26) |
+| 색 막대는 그대로 하나 | 앞서 정한 설계(물음 19 «막대 하나») |
+
+### 16.4 Phase · 번호
+
+- **Phase 286 하나**(장부 발급 · `skills/doc_procedure`) — 엔진 `layout.ts` 에 비율 조이기(최소 폭) · 화면 `view.ts` 에 경계 · `main.ts` 에 설정 값 · 시험.
+- 다른 번호는 필요 없다.
+- 손 확인은 286 끝에 한 번 · 차례: 286 → 들이기.
+
+### 16.5 물음 — 사람이 정한다(권고 먼저)
+
+| # | 물음 | 가) 권고 | 나) |
+|:-:|---|---|---|
+| 22 | 비율을 기억하나 | 설정에 저장 — 다시 열어도 그 비율(나무 폭 · 이력 높이와 같은 꼴) | 창이 열린 동안만 |
+| 23 | 최소 폭 | 두 칸 모두 최소 폭을 지킨다 — 값은 코드의 이름 붙은 상수(나무 최소 폭과 같은 꼴) | 최소 없음 |
+| 24 | 키보드로도 옮기나 | 예 — 경계에 초점 · 화살표 키 · Home 은 반반(다른 경계와 같은 꼴) | 끌기만 |
+| 25 | 두 칸 경계의 모양 | diff 칸 전체 높이의 세로 경계 하나 | 덩어리마다 경계 |
+| 26 | 비율이 걸리는 범위 | 모든 문서 · 덩어리에 비율 하나 | 문서마다 따로 |
+
+**답 예시**: «Q-512 계획 보완 멈춤 — 물음 22 ~ 26 권고대로» · «Q-512 계획 보완 멈춤 — 22 나) · 나머지 권고대로».
+
+### 16.6 정한 것(2026-11-25)
+
+**사람의 원문**(조정자 전달): «모두 권고대로» — 조정 쪽 읽기: 열린 멈춤이 «Q-512 계획 보완 멈춤»(보완 3) 하나뿐이라 그 승인이고 물음 22 ~ 26 모두 가).
+22 설정에 저장 · 23 두 칸 최소 폭 · 24 화살표 키 · Home 은 반반 · 25 전체 높이의 세로 경계 하나 · 26 모든 문서에 하나.
+
 ## 결정
 
 | 무엇 | 사람의 원문 | 이 계획에서 |
@@ -585,6 +641,10 @@ Phase 를 열 때 그 Phase 가 이 계획서를 가리키고, 이 표의 Phase 
 (마감 때 채운다.)
 
 ## 변경이력
+
+- **2026-11-25 (11차)** — 16.6 절: «Q-512 계획 보완 멈춤»(보완 3) 승인(사람 «모두 권고대로» — 물음 22 ~ 26 가)).
+
+- **2026-11-25 (10차)** — 16 절 보완 3: 좌우 나란히의 두 칸 폭 조절 — 층마다(요구 신설하지 않음 권고) · 출처 · Phase 286 · 물음 22 ~ 26 · 머리 «변경 대상» 한 행 — 사람 «옛·새 두 칸 사이 경계» · «Q-512 에 더함»(조정자 전달).
 
 - **2026-11-25 (9차)** — 15.7 절: «Q-512 계획 보완 멈춤» 승인(사람 «모두 권고대로» — 물음 15 ~ 21 가)).
 

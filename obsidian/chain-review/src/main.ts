@@ -21,7 +21,7 @@ import type { Book, Msg } from "./engine/i18n.ts";
 
 export type { Layout } from "./engine/layout.ts";
 
-export type RightTab = "changes" | "progress";
+export type RightTab = "changes" | "progress" | "queue";
 
 export interface ChainReviewSettings {
   /** Repository folders, one absolute path each. Empty → every git repository right under the vault. */
@@ -78,7 +78,7 @@ export default class ChainReviewPlugin extends Plugin {
     this.settings.wholeFile = view.wholeFile;
     if (typeof this.settings.autoRefresh !== "boolean") this.settings.autoRefresh = true;
     this.settings.rendered = this.settings.rendered === true;
-    if (this.settings.rightTab !== "progress") this.settings.rightTab = "changes";
+    if (this.settings.rightTab !== "progress" && this.settings.rightTab !== "queue") this.settings.rightTab = "changes";
   }
 
   async saveSettings(): Promise<void> {

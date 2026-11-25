@@ -3,7 +3,7 @@
 
 import { ItemView, Notice, WorkspaceLeaf } from "obsidian";
 import * as path from "node:path";
-import { Review } from "./engine/collect.ts";
+import { QUEUE_DOC, Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
 import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, findReadingRow, rowKind, rulerMarks, SPLIT_RATIO_STEP } from "./engine/layout.ts";
@@ -58,12 +58,19 @@ export class ChainReviewView extends ItemView {
   private drawnRows: Array<{ el: HTMLElement; kind: RowKind; place: RowPlace }> = [];
   /** The heading list beside the rendered form (design DD-SK-18). */
   tocEl!: HTMLElement;
-  /** The heading list is open — kept while this view lives (design DD-SK-18). */
-  private tocOpen = true;
-  /** Drawn heading elements of the rendered form by source line — the heading list scrolls to them. */
-  private headingEls = new Map<number, HTMLElement>();
-  /** The rendered form's heading list — a `#…` link finds its heading here (design DD-SK-18). */
-  private renderHeads: RenderPlan["headings"] = [];
+  /** Where the change tab's rendered form draws — set in build (design DD-SK-18). */
+  private diffTarget!: RenderTarget;
+  /** Where the queue tab draws — the same drawing (design DD-SK-19). */
+  private queueTarget!: RenderTarget;
+  /** The target the drawing helpers write to now — set by whoever starts a drawing. */
+  private rt!: RenderTarget;
+  /** The queue tab's pane, its body and its heading list (design DD-SK-19). */
+  queueEl!: HTMLElement;
+  tabQueue!: HTMLElement;
+  /** The work folder the queue tab shows — the last chosen document's (design DD-SK-19). */
+  private queueFolder: { repo: string; worktree: string } | null = null;
+  /** The folder the queue pane shows now — a redraw of the same folder keeps its scroll. */
+  private queueShown = "";
   /** Tree folds the person changed — kept while this view lives, so redraws do not undo them (design DD-SK-17). */
   private treeOpen = new Map<string, boolean>();
   /** The tree's scroll to put back while a re-read redraws it (design DD-SK-17); null when not re-reading. */
@@ -213,8 +220,11 @@ export class ChainReviewView extends ItemView {
     const tabs = right.createDiv({ cls: "cr-tabs", attr: { role: "tablist" } });
     this.tabChanges = tabs.createEl("button", { cls: "cr-tab", text: this.plugin.t("chain_review.tab_changes"), attr: { role: "tab" } });
     this.tabProgress = tabs.createEl("button", { cls: "cr-tab", text: this.plugin.t("chain_review.tab_progress"), attr: { role: "tab" } });
+    // The third tab — the chosen work folder's queue document (design DD-SK-13 · DD-SK-19).
+    this.tabQueue = tabs.createEl("button", { cls: "cr-tab", text: this.plugin.t("chain_review.tab_queue"), attr: { role: "tab" } });
     this.tabChanges.addEventListener("click", () => void this.showTab("changes"));
     this.tabProgress.addEventListener("click", () => void this.showTab("progress"));
+    this.tabQueue.addEventListener("click", () => void this.showTab("queue"));
     // The diff and, beside its scrollbar, the bar of change marks (design DD-SK-13).
     this.diffRowEl = right.createDiv({ cls: "cr-diff-row" });
     this.diffEl = this.diffRowEl.createDiv({ cls: "cr-diff" });
@@ -223,6 +233,13 @@ export class ChainReviewView extends ItemView {
     this.rulerEl = this.diffRowEl.createDiv({ cls: "cr-ruler" });
     this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
     this.progressEl = right.createDiv({ cls: "cr-progress" });
+    // The queue tab: its document drawn the rendered way, with the same heading list (design DD-SK-19).
+    this.queueEl = right.createDiv({ cls: "cr-queue-row" });
+    const queueBody = this.queueEl.createDiv({ cls: "cr-queue" });
+    const queueToc = this.queueEl.createDiv({ cls: "cr-toc is-hidden" });
+    this.diffTarget = renderTarget(this.diffEl, this.tocEl);
+    this.queueTarget = renderTarget(queueBody, queueToc);
+    this.rt = this.diffTarget;
     this.applyTab();
     this.applyTreeWidth(this.plugin.settings.treeWidth);
     // Re-hold the kept width when the window or pane changes size (design DD-SK-13 — both panes keep a minimum).
@@ -557,6 +574,7 @@ export class ChainReviewView extends ItemView {
       if (this.selected?.commit?.sha === c.sha && this.selected.file.path === f.path) fileRow.addClass("is-selected");
       fileRow.addEventListener("click", () => {
         this.selected = { repo, worktree: "", lane: "committed", file: f, commit: c };
+        this.chooseQueueFolder(repo, null);
         this.renderTree();
         this.renderHistory();
         void this.renderDiff();
@@ -630,16 +648,23 @@ export class ChainReviewView extends ItemView {
 
   /** Show the kept tab's pane and mark its button. */
   private applyTab(): void {
-    const progress = this.plugin.settings.rightTab === "progress";
-    this.diffRowEl.toggleClass("is-hidden", progress);
-    this.progressEl.toggleClass("is-hidden", !progress);
-    this.tabChanges.toggleClass("is-active", !progress);
-    this.tabProgress.toggleClass("is-active", progress);
-    this.tabChanges.setAttr("aria-selected", String(!progress));
-    this.tabProgress.setAttr("aria-selected", String(progress));
+    const tab = this.plugin.settings.rightTab;
+    const panes: Array<[RightTab, HTMLElement, HTMLElement]> = [
+      ["changes", this.diffRowEl, this.tabChanges],
+      ["progress", this.progressEl, this.tabProgress],
+      ["queue", this.queueEl, this.tabQueue],
+    ];
+    for (const [name, pane, button] of panes) {
+      pane.toggleClass("is-hidden", tab !== name);
+      button.toggleClass("is-active", tab === name);
+      button.setAttr("aria-selected", String(tab === name));
+    }
   }
 
-  /** Switch tabs and keep the choice. Opening the progress tab reads progress (design DD-SK-16 «읽는 때»). */
+  /**
+   * Switch tabs and keep the choice. Opening the progress tab reads progress (design DD-SK-16 «읽는 때»); opening the
+   * queue tab reads the chosen work folder's queue document (design DD-SK-19).
+   */
   private async showTab(tab: RightTab): Promise<void> {
     if (this.plugin.settings.rightTab !== tab) {
       this.plugin.settings.rightTab = tab;
@@ -647,6 +672,96 @@ export class ChainReviewView extends ItemView {
     }
     this.applyTab();
     if (tab === "progress") await this.renderProgress();
+    if (tab === "queue") await this.renderQueue();
+  }
+
+  /**
+   * The chosen work folder follows the person's choice (design DD-SK-19): a document in the tree is in a work folder;
+   * a document picked from commit history keeps the chosen folder unless that was another repository's (or none) —
+   * then the commit's repository's original work folder. Redraws the queue tab when it is open and the folder changed.
+   */
+  private chooseQueueFolder(repo: string, worktree: string | null): void {
+    let next = this.queueFolder;
+    if (worktree) next = { repo, worktree };
+    else if (!next || next.repo !== repo) {
+      const original = this.review?.reports.find((r) => r.repo === repo)?.worktrees.find((w) => w.isMain)?.path;
+      next = original ? { repo, worktree: original } : null;
+    }
+    const changed = next?.repo !== this.queueFolder?.repo || next?.worktree !== this.queueFolder?.worktree;
+    this.queueFolder = next;
+    if (changed && this.plugin.settings.rightTab === "queue") void this.renderQueue();
+  }
+
+  /**
+   * Draw the chosen work folder's queue document the rendered way (design DD-SK-19): the same drawing and heading list
+   * as the rendered change view, no changes; links are relative to that document. Keeps the scroll on a redraw.
+   */
+  async renderQueue(): Promise<void> {
+    const tgt = this.queueTarget;
+    const el = tgt.scrollEl;
+    // The same folder again (a re-read): the scroll goes back after the redraw (design DD-SK-17); another folder starts at the top.
+    const key = this.queueFolder ? `${this.queueFolder.repo}\0${this.queueFolder.worktree}` : "";
+    const top = key === this.queueShown ? el.scrollTop : 0;
+    this.queueShown = key;
+    el.empty();
+    tgt.tocEl.empty();
+    tgt.tocEl.addClass("is-hidden");
+    tgt.headingEls.clear();
+    const f = this.queueFolder;
+    if (!f || !this.review) {
+      el.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.queue_pick") });
+      return;
+    }
+    const folder = path.basename(f.worktree);
+    const head = el.createDiv({ cls: "cr-diff-head" });
+    head.createSpan({ cls: "cr-diff-title", text: QUEUE_DOC });
+    const wt = this.review.reports.find((r) => r.repo === f.repo)?.worktrees.find((w) => w.path === f.worktree);
+    head.createSpan({
+      cls: "cr-diff-lane",
+      text: ` · ${this.plugin.t(wt?.isMain ? "chain_review.worktree_label_original" : "chain_review.worktree_label", {
+        branch: wt?.branch ?? this.plugin.t("chain_review.detached"),
+        folder,
+      })}`,
+    });
+    let read: { text: string; cut: boolean } | null;
+    try {
+      read = await this.review.queueText(f.repo, f.worktree);
+    } catch (e) {
+      el.createDiv({ cls: "cr-error", text: String((e as Error).message ?? e) });
+      return;
+    }
+    if (!read) {
+      el.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.queue_missing", { folder }) });
+      return;
+    }
+    const abs = path.join(f.worktree, ...QUEUE_DOC.split("/"));
+    // Open: the same two buttons as the change tab (design DD-SK-13 «문서 열기»).
+    const inObsidian = head.createEl("button", { text: this.plugin.t("chain_review.open_in_obsidian") });
+    const inVSCode = head.createEl("button", { text: this.plugin.t("chain_review.open_in_vscode") });
+    inObsidian.addEventListener("click", async () => {
+      try {
+        if (!(await this.plugin.openInObsidian(abs))) new Notice(this.plugin.t("chain_review.outside_vault"));
+      } catch (e) {
+        new Notice(String((e as Error).message ?? e));
+      }
+    });
+    inVSCode.addEventListener("click", async () => {
+      try {
+        await this.plugin.openInVSCode(abs);
+      } catch (e) {
+        new Notice(String((e as Error).message ?? e));
+      }
+    });
+    if (read.cut) el.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.queue_cut") });
+    tgt.link = { worktree: f.worktree, docRel: QUEUE_DOC, inCommit: false };
+    const before = this.rt;
+    this.rt = tgt;
+    try {
+      this.drawRendered(el, renderPlan(read.text, read.text), null, false);
+    } finally {
+      this.rt = before;
+    }
+    el.scrollTop = top;
   }
 
   /**
@@ -793,6 +908,7 @@ export class ChainReviewView extends ItemView {
       // The same document still chosen: draw it back at the reading place; a let-go choice has nothing to keep.
       if (this.selected) await this.renderDiff(this.selected === was ? reading : null);
       if (this.plugin.settings.rightTab === "progress") await this.renderProgress();
+      if (this.plugin.settings.rightTab === "queue") await this.renderQueue();
       await this.armWatching();
     } catch (e) {
       this.stopTicker();
@@ -882,6 +998,7 @@ export class ChainReviewView extends ItemView {
         if (this.isSelected(rep.repo, wt.path, lane, f)) row.addClass("is-selected");
         row.addEventListener("click", () => {
           this.selected = { repo: rep.repo, worktree: wt.path, lane, file: f, commit: null };
+          this.chooseQueueFolder(rep.repo, wt.path);
           this.renderTree();
           this.renderHistory();
           void this.renderDiff();
@@ -966,7 +1083,9 @@ export class ChainReviewView extends ItemView {
     // The rendered form (design DD-SK-18): the engine reads old and new text and compares them itself.
     this.tocEl.empty();
     this.tocEl.addClass("is-hidden");
-    this.headingEls.clear();
+    this.diffTarget.headingEls.clear();
+    this.diffTarget.link = { worktree: s.worktree, docRel: s.file.path, inCommit: !!s.commit };
+    this.rt = this.diffTarget;
     if (this.plugin.settings.rendered) {
       let texts: { old: string; neu: string };
       try {
@@ -1076,12 +1195,13 @@ export class ChainReviewView extends ItemView {
    * Draw a rendering plan: unchanged groups once, changed groups old above new (one line) or in two columns (side by
    * side). Every element is a fixed kind; every text goes in as text. Fills the heading list.
    */
-  private drawRendered(el: HTMLElement, plan: RenderPlan, countsEl: HTMLElement): void {
+  private drawRendered(el: HTMLElement, plan: RenderPlan, countsEl: HTMLElement | null, split = this.plugin.settings.layout === "split"): void {
     const sum = (side: RenderPlan["oldSide"]) => [...side.marks.values()].flat().reduce((n, r) => n + (r.to - r.from), 0);
-    countsEl.createSpan({ cls: "cr-n-add", text: " " + this.plugin.t("chain_review.chars_added", { n: sum(plan.newSide) }) });
-    countsEl.createSpan({ cls: "cr-n-del", text: " " + this.plugin.t("chain_review.chars_removed", { n: sum(plan.oldSide) }) });
-    countsEl.title = this.plugin.t("chain_review.chars_title");
-    const split = this.plugin.settings.layout === "split";
+    if (countsEl) {
+      countsEl.createSpan({ cls: "cr-n-add", text: " " + this.plugin.t("chain_review.chars_added", { n: sum(plan.newSide) }) });
+      countsEl.createSpan({ cls: "cr-n-del", text: " " + this.plugin.t("chain_review.chars_removed", { n: sum(plan.oldSide) }) });
+      countsEl.title = this.plugin.t("chain_review.chars_title");
+    }
     const body = el.createDiv({ cls: "cr-r" });
     for (const g of plan.groups) {
       if (g.kind === "same") {
@@ -1091,7 +1211,7 @@ export class ChainReviewView extends ItemView {
         if (split) this.drawBlocks(box.createDiv({ cls: "cr-r-col" }), g.blocks, plan, plan.newSide, false);
         this.drawBlocks(split ? box.createDiv({ cls: "cr-r-col" }) : box, g.blocks, plan, plan.newSide, true);
         const first = g.blocks[0];
-        if (first) this.drawnRows.push({ el: box, kind: "ctx", place: { text: blockText(first), oldNo: null, newNo: first.from } });
+        if (first && this.rt === this.diffTarget) this.drawnRows.push({ el: box, kind: "ctx", place: { text: blockText(first), oldNo: null, newNo: first.from } });
         continue;
       }
       const wrap = body.createDiv({ cls: split ? "cr-r-changed cr-r-split" : "cr-r-changed" });
@@ -1101,7 +1221,7 @@ export class ChainReviewView extends ItemView {
       this.drawBlocks(newBox, g.neu, plan, plan.newSide, true);
       const kind: RowKind = g.old.length && g.neu.length ? "chg" : g.old.length ? "del" : "add";
       const lead = g.neu[0] ?? g.old[0];
-      this.drawnRows.push({ el: wrap, kind, place: { text: lead ? blockText(lead) : "", oldNo: g.old[0]?.from ?? null, newNo: g.neu[0]?.from ?? null } });
+      if (this.rt === this.diffTarget) this.drawnRows.push({ el: wrap, kind, place: { text: lead ? blockText(lead) : "", oldNo: g.old[0]?.from ?? null, newNo: g.neu[0]?.from ?? null } });
     }
     this.drawToc(plan.headings);
   }
@@ -1117,7 +1237,7 @@ export class ChainReviewView extends ItemView {
         case "heading":
           host = parent.createEl(`h${Math.min(Math.max(b.level ?? 1, 1), 6)}` as "h1", { cls: "cr-r-h" });
           this.drawInline(host, b.inline ?? [], side, kind);
-          if (headings) this.headingEls.set(b.from, host);
+          if (headings) this.rt.headingEls.set(b.from, host);
           break;
         case "para":
           host = parent.createEl("p", { cls: "cr-r-p" });
@@ -1174,9 +1294,10 @@ export class ChainReviewView extends ItemView {
         const l = parent.createSpan({ cls: "cr-r-link" });
         l.title = x.href; // the address beside; a click opens it by where it points (design DD-SK-18 · SR-244)
         const href = x.href;
+        const tgt = this.rt; // the pane this link was drawn in — its document is the link's base
         l.addEventListener("click", (ev) => {
           ev.preventDefault();
-          void this.openLink(href);
+          void this.openLink(href, tgt);
         });
         this.drawInline(l, x.children, side, kind);
       } else if (x.k === "br") parent.createEl("br");
@@ -1219,10 +1340,10 @@ export class ChainReviewView extends ItemView {
    * the way «문서 열기» does (Obsidian when the vault reaches it, else VSCode), a heading of the same document in the
    * rendered form, http and https in the default browser; anything else is refused with the reason. Nothing is read.
    */
-  private async openLink(href: string): Promise<void> {
-    const s = this.selected;
+  private async openLink(href: string, tgt: RenderTarget): Promise<void> {
+    const s = tgt.link;
     if (!s) return;
-    const t = classifyLink(href, s.file.path, !!s.commit);
+    const t = classifyLink(href, s.docRel, s.inCommit);
     if (t.kind === "refuse") {
       new Notice(this.plugin.t(`chain_review.link_refused_${t.reason}`, { href }));
       return;
@@ -1232,7 +1353,7 @@ export class ChainReviewView extends ItemView {
       return;
     }
     if (t.kind === "heading") {
-      this.scrollToHeading(t.heading);
+      this.scrollToHeading(t.heading, tgt);
       return;
     }
     const abs = path.join(s.worktree, ...t.rel.split("/"));
@@ -1244,28 +1365,29 @@ export class ChainReviewView extends ItemView {
   }
 
   /** Scroll the rendered form to the heading a `#…` link names — compared without marks, case and spacing. */
-  private scrollToHeading(name: string): void {
+  private scrollToHeading(name: string, tgt: RenderTarget): void {
     const key = (t: string) => t.replace(/<!--[^>]*-->/g, "").replace(/[*_`]/g, "").replace(/[\s-]+/g, " ").trim().toLowerCase();
     const want = key(name);
-    const hit = this.renderHeads.find((h) => key(h.text) === want);
-    const target = hit ? this.headingEls.get(hit.line) : undefined;
+    const hit = tgt.heads.find((h) => key(h.text) === want);
+    const target = hit ? tgt.headingEls.get(hit.line) : undefined;
     if (!target) {
       new Notice(this.plugin.t("chain_review.link_heading_missing", { heading: name }));
       return;
     }
-    this.diffEl.scrollTop += target.getBoundingClientRect().top - this.diffEl.getBoundingClientRect().top;
+    tgt.scrollEl.scrollTop += target.getBoundingClientRect().top - tgt.scrollEl.getBoundingClientRect().top;
   }
 
   /** The heading list: open or closed as the person left it, changed sections marked, a click scrolls there. */
   private drawToc(heads: RenderPlan["headings"]): void {
-    const toc = this.tocEl;
+    const tgt = this.rt;
+    const toc = tgt.tocEl;
     toc.empty();
-    this.renderHeads = heads;
+    tgt.heads = heads;
     if (heads.length === 0) return;
     toc.removeClass("is-hidden");
     const d = toc.createEl("details", { cls: "cr-toc-fold" });
-    d.open = this.tocOpen;
-    d.addEventListener("toggle", () => (this.tocOpen = d.open));
+    d.open = tgt.tocOpen;
+    d.addEventListener("toggle", () => (tgt.tocOpen = d.open));
     d.createEl("summary", { text: this.plugin.t("chain_review.rendered_toc") });
     const list = d.createDiv({ cls: "cr-toc-list" });
     for (const h of heads) {
@@ -1274,9 +1396,9 @@ export class ChainReviewView extends ItemView {
       this.appendAnchored(item, h.text);
       if (h.changed) item.title = this.plugin.t("chain_review.rendered_toc_changed");
       item.addEventListener("click", () => {
-        const target = this.headingEls.get(h.line);
+        const target = tgt.headingEls.get(h.line);
         if (!target) return;
-        this.diffEl.scrollTop += target.getBoundingClientRect().top - this.diffEl.getBoundingClientRect().top;
+        tgt.scrollEl.scrollTop += target.getBoundingClientRect().top - tgt.scrollEl.getBoundingClientRect().top;
       });
     }
   }
@@ -1450,4 +1572,21 @@ interface ReadingPlace {
 function blockText(b: Block): string {
   if (b.kind === "code" || b.kind === "front") return (b.lines ?? []).map((l) => l.text).join("\n");
   return textPieces(b).map((p) => p.text).join("");
+}
+
+/**
+ * Where a rendered drawing goes (design DD-SK-18 · DD-SK-19): the pane it scrolls in, its heading list, the drawn
+ * headings by line, whether the list is open, and the document its links are relative to.
+ */
+interface RenderTarget {
+  scrollEl: HTMLElement;
+  tocEl: HTMLElement;
+  headingEls: Map<number, HTMLElement>;
+  heads: RenderPlan["headings"];
+  tocOpen: boolean;
+  link: { worktree: string; docRel: string; inCommit: boolean } | null;
+}
+
+function renderTarget(scrollEl: HTMLElement, tocEl: HTMLElement): RenderTarget {
+  return { scrollEl, tocEl, headingEls: new Map(), heads: [], tocOpen: true, link: null };
 }

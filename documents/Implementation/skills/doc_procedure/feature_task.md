@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-25
+updated: 2026-11-26
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -174,6 +174,7 @@ tag: t662879854391
 | 287 | [Phase 287 ✅ — 창 폭이 바뀔 때 좌우 두 칸 경계선이 따라오게 (2026-11-25)](feature_task/phase_287.md) | 🟢 |
 | 289 | [꾸민 꼴 엔진: 정해진 꼴의 나무 · 제목 목록 · 변경 얹기 (2026-11-25)](feature_task/phase_289.md) | 🟡 |
 | 290 | [꾸민 꼴 화면: 고르기 · 그리기 · 제목 목록 (2026-11-25)](feature_task/phase_290.md) | 🟡 |
+| 291 | [대기열 문서 탭 (2026-11-26)](feature_task/phase_291.md) | 🟡 |
 | 292 | [Phase 292 ✅ — 다시 읽을 때 읽던 자리를 지키게 (2026-11-25)](feature_task/phase_292.md) | 🟢 |
 | 293 | [Phase 293 ✅ — 새로 더해진 파일의 옛 쪽에 줄 번호가 붙지 않게 (2026-11-25)](feature_task/phase_293.md) | 🟢 |
 | 294 | [원문 보기의 줄 번호를 엔진의 줄 맞대기로 매기기 (2026-11-25)](feature_task/phase_294.md) | 🟡 |

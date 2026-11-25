@@ -12,6 +12,7 @@ import { ALLOWED_SUBCOMMANDS, GitRefused, buildArgs, gitEnv } from "../src/engin
 import {
   CHAIN_TYPES,
   LANE_CAP,
+  QUEUE_READ_CAP,
   collectRepo,
   PathRefused,
   Review,
@@ -1314,4 +1315,34 @@ test("open: links of the rendered form are sorted from the address alone (design
   assert.deepEqual(classifyLink("../../../scripts/run.ps1", doc, false), { kind: "refuse", reason: "not_text" });
   assert.deepEqual(classifyLink("work_task.md", doc, true), { kind: "refuse", reason: "commit" });
   assert.deepEqual(classifyLink("  ", doc, false), { kind: "refuse", reason: "empty" });
+});
+
+test("review: the queue document of a chosen work folder — on disk, per folder, missing, refused, cut at a line end (DD-SK-19)", async () => {
+  const fx = plant();
+  try {
+    put(fx.repo, "documents/Project_Task.md", "# 원래\n\n| a | b |\n");
+    g(fx.repo, "add", "documents/Project_Task.md");
+    g(fx.repo, "commit", "-q", "-m", "queue");
+    put(fx.repo, "documents/Project_Task.md", "# 원래\n\n| a | b |\n| 미커밋 | 줄 |\n"); // an uncommitted edit shows
+    put(fx.wtBranch, "documents/Project_Task.md", "# 가지\n"); // the branch folder has its own
+    const gitDir = path.join(fx.repo, ".git");
+    const review = new Review([fx.repo]);
+    await review.refresh();
+    const before = snapshot(gitDir);
+    assert.ok((await review.queueText(fx.repo, fx.repo))!.text.includes("| 미커밋 | 줄 |"));
+    assert.equal((await review.queueText(fx.repo, fx.wtBranch))!.text, "# 가지\n");
+    unlinkSync(path.join(fx.wtBranch, "documents/Project_Task.md"));
+    assert.equal(await review.queueText(fx.repo, fx.wtBranch), null); // none there
+    await assert.rejects(review.queueText(fx.repo, fx.root), PathRefused); // not a work folder git lists
+    await assert.rejects(review.queueText(path.join(fx.root, "other"), fx.repo), PathRefused);
+    // Over the cap: cut at the last line end before it.
+    const line = "x".repeat(99) + "\n";
+    put(fx.repo, "documents/Project_Task.md", line.repeat(Math.ceil(QUEUE_READ_CAP / line.length) + 5));
+    const big = (await review.queueText(fx.repo, fx.repo))!;
+    assert.equal(big.cut, true);
+    assert.ok(big.text.length <= QUEUE_READ_CAP && big.text.endsWith("\n"));
+    assert.deepEqual([...snapshot(gitDir).entries()].sort(), [...before.entries()].sort()); // nothing written
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
 });

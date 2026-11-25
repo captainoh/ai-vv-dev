@@ -52,6 +52,16 @@ export interface WorktreeReport extends WorktreeInfo {
 /** A lane with more files than this is not read file by file (design DD-SK-13 «읽는 때»). */
 export const LANE_CAP = 500;
 
+/** The queue document of a work folder (design DD-SK-19) — a fixed name, read even when it did not change. */
+export const QUEUE_DOC = "documents/Project_Task.md";
+
+/**
+ * Bytes of the queue document read at most (design DD-SK-19 cap — settled 2026-11-26 under delegation):
+ * this repository's queue document is 34,729 bytes, its largest version in git history 78,144 bytes, the largest
+ * of three following repositories 42,679 bytes.
+ */
+export const QUEUE_READ_CAP = 256 * 1024;
+
 export interface CollectOptions {
   laneCap?: number;
 }
@@ -312,6 +322,29 @@ export class Review {
       onRepo?.(rep, i, this.repos.length);
     }
     return this.reports;
+  }
+
+  /**
+   * The queue document of one listed work folder (design DD-SK-19 · DD-SK-13 fourth read list): its
+   * `documents/Project_Task.md` on disk — uncommitted edits included — read up to QUEUE_READ_CAP bytes and cut at the
+   * last line end before the cap. null when the folder has none. No git; a repo or folder not listed is refused.
+   */
+  async queueText(repo: string, worktree: string): Promise<{ text: string; cut: boolean } | null> {
+    const rep = this.reports.find((r) => samePath(r.repo, repo));
+    if (!rep) throw new PathRefused(`repository not in the settings: ${repo}`);
+    const wt = rep.worktrees.find((w) => samePath(w.path, worktree));
+    if (!wt) throw new PathRefused(`work folder not listed by git: ${worktree}`);
+    let buf: Buffer;
+    try {
+      buf = await readFile(safeRelPath(wt.path, QUEUE_DOC));
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === "ENOENT") return null;
+      throw e;
+    }
+    if (buf.length <= QUEUE_READ_CAP) return { text: buf.toString("utf8"), cut: false };
+    const head = buf.subarray(0, QUEUE_READ_CAP);
+    const end = head.lastIndexOf(0x0a); // cut at the last line end, so a table or list is not broken mid-line
+    return { text: head.subarray(0, end > 0 ? end + 1 : head.length).toString("utf8"), cut: true };
   }
 
   /** Find a listed file — throws PathRefused if the repo, worktree or path was not listed. */

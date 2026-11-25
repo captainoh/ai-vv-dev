@@ -1,5 +1,7 @@
 // Chain Review — pane sizes (design DD-SK-13). No `obsidian` import, so `node --test` can run it.
 
+import type { Block, Group, Inline } from "./mdtree.ts";
+
 /** Change view layout: one line · side by side. «Whole file» is a separate switch (design DD-SK-13). */
 export type Layout = "inline" | "split";
 
@@ -189,4 +191,70 @@ export function clampTocWidth(want: number | null, rowWidth: number): number | n
   if (want === null || !Number.isFinite(want)) return null;
   const max = Math.max(MIN_TOC_WIDTH, rowWidth - MIN_DIFF_WIDTH);
   return Math.min(Math.max(want, MIN_TOC_WIDTH), max);
+}
+
+// ---------- one table in pieces (design DD-SK-18 — changed rows sit in their table) ----------
+
+/** A cell's share of the width counts its text up to this many characters — a long cell does not starve the rest. */
+export const TABLE_CELL_CAP = 40;
+
+/** A narrow column (a number, a mark) still gets this many characters' share. */
+export const TABLE_CELL_FLOOR = 3;
+
+/**
+ * Column widths (percent) for every table row of a rendering plan. A changed row is drawn apart from its unchanged
+ * neighbours (old above new, or in two columns), so one source table becomes several drawn tables. Each piece gets
+ * the widths of the whole table it came from — the drawn columns line up across pieces. An old row belongs to the
+ * table of the new rows beside it in its changed group, else the table touching that group above or below.
+ */
+export function tableColumns(groups: Group[]): Map<Block, number[]> {
+  const isRow = (b: Block | undefined): b is Block => !!b && b.kind === "row";
+  const newKey = (b: Block) => `n${b.table ?? 0}`;
+  const oldKeys = new Map<number, string>();
+  const keyOf = new Map<Block, string>();
+  for (let i = 0; i < groups.length; i++) {
+    const g = groups[i];
+    if (g.kind === "same") {
+      for (const b of g.blocks) if (isRow(b)) keyOf.set(b, newKey(b));
+      continue;
+    }
+    for (const b of g.neu) if (isRow(b)) keyOf.set(b, newKey(b));
+    const prev = groups[i - 1];
+    const next = groups[i + 1];
+    const above = prev && prev.kind === "same" ? prev.blocks[prev.blocks.length - 1] : undefined;
+    const below = next && next.kind === "same" ? next.blocks[0] : undefined;
+    const beside = g.neu.find(isRow) ?? (isRow(above) ? above : isRow(below) ? below : undefined);
+    for (const b of g.old) {
+      if (!isRow(b)) continue;
+      const t = b.table ?? 0;
+      if (!oldKeys.has(t)) oldKeys.set(t, beside ? newKey(beside) : `o${t}`);
+      keyOf.set(b, oldKeys.get(t)!);
+    }
+  }
+  const weights = new Map<string, number[]>();
+  for (const [b, key] of keyOf) {
+    const w = weights.get(key) ?? [];
+    (b.cells ?? []).forEach((c, j) => {
+      const n = Math.min(Math.max(inlineLength(c), TABLE_CELL_FLOOR), TABLE_CELL_CAP);
+      w[j] = Math.max(w[j] ?? TABLE_CELL_FLOOR, n);
+    });
+    weights.set(key, w);
+  }
+  const widths = new Map<string, number[]>();
+  for (const [key, w] of weights) {
+    const sum = w.reduce((a, x) => a + x, 0) || 1;
+    widths.set(key, w.map((x) => (100 * x) / sum));
+  }
+  const out = new Map<Block, number[]>();
+  for (const [b, key] of keyOf) out.set(b, widths.get(key)!);
+  return out;
+}
+
+function inlineLength(xs: Inline[]): number {
+  let n = 0;
+  for (const x of xs) {
+    if (x.k === "text" || x.k === "code" || x.k === "anchor") n += x.k === "anchor" ? 1 : x.text.length;
+    else if (x.k !== "br") n += inlineLength(x.children);
+  }
+  return n;
 }

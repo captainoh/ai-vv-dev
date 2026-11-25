@@ -6,7 +6,7 @@ import * as path from "node:path";
 import { QUEUE_DOC, Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, rulerMarks, SPLIT_RATIO_STEP } from "./engine/layout.ts";
+import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, rulerMarks, SPLIT_RATIO_STEP, tableColumns } from "./engine/layout.ts";
 import type { RowKind, RowPlace } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
@@ -1275,13 +1275,14 @@ export class ChainReviewView extends ItemView {
       countsEl.title = this.plugin.t("chain_review.chars_title");
     }
     const body = el.createDiv({ cls: "cr-r" });
+    const cols = tableColumns(plan.groups); // one source table drawn in pieces keeps one set of column widths
     for (const g of plan.groups) {
       if (g.kind === "same") {
         // Side by side shows the unchanged blocks in both columns, like the raw view's context lines, so the
         // column border and ratio hold for the whole pane (design DD-SK-18 · DD-SK-13 border norm).
         const box = body.createDiv({ cls: split ? "cr-r-same cr-r-split" : "cr-r-same" });
-        if (split) this.drawBlocks(box.createDiv({ cls: "cr-r-col" }), g.blocks, plan, plan.newSide, false);
-        this.drawBlocks(split ? box.createDiv({ cls: "cr-r-col" }) : box, g.blocks, plan, plan.newSide, true);
+        if (split) this.drawBlocks(box.createDiv({ cls: "cr-r-col" }), g.blocks, plan, plan.newSide, false, cols);
+        this.drawBlocks(split ? box.createDiv({ cls: "cr-r-col" }) : box, g.blocks, plan, plan.newSide, true, cols);
         const first = g.blocks[0];
         if (first && this.rt === this.diffTarget) this.drawnRows.push({ el: box, kind: "ctx", place: { text: blockText(first), oldNo: null, newNo: first.from } });
         continue;
@@ -1289,8 +1290,8 @@ export class ChainReviewView extends ItemView {
       const wrap = body.createDiv({ cls: split ? "cr-r-changed cr-r-split" : "cr-r-changed" });
       const oldBox = wrap.createDiv({ cls: "cr-r-old" });
       const newBox = wrap.createDiv({ cls: "cr-r-new" });
-      this.drawBlocks(oldBox, g.old, plan, plan.oldSide, false);
-      this.drawBlocks(newBox, g.neu, plan, plan.newSide, true);
+      this.drawBlocks(oldBox, g.old, plan, plan.oldSide, false, cols);
+      this.drawBlocks(newBox, g.neu, plan, plan.newSide, true, cols);
       const kind: RowKind = g.old.length && g.neu.length ? "chg" : g.old.length ? "del" : "add";
       const lead = g.neu[0] ?? g.old[0];
       if (this.rt === this.diffTarget) this.drawnRows.push({ el: wrap, kind, place: { text: lead ? blockText(lead) : "", oldNo: g.old[0]?.from ?? null, newNo: g.neu[0]?.from ?? null } });
@@ -1299,7 +1300,7 @@ export class ChainReviewView extends ItemView {
   }
 
   /** Blocks of one side into `parent` — consecutive table rows share a table, list items keep their mark. */
-  private drawBlocks(parent: HTMLElement, blocks: Block[], plan: RenderPlan, side: RenderPlan["oldSide"], headings: boolean): void {
+  private drawBlocks(parent: HTMLElement, blocks: Block[], plan: RenderPlan, side: RenderPlan["oldSide"], headings: boolean, cols: Map<Block, number[]>): void {
     const kind: "add" | "del" = headings ? "add" : "del"; // the new side (and unchanged blocks) colours added words
     let table: { id: number; el: HTMLElement } | null = null;
     for (const b of blocks) {
@@ -1322,7 +1323,15 @@ export class ChainReviewView extends ItemView {
           this.drawInline(host, b.inline ?? [], side, kind);
           break;
         case "row": {
-          if (!table || table.id !== b.table) table = { id: b.table ?? 0, el: parent.createEl("table", { cls: "cr-r-table" }) };
+          if (!table || table.id !== b.table) {
+            table = { id: b.table ?? 0, el: parent.createEl("table", { cls: "cr-r-table" }) };
+            // Fixed column widths from the whole source table — a changed row drawn apart lines up with the rest.
+            const widths = cols.get(b);
+            if (widths) {
+              const group = table.el.createEl("colgroup");
+              for (const w of widths) group.createEl("col").style.width = `${w.toFixed(2)}%`;
+            }
+          }
           host = table.el.createEl("tr");
           for (const c of b.cells ?? []) this.drawInline(host.createEl(b.header ? "th" : "td"), c, side, kind);
           break;

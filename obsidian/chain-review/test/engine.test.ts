@@ -24,7 +24,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, rulerMarks, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, rulerMarks, tableColumns, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
@@ -1353,4 +1353,24 @@ test("layout: the heading list's width keeps its minimum and the body's (design 
   assert.equal(clampTocWidth(300, 1000), 300);
   assert.equal(clampTocWidth(900, 1000), 1000 - MIN_DIFF_WIDTH); // the body keeps its minimum
   assert.equal(clampTocWidth(200, 300), MIN_TOC_WIDTH); // too narrow for both — the list keeps its minimum
+});
+
+test("rendered form: a changed table row gets its whole table's column widths (design DD-SK-18)", () => {
+  const head = "| 날짜 | 누가 | 무엇 |\n|---|---|---|\n";
+  const oldText = `# 표\n\n${head}| 1 | 가 | 짧은 글 |\n| 2 | 나 | 옛 줄 |\n| 3 | 다 | 그대로 |\n`;
+  const newText = `# 표\n\n${head}| 1 | 가 | 짧은 글 |\n| 2 | 나 | 아주 길게 늘어난 새 줄의 글 |\n| 3 | 다 | 그대로 |\n`;
+  const plan = renderPlan(oldText, newText);
+  const changed = plan.groups.find((g) => g.kind === "changed");
+  assert.ok(changed && changed.kind === "changed" && changed.old.length === 1 && changed.neu.length === 1);
+  const cols = tableColumns(plan.groups);
+  const rows = plan.groups.flatMap((g) => (g.kind === "same" ? g.blocks : [...g.old, ...g.neu])).filter((b) => b.kind === "row");
+  assert.equal(rows.length, 5); // header, 1, old 2, new 2, 3 — drawn in three pieces
+  const first = cols.get(rows[0])!;
+  for (const r of rows) assert.deepEqual(cols.get(r), first, `row at line ${r.from}`);
+  assert.equal(first.length, 3);
+  assert.ok(Math.abs(first.reduce((a, x) => a + x, 0) - 100) < 1e-9);
+  assert.ok(first[2] > first[0]); // the text column is wider than the date column
+  // A table removed whole (no new rows beside it, nothing around) keeps its own widths.
+  const gone = tableColumns(renderPlan("| a | b |\n|---|---|\n| 1 | 2 |\n", "").groups);
+  assert.equal(gone.size, 2);
 });

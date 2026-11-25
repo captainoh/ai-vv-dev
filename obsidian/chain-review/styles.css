@@ -306,7 +306,8 @@
 .cr-r .cr-r-p { margin: 0.4em 0; }
 .cr-r-item { margin: 0.15em 0; }
 .cr-r-mark { display: inline-block; min-width: 1.4em; color: var(--text-muted); }
-.cr-r-table { border-collapse: collapse; margin: 0.4em 0; }
+.cr-r-table { border-collapse: collapse; margin: 0; width: 100%; table-layout: fixed; } /* every piece of one table gets the same columns (layout.ts tableColumns) */
+.cr-r-table td, .cr-r-table th { overflow-wrap: anywhere; }
 .cr-r-table th, .cr-r-table td { border: 1px solid var(--background-modifier-border); padding: 2px 6px; vertical-align: top; }
 .cr-r-table th { background: var(--background-secondary); }
 .cr-r-quote { border-left: 3px solid var(--background-modifier-border); padding: 2px 8px; margin: 0.2em 0; color: var(--text-muted); }
@@ -317,7 +318,9 @@
 .cr-r-link { color: var(--text-accent); text-decoration: underline dotted; cursor: help; }
 .cr-r-hit { background-color: rgba(var(--color-blue-rgb), 0.22); }
 .cr-r-markup { margin-left: 0.6em; font-size: var(--font-ui-smaller); color: var(--color-blue); border: 1px solid var(--color-blue); border-radius: 3px; padding: 0 4px; }
-.cr-r-changed { margin: 0.4em 0; }
+.cr-r-changed { margin: 0; } /* no gap — a changed table row sits between its neighbours */
+/* Unchanged blocks keep the same left inset as the old · new boxes (their 3 px mark + 8 px) — table columns line up. */
+.cr-r-same:not(.cr-r-split), .cr-r-same > .cr-r-col { border-left: 3px solid transparent; padding-left: 8px; }
 .cr-r-old { background-color: rgba(var(--color-red-rgb), 0.06); border-left: 3px solid var(--color-red); padding-left: 8px; }
 .cr-r-new { background-color: rgba(var(--color-green-rgb), 0.06); border-left: 3px solid var(--color-green); padding-left: 8px; }
 .cr-r-old:empty, .cr-r-new:empty { display: none; }

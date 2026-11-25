@@ -20,6 +20,7 @@ tag: t515171758089
 | **변경 대상** | `documents/Guide/install.md`([install §5]<!--r397175342639--> — 사전 파일을 함께 놓는다면) · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task/`(새 Phase 넷 — `phase_279` ~ `phase_282` · 7 절) |
 | **변경 대상** | `documents/Works/chain_review_layout_i18n/work_plan.md` · `documents/Works/chain_review_layout_i18n/work_task.md` · `documents/Works/chain_review_layout_i18n/walkthrough.md` |
 | **변경 대상** | 보완(2026-11-25 · 14 절 — 보기 옵션 · 자동 갱신): `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/engine/watch.ts`(새 — 지켜보기 · 몰아 읽기 · 이름은 작업 단계) · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 사슬: `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`(새 요구 하나) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> 고침 · [DD-SK-16]<!--r346509778346--> 읽는 때 한 줄 · 새 설계 항목 하나) · `documents/SDD/030_SDD_skills.md`(`implements`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Traceability.md` · `documents/Project_Task.md`(`Q-527` 칸 — 이번 보완에서 등록) · `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json`(구조 낱말 `section.stages` 하나 — 사람 «구조 낱말 더함» 으로 받음) |
+| **변경 대상** | 보완 2(2026-11-25 · 15 절 — 접기 · 변경 위치 색 표시): `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 사슬: `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> · [DD-SK-16]<!--r346509778346--> 한 문장씩) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_285.md`(새) |
 | **고칠 안만** | 물음 2 나) 면 `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`([OC-0041]<!--r300445387112--> 흐름 7 의 구절 하나) · `documents/OCD/CHANGELOG.md` · 물음 3 나) 면 요구 하나 더(바뀌지 않은 파일도 본다) · 물음 4 나) 면 `scripts/messages/` 대신 `obsidian/chain-review/messages/`(새 폴더) |
 | **고치지 않는 것** | [SR-217]<!--r437315466820--> 문장(넓히지 않는다 — 그 자리는 `Q-524` 가 고친다) · [SR-222]<!--r381887520336--> · [SR-225]<!--r303428930019--> 문장 · `scripts/display_language.py`(Python 쪽 고르는 함수) · `obsidian/tag-peek/` · `install/sync_all.ps1` · 규격 문서(`documents/documentation_system/`) · 검사기 · `Integration_Test.md`(물음 5) · 다른 저장소 |
 | **들이기 단계에서 생성기가 맞출 파일** | `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(Phase 색인) · `documents/Traceability.md` 의 생성 부분 · `documents/metrics.md` |
@@ -493,6 +494,78 @@ Phase 를 열 때 그 Phase 가 이 계획서를 가리키고, 이 표의 Phase 
 **받은 번호**(장부 · 조정자): 요구 `SR-239`(자동 갱신) · 설계 `DD-SK-17`(지켜보기 안전 규범) · Phase 283(보기 옵션) · Phase 284(자동 갱신).
 **차례**: 281 → 283 → 284 → 282(14.5 의 권고대로).
 
+## 15. 보완 2(2026-11-25) — 진행 상태 접기 · 변경 위치 색 표시
+
+**경위**: 손 확인 끝과 함께 사람이 요청 둘을 냈고, «Q-512 에 더함» 으로 이 계획에 넣었다(«위임 없음»).
+조정 쪽 선택지 설명 «새 요구 없이 계획 · 설계 보완과 새 Phase 하나로» 의 «새 요구 없이» 는 조정 쪽 짐작이라 15.3 에서 직접 판정했다.
+
+**사람의 원문**(2026-11-25 · 조정자 전달):
+«(2) 진행상태 tap 에서 Phase 또는 work 별로 줄 folding 기능이 추가 되었으면 함.
+(3) 변경 tap 화면에서 오른쪽 scroll 라인 옆에 변경된 영역 및 삭제된 영역이 색깔로 표시되어 해당 영역으로 빠르게 scroll 할 수 있게 했으면 함.»
+
+### 15.1 (2) 진행 상태 접기
+
+- **무엇**: «진행 상태» 탭에서 일 폴더(work) 하나 · 진행 문서(Phase · 진척) 하나 단위로 접고 편다 — 접으면 제목 줄만 남는다.
+- **지금**: 진행 상태 칸은 모두 펼친 채 그린다 — 일 폴더 · 문서가 많으면 길어진다(Phase 281 · 설계 [DD-SK-16]<!--r346509778346-->).
+- **사람이 말하지 않은 것** — 물음 15 ~ 17.
+
+### 15.2 (3) 변경 위치 색 표시
+
+- **무엇**: «변경» 탭의 diff 칸 오른쪽 스크롤 막대 곁에 더한 자리 · 지운 자리를 색 표시로 두고, 표시를 누르면 그 자리로 스크롤한다.
+- **지금**: 변경 위치는 덩어리 머리(줄 범위 · 가까운 제목)로만 찾는다 — «파일 전체» 를 켜면 긴 문서에서 바뀐 곳을 스크롤로 찾아야 한다.
+- **사람이 말하지 않은 것** — 물음 18 ~ 20.
+
+### 15.3 층마다 — 운용 · 요구 · 설계 · 시험 계획
+
+| 층 | (2) 접기 | (3) 변경 위치 색 표시 |
+|---|---|---|
+| 운용 | 안 바뀜 — 흐름 7 은 «본다» 만 말한다 | 안 바뀜 |
+| 요구 | **안 바뀜**(권고) | **안 바뀜**(권고) |
+| 설계 | [DD-SK-16]<!--r346509778346--> 에 규범 한 문장(접는 단위 · 처음 상태 · 기억) | [DD-SK-13]<!--r437301324414--> 화면 문장에 한 문장(스크롤 막대 곁 표시 · 누르면 그 자리) |
+| 시험 계획 | 안 엶 | 안 엶 — 표시 자리 계산은 엔진 시험 · 화면은 손 확인 |
+
+**요구 판정 — 신설하지 않는다**(`doc-syrs` «약속인가 수단인가»):
+- (2) 은 요구 [SR-237]<!--r699826138028--> 가 약속한 «작업 폴더마다 진행 상태를 본다» 를 어떻게 보이나의 수단이다 — 사람이 새로 얻는 것(볼 수 있는 것)은 같다.
+- (3) 은 요구 [SR-217]<!--r437315466820--> «고른 문서의 지운 글과 더한 글을 낱말 단위로 본다» 를 긴 문서에서 어떻게 찾아가나의 수단이다 — 보이는 것은 같고 찾아가는 길이 짧아진다.
+- 둘 다 [SR-235]<!--r979282020761--> · [SR-236]<!--r256496416803--> · [SR-238]<!--r448547996114--> · [SR-239]<!--r582995374634--> 와 겹치지 않는다(이력 · 언어 · 갱신의 약속).
+- 확신도: «수단» 판정은 이 세션의 읽기다 — (3) 을 «긴 문서에서 바뀐 자리로 곧장 간다» 는 약속으로 세우자는 판단도 설 수 있다(물음 21).
+
+### 15.4 출처 — 새 약속마다
+
+| 새 약속 | 출처 |
+|---|---|
+| 일 폴더 · Phase 단위로 접고 편다 | 사람 (2) |
+| 처음 상태 · 접힘 기억 · 저장소 단위 접기 | **사람이 말하지 않음**(물음 15 ~ 17) |
+| 스크롤 막대 곁에 더한 · 지운 자리를 색으로 · 누르면 그 자리로 | 사람 (3) |
+| 바뀐 줄의 색 · 좌우 보기 기준 · 덩어리만 볼 때도 | **사람이 말하지 않음**(물음 18 ~ 20) |
+
+### 15.5 Phase · 번호
+
+- **Phase 285 하나**(장부 발급 · `skills/doc_procedure`) — 접기와 색 표시를 함께 · 같은 화면 파일(`view.ts` · `styles.css`)을 고친다.
+  - 색 표시의 자리 계산(그려진 행 → 막대의 높이 비율)은 엔진 `layout.ts` 에 두어 `node --test` 로 잰다.
+- 다른 번호는 필요 없다 — 요구를 신설하지 않으면(물음 21 가)) 요구 · 설계 항목 번호가 들지 않는다. 물음 21 나) 면 요구 `SR` 하나가 든다.
+- 손 확인은 285 끝에 한 번.
+- 차례: 285 → 들이기.
+
+### 15.6 물음 — 사람이 정한다(권고 먼저)
+
+| # | 물음 | 가) 권고 | 나) |
+|:-:|---|---|---|
+| 15 | 처음에 접혀 있나 | 펼친 채(지금 모습 그대로) | 접힌 채(제목 줄만) |
+| 16 | 접힌 상태를 기억하나 | 그 창이 열려 있는 동안 기억 — 자동 갱신 · 새로고침 때 풀리지 않음 · 다시 열면 펼침 | 설정에 저장해 다시 열어도 유지 |
+| 17 | 저장소 · 작업 폴더 단위로도 접나 | 예 — 저장소 · 작업 폴더 · 일 폴더 · 문서 네 단 | 아니오 — 일 폴더 · 문서 둘만(요청 그대로) |
+| 18 | 바뀐 줄(옛 · 새 모두 있는 줄)의 색 | 세 색 — 더함 초록 · 지움 빨강 · 바뀜 파랑(테마 변수) | 두 색 — 바뀐 줄은 더함 색 |
+| 19 | 좌우 보기에서 표시 기준 | 막대 하나 — 화면에 그려진 행 차례 기준(diff 칸이 하나로 스크롤된다) | 왼쪽 · 오른쪽 칸마다 따로 |
+| 20 | «파일 전체» 를 끈 덩어리 보기에서도 | 예 — 그려진 행 기준으로 덩어리마다 | «파일 전체» 켬일 때만 |
+| 21 | 요구를 신설하나 | 아니오 — 둘 다 [SR-217]<!--r437315466820--> · [SR-237]<!--r699826138028--> 의 수단(설계 보완만) | (3) 만 요구 하나로 신설 |
+
+**답 예시**: «Q-512 계획 보완 멈춤 — 물음 15 ~ 21 권고대로» · «Q-512 계획 보완 멈춤 — 17 나) · 나머지 권고대로».
+
+### 15.7 정한 것(2026-11-25)
+
+**사람의 원문**(조정자 전달): «모두 권고대로» — 조정 쪽 읽기: 열린 멈춤이 «Q-512 계획 보완 멈춤» 하나뿐이라 그 승인이고 물음 15 ~ 21 모두 가).
+15 펼친 채 · 16 창이 열린 동안만 기억 · 17 네 단 · 18 세 색 · 19 막대 하나 · 그려진 줄 차례 · 20 덩어리 보기에서도 · 21 요구 신설 없음.
+
 ## 결정
 
 | 무엇 | 사람의 원문 | 이 계획에서 |
@@ -512,6 +585,10 @@ Phase 를 열 때 그 Phase 가 이 계획서를 가리키고, 이 표의 Phase 
 (마감 때 채운다.)
 
 ## 변경이력
+
+- **2026-11-25 (9차)** — 15.7 절: «Q-512 계획 보완 멈춤» 승인(사람 «모두 권고대로» — 물음 15 ~ 21 가)).
+
+- **2026-11-25 (8차)** — 15 절 보완 2: 진행 상태 접기 · 변경 위치 색 표시 — 층마다(요구 신설하지 않음 권고) · 출처 · Phase 285 · 물음 15 ~ 21 · 머리 «변경 대상» 한 행 — 사람 «Q-512 에 더함»(조정자 전달).
 
 - **2026-11-25 (7차)** — 변경 대상에 구조 낱말표 둘을 더했다(단계 표 찾는 법 — 사람 «구조 낱말 더함»).
 

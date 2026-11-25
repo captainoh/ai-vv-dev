@@ -22,7 +22,7 @@ tag: t137208864380
 | **고칠 안만** | 물음 3 나) 면 `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`([OC-0041]<!--r300445387112--> 흐름 7 의 구절 하나) · `documents/OCD/CHANGELOG.md` · 물음 2 나) 면 위 «변경 대상» 의 엔진 새 파일 둘 대신 `obsidian/chain-review/package.json` · `obsidian/chain-review/package-lock.json`(꾸러미 하나 더) |
 | **고치지 않는 것** | [SR-217]<!--r437315466820--> · [SR-235]<!--r979282020761--> ~ [SR-239]<!--r582995374634--> 문장(넓히지 않는다) · [DD-SK-14]<!--r884316655371--> ~ [DD-SK-17]<!--r453156745323--> · `obsidian/chain-review/src/engine/git.ts`(허용 목록 그대로 — 새 git 하위 명령 없음) · `install/deploy_obsidian_plugin.ps1` · `obsidian/tag-peek/` · 규격 문서(`documents/documentation_system/`) · 검사기 · `Integration_Test.md`(물음 10) · 다른 저장소 · 보관함(`docs_vault`) |
 | **들이기 단계에서 생성기가 맞출 파일** | `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(Phase 색인) · `documents/Traceability.md` 의 생성 부분 · `documents/metrics.md` |
-| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-527` 칸 닫기 · 완료 한 줄) · `documents/Project_Task/` 완료 기록 · `documents/.doc_provenance.json` · `.ledger/root/` |
+| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(`Q-527` 칸 닫기 · 완료 한 줄) · `documents/Project_Task/` 완료 기록 · `documents/.doc_provenance.json` · `.ledger/root/` · `documents/Traceability.md` · `documents/SyRS/CHANGELOG.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` 의 변경이력 차수와 추적 표 행 — 요구 · 설계 층에서 이 가지에 먼저 썼고, `Q-528` 이 들어간 뒤 기준 가지를 합치며 들이기 때 다시 맞춘다(2026-11-25 조정자 지시) |
 | **제공 · 필요** | 제공 — 검토 화면 변경 보기의 «꾸민 꼴» 고르기 · 꾸민 꼴 오른쪽 목차 · 오른쪽 셋째 탭 «Project_Task»(이름은 가안) · 엔진 함수 «마크다운 → 정해진 꼴의 나무»(이름은 작업 단계) · 필요 — 엔진의 낱말 단위 diff(`worddiff.ts` 의 줄 · 조각) · 경로 묶기 `safeRelPath` · 숨은번호 가르기 `splitAnchors` · 사전 `scripts/messages/<언어>.json` · `node` 22 이상(엔진 시험 · 빌드) |
 | **사슬 항목** | 새 요구 셋(`SR` — [SR-217]<!--r437315466820--> · [SR-237]<!--r699826138028--> 를 넓히지 않는다 · 물음 4 나) 면 둘) · 새 설계 항목 둘(`DD-SK`) · 고침 [DD-SK-13]<!--r437301324414-->(꾸민 꼴 금지 규범 · 읽는 파일 목록 · 화면 배치) · 운용 [OC-0041]<!--r300445387112--> 는 물음 3(권고는 고치지 않음) · 시험 항목 없음(물음 10) |
 | **판 올림 예측** | 안 올림(추정) — 규격과 검사기를 고치지 않는다 · plugin · 사전의 새 이름은 따르는 저장소의 검사 결과를 바꾸지 않는다(10 절) |
@@ -423,9 +423,15 @@ K3 · K4 는 렌더 규범의 문장에는 없다 — 그러나 렌더가 그 �
 요구 층부터는 사람의 다음 말과 장부 발급 뒤에 연다 — 사람이 범위를 «계획 단계까지» 로 정했다.
 장부는 두 계획을 맞대 `Q-528` 과 겹침을 쟀다 — 물결 2 · 들이기 순서 `Q-528` → `Q-527` · 겹침을 넘겨 함께 열지는 조정자 AI 세션이 사람에게 묻는 중이다(2026-11-25).
 
+**함께 열기(2026-11-25 · 조정자 AI 세션이 전함)** — 물음 «Q-528 · Q-527 요구 층을 함께 열까요, Q-528 을 들인 뒤 Q-527 을 열까요?» 에 사람 «겹침 넘기고 함께».
+조정 쪽 풀이: 두 일의 요구 층을 지금 함께 연다 · 들이기 순서는 `Q-528` → `Q-527` 이고 `Q-527` 은 `Q-528` 이 들어간 뒤 기준 가지를 합쳐 들인다 · 위임은 그대로 없다.
+장부가 이 가지에 준 번호 — 요구 [SR-241]<!--r484713883674--> · [SR-242]<!--r358890356887--> · [SR-243]<!--r780385520385-->(새 요구 A · B · C) · 설계 항목 `DD-SK-18` · `DD-SK-19`(새 설계 항목 가 · 나) · Phase `skills/doc_procedure` 289 · 290 · 291(7 절 ㄱ · ㄴ · ㄷ).
+
 ---
 
 ## 변경이력
+
+- **2026-11-25 (3차)** — 13 절에 사람 «겹침 넘기고 함께» 와 장부가 준 번호(요구 셋 · 설계 항목 둘 · Phase 셋)를 적었다(Claude Opus 5.5 · `aas_worker_20261125_4`).
 
 - **2026-11-25 (2차)** — 13 절에 사람의 답 «모두 권고대로» 와 물음별 결과 · 장부의 겹침(물결 2 · 들이기 순서 `Q-528` → `Q-527`)을 적었다(Claude Opus 5.5 · `aas_worker_20261125_4`).
 

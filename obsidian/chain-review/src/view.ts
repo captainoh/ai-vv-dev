@@ -6,7 +6,7 @@ import * as path from "node:path";
 import { Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampTreeWidth, rowKind, rulerMarks } from "./engine/layout.ts";
+import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, rowKind, rulerMarks, SPLIT_RATIO_STEP } from "./engine/layout.ts";
 import type { RowKind } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
@@ -197,7 +197,8 @@ export class ChainReviewView extends ItemView {
     this.resizeObs = new this.win.ResizeObserver(() => {
       this.applyTreeWidth(this.plugin.settings.treeWidth);
       this.applyHistoryHeight(this.plugin.settings.historyHeight);
-      this.placeMarks(); // row heights change with the width (wrapped lines)
+      if (this.splitBorderEl) this.applySplitRatio(this.plugin.settings.splitRatio); // re-holds the minimums, re-places marks
+      else this.placeMarks(); // row heights change with the width (wrapped lines)
     });
     this.resizeObs.observe(body);
   }
@@ -807,6 +808,7 @@ export class ChainReviewView extends ItemView {
     el.empty();
     this.drawnRows = [];
     this.rulerEl.empty();
+    this.splitBorderEl = null;
     const head = el.createDiv({ cls: "cr-diff-head" });
     head.createSpan({ cls: "cr-diff-title", text: s.file.path });
     const where = s.commit
@@ -907,7 +909,90 @@ export class ChainReviewView extends ItemView {
         }
       }
     }
-    this.placeMarks();
+    if (split) {
+      this.buildSplitBorder(el.createDiv({ cls: "cr-split-border" }));
+      this.applySplitRatio(this.plugin.settings.splitRatio); // also places the marks
+    } else this.placeMarks();
+  }
+
+  // ---------- the border between the side-by-side columns (design DD-SK-13 border norm) ----------
+
+  private splitBorderEl: HTMLElement | null = null;
+
+  /** The first side-by-side grid — its width is what the ratio divides. */
+  private firstSplit(): HTMLElement | null {
+    return this.diffEl.querySelector<HTMLElement>(".cr-split");
+  }
+
+  /**
+   * Set the old column's share (null → half and half), held so both columns keep their minimum, for every grid
+   * in the diff; then put the full-height border between the columns and re-place the change marks.
+   */
+  private applySplitRatio(want: number | null): number | null {
+    const grid = this.firstSplit();
+    const r = clampSplitRatio(want, grid?.clientWidth ?? 0);
+    this.diffEl.style.setProperty("--cr-split-cols", r === null ? "1fr 1fr" : `${r}fr ${1 - r}fr`);
+    const border = this.splitBorderEl;
+    const cell = grid?.firstElementChild as HTMLElement | null;
+    if (border && grid && cell) {
+      const gap = parseFloat((grid.ownerDocument.defaultView ?? window).getComputedStyle(grid).columnGap) || 0; // the leaf's own window
+      border.style.left = `${cell.offsetLeft + cell.offsetWidth + gap / 2 - 3}px`;
+      border.style.height = `${this.diffEl.scrollHeight}px`;
+    }
+    this.placeMarks(); // lines re-wrap when the columns change
+    return r;
+  }
+
+  private async keepSplitRatio(r: number | null): Promise<void> {
+    if (this.plugin.settings.splitRatio === r) return;
+    this.plugin.settings.splitRatio = r;
+    await this.plugin.saveSettings();
+  }
+
+  /** The column border: drag it, or focus it and use the arrow keys (Home → half and half) — like the other borders. */
+  private buildSplitBorder(handle: HTMLElement): void {
+    this.splitBorderEl = handle;
+    handle.setAttr("role", "separator");
+    handle.setAttr("aria-orientation", "vertical");
+    handle.setAttr("aria-label", this.plugin.t("chain_review.split_border_label"));
+    handle.tabIndex = 0;
+    handle.title = this.plugin.t("chain_review.split_border_title");
+    let dragging = false;
+    const ratioAt = (x: number): number | null => {
+      const grid = this.firstSplit();
+      if (!grid) return null;
+      const rect = grid.getBoundingClientRect();
+      return rect.width > 0 ? (x - rect.left) / rect.width : null;
+    };
+    handle.addEventListener("pointerdown", (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      handle.setPointerCapture(e.pointerId);
+      handle.addClass("is-dragging");
+      e.preventDefault();
+    });
+    handle.addEventListener("pointermove", (e: PointerEvent) => {
+      if (dragging) this.applySplitRatio(ratioAt(e.clientX));
+    });
+    const end = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId);
+      handle.removeClass("is-dragging");
+      void this.keepSplitRatio(this.applySplitRatio(ratioAt(e.clientX)));
+    };
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+    handle.addEventListener("keydown", (e: KeyboardEvent) => {
+      const now = this.plugin.settings.splitRatio ?? 0.5;
+      let next: number | null;
+      if (e.key === "ArrowLeft") next = now - SPLIT_RATIO_STEP;
+      else if (e.key === "ArrowRight") next = now + SPLIT_RATIO_STEP;
+      else if (e.key === "Home") next = null;
+      else return;
+      e.preventDefault();
+      void this.keepSplitRatio(this.applySplitRatio(next));
+    });
   }
 
   /**

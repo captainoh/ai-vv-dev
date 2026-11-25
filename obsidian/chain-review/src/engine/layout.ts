@@ -111,3 +111,22 @@ export function rulerMarks(rows: readonly DrawnRow[], total: number): Mark[] {
   flush();
   return marks;
 }
+
+// ---------- the border between the side-by-side columns (design DD-SK-13 border norm) ----------
+
+/** Narrowest either side-by-side column may get — the same as the tree's minimum. */
+export const MIN_SPLIT_COLUMN = MIN_TREE_WIDTH;
+
+/** One keyboard step on the column border, as a share of the width. */
+export const SPLIT_RATIO_STEP = 0.05;
+
+/**
+ * The old column's share of the side-by-side width: `want` held so both columns keep MIN_SPLIT_COLUMN.
+ * Null (never moved, or Home) stays null — half and half. Too narrow for both minimums → half and half.
+ */
+export function clampSplitRatio(want: number | null, width: number): number | null {
+  if (want === null || !Number.isFinite(want)) return null;
+  if (width < 2 * MIN_SPLIT_COLUMN) return null;
+  const lo = MIN_SPLIT_COLUMN / width;
+  return Math.min(Math.max(want, lo), 1 - lo);
+}

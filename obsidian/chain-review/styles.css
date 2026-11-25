@@ -203,7 +203,7 @@
 
 .cr-split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: var(--cr-split-cols, 1fr 1fr); /* the old column's share — set by the column border */
   column-gap: 8px;
 }
 .cr-none { background: var(--background-secondary-alt); }
@@ -279,3 +279,21 @@
 .cr-mark-del { background: var(--color-red); }
 .cr-mark-chg { background: var(--color-blue); }
 .cr-fold > summary { cursor: pointer; }
+
+/* The border between the side-by-side columns — full height of the diff (design DD-SK-13 border norm). */
+.cr-split-border {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 1;
+}
+.cr-split-border:hover,
+.cr-split-border.is-dragging,
+.cr-split-border:focus-visible {
+  background: var(--interactive-accent);
+  opacity: 0.6;
+  outline: none;
+}
+.cr-split > .cr-cell { min-width: 0; } /* a long line must not hold a column wider than its share */

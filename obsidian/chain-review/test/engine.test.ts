@@ -23,7 +23,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampTreeWidth, rowKind, rulerMarks, viewChoices } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, rowKind, rulerMarks, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
@@ -1102,4 +1102,13 @@ test("marks: placed by drawn-row order, touching rows of a kind joined, unchange
   assert.deepEqual(m.map((x) => [x.top, x.height, x.target]), [[0.1, 0.3, 20], [0.4, 0.1, 80], [0.6, 0.1, 120]]);
   assert.deepEqual(rulerMarks([], 200), []);
   assert.deepEqual(rulerMarks(rows, 0), [], "nothing drawn — no marks");
+});
+
+test("split border: the old column's share keeps both columns at their minimum; none or too narrow means half and half", () => {
+  assert.equal(clampSplitRatio(null, 1000), null);
+  assert.equal(clampSplitRatio(0.7, 1000), 0.7);
+  assert.equal(clampSplitRatio(0.01, 1000), MIN_SPLIT_COLUMN / 1000);
+  assert.equal(clampSplitRatio(0.99, 1000), 1 - MIN_SPLIT_COLUMN / 1000);
+  assert.equal(clampSplitRatio(0.7, 2 * MIN_SPLIT_COLUMN - 1), null, "too narrow for both — half and half");
+  assert.equal(clampSplitRatio(Number.NaN, 1000), null);
 });

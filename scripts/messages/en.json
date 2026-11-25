@@ -739,6 +739,8 @@
   "chain_review.mark_add": "Added lines — click to go there",
   "chain_review.mark_del": "Removed lines — click to go there",
   "chain_review.mark_chg": "Changed lines — click to go there",
+  "chain_review.split_border_label": "Old / new column width — drag or arrow keys",
+  "chain_review.split_border_title": "Drag to change the old / new column widths · arrow keys · Home for half and half",
   "check_all.baseline_note": "  🔴 Update baselines separately, «only after actually fixing the documents» — the same reason for both.",
   "check_all.baseline_staleness": "     Staleness  check_doc_staleness.py --file <doc> --source <source> --update   (only pairs you read · ◆ marks «yours»)",
   "check_all.baseline_unread": "     Updating without reading makes it «falsely fresh» — that is a bypass, not a check.",

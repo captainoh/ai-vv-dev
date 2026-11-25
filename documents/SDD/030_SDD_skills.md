@@ -6,7 +6,7 @@ tag: t455557823047
 implements: [SR-01, SR-02, SR-32, SR-36, SR-44, SR-161, SR-162, SR-163,
              SR-170, SR-171, SR-172, SR-173, SR-174, SR-175, SR-178, SR-179,
              SR-181, SR-182, SR-183, SR-197, SR-212, SR-214, SR-215, SR-217,
-             SR-235, SR-236, SR-237, SR-238]
+             SR-235, SR-236, SR-237, SR-238, SR-239]
 source:
   - skills/
   - manifest.yaml

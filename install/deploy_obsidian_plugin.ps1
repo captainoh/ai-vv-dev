@@ -25,19 +25,29 @@
 .PARAMETER SkipBuild
   Place the existing Chain Review main.js without building.
   Chain Review 를 짓지 않고 이미 있는 main.js 를 놓는다.
+.PARAMETER Language
+  Language code of the on-screen guidance (e.g. en, ko) — only languages with a catalog in scripts/messages/. English if not given.
+  안내 문장의 언어 코드(예: en · ko) — scripts/messages/ 에 사전이 있는 언어만. 주지 않으면 영어([DD-TM-14]<!--r171647537070--> — 설치 안내와 같은 길).
 .EXAMPLE
   pwsh install/deploy_obsidian_plugin.ps1 -WhatIf     # 어디에 무엇을 놓을지 먼저 본다
   pwsh install/deploy_obsidian_plugin.ps1
   pwsh install/deploy_obsidian_plugin.ps1 -Vault D:\test_vault
+  pwsh install/deploy_obsidian_plugin.ps1 -Vault D:\test_vault -Language ko
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
   [string[]]$Vault,
-  [switch]$SkipBuild
+  [switch]$SkipBuild,
+  [string]$Language
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+# Notices come from the catalog by name, in the install family's language (design DD-SK-13 · DD-TM-14).
+. (Join-Path $PSScriptRoot 'lib/messages.ps1')
+# -WhatIf must not reach the helper: it would treat reading the catalog folder as a «what if» step and find no language.
+$null = & { $WhatIfPreference = $false; Initialize-MessageLanguage $Language }
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $Payload  = @('main.js', 'manifest.json', 'styles.css')
@@ -56,10 +66,10 @@ function Write-Skip($m) { Write-Host "[obsidian] $m" -ForegroundColor Yellow }
 if (-not $Vault -or $Vault.Count -eq 0) {
   $cfgPath = Join-Path $RepoRoot 'local.config.yaml'
   if (-not (Test-Path $cfgPath)) {
-    throw "local.config.yaml 이 없다 — local.config.example.yaml 을 복사해 obsidian.vaults 에 보관함 폴더를 적거나 -Vault 를 준다."
+    throw (Get-Message 'deploy_obsidian.no_local_config')
   }
   if (-not (Get-Module -ListAvailable -Name 'powershell-yaml')) {
-    throw "powershell-yaml 모듈 필요. 설치: Install-Module powershell-yaml -Scope CurrentUser"
+    throw (Get-Message 'deploy_obsidian.need_yaml_module')
   }
   Import-Module powershell-yaml -ErrorAction Stop
   $cfg = ConvertFrom-Yaml (Get-Content -Raw -Path $cfgPath)
@@ -68,7 +78,7 @@ if (-not $Vault -or $Vault.Count -eq 0) {
     $Vault = @($cfg['obsidian']['vaults'] | Where-Object { $_ })
   }
   if ($Vault.Count -eq 0) {
-    throw "local.config.yaml 에 obsidian.vaults 가 없다 — 보관함 폴더를 적는다(예시는 local.config.example.yaml)."
+    throw (Get-Message 'deploy_obsidian.no_vaults')
   }
 }
 
@@ -78,15 +88,15 @@ foreach ($v in $Vault) {
   $vp = [System.IO.Path]::GetFullPath($v)
   $dotObs = Join-Path $vp '.obsidian'
   if (-not (Test-Path $dotObs -PathType Container)) {
-    throw "보관함이 아니다(.obsidian 폴더가 없다): $vp — Obsidian 으로 한 번 연 폴더만 받는다."
+    throw (Get-Message 'deploy_obsidian.not_vault' @{ path = $vp })
   }
   $dotObsList += $dotObs
 }
 
-Write-Step "놓을 자리"
+Write-Step (Get-Message 'deploy_obsidian.where')
 foreach ($p in $Plugins) {
   foreach ($d in $dotObsList) {
-    Write-Plan "$(Join-Path $d "plugins/$($p.Id)")  ← $($Payload -join ' · ')  ($($p.Name) · 그 폴더의 다른 파일은 건드리지 않는다)"
+    Write-Plan (Get-Message 'deploy_obsidian.plan_line' @{ target = (Join-Path $d "plugins/$($p.Id)"); files = ($Payload -join ' · '); name = $p.Name })
   }
 }
 
@@ -94,7 +104,7 @@ foreach ($p in $Plugins) {
 foreach ($p in $Plugins | Where-Object { $_.Build }) {
   if ($SkipBuild) { continue }
   if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
-    Write-Skip "Node 가 없다 — $($p.Name) 는 짓지 못해 건너뛴다(짓기에는 Node 22.18 이상이 든다). 짓지 않는 플러그인은 그대로 놓는다."
+    Write-Skip (Get-Message 'deploy_obsidian.no_node' @{ name = $p.Name })
     $p.Skip = $true
     continue
   }
@@ -102,13 +112,13 @@ foreach ($p in $Plugins | Where-Object { $_.Build }) {
     Push-Location $p.Src
     try {
       if (-not (Test-Path 'node_modules')) {
-        Write-Step "npm ci — 처음 한 번 꾸러미를 내려받는다($($p.Name))"
+        Write-Step (Get-Message 'deploy_obsidian.npm_ci' @{ name = $p.Name })
         & npm ci --no-audit --no-fund
-        if ($LASTEXITCODE -ne 0) { throw "npm ci 실패($LASTEXITCODE)" }
+        if ($LASTEXITCODE -ne 0) { throw (Get-Message 'deploy_obsidian.npm_ci_failed' @{ code = $LASTEXITCODE }) }
       }
-      Write-Step "npm run build($($p.Name))"
+      Write-Step (Get-Message 'deploy_obsidian.npm_build' @{ name = $p.Name })
       & npm run build
-      if ($LASTEXITCODE -ne 0) { throw "npm run build 실패($LASTEXITCODE)" }
+      if ($LASTEXITCODE -ne 0) { throw (Get-Message 'deploy_obsidian.npm_build_failed' @{ code = $LASTEXITCODE }) }
     } finally {
       Pop-Location
     }
@@ -120,16 +130,16 @@ foreach ($p in $Plugins) {
   if ($p.Skip) { continue }
   foreach ($d in $dotObsList) {
     $t = Join-Path $d "plugins/$($p.Id)"
-    if ($PSCmdlet.ShouldProcess($t, "놓기: $($Payload -join ', ')")) {
+    if ($PSCmdlet.ShouldProcess($t, (Get-Message 'deploy_obsidian.place_action' @{ files = ($Payload -join ', ') }))) {
       New-Item -ItemType Directory -Force -Path $t | Out-Null
       foreach ($f in $Payload) {
         $src = Join-Path $p.Src $f
-        if (-not (Test-Path $src)) { throw "없다: $src — 먼저 짓는다(-SkipBuild 를 빼고 다시)." }
+        if (-not (Test-Path $src)) { throw (Get-Message 'deploy_obsidian.missing_file' @{ path = $src }) }
         Copy-Item -LiteralPath $src -Destination (Join-Path $t $f) -Force
       }
-      Write-Step "놓았다: $t ($($p.Name))"
+      Write-Step (Get-Message 'deploy_obsidian.placed' @{ target = $t; name = $p.Name })
     }
   }
 }
 
-Write-Step "끝 — 켜는 것은 사람이 한다: Obsidian 설정 › 커뮤니티 플러그인 › (제한 모드 끄기) › «Chain Review» · «Tag Peek» 켜기"
+Write-Step (Get-Message 'deploy_obsidian.done')

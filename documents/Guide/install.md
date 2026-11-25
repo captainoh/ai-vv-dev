@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-24
+updated: 2026-11-25
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -319,9 +319,12 @@ obsidian:
 **(2) 먼저 보고 놓는다** — Chain Review 를 처음 지을 때 한 번 `npm ci` 가 꾸러미 둘(`esbuild` · `obsidian` 형 정의)을 내려받는다.
 
 ```powershell
-pwsh install/deploy_obsidian_plugin.ps1 -WhatIf   # 어디에 무엇을 놓을지만 본다
-pwsh install/deploy_obsidian_plugin.ps1
+pwsh install/deploy_obsidian_plugin.ps1 -WhatIf -Language ko   # 어디에 무엇을 놓을지만 본다
+pwsh install/deploy_obsidian_plugin.ps1 -Language ko
 ```
+
+안내 문장의 언어는 `-Language` 로 고른다 — 다른 설치 스크립트와 같은 길이고, 주지 않으면 영어다.
+`local.config.yaml` 이 없는 폴더(떼어 낸 작업 폴더 등)에서는 `-Vault <보관함 폴더>` 로 보관함을 준다.
 
 보관함의 `.obsidian/plugins/aas-chain-review/` 와 `.obsidian/plugins/tag-peek/` 에 각각 `main.js` · `manifest.json` · `styles.css` 를 놓는다.
 그 폴더의 다른 파일(`data.json` — 화면에서 고른 설정 · Tag Peek 의 `index-cache.json` — 색인 캐시)은 건드리지 않는다. 코드를 고친 뒤에는 같은 명령을 다시 돌린다.
@@ -333,6 +336,10 @@ pwsh install/deploy_obsidian_plugin.ps1
 
 **(4) 쓴다 — Chain Review** — 명령 팔레트의 «검토 화면 열기»(본 창 탭) · «검토 화면을 새 창으로». 플러그인 설정의 «저장소» 를 비워 두면 보관함 바로 아래의 git 저장소를 읽는다.
 떼어 낸 작업 폴더는 git 이 알려 주므로 적지 않는다.
+왼쪽 위는 작업 폴더별 변경 나무, 왼쪽 아래는 커밋 이력(가지 · 합침 그래프 — 커밋을 누르면 바뀐 파일) · 두 칸의 경계는 끌어서 바꾼다.
+오른쪽은 탭 둘 — «변경»(diff) · «진행 상태»(작업 폴더가 바꾸는 일의 진척 · 열린 Phase 머리).
+diff 는 배치(한 줄로 · 좌우 나란히)와 «파일 전체» 켬 · 끔을 따로 고른다.
+파일이나 커밋이 바뀌면 «새로고침» 없이 다시 읽는다 — 플러그인 설정 «저절로 갱신» 으로 끈다. 화면 글의 언어는 설정 «표시 언어»(비우면 Obsidian 을 따름).
 diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가장 가까운 마크다운 제목이 보인다.
 문서는 머리의 단추 둘로 연다 — «Obsidian 에서» 는 보관함이 symlink 로 그 파일에 닿을 때만 켜지고(떼어 낸 작업 폴더의 파일은 흐리다), «VSCode 에서» 는 `vscode://` 주소로 연다.
 
@@ -356,6 +363,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-11-25** — [install §5]<!--r397175342639--> 배포 명령에 `-Language` 와 `-Vault`(설정 파일 없는 폴더)를 적고, Chain Review 의 쓰임에 커밋 이력 · 오른쪽 탭 · 보기 고르기 · 저절로 갱신 · 표시 언어를 더했다(대기열 `Q-512` · `Q-526` · Phase 279 ~ 284 · Claude Opus 5.5).
 
 - **2026-11-24** — [install §5]<!--r397175342639--> 를 형제 플러그인 둘(Chain Review · Tag Peek)로 넓혔다 — 한 스크립트가 함께 놓고 Node 가 없으면 Chain Review 만 건너뛴다(설계 [DD-SK-13]<!--r437301324414--> · [DD-TT-14]<!--r678006650716--> · Claude Opus 5.5 · `Q-522`).
 

@@ -122,5 +122,45 @@ class EngineTests(unittest.TestCase):
         self.assertTrue(passed and int(passed.group(1)) > 0, tail)
 
 
+DEPLOY = REPO / "install" / "deploy_obsidian_plugin.ps1"
+PWSH = shutil.which("pwsh")
+
+
+@unittest.skipUnless(PWSH, "pwsh 가 없다 — 배포 스크립트는 PowerShell 7 로 돈다")
+class DeployNotices(unittest.TestCase):
+    """배포 안내는 사전에서 이름으로 — 언어는 설치 안내와 같은 길(-Language · 없으면 영어 · DD-SK-13 · DD-TM-14)."""
+
+    def _run(self, *extra: str) -> str:
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="cr_vault_") as tmp:
+            (Path(tmp) / ".obsidian").mkdir()
+            cmd = f"[Console]::OutputEncoding = [Text.Encoding]::UTF8; & '{DEPLOY}' -Vault '{tmp}' -SkipBuild -WhatIf {' '.join(extra)}"
+            r = subprocess.run([PWSH, "-NoProfile", "-NonInteractive", "-Command", cmd],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+            self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+            self.assertFalse(any((Path(tmp) / ".obsidian").iterdir()), "-WhatIf 는 보관함에 아무것도 놓지 않는다")
+            return r.stdout
+
+    def test_korean_and_english_come_from_the_catalog(self):
+        import display_language as DL
+        for lang in ("ko", "en"):
+            out = self._run("-Language", lang)
+            book = DL.catalog(lang)
+            for name in ("deploy_obsidian.where", "deploy_obsidian.done"):
+                self.assertIn(book[name], out, f"{lang}: {name}")
+
+    def test_no_language_means_english(self):
+        import display_language as DL
+        self.assertIn(DL.catalog("en")["deploy_obsidian.done"], self._run())
+
+    def test_no_korean_sentence_left_in_the_code(self):
+        """주석 · 도움말 밖에 한글 문장이 남지 않았다 — 안내는 사전이 갖는다."""
+        text = DEPLOY.read_text(encoding="utf-8")
+        body = re.sub(r"<#.*?#>", "", text, flags=re.S)
+        code = [l for l in body.splitlines() if not l.lstrip().startswith("#")]
+        left = [l for l in code if re.search(r"[가-힣]", l.split(" #", 1)[0])]
+        self.assertEqual(left, [], "\n".join(left))
+
+
 if __name__ == "__main__":
     unittest.main()

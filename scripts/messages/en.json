@@ -674,6 +674,8 @@
   "chain_review.pick_document": "Pick a document on the left.",
   "chain_review.tree_border_label": "List width — drag or arrow keys",
   "chain_review.tree_border_title": "Drag to change the list width · arrow keys · Home for the default width",
+  "chain_review.toc_border_label": "Contents width — drag or arrow keys",
+  "chain_review.toc_border_title": "Drag to change the contents width · arrow keys · Home for the default width",
   "chain_review.reading": "Reading…",
   "chain_review.no_repos": "No repository to read — list them in the settings.",
   "chain_review.reading_progress": "Reading {at}/{total} · {name} · {sec}s",

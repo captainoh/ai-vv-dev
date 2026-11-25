@@ -326,7 +326,7 @@
 .cr-r-split > .cr-r-old:empty, .cr-r-split > .cr-r-new:empty { display: block; background: var(--background-secondary-alt); border-left-color: transparent; }
 
 /* The heading list beside the rendered form (design DD-SK-18). */
-.cr-toc { flex: 0 0 220px; overflow: auto; border-left: 1px solid var(--background-modifier-border); padding: 4px 6px; font-size: var(--font-ui-small); }
+.cr-toc { flex: 0 0 var(--cr-toc-w, 220px); min-width: 0; overflow: auto; border-left: 1px solid var(--background-modifier-border); padding: 4px 6px; font-size: var(--font-ui-small); }
 .cr-toc.is-hidden { display: none; }
 .cr-toc-fold > summary { cursor: pointer; font-weight: var(--font-semibold); }
 .cr-toc-item { cursor: pointer; padding: 1px 0; border-left: 3px solid transparent; }
@@ -338,3 +338,14 @@
 .cr-queue-row { flex: 1; min-height: 0; display: flex; }
 .cr-right > .cr-queue-row.is-hidden { display: none; }
 .cr-queue { flex: 1; min-width: 0; overflow: auto; position: relative; }
+
+/* The heading list's border (design DD-SK-13 border norm) — like the tree border; hidden with the list. */
+.cr-toc-handle { flex: 0 0 5px; cursor: col-resize; touch-action: none; }
+.cr-toc-handle:hover,
+.cr-toc-handle.is-dragging,
+.cr-toc-handle:focus-visible { background: var(--interactive-accent); outline: none; }
+.cr-toc-handle:has(+ .cr-toc.is-hidden) { display: none; }
+
+/* Where Tag Peek put its label (design DD-SK-18): its pointer, not this view's «?» of marks and links. */
+.cr-r .tag-peek-ref { cursor: pointer; }
+.cr-r-alias { border-radius: 2px; }

@@ -73,7 +73,26 @@ class TagPeekShapeTest(unittest.TestCase):
         self.assertRegex(src, r"\n  attach\(node, ref\) \{\n    node\.classList\.add\(REF_CLASS\);\n    node\.dataset\.tagPeekNum = ref\.num;")
         view = (REPO / "obsidian" / "chain-review" / "src" / "view.ts").read_text(encoding="utf-8")
         self.assertIn('getPlugin?.("tag-peek")', view)
-        self.assertIn("peek.attach(el, { num: m[1] });", view)
+        self.assertIn("peek.attach!(el, { num });", view)
+
+    def test_review_screen_labels_where_obsidian_does(self):
+        # 설계 DD-SK-18 — 형태 3 은 링크 글자 · 형태 2 는 [별명] · 그 밖은 작은 표시 · 색인 전이면 처음 가리킬 때
+        view = (REPO / "obsidian" / "chain-review" / "src" / "view.ts").read_text(encoding="utf-8")
+        self.assertIn("this.labelForTagPeek(l, nextRef); // form 3", view)
+        self.assertIn("this.labelForTagPeek(span, nextRef);", view)
+        self.assertIn("if (labelled !== i) this.labelForTagPeek(a, refNum(x.text));", view)
+        self.assertIn("if (peek.ready === false) return false;", view)
+        self.assertIn('el.addEventListener("pointerenter", onEnter);', view)
+
+    def test_elements_from_any_window_are_recognised(self):
+        # 설계 DD-TT-14 — 새 창의 요소는 그 창의 HTMLElement 라 instanceof 로 거르면 빠진다(2026-11-26 손 확인)
+        src = MAIN_JS.read_text(encoding="utf-8")
+        self.assertNotIn("instanceof HTMLElement", src)
+        self.assertIn("function isEl(x) {", src)
+        for handler in ("onScroll(ev)", "onClick(ev)", "onHover(ev)", "onHoverOut(ev)"):
+            body = src.split("  " + handler + " {", 1)[1].split("\n  }\n", 1)[0]
+            self.assertIn("isEl(", body, handler)
+        self.assertIn("isEl(ev.relatedTarget)", src)
 
     def test_deploy_script_places_both_plugins(self):
         src = DEPLOY.read_text(encoding="utf-8")

@@ -169,3 +169,24 @@ export function findReadingRow(rows: RowPlace[], anchor: RowPlace): number {
   if (want === null) return 0;
   return nearest(rows.map((_, i) => i));
 }
+
+// ---------- the border of the heading list (design DD-SK-13 border norm · DD-SK-18) ----------
+
+/** Narrowest the heading list may get — narrower and its headings could not be read or the border grabbed. */
+export const MIN_TOC_WIDTH = 120;
+
+/** The heading list's width before anyone moved its border (Home goes back to it). */
+export const DEFAULT_TOC_WIDTH = 220;
+
+/** One keyboard step on the heading list's border. */
+export const TOC_WIDTH_STEP = 16;
+
+/**
+ * The heading list's width: `want` held between its minimum and «row width minus the body's minimum»
+ * (MIN_DIFF_WIDTH — the same minimum the diff keeps against the tree). Null (never moved, or Home) stays null.
+ */
+export function clampTocWidth(want: number | null, rowWidth: number): number | null {
+  if (want === null || !Number.isFinite(want)) return null;
+  const max = Math.max(MIN_TOC_WIDTH, rowWidth - MIN_DIFF_WIDTH);
+  return Math.min(Math.max(want, MIN_TOC_WIDTH), max);
+}

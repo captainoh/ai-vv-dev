@@ -39,6 +39,8 @@ export interface ChainReviewSettings {
   treeWidth: number | null;
   /** Height of the history pane under the tree, set by dragging the border. Null → the stylesheet's default. */
   historyHeight: number | null;
+  /** The heading list's width beside the rendered form and the queue tab, set by dragging its border — one value for both (design DD-SK-13). Null → the default. */
+  tocWidth: number | null;
   /** The old column's share in the side-by-side view, set by dragging its border — one for every document. Null → half and half. */
   splitRatio: number | null;
   /** The right pane's tab — change view or progress view (design DD-SK-13), kept across openings. */
@@ -47,7 +49,7 @@ export interface ChainReviewSettings {
   displayLanguage: string;
 }
 
-const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", wholeFile: false, rendered: false, autoRefresh: true, treeWidth: null, historyHeight: null, splitRatio: null, rightTab: "changes", displayLanguage: "" };
+const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", wholeFile: false, rendered: false, autoRefresh: true, treeWidth: null, historyHeight: null, splitRatio: null, tocWidth: null, rightTab: "changes", displayLanguage: "" };
 
 export default class ChainReviewPlugin extends Plugin {
   settings: ChainReviewSettings = { ...DEFAULTS };
@@ -73,6 +75,7 @@ export default class ChainReviewPlugin extends Plugin {
     if (typeof this.settings.treeWidth !== "number" || !Number.isFinite(this.settings.treeWidth)) this.settings.treeWidth = null;
     if (typeof this.settings.historyHeight !== "number" || !Number.isFinite(this.settings.historyHeight)) this.settings.historyHeight = null;
     if (typeof this.settings.splitRatio !== "number" || !Number.isFinite(this.settings.splitRatio)) this.settings.splitRatio = null;
+    if (typeof this.settings.tocWidth !== "number" || !Number.isFinite(this.settings.tocWidth)) this.settings.tocWidth = null;
     const view = viewChoices(this.settings.layout, this.settings.wholeFile);
     this.settings.layout = view.layout;
     this.settings.wholeFile = view.wholeFile;

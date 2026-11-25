@@ -674,6 +674,8 @@
   "chain_review.pick_document": "왼쪽에서 문서를 고르세요.",
   "chain_review.tree_border_label": "목록 폭 — 끌거나 화살표 키",
   "chain_review.tree_border_title": "끌어서 목록 폭을 바꾼다 · 화살표 키 · Home 은 처음 폭",
+  "chain_review.toc_border_label": "목차 폭 — 끌거나 화살표 키",
+  "chain_review.toc_border_title": "끌어서 목차 폭을 바꾼다 · 화살표 키 · Home 은 처음 폭",
   "chain_review.reading": "읽는 중…",
   "chain_review.no_repos": "읽을 저장소가 없습니다 — 설정에서 적으세요.",
   "chain_review.reading_progress": "읽는 중 {at}/{total} · {name} · {sec}초",

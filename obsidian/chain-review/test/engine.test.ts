@@ -24,7 +24,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, findReadingRow, rowKind, rulerMarks, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, rulerMarks, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
@@ -1345,4 +1345,12 @@ test("review: the queue document of a chosen work folder — on disk, per folder
   } finally {
     rmSync(fx.root, { recursive: true, force: true });
   }
+});
+
+test("layout: the heading list's width keeps its minimum and the body's (design DD-SK-13 border norm)", () => {
+  assert.equal(clampTocWidth(null, 1000), null); // never moved / Home → the default width
+  assert.equal(clampTocWidth(50, 1000), MIN_TOC_WIDTH);
+  assert.equal(clampTocWidth(300, 1000), 300);
+  assert.equal(clampTocWidth(900, 1000), 1000 - MIN_DIFF_WIDTH); // the body keeps its minimum
+  assert.equal(clampTocWidth(200, 300), MIN_TOC_WIDTH); // too narrow for both — the list keeps its minimum
 });

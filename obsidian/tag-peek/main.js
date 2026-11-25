@@ -26,6 +26,15 @@
 const obsidian = require("obsidian");
 const { Plugin, Notice, TFile, Component, debounce } = obsidian;
 
+/**
+ * 요소인가 — 어느 창의 요소든(설계 DD-TT-14 · 2026-11-26).
+ * `instanceof` 로 «본 창» 의 HTMLElement 와 견주면 본 창의 요소만 알아본다. 새 창(pop-out)의 요소는 그 창의
+ * HTMLElement 라 거기서 걸러져, 새 창에 리스너를 걸어도 첫 줄에서 돌아갔다.
+ */
+function isEl(x) {
+  return !!x && x.nodeType === 1 && typeof x.closest === "function";
+}
+
 /** setTooltip 은 비교적 최근 API 다 — 없으면 브라우저 기본 툴팁으로 내려앉는다. */
 const setTip =
   typeof obsidian.setTooltip === "function"
@@ -750,7 +759,7 @@ module.exports = class TagPeekPlugin extends Plugin {
   /** 팝업 «밖» 이 스크롤되면 자리가 어긋난다 — 안에서 읽는 중이면 그대로 둔다 */
   onScroll(ev) {
     if (!this.popEl) return;
-    const t = ev.target instanceof HTMLElement ? ev.target : null;
+    const t = isEl(ev.target) ? ev.target : null;
     if (t && t.closest && t.closest("." + POP_CLASS)) return;
     this.hidePopover();
   }
@@ -1082,7 +1091,7 @@ module.exports = class TagPeekPlugin extends Plugin {
 
   onClick(ev) {
     const target = ev.target;
-    if (!(target instanceof HTMLElement)) return;
+    if (!isEl(target)) return;
 
     // 팝업 안을 누르면 그 문서로 간다 — 다만 «진짜 링크» 는 제 갈 길을 가게 둔다
     if (target.closest("." + POP_CLASS)) {
@@ -1148,7 +1157,7 @@ module.exports = class TagPeekPlugin extends Plugin {
    * 파일 맨 위를 띄우는 것은 질문에 답을 안 하는 것이다(DESIGN.md §4.3).
    */
   onHover(ev) {
-    const t = ev.target instanceof HTMLElement ? ev.target : null;
+    const t = isEl(ev.target) ? ev.target : null;
     if (!t) return;
 
     // 팝업 «안» 으로 들어오면 닫기를 멈춘다 — 안에서 읽을 수 있어야 한다
@@ -1185,12 +1194,12 @@ module.exports = class TagPeekPlugin extends Plugin {
   }
 
   onHoverOut(ev) {
-    const t = ev.target instanceof HTMLElement ? ev.target : null;
+    const t = isEl(ev.target) ? ev.target : null;
     if (!t) return;
     if (!t.closest("." + REF_CLASS) && !t.closest("." + POP_CLASS)) return;
 
     // 참조 → 팝업, 팝업 → 팝업 안쪽 이동은 «나간 것» 이 아니다
-    const to = ev.relatedTarget instanceof HTMLElement ? ev.relatedTarget : null;
+    const to = isEl(ev.relatedTarget) ? ev.relatedTarget : null;
     if (to && (to.closest("." + POP_CLASS) || to.closest("." + REF_CLASS) === this.hoverNode)) return;
 
     this.scheduleClose();

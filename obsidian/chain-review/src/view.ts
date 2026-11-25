@@ -6,7 +6,7 @@ import * as path from "node:path";
 import { QUEUE_DOC, Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, findReadingRow, rowKind, rulerMarks, SPLIT_RATIO_STEP } from "./engine/layout.ts";
+import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, rulerMarks, SPLIT_RATIO_STEP } from "./engine/layout.ts";
 import type { RowKind, RowPlace } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
@@ -228,7 +228,9 @@ export class ChainReviewView extends ItemView {
     // The diff and, beside its scrollbar, the bar of change marks (design DD-SK-13).
     this.diffRowEl = right.createDiv({ cls: "cr-diff-row" });
     this.diffEl = this.diffRowEl.createDiv({ cls: "cr-diff" });
-    // The heading list of the rendered form sits between the diff and the bar of change marks (design DD-SK-18).
+    // The heading list of the rendered form sits between the diff and the bar of change marks (design DD-SK-18),
+    // with a border to its left that sets its width (design DD-SK-13 border norm).
+    this.buildTocBorder(this.diffRowEl.createDiv({ cls: "cr-toc-handle" }));
     this.tocEl = this.diffRowEl.createDiv({ cls: "cr-toc is-hidden" });
     this.rulerEl = this.diffRowEl.createDiv({ cls: "cr-ruler" });
     this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
@@ -236,10 +238,12 @@ export class ChainReviewView extends ItemView {
     // The queue tab: its document drawn the rendered way, with the same heading list (design DD-SK-19).
     this.queueEl = right.createDiv({ cls: "cr-queue-row" });
     const queueBody = this.queueEl.createDiv({ cls: "cr-queue" });
+    this.buildTocBorder(this.queueEl.createDiv({ cls: "cr-toc-handle" }));
     const queueToc = this.queueEl.createDiv({ cls: "cr-toc is-hidden" });
     this.diffTarget = renderTarget(this.diffEl, this.tocEl);
     this.queueTarget = renderTarget(queueBody, queueToc);
     this.rt = this.diffTarget;
+    this.applyTocWidth(this.plugin.settings.tocWidth);
     this.applyTab();
     this.applyTreeWidth(this.plugin.settings.treeWidth);
     // Re-hold the kept width when the window or pane changes size (design DD-SK-13 — both panes keep a minimum).
@@ -360,6 +364,74 @@ export class ChainReviewView extends ItemView {
       else return;
       e.preventDefault();
       void this.keepTreeWidth(this.applyTreeWidth(next));
+    });
+  }
+
+  // ---------- the heading list's border (design DD-SK-13 border norm · DD-SK-18) ----------
+
+  /**
+   * Set the heading list's width for both tabs (one value — a CSS variable on the view), held so the list and the body
+   * keep their minimums against the row it sits in. Null → the default width.
+   */
+  private applyTocWidth(want: number | null): number | null {
+    const row = this.plugin.settings.rightTab === "queue" ? this.queueEl : this.diffRowEl;
+    const rowWidth = row?.getBoundingClientRect().width ?? 0;
+    // A row not laid out yet (the view still opening) has no width — keep the kept value as it is.
+    const w = rowWidth > 0 ? clampTocWidth(want, rowWidth) : want;
+    this.contentEl.style.setProperty("--cr-toc-w", `${w ?? DEFAULT_TOC_WIDTH}px`);
+    if (this.plugin.settings.rightTab !== "queue") this.placeMarks(); // headings re-wrap; the marks follow
+    return w;
+  }
+
+  private async keepTocWidth(w: number | null): Promise<void> {
+    if (this.plugin.settings.tocWidth === w) return;
+    this.plugin.settings.tocWidth = w;
+    await this.plugin.saveSettings();
+  }
+
+  /** The heading list's border: drag it, or focus it and use the arrow keys (Home → the default) — like the others. */
+  private buildTocBorder(handle: HTMLElement): void {
+    handle.setAttr("role", "separator");
+    handle.setAttr("aria-orientation", "vertical");
+    handle.setAttr("aria-label", this.plugin.t("chain_review.toc_border_label"));
+    handle.tabIndex = 0;
+    handle.title = this.plugin.t("chain_review.toc_border_title");
+    const width = () => (handle.nextElementSibling as HTMLElement | null)?.getBoundingClientRect().width ?? DEFAULT_TOC_WIDTH;
+    let startX = 0;
+    let startW = 0;
+    let dragging = false;
+    handle.addEventListener("pointerdown", (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      startX = e.clientX;
+      startW = width();
+      handle.setPointerCapture(e.pointerId);
+      handle.addClass("is-dragging");
+      handle.focus();
+      e.preventDefault();
+    });
+    // The list is to the right of its border — moving the border left widens it.
+    handle.addEventListener("pointermove", (e: PointerEvent) => {
+      if (dragging) this.applyTocWidth(startW - (e.clientX - startX));
+    });
+    const end = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId);
+      handle.removeClass("is-dragging");
+      void this.keepTocWidth(this.applyTocWidth(startW - (e.clientX - startX)));
+    };
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+    handle.addEventListener("keydown", (e: KeyboardEvent) => {
+      const now = width();
+      let next: number | null;
+      if (e.key === "ArrowLeft") next = now + TOC_WIDTH_STEP;
+      else if (e.key === "ArrowRight") next = now - TOC_WIDTH_STEP;
+      else if (e.key === "Home") next = null;
+      else return;
+      e.preventDefault();
+      void this.keepTocWidth(this.applyTocWidth(next));
     });
   }
 
@@ -1281,13 +1353,28 @@ export class ChainReviewView extends ItemView {
 
   /** Inline pieces as fixed elements — text as text, coloured ranges as spans, links as text with the address beside. */
   private drawInline(parent: HTMLElement, xs: Inline[], side: RenderPlan["oldSide"], kind: "add" | "del"): void {
-    for (const x of xs) {
-      if (x.k === "text") this.drawPiece(parent, x, side, kind);
-      else if (x.k === "code") this.drawPiece(parent.createEl("code"), x, side, kind);
+    // Tag Peek labels go where Obsidian puts them (design DD-SK-18): a link right before a reference (form 3) and an
+    // «[alias]» right before one (form 2) carry the label; the reference's own mark carries it only otherwise (form 4).
+    let labelled = -1; // index of a reference whose label went on the piece before it
+    for (let i = 0; i < xs.length; i++) {
+      const x = xs[i];
+      const next = xs[i + 1];
+      const nextRef = next && next.k === "anchor" ? refNum(next.text) : null;
+      if (x.k === "text") {
+        const alias = nextRef && x.len === x.text.length ? /\[([^\[\]]+)\]$/.exec(x.text) : null;
+        if (alias) {
+          const cut = x.text.length - alias[0].length;
+          if (cut > 0) this.drawPiece(parent, { text: x.text.slice(0, cut), line: x.line, col: x.col, len: cut }, side, kind);
+          const span = parent.createSpan({ cls: "cr-r-alias" });
+          this.drawPiece(span, { text: alias[0], line: x.line, col: x.col + cut, len: alias[0].length }, side, kind);
+          this.labelForTagPeek(span, nextRef);
+          labelled = i + 1;
+        } else this.drawPiece(parent, x, side, kind);
+      } else if (x.k === "code") this.drawPiece(parent.createEl("code"), x, side, kind);
       else if (x.k === "anchor") {
         const a = parent.createSpan({ cls: marksIn(x, side.marks).length ? "cr-anchor cr-r-hit" : "cr-anchor", text: "#" });
         a.title = x.text;
-        this.labelForTagPeek(a, x.text);
+        if (labelled !== i) this.labelForTagPeek(a, refNum(x.text));
       } else if (x.k === "strong") this.drawInline(parent.createEl("strong"), x.children, side, kind);
       else if (x.k === "em") this.drawInline(parent.createEl("em"), x.children, side, kind);
       else if (x.k === "link") {
@@ -1297,9 +1384,13 @@ export class ChainReviewView extends ItemView {
         const tgt = this.rt; // the pane this link was drawn in — its document is the link's base
         l.addEventListener("click", (ev) => {
           ev.preventDefault();
-          void this.openLink(href, tgt);
+          void this.openLink(href, tgt); // a labelled link never gets here — Tag Peek takes the click to the section
         });
         this.drawInline(l, x.children, side, kind);
+        if (nextRef) {
+          this.labelForTagPeek(l, nextRef); // form 3 — the link text carries the label, as in Obsidian
+          labelled = i + 1;
+        }
       } else if (x.k === "br") parent.createEl("br");
     }
   }
@@ -1320,19 +1411,29 @@ export class ChainReviewView extends ItemView {
    * A reference number (`<!--r…-->`) gets the sibling plugin Tag Peek's label, so pointing at it shows its section and
    * a click goes there (design DD-SK-18 · DD-TT-14 — found by name, one call). No Tag Peek: the mark stays as it is.
    */
-  private labelForTagPeek(el: HTMLElement, anchor: string): void {
-    const m = /^<!--r(\d{12,})-->$/.exec(anchor);
-    if (!m) return;
+  private labelForTagPeek(el: HTMLElement, num: string | null): void {
+    if (!num) return;
     const peek = (this.app as unknown as { plugins?: { getPlugin?: (id: string) => unknown } }).plugins?.getPlugin?.("tag-peek") as
-      | { attach?: (node: HTMLElement, ref: { num: string }) => void }
+      | { attach?: (node: HTMLElement, ref: { num: string }) => void; ready?: boolean }
       | null
       | undefined;
     if (!peek || typeof peek.attach !== "function") return;
-    try {
-      peek.attach(el, { num: m[1] });
-    } catch (e) {
-      console.error("[chain-review] Tag Peek label failed", e); // the mark stays a plain mark
-    }
+    const label = (): boolean => {
+      if (peek.ready === false) return false; // the index is still being built — a label now would read «no anchor»
+      try {
+        peek.attach!(el, { num });
+      } catch (e) {
+        console.error("[chain-review] Tag Peek label failed", e); // the mark stays a plain mark
+      }
+      return true;
+    };
+    if (label()) return;
+    // Label on the first pointer entry once the index is ready (design DD-SK-18) — the pointer entry comes before
+    // Tag Peek's own mouseover, so that hover already shows the popup.
+    const onEnter = () => {
+      if (label()) el.removeEventListener("pointerenter", onEnter);
+    };
+    el.addEventListener("pointerenter", onEnter);
   }
 
   /**
@@ -1374,7 +1475,7 @@ export class ChainReviewView extends ItemView {
       new Notice(this.plugin.t("chain_review.link_heading_missing", { heading: name }));
       return;
     }
-    tgt.scrollEl.scrollTop += target.getBoundingClientRect().top - tgt.scrollEl.getBoundingClientRect().top;
+    scrollBelowHead(tgt.scrollEl, target);
   }
 
   /** The heading list: open or closed as the person left it, changed sections marked, a click scrolls there. */
@@ -1398,7 +1499,7 @@ export class ChainReviewView extends ItemView {
       item.addEventListener("click", () => {
         const target = tgt.headingEls.get(h.line);
         if (!target) return;
-        tgt.scrollEl.scrollTop += target.getBoundingClientRect().top - tgt.scrollEl.getBoundingClientRect().top;
+        scrollBelowHead(tgt.scrollEl, target);
       });
     }
   }
@@ -1589,4 +1690,20 @@ interface RenderTarget {
 
 function renderTarget(scrollEl: HTMLElement, tocEl: HTMLElement): RenderTarget {
   return { scrollEl, tocEl, headingEls: new Map(), heads: [], tocOpen: true, link: null };
+}
+
+/** The number of a reference anchor (`<!--r…-->`), or null for a section anchor or anything else. */
+function refNum(anchor: string): string | null {
+  const m = /^<!--r(\d{12,})-->$/.exec(anchor);
+  return m ? m[1] : null;
+}
+
+/**
+ * Scroll a pane so `target` sits just under the pane's sticky head row (design DD-SK-18 — a heading reached from the
+ * heading list or a `#…` link is not hidden under the document · buttons row).
+ */
+function scrollBelowHead(pane: HTMLElement, target: HTMLElement): void {
+  const head = Array.from(pane.children).find((c) => c.classList.contains("cr-diff-head")) as HTMLElement | undefined;
+  const cover = head ? head.getBoundingClientRect().height : 0;
+  pane.scrollTop += target.getBoundingClientRect().top - pane.getBoundingClientRect().top - cover - 4;
 }

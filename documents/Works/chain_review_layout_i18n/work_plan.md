@@ -16,7 +16,7 @@ tag: t515171758089
 | **변경 대상** | `obsidian/chain-review/src/engine/` 새 파일 셋(커밋 이력 읽기 · 그래프 줄 배치 · 진행 상태 읽기 — 이름은 작업 단계) · `obsidian/chain-review/src/i18n.ts`(새 — 사전에서 이름으로 꺼내기 · 이름은 작업 단계) |
 | **변경 대상** | `scripts/messages/ko.json` · `scripts/messages/en.json`(검토 화면 · 배포 스크립트 이름 더하기 — 물음 4 가)) · `install/deploy_obsidian_plugin.ps1`(안내 문장 · 사전을 놓는 줄 — 물음 4) · `tests/test_chain_review_plugin.py` |
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`(새 요구 셋 — [SR-217]<!--r437315466820--> 뒤 · 넓히지 않는다 · 6.2 절) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 행) · `documents/SyRS/CHANGELOG.md` |
-| **변경 대상** | `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> 규범 고침 · 새 설계 항목 셋 — 6.3 절) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Traceability.md`([Traceability §4.1]<!--r439845527745--> · [Traceability §4.2]<!--r770347958625--> 행) |
+| **변경 대상** | `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> 규범 고침 · 새 설계 항목 셋 — 6.3 절) · `documents/SDD/030_SDD_skills.md`(진입 파일 frontmatter `implements` · `updated` — 설계 층에서 더함 · 사람 «더하고 설계 승인») · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Traceability.md`([Traceability §4.1]<!--r439845527745--> · [Traceability §4.2]<!--r770347958625--> 행) |
 | **변경 대상** | `documents/Guide/install.md`([install §5]<!--r397175342639--> — 사전 파일을 함께 놓는다면) · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task/`(새 Phase 넷 — `phase_279` ~ `phase_282` · 7 절) |
 | **변경 대상** | `documents/Works/chain_review_layout_i18n/work_plan.md` · `documents/Works/chain_review_layout_i18n/work_task.md` · `documents/Works/chain_review_layout_i18n/walkthrough.md` |
 | **고칠 안만** | 물음 2 나) 면 `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`([OC-0041]<!--r300445387112--> 흐름 7 의 구절 하나) · `documents/OCD/CHANGELOG.md` · 물음 3 나) 면 요구 하나 더(바뀌지 않은 파일도 본다) · 물음 4 나) 면 `scripts/messages/` 대신 `obsidian/chain-review/messages/`(새 폴더) |
@@ -398,6 +398,8 @@ Phase 를 열 때 그 Phase 가 이 계획서를 가리키고, 이 표의 Phase 
 (마감 때 채운다.)
 
 ## 변경이력
+
+- **2026-11-25 (4차)** — 변경 대상에 설계 진입 파일 `documents/SDD/030_SDD_skills.md` 를 더했다 — 계획 때 빠뜨림(새 요구가 그 파일 `implements` 에 들어야 한다) · 사람 «더하고 설계 승인»(조정자 전달).
 
 - **2026-11-25 (3차)** — «Q-512 계획 멈춤» 승인(사람 «(2) Q-512 : 권고안 수용.» — 물음 1 ~ 8 가)) · 장부 번호를 차례대로 적었다 · «결정» 절.
 

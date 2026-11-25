@@ -10,6 +10,7 @@ import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
 import { ProgressBook } from "./engine/progress.ts";
+import { Gatherer, startWatching, watchPlaces } from "./engine/watch.ts";
 import type { WorkProgress } from "./engine/progress.ts";
 import type { Hunk, Segment } from "./engine/worddiff.ts";
 import type ChainReviewPlugin from "./main.ts";
@@ -194,6 +195,7 @@ export class ChainReviewView extends ItemView {
 
   async onClose(): Promise<void> {
     this.trace("onClose");
+    this.stopWatching(); // a closed view keeps no watcher (design DD-SK-17)
     this.stopTicker();
     this.resizeObs?.disconnect();
     this.resizeObs = null;
@@ -476,6 +478,66 @@ export class ChainReviewView extends ItemView {
     }
   }
 
+  // ---------- re-reading without «refresh» (design DD-SK-17) ----------
+
+  private gatherer: Gatherer | null = null;
+  private releaseWatchers: (() => void) | null = null;
+
+  /** Let go of every watcher and the pending re-read. */
+  stopWatching(): void {
+    this.releaseWatchers?.();
+    this.releaseWatchers = null;
+    this.gatherer?.stop();
+    this.gatherer = null;
+  }
+
+  /**
+   * Watch the work folders just read (and a git common folder outside them), when the setting is on.
+   * Re-armed after every read — work folders come and go. A place that cannot be watched is said once in the bar.
+   */
+  async armWatching(): Promise<void> {
+    this.stopWatching();
+    if (!this.plugin.settings.autoRefresh || !this.review) return;
+    const folders = this.review.reports.flatMap((r) => r.worktrees.map((w) => w.path));
+    if (folders.length === 0) return;
+    const places = await watchPlaces(folders);
+    const gatherer = new Gatherer(() => this.refresh());
+    const failed: string[] = [];
+    this.gatherer = gatherer;
+    this.releaseWatchers = startWatching(places, () => gatherer.poke(), (dir) => {
+      if (failed.includes(dir)) return;
+      failed.push(dir);
+      this.statusEl.setText(`${this.statusEl.getText()} · ${this.plugin.t("chain_review.watch_failed", { dir: path.basename(dir) })}`);
+    });
+  }
+
+  /**
+   * After a re-read: a picked document still listed stays picked (its diff is drawn again); one that is gone is
+   * let go. A document picked under a commit stays while that commit is still in the history.
+   */
+  private async keepSelection(): Promise<void> {
+    const s = this.selected;
+    if (!s || !this.review) return;
+    let keep = false;
+    try {
+      if (s.commit) {
+        const list = await this.book!.commitFiles(s.repo, s.commit.sha);
+        keep = Array.isArray(list) && list.some((f) => f.path === s.file.path);
+      } else {
+        this.review.lookup(s.repo, s.worktree, s.lane, s.file.path);
+        keep = true;
+      }
+    } catch {
+      keep = false;
+    }
+    if (keep) return;
+    this.selected = null;
+    this.diffEl.empty();
+    this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
+    this.renderTree();
+    this.renderHistory();
+  }
+
   // ---------- right tabs and progress view (design DD-SK-13 · DD-SK-16) ----------
 
   /** Show the kept tab's pane and mark its button. */
@@ -607,9 +669,8 @@ export class ChainReviewView extends ItemView {
       this.stopTicker();
       // History: read at the same times as the change lists — open and «refresh» (design DD-SK-13).
       this.book = new HistoryBook(this.review);
-      this.expanded.clear();
-      if (this.selected?.commit) this.selected = null;
       await this.loadHistory();
+      await this.keepSelection(); // keep what is still there, let go of what is gone (design DD-SK-17)
       this.statusEl.setText(
         this.plugin.t("chain_review.read_done", {
           count: repos.length,
@@ -619,6 +680,7 @@ export class ChainReviewView extends ItemView {
       );
       if (this.selected) await this.renderDiff();
       if (this.plugin.settings.rightTab === "progress") await this.renderProgress();
+      await this.armWatching();
     } catch (e) {
       this.stopTicker();
       this.statusEl.setText(this.plugin.t("chain_review.read_failed", { error: String((e as Error).message ?? e) }));

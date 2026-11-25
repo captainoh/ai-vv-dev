@@ -31,6 +31,8 @@ export interface ChainReviewSettings {
   layout: Layout;
   /** «Whole file» on or off — kept apart from the layout (design DD-SK-13). */
   wholeFile: boolean;
+  /** Re-read without «refresh» when watched places change (design DD-SK-17) — on at first. */
+  autoRefresh: boolean;
   /** Tree width in pixels, set by dragging the border. Null → the stylesheet's default. */
   treeWidth: number | null;
   /** Height of the history pane under the tree, set by dragging the border. Null → the stylesheet's default. */
@@ -41,7 +43,7 @@ export interface ChainReviewSettings {
   displayLanguage: string;
 }
 
-const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", wholeFile: false, treeWidth: null, historyHeight: null, rightTab: "changes", displayLanguage: "" };
+const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", wholeFile: false, autoRefresh: true, treeWidth: null, historyHeight: null, rightTab: "changes", displayLanguage: "" };
 
 export default class ChainReviewPlugin extends Plugin {
   settings: ChainReviewSettings = { ...DEFAULTS };
@@ -69,6 +71,7 @@ export default class ChainReviewPlugin extends Plugin {
     const view = viewChoices(this.settings.layout, this.settings.wholeFile);
     this.settings.layout = view.layout;
     this.settings.wholeFile = view.wholeFile;
+    if (typeof this.settings.autoRefresh !== "boolean") this.settings.autoRefresh = true;
     if (this.settings.rightTab !== "progress") this.settings.rightTab = "changes";
   }
 
@@ -278,6 +281,18 @@ class ChainReviewSettingTab extends PluginSettingTab {
             this.plugin.settings.layout = asLayout(v);
             await this.plugin.saveSettings();
           }),
+      );
+    new Setting(containerEl)
+      .setName(this.plugin.t("chain_review.setting_auto_refresh"))
+      .setDesc(this.plugin.t("chain_review.setting_auto_refresh_desc"))
+      .addToggle((t) =>
+        t.setValue(this.plugin.settings.autoRefresh).onChange(async (v) => {
+          this.plugin.settings.autoRefresh = v;
+          await this.plugin.saveSettings();
+          for (const leaf of this.plugin.app.workspace.getLeavesOfType(VIEW_TYPE)) {
+            if (leaf.view instanceof ChainReviewView) void leaf.view.armWatching();
+          }
+        }),
       );
     new Setting(containerEl)
       .setName(this.plugin.t("chain_review.setting_whole_file"))

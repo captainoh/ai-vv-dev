@@ -28,6 +28,8 @@ import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT, historyTips, layoutGraph, parseLog, readHistory } from "../src/engine/history.ts";
+import { Gatherer, isGitRecord, isIgnored, noticeCounts, startWatching, watchPlaces } from "../src/engine/watch.ts";
+import type { Timers } from "../src/engine/watch.ts";
 import { ProgressBook, STAGE_NAME, parseHead, phaseNames, readWork, wordsOf, workFoldersOf } from "../src/engine/progress.ts";
 
 /** A made-up hidden anchor — built from pieces so the doc checker does not read it as a reference. */
@@ -936,4 +938,143 @@ test("progress: every language of the structure-word table names the stage secti
   assert.equal(parseHead("documents/Works/x/work_task.md", WT_DOC, true, words).stage?.length, 3);
   const en = WT_DOC.replace("## 단계", "## Stages");
   assert.equal(parseHead("documents/Works/x/work_task.md", en, true, words).stage?.length, 3);
+});
+
+// ---------- re-reading without «refresh» (design DD-SK-17) ----------
+
+/** A fake clock: timers run only when the test moves time on. */
+function fakeClock() {
+  let now = 0;
+  let id = 0;
+  const due = new Map<number, { at: number; fn: () => void }>();
+  const timers: Timers = {
+    set: (fn, ms) => {
+      due.set(++id, { at: now + ms, fn });
+      return id;
+    },
+    clear: (h) => void due.delete(h as number),
+  };
+  const advance = async (ms: number) => {
+    const end = now + ms;
+    for (;;) {
+      const next = [...due.entries()].filter(([, t]) => t.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
+      if (!next) break;
+      now = next[1].at;
+      due.delete(next[0]);
+      next[1].fn();
+      await new Promise((r) => setImmediate(r));
+    }
+    now = end;
+  };
+  return { timers, advance };
+}
+
+test("watch: a burst of notices gives one re-read after the quiet time; a never-ending burst still re-reads by the longest wait", async () => {
+  const c = fakeClock();
+  let runs = 0;
+  const g = new Gatherer(async () => void runs++, 1000, 5000, c.timers);
+  g.poke();
+  await c.advance(500);
+  g.poke();
+  await c.advance(500);
+  g.poke();
+  await c.advance(999);
+  assert.equal(runs, 0); // still inside the quiet time of the last notice
+  await c.advance(1);
+  assert.equal(runs, 1);
+  for (let t = 0; t < 6000; t += 500) {
+    g.poke(); // notices every 0.5 s never leave a quiet second
+    await c.advance(500);
+  }
+  assert.ok(runs >= 2, "the longest wait forced a re-read during the endless burst");
+  g.stop();
+  g.poke();
+  await c.advance(10000);
+  const after = runs;
+  await c.advance(10000);
+  assert.equal(runs, after, "stopped — no more re-reads");
+});
+
+test("watch: re-reads never overlap — notices during one become a single «once more»", async () => {
+  const c = fakeClock();
+  let running = 0;
+  let max = 0;
+  let runs = 0;
+  let release: (() => void) | null = null;
+  const g = new Gatherer(
+    () =>
+      new Promise<void>((done) => {
+        runs++;
+        running++;
+        max = Math.max(max, running);
+        release = () => {
+          running--;
+          done();
+        };
+      }),
+    100,
+    1000,
+    c.timers,
+  );
+  g.poke();
+  await c.advance(100);
+  assert.equal(runs, 1);
+  g.poke();
+  g.poke();
+  g.poke(); // three notices while reading
+  await c.advance(1000);
+  assert.equal(runs, 1, "no second read while the first runs");
+  release!();
+  await new Promise((r) => setImmediate(r));
+  await c.advance(100);
+  assert.equal(runs, 2, "one more read after it ends, not three");
+  release!();
+  assert.equal(max, 1);
+});
+
+test("watch: only branch and HEAD records in the git folder, and nothing git ignores, bring a re-read", () => {
+  for (const p of ["HEAD", "packed-refs", "refs/heads/main", "refs/remotes/origin/x", "worktrees/wt1/HEAD"]) assert.ok(isGitRecord(p), p);
+  for (const p of ["index", "objects/ab/cd", "logs/HEAD", "worktrees/wt1/index", "FETCH_HEAD"]) assert.ok(!isGitRecord(p), p);
+  const ig = ["node_modules/", "main.js"];
+  assert.ok(isIgnored("node_modules/x/y.js", ig));
+  assert.ok(isIgnored("main.js", ig));
+  assert.ok(!isIgnored("documents/a.md", ig));
+  const wt = { dir: "/r", kind: "worktree" as const, ignored: ig };
+  assert.ok(noticeCounts(wt, "documents/a.md"));
+  assert.ok(!noticeCounts(wt, "node_modules/x.js"));
+  assert.ok(noticeCounts(wt, ".git/refs/heads/main"));
+  assert.ok(!noticeCounts(wt, ".git/index"));
+  assert.ok(noticeCounts(wt, null), "no file name — re-read to be safe");
+  assert.ok(!noticeCounts({ dir: "/g", kind: "gitdir", ignored: [] }, "objects/x"));
+});
+
+test("watch: a real change in a work folder brings a notice; an ignored one does not; released watchers stay quiet; .git unchanged", async () => {
+  const fx = plant();
+  try {
+    put(fx.repo, ".gitignore", "build/\n");
+    mkdirSync(path.join(fx.repo, "build"));
+    const places = await watchPlaces([fx.repo, fx.wtBranch]);
+    assert.ok(places.some((p) => p.kind === "worktree" && p.ignored.includes("build/")));
+    let pokes = 0;
+    const fails: string[] = [];
+    const before = snapshot(path.join(fx.repo, ".git"));
+    const stop = startWatching(places, () => void pokes++, (d) => fails.push(d));
+    assert.deepEqual(fails, []);
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    await wait(200);
+    put(fx.repo, "build/out.txt", "x");
+    await wait(600);
+    assert.equal(pokes, 0, "an ignored folder brings no notice");
+    put(fx.wtBranch, "documents/SyRS/000_SyRS.md", doc("syrs", "또 고침."));
+    for (let i = 0; i < 30 && pokes === 0; i++) await wait(100);
+    assert.ok(pokes > 0, "a changed document brings a notice");
+    stop();
+    const n = pokes;
+    put(fx.wtBranch, "documents/SyRS/000_SyRS.md", doc("syrs", "세 번째."));
+    await wait(600);
+    assert.equal(pokes, n, "released — no notice");
+    assert.deepEqual(snapshot(path.join(fx.repo, ".git")), before, "watching wrote nothing under .git");
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
 });

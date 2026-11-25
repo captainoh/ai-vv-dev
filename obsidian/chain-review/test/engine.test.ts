@@ -23,10 +23,11 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_TREE_WIDTH, clampTreeWidth } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampTreeWidth } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
+import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT, historyTips, layoutGraph, parseLog, readHistory } from "../src/engine/history.ts";
 
 /** A made-up hidden anchor — built from pieces so the doc checker does not read it as a reference. */
 const FAKE = "<!--" + "r" + "1234567890" + "12" + "-->";
@@ -642,4 +643,176 @@ const BEFORE_MOVE: [string, Record<string, string | number> | undefined, string]
 test("language: the Korean catalog says what the screen said before the move (the one sentence check)", () => {
   const ko = carried().ko;
   for (const [name, args, before] of BEFORE_MOVE) assert.equal(say(ko, name, args), before, name);
+});
+
+// ---------- commit history (design DD-SK-14) ----------
+
+/** main with a side branch merged back (--no-ff), then one more commit: root → a → (b on side) → merge → c. */
+function plantMerge(): { root: string; repo: string; sha: Record<string, string> } {
+  const root = mkdtempSync(path.join(tmpdir(), "chain-review-hist-"));
+  const repo = path.join(root, "repo");
+  mkdirSync(repo);
+  g(repo, "init", "-q", "-b", "main");
+  const head = () => g(repo, "rev-parse", "HEAD").trim();
+  const sha: Record<string, string> = {};
+  put(repo, "documents/SyRS/000_SyRS.md", doc("syrs", "처음."));
+  put(repo, "notes.md", "n\n");
+  g(repo, "add", "-A");
+  g(repo, "commit", "-q", "-m", "root");
+  sha.root = head();
+  put(repo, "documents/SDD/000_SDD.md", doc("sdd", "a."));
+  g(repo, "add", "-A");
+  g(repo, "commit", "-q", "-m", "a");
+  sha.a = head();
+  g(repo, "checkout", "-q", "-b", "side");
+  put(repo, "documents/SyRS/000_SyRS.md", doc("syrs", "곁가지에서 고침."));
+  g(repo, "add", "-A");
+  g(repo, "commit", "-q", "-m", "b on side");
+  sha.b = head();
+  g(repo, "checkout", "-q", "main");
+  put(repo, "notes.md", "n2\n");
+  g(repo, "add", "-A");
+  g(repo, "commit", "-q", "-m", "main moves");
+  sha.m = head();
+  g(repo, "merge", "-q", "--no-ff", "-m", "merge side", "side");
+  sha.merge = head();
+  put(repo, "documents/SDD/000_SDD.md", doc("sdd", "c."));
+  g(repo, "add", "-A");
+  g(repo, "commit", "-q", "-m", "c");
+  sha.c = head();
+  return { root, repo, sha };
+}
+
+test("history: parseLog keeps a subject with field marks inside as text", () => {
+  const out = "\x1ea1\x1fp1 p2\x1fme\x1f2026-11-25T00:00:00+09:00\x1fsub\x1fject\n\x1eb2\x1f\x1fyou\x1f2026-11-24T00:00:00+09:00\x1f<b>x</b>\n";
+  const cs = parseLog(out);
+  assert.equal(cs.length, 2);
+  assert.deepEqual(cs[0].parents, ["p1", "p2"]);
+  assert.equal(cs[0].subject, "sub\x1fject");
+  assert.deepEqual(cs[1].parents, []);
+  assert.equal(cs[1].subject, "<b>x</b>");
+});
+
+test("history: lane layout — a merge opens a second column that closes at the branch point", () => {
+  const C = (sha: string, ...parents: string[]) => ({ sha, parents, author: "", date: "", subject: sha });
+  // newest first: c → merge(m, b) → m → b → a → root
+  const { rows, width } = layoutGraph([C("c", "merge"), C("merge", "m", "b"), C("m", "a"), C("b", "a"), C("a", "root"), C("root")]);
+  assert.equal(width, 2);
+  assert.deepEqual(rows.map((r) => r.col), [0, 0, 0, 1, 0, 0]);
+  assert.deepEqual(rows[1].down.sort(), [[0, 0], [0, 1]]); // merge: first parent stays, second opens column 1
+  assert.deepEqual(rows[4].up.sort(), [[0, 0], [1, 0]]); // a: column 1 closes into it
+  assert.deepEqual(rows[5].down, []); // root: nothing below
+});
+
+test("history: read from work folder heads and upstreams only — not origin/HEAD", async () => {
+  const fx = plantMain2();
+  try {
+    // a commit only origin/HEAD (origin/main) reaches
+    const oldMain = g(fx.repo, "rev-parse", "origin/main").trim();
+    const tree = g(fx.repo, "rev-parse", `${oldMain}^{tree}`).trim();
+    const stray = g(fx.repo, "commit-tree", tree, "-p", oldMain, "-m", "only on origin/main").trim();
+    g(fx.repo, "update-ref", "refs/remotes/origin/main", stray);
+    const rep = await collectRepo(fx.repo);
+    const tips = await historyTips(fx.repo, rep.worktrees);
+    assert.deepEqual(tips.map((t) => `${t.kind}:${t.label}`).sort(), ["head:fix", "head:main2", "upstream:origin/main2"]);
+    const h = await readHistory(fx.repo, tips);
+    assert.ok(!h.commits.some((c) => c.sha === stray), "origin/HEAD's own commit is not read");
+    assert.equal(h.more, false);
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("history: the limit holds and says there is more", async () => {
+  const fx = plantMerge();
+  try {
+    const rep = await collectRepo(fx.repo);
+    const tips = await historyTips(fx.repo, rep.worktrees);
+    const h = await readHistory(fx.repo, tips, 3);
+    assert.equal(h.commits.length, 3);
+    assert.equal(h.more, true);
+    assert.ok(COMMIT_CAP > 3);
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("history: a commit compares with its first parent — merge too; a root commit with the empty tree", async () => {
+  const fx = plantMerge();
+  try {
+    const review = new Review([fx.repo]);
+    await review.refresh();
+    const book = new HistoryBook(review);
+    await book.load(fx.repo);
+    assert.deepEqual((await book.commitFiles(fx.repo, fx.sha.merge)).map((f) => f.path), ["documents/SyRS/000_SyRS.md"]);
+    const root = await book.commitFiles(fx.repo, fx.sha.root);
+    assert.deepEqual(root.map((f) => `${f.status}:${f.path}:${f.chain}`), ["A:documents/SyRS/000_SyRS.md:true", "A:notes.md:false"]);
+    await book.commitFiles(fx.repo, fx.sha.c); // a file list is read on expand, before its diff
+    const hunks = await book.diff(fx.repo, fx.sha.c, "documents/SDD/000_SDD.md");
+    assert.ok(hunks.length > 0);
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("history: only a loaded commit and a file in its list are read", async () => {
+  const fx = plantMerge();
+  try {
+    const review = new Review([fx.repo]);
+    await review.refresh();
+    const book = new HistoryBook(review);
+    await assert.rejects(book.load(path.join(fx.root, "elsewhere")), PathRefused);
+    await book.load(fx.repo, 2); // c and merge only
+    await assert.rejects(book.commitFiles(fx.repo, fx.sha.root), PathRefused); // not loaded
+    await assert.rejects(book.diff(fx.repo, fx.sha.c, "documents/SDD/000_SDD.md"), PathRefused); // list not read yet
+    await book.commitFiles(fx.repo, fx.sha.c);
+    await assert.rejects(book.diff(fx.repo, fx.sha.c, "notes.md"), PathRefused); // not changed in c
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("whole file: a wide context gives every line of the changed file, changes marked", async () => {
+  const fx = plantMerge();
+  try {
+    const review = new Review([fx.repo]);
+    await review.refresh();
+    const book = new HistoryBook(review);
+    await book.load(fx.repo);
+    await book.commitFiles(fx.repo, fx.sha.c);
+    const narrow = await book.diff(fx.repo, fx.sha.c, "documents/SDD/000_SDD.md");
+    const whole = await book.diff(fx.repo, fx.sha.c, "documents/SDD/000_SDD.md", WHOLE_FILE_CONTEXT);
+    assert.equal(whole.length, 1);
+    assert.equal(whole[0].oldStart, 1);
+    const text = g(fx.repo, "show", `${fx.sha.c}:documents/SDD/000_SDD.md`);
+    const newLines = whole[0].lines.filter((l) => l.newNo !== null).length;
+    assert.equal(newLines, text.split("\n").length - 1);
+    assert.ok(narrow.length >= 1);
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("history: a commit with more files than the cap gives the count, no list", async () => {
+  const fx = plantMerge();
+  try {
+    const review = new Review([fx.repo]);
+    await review.refresh();
+    const book = new HistoryBook(review);
+    await book.load(fx.repo);
+    assert.equal(await book.commitFiles(fx.repo, fx.sha.root, 1), 2);
+    await assert.rejects(book.diff(fx.repo, fx.sha.root, "notes.md"), PathRefused);
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("layout: history height keeps both left panes; layout value falls back to one line", () => {
+  assert.equal(clampHistoryHeight(null, 600), null);
+  assert.equal(clampHistoryHeight(10, 600), MIN_PANE_HEIGHT);
+  assert.equal(clampHistoryHeight(590, 600), 600 - MIN_PANE_HEIGHT);
+  assert.equal(clampHistoryHeight(200, 100), MIN_PANE_HEIGHT);
+  assert.equal(asLayout("whole"), "whole");
+  assert.equal(asLayout("split"), "split");
+  assert.equal(asLayout("x"), "inline");
 });

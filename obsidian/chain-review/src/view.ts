@@ -6,7 +6,9 @@ import * as path from "node:path";
 import { Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { TREE_WIDTH_STEP, clampTreeWidth } from "./engine/layout.ts";
+import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampTreeWidth } from "./engine/layout.ts";
+import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
+import type { Commit, GraphRow, History } from "./engine/history.ts";
 import type { Hunk, Segment } from "./engine/worddiff.ts";
 import type ChainReviewPlugin from "./main.ts";
 
@@ -17,6 +19,8 @@ interface Selected {
   worktree: string;
   lane: Lane;
   file: FileChange;
+  /** Set when the file was picked under a commit in the history (design DD-SK-14) — worktree and lane are unused then. */
+  commit: Commit | null;
 }
 
 /** Catalog names (design DD-SK-15) — the words come from the chosen language's catalog. */
@@ -33,7 +37,9 @@ export class ChainReviewView extends ItemView {
   review: Review | null = null;
   selected: Selected | null = null;
   busy = false;
+  leftEl!: HTMLElement;
   treeEl!: HTMLElement;
+  historyEl!: HTMLElement;
   diffEl!: HTMLElement;
   statusEl!: HTMLElement;
 
@@ -121,14 +127,16 @@ export class ChainReviewView extends ItemView {
       this.plugin.settings.showAll = all.checked;
       await this.plugin.saveSettings();
       this.renderTree();
+      this.renderHistory();
     });
 
     const layout = bar.createEl("select");
     layout.createEl("option", { text: this.plugin.t("chain_review.layout_inline"), value: "inline" });
     layout.createEl("option", { text: this.plugin.t("chain_review.layout_split"), value: "split" });
+    layout.createEl("option", { text: this.plugin.t("chain_review.layout_whole"), value: "whole" });
     layout.value = this.plugin.settings.layout;
     layout.addEventListener("change", async () => {
-      this.plugin.settings.layout = layout.value === "split" ? "split" : "inline";
+      this.plugin.settings.layout = asLayout(layout.value);
       await this.plugin.saveSettings();
       void this.renderDiff();
     });
@@ -140,14 +148,22 @@ export class ChainReviewView extends ItemView {
 
     const body = root.createDiv({ cls: "cr-body" });
     this.bodyEl = body;
-    this.treeEl = body.createDiv({ cls: "cr-tree" });
+    // Left: the work-folder tree above, the commit history below, a draggable border between (design DD-SK-13).
+    this.leftEl = body.createDiv({ cls: "cr-left" });
+    this.treeEl = this.leftEl.createDiv({ cls: "cr-tree" });
+    this.buildHistoryBorder(this.leftEl.createDiv({ cls: "cr-hsplit-handle" }));
+    this.historyEl = this.leftEl.createDiv({ cls: "cr-history" });
     this.buildBorder(body.createDiv({ cls: "cr-split-handle" }));
     this.diffEl = body.createDiv({ cls: "cr-diff" });
     this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
     this.applyTreeWidth(this.plugin.settings.treeWidth);
     // Re-hold the kept width when the window or pane changes size (design DD-SK-13 — both panes keep a minimum).
     // From the leaf's own window, so it runs in a pop-out too.
-    this.resizeObs = new this.win.ResizeObserver(() => this.applyTreeWidth(this.plugin.settings.treeWidth));
+    this.applyHistoryHeight(this.plugin.settings.historyHeight);
+    this.resizeObs = new this.win.ResizeObserver(() => {
+      this.applyTreeWidth(this.plugin.settings.treeWidth);
+      this.applyHistoryHeight(this.plugin.settings.historyHeight);
+    });
     this.resizeObs.observe(body);
   }
 
@@ -165,8 +181,8 @@ export class ChainReviewView extends ItemView {
   /** Set the tree width (null → stylesheet default), held inside both panes' minimums. Returns what was applied. */
   private applyTreeWidth(want: number | null): number | null {
     const w = clampTreeWidth(want, this.bodyEl?.clientWidth ?? 0);
-    this.treeEl.style.width = w === null ? "" : `${w}px`;
-    this.treeEl.style.flex = w === null ? "" : "0 0 auto";
+    this.leftEl.style.width = w === null ? "" : `${w}px`;
+    this.leftEl.style.flex = w === null ? "" : "0 0 auto";
     return w;
   }
 
@@ -194,7 +210,7 @@ export class ChainReviewView extends ItemView {
       if (e.button !== 0) return;
       dragging = true;
       startX = e.clientX;
-      startW = this.treeEl.getBoundingClientRect().width;
+      startW = this.leftEl.getBoundingClientRect().width;
       handle.setPointerCapture(e.pointerId);
       handle.addClass("is-dragging");
       e.preventDefault();
@@ -212,7 +228,7 @@ export class ChainReviewView extends ItemView {
     handle.addEventListener("pointerup", end);
     handle.addEventListener("pointercancel", end);
     handle.addEventListener("keydown", (e: KeyboardEvent) => {
-      const now = this.treeEl.getBoundingClientRect().width;
+      const now = this.leftEl.getBoundingClientRect().width;
       let next: number | null;
       if (e.key === "ArrowLeft") next = now - TREE_WIDTH_STEP;
       else if (e.key === "ArrowRight") next = now + TREE_WIDTH_STEP;
@@ -221,6 +237,201 @@ export class ChainReviewView extends ItemView {
       e.preventDefault();
       void this.keepTreeWidth(this.applyTreeWidth(next));
     });
+  }
+
+  // ---------- history pane (design DD-SK-14) ----------
+
+  book: HistoryBook | null = null;
+  /** The repository whose history is shown — the first one until a person picks another. */
+  private historyRepo: string | null = null;
+  private historyLimit = COMMIT_CAP;
+  /** Commits whose file list is open. */
+  private expanded = new Set<string>();
+
+  /** Set the history height (null → stylesheet default), held so both left panes keep their minimum. */
+  private applyHistoryHeight(want: number | null): number | null {
+    const h = clampHistoryHeight(want, this.leftEl?.clientHeight ?? 0);
+    this.historyEl.style.height = h === null ? "" : `${h}px`;
+    this.historyEl.style.flex = h === null ? "" : "0 0 auto";
+    return h;
+  }
+
+  private async keepHistoryHeight(h: number | null): Promise<void> {
+    if (this.plugin.settings.historyHeight === h) return;
+    this.plugin.settings.historyHeight = h;
+    await this.plugin.saveSettings();
+  }
+
+  /** The border between tree and history: drag it, or focus it and use the arrow keys (Home → default height). */
+  private buildHistoryBorder(handle: HTMLElement): void {
+    handle.setAttr("role", "separator");
+    handle.setAttr("aria-orientation", "horizontal");
+    handle.setAttr("aria-label", this.plugin.t("chain_review.history_border_label"));
+    handle.tabIndex = 0;
+    handle.title = this.plugin.t("chain_review.history_border_title");
+    let startY = 0;
+    let startH = 0;
+    let dragging = false;
+    handle.addEventListener("pointerdown", (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      startY = e.clientY;
+      startH = this.historyEl.getBoundingClientRect().height;
+      handle.setPointerCapture(e.pointerId);
+      handle.addClass("is-dragging");
+      e.preventDefault();
+    });
+    // Dragging up makes the history taller.
+    handle.addEventListener("pointermove", (e: PointerEvent) => {
+      if (dragging) this.applyHistoryHeight(startH - (e.clientY - startY));
+    });
+    const end = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId);
+      handle.removeClass("is-dragging");
+      void this.keepHistoryHeight(this.applyHistoryHeight(startH - (e.clientY - startY)));
+    };
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+    handle.addEventListener("keydown", (e: KeyboardEvent) => {
+      const now = this.historyEl.getBoundingClientRect().height;
+      let next: number | null;
+      if (e.key === "ArrowUp") next = now + HISTORY_HEIGHT_STEP;
+      else if (e.key === "ArrowDown") next = now - HISTORY_HEIGHT_STEP;
+      else if (e.key === "Home") next = null;
+      else return;
+      e.preventDefault();
+      void this.keepHistoryHeight(this.applyHistoryHeight(next));
+    });
+  }
+
+  /** Read the chosen repository's history (or the first one) and draw it. Failures show in the pane. */
+  private async loadHistory(): Promise<void> {
+    const reports = this.review?.reports ?? [];
+    if (!this.book || reports.length === 0) {
+      this.historyEl.empty();
+      return;
+    }
+    const repo = reports.some((r) => r.repo === this.historyRepo) ? this.historyRepo! : reports[0].repo;
+    this.historyRepo = repo;
+    this.historyEl.empty();
+    this.historyEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.history_reading") });
+    try {
+      await this.book.load(repo, this.historyLimit);
+    } catch (e) {
+      this.historyEl.empty();
+      this.historyEl.createDiv({ cls: "cr-error", text: this.plugin.t("chain_review.history_failed", { error: String((e as Error).message ?? e) }) });
+      return;
+    }
+    this.renderHistory();
+  }
+
+  renderHistory(): void {
+    const el = this.historyEl;
+    el.empty();
+    const reports = this.review?.reports ?? [];
+    const h = this.historyRepo ? this.book?.histories.get(this.historyRepo) : undefined;
+    const head = el.createDiv({ cls: "cr-history-head" });
+    if (reports.length > 1) {
+      const pick = head.createEl("select");
+      for (const r of reports) pick.createEl("option", { text: path.basename(r.repo), value: r.repo });
+      pick.value = this.historyRepo ?? "";
+      pick.addEventListener("change", () => {
+        this.historyRepo = pick.value;
+        this.historyLimit = COMMIT_CAP;
+        this.expanded.clear();
+        void this.loadHistory();
+      });
+    } else if (this.historyRepo) head.createSpan({ cls: "cr-history-repo", text: path.basename(this.historyRepo) });
+    if (!h) return;
+    if (h.commits.length === 0) {
+      el.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.history_empty") });
+      return;
+    }
+    const list = el.createDiv({ cls: "cr-history-list" });
+    h.commits.forEach((c, i) => this.renderCommit(list, h, c, h.rows[i]));
+    if (h.more) {
+      const more = el.createEl("button", { cls: "cr-history-more", text: this.plugin.t("chain_review.history_more") });
+      more.addEventListener("click", () => {
+        this.historyLimit += COMMIT_CAP;
+        void this.loadHistory();
+      });
+    }
+  }
+
+  /** One commit row: the graph cell, names at that commit, subject, short id · author · date — all as text. */
+  private renderCommit(list: HTMLElement, h: History, c: Commit, row: GraphRow): void {
+    const item = list.createDiv({ cls: "cr-commit" });
+    const line = item.createDiv({ cls: "cr-commit-row" });
+    if (this.selected?.commit?.sha === c.sha) line.addClass("has-selected");
+    this.drawGraph(line, h.width, row);
+    for (const t of h.tips.filter((x) => x.sha === c.sha)) {
+      line.createSpan({ cls: `cr-tip cr-tip-${t.kind}`, text: t.label });
+    }
+    line.createSpan({ cls: "cr-commit-subject", text: c.subject });
+    line.createSpan({ cls: "cr-commit-meta", text: `${c.sha.slice(0, 8)} · ${c.author} · ${c.date.slice(0, 10)}` });
+    line.title = `${c.sha}\n${c.author} · ${c.date}\n${c.subject}`;
+    const open = this.expanded.has(c.sha);
+    if (open) void this.renderCommitFiles(item, h.repo, c);
+    line.addEventListener("click", () => {
+      if (this.expanded.has(c.sha)) this.expanded.delete(c.sha);
+      else this.expanded.add(c.sha);
+      this.renderHistory();
+    });
+  }
+
+  /** The graph cell of one row — lines above and below the dot, drawn from the engine's layout. */
+  private drawGraph(parent: HTMLElement, width: number, row: GraphRow): void {
+    const w = Math.max(1, width) * GRAPH_COLUMN;
+    const H = GRAPH_ROW;
+    const x = (col: number) => col * GRAPH_COLUMN + GRAPH_COLUMN / 2;
+    const svg = parent.createSvg("svg", { cls: "cr-graph", attr: { width: w, height: H, viewBox: `0 0 ${w} ${H}` } });
+    for (const [from, to] of row.up) {
+      svg.createSvg("line", { cls: `cr-g cr-g-${to % 6}`, attr: { x1: x(from), y1: 0, x2: x(to), y2: H / 2 } });
+    }
+    for (const [from, to] of row.down) {
+      svg.createSvg("line", { cls: `cr-g cr-g-${to % 6}`, attr: { x1: x(from), y1: H / 2, x2: x(to), y2: H } });
+    }
+    svg.createSvg("circle", { cls: `cr-g-dot cr-g-${row.col % 6}`, attr: { cx: x(row.col), cy: H / 2, r: 3.5 } });
+  }
+
+  /** A commit's changed files — read when it is expanded (design DD-SK-13 «읽는 때»), filtered like the tree. */
+  private async renderCommitFiles(item: HTMLElement, repo: string, c: Commit): Promise<void> {
+    const box = item.createDiv({ cls: "cr-commit-files" });
+    box.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.commit_files_reading") });
+    let files: FileChange[] | number;
+    try {
+      files = await this.book!.commitFiles(repo, c.sha);
+    } catch (e) {
+      box.empty();
+      box.createDiv({ cls: "cr-error", text: String((e as Error).message ?? e) });
+      return;
+    }
+    box.empty();
+    if (typeof files === "number") {
+      box.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.commit_oversize", { count: files }) });
+      return;
+    }
+    if (files.length === 0) {
+      box.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.commit_unchanged") });
+      return;
+    }
+    const shown = this.visible(files);
+    if (shown.length === 0) {
+      box.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.commit_no_files", { count: files.length }) });
+      return;
+    }
+    for (const f of shown) {
+      const fileRow = this.fileRow(box, f);
+      if (this.selected?.commit?.sha === c.sha && this.selected.file.path === f.path) fileRow.addClass("is-selected");
+      fileRow.addEventListener("click", () => {
+        this.selected = { repo, worktree: "", lane: "committed", file: f, commit: c };
+        this.renderTree();
+        this.renderHistory();
+        void this.renderDiff();
+      });
+    }
   }
 
   private ticker: number | null = null;
@@ -260,6 +471,11 @@ export class ChainReviewView extends ItemView {
         if (at < repos.length) tick();
       });
       this.stopTicker();
+      // History: read at the same times as the change lists — open and «refresh» (design DD-SK-13).
+      this.book = new HistoryBook(this.review);
+      this.expanded.clear();
+      if (this.selected?.commit) this.selected = null;
+      await this.loadHistory();
       this.statusEl.setText(
         this.plugin.t("chain_review.read_done", {
           count: repos.length,
@@ -328,27 +544,34 @@ export class ChainReviewView extends ItemView {
       const laneEl = wtEl.createDiv({ cls: "cr-lane" });
       laneEl.createDiv({ cls: "cr-lane-name", text: laneName });
       for (const f of files) {
-        const row = laneEl.createDiv({ cls: "cr-file" });
+        const row = this.fileRow(laneEl, f);
         if (this.isSelected(rep.repo, wt.path, lane, f)) row.addClass("is-selected");
-        row.createSpan({ cls: `cr-badge cr-badge-${f.status}`, text: STATUS_NAME[f.status] ? this.plugin.t(STATUS_NAME[f.status]) : f.status });
-        row.createSpan({ cls: "cr-path", text: f.path });
-        const counts = row.createSpan({ cls: "cr-counts" });
-        // Units next to the counts: the tree counts lines, the diff head counts characters (design DD-SK-13).
-        if (f.added !== null) counts.createSpan({ cls: "cr-n-add", text: this.plugin.t("chain_review.lines_added", { n: f.added }) });
-        if (f.removed !== null) counts.createSpan({ cls: "cr-n-del", text: " " + this.plugin.t("chain_review.lines_removed", { n: f.removed }) });
-        row.title = this.plugin.t("chain_review.lines_title", { path: f.path });
         row.addEventListener("click", () => {
-          this.selected = { repo: rep.repo, worktree: wt.path, lane, file: f };
+          this.selected = { repo: rep.repo, worktree: wt.path, lane, file: f, commit: null };
           this.renderTree();
+          this.renderHistory();
           void this.renderDiff();
         });
       }
     }
   }
 
+  /** One file row — status, path, line counts. The same in the tree and under a commit. */
+  private fileRow(parent: HTMLElement, f: FileChange): HTMLElement {
+    const row = parent.createDiv({ cls: "cr-file" });
+    row.createSpan({ cls: `cr-badge cr-badge-${f.status}`, text: STATUS_NAME[f.status] ? this.plugin.t(STATUS_NAME[f.status]) : f.status });
+    row.createSpan({ cls: "cr-path", text: f.path });
+    const counts = row.createSpan({ cls: "cr-counts" });
+    // Units next to the counts: the tree counts lines, the diff head counts characters (design DD-SK-13).
+    if (f.added !== null) counts.createSpan({ cls: "cr-n-add", text: this.plugin.t("chain_review.lines_added", { n: f.added }) });
+    if (f.removed !== null) counts.createSpan({ cls: "cr-n-del", text: " " + this.plugin.t("chain_review.lines_removed", { n: f.removed }) });
+    row.title = this.plugin.t("chain_review.lines_title", { path: f.path });
+    return row;
+  }
+
   private isSelected(repo: string, wt: string, lane: Lane, f: FileChange): boolean {
     const s = this.selected;
-    return !!s && s.repo === repo && s.worktree === wt && s.lane === lane && s.file.path === f.path;
+    return !!s && !s.commit && s.repo === repo && s.worktree === wt && s.lane === lane && s.file.path === f.path;
   }
 
   async renderDiff(): Promise<void> {
@@ -358,15 +581,21 @@ export class ChainReviewView extends ItemView {
     el.empty();
     const head = el.createDiv({ cls: "cr-diff-head" });
     head.createSpan({ cls: "cr-diff-title", text: s.file.path });
-    head.createSpan({ cls: "cr-diff-lane", text: ` · ${this.plugin.t(LANE_NAME[s.lane])} · ${path.basename(s.worktree)}` });
+    const where = s.commit
+      ? ` · ${s.commit.sha.slice(0, 8)} · ${s.commit.subject}`
+      : ` · ${this.plugin.t(LANE_NAME[s.lane])} · ${path.basename(s.worktree)}`;
+    head.createSpan({ cls: "cr-diff-lane", text: where });
     // Open: two buttons (design DD-SK-13). Obsidian only when a vault path reaches the same file.
-    const abs = this.review.absPath(s.repo, s.worktree, s.lane, s.file.path);
+    // A commit's file is not opened — the file on disk may differ from that commit.
+    const abs = s.commit ? null : this.review.absPath(s.repo, s.worktree, s.lane, s.file.path);
     const inObsidian = head.createEl("button", { text: this.plugin.t("chain_review.open_in_obsidian") });
     const inVSCode = head.createEl("button", { text: this.plugin.t("chain_review.open_in_vscode") });
     if (!abs) {
       inObsidian.disabled = true;
       inVSCode.disabled = true;
-      inObsidian.title = inVSCode.title = this.plugin.t("chain_review.deleted_nothing_to_open");
+      inObsidian.title = inVSCode.title = this.plugin.t(
+        s.commit ? "chain_review.commit_not_opened" : "chain_review.deleted_nothing_to_open",
+      );
     } else {
       inObsidian.disabled = true;
       inObsidian.title = this.plugin.t("chain_review.finding_vault_path");
@@ -395,7 +624,12 @@ export class ChainReviewView extends ItemView {
 
     let hunks: Hunk[];
     try {
-      hunks = await this.review.diff(s.repo, s.worktree, s.lane, s.file.path);
+      // «Whole file» is the same diff with every line as context (design DD-SK-13 — changed files only).
+      const context = this.plugin.settings.layout === "whole" ? WHOLE_FILE_CONTEXT : 3;
+      if (s.commit) {
+        if (!this.book) return;
+        hunks = await this.book.diff(s.repo, s.commit.sha, s.file.path, context);
+      } else hunks = await this.review.diff(s.repo, s.worktree, s.lane, s.file.path, context);
     } catch (e) {
       el.createDiv({ cls: "cr-error", text: String((e as Error).message ?? e) });
       return;

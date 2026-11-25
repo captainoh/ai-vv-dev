@@ -12,10 +12,12 @@ import { ChainReviewView, VIEW_TYPE } from "./view.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "./engine/vault.ts";
 import type { VaultLink } from "./engine/vault.ts";
 import { afterVSCodeFailure, isOpenable } from "./engine/open.ts";
+import { asLayout } from "./engine/layout.ts";
+import type { Layout } from "./engine/layout.ts";
 import { DEFAULT_LANGUAGE, pickLanguage, say, sayMsg } from "./engine/i18n.ts";
 import type { Book, Msg } from "./engine/i18n.ts";
 
-export type Layout = "inline" | "split";
+export type { Layout } from "./engine/layout.ts";
 
 export interface ChainReviewSettings {
   /** Repository folders, one absolute path each. Empty → every git repository right under the vault. */
@@ -25,11 +27,13 @@ export interface ChainReviewSettings {
   layout: Layout;
   /** Tree width in pixels, set by dragging the border. Null → the stylesheet's default. */
   treeWidth: number | null;
+  /** Height of the history pane under the tree, set by dragging the border. Null → the stylesheet's default. */
+  historyHeight: number | null;
   /** Display language (design DD-SK-15) — a catalog file name such as "en". Empty → follow the editor's UI language. */
   displayLanguage: string;
 }
 
-const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", treeWidth: null, displayLanguage: "" };
+const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", treeWidth: null, historyHeight: null, displayLanguage: "" };
 
 export default class ChainReviewPlugin extends Plugin {
   settings: ChainReviewSettings = { ...DEFAULTS };
@@ -53,6 +57,8 @@ export default class ChainReviewPlugin extends Plugin {
     if (!Array.isArray(this.settings.repos)) this.settings.repos = [];
     if (typeof this.settings.displayLanguage !== "string") this.settings.displayLanguage = "";
     if (typeof this.settings.treeWidth !== "number" || !Number.isFinite(this.settings.treeWidth)) this.settings.treeWidth = null;
+    if (typeof this.settings.historyHeight !== "number" || !Number.isFinite(this.settings.historyHeight)) this.settings.historyHeight = null;
+    this.settings.layout = asLayout(this.settings.layout);
   }
 
   async saveSettings(): Promise<void> {
@@ -248,9 +254,10 @@ class ChainReviewSettingTab extends PluginSettingTab {
         d
           .addOption("inline", this.plugin.t("chain_review.layout_inline"))
           .addOption("split", this.plugin.t("chain_review.layout_split"))
+          .addOption("whole", this.plugin.t("chain_review.layout_whole"))
           .setValue(this.plugin.settings.layout)
           .onChange(async (v) => {
-            this.plugin.settings.layout = v === "split" ? "split" : "inline";
+            this.plugin.settings.layout = asLayout(v);
             await this.plugin.saveSettings();
           }),
       );

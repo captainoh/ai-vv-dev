@@ -23,13 +23,80 @@
 .cr-body { display: flex; flex: 1; min-height: 0; }
 
 /* Default width; a dragged width is set inline by the view. min-width matches MIN_TREE_WIDTH (engine/layout.ts). */
-.cr-tree {
+.cr-left {
   width: 34%;
   min-width: 160px;
-  overflow: auto;
-  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   font-size: var(--font-ui-small);
 }
+.cr-tree {
+  flex: 1 1 auto;
+  min-height: 80px;
+  overflow: auto;
+  padding: 6px;
+}
+
+/* Left bottom: the commit history (design DD-SK-14). min-height matches MIN_PANE_HEIGHT (engine/layout.ts). */
+.cr-hsplit-handle {
+  flex: 0 0 5px;
+  cursor: row-resize;
+  border-top: 1px solid var(--background-modifier-border);
+  touch-action: none;
+}
+.cr-hsplit-handle:hover,
+.cr-hsplit-handle.is-dragging,
+.cr-hsplit-handle:focus-visible {
+  background: var(--interactive-accent);
+  outline: none;
+}
+.cr-history {
+  height: 40%;
+  min-height: 80px;
+  overflow: auto;
+  padding: 4px 6px;
+}
+.cr-history-head { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+.cr-history-repo { font-weight: var(--font-semibold); }
+.cr-commit-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px; /* GRAPH_ROW (engine/layout.ts) — the graph lines meet row to row */
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cr-commit-row:hover { background: var(--background-modifier-hover); }
+.cr-commit-row.has-selected { background: var(--background-modifier-active-hover); }
+.cr-graph { flex: 0 0 auto; overflow: visible; }
+.cr-g { stroke-width: 2; }
+.cr-g-dot { stroke: var(--background-primary); stroke-width: 1; }
+.cr-g.cr-g-0 { stroke: var(--color-blue); }
+.cr-g.cr-g-1 { stroke: var(--color-orange); }
+.cr-g.cr-g-2 { stroke: var(--color-green); }
+.cr-g.cr-g-3 { stroke: var(--color-purple); }
+.cr-g.cr-g-4 { stroke: var(--color-red); }
+.cr-g.cr-g-5 { stroke: var(--color-cyan); }
+.cr-g-dot.cr-g-0 { fill: var(--color-blue); }
+.cr-g-dot.cr-g-1 { fill: var(--color-orange); }
+.cr-g-dot.cr-g-2 { fill: var(--color-green); }
+.cr-g-dot.cr-g-3 { fill: var(--color-purple); }
+.cr-g-dot.cr-g-4 { fill: var(--color-red); }
+.cr-g-dot.cr-g-5 { fill: var(--color-cyan); }
+.cr-tip {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-smaller);
+  border: 1px solid var(--background-modifier-border);
+}
+.cr-tip-head { background: var(--background-modifier-hover); }
+.cr-tip-upstream { color: var(--text-muted); }
+.cr-commit-subject { overflow: hidden; text-overflow: ellipsis; }
+.cr-commit-meta { margin-left: auto; color: var(--text-faint); font-size: var(--font-ui-smaller); }
+.cr-commit-files { margin: 2px 0 4px 24px; }
+.cr-history-more { margin: 6px 0; }
 
 /* The border between tree and diff — drag it or use the arrow keys (design DD-SK-13). */
 .cr-split-handle {

@@ -158,7 +158,7 @@ export function safeRelPath(root: string, rel: string): string {
 
 export class PathRefused extends Error {}
 
-async function revOk(cwd: string, ref: string): Promise<string | null> {
+export async function revOk(cwd: string, ref: string): Promise<string | null> {
   const out = await git(cwd, "rev-parse", ["--verify", "--quiet", `${ref}^{commit}`], { okCodes: [1] });
   const sha = out.trim();
   return sha === "" ? null : sha;
@@ -171,7 +171,7 @@ export interface Base {
 }
 
 /** The upstream of a local branch (`origin/main2`), or null when it has none. */
-async function upstreamOf(cwd: string, branch: string): Promise<string | null> {
+export async function upstreamOf(cwd: string, branch: string): Promise<string | null> {
   const out = await git(cwd, "rev-parse", ["--abbrev-ref", "--symbolic-full-name", `${branch}@{upstream}`], { okCodes: [128] });
   const name = out.trim();
   return name === "" ? null : name;
@@ -199,7 +199,7 @@ export async function findBase(wt: WorktreeInfo, originalBranch: string | null):
   return { base: mb, label: ref, note: null };
 }
 
-async function readHeadText(cwd: string, rev: string, rel: string): Promise<string | null> {
+export async function readHeadText(cwd: string, rev: string, rel: string): Promise<string | null> {
   const out = await git(cwd, "show", [`${rev}:${rel}`], { okCodes: [128] });
   return out === "" ? null : out;
 }
@@ -326,18 +326,18 @@ export class Review {
     return { wt, file };
   }
 
-  /** Word-level diff of one listed file. */
-  async diff(repo: string, worktree: string, lane: Lane, rel: string): Promise<Hunk[]> {
+  /** Word-level diff of one listed file. `context` widens it to the whole file (design DD-SK-13 «파일 전체»). */
+  async diff(repo: string, worktree: string, lane: Lane, rel: string, context = 3): Promise<Hunk[]> {
     const { wt, file } = this.lookup(repo, worktree, lane, rel);
     let hunks: Hunk[];
     if (file.status === "U") {
       hunks = allAdded(await readFile(safeRelPath(wt.path, rel), "utf8"));
     } else if (lane === "uncommitted") {
       if (file.status === "D") hunks = allRemoved((await readHeadText(wt.path, "HEAD", rel)) ?? "");
-      else hunks = parsePorcelain(await git(wt.path, "diff-index", ["-p", ...wordDiffArgs(), "HEAD", "--", rel]));
+      else hunks = parsePorcelain(await git(wt.path, "diff-index", ["-p", ...wordDiffArgs(context), "HEAD", "--", rel]));
     } else {
       if (!wt.base) return [];
-      hunks = parsePorcelain(await git(wt.path, "diff-tree", ["-r", "-p", ...wordDiffArgs(), wt.base, "HEAD", "--", rel]));
+      hunks = parsePorcelain(await git(wt.path, "diff-tree", ["-r", "-p", ...wordDiffArgs(context), wt.base, "HEAD", "--", rel]));
     }
     await this.fillTitles(wt, lane, file, rel, hunks);
     return hunks;

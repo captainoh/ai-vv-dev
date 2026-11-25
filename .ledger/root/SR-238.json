@@ -1,0 +1,9 @@
+{
+  "alias": "SR-238",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261125-2",
+  "issued_at": "2026-11-25T09:34:28",
+  "by": "local_db68089f-1e94-4fee-9f9f-95215d45d9c0",
+  "purpose": "Q-512 묶음 — SR-236 을 둘로 가름(언어를 더할 때 코드를 고치지 않음)"
+}

@@ -1,0 +1,9 @@
+{
+  "alias": "Q-526",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261125-2",
+  "issued_at": "2026-11-25T09:16:29",
+  "by": "local_db68089f-1e94-4fee-9f9f-95215d45d9c0",
+  "purpose": "검토 화면 layout 개편 · 진행 상태 보기(새 대기열 · Q-512 와 한 계획서)"
+}

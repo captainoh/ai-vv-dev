@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t408466102765
 ---
 
 ## Phase 282 ✅ — 검토 화면 배포 스크립트의 안내를 사전으로 (2026-11-25)

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t891862800959
 ---
 
 ## Phase 279 ✅ — 검토 화면의 화면 글을 사전 이름으로 (2026-11-25)

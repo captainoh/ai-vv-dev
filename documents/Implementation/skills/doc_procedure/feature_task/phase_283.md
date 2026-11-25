@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t217527301915
 ---
 
 ## Phase 283 ✅ — 검토 화면의 보기 옵션을 둘로 (2026-11-25)

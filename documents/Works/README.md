@@ -484,6 +484,7 @@ tag: t489237488650
 | `ocd_split` | [운용 개념 `OCD` 를 짝 폴더의 조각으로 나눈다](ocd_split/walkthrough.md)<!--r850828539669--> | 2026-11-17 |
 | `out_of_definition_words` | [Q-521 구조 낱말 정의 밖 낱말을 문서 언어로](out_of_definition_words/walkthrough.md)<!--r116553522273--> | 2026-11-23 |
 | `output_style_tool_recall` | [계획대로 되지 않은 것 — 도구 환기를 매 턴 자리로](output_style_tool_recall/walkthrough.md)<!--r432331322910--> | 2026-09-18 |
+| `parallel_bundle_progress_row` | [Q-528 병렬 묶음의 «진행 중» 표시](parallel_bundle_progress_row/walkthrough.md)<!--r291816521478--> | 2026-11-25 |
 | `parallel_bundles_w19` | [예정 항목의 병렬 실행(묶음 `W19`)](parallel_bundles_w19/walkthrough.md)<!--r156112405095--> | 2026-11-14 |
 | `parallel_scheduling_w21` | [여러 묶음을 의존으로 짜서 함께 돌리고, 부딪힘은 등급으로 푼다(묶음 `W21`)](parallel_scheduling_w21/walkthrough.md)<!--r108288449855--> | 2026-11-14 |
 | `partial_freshness` | [「부분 신선」에 이름을 세운다](partial_freshness/walkthrough.md)<!--r167491509705--> | 2026-08-14 |

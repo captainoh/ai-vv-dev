@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t786179933971
 ---
 
 ## Phase 288 ✅ — skill 이 착수 들이기를 안다 — 조정자 차례 · 작업자 몫 (2026-11-25)

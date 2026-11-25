@@ -61,6 +61,7 @@
   "section.in_progress": "In Progress",
   "section.phase_list": "Phase List",
   "section.planned": "Planned",
+  "section.stages": "Stages",
   "section.status_by_stage": "Status by Stage",
   "value.blocker.blocked": "Blocked",
   "value.blocker.none": "No blocker",

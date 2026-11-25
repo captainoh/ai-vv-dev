@@ -61,6 +61,7 @@
   "section.in_progress": "진행 중",
   "section.phase_list": "Phase 목록",
   "section.planned": "예정",
+  "section.stages": "단계",
   "section.status_by_stage": "단별 현황",
   "value.blocker.blocked": "차단",
   "value.blocker.none": "차단 없음",

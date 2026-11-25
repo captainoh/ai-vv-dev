@@ -10,9 +10,22 @@ import { readdirSync, readFileSync } from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ownNames } from "./src/engine/i18n.ts";
+import { STAGE_NAME, wordsOf } from "./src/engine/progress.ts";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG_DIR = path.resolve(HERE, "..", "..", "scripts", "messages");
+// The structure-word table (design DD-SK-16): the stage-section heading words, from every language file.
+const VOCAB_DIR = path.resolve(HERE, "..", "..", "scripts", "struct_vocab");
+
+/** Stage heading words of every language in the structure-word table — no per-language line. */
+function stageWords() {
+  const words = new Set();
+  for (const file of readdirSync(VOCAB_DIR)) {
+    if (!file.endsWith(".json")) continue;
+    for (const w of wordsOf(JSON.parse(readFileSync(path.join(VOCAB_DIR, file), "utf8"))[STAGE_NAME])) words.add(w);
+  }
+  return [...words].sort();
+}
 
 /** Every language file in the catalog folder — the file name is the language. No per-language line. */
 function carriedBooks() {
@@ -30,9 +43,9 @@ const messages = {
   setup(build) {
     build.onResolve({ filter: /^chain-review-messages$/ }, (args) => ({ path: args.path, namespace: "chain-review-messages" }));
     build.onLoad({ filter: /.*/, namespace: "chain-review-messages" }, () => ({
-      contents: JSON.stringify(carriedBooks()),
+      contents: JSON.stringify({ books: carriedBooks(), stageWords: stageWords() }),
       loader: "json",
-      watchDirs: [CATALOG_DIR],
+      watchDirs: [CATALOG_DIR, VOCAB_DIR],
     }));
   },
 };

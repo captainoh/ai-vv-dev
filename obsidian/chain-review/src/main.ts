@@ -4,7 +4,9 @@
 
 import { App, FileSystemAdapter, Notice, Plugin, PluginSettingTab, Setting } from "obsidian";
 import * as obsidianApi from "obsidian";
-import books from "chain-review-messages";
+import carried from "chain-review-messages";
+
+const books = carried.books;
 import type { WorkspaceLeaf } from "obsidian";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import * as path from "node:path";
@@ -97,11 +99,11 @@ export default class ChainReviewPlugin extends Plugin {
   }
 
   /**
-   * Heading words that name a progress document's stage section, in every carried language (design DD-SK-16).
-   * The way to find the stage table is still undecided in the design — until then no stage table is shown.
+   * Heading words that name a progress document's stage section, in every language of the structure-word
+   * table the build carried (design DD-SK-16) — the repository's document-language setting is not read.
    */
   stageWords(): string[] {
-    return [];
+    return carried.stageWords;
   }
 
   /** Languages with a carried catalog — the setting offers these. */

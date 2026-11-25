@@ -9,6 +9,16 @@ import { PathRefused, safeRelPath, samePath } from "./collect.ts";
 import type { Review, WorktreeReport } from "./collect.ts";
 import type { Msg } from "./i18n.ts";
 
+/** The structure-word name of the stage section in a progress document (design DD-SK-16). */
+export const STAGE_NAME = "section.stages";
+
+/** A structure-word entry is one word or a list of words. */
+export function wordsOf(entry: unknown): string[] {
+  if (typeof entry === "string") return entry.trim() ? [entry.trim()] : [];
+  if (Array.isArray(entry)) return entry.filter((w): w is string => typeof w === "string" && w.trim() !== "").map((w) => w.trim());
+  return [];
+}
+
 /** Progress documents read in one work folder at most (design DD-SK-16 — the cap is this named constant). */
 export const PROGRESS_DOC_CAP = 300;
 /** Bytes read from the start of one progress document — its head (design DD-SK-16). */

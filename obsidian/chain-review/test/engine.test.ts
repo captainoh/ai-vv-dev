@@ -28,7 +28,7 @@ import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT, historyTips, layoutGraph, parseLog, readHistory } from "../src/engine/history.ts";
-import { ProgressBook, parseHead, phaseNames, readWork, workFoldersOf } from "../src/engine/progress.ts";
+import { ProgressBook, STAGE_NAME, parseHead, phaseNames, readWork, wordsOf, workFoldersOf } from "../src/engine/progress.ts";
 
 /** A made-up hidden anchor — built from pieces so the doc checker does not read it as a reference. */
 const FAKE = "<!--" + "r" + "1234567890" + "12" + "-->";
@@ -918,4 +918,17 @@ test("progress: caps — documents past the count cap are counted; a missing wor
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("progress: every language of the structure-word table names the stage section, and those words find it", () => {
+  const dir = path.resolve(import.meta.dirname, "..", "..", "..", "scripts", "struct_vocab");
+  const words: string[] = [];
+  for (const f of readdirSync(dir).filter((n) => n.endsWith(".json"))) {
+    const w = wordsOf(JSON.parse(readFileSync(path.join(dir, f), "utf8"))[STAGE_NAME]);
+    assert.ok(w.length > 0, `${f} lacks ${STAGE_NAME}`);
+    words.push(...w);
+  }
+  assert.equal(parseHead("documents/Works/x/work_task.md", WT_DOC, true, words).stage?.length, 3);
+  const en = WT_DOC.replace("## 단계", "## Stages");
+  assert.equal(parseHead("documents/Works/x/work_task.md", en, true, words).stage?.length, 3);
 });

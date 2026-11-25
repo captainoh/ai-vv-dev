@@ -6,6 +6,7 @@ import * as path from "node:path";
 import { git } from "./git.ts";
 import { allAdded, allRemoved, nearestHeading, parsePorcelain, wordDiffArgs } from "./worddiff.ts";
 import type { Hunk } from "./worddiff.ts";
+import type { Msg } from "./i18n.ts";
 
 /** Must equal `scripts/check_docs.py` CHAIN_TYPES — tests/test_chain_review_plugin.py compares them. */
 export const CHAIN_TYPES: ReadonlySet<string> = new Set(["mrs", "ocd", "syrs", "sdd", "test"]);
@@ -41,7 +42,7 @@ export interface WorktreeReport extends WorktreeInfo {
   base: string | null; // commit the "committed" lane starts from
   baseLabel: string | null;
   /** Why there is no base — for example "원격 없음". Null when there is one. */
-  baseNote: string | null;
+  baseNote: Msg | null;
   lanes: Record<Lane, FileChange[]>;
   /** A lane with more files than the cap: its file count. Its file list is left empty. */
   oversize: Partial<Record<Lane, number>>;
@@ -166,7 +167,7 @@ async function revOk(cwd: string, ref: string): Promise<string | null> {
 export interface Base {
   base: string | null;
   label: string | null;
-  note: string | null;
+  note: Msg | null;
 }
 
 /** The upstream of a local branch (`origin/main2`), or null when it has none. */
@@ -184,17 +185,17 @@ async function upstreamOf(cwd: string, branch: string): Promise<string | null> {
 export async function findBase(wt: WorktreeInfo, originalBranch: string | null): Promise<Base> {
   let ref: string | null;
   if (wt.isMain) {
-    if (!wt.branch) return { base: null, label: null, note: "가지 없음(detached)" };
+    if (!wt.branch) return { base: null, label: null, note: { name: "chain_review.base_detached" } };
     ref = await upstreamOf(wt.path, wt.branch);
-    if (!ref) return { base: null, label: null, note: "원격 없음" };
+    if (!ref) return { base: null, label: null, note: { name: "chain_review.base_no_remote" } };
   } else {
-    if (!originalBranch) return { base: null, label: null, note: "원래 폴더의 가지 없음" };
+    if (!originalBranch) return { base: null, label: null, note: { name: "chain_review.base_no_original_branch" } };
     ref = originalBranch;
   }
   const sha = await revOk(wt.path, ref);
-  if (!sha) return { base: null, label: ref, note: `${ref} 를 찾지 못함` };
+  if (!sha) return { base: null, label: ref, note: { name: "chain_review.base_ref_missing", args: { ref } } };
   const mb = (await git(wt.path, "merge-base", [sha, "HEAD"], { okCodes: [1] })).trim();
-  if (!mb) return { base: null, label: ref, note: `${ref} 와 갈린 점 없음` };
+  if (!mb) return { base: null, label: ref, note: { name: "chain_review.base_no_merge_base", args: { ref } } };
   return { base: mb, label: ref, note: null };
 }
 

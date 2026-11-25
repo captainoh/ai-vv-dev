@@ -1,7 +1,41 @@
 // Bundle src/main.ts into main.js for Obsidian. main.js is a build result and stays out of git.
 // Usage: node esbuild.config.mjs  (npm run build)
+//
+// The screen text (design DD-SK-15) is carried here: every scripts/messages/<lang>.json of this repository,
+// keeping only the chain_review.* names, becomes the module "chain-review-messages".
+// The plugin runs from a vault, so it cannot read the repository's catalog at run time.
 import esbuild from "esbuild";
 import { builtinModules } from "node:module";
+import { readdirSync, readFileSync } from "node:fs";
+import * as path from "node:path";
+import { fileURLToPath } from "node:url";
+import { ownNames } from "./src/engine/i18n.ts";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const CATALOG_DIR = path.resolve(HERE, "..", "..", "scripts", "messages");
+
+/** Every language file in the catalog folder — the file name is the language. No per-language line. */
+function carriedBooks() {
+  const books = {};
+  for (const file of readdirSync(CATALOG_DIR)) {
+    if (!file.endsWith(".json")) continue;
+    const all = JSON.parse(readFileSync(path.join(CATALOG_DIR, file), "utf8"));
+    books[file.slice(0, -".json".length)] = ownNames(all);
+  }
+  return books;
+}
+
+const messages = {
+  name: "chain-review-messages",
+  setup(build) {
+    build.onResolve({ filter: /^chain-review-messages$/ }, (args) => ({ path: args.path, namespace: "chain-review-messages" }));
+    build.onLoad({ filter: /.*/, namespace: "chain-review-messages" }, () => ({
+      contents: JSON.stringify(carriedBooks()),
+      loader: "json",
+      watchDirs: [CATALOG_DIR],
+    }));
+  },
+};
 
 await esbuild.build({
   entryPoints: ["src/main.ts"],
@@ -11,6 +45,7 @@ await esbuild.build({
   target: "es2022",
   outfile: "main.js",
   external: ["obsidian", "electron", ...builtinModules, ...builtinModules.map((m) => `node:${m}`)],
+  plugins: [messages],
   logLevel: "info",
   sourcemap: false,
   treeShaking: true,

@@ -3,6 +3,8 @@
 // The plugin only reads: no git writes, no network, no AI calls.
 
 import { App, FileSystemAdapter, Notice, Plugin, PluginSettingTab, Setting } from "obsidian";
+import * as obsidianApi from "obsidian";
+import books from "chain-review-messages";
 import type { WorkspaceLeaf } from "obsidian";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import * as path from "node:path";
@@ -10,6 +12,8 @@ import { ChainReviewView, VIEW_TYPE } from "./view.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "./engine/vault.ts";
 import type { VaultLink } from "./engine/vault.ts";
 import { afterVSCodeFailure, isOpenable } from "./engine/open.ts";
+import { DEFAULT_LANGUAGE, pickLanguage, say, sayMsg } from "./engine/i18n.ts";
+import type { Book, Msg } from "./engine/i18n.ts";
 
 export type Layout = "inline" | "split";
 
@@ -21,19 +25,25 @@ export interface ChainReviewSettings {
   layout: Layout;
   /** Tree width in pixels, set by dragging the border. Null → the stylesheet's default. */
   treeWidth: number | null;
+  /** Display language (design DD-SK-15) — a catalog file name such as "en". Empty → follow the editor's UI language. */
+  displayLanguage: string;
 }
 
-const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", treeWidth: null };
+const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", treeWidth: null, displayLanguage: "" };
 
 export default class ChainReviewPlugin extends Plugin {
   settings: ChainReviewSettings = { ...DEFAULTS };
+  /** The chosen language and its catalog — every screen word comes from here by name. */
+  language = DEFAULT_LANGUAGE;
+  book: Book = {};
 
   async onload(): Promise<void> {
     await this.loadSettings();
+    this.applyLanguage();
     this.registerView(VIEW_TYPE, (leaf) => new ChainReviewView(leaf, this));
     this.addRibbonIcon("git-compare", "Chain Review", () => void this.openView("tab"));
-    this.addCommand({ id: "open", name: "검토 화면 열기", callback: () => void this.openView("tab") });
-    this.addCommand({ id: "open-window", name: "검토 화면을 새 창으로", callback: () => void this.openView("window") });
+    this.addCommand({ id: "open", name: this.t("chain_review.command_open"), callback: () => void this.openView("tab") });
+    this.addCommand({ id: "open-window", name: this.t("chain_review.command_open_window"), callback: () => void this.openView("window") });
     this.addSettingTab(new ChainReviewSettingTab(this.app, this));
   }
 
@@ -41,11 +51,43 @@ export default class ChainReviewPlugin extends Plugin {
     const data = (await this.loadData()) as Partial<ChainReviewSettings> | null;
     this.settings = { ...DEFAULTS, ...(data ?? {}) };
     if (!Array.isArray(this.settings.repos)) this.settings.repos = [];
+    if (typeof this.settings.displayLanguage !== "string") this.settings.displayLanguage = "";
     if (typeof this.settings.treeWidth !== "number" || !Number.isFinite(this.settings.treeWidth)) this.settings.treeWidth = null;
   }
 
   async saveSettings(): Promise<void> {
     await this.saveData(this.settings);
+  }
+
+  /**
+   * Choose the display language (design DD-SK-15): the plugin setting → the editor's UI language → Korean,
+   * passing over a language with no carried catalog.
+   */
+  applyLanguage(): void {
+    this.language = pickLanguage(books, this.settings.displayLanguage, editorLanguage());
+    this.book = books[this.language] ?? {};
+  }
+
+  /** A screen word by catalog name; a name with no sentence comes out as the name itself. */
+  t(name: string, args?: Record<string, string | number>): string {
+    return say(this.book, name, args);
+  }
+
+  /** Put an engine message (a name plus slot values) into words. */
+  say(msg: Msg): string {
+    return sayMsg(this.book, msg);
+  }
+
+  /** Redraw open review views in the newly chosen language. Command names follow on the next plugin load. */
+  relabelViews(): void {
+    for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) {
+      if (leaf.view instanceof ChainReviewView) leaf.view.rebuild();
+    }
+  }
+
+  /** Languages with a carried catalog — the setting offers these. */
+  languages(): string[] {
+    return Object.keys(books).sort();
   }
 
   /**
@@ -126,7 +168,7 @@ export default class ChainReviewPlugin extends Plugin {
       await this.electron().shell.openExternal(vscodeUrl(abs));
     } catch {
       const next = afterVSCodeFailure(await this.vaultPathOf(abs), abs);
-      if (next === "point-to-obsidian") new Notice("VSCode 로 열지 못했습니다 — «Obsidian» 단추로 열 수 있습니다");
+      if (next === "point-to-obsidian") new Notice(this.t("chain_review.notice_vscode_failed"));
       else await this.openWithDefault(abs); // last path — text files only (refuses the rest itself)
     }
   }
@@ -134,11 +176,25 @@ export default class ChainReviewPlugin extends Plugin {
   /** The OS default app — the last path, text files only (a script would run). */
   async openWithDefault(abs: string): Promise<void> {
     if (!isOpenable(abs)) {
-      new Notice(`글 파일이 아니라 열지 않습니다: ${abs}`);
+      new Notice(this.t("chain_review.notice_not_text", { path: abs }));
       return;
     }
     const err = await this.electron().shell.openPath(abs);
-    if (err) new Notice(`열지 못했습니다: ${err}`);
+    if (err) new Notice(this.t("chain_review.notice_open_failed", { error: err }));
+  }
+}
+
+/**
+ * The editor's UI language. getLanguage() where Obsidian has it; older builds keep it in localStorage
+ * ("language", absent for English). Null when neither can be read.
+ */
+function editorLanguage(): string | null {
+  try {
+    const fromApi = (obsidianApi as { getLanguage?: () => string }).getLanguage?.();
+    if (fromApi) return fromApi;
+    return window.localStorage.getItem("language") || "en";
+  } catch {
+    return null;
   }
 }
 
@@ -154,8 +210,22 @@ class ChainReviewSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     new Setting(containerEl)
-      .setName("저장소")
-      .setDesc("한 줄에 저장소 폴더 하나(절대경로). 비워 두면 보관함 바로 아래의 git 저장소를 읽습니다. 떼어 낸 작업 폴더는 git 이 알려 주므로 적지 않습니다.")
+      .setName(this.plugin.t("chain_review.setting_language"))
+      .setDesc(this.plugin.t("chain_review.setting_language_desc"))
+      .addDropdown((d) => {
+        d.addOption("", this.plugin.t("chain_review.language_follow_editor"));
+        for (const lang of this.plugin.languages()) d.addOption(lang, lang);
+        d.setValue(this.plugin.settings.displayLanguage).onChange(async (v) => {
+          this.plugin.settings.displayLanguage = v;
+          await this.plugin.saveSettings();
+          this.plugin.applyLanguage();
+          this.plugin.relabelViews();
+          this.display();
+        });
+      });
+    new Setting(containerEl)
+      .setName(this.plugin.t("chain_review.setting_repos"))
+      .setDesc(this.plugin.t("chain_review.setting_repos_desc"))
       .addTextArea((ta) => {
         ta.setValue(this.plugin.settings.repos.join("\n")).onChange(async (v) => {
           this.plugin.settings.repos = v.split(/\r?\n/).map((s) => s.trim()).filter((s) => s !== "");
@@ -164,8 +234,8 @@ class ChainReviewSettingTab extends PluginSettingTab {
         ta.inputEl.rows = 5;
       });
     new Setting(containerEl)
-      .setName("모든 바뀐 파일 보기")
-      .setDesc("끄면 사슬 문서(운용 · 요구 · 설계 · 시험과 그 변경이력, 추적 표)만 보입니다.")
+      .setName(this.plugin.t("chain_review.setting_show_all"))
+      .setDesc(this.plugin.t("chain_review.setting_show_all_desc"))
       .addToggle((t) =>
         t.setValue(this.plugin.settings.showAll).onChange(async (v) => {
           this.plugin.settings.showAll = v;
@@ -173,11 +243,11 @@ class ChainReviewSettingTab extends PluginSettingTab {
         }),
       );
     new Setting(containerEl)
-      .setName("diff 보기")
+      .setName(this.plugin.t("chain_review.setting_layout"))
       .addDropdown((d) =>
         d
-          .addOption("inline", "한 줄로")
-          .addOption("split", "좌우 나란히")
+          .addOption("inline", this.plugin.t("chain_review.layout_inline"))
+          .addOption("split", this.plugin.t("chain_review.layout_split"))
           .setValue(this.plugin.settings.layout)
           .onChange(async (v) => {
             this.plugin.settings.layout = v === "split" ? "split" : "inline";

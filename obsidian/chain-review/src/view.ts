@@ -19,8 +19,14 @@ interface Selected {
   file: FileChange;
 }
 
-const STATUS_LABEL: Record<string, string> = { A: "새", M: "고침", D: "지움", U: "새(추적 전)" };
-const LANE_LABEL: Record<Lane, string> = { uncommitted: "미커밋", committed: "가지의 커밋" };
+/** Catalog names (design DD-SK-15) — the words come from the chosen language's catalog. */
+const STATUS_NAME: Record<string, string> = {
+  A: "chain_review.status_added",
+  M: "chain_review.status_modified",
+  D: "chain_review.status_deleted",
+  U: "chain_review.status_untracked",
+};
+const LANE_NAME: Record<Lane, string> = { uncommitted: "chain_review.lane_uncommitted", committed: "chain_review.lane_committed" };
 
 export class ChainReviewView extends ItemView {
   plugin: ChainReviewPlugin;
@@ -69,10 +75,19 @@ export class ChainReviewView extends ItemView {
       this.resizeObs = null;
       const root = this.contentEl;
       root.empty();
-      root.createDiv({ cls: "cr-error", text: `검토 화면을 열지 못했다: ${String((e as Error)?.message ?? e)}` });
+      root.createDiv({ cls: "cr-error", text: this.plugin.t("chain_review.view_open_failed", { error: String((e as Error)?.message ?? e) }) });
       return;
     }
     // Do not wait for reading here — Obsidian waits for onOpen, and reading can take long (design DD-SK-13).
+    void this.refresh();
+  }
+
+  /** Build again in the current display language (design DD-SK-15) — after the setting changes. */
+  rebuild(): void {
+    this.stopTicker();
+    this.resizeObs?.disconnect();
+    this.resizeObs = null;
+    this.build();
     void this.refresh();
   }
 
@@ -95,13 +110,13 @@ export class ChainReviewView extends ItemView {
     root.addClass("cr-root");
 
     const bar = root.createDiv({ cls: "cr-bar" });
-    const refresh = bar.createEl("button", { text: "새로고침" });
+    const refresh = bar.createEl("button", { text: this.plugin.t("chain_review.refresh") });
     refresh.addEventListener("click", () => void this.refresh());
 
     const allLabel = bar.createEl("label", { cls: "cr-check" });
     const all = allLabel.createEl("input", { type: "checkbox" });
     all.checked = this.plugin.settings.showAll;
-    allLabel.createSpan({ text: "모든 바뀐 파일" });
+    allLabel.createSpan({ text: this.plugin.t("chain_review.show_all") });
     all.addEventListener("change", async () => {
       this.plugin.settings.showAll = all.checked;
       await this.plugin.saveSettings();
@@ -109,8 +124,8 @@ export class ChainReviewView extends ItemView {
     });
 
     const layout = bar.createEl("select");
-    layout.createEl("option", { text: "한 줄로", value: "inline" });
-    layout.createEl("option", { text: "좌우 나란히", value: "split" });
+    layout.createEl("option", { text: this.plugin.t("chain_review.layout_inline"), value: "inline" });
+    layout.createEl("option", { text: this.plugin.t("chain_review.layout_split"), value: "split" });
     layout.value = this.plugin.settings.layout;
     layout.addEventListener("change", async () => {
       this.plugin.settings.layout = layout.value === "split" ? "split" : "inline";
@@ -118,7 +133,7 @@ export class ChainReviewView extends ItemView {
       void this.renderDiff();
     });
 
-    const pop = bar.createEl("button", { text: "새 창으로" });
+    const pop = bar.createEl("button", { text: this.plugin.t("chain_review.open_window") });
     pop.addEventListener("click", () => void this.plugin.openView("window"));
 
     this.statusEl = bar.createSpan({ cls: "cr-status" });
@@ -128,7 +143,7 @@ export class ChainReviewView extends ItemView {
     this.treeEl = body.createDiv({ cls: "cr-tree" });
     this.buildBorder(body.createDiv({ cls: "cr-split-handle" }));
     this.diffEl = body.createDiv({ cls: "cr-diff" });
-    this.diffEl.createDiv({ cls: "cr-empty", text: "왼쪽에서 문서를 고르세요." });
+    this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
     this.applyTreeWidth(this.plugin.settings.treeWidth);
     // Re-hold the kept width when the window or pane changes size (design DD-SK-13 — both panes keep a minimum).
     // From the leaf's own window, so it runs in a pop-out too.
@@ -169,9 +184,9 @@ export class ChainReviewView extends ItemView {
   private buildBorder(handle: HTMLElement): void {
     handle.setAttr("role", "separator");
     handle.setAttr("aria-orientation", "vertical");
-    handle.setAttr("aria-label", "목록 폭 — 끌거나 화살표 키");
+    handle.setAttr("aria-label", this.plugin.t("chain_review.tree_border_label"));
     handle.tabIndex = 0;
-    handle.title = "끌어서 목록 폭을 바꾼다 · 화살표 키 · Home 은 처음 폭";
+    handle.title = this.plugin.t("chain_review.tree_border_title");
     let startX = 0;
     let startW = 0;
     let dragging = false;
@@ -218,11 +233,11 @@ export class ChainReviewView extends ItemView {
   async refresh(): Promise<void> {
     if (this.busy) return;
     this.busy = true;
-    this.statusEl.setText("읽는 중…");
+    this.statusEl.setText(this.plugin.t("chain_review.reading"));
     try {
       const repos = this.plugin.repoList();
       if (repos.length === 0) {
-        this.statusEl.setText("읽을 저장소가 없습니다 — 설정에서 적으세요.");
+        this.statusEl.setText(this.plugin.t("chain_review.no_repos"));
         this.treeEl.empty();
         return;
       }
@@ -234,7 +249,7 @@ export class ChainReviewView extends ItemView {
       const tick = () => {
         const sec = Math.round((Date.now() - t0) / 1000);
         const name = path.basename(repos[Math.min(at, repos.length - 1)]);
-        this.statusEl.setText(`읽는 중 ${at + 1}/${repos.length} · ${name} · ${sec}초`);
+        this.statusEl.setText(this.plugin.t("chain_review.reading_progress", { at: at + 1, total: repos.length, name, sec }));
       };
       tick();
       this.stopTicker();
@@ -245,11 +260,17 @@ export class ChainReviewView extends ItemView {
         if (at < repos.length) tick();
       });
       this.stopTicker();
-      this.statusEl.setText(`저장소 ${repos.length}개 · ${Math.round((Date.now() - t0) / 1000)}초 · ${new Date().toLocaleTimeString()}`);
+      this.statusEl.setText(
+        this.plugin.t("chain_review.read_done", {
+          count: repos.length,
+          sec: Math.round((Date.now() - t0) / 1000),
+          time: new Date().toLocaleTimeString(),
+        }),
+      );
       if (this.selected) await this.renderDiff();
     } catch (e) {
       this.stopTicker();
-      this.statusEl.setText(`읽지 못했습니다: ${String((e as Error).message ?? e)}`);
+      this.statusEl.setText(this.plugin.t("chain_review.read_failed", { error: String((e as Error).message ?? e) }));
     } finally {
       this.busy = false;
     }
@@ -279,32 +300,43 @@ export class ChainReviewView extends ItemView {
     const total = shown[0] + shown[1];
     const wtEl = parent.createEl("details", { cls: "cr-wt" });
     wtEl.open = total > 0 || big;
-    const label = `${wt.branch ?? "(detached)"} — ${path.basename(wt.path)}${wt.isMain ? " · 원래 폴더" : ""}`;
-    const sum = wtEl.createEl("summary", { text: total > 0 ? `${label} (${total})` : `${label} · 변경 없음` });
+    const label = this.plugin.t(wt.isMain ? "chain_review.worktree_label_original" : "chain_review.worktree_label", {
+      branch: wt.branch ?? this.plugin.t("chain_review.detached"),
+      folder: path.basename(wt.path),
+    });
+    const sum = wtEl.createEl("summary", { text: this.plugin.t(total > 0 ? "chain_review.worktree_count" : "chain_review.worktree_unchanged", { label, total }) });
     sum.title = wt.path;
     if (wt.error) wtEl.createDiv({ cls: "cr-error", text: wt.error });
-    if (wt.baseNote) wtEl.createDiv({ cls: "cr-note", text: `가지의 커밋: ${wt.baseNote}` });
+    if (wt.baseNote) wtEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.base_note", { note: this.plugin.say(wt.baseNote) }) });
     for (const lane of ["uncommitted", "committed"] as Lane[]) {
       const n = wt.oversize[lane];
       if (n !== undefined) {
-        wtEl.createDiv({ cls: "cr-note", text: `${LANE_LABEL[lane]}: 파일 ${n}개 — 기준을 확인하라(${wt.baseLabel ?? "기준 없음"})` });
+        wtEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.lane_oversize", {
+            lane: this.plugin.t(LANE_NAME[lane]),
+            count: n,
+            base: wt.baseLabel ?? this.plugin.t("chain_review.no_base"),
+          }),
+        });
         continue;
       }
       const files = this.visible(wt.lanes[lane]);
       if (files.length === 0) continue;
-      const laneName = lane === "committed" && wt.baseLabel ? `${LANE_LABEL[lane]} (${wt.baseLabel} 에서 갈린 뒤)` : LANE_LABEL[lane];
+      const laneName =
+        lane === "committed" && wt.baseLabel
+          ? this.plugin.t("chain_review.lane_since", { lane: this.plugin.t(LANE_NAME[lane]), base: wt.baseLabel })
+          : this.plugin.t(LANE_NAME[lane]);
       const laneEl = wtEl.createDiv({ cls: "cr-lane" });
       laneEl.createDiv({ cls: "cr-lane-name", text: laneName });
       for (const f of files) {
         const row = laneEl.createDiv({ cls: "cr-file" });
         if (this.isSelected(rep.repo, wt.path, lane, f)) row.addClass("is-selected");
-        row.createSpan({ cls: `cr-badge cr-badge-${f.status}`, text: STATUS_LABEL[f.status] ?? f.status });
+        row.createSpan({ cls: `cr-badge cr-badge-${f.status}`, text: STATUS_NAME[f.status] ? this.plugin.t(STATUS_NAME[f.status]) : f.status });
         row.createSpan({ cls: "cr-path", text: f.path });
         const counts = row.createSpan({ cls: "cr-counts" });
         // Units next to the counts: the tree counts lines, the diff head counts characters (design DD-SK-13).
-        if (f.added !== null) counts.createSpan({ cls: "cr-n-add", text: `+${f.added}줄` });
-        if (f.removed !== null) counts.createSpan({ cls: "cr-n-del", text: ` −${f.removed}줄` });
-        row.title = `${f.path} · 줄 수`;
+        if (f.added !== null) counts.createSpan({ cls: "cr-n-add", text: this.plugin.t("chain_review.lines_added", { n: f.added }) });
+        if (f.removed !== null) counts.createSpan({ cls: "cr-n-del", text: " " + this.plugin.t("chain_review.lines_removed", { n: f.removed }) });
+        row.title = this.plugin.t("chain_review.lines_title", { path: f.path });
         row.addEventListener("click", () => {
           this.selected = { repo: rep.repo, worktree: wt.path, lane, file: f };
           this.renderTree();
@@ -326,30 +358,31 @@ export class ChainReviewView extends ItemView {
     el.empty();
     const head = el.createDiv({ cls: "cr-diff-head" });
     head.createSpan({ cls: "cr-diff-title", text: s.file.path });
-    head.createSpan({ cls: "cr-diff-lane", text: ` · ${LANE_LABEL[s.lane]} · ${path.basename(s.worktree)}` });
+    head.createSpan({ cls: "cr-diff-lane", text: ` · ${this.plugin.t(LANE_NAME[s.lane])} · ${path.basename(s.worktree)}` });
     // Open: two buttons (design DD-SK-13). Obsidian only when a vault path reaches the same file.
     const abs = this.review.absPath(s.repo, s.worktree, s.lane, s.file.path);
-    const inObsidian = head.createEl("button", { text: "Obsidian 에서" });
-    const inVSCode = head.createEl("button", { text: "VSCode 에서" });
+    const inObsidian = head.createEl("button", { text: this.plugin.t("chain_review.open_in_obsidian") });
+    const inVSCode = head.createEl("button", { text: this.plugin.t("chain_review.open_in_vscode") });
     if (!abs) {
       inObsidian.disabled = true;
       inVSCode.disabled = true;
-      inObsidian.title = inVSCode.title = "지운 파일이라 열 문서가 없습니다";
+      inObsidian.title = inVSCode.title = this.plugin.t("chain_review.deleted_nothing_to_open");
     } else {
       inObsidian.disabled = true;
-      inObsidian.title = "보관함 안 자리를 찾는 중…";
+      inObsidian.title = this.plugin.t("chain_review.finding_vault_path");
       void this.plugin.vaultPathOf(abs).then((rel) => {
         inObsidian.disabled = rel === null;
-        inObsidian.title = rel === null ? "보관함 밖 — Obsidian 이 열 수 없다(떼어 낸 작업 폴더 등)" : `보관함의 ${rel}`;
+        inObsidian.title = 
+          rel === null ? this.plugin.t("chain_review.outside_vault_title") : this.plugin.t("chain_review.in_vault", { path: rel });
       });
       inObsidian.addEventListener("click", async () => {
         try {
-          if (!(await this.plugin.openInObsidian(abs))) new Notice("보관함 밖 — Obsidian 이 열 수 없다");
+          if (!(await this.plugin.openInObsidian(abs))) new Notice(this.plugin.t("chain_review.outside_vault"));
         } catch (e) {
           new Notice(String((e as Error).message ?? e));
         }
       });
-      inVSCode.title = "vscode:// 주소로 연다";
+      inVSCode.title = this.plugin.t("chain_review.vscode_title");
       inVSCode.addEventListener("click", async () => {
         try {
           await this.plugin.openInVSCode(abs);
@@ -368,11 +401,11 @@ export class ChainReviewView extends ItemView {
       return;
     }
     const c = countChars(hunks);
-    countsEl.createSpan({ cls: "cr-n-add", text: ` +${c.added}자` });
-    countsEl.createSpan({ cls: "cr-n-del", text: ` −${c.removed}자` });
-    countsEl.title = "더한 · 지운 글자 수(빈칸 제외)";
+    countsEl.createSpan({ cls: "cr-n-add", text: " " + this.plugin.t("chain_review.chars_added", { n: c.added }) });
+    countsEl.createSpan({ cls: "cr-n-del", text: " " + this.plugin.t("chain_review.chars_removed", { n: c.removed }) });
+    countsEl.title = this.plugin.t("chain_review.chars_title");
     if (hunks.length === 0) {
-      el.createDiv({ cls: "cr-empty", text: "글의 차이가 없습니다(줄 끝이나 권한만 바뀌었을 수 있습니다)." });
+      el.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.no_text_change") });
       return;
     }
     const split = this.plugin.settings.layout === "split";
@@ -381,8 +414,8 @@ export class ChainReviewView extends ItemView {
       const r = hunkRange(h);
       // The heading goes through the same anchor path as body lines — hidden anchors become a small mark.
       const parts: string[] = [];
-      if (r.old) parts.push(`옛 ${r.old[0]}–${r.old[1]}`);
-      if (r.new) parts.push(`새 ${r.new[0]}–${r.new[1]}`);
+      if (r.old) parts.push(this.plugin.t("chain_review.range_old", { from: r.old[0], to: r.old[1] }));
+      if (r.new) parts.push(this.plugin.t("chain_review.range_new", { from: r.new[0], to: r.new[1] }));
       const hunkEl = el.createDiv({ cls: "cr-hunk" });
       const range = parts.join(" · ");
       if (!h.title) hunkEl.appendText(range || "…");

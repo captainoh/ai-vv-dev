@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, readdirSync, statSync, existsSync, rmSync, unlinkSync, utimesSync, symlinkSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, existsSync, rmSync, unlinkSync, utimesSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
 
@@ -25,6 +25,8 @@ import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorce
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
 import { MIN_DIFF_WIDTH, MIN_TREE_WIDTH, clampTreeWidth } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
+import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
+import type { Books } from "../src/engine/i18n.ts";
 
 /** A made-up hidden anchor — built from pieces so the doc checker does not read it as a reference. */
 const FAKE = "<!--" + "r" + "1234567890" + "12" + "-->";
@@ -367,7 +369,7 @@ test("no upstream: the committed lane is empty and says so", async () => {
     const rep = await collectRepo(fx.repo);
     const main = rep.worktrees.find((w) => w.isMain)!;
     assert.equal(main.base, null);
-    assert.equal(main.baseNote, "원격 없음");
+    assert.deepEqual(main.baseNote, { name: "chain_review.base_no_remote" });
     assert.equal(main.lanes.committed.length, 0);
   } finally {
     rmSync(fx.root, { recursive: true, force: true });
@@ -492,4 +494,152 @@ test("after VSCode fails and the vault does not reach the file, only a text file
   assert.equal(afterVSCodeFailure(null, "C:/wt/scripts/x.py"), "refuse");
   assert.equal(isOpenable("a.md"), true);
   assert.equal(isOpenable("a.exe"), false);
+});
+
+// ---------- screen-text language (design DD-SK-15) ----------
+// Tests assert names, not sentences. The one sentence check is «the Korean catalog says what the screen said before».
+
+const CATALOG_DIR = path.resolve(import.meta.dirname, "..", "..", "..", "scripts", "messages");
+
+/** The catalogs as the build carries them: every language file, chain_review.* names only. */
+function carried(dir = CATALOG_DIR): Books {
+  const books: Books = {};
+  for (const f of readdirSync(dir)) {
+    if (!f.endsWith(".json")) continue;
+    books[f.slice(0, -5)] = ownNames(JSON.parse(readFileSync(path.join(dir, f), "utf8")));
+  }
+  return books;
+}
+
+/** Every chain_review.* name the plugin source asks for. */
+function namesInSource(): Set<string> {
+  const names = new Set<string>();
+  const walk = (d: string) => {
+    for (const e of readdirSync(d)) {
+      const p = path.join(d, e);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (p.endsWith(".ts")) {
+        for (const m of readFileSync(p, "utf8").matchAll(/"(chain_review\.[a-z_]+)"/g)) names.add(m[1]);
+      }
+    }
+  };
+  walk(path.resolve(import.meta.dirname, "..", "src"));
+  return names;
+}
+
+test("language: setting → editor → Korean, passing over a language with no catalog", () => {
+  const books: Books = { ko: {}, en: {}, ja: {} };
+  assert.equal(pickLanguage(books, "ja", "en"), "ja");
+  assert.equal(pickLanguage(books, "", "en"), "en");
+  assert.equal(pickLanguage(books, null, "en-GB"), "en"); // a regional value falls back to its base
+  assert.equal(pickLanguage(books, "xx", "en"), "en"); // setting has no catalog → editor
+  assert.equal(pickLanguage(books, "xx", "yy"), DEFAULT_LANGUAGE); // neither → Korean
+  assert.equal(pickLanguage(books, undefined, null), DEFAULT_LANGUAGE);
+});
+
+test("language: a missing name comes out as the name; slots fill and unknown slots stay", () => {
+  const book = { "chain_review.a": "A {x} {y}" };
+  assert.equal(say(book, "chain_review.a", { x: 1 }), "A 1 {y}");
+  assert.equal(say(book, "chain_review.none"), "chain_review.none");
+  assert.equal(sayMsg(book, { name: "chain_review.a", args: { x: "p", y: "q" } }), "A p q");
+  assert.equal(fill("{a}{a}", { a: 2 }), "22");
+});
+
+test("language: every name the source asks for is in every carried catalog", () => {
+  const books = carried();
+  assert.ok(books.ko && books.en, "ko and en catalogs are carried");
+  const used = namesInSource();
+  assert.ok(used.size > 0);
+  for (const [lang, book] of Object.entries(books)) {
+    for (const name of used) assert.ok(Object.hasOwn(book, name), `${lang} lacks ${name}`);
+    for (const name of Object.keys(book)) assert.ok(name.startsWith(NAME_PREFIX));
+  }
+});
+
+test("language: the build carries only this window's names", () => {
+  assert.deepEqual(ownNames({ "chain_review.x": "1", "D1.desc": "2" }), { "chain_review.x": "1" });
+});
+
+test("language: one more catalog file adds a language with no code change", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "cr-lang-"));
+  try {
+    for (const f of readdirSync(CATALOG_DIR)) writeFileSync(path.join(dir, f), readFileSync(path.join(CATALOG_DIR, f)));
+    const zz: Record<string, string> = {};
+    for (const k of Object.keys(carried().ko)) zz[k] = "ZZ " + k;
+    writeFileSync(path.join(dir, "zz.json"), JSON.stringify(zz));
+    const books = carried(dir);
+    const lang = pickLanguage(books, "zz", null);
+    assert.equal(lang, "zz");
+    assert.equal(say(books[lang], "chain_review.refresh"), "ZZ chain_review.refresh");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+/** The screen text before the move to the catalog: name, slot values, what the screen said. */
+const BEFORE_MOVE: [string, Record<string, string | number> | undefined, string][] = [
+  ["chain_review.command_open", undefined, "검토 화면 열기"],
+  ["chain_review.command_open_window", undefined, "검토 화면을 새 창으로"],
+  ["chain_review.notice_vscode_failed", undefined, "VSCode 로 열지 못했습니다 — «Obsidian» 단추로 열 수 있습니다"],
+  ["chain_review.notice_not_text", { path: "P" }, "글 파일이 아니라 열지 않습니다: P"],
+  ["chain_review.notice_open_failed", { error: "E" }, "열지 못했습니다: E"],
+  ["chain_review.setting_repos", undefined, "저장소"],
+  ["chain_review.setting_show_all", undefined, "모든 바뀐 파일 보기"],
+  ["chain_review.setting_layout", undefined, "diff 보기"],
+  ["chain_review.layout_inline", undefined, "한 줄로"],
+  ["chain_review.layout_split", undefined, "좌우 나란히"],
+  ["chain_review.status_added", undefined, "새"],
+  ["chain_review.status_modified", undefined, "고침"],
+  ["chain_review.status_deleted", undefined, "지움"],
+  ["chain_review.status_untracked", undefined, "새(추적 전)"],
+  ["chain_review.lane_uncommitted", undefined, "미커밋"],
+  ["chain_review.lane_committed", undefined, "가지의 커밋"],
+  ["chain_review.view_open_failed", { error: "E" }, "검토 화면을 열지 못했다: E"],
+  ["chain_review.refresh", undefined, "새로고침"],
+  ["chain_review.show_all", undefined, "모든 바뀐 파일"],
+  ["chain_review.open_window", undefined, "새 창으로"],
+  ["chain_review.pick_document", undefined, "왼쪽에서 문서를 고르세요."],
+  ["chain_review.tree_border_label", undefined, "목록 폭 — 끌거나 화살표 키"],
+  ["chain_review.tree_border_title", undefined, "끌어서 목록 폭을 바꾼다 · 화살표 키 · Home 은 처음 폭"],
+  ["chain_review.reading", undefined, "읽는 중…"],
+  ["chain_review.no_repos", undefined, "읽을 저장소가 없습니다 — 설정에서 적으세요."],
+  ["chain_review.reading_progress", { at: 1, total: 2, name: "r", sec: 3 }, "읽는 중 1/2 · r · 3초"],
+  ["chain_review.read_done", { count: 2, sec: 3, time: "T" }, "저장소 2개 · 3초 · T"],
+  ["chain_review.read_failed", { error: "E" }, "읽지 못했습니다: E"],
+  ["chain_review.detached", undefined, "(detached)"],
+  ["chain_review.worktree_label_original", { branch: "main", folder: "f" }, "main — f · 원래 폴더"],
+  ["chain_review.worktree_label", { branch: "b", folder: "f" }, "b — f"],
+  ["chain_review.worktree_count", { label: "L", total: 3 }, "L (3)"],
+  ["chain_review.worktree_unchanged", { label: "L" }, "L · 변경 없음"],
+  ["chain_review.base_note", { note: "N" }, "가지의 커밋: N"],
+  ["chain_review.base_detached", undefined, "가지 없음(detached)"],
+  ["chain_review.base_no_remote", undefined, "원격 없음"],
+  ["chain_review.base_no_original_branch", undefined, "원래 폴더의 가지 없음"],
+  ["chain_review.base_ref_missing", { ref: "R" }, "R 를 찾지 못함"],
+  ["chain_review.base_no_merge_base", { ref: "R" }, "R 와 갈린 점 없음"],
+  ["chain_review.lane_oversize", { lane: "미커밋", count: 9, base: "기준 없음" }, "미커밋: 파일 9개 — 기준을 확인하라(기준 없음)"],
+  ["chain_review.no_base", undefined, "기준 없음"],
+  ["chain_review.lane_since", { lane: "가지의 커밋", base: "origin/main" }, "가지의 커밋 (origin/main 에서 갈린 뒤)"],
+  ["chain_review.lines_added", { n: 4 }, "+4줄"],
+  ["chain_review.lines_removed", { n: 4 }, "−4줄"],
+  ["chain_review.lines_title", { path: "a.md" }, "a.md · 줄 수"],
+  ["chain_review.open_in_obsidian", undefined, "Obsidian 에서"],
+  ["chain_review.open_in_vscode", undefined, "VSCode 에서"],
+  ["chain_review.deleted_nothing_to_open", undefined, "지운 파일이라 열 문서가 없습니다"],
+  ["chain_review.finding_vault_path", undefined, "보관함 안 자리를 찾는 중…"],
+  ["chain_review.outside_vault_title", undefined, "보관함 밖 — Obsidian 이 열 수 없다(떼어 낸 작업 폴더 등)"],
+  ["chain_review.in_vault", { path: "a.md" }, "보관함의 a.md"],
+  ["chain_review.outside_vault", undefined, "보관함 밖 — Obsidian 이 열 수 없다"],
+  ["chain_review.vscode_title", undefined, "vscode:// 주소로 연다"],
+  ["chain_review.chars_added", { n: 5 }, "+5자"],
+  ["chain_review.chars_removed", { n: 5 }, "−5자"],
+  ["chain_review.chars_title", undefined, "더한 · 지운 글자 수(빈칸 제외)"],
+  ["chain_review.no_text_change", undefined, "글의 차이가 없습니다(줄 끝이나 권한만 바뀌었을 수 있습니다)."],
+  ["chain_review.range_old", { from: 1, to: 2 }, "옛 1–2"],
+  ["chain_review.range_new", { from: 1, to: 2 }, "새 1–2"],
+];
+
+test("language: the Korean catalog says what the screen said before the move (the one sentence check)", () => {
+  const ko = carried().ko;
+  for (const [name, args, before] of BEFORE_MOVE) assert.equal(say(ko, name, args), before, name);
 });

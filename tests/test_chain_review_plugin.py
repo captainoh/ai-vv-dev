@@ -79,7 +79,7 @@ class PopoutSafe(unittest.TestCase):
         self.assertIsNotNone(m, "view.ts 에서 onOpen 을 못 찾았다")
         body = m.group(1)
         self.assertIn("catch", body)
-        self.assertIn("검토 화면을 열지 못했다", body)
+        self.assertIn("chain_review.view_open_failed", body)  # 이름을 단언한다 — 문장은 사전이 갖는다(DD-SK-15)
         self.assertIn('this.trace("onOpen")', body)
         self.assertRegex(text, r"console\.info\(`\[chain-review\] \$\{what\} · \$\{where\} · \$\{id\}`\)")
 

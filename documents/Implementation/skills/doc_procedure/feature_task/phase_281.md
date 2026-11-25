@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-25
-status: draft
+status: closed
 ---
 
-## Phase 281 — 검토 화면의 진행 상태 보기와 오른쪽 탭 (진행 중)
+## Phase 281 ✅ — 검토 화면의 진행 상태 보기와 오른쪽 탭 (2026-11-25)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -13,7 +13,7 @@ status: draft
 | **조율** | [계획서](../../../../Works/chain_review_layout_i18n/work_plan.md)<!--r515171758089--> — `Q-512` · `Q-526` 의 Phase 중 셋째(차례 281 → 283 → 284 → 282) |
 | **요구** | [SR-237]<!--r699826138028--> |
 | **변경 대상** | `obsidian/chain-review/src/engine/progress.ts`(새) · `obsidian/chain-review/src/engine/collect.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` |
-| **상태** | **진행 중**(2026-11-25) |
+| **상태** | **닫았다**(2026-11-25) — 상한 둘 보완 승인(«상한 300 · 32 KB 승인») · 단계 표(«구조 낱말 더함») · 사람의 손 확인은 Phase 284 끝에서 묶어 받는다(계획서 14.5) |
 
 ---
 
@@ -53,7 +53,9 @@ status: draft
 - **사전** — 새 이름 9.
 - **시험** — 엔진 시험 4 더함(일 폴더 · 머리 · 이름 밖 파일과 닫힌 Phase 를 읽지 않음 · `.git` 이 바뀌지 않음 · 상한).
   - 결과: `node --test` 41 통과 · Python 시험 둘 13 통과 · `npm run build` 성공(`main.js` 91.6 KB).
-- 단계 표는 찾는 법이 정해질 때까지 보이지 않는다(플러그인의 `stageWords` 가 빈 목록).
+- 단계 표(2026-11-25 · 사람 «구조 낱말 더함»): 구조 낱말 `section.stages` 를 ko · en 에 더하고, 빌드가 모든 언어의 그 낱말을 싣는다 · 엔진 시험 1 더함(42 통과).
+- 상한 둘(사람 «상한 300 · 32 KB 승인»): 설계 문장을 고쳤다 — 코드 상수는 처음부터 그 값이다.
+- 이 Phase 가 요구 [SR-237]<!--r699826138028--> 를 충족시킨다(설계 [DD-SK-16]<!--r346509778346-->) — 사람의 손 확인은 Phase 284 끝에서 묶어 받는다.
 
 ## 용어 요약표
 

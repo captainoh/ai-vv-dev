@@ -4,7 +4,7 @@
 import { readFile } from "node:fs/promises";
 import * as path from "node:path";
 import { git } from "./git.ts";
-import { allAdded, allRemoved, nearestHeading, parsePorcelain, wordDiffArgs } from "./worddiff.ts";
+import { allAdded, allRemoved, nearestHeading, parsePorcelain, renumber, wordDiffArgs } from "./worddiff.ts";
 import type { Hunk } from "./worddiff.ts";
 import type { Msg } from "./i18n.ts";
 
@@ -357,6 +357,12 @@ export class Review {
     } else {
       if (!wt.base) return [];
       hunks = parsePorcelain(await git(wt.path, "diff-tree", ["-r", "-p", ...wordDiffArgs(context), wt.base, "HEAD", "--", rel]));
+    }
+    // Line numbers from the old and new text — git's word diff glues lines and hides which side an empty one is on.
+    // A new or deleted file read whole above is numbered already.
+    if (file.status !== "U" && !(lane === "uncommitted" && file.status === "D")) {
+      const t = await this.texts(repo, worktree, lane, rel);
+      hunks = renumber(hunks, t.old, t.neu); // design DD-SK-13 line-number norm (Phase 294)
     }
     await this.fillTitles(wt, lane, file, rel, hunks);
     return hunks;

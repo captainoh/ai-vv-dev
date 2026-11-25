@@ -2,6 +2,8 @@
 // Input is `git diff --word-diff=porcelain` output. Output is plain data — the view puts it on screen
 // as text only, never as HTML.
 
+import { diffTexts, textLines } from "./mdtree.ts";
+
 export type SegKind = "ctx" | "add" | "del";
 
 export interface Segment {
@@ -240,4 +242,64 @@ export function splitAnchors(text: string): TextPart[] {
   }
   if (at < text.length) parts.push({ anchor: false, text: text.slice(at) });
   return parts;
+}
+
+// ---------- line numbers from the engine's line alignment (design DD-SK-13 line-number norm · Phase 294) ----------
+
+/**
+ * Renumber word-diff lines from the old and new text (design DD-SK-13 — «몇 행» must hold). git's word diff gives an
+ * added or removed empty line as a bare «~» (which side is not in the row) and leaves out removed line breaks, so a
+ * removed line and the changed line under it come as one row. Each row's old text and new text are matched to the
+ * next lines of the old and new file in turn — a glued row takes as many lines as it joins and gets the first one's
+ * number; a bare row goes to the side the engine's own line comparison says changed. The segments are never touched;
+ * a hunk that does not match is left as it was.
+ */
+export function renumber(hunks: Hunk[], oldText: string, newText: string): Hunk[] {
+  const a = textLines(oldText);
+  const b = textLines(newText);
+  const { oldSide, newSide } = diffTexts(oldText, newText);
+  return hunks.map((h) => renumberHunk(h, a, b, oldSide.changed, newSide.changed) ?? h);
+}
+
+function renumberHunk(h: Hunk, a: string[], b: string[], oldChanged: Set<number>, newChanged: Set<number>): Hunk | null {
+  let i = Math.max(h.oldStart - 1, 0);
+  let j = Math.max(h.newStart - 1, 0);
+  // Take the next lines of one side until they join into `text`; null when they do not.
+  const take = (lines: string[], at: number, text: string): number | null => {
+    if (text === "") return at < lines.length && lines[at] === "" ? at + 1 : null;
+    let acc = "";
+    let k = at;
+    while (acc.length < text.length && k < lines.length) acc += lines[k++];
+    return acc === text ? k : null;
+  };
+  const out: DiffLine[] = [];
+  for (const l of h.lines) {
+    const oldText = l.segments.filter((g) => g.kind !== "add").map((g) => g.text).join("");
+    const newText = l.segments.filter((g) => g.kind !== "del").map((g) => g.text).join("");
+    if (l.segments.length === 0) {
+      // An empty row: a kept empty line (both sides unchanged), or an added or removed one — the engine says which.
+      const keptBoth = a[i] === "" && b[j] === "" && !oldChanged.has(i + 1) && !newChanged.has(j + 1);
+      if (keptBoth) out.push({ segments: l.segments, oldNo: ++i, newNo: ++j });
+      else if (a[i] === "" && oldChanged.has(i + 1)) out.push({ segments: l.segments, oldNo: ++i, newNo: null });
+      else if (b[j] === "" && newChanged.has(j + 1)) out.push({ segments: l.segments, oldNo: null, newNo: ++j });
+      else return null;
+      continue;
+    }
+    let oldNo: number | null = null;
+    let newNo: number | null = null;
+    if (l.oldNo !== null) {
+      const next = take(a, i, oldText);
+      if (next === null) return null;
+      oldNo = i + 1;
+      i = next;
+    }
+    if (l.newNo !== null) {
+      const next = take(b, j, newText);
+      if (next === null) return null;
+      newNo = j + 1;
+      j = next;
+    }
+    out.push({ segments: l.segments, oldNo, newNo });
+  }
+  return { ...h, lines: out };
 }

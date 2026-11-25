@@ -21,7 +21,7 @@ import {
   parseWorktrees,
   safeRelPath,
 } from "../src/engine/collect.ts";
-import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide } from "../src/engine/worddiff.ts";
+import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
 import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, findReadingRow, rowKind, rulerMarks, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
@@ -1259,4 +1259,45 @@ test("mdtree: the engine's own comparison — lines by Myers, words inside a cha
   // Empty texts and an untouched text.
   assert.deepEqual(diffTexts("", "a\n").order.map((o) => [o.oldNo, o.newNo]), [[null, 1]]);
   assert.equal(diffTexts("a\nb\n", "a\nb\n").order.every((o) => !o.changed), true);
+});
+
+test("worddiff: line numbers from the old and new text — glued rows and mixed empty lines (Phase 294)", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "cr-num-"));
+  try {
+    const cases: Array<[string, string]> = [
+      // a removed line glued to the changed line under it (git leaves the removed line breaks out)
+      [["# A", "", "## B", "", "gone one", "gone two", "", "plain text here", "tail", ""].join("\n"), ["# A", "", "## B", "", "plain **text** here", "tail", ""].join("\n")],
+      // an empty line removed in one place and two added in another — bare rows of both kinds in one hunk
+      [["p", "", "q", "end", ""].join("\n"), ["p", "q", "", "", "r", "end", ""].join("\n")],
+    ];
+    for (const [oldText, newText] of cases) {
+      writeFileSync(path.join(dir, "old.md"), oldText);
+      writeFileSync(path.join(dir, "new.md"), newText);
+      let out = "";
+      try {
+        execFileSync("git", ["-c", "core.autocrlf=false", "diff", "--no-index", ...wordDiffArgs(1_000_000), "old.md", "new.md"], { cwd: dir, encoding: "utf8" });
+      } catch (e) {
+        out = (e as { stdout: string }).stdout; // --no-index exits 1 when the files differ
+      }
+      const raw = parsePorcelain(out);
+      const fixed = renumber(raw, oldText, newText);
+      const oldRows = oldText.replace(/\n$/, "").split("\n");
+      const newRows = newText.replace(/\n$/, "").split("\n");
+      for (const l of fixed[0].lines) {
+        const o = l.segments.filter((g) => g.kind !== "add").map((g) => g.text).join("");
+        const n = l.segments.filter((g) => g.kind !== "del").map((g) => g.text).join("");
+        // Each numbered row starts at the line its number says; the last row of each side is the file's last line.
+        if (l.oldNo !== null) assert.ok(o.startsWith(oldRows[l.oldNo - 1]), `old ${l.oldNo}: ${o}`);
+        if (l.newNo !== null) assert.ok(n.startsWith(newRows[l.newNo - 1]), `new ${l.newNo}: ${n}`);
+      }
+      const lastOld = Math.max(...fixed[0].lines.map((l) => l.oldNo ?? 0));
+      const lastNew = Math.max(...fixed[0].lines.map((l) => l.newNo ?? 0));
+      assert.equal(lastOld, oldRows.length);
+      assert.equal(lastNew, newRows.length);
+      // The words are what git gave — untouched.
+      assert.deepEqual(fixed[0].lines.map((l) => l.segments), raw[0].lines.map((l) => l.segments));
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

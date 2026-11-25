@@ -6,7 +6,7 @@
 import { git } from "./git.ts";
 import { LANE_CAP, PathRefused, frontmatterType, isChainDoc, parseNameStatus, parseNumstat, readHeadText, revOk, samePath, upstreamOf } from "./collect.ts";
 import type { FileChange, Review, WorktreeInfo } from "./collect.ts";
-import { allAdded, allRemoved, nearestHeading, parsePorcelain, wordDiffArgs } from "./worddiff.ts";
+import { allAdded, allRemoved, nearestHeading, parsePorcelain, renumber, wordDiffArgs } from "./worddiff.ts";
 import type { Hunk } from "./worddiff.ts";
 
 /** Commits read at first; «more» adds this many again (design DD-SK-14 — the cap is this named constant). */
@@ -199,7 +199,10 @@ export class HistoryBook {
     const list = this.files.get(`${r}\0${sha}`);
     const file = Array.isArray(list) ? list.find((f) => f.path === rel) : undefined;
     if (!file) throw new PathRefused(`not in the commit's file list: ${rel}`);
-    return commitDiff(r, c, file, context);
+    const hunks = await commitDiff(r, c, file, context);
+    // Line numbers from the old and new text (design DD-SK-13 line-number norm · Phase 294).
+    const t = await this.texts(repo, sha, rel);
+    return renumber(hunks, t.old, t.neu);
   }
 
   /**

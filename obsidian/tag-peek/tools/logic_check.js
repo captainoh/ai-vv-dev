@@ -131,7 +131,7 @@ for (const f of files) {
 console.log("\n=== 2. maskCode — 코드 자리를 지우는가 ===");
 {
   const sample = [
-    "본문 [체계 §4.6]<!--r111260224460--> 이다",
+    "본문 [체계 §5.6]<!--r111260224460--> 이다",
     "```markdown",
     "#### 3.7.3 구성 [구성]<!--t478213905566-->",
     "```",
@@ -251,9 +251,9 @@ check("닻 없는 참조 0건", dead === 0, JSON.stringify([...deadNums].slice(0
 // 그래서 실측 발동 건수가 0 이어도 정상이다.
 console.log("  (참고) no_check 가드 발동: " + skipped + "건");
 {
-  const synth = "본보기 [체계 §4.6]<!--r111260224460--> 이렇게 쓴다  <!--tag:no_check,fixed-->";
+  const synth = "본보기 [체계 §5.6]<!--r111260224460--> 이렇게 쓴다  <!--tag:no_check,fixed-->";
   check("no_check 가드가 합성 사례를 걸러낸다", RE_NO_CHECK.test(synth));
-  const plain = "진짜 참조 [체계 §4.6]<!--r111260224460--> 다  <!--tag:fixed-->";
+  const plain = "진짜 참조 [체계 §5.6]<!--r111260224460--> 다  <!--tag:fixed-->";
   check("fixed 만 붙은 줄은 «걸러내지 않는다»(진짜 참조다)", !RE_NO_CHECK.test(plain));
 }
 
@@ -262,7 +262,7 @@ console.log("  (참고) no_check 가드 발동: " + skipped + "건");
 console.log("\n=== 7. 형태 2/3 판별 ===");
 {
   const L =
-    "클릭 [체계 §4.6](04a_checks.md)<!--r111260224460--> 과 비클릭 [체계 §4.3]<!--r578290112078--> 이 한 줄에";
+    "클릭 [체계 §5.6](04a_checks.md)<!--r111260224460--> 과 비클릭 [체계 §5.3]<!--r578290112078--> 이 한 줄에";
   RE_REF.lastIndex = 0;
   const got = [];
   let m;
@@ -274,7 +274,7 @@ console.log("\n=== 7. 형태 2/3 판별 ===");
 
 console.log("\n=== 8. 중첩형(규격 밖)에 걸려 넘어지지 않는가 ===");
 {
-  const L = "[[체계 §3.15]<!--r684398677296-->](03b_non_chain.md)";
+  const L = "[[체계 §4.15]<!--r684398677296-->](03b_non_chain.md)";
   RE_REF.lastIndex = 0;
   let n = 0, guard = 0;
   while (RE_REF.exec(L) && ++guard < 50) n++;
@@ -388,9 +388,9 @@ console.log("\n=== 11. 소스 모드 정규식 ===");
   // buildEditorExtension 안의 것과 «같은» 모양이어야 한다
   const RE_SRC = /(?:\[[^\[\]\n]+\](?:\([^)\n]*\))?)?<!--r(\d{12,})-->|Tag\[r(\d{12,})\]/g;
   const src = [
-    "클릭 [체계 §4.6](04a_checks.md)<!--r111260224460--> 과",
-    "비클릭 [체계 §4.3]<!--r578290112078--> 과",
-    "| **대상** | 체계 §4.1<!--r813540782699--> |",
+    "클릭 [체계 §5.6](04a_checks.md)<!--r111260224460--> 과",
+    "비클릭 [체계 §5.3]<!--r578290112078--> 과",
+    "| **대상** | 체계 §5.3.1<!--r813540782699--> |",
     "    «생성물» 이다 Tag[r183608548257]",
   ].join("\n");
   RE_SRC.lastIndex = 0;
@@ -398,7 +398,7 @@ console.log("\n=== 11. 소스 모드 정규식 ===");
   let m;
   while ((m = RE_SRC.exec(src))) got.push({ num: m[1] || m[2], text: m[0] });
   check("네 형태를 모두 잡는다", got.length === 4, JSON.stringify(got.map((g) => g.num)));
-  check("형태 3 은 «표기 전체» 를 덮는다", (got[0] || {}).text === "[체계 §4.6](04a_checks.md)<!--r111260224460-->");
+  check("형태 3 은 «표기 전체» 를 덮는다", (got[0] || {}).text === "[체계 §5.6](04a_checks.md)<!--r111260224460-->");
   check("형태 4 는 주석만 덮는다", (got[2] || {}).text === "<!--r813540782699-->");
   check("형태 5(마커)를 잡는다", (got[3] || {}).num === "183608548257");
   // 겹치거나 뒤로 가는 범위가 없어야 한다(RangeSetBuilder 는 순서대로만 받는다)

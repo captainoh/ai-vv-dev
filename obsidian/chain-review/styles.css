@@ -321,7 +321,8 @@
 .cr-r-old { background-color: rgba(var(--color-red-rgb), 0.06); border-left: 3px solid var(--color-red); padding-left: 8px; }
 .cr-r-new { background-color: rgba(var(--color-green-rgb), 0.06); border-left: 3px solid var(--color-green); padding-left: 8px; }
 .cr-r-old:empty, .cr-r-new:empty { display: none; }
-.cr-r-split { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+.cr-r-split { display: grid; grid-template-columns: var(--cr-split-cols, 1fr 1fr); column-gap: 8px; } /* the same ratio as the raw view */
+.cr-r-split > div { min-width: 0; } /* both columns may get narrow — the border keeps their minimum */
 .cr-r-split > .cr-r-old:empty, .cr-r-split > .cr-r-new:empty { display: block; background: var(--background-secondary-alt); border-left-color: transparent; }
 
 /* The heading list beside the rendered form (design DD-SK-18). */

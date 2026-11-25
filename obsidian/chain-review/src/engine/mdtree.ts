@@ -345,7 +345,7 @@ export function textLines(text: string): string[] {
 
 /**
  * Lines above which the rendered form is not drawn — the raw view is kept with a note (design DD-SK-18 size cap).
- * The value is «미정» in the design until a hand check draws the largest chain document; this one is provisional.
+ * A safety cap only (design DD-SK-18 — settled 2026-11-25): the largest chain document has 2,911 lines.
  */
 export const RENDER_LINE_CAP = 20_000;
 

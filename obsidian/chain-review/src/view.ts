@@ -975,8 +975,19 @@ export class ChainReviewView extends ItemView {
       const lines = Math.max(textLines(texts.old).length, textLines(texts.neu).length);
       if (lines <= RENDER_LINE_CAP) {
         this.drawRendered(el, renderPlan(texts.old, texts.neu), countsEl);
-        this.placeMarks();
-        this.putReadingBack(keep);
+        if (this.plugin.settings.layout === "split") {
+          // The same column border as the raw view — drag, arrow keys, Home, one ratio for all (design DD-SK-18).
+          this.buildSplitBorder(el.createDiv({ cls: "cr-split-border" }));
+          this.applySplitRatio(this.plugin.settings.splitRatio); // also places the marks
+          this.putReadingBack(keep);
+          this.win.requestAnimationFrame(() => {
+            if (this.splitBorderEl) this.applySplitRatio(this.plugin.settings.splitRatio);
+            this.putReadingBack(keep);
+          });
+        } else {
+          this.placeMarks();
+          this.putReadingBack(keep);
+        }
         return;
       }
       // Too large to draw: the raw view, with the reason (design DD-SK-18 size cap).
@@ -1071,8 +1082,11 @@ export class ChainReviewView extends ItemView {
     const body = el.createDiv({ cls: "cr-r" });
     for (const g of plan.groups) {
       if (g.kind === "same") {
-        const box = body.createDiv({ cls: "cr-r-same" });
-        this.drawBlocks(box, g.blocks, plan, plan.newSide, true);
+        // Side by side shows the unchanged blocks in both columns, like the raw view's context lines, so the
+        // column border and ratio hold for the whole pane (design DD-SK-18 · DD-SK-13 border norm).
+        const box = body.createDiv({ cls: split ? "cr-r-same cr-r-split" : "cr-r-same" });
+        if (split) this.drawBlocks(box.createDiv({ cls: "cr-r-col" }), g.blocks, plan, plan.newSide, false);
+        this.drawBlocks(split ? box.createDiv({ cls: "cr-r-col" }) : box, g.blocks, plan, plan.newSide, true);
         const first = g.blocks[0];
         if (first) this.drawnRows.push({ el: box, kind: "ctx", place: { text: blockText(first), oldNo: null, newNo: first.from } });
         continue;
@@ -1223,7 +1237,7 @@ export class ChainReviewView extends ItemView {
 
   /** The first side-by-side grid — its width is what the ratio divides. */
   private firstSplit(): HTMLElement | null {
-    return this.diffEl.querySelector<HTMLElement>(".cr-split");
+    return this.diffEl.querySelector<HTMLElement>(".cr-split, .cr-r-split"); // raw or rendered side by side
   }
 
   /**

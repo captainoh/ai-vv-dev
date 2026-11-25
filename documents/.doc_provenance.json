@@ -35,7 +35,7 @@
   },
   "documents/Guide/invocation_map.md": {
     "documents/OCD/000_OCD_ai_agent_skills.md": "f688c98c178f93a029c9bcb42c6b9887ad354660a407c87d94909da413582694",
-    "documents/Traceability.md": "836d6a54ad6eec0c45891fc0da3ddd1a8293aec96cbe2c423563570e3d8c058a",
+    "documents/Traceability.md": "58bf9aa1fa6307bef7573da2a24c15b27e3dd62c3a0e6441a0d6bedef067ddec",
     "hooks/hooks.json": "656e1ee1dfe625dbfc1fc5e19164bd9bdeedfdca354a3ea959187a243df7bbab",
     "scripts/check_all.py": "b357c24c401371849ab85b9e85ee17e9d704093351e3c5ea8b67eb0f17b4147a",
     "scripts/edition_step.py": "2f5dedeca4f6b233357f8c6df54193ea5e173e9264e8d67c0ec2c65b9b19959b",
@@ -573,7 +573,7 @@
     "documents/documentation_system/053_frontmatter.md": "21e342c620bfcad01899d85d2893994b36fc889a0fe0c8076f3feef47b7c230b"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "b49db1a782ca4e7a3299dac5b7f79d515070e4b15d6207252910b7ae68fc4694"
+    "documents/SDD/": "da5c2ae85a2815e8f7e7bd91abe7afad0c736549b7d2dea8191d24f2a372d11b"
   },
   "documents/SDD/050_SDD_tag_tool/160_tag_peek.md": {
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21",

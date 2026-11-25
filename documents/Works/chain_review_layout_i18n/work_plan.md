@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-25
-status: draft
+status: closed
 tag: t515171758089
 ---
 
@@ -11,7 +11,7 @@ tag: t515171758089
 | 항목 | 내용 |
 |------|------|
 | **승인** | 사람 «Q-512 에서 진행할 작업에 다음과 같은 내용을 추가하고자 함. …»(2026-11-25 · 조정자 AI 세션이 전함 · 전문은 2 절) · 위임 «위임 없음» — 계획 멈춤과 사슬 층(운용 · 요구 · 설계 · 시험 계획)마다 사람이 승인한다 |
-| **대기열** | [Q-512]<!--r904528514515--> 전체 · 새 대기열 `Q-526`(장부 발급 — layout 개편과 진행 상태 보기 · 칸 초안은 4 절) |
+| **대기열** | [Q-512](../../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> 전체 · 새 대기열 `Q-526`(장부 발급 — layout 개편과 진행 상태 보기 · 칸 초안은 4 절) |
 | **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/collect.ts` · `obsidian/chain-review/src/engine/git.ts` · `obsidian/chain-review/src/engine/worddiff.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/esbuild.config.mjs` · `obsidian/chain-review/test/engine.test.ts` |
 | **변경 대상** | `obsidian/chain-review/src/engine/` 새 파일 셋(커밋 이력 읽기 · 그래프 줄 배치 · 진행 상태 읽기 — 이름은 작업 단계) · `obsidian/chain-review/src/i18n.ts`(새 — 사전에서 이름으로 꺼내기 · 이름은 작업 단계) |
 | **변경 대상** | `scripts/messages/ko.json` · `scripts/messages/en.json`(검토 화면 · 배포 스크립트 이름 더하기 — 물음 4 가)) · `install/deploy_obsidian_plugin.ps1`(안내 문장 · 사전을 놓는 줄 — 물음 4) · `tests/test_chain_review_plugin.py` |
@@ -32,7 +32,7 @@ tag: t515171758089
 | **검사 무게** | 무거움 — plugin 엔진 시험(`node --test`)과 빌드 · 회귀 전체(`tests/test_chain_review_plugin.py` · 사전 대조 시험이 새 이름을 본다) · `check_all` · PowerShell 구문 검사(`[Parser]::ParseFile()` — 배포 스크립트) · 배포 `-WhatIf`(임시 보관함만) · 표면 검토(사슬 문서 — `SyRS` 조각 · 설계 조각 · `Traceability.md` · 물음 2 나) 면 `OCD` 조각) · 사람이 Obsidian 에서 한 번 손으로 확인 |
 | **조율** | 자리가 둘이다 — 계획 단계는 `Works/` · 작업 단계는 Feature `skills/doc_procedure`(검토 화면의 앞 Phase 261 ~ 269 가 있는 곳)에 Phase 넷 — Phase 가 이 계획서를 가리킨다 |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-25 · 1 · 1-b · 2 · 3단계) — 한 작업의 산물 · 검증 문서 아님 · 성격 섞임 없음 · 검토 화면은 계속 사는 기능이라 구현은 Feature Phase 이고, 계획 단계는 `Works/<issue>/` 에 둔다 — 같은 plugin 의 앞 계획 [`chain_review_app`](../chain_review_app/work_plan.md)<!--r574612527439--> 과 같은 꼴 |
-| **재료** | [Q-512]<!--r904528514515--> 칸 · 사람의 원문 다섯 항목과 첨부 그림(VSCode Source Control 화면) · 사람의 원문 진행 상태 두 항목(2 절) · 진척 · Phase 문서의 꼴(`doc-work` · `doc-impl` · `templates.md` «Works» 절) · 설계 [DD-SK-13]<!--r437301324414--> · 요구 [SR-217]<!--r437315466820--> · [SR-222]<!--r381887520336--> · [SR-225]<!--r303428930019--> · 설계 [DD-RM-88]<!--r640568254027--> · 코드 `obsidian/chain-review/src/` · `scripts/display_language.py` · `install/deploy_obsidian_plugin.ps1` |
+| **재료** | [Q-512](../../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> 칸 · 사람의 원문 다섯 항목과 첨부 그림(VSCode Source Control 화면) · 사람의 원문 진행 상태 두 항목(2 절) · 진척 · Phase 문서의 꼴(`doc-work` · `doc-impl` · `templates.md` «Works» 절) · 설계 [DD-SK-13]<!--r437301324414--> · 요구 [SR-217]<!--r437315466820--> · [SR-222]<!--r381887520336--> · [SR-225]<!--r303428930019--> · 설계 [DD-RM-88]<!--r640568254027--> · 코드 `obsidian/chain-review/src/` · `scripts/display_language.py` · `install/deploy_obsidian_plugin.ps1` |
 | **진척** | [work_task.md](work_task.md)<!--r206140576970--> · 결과는 [walkthrough](walkthrough.md)<!--r756853981374--> |
 
 **최종 업데이트:** 2026-11-25 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261125_2`(떼어 낸 작업 폴더 · 바탕 `354b4e71` · 판 `v8.324`)
@@ -41,7 +41,7 @@ tag: t515171758089
 
 ## 1. 배경 · 목적
 
-**[Q-512]<!--r904528514515--> 칸 요지**(2026-11-20 등록): 검토 화면 plugin(`obsidian/chain-review`)의 화면 글자(`src` 61 · 시험 46 · 2026-11-20 셈)를 다국어 지원 묶음 2 의 JSON 사전과 같은 언어 설정(project 기본 + 개인 덮어쓰기)으로 바꾼다.
+**[Q-512](../../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> 칸 요지**(2026-11-20 등록): 검토 화면 plugin(`obsidian/chain-review`)의 화면 글자(`src` 61 · 시험 46 · 2026-11-20 셈)를 다국어 지원 묶음 2 의 JSON 사전과 같은 언어 설정(project 기본 + 개인 덮어쓰기)으로 바꾼다.
 함께 할 것 — 배포 스크립트 `install/deploy_obsidian_plugin.ps1` 의 안내(한글 문자열 줄 14 · 같은 날 셈)도 같은 사전으로.
 
 **새 대기열 요지**(2026-11-25 사람의 원문 1) — 같은 plugin 의 화면 배치를 VSCode 의 Source Control 꼴로 바꾼다 · 왼쪽 위에 작업 폴더 목록과 지금 상태, 아래에 커밋 이력(가지 · 합침 선) · 커밋을 고르면 바뀐 파일 목록 · 오른쪽에 «파일 전체» 보기를 고를 수 있게.
@@ -148,14 +148,14 @@ tag: t515171758089
 | 트리거 | 사람이 열었다(2026-11-25) — 이 계획서와 함께 |
 | 지금 깨지는 것 | 사람이 커밋 하나의 변경을 고를 길이 없다 — «가지의 커밋» 은 기준부터 `HEAD` 까지 한 덩어리로만 보인다 · 가지가 어떻게 갈리고 합쳐졌는지 보이지 않는다 · 바뀐 줄 주변 몇 줄만 보여 문서 안 자리를 짐작해야 한다 · 작업 폴더에서 어느 일이 어디까지 왔는지 보려면 진척 문서를 따로 열어야 한다 · 동작 결함은 없다 |
 | 정한 것 | 2026-11-25 사람: «물음 1 : 나)안 채택. 단 둘을 한계획서로 묶는다.» · «물음 3 : 작업별을 작업 폴더로 읽는 것이 맞음.» · 진행 상태 · 탭 «layout 계획에 넣음» |
-| 관련 | [Q-512]<!--r904528514515--> — 같은 계획서 `Works/chain_review_layout_i18n/work_plan.md` |
+| 관련 | [Q-512](../../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> — 같은 계획서 `Works/chain_review_layout_i18n/work_plan.md` |
 
 ## 5. 새 약속마다 출처
 
 | 새 약속 | 출처 | 갈래 |
 |---|---|---|
-| 화면 글자가 표시 언어를 따른다 | [Q-512]<!--r904528514515--> 칸(사람 «따로 대기열로» 2026-11-20) | 사람의 말 · 승인된 칸 |
-| 배포 안내도 같은 사전으로 | [Q-512]<!--r904528514515--> 칸(사람 «가) Q-512 와 함께») | 사람의 말 |
+| 화면 글자가 표시 언어를 따른다 | [Q-512](../../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> 칸(사람 «따로 대기열로» 2026-11-20) | 사람의 말 · 승인된 칸 |
+| 배포 안내도 같은 사전으로 | [Q-512](../../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> 칸(사람 «가) Q-512 와 함께») | 사람의 말 |
 | 왼쪽 위 작업 폴더 · 아래 커밋 이력 | 원문 1 (1) · (2) | 사람의 말 |
 | «작업별» = 작업 폴더 | 원문 2 물음 3 | 사람의 말 |
 | 커밋을 고르면 바뀐 파일 목록 | 원문 1 (3) | 사람의 말 |
@@ -337,7 +337,7 @@ Phase 를 열 때 그 Phase 가 이 계획서를 가리키고, 이 표의 Phase 
 - 고르는 차례:
   - 가) **권고** — plugin 설정의 «표시 언어»(장치 · git 밖) → Obsidian 앱의 화면 언어(사전이 있는 언어일 때) → 한국어.
     - 근거: 한 화면이 여러 project 를 보여 «project 설정» 하나로 정할 수 없다 · plugin 설정이 이미 장치마다의 git 밖 설정이다.
-  - 나) plugin 설정 → 설정 목록 첫 저장소의 project 설정(`.doccheck.json` 의 `display_language` — [DD-RM-88]<!--r640568254027--> 차례) → 한국어. [Q-512]<!--r904528514515--> 칸의 «project 기본 + 개인 덮어쓰기» 를 글자 그대로 따른 꼴이다.
+  - 나) plugin 설정 → 설정 목록 첫 저장소의 project 설정(`.doccheck.json` 의 `display_language` — [DD-RM-88]<!--r640568254027--> 차례) → 한국어. [Q-512](../../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> 칸의 «project 기본 + 개인 덮어쓰기» 를 글자 그대로 따른 꼴이다.
 - 답의 예: «Q-512 계획 멈춤 — 물음 4: 사전은 scripts/messages 한 자리, 차례는 plugin 설정 → Obsidian 언어 → 한국어».
 
 **물음 5 — 시험 계획(`Integration_Test`)을 여나.**
@@ -638,9 +638,15 @@ Phase 를 열 때 그 Phase 가 이 계획서를 가리키고, 이 표의 Phase 
 
 ## 결과
 
-(마감 때 채운다.)
+- **닫음**: [완료 812차](../../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> — `Q-512` · `Q-526` · 판 그대로.
+- **사슬**: 요구 `SR-235` ~ `SR-239` 신설 · 설계 `DD-SK-13` 고침 · `DD-SK-14` ~ `DD-SK-17` 신설 · 운용 · 시험 계획 그대로(물음 5 · 14.3).
+- **Phase**: 279 ~ 287 — 계획한 넷(279 · 280 · 281 · 282)에 보완 셋이 낸 다섯(283 · 284 · 285 · 286 · 287 — 287 은 286 손 확인 뒤 결함).
+- **계획대로 되지 않은 것**은 [결과 보고](walkthrough.md)<!--r756853981374--> 1 절이 갖는다.
+- **남은 것**: 대기열 [Q-527]<!--r858448363042--> · [Q-528]<!--r545913943905--> 를 들이기에서 등록 · 칸 고침.
 
 ## 변경이력
+
+- **2026-11-25 (13차)** — 들이기 — «결과» 절 · `status: closed`.
 
 - **2026-11-25 (12차)** — 머리 «들이기 단계에서 고칠 공유 파일» 에 `Project_Task.md` 의 `Q-528` 칸 등록을 더했다(사람 «대기열로 올림» · 조정자 전달).
 

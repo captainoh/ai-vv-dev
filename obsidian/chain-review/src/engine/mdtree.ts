@@ -47,7 +47,8 @@ const HEADING = /^(#{1,6})\s+(.*?)\s*$/;
 const RULE = /^ {0,3}([-*_])( *\1){2,} *$/;
 const ITEM = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
 const QUOTE = /^(\s*(?:>\s?)+)(.*)$/;
-const TABLE_SEP = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
+// A separator cell is one dash or more, with an optional colon each side (GFM) — «:-:» and «--:» count too.
+const TABLE_SEP = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
 const ANCHOR = /^<!--[rt]\d{12}-->/;
 const LINK = /^\[([^\]]*)\]\(([^)\s]+)\)/;
 const BR = /^<br\s*\/?>/i;
@@ -110,10 +111,13 @@ export function parseBlocks(text: string): Block[] {
     }
     if (r.trimStart().startsWith("|")) {
       end();
-      const isHeader = i + 1 < rows.length && TABLE_SEP.test(rows[i + 1]);
       const prev = blocks[blocks.length - 1];
-      const table = prev && prev.kind === "row" && prev.to === line - 1 ? prev.table! : ++tableId;
-      if (TABLE_SEP.test(r) && prev && prev.kind === "row") {
+      const inTable = !!prev && prev.kind === "row" && prev.to === line - 1;
+      // Only a table's first row can be its header, and only the line right under that header is its separator —
+      // a data row of lone dashes («| - | - |») further down stays a row.
+      const isHeader = !inTable && i + 1 < rows.length && rows[i + 1].trimStart().startsWith("|") && TABLE_SEP.test(rows[i + 1]);
+      const table = inTable ? prev.table! : ++tableId;
+      if (inTable && prev.header && prev.from === prev.to && TABLE_SEP.test(r)) {
         prev.to = line; // the separator belongs to the header row above it
         continue;
       }

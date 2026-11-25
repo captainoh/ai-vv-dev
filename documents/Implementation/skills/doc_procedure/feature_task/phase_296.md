@@ -12,7 +12,7 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 설계 [DD-SK-18]<!--r633947974302--> Tag Peek 규범 · [DD-SK-13]<!--r437301324414--> 경계 규범 · [DD-TT-14]<!--r678006650716--> 새 창 규범 |
 | **조율** | [계획서](../../../../Works/chain_review_render_view/work_plan.md)<!--r137208864380--> 17 절 — 손 확인(마지막 묶음)에서 나온 보완 |
 | **요구** | [SR-245]<!--r165113563100--> · [SR-242]<!--r358890356887--> (요구는 바뀌지 않았다) |
-| **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `obsidian/tag-peek/main.js` · `tests/test_tag_peek_plugin.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` |
+| **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/engine/mdtree.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `obsidian/tag-peek/main.js` · `tests/test_tag_peek_plugin.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` |
 | **상태** | 진행 중 — 코드 · 시험 → 손 확인(보완 판) |
 
 ---
@@ -73,8 +73,17 @@ status: draft
     바뀌지 않은 블록도 같은 왼쪽 들임을 갖고, 바뀐 무리 위아래 틈을 없앴다.
   - 설계 문장은 바뀌지 않았다 — 바뀐 블록을 칠하는 규범 안의 그리기다.
   - 시험: 엔진 한 건(다섯 행 · 세 조각이 같은 열 비율).
+- **표 구분 줄(손 확인 중 더함 · 조정자 승인 · 위임 2026-11-26 «구분 줄 — 안대로»)**:
+  표마다 머리 행 바로 아래에 `:-: | --- | ---` 가 한 행으로 보였다.
+  - 까닭: `mdtree.ts` 의 `TABLE_SEP` 이 칸마다 «-» 를 3개 이상 요구해 `|:-:|---|` · `|--:|` 를 구분 줄로 못 알아봤다.
+    바뀐 표 · 안 바뀐 표에 똑같았고, 대기열 탭의 Project_Task.md 는 구분 줄이 모두 «-» 3개 이상이라 안 보였다.
+  - 고침: 칸마다 «-» 하나 이상(GFM)으로 바꿨다.
+    그 대신 구분 줄은 «표의 첫 행(머리) 바로 아래 한 줄» 만이다 — 아래쪽의 `| - | - |` 데이터 행은 행으로 남는다.
+    머리 판정도 다음 줄이 `|` 로 시작할 때만 한다(표 밑의 `---` 가로줄은 머리를 만들지 않는다).
+  - `mdtree.ts` 는 계획서 «변경 대상» 의 엔진 새 파일이라 Q-527 안이다 — Phase 296 목록에만 없어 더했다.
+  - 시험: 엔진 한 건(`:-:` · `--:` · `:--` · `-` 꼴 · 바뀐 표 · 안 바뀐 표 · 홀로 «-» 인 데이터 행 · 가로줄).
 - **남은 것**: 손 확인(보완 판) — 본 창 · 새 창 · 링크 글자 · 처음 열린 화면
-  · 목차 폭 · 제목 가림 · 표 행 정렬.
+  · 목차 폭 · 제목 가림 · 표 행 정렬 · 표 구분 줄.
 
 ## 용어 요약표
 

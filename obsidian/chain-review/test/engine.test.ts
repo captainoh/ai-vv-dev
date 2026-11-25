@@ -1374,3 +1374,25 @@ test("rendered form: a changed table row gets its whole table's column widths (d
   const gone = tableColumns(renderPlan("| a | b |\n|---|---|\n| 1 | 2 |\n", "").groups);
   assert.equal(gone.size, 2);
 });
+
+test("rendered form: a table's separator line is never drawn as a row (design DD-SK-18)", () => {
+  const cellText = (b: { cells?: Array<Array<{ text?: string }>> }) =>
+    (b.cells ?? []).map((c) => c.map((x) => x.text ?? "").join("")).join("|");
+  for (const sep of ["|:-:|---|---|", "|--:|---|:--:|", "|:--|-|--:|", "| - | - | - |", "|---|---|---|"]) {
+    const table = `| a | b | c |\n${sep}\n| 1 | 2 | 3 |\n| - | - | - |\n`;
+    const rows = parseBlocks(table).filter((b) => b.kind === "row");
+    assert.equal(rows.length, 3, sep); // header, «1 2 3», and the lone-dash data row
+    assert.equal(rows[0].header, true, sep);
+    assert.equal(rows[0].to, 2, sep); // the separator belongs to the header
+    assert.equal(rows.filter((b) => b.header).length, 1, sep);
+    assert.equal(cellText(rows[2]), "-|-|-", sep); // a data row of lone dashes below the separator stays a row
+    // Unchanged and changed tables alike: no drawn row is the separator.
+    for (const [o, n] of [[table, table], [table, table.replace("| 1 | 2 | 3 |", "| 1 | 2 | 새 |")]]) {
+      const plan = renderPlan(o, n);
+      const drawn = plan.groups.flatMap((g) => (g.kind === "same" ? g.blocks : [...g.old, ...g.neu])).filter((b) => b.kind === "row");
+      assert.ok(!drawn.some((b) => b.from === 2), `${sep} — separator line drawn as a row`);    }
+  }
+  // A line after a table that only looks like a separator but is a rule («---») does not make a header.
+  const ruled = parseBlocks("| x | y |\n---\n");
+  assert.equal(ruled.filter((b) => b.kind === "row" && b.header).length, 0);
+});

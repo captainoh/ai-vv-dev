@@ -1158,3 +1158,19 @@ test("layout: the reading row is found again after a re-read (design DD-SK-17)",
   // No rows: nothing to put back.
   assert.equal(findReadingRow([], P("x", 1, 1)), -1);
 });
+
+test("worddiff: an added or removed empty line of a new or deleted file has a number on one side only", () => {
+  // Measured 2026-11-25: a kept empty line is " " then «~»; an added or removed one is a bare «~».
+  const added = ["--- /dev/null", "+++ b/new.md", "@@ -0,0 +1,5 @@", "+x", "~", "~", "+y", "~", "~", "+z", "~", ""].join("\n");
+  const [a] = parsePorcelain(added);
+  assert.deepEqual(a.lines.map((l) => [l.oldNo, l.newNo]), [[null, 1], [null, 2], [null, 3], [null, 4], [null, 5]]);
+  assert.deepEqual(hunkRange(a), { old: null, new: [1, 5] });
+  const removed = ["--- a/old.md", "+++ /dev/null", "@@ -1,5 +0,0 @@", "-x", "~", "~", "-y", "~", "~", "-z", "~", ""].join("\n");
+  const [r] = parsePorcelain(removed);
+  assert.deepEqual(r.lines.map((l) => [l.oldNo, l.newNo]), [[1, null], [2, null], [3, null], [4, null], [5, null]]);
+  assert.deepEqual(hunkRange(r), { old: [1, 5], new: null });
+  // A kept empty line stays on both sides.
+  const kept = ["@@ -1,3 +1,3 @@", " a", "~", " ", "~", "-b", "+c", "~", ""].join("\n");
+  const [k] = parsePorcelain(kept);
+  assert.deepEqual(k.lines.map((l) => [l.oldNo, l.newNo]), [[1, 1], [2, 2], [3, 3]]);
+});

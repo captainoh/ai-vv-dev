@@ -43,7 +43,7 @@ export function wordDiffArgs(context = 3): string[] {
   return [`--word-diff=porcelain`, `--word-diff-regex=${WORD_REGEX}`, `-U${context}`, "--no-color"];
 }
 
-const HUNK_HEAD = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@ ?(.*)$/;
+const HUNK_HEAD = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@ ?(.*)$/;
 
 /** A line being read, with the kinds of rows seen — an empty added or removed line has no segment. */
 interface Building {
@@ -60,7 +60,10 @@ function fresh(): Building {
 /**
  * Parse porcelain word-diff output of one file into hunks of numbered lines of segments.
  * A line is in the old file when it has context or removed text, in the new file when it has
- * context or added text; a line with nothing seen is an empty context line (in both).
+ * context or added text. A kept empty line comes as an empty context row; a line with nothing seen
+ * (a bare «~») is an added or removed empty line — in a hunk with no old lines it is added, in one with
+ * no new lines it is removed (2026-11-25 measured). Elsewhere which one it is cannot be told from the row,
+ * and it is counted in both as before.
  */
 export function parsePorcelain(out: string): Hunk[] {
   const hunks: Hunk[] = [];
@@ -68,6 +71,8 @@ export function parsePorcelain(out: string): Hunk[] {
   let b = fresh();
   let oldNo = 0;
   let newNo = 0;
+  // What a bare «~» line is in this hunk: added (no old lines), removed (no new lines) or not knowable.
+  let bare: "add" | "del" | "both" = "both";
   const rows = out.split("\n");
   // A trailing newline leaves one empty row — drop it.
   if (rows.length > 0 && rows[rows.length - 1] === "") rows.pop();
@@ -75,16 +80,20 @@ export function parsePorcelain(out: string): Hunk[] {
   const finish = () => {
     if (cur === null) return;
     const none = !b.ctx && !b.add && !b.del;
-    const inOld = none || b.ctx || b.del;
-    const inNew = none || b.ctx || b.add;
+    const inOld = (none && bare !== "add") || b.ctx || b.del;
+    const inNew = (none && bare !== "del") || b.ctx || b.add;
     cur.lines.push({ segments: b.segments, oldNo: inOld ? oldNo++ : null, newNo: inNew ? newNo++ : null });
     b = fresh();
   };
   const open = (m: RegExpExecArray) => {
-    cur = { heading: m[3] ?? "", title: "", oldStart: Number(m[1]), newStart: Number(m[2]), lines: [] };
+    cur = { heading: m[5] ?? "", title: "", oldStart: Number(m[1]), newStart: Number(m[3]), lines: [] };
     hunks.push(cur);
     oldNo = cur.oldStart;
     newNo = cur.newStart;
+    // A count left out means one line (git's hunk header form).
+    const oldCount = m[2] === undefined ? 1 : Number(m[2]);
+    const newCount = m[4] === undefined ? 1 : Number(m[4]);
+    bare = oldCount === 0 ? "add" : newCount === 0 ? "del" : "both";
     b = fresh();
   };
 

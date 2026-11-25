@@ -25,6 +25,7 @@ import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorce
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
 import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, findReadingRow, rowKind, rulerMarks, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
+import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT, historyTips, layoutGraph, parseLog, readHistory } from "../src/engine/history.ts";
@@ -1173,4 +1174,74 @@ test("worddiff: an added or removed empty line of a new or deleted file has a nu
   const kept = ["@@ -1,3 +1,3 @@", " a", "~", " ", "~", "-b", "+c", "~", ""].join("\n");
   const [k] = parsePorcelain(kept);
   assert.deepEqual(k.lines.map((l) => [l.oldNo, l.newNo]), [[1, 1], [2, 2], [3, 3]]);
+});
+
+// ---------- the rendered form (design DD-SK-18) ----------
+
+test("mdtree: blocks of the fixed kinds; raw HTML, embeds and images stay text", () => {
+  const text = [
+    "---", "type: sdd", "---", "", "# Title <!--t123456789012-->", "", "first line", "second line", "",
+    "- one", "  - two", "1. three", "", "| a | b |", "|---|---|", "| x<br>y | p \\| q |", "",
+    "> [!NOTE] Look", "> plain quote", "", "```js", "# not a heading", "```", "", "---", "",
+    "<script>alert(1)</script> ![[other]] ![img](https://x/y.png) [link](a.md) **bold** *em* `code`",
+  ].join("\n") + "\n";
+  const b = parseBlocks(text);
+  assert.deepEqual(b.map((x) => x.kind), ["front", "heading", "para", "item", "item", "item", "row", "row", "quote", "quote", "code", "hr", "para"]);
+  assert.equal(b[1].level, 1);
+  assert.deepEqual(b[1].inline!.map((x) => x.k), ["text", "anchor"]);
+  assert.deepEqual([b[2].from, b[2].to], [7, 8]);
+  assert.deepEqual(b.slice(3, 6).map((x) => [x.depth, x.ordered]), [[0, false], [1, false], [0, true]]);
+  assert.equal(b[6].header, true);
+  assert.deepEqual([b[6].from, b[6].to], [14, 15]); // the separator belongs to the header row
+  assert.equal(b[6].table, b[7].table);
+  assert.deepEqual(b[7].cells![0].map((x) => x.k), ["text", "br", "text"]); // <br> in a cell is a line break
+  assert.deepEqual(textPieces({ ...b[7], cells: [b[7].cells![1]] }).map((p) => p.text).join(""), "p | q");
+  assert.equal(b[8].callout, "note");
+  assert.equal(b[10].lang, "js");
+  const last = b[12].inline!;
+  // Only the fixed kinds: the script tag, the embed and the image are text; the link keeps its address beside.
+  assert.equal(last[0].k, "text");
+  assert.ok((last[0] as { text: string }).text.startsWith("<script>alert(1)</script> ![[other]] ![img](https://x/y.png) "));
+  assert.deepEqual(last.filter((x) => x.k !== "text").map((x) => x.k), ["link", "strong", "em", "code"]);
+  assert.equal((last.find((x) => x.k === "link") as { href: string }).href, "a.md");
+  // The heading list leaves the code block's «#» line and the front matter out.
+  assert.deepEqual(headingList(b, text).map((h) => [h.level, h.line]), [[1, 5]]);
+});
+
+test("mdtree: changes laid on the rendered form — a table cell word, a removed paragraph, a marks-only change", () => {
+  const oldText = ["# A", "", "| k | v |", "|---|---|", "| x | old word |", "", "## B", "", "gone one", "gone two", "", "plain text here", ""].join("\n");
+  const newText = ["# A", "", "| k | v |", "|---|---|", "| x | new word |", "", "## B", "", "plain **text** here", ""].join("\n");
+  const plan = renderPlan(oldText, newText);
+  const changed = plan.groups.filter((g) => g.kind === "changed");
+  assert.ok(changed.length >= 2);
+  // The table row: the changed word is coloured on each side.
+  const row = changed.flatMap((g) => (g.kind === "changed" ? g.neu : [])).find((b) => b.kind === "row")!;
+  const cell = textPieces(row).find((p) => p.text.includes("new"))!;
+  assert.deepEqual(marksIn(cell, plan.newSide.marks).map((r) => cell.text.slice(r.from, r.to)), ["new"]);
+  const oldRow = changed.flatMap((g) => (g.kind === "changed" ? g.old : [])).find((b) => b.kind === "row")!;
+  const oldCell = textPieces(oldRow).find((p) => p.text.includes("old"))!;
+  assert.deepEqual(marksIn(oldCell, plan.oldSide.marks).map((r) => oldCell.text.slice(r.from, r.to)), ["old"]);
+  // The removed paragraph is an old block only; the paragraph that only gained «**» is marks-only.
+  const olds = changed.flatMap((g) => (g.kind === "changed" ? g.old : []));
+  assert.ok(olds.some((b) => b.kind === "para" && b.from === 9 && b.to === 10));
+  const bolded = changed.flatMap((g) => (g.kind === "changed" ? g.neu : [])).find((b) => b.kind === "para")!;
+  assert.ok(plan.markupOnly.has(bolded));
+  // Both headings' sections hold a change.
+  assert.deepEqual(plan.headings.map((h) => [h.level, h.changed]), [[1, true], [2, true]]);
+  // The old side is the old text itself — git's word diff glued «gone two» and «plain text here» into one line.
+  assert.equal(plan.oldSide.text, oldText.replace(/\n$/, ""));
+});
+
+test("mdtree: the engine's own comparison — lines by Myers, words inside a changed pair", () => {
+  // A removed empty line and two added ones in one run (the case git's word diff cannot number — Phase 293 · 294).
+  const { order } = diffTexts(["p", "", "q", ""].join("\n"), ["p", "q", "", "", "r", ""].join("\n"));
+  assert.deepEqual(order.map((o) => [o.oldNo, o.newNo, o.changed]), [[1, 1, false], [2, null, true], [3, 2, false], [null, 3, true], [null, 4, true], [null, 5, true]]);
+  assert.deepEqual(diffLines(["a", "b", "c"], ["a", "x", "c"]), ["eq", "del", "add", "eq"]);
+  // Words: the common run is kept; neighbouring changed words join across the space between them.
+  const w = diffWords("keep the old two words end", "keep the brand new words end");
+  assert.deepEqual(w.old.map((r) => "keep the old two words end".slice(r.from, r.to)), ["old two"]);
+  assert.deepEqual(w.neu.map((r) => "keep the brand new words end".slice(r.from, r.to)), ["brand new"]);
+  // Empty texts and an untouched text.
+  assert.deepEqual(diffTexts("", "a\n").order.map((o) => [o.oldNo, o.newNo]), [[null, 1]]);
+  assert.equal(diffTexts("a\nb\n", "a\nb\n").order.every((o) => !o.changed), true);
 });

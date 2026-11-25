@@ -20,6 +20,8 @@ tag: t137208864380
 | **변경 대상** | `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> 규범 셋 고침 · 새 설계 항목 둘 — 6.3 절) · `documents/SDD/030_SDD_skills.md`(진입 파일 frontmatter `implements` · `updated`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Traceability.md`([Traceability §4.1]<!--r439845527745--> · [Traceability §4.2]<!--r770347958625--> 행) |
 | **변경 대상** | `documents/Guide/install.md`([install §5]<!--r397175342639--> 표의 Chain Review 한 줄) · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task/`(새 Phase 넷 — 289 · 290 · 291 과 결함 292 · 7 절 · 14 절) |
 | **변경 대상** | 결함 둘째(14 절 — Phase 293 · 새로 더해진 파일의 옛 쪽에 줄 번호가 붙음): `obsidian/chain-review/src/engine/worddiff.ts` · `obsidian/chain-review/test/engine.test.ts` |
+| **변경 대상** | 결함 셋째(14 절 — Phase 294 · 섞인 덩어리에서 빈 줄 · 붙은 줄 때문에 원문 보기 줄 번호가 밀림 — 엔진의 줄 맞대기를 줄 번호 매기기에만 쓸 수 있나 본다): `obsidian/chain-review/src/engine/worddiff.ts` · `obsidian/chain-review/src/engine/collect.ts` · `obsidian/chain-review/src/engine/history.ts` · `obsidian/chain-review/test/engine.test.ts` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-13]<!--r437301324414--> 줄 번호 규범 — 판정 뒤) |
+| **변경 대상** | 289 diff 길 가)(조정자 승인 · 위임 2026-11-25): `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-18]<!--r633947974302--> 규범 한 줄 · «미정» 꼴 목록을 규범으로) · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
 | **변경 대상** | 결함(14 절 — 다시 읽을 때 변경 탭이 맨 위로 튐): `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/engine/layout.ts`(읽던 자리 찾기를 엔진에 두면 — 이름은 작업 단계) · `obsidian/chain-review/test/engine.test.ts` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-17]<!--r453156745323--> 한 규범) |
 | **고칠 안만** | 물음 3 나) 면 `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`([OC-0041]<!--r300445387112--> 흐름 7 의 구절 하나) · `documents/OCD/CHANGELOG.md` · 물음 2 나) 면 위 «변경 대상» 의 엔진 새 파일 둘 대신 `obsidian/chain-review/package.json` · `obsidian/chain-review/package-lock.json`(꾸러미 하나 더) |
 | **고치지 않는 것** | [SR-217]<!--r437315466820--> · [SR-235]<!--r979282020761--> ~ [SR-239]<!--r582995374634--> 문장(넓히지 않는다) · [DD-SK-14]<!--r884316655371--> ~ [DD-SK-17]<!--r453156745323--> · `obsidian/chain-review/src/engine/git.ts`(허용 목록 그대로 — 새 git 하위 명령 없음) · `install/deploy_obsidian_plugin.ps1` · `obsidian/tag-peek/` · 규격 문서(`documents/documentation_system/`) · 검사기 · `Integration_Test.md`(물음 10) · 다른 저장소 · 보관함(`docs_vault`) |
@@ -332,6 +334,8 @@ K3 · K4 는 렌더 규범의 문장에는 없다 — 그러나 렌더가 그 �
 
 **작업 단계의 차례**(2026-11-25 · 받은 번호): 결함 Phase 292(14 절)를 먼저 하고 결함 293 → 289(ㄱ) → 290(ㄴ) → 291(ㄷ) 차례로 간다.
 - 293 은 292 손 확인 중 본 결함이다 — 고칠 자리가 엔진의 파서 한 곳이라 289 앞에 둔다 · 손 확인은 다음 손 확인과 묶는다(조정자 지시 2026-11-25).
+- 294 는 293 이 남긴 섞인 덩어리다(조정자 승인 · 위임 2026-11-25) — 처음에는 «git 줄 단위 diff 를 한 번 더» 로 289 앞에 두려 했으나, 289 의 실측(지운 줄 바꿈이 git 낱말 diff 에 없어 줄이 붙음)으로 그 길을 거뒀다.
+  289 가 엔진의 줄 맞대기를 세우고 290 이 그것을 화면에 쓴 «뒤» 에, 같은 맞대기를 원문 보기의 줄 번호에만 쓸 수 있나 본다 — 차례 292 → 293 → 289 → 290 → 294 → 291.
 - 근거: 결함은 사람이 지금 겪는 것이고 고칠 자리(`renderDiff` 앞뒤)가 좁다 · 꾸민 꼴(290)도 같은 다시 그리기 길을 쓰므로 읽던 자리 지키기가 먼저 서 있으면 290 이 그것을 그대로 쓴다.
 - 확신도: 판정이다.
 
@@ -385,7 +389,7 @@ K3 · K4 는 렌더 규범의 문장에는 없다 — 그러나 렌더가 그 �
 |---|---|---|
 | 요구 `SR` | 3(물음 4 나) 면 2) | 새 요구 A · B · C |
 | 설계 항목 `DD-SK` | 2 | 새 설계 항목 가 · 나 |
-| Phase(`skills/doc_procedure`) | 5 — 받음: 289 · 290 · 291 · 292 · 293 | 7 절 ㄱ · ㄴ · ㄷ · 14 절 결함 둘 |
+| Phase(`skills/doc_procedure`) | 6 — 받음: 289 · 290 · 291 · 292 · 293 · 294 | 7 절 ㄱ · ㄴ · ㄷ · 14 절 결함 셋 |
 | 운용 `OC` · 시험 `IT` · 대기열 `Q` | 0 | — |
 
 ---

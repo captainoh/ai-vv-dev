@@ -23,7 +23,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, rowKind, rulerMarks, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, findReadingRow, rowKind, rulerMarks, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
@@ -1134,4 +1134,27 @@ test("timer: an interval is cleared on the window it was started on, even after 
   assert.ok(!t.running);
   t.stop(); // twice is fine
   assert.equal(log.length, 2);
+});
+
+test("layout: the reading row is found again after a re-read (design DD-SK-17)", () => {
+  const P = (text: string, oldNo: number | null, newNo: number | null) => ({ text, oldNo, newNo });
+  const before = [P("# Title", 1, 1), P("", 2, 2), P("first paragraph", 3, 3), P("", 4, 4), P("second paragraph", 5, 5)];
+  // Nothing changed: the same row.
+  assert.equal(findReadingRow(before, P("second paragraph", 5, 5)), 4);
+  // Two lines added above: the same text wins over the old line number.
+  const grown = [P("# Title", 1, 1), P("new line", null, 2), P("another", null, 3), P("", 2, 4), P("first paragraph", 3, 5), P("", 4, 6), P("second paragraph", 5, 7)];
+  assert.equal(findReadingRow(grown, P("first paragraph", 3, 3)), 4);
+  // Same text twice: the one whose line number is nearest.
+  const twice = [P("same", 1, 1), P("x", 2, 2), P("same", 3, 9)];
+  assert.equal(findReadingRow(twice, P("same", 8, 8)), 2);
+  // The text is gone: the same new-side line number, then the same old-side line number.
+  const edited = [P("# Title", 1, 1), P("rewritten", null, 3), P("old", 3, null), P("tail", 4, 4)];
+  assert.equal(findReadingRow(edited, P("first paragraph", 3, 3)), 1);
+  assert.equal(findReadingRow([P("a", 7, null), P("b", 9, 9)], P("gone", 7, null)), 0);
+  // Neither: the nearest line number.
+  assert.equal(findReadingRow([P("a", 1, 1), P("b", 10, 10), P("c", 20, 20)], P("gone", 12, 12)), 1);
+  // A blank line is not matched by its text.
+  assert.equal(findReadingRow([P("", 1, 1), P("x", 2, 2), P("", 30, 30)], P("", 29, 29)), 2);
+  // No rows: nothing to put back.
+  assert.equal(findReadingRow([], P("x", 1, 1)), -1);
 });

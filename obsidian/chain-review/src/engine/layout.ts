@@ -130,3 +130,42 @@ export function clampSplitRatio(want: number | null, width: number): number | nu
   const lo = MIN_SPLIT_COLUMN / width;
   return Math.min(Math.max(want, lo), 1 - lo);
 }
+
+// ---------- keeping the reading place on a re-read (design DD-SK-17) ----------
+
+/** What a drawn diff row says about its place: its text and its line numbers on each side. */
+export interface RowPlace {
+  text: string;
+  oldNo: number | null;
+  newNo: number | null;
+}
+
+/**
+ * Which redrawn row to put back where the reading row was (design DD-SK-17): the same text first (a blank or
+ * whitespace-only line is not matched by text; among several, the one whose line number is nearest), then the same
+ * line number (new side, else old side), then the nearest line number. -1 when there are no rows.
+ */
+export function findReadingRow(rows: RowPlace[], anchor: RowPlace): number {
+  if (rows.length === 0) return -1;
+  const no = (r: RowPlace): number | null => r.newNo ?? r.oldNo;
+  const want = no(anchor);
+  const distance = (r: RowPlace): number => {
+    const n = no(r);
+    return want === null || n === null ? Number.MAX_SAFE_INTEGER : Math.abs(n - want);
+  };
+  const nearest = (idx: number[]): number => idx.reduce((best, i) => (distance(rows[i]) < distance(rows[best]) ? i : best), idx[0]);
+  if (anchor.text.trim() !== "") {
+    const same = rows.flatMap((r, i) => (r.text === anchor.text ? [i] : []));
+    if (same.length > 0) return nearest(same);
+  }
+  if (anchor.newNo !== null) {
+    const i = rows.findIndex((r) => r.newNo === anchor.newNo);
+    if (i >= 0) return i;
+  }
+  if (anchor.oldNo !== null) {
+    const i = rows.findIndex((r) => r.oldNo === anchor.oldNo);
+    if (i >= 0) return i;
+  }
+  if (want === null) return 0;
+  return nearest(rows.map((_, i) => i));
+}

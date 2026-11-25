@@ -6,8 +6,8 @@ import * as path from "node:path";
 import { Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, rowKind, rulerMarks, SPLIT_RATIO_STEP } from "./engine/layout.ts";
-import type { RowKind } from "./engine/layout.ts";
+import { GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTreeWidth, findReadingRow, rowKind, rulerMarks, SPLIT_RATIO_STEP } from "./engine/layout.ts";
+import type { RowKind, RowPlace } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
 import { ProgressBook } from "./engine/progress.ts";
@@ -48,8 +48,15 @@ export class ChainReviewView extends ItemView {
   diffEl!: HTMLElement;
   diffRowEl!: HTMLElement;
   rulerEl!: HTMLElement;
-  /** The rows drawn in the diff, with their kind — the bar's marks are placed from them. */
-  private drawnRows: Array<{ el: HTMLElement; kind: RowKind }> = [];
+  /**
+   * The rows drawn in the diff, with their kind — the bar's marks are placed from them — and their place
+   * (text, line numbers) — a re-read puts the reading row back from it (design DD-SK-17).
+   */
+  private drawnRows: Array<{ el: HTMLElement; kind: RowKind; place: RowPlace }> = [];
+  /** Tree folds the person changed — kept while this view lives, so redraws do not undo them (design DD-SK-17). */
+  private treeOpen = new Map<string, boolean>();
+  /** The tree's scroll to put back while a re-read redraws it (design DD-SK-17); null when not re-reading. */
+  private treeTop: number | null = null;
   progressEl!: HTMLElement;
   tabChanges!: HTMLElement;
   tabProgress!: HTMLElement;
@@ -388,6 +395,8 @@ export class ChainReviewView extends ItemView {
       return;
     }
     const repo = reports.some((r) => r.repo === this.historyRepo) ? this.historyRepo! : reports[0].repo;
+    // Same repository (a re-read, «more»): keep the scroll; another repository starts at the top (design DD-SK-17).
+    const top = repo === this.historyRepo ? this.historyEl.scrollTop : 0;
     this.historyRepo = repo;
     this.historyEl.empty();
     this.historyEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.history_reading") });
@@ -399,6 +408,7 @@ export class ChainReviewView extends ItemView {
       return;
     }
     this.renderHistory();
+    this.historyEl.scrollTop = top;
   }
 
   /**
@@ -406,8 +416,10 @@ export class ChainReviewView extends ItemView {
    * status (2026-11-25 hand check: one drawing error left both the history and the diff empty).
    */
   renderHistory(): void {
+    const top = this.historyEl.scrollTop; // the pane's scroll goes back after the redraw (design DD-SK-17)
     try {
       this.drawHistory();
+      this.historyEl.scrollTop = top;
     } catch (e) {
       console.error("[chain-review] history drawing failed", e);
       this.historyEl.empty();
@@ -617,6 +629,7 @@ export class ChainReviewView extends ItemView {
   async renderProgress(): Promise<void> {
     const el = this.progressEl;
     if (!this.review) return;
+    const top = el.scrollTop; // the pane's scroll goes back after the redraw (design DD-SK-17)
     el.empty();
     el.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_reading") });
     const book = new ProgressBook(this.review, { stageWords: this.plugin.stageWords() });
@@ -651,6 +664,7 @@ export class ChainReviewView extends ItemView {
     }
     el.empty();
     el.appendChild(box);
+    el.scrollTop = top;
   }
 
   private renderWork(parent: HTMLElement, wtPath: string, w: WorkProgress): void {
@@ -715,6 +729,10 @@ export class ChainReviewView extends ItemView {
         this.treeEl.empty();
         return;
       }
+      // Keep where the person is reading — the diff row at the top and the tree's scroll (design DD-SK-17).
+      const reading = this.selected ? this.readingPlace() : null;
+      const was = this.selected;
+      this.treeTop = this.treeEl.scrollTop;
       this.review = new Review(repos);
       void this.plugin.refreshVaultMap(); // symlinks may have changed — rebuild «real path → vault path»
       this.treeEl.empty();
@@ -745,7 +763,8 @@ export class ChainReviewView extends ItemView {
           time: new Date().toLocaleTimeString(),
         }),
       );
-      if (this.selected) await this.renderDiff();
+      // The same document still chosen: draw it back at the reading place; a let-go choice has nothing to keep.
+      if (this.selected) await this.renderDiff(this.selected === was ? reading : null);
       if (this.plugin.settings.rightTab === "progress") await this.renderProgress();
       await this.armWatching();
     } catch (e) {
@@ -753,6 +772,7 @@ export class ChainReviewView extends ItemView {
       this.statusEl.setText(this.plugin.t("chain_review.read_failed", { error: String((e as Error).message ?? e) }));
     } finally {
       this.stopTicker(); // whatever happened, the bar stops counting when the read ends
+      this.treeTop = null;
       this.busy = false;
     }
   }
@@ -763,16 +783,38 @@ export class ChainReviewView extends ItemView {
 
   renderTree(): void {
     const tree = this.treeEl;
+    // The scroll goes back after the redraw — during a re-read, the scroll from before the tree was emptied (DD-SK-17).
+    const top = this.treeTop ?? tree.scrollTop;
     tree.empty();
     const reports: RepoReport[] = this.review?.reports ?? [];
     for (const rep of reports) {
       const repoEl = tree.createEl("details", { cls: "cr-repo" });
-      repoEl.open = true;
+      this.keepFold(repoEl, `r\0${rep.repo}`, true);
       const sum = repoEl.createEl("summary", { text: path.basename(rep.repo) });
       sum.title = rep.repo;
       if (rep.error) repoEl.createDiv({ cls: "cr-error", text: rep.error });
       for (const wt of rep.worktrees) this.renderWorktree(repoEl, rep, wt);
     }
+    tree.scrollTop = top;
+  }
+
+  /**
+   * A tree fold: open as the person last left it while this view lives, else `byDefault` (design DD-SK-17 —
+   * redraws do not undo the person's folds).
+   */
+  private keepFold(d: HTMLDetailsElement, key: string, byDefault: boolean): void {
+    const initial = this.treeOpen.get(key) ?? byDefault;
+    d.open = initial;
+    // Opening it here fires one «toggle» later — that one is ours, not the person's, so it is not kept.
+    let ours = initial;
+    d.addEventListener("toggle", () => {
+      if (ours && d.open === initial) {
+        ours = false;
+        return;
+      }
+      ours = false;
+      this.treeOpen.set(key, d.open);
+    });
   }
 
   private renderWorktree(parent: HTMLElement, rep: RepoReport, wt: WorktreeReport): void {
@@ -780,7 +822,7 @@ export class ChainReviewView extends ItemView {
     const big = Object.keys(wt.oversize).length > 0;
     const total = shown[0] + shown[1];
     const wtEl = parent.createEl("details", { cls: "cr-wt" });
-    wtEl.open = total > 0 || big;
+    this.keepFold(wtEl, `w\0${wt.path}`, total > 0 || big);
     const label = this.plugin.t(wt.isMain ? "chain_review.worktree_label_original" : "chain_review.worktree_label", {
       branch: wt.branch ?? this.plugin.t("chain_review.detached"),
       folder: path.basename(wt.path),
@@ -839,7 +881,11 @@ export class ChainReviewView extends ItemView {
     return !!s && !s.commit && s.repo === repo && s.worktree === wt && s.lane === lane && s.file.path === f.path;
   }
 
-  async renderDiff(): Promise<void> {
+  /**
+   * Draw the chosen document's diff. `keep` is the reading place taken before a re-read (design DD-SK-17) —
+   * given, the same row goes back to the same height; not given (a new choice), the diff starts at the top.
+   */
+  async renderDiff(keep: ReadingPlace | null = null): Promise<void> {
     const el = this.diffEl;
     const s = this.selected;
     if (!s || !this.review) return;
@@ -936,25 +982,52 @@ export class ChainReviewView extends ItemView {
           const right = body.createDiv({ cls: side.right === null ? "cr-cell cr-none" : side.left === null ? "cr-cell cr-row-add" : "cr-cell" });
           this.lineNo(right, side.rightNo);
           this.renderSegments(right.createSpan({ cls: "cr-text" }), side.right ?? []);
-          this.drawnRows.push({ el: left, kind }); // one grid row — the left cell gives its place
+          this.drawnRows.push({ el: left, kind, place: rowPlace(side.leftNo, side.rightNo, side.right ?? side.left ?? []) }); // one grid row — the left cell gives its place
         } else {
           // A whole removed or added line gets a line tint (the person's pictures) — words inside stay marked.
           const row = body.createDiv({ cls: line.newNo === null ? "cr-line cr-row-del" : line.oldNo === null ? "cr-line cr-row-add" : "cr-line" });
           this.lineNo(row, line.oldNo);
           this.lineNo(row, line.newNo);
           this.renderSegments(row.createSpan({ cls: "cr-text" }), line.segments);
-          this.drawnRows.push({ el: row, kind });
+          const side = toSide(line);
+          this.drawnRows.push({ el: row, kind, place: rowPlace(line.oldNo, line.newNo, side.right ?? side.left ?? []) });
         }
       }
     }
     if (split) {
       this.buildSplitBorder(el.createDiv({ cls: "cr-split-border" }));
       this.applySplitRatio(this.plugin.settings.splitRatio); // also places the marks
+      this.putReadingBack(keep);
       // A pane laid out after this (a pop-out still opening) has no width yet — place again on the next frame.
       this.win.requestAnimationFrame(() => {
         if (this.splitBorderEl) this.applySplitRatio(this.plugin.settings.splitRatio);
+        this.putReadingBack(keep); // the ratio can change row heights — put the reading row back again
       });
-    } else this.placeMarks();
+    } else {
+      this.placeMarks();
+      this.putReadingBack(keep);
+    }
+  }
+
+  /** The row at the top of the diff pane now and its height there — taken before a re-read (design DD-SK-17). */
+  private readingPlace(): ReadingPlace | null {
+    const top = this.diffEl.getBoundingClientRect().top;
+    for (const r of this.drawnRows) {
+      if (!r.el.isConnected) continue;
+      const box = r.el.getBoundingClientRect();
+      if (box.bottom > top) return { place: r.place, offset: box.top - top };
+    }
+    return null;
+  }
+
+  /** Scroll so the redrawn row matching the reading place sits at the same height (design DD-SK-17). */
+  private putReadingBack(keep: ReadingPlace | null): void {
+    if (!keep) return;
+    const rows = this.drawnRows.filter((r) => r.el.isConnected);
+    const i = findReadingRow(rows.map((r) => r.place), keep.place);
+    if (i < 0) return;
+    const now = rows[i].el.getBoundingClientRect().top - this.diffEl.getBoundingClientRect().top;
+    this.diffEl.scrollTop += now - keep.offset;
   }
 
   // ---------- the border between the side-by-side columns (design DD-SK-13 border norm) ----------
@@ -1088,4 +1161,15 @@ export class ChainReviewView extends ItemView {
       }
     }
   }
+}
+
+/** A drawn row's place: its line numbers and the text of its side (new side when it has one). */
+function rowPlace(oldNo: number | null, newNo: number | null, segs: Segment[]): RowPlace {
+  return { text: segs.map((g) => g.text).join(""), oldNo, newNo };
+}
+
+/** Where a re-read should put the diff back: the reading row's place and its height inside the diff pane. */
+interface ReadingPlace {
+  place: RowPlace;
+  offset: number;
 }

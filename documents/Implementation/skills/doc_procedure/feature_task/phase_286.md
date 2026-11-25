@@ -12,7 +12,7 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 설계 [DD-SK-13](../../../../SDD/030_SDD_skills/0512_chain_review.md)<!--r437301324414--> 경계 규범 |
 | **조율** | [계획서](../../../../Works/chain_review_layout_i18n/work_plan.md)<!--r515171758089--> 16 절 — `Q-512` 보완 3 · 차례 286 → 들이기 |
 | **요구** | [SR-217]<!--r437315466820--> (요구는 바뀌지 않았다 — 그 수단) |
-| **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` |
+| **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/engine/watch.ts`(손 확인 결함) · `tests/test_chain_review_plugin.py`(손 확인 결함) · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` |
 | **상태** | **진행 중**(2026-11-25) |
 
 ---
@@ -32,6 +32,22 @@ status: draft
 - **화면** — 좌우 나란히일 때 diff 칸 전체 높이의 세로 경계 하나(첫 격자의 왼쪽 칸 끝에 놓음) · 끌기 · 놓을 때 기억 · 화살표 키 · Home 은 반반 · 비율은 격자 두 열의 몫(`--cr-split-cols`) · 비율이 바뀌면 경계와 색 표시를 다시 놓음 · 창 크기가 바뀌면 최소 폭을 다시 지킴 · 긴 줄이 칸을 넓히지 못하게 칸의 최소 폭을 0 으로.
 - **사전** — 새 이름 2(경계의 접근성 이름 · 말풍선).
 - **시험** — 엔진 시험 1(비율 조이기) · 결과 `node --test` 49 통과 · Python 시험 둘 16 통과 · 빌드 성공(`main.js` 108.6 KB).
+
+### 손 확인에서 나온 결함 둘(2026-11-25)
+
+조정자 AI 세션이 Obsidian 을 직접 조작했다(플러그인을 껐다 켜고 «검토 화면을 새 창으로» 로 새 창을 열어 최대화 · 좌우 나란히 · 파일 전체).
+
+- **결함 1 — 읽기가 끝나지 않는다**: 띠가 «읽는 중 5/4 · cloudflare_proj · 18초» → «126초» 로 계속 늘었다.
+  - 원인: 진행 표시 타이머를 «그때 잎이 있던 창» 에 걸고 «나중에 잎이 있는 창» 에서 풀었다 — 새 창으로 옮겨진 잎에서는 엉뚱한 창에서 풀려 타이머가 남았다. 읽기 자체는 끝났다(분자 5 는 «끝난 저장소 수 + 1»).
+  - 고침: 엔진 `OwnedInterval` — 건 창을 기억해 그 창에서 푼다 · 읽기가 어떻게 끝나든 마지막에 타이머를 멈춘다.
+  - 시험: 엔진 시험 1(옮겨진 뒤에도 건 창에서 풂) · 소스 단언(`view.ts` 가 창의 타이머를 직접 걸지 않음). 화면을 돌려 잡지는 못한다(Obsidian 이 시험에 없다).
+  - 확신도: 조정 쪽의 짐작(«다시 읽기 · 지켜보기 되먹임») 은 아니라고 본다 — 되먹임이면 «읽는 중 1/4» 부터 다시 셌을 것이다.
+- **결함 2 — 두 칸 경계를 찾지 못했다**
+  - 원인 하나: 쉬는 동안 선이 없었다(마우스를 올리거나 초점이 있을 때만 색) — 다른 두 경계는 쉬는 동안에도 1px 선이 있다.
+  - 원인 둘: 누르기 처리에서 `preventDefault` 만 하고 초점을 주지 않아, 누른 뒤 화살표 키가 듣지 않았다 — 나무 · 이력 경계도 같았다.
+  - 원인 셋(가능성): 새 창이 열리는 동안 폭이 0 일 때 그리면 경계가 왼쪽 끝에 놓인다.
+  - 고침: 쉬는 동안 1px 선 · 세 경계 모두 누르면 초점 · 칸의 화면 자리로 경계 위치 계산 · 그린 다음 틀에서 한 번 더 놓기.
+  - 시험: 소스 단언(경계마다 누를 때 초점). 끌기는 사람이 볼 몫으로 남는다(조정 쪽 장치는 주 버튼이 오른쪽이라 끌기를 시험할 수 없었다).
 
 ## 용어 요약표
 

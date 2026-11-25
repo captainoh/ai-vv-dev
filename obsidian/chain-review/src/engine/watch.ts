@@ -176,3 +176,35 @@ export function startWatching(places: readonly WatchPlace[], poke: () => void, o
     for (const w of watchers.splice(0)) w.close();
   };
 }
+
+/** Something that runs intervals — a window (the main one or a pop-out). */
+export interface IntervalHost {
+  setInterval(fn: () => void, ms: number): number;
+  clearInterval(id: number): void;
+}
+
+/**
+ * An interval that remembers the window it was started on and is cleared there. A leaf can move to a pop-out
+ * between start and stop; clearing on the leaf's window of the moment then misses it and the timer runs on
+ * (2026-11-25 hand check: «읽는 중 5/4 · …초» kept counting after the read had ended).
+ */
+export class OwnedInterval {
+  private host: IntervalHost | null = null;
+  private id: number | null = null;
+
+  start(host: IntervalHost, fn: () => void, ms: number): void {
+    this.stop();
+    this.host = host;
+    this.id = host.setInterval(fn, ms);
+  }
+
+  stop(): void {
+    if (this.host && this.id !== null) this.host.clearInterval(this.id);
+    this.host = null;
+    this.id = null;
+  }
+
+  get running(): boolean {
+    return this.id !== null;
+  }
+}

@@ -28,7 +28,7 @@ import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT, historyTips, layoutGraph, parseLog, readHistory } from "../src/engine/history.ts";
-import { Gatherer, isGitRecord, isIgnored, noticeCounts, startWatching, watchPlaces } from "../src/engine/watch.ts";
+import { Gatherer, OwnedInterval, isGitRecord, isIgnored, noticeCounts, startWatching, watchPlaces } from "../src/engine/watch.ts";
 import type { Timers } from "../src/engine/watch.ts";
 import { ProgressBook, STAGE_NAME, parseHead, phaseNames, readWork, wordsOf, workFoldersOf } from "../src/engine/progress.ts";
 
@@ -1111,4 +1111,27 @@ test("split border: the old column's share keeps both columns at their minimum; 
   assert.equal(clampSplitRatio(0.99, 1000), 1 - MIN_SPLIT_COLUMN / 1000);
   assert.equal(clampSplitRatio(0.7, 2 * MIN_SPLIT_COLUMN - 1), null, "too narrow for both — half and half");
   assert.equal(clampSplitRatio(Number.NaN, 1000), null);
+});
+
+test("timer: an interval is cleared on the window it was started on, even after the leaf moved", () => {
+  const host = (name: string, log: string[]) => ({
+    setInterval: () => {
+      log.push(`${name}:set`);
+      return 7;
+    },
+    clearInterval: (id: number) => void log.push(`${name}:clear:${id}`),
+  });
+  const log: string[] = [];
+  const main = host("main", log);
+  const popout = host("popout", log);
+  const t = new OwnedInterval();
+  t.start(main, () => {}, 1000);
+  assert.ok(t.running);
+  // the leaf is now in the pop-out — stopping must still clear on the main window
+  void popout;
+  t.stop();
+  assert.deepEqual(log, ["main:set", "main:clear:7"]);
+  assert.ok(!t.running);
+  t.stop(); // twice is fine
+  assert.equal(log.length, 2);
 });

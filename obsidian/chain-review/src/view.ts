@@ -11,7 +11,7 @@ import type { RowKind } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
 import { ProgressBook } from "./engine/progress.ts";
-import { Gatherer, startWatching, watchPlaces } from "./engine/watch.ts";
+import { Gatherer, OwnedInterval, startWatching, watchPlaces } from "./engine/watch.ts";
 import type { WorkProgress } from "./engine/progress.ts";
 import type { Hunk, Segment } from "./engine/worddiff.ts";
 import type ChainReviewPlugin from "./main.ts";
@@ -250,6 +250,7 @@ export class ChainReviewView extends ItemView {
       startW = this.leftEl.getBoundingClientRect().width;
       handle.setPointerCapture(e.pointerId);
       handle.addClass("is-dragging");
+      handle.focus(); // a click puts the keys on this border — preventDefault would keep focus away
       e.preventDefault();
     });
     handle.addEventListener("pointermove", (e: PointerEvent) => {
@@ -316,6 +317,7 @@ export class ChainReviewView extends ItemView {
       startH = this.historyEl.getBoundingClientRect().height;
       handle.setPointerCapture(e.pointerId);
       handle.addClass("is-dragging");
+      handle.focus(); // a click puts the keys on this border — preventDefault would keep focus away
       e.preventDefault();
     });
     // Dragging up makes the history taller.
@@ -660,11 +662,11 @@ export class ChainReviewView extends ItemView {
     });
   }
 
-  private ticker: number | null = null;
+  /** The reading-progress timer — cleared on the window it was started on (the leaf may have moved). */
+  private ticker = new OwnedInterval();
 
   private stopTicker(): void {
-    if (this.ticker !== null) this.win.clearInterval(this.ticker);
-    this.ticker = null;
+    this.ticker.stop();
   }
 
   async refresh(): Promise<void> {
@@ -690,7 +692,7 @@ export class ChainReviewView extends ItemView {
       };
       tick();
       this.stopTicker();
-      this.ticker = this.win.setInterval(tick, 1000);
+      this.ticker.start(this.win, tick, 1000);
       await this.review.refresh((_rep, i) => {
         at = i + 1;
         this.renderTree(); // show each repository as soon as it is read
@@ -715,6 +717,7 @@ export class ChainReviewView extends ItemView {
       this.stopTicker();
       this.statusEl.setText(this.plugin.t("chain_review.read_failed", { error: String((e as Error).message ?? e) }));
     } finally {
+      this.stopTicker(); // whatever happened, the bar stops counting when the read ends
       this.busy = false;
     }
   }
@@ -912,6 +915,10 @@ export class ChainReviewView extends ItemView {
     if (split) {
       this.buildSplitBorder(el.createDiv({ cls: "cr-split-border" }));
       this.applySplitRatio(this.plugin.settings.splitRatio); // also places the marks
+      // A pane laid out after this (a pop-out still opening) has no width yet — place again on the next frame.
+      this.win.requestAnimationFrame(() => {
+        if (this.splitBorderEl) this.applySplitRatio(this.plugin.settings.splitRatio);
+      });
     } else this.placeMarks();
   }
 
@@ -936,7 +943,9 @@ export class ChainReviewView extends ItemView {
     const cell = grid?.firstElementChild as HTMLElement | null;
     if (border && grid && cell) {
       const gap = parseFloat((grid.ownerDocument.defaultView ?? window).getComputedStyle(grid).columnGap) || 0; // the leaf's own window
-      border.style.left = `${cell.offsetLeft + cell.offsetWidth + gap / 2 - 3}px`;
+      // From on-screen places, inside the scrolled diff — independent of which ancestor is the offset parent.
+      const x = cell.getBoundingClientRect().right - this.diffEl.getBoundingClientRect().left + this.diffEl.scrollLeft + gap / 2;
+      border.style.left = `${x - 3}px`;
       border.style.height = `${this.diffEl.scrollHeight}px`;
     }
     this.placeMarks(); // lines re-wrap when the columns change
@@ -969,6 +978,7 @@ export class ChainReviewView extends ItemView {
       dragging = true;
       handle.setPointerCapture(e.pointerId);
       handle.addClass("is-dragging");
+      handle.focus(); // a click puts the keys on this border — preventDefault would keep focus away
       e.preventDefault();
     });
     handle.addEventListener("pointermove", (e: PointerEvent) => {

@@ -288,6 +288,8 @@
   cursor: col-resize;
   touch-action: none;
   z-index: 1;
+  /* a 1px line at rest, like the other two borders — the 6px is the grab area */
+  background: linear-gradient(to right, transparent 2.5px, var(--background-modifier-border) 2.5px 3.5px, transparent 3.5px);
 }
 .cr-split-border:hover,
 .cr-split-border.is-dragging,

@@ -122,6 +122,24 @@ class EngineTests(unittest.TestCase):
         self.assertTrue(passed and int(passed.group(1)) > 0, tail)
 
 
+class BordersAndTimers(unittest.TestCase):
+    """2026-11-25 손 확인(286) 결함 둘 — 화면을 돌리지 못해 소스를 읽어 단언한다(Obsidian 이 시험에 없다)."""
+
+    def test_every_border_takes_focus_on_press(self):
+        """누른 경계에 초점이 가야 화살표 키가 듣는다 — preventDefault 만 두면 초점이 가지 않는다."""
+        text = VIEW_TS.read_text(encoding="utf-8")
+        borders = text.count('setAttr("role", "separator")')
+        self.assertGreaterEqual(borders, 3, "경계 셋(나무 · 이력 · 좌우 두 칸)")
+        self.assertEqual(text.count("handle.focus();"), borders, "경계마다 누를 때 초점을 준다")
+
+    def test_reading_timer_is_cleared_where_it_started(self):
+        """진행 표시 타이머는 건 창에서 푼다 — 잎이 새 창으로 옮겨져도(«읽는 중 5/4 · …초» 가 멈추지 않던 결함)."""
+        text = VIEW_TS.read_text(encoding="utf-8")
+        self.assertIn("new OwnedInterval()", text)
+        self.assertNotIn("this.win.setInterval", text)
+        self.assertNotIn("this.win.clearInterval", text)
+
+
 DEPLOY = REPO / "install" / "deploy_obsidian_plugin.ps1"
 PWSH = shutil.which("pwsh")
 

@@ -23,7 +23,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampTreeWidth } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampTreeWidth, viewChoices } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, isOpenable } from "../src/engine/open.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
@@ -813,9 +813,14 @@ test("layout: history height keeps both left panes; layout value falls back to o
   assert.equal(clampHistoryHeight(10, 600), MIN_PANE_HEIGHT);
   assert.equal(clampHistoryHeight(590, 600), 600 - MIN_PANE_HEIGHT);
   assert.equal(clampHistoryHeight(200, 100), MIN_PANE_HEIGHT);
-  assert.equal(asLayout("whole"), "whole");
+  assert.equal(asLayout("whole"), "inline"); // «whole» is no longer a layout
   assert.equal(asLayout("split"), "split");
   assert.equal(asLayout("x"), "inline");
+  // two choices kept apart (design DD-SK-13); the old third value moves to one line + whole file
+  assert.deepEqual(viewChoices("whole", undefined), { layout: "inline", wholeFile: true });
+  assert.deepEqual(viewChoices("split", true), { layout: "split", wholeFile: true });
+  assert.deepEqual(viewChoices("inline", "yes"), { layout: "inline", wholeFile: false });
+  assert.deepEqual(viewChoices(undefined, undefined), { layout: "inline", wholeFile: false });
 });
 
 test("screen: no createSvg gets a class string with a space (Obsidian adds it as one token and throws)", () => {

@@ -14,7 +14,7 @@ import { ChainReviewView, VIEW_TYPE } from "./view.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "./engine/vault.ts";
 import type { VaultLink } from "./engine/vault.ts";
 import { afterVSCodeFailure, isOpenable } from "./engine/open.ts";
-import { asLayout } from "./engine/layout.ts";
+import { asLayout, viewChoices } from "./engine/layout.ts";
 import type { Layout } from "./engine/layout.ts";
 import { DEFAULT_LANGUAGE, pickLanguage, say, sayMsg } from "./engine/i18n.ts";
 import type { Book, Msg } from "./engine/i18n.ts";
@@ -29,6 +29,8 @@ export interface ChainReviewSettings {
   /** Show every changed file, not only chain documents. */
   showAll: boolean;
   layout: Layout;
+  /** «Whole file» on or off — kept apart from the layout (design DD-SK-13). */
+  wholeFile: boolean;
   /** Tree width in pixels, set by dragging the border. Null → the stylesheet's default. */
   treeWidth: number | null;
   /** Height of the history pane under the tree, set by dragging the border. Null → the stylesheet's default. */
@@ -39,7 +41,7 @@ export interface ChainReviewSettings {
   displayLanguage: string;
 }
 
-const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", treeWidth: null, historyHeight: null, rightTab: "changes", displayLanguage: "" };
+const DEFAULTS: ChainReviewSettings = { repos: [], showAll: false, layout: "inline", wholeFile: false, treeWidth: null, historyHeight: null, rightTab: "changes", displayLanguage: "" };
 
 export default class ChainReviewPlugin extends Plugin {
   settings: ChainReviewSettings = { ...DEFAULTS };
@@ -64,7 +66,9 @@ export default class ChainReviewPlugin extends Plugin {
     if (typeof this.settings.displayLanguage !== "string") this.settings.displayLanguage = "";
     if (typeof this.settings.treeWidth !== "number" || !Number.isFinite(this.settings.treeWidth)) this.settings.treeWidth = null;
     if (typeof this.settings.historyHeight !== "number" || !Number.isFinite(this.settings.historyHeight)) this.settings.historyHeight = null;
-    this.settings.layout = asLayout(this.settings.layout);
+    const view = viewChoices(this.settings.layout, this.settings.wholeFile);
+    this.settings.layout = view.layout;
+    this.settings.wholeFile = view.wholeFile;
     if (this.settings.rightTab !== "progress") this.settings.rightTab = "changes";
   }
 
@@ -269,12 +273,20 @@ class ChainReviewSettingTab extends PluginSettingTab {
         d
           .addOption("inline", this.plugin.t("chain_review.layout_inline"))
           .addOption("split", this.plugin.t("chain_review.layout_split"))
-          .addOption("whole", this.plugin.t("chain_review.layout_whole"))
           .setValue(this.plugin.settings.layout)
           .onChange(async (v) => {
             this.plugin.settings.layout = asLayout(v);
             await this.plugin.saveSettings();
           }),
+      );
+    new Setting(containerEl)
+      .setName(this.plugin.t("chain_review.setting_whole_file"))
+      .setDesc(this.plugin.t("chain_review.setting_whole_file_desc"))
+      .addToggle((t) =>
+        t.setValue(this.plugin.settings.wholeFile).onChange(async (v) => {
+          this.plugin.settings.wholeFile = v;
+          await this.plugin.saveSettings();
+        }),
       );
   }
 }

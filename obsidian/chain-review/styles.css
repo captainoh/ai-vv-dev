@@ -252,3 +252,14 @@
 .cr-prog-table { border-collapse: collapse; margin: 4px 0; }
 .cr-prog-table th, .cr-prog-table td { border: 1px solid var(--background-modifier-border); padding: 2px 6px; vertical-align: top; }
 .cr-prog-table th { background: var(--background-secondary); }
+
+/* Whole-line tints and hatched filler rows — as in the person's pictures of the whole-file view (design DD-SK-13). */
+.cr-row-del { background-color: rgba(var(--color-red-rgb), 0.10); }
+.cr-row-add { background-color: rgba(var(--color-green-rgb), 0.10); }
+.cr-none {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    var(--background-modifier-border) 4px 5px
+  );
+}

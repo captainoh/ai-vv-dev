@@ -731,6 +731,8 @@
   "chain_review.progress_cut": "Could not read the whole head — open the document",
   "chain_review.progress_over_cap": "{count} progress documents not read — over the cap",
   "chain_review.progress_missing": "No progress document found: {why} is missing",
+  "chain_review.setting_whole_file": "Whole-file view",
+  "chain_review.setting_whole_file_desc": "When on, every line of a changed file is shown with its changes marked — in either layout.",
   "check_all.baseline_note": "  🔴 Update baselines separately, «only after actually fixing the documents» — the same reason for both.",
   "check_all.baseline_staleness": "     Staleness  check_doc_staleness.py --file <doc> --source <source> --update   (only pairs you read · ◆ marks «yours»)",
   "check_all.baseline_unread": "     Updating without reading makes it «falsely fresh» — that is a bypass, not a check.",

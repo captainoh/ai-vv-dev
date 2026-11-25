@@ -1,10 +1,19 @@
 // Chain Review — pane sizes (design DD-SK-13). No `obsidian` import, so `node --test` can run it.
 
-/** Change view: one line · side by side · whole file (design DD-SK-13 — whole file for changed files only). */
-export type Layout = "inline" | "split" | "whole";
+/** Change view layout: one line · side by side. «Whole file» is a separate switch (design DD-SK-13). */
+export type Layout = "inline" | "split";
 
 export function asLayout(v: unknown): Layout {
-  return v === "split" || v === "whole" ? v : "inline";
+  return v === "split" ? "split" : "inline";
+}
+
+/**
+ * The two change-view choices from stored settings. An older setting kept «whole» as a third layout value —
+ * it becomes one line with «whole file» on, so a person who chose it sees the same view.
+ */
+export function viewChoices(layout: unknown, wholeFile: unknown): { layout: Layout; wholeFile: boolean } {
+  if (layout === "whole") return { layout: "inline", wholeFile: true };
+  return { layout: asLayout(layout), wholeFile: wholeFile === true };
 }
 
 /** Narrowest the tree may get — narrower and the border could not be grabbed again. */

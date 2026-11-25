@@ -139,10 +139,20 @@ export class ChainReviewView extends ItemView {
     const layout = bar.createEl("select");
     layout.createEl("option", { text: this.plugin.t("chain_review.layout_inline"), value: "inline" });
     layout.createEl("option", { text: this.plugin.t("chain_review.layout_split"), value: "split" });
-    layout.createEl("option", { text: this.plugin.t("chain_review.layout_whole"), value: "whole" });
     layout.value = this.plugin.settings.layout;
     layout.addEventListener("change", async () => {
       this.plugin.settings.layout = asLayout(layout.value);
+      await this.plugin.saveSettings();
+      void this.renderDiff();
+    });
+
+    // «Whole file» is its own switch next to the layout (design DD-SK-13 — two choices, kept apart).
+    const wholeLabel = bar.createEl("label", { cls: "cr-check" });
+    const whole = wholeLabel.createEl("input", { type: "checkbox" });
+    whole.checked = this.plugin.settings.wholeFile;
+    wholeLabel.createSpan({ text: this.plugin.t("chain_review.layout_whole") });
+    whole.addEventListener("change", async () => {
+      this.plugin.settings.wholeFile = whole.checked;
       await this.plugin.saveSettings();
       void this.renderDiff();
     });
@@ -750,7 +760,7 @@ export class ChainReviewView extends ItemView {
     let hunks: Hunk[];
     try {
       // «Whole file» is the same diff with every line as context (design DD-SK-13 — changed files only).
-      const context = this.plugin.settings.layout === "whole" ? WHOLE_FILE_CONTEXT : 3;
+      const context = this.plugin.settings.wholeFile ? WHOLE_FILE_CONTEXT : 3;
       if (s.commit) {
         if (!this.book) return;
         hunks = await this.book.diff(s.repo, s.commit.sha, s.file.path, context);
@@ -786,14 +796,15 @@ export class ChainReviewView extends ItemView {
       for (const line of h.lines) {
         if (split) {
           const side = toSide(line);
-          const left = body.createDiv({ cls: side.left === null ? "cr-cell cr-none" : "cr-cell" });
+          const left = body.createDiv({ cls: side.left === null ? "cr-cell cr-none" : side.right === null ? "cr-cell cr-row-del" : "cr-cell" });
           this.lineNo(left, side.leftNo);
           this.renderSegments(left.createSpan({ cls: "cr-text" }), side.left ?? []);
-          const right = body.createDiv({ cls: side.right === null ? "cr-cell cr-none" : "cr-cell" });
+          const right = body.createDiv({ cls: side.right === null ? "cr-cell cr-none" : side.left === null ? "cr-cell cr-row-add" : "cr-cell" });
           this.lineNo(right, side.rightNo);
           this.renderSegments(right.createSpan({ cls: "cr-text" }), side.right ?? []);
         } else {
-          const row = body.createDiv({ cls: "cr-line" });
+          // A whole removed or added line gets a line tint (the person's pictures) — words inside stay marked.
+          const row = body.createDiv({ cls: line.newNo === null ? "cr-line cr-row-del" : line.oldNo === null ? "cr-line cr-row-add" : "cr-line" });
           this.lineNo(row, line.oldNo);
           this.lineNo(row, line.newNo);
           this.renderSegments(row.createSpan({ cls: "cr-text" }), line.segments);

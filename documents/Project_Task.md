@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| `SyRS` 조각 `011_compliance_watch` 나누기(`검사 D69`) | 들이기 — 승인 «SyRS 011 나누기 승인» 받음 | [진척](Works/syrs_011_split/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -66,7 +65,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **811~840차** | 2026-11-25 ~ | 5 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
+| **811~840차** | 2026-11-25 ~ | 6 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |
 | 751~780차 | 2026-11-17 ~ 11-19 | 30 — 찼다 | [completed_751_780](Project_Task/completed_751_780.md)<!--r794636593997--> |
 | 721~750차 | 2026-11-14 ~ 11-17 | 30 — 찼다 | [completed_721_750](Project_Task/completed_721_750.md)<!--r543676638923--> |

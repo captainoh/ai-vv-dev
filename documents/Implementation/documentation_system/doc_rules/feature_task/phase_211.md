@@ -1,19 +1,20 @@
 ---
 type: phase
 updated: 2026-11-26
-status: draft
+status: closed
+tag: t437445000409
 ---
 
-## Phase 211 — «작은 지시» 에 경계를 주고 작업 폴더 없이 되는 경우를 둘로 (2026-11-26)
+## Phase 211 ✅ — «작은 지시» 에 경계를 주고 작업 폴더 없이 되는 경우를 둘로 (2026-11-26)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> · 앞 Phase [210](phase_210.md)<!--r253319485768--> |
-| **조율** | [작은 지시 계획서](../../../../Works/small_instruction_boundary/work_plan.md) — 짝 Phase 는 skill 쪽 `skills/doc_procedure` [Phase 301](../../../skills/doc_procedure/feature_task/phase_301.md) |
+| **조율** | [작은 지시 계획서](../../../../Works/small_instruction_boundary/work_plan.md)<!--r406901510938--> — 짝 Phase 는 skill 쪽 `skills/doc_procedure` [Phase 301](../../../skills/doc_procedure/feature_task/phase_301.md)<!--r714674252610--> |
 | **요구** | 새 요구 없음 — 요구 [SR-179]<!--r245688593470--> 그대로(사람 «둘 다 권고대로») |
 | **변경 대상** | `documents/documentation_system/042_non_chain.md`([체계 §4.8.3]<!--r478213905566--> 폴더 없는 경우 표 · 새 소절 [작은지시]<!--r330907604190--> · [다중세션운용]<!--r507203020869--> 행) · `documents/documentation_system/980_glossary.md` · 변경로그 `v8.328` |
-| **상태** | 작업 단계 — 규격 문장 커밋 `79cdeb26` · 판 번호와 여덟 걸음은 들이기 단계 |
+| **상태** | **닫았다**(2026-11-26) — 규격 문장 `79cdeb26` · 판 `v8.328` · [완료 824차](../../../../Project_Task/completed_811_840/entry_2026-11-26_small_instruction_boundary.md)<!--r539817655949--> |
 
 ---
 

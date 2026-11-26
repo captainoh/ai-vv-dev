@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-11-26
-status: draft
+status: closed
+tag: t406901510938
 ---
 
 # «작은 지시» 경계 바로잡기 — 계획
@@ -24,7 +25,7 @@ status: draft
 | **승인** | 사슬 층 · 체계 문장은 조정자 AI 세션의 내용 검토 뒤 사람에게 — 이번 지시에 위임 없음 |
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 계획 · 경위는 이 폴더 · 체계와 판은 `documentation_system/doc_rules` Phase · 설계와 skill 은 `skills/doc_procedure` Phase(2026-10-29 같은 축의 일 — 체계 Phase 186 · skill Phase 232 — 과 같은 자리) |
 | **자리 판정** | `doc-place` — 규칙서 · skill 은 계속 산다(`Implementation`) · 묶음의 계획과 «놓친 것» 의 경위는 끝난다(`Works`) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r603011994137--> · 결과는 [walkthrough](walkthrough.md)<!--r972261058090--> |
 | **작성** | 2026-11-26 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261126-9`) |
 
 ---
@@ -142,14 +143,18 @@ status: draft
 
 | Phase | 무엇 | 자리 |
 |:-:|---|---|
-| 211 | 규격 — 폴더 없는 경우 둘 · 새 소절 · 용어표 · 판 `v8.328` | [doc_rules Phase 211](../../Implementation/documentation_system/doc_rules/feature_task/phase_211.md) |
-| 301 | 설계 [DD-SK-04]<!--r425165600321--> 두 항목 · skill 셋 | [doc_procedure Phase 301](../../Implementation/skills/doc_procedure/feature_task/phase_301.md) |
+| 211 | 규격 — 폴더 없는 경우 둘 · 새 소절 · 용어표 · 판 `v8.328` | [doc_rules Phase 211](../../Implementation/documentation_system/doc_rules/feature_task/phase_211.md)<!--r437445000409--> |
+| 301 | 설계 [DD-SK-04]<!--r425165600321--> 두 항목 · skill 셋 | [doc_procedure Phase 301](../../Implementation/skills/doc_procedure/feature_task/phase_301.md)<!--r714674252610--> |
 
 ## 9. 결과
 
-(작업이 끝나면 채운다.)
+- 계획대로 되었다 — 물음 넷 모두 권고 (가)로 답을 받아 그대로 썼다. 판 `v8.328` · 이행 없음.
+- 계획과 다른 것과 교훈은 [walkthrough](walkthrough.md)<!--r972261058090--> 2 절 — 자리표시자 Phase 경로 · 용어집 겹침이 `L0` 이었던 것.
+- 완료: [824차](../../Project_Task/completed_811_840/entry_2026-11-26_small_instruction_boundary.md)<!--r539817655949--> — 지난 세 커밋을 가리킨다.
 
 ## 변경이력
+
+- **2026-11-26 (3차)** — 결과 절을 채우고 닫았다(Claude Opus 5.5).
 
 - **2026-11-26 (2차)** — 사람의 답(«작은 지시 계획 — 권고대로») · 장부 발급 Phase 211 · 301 · 판 `v8.328`(들이기 때 확정)을 적었다(Claude Opus 5.5).
 

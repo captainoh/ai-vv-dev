@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-11-26
 status: reviewed
+tag: t946848714649
 ---
 
 # 2026-11-26 · v8.328 — «작은 지시» 에 경계를 주고 작업 폴더 없이 되는 경우를 둘로 적었다
@@ -12,7 +13,7 @@ status: reviewed
 | **대상** | `042_non_chain.md` — [체계 §4.8.3]<!--r478213905566--> 의 «폴더를 만들지 않는 경우» 표 · 새 소절 [작은지시]<!--r330907604190--> · [다중세션운용]<!--r507203020869--> 의 «작업 문서가 없는 일» 행 · `980_glossary.md` «작은 지시» 행 |
 | **색인** | [CHANGELOG](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다 |
-| **경위** | [small_instruction_boundary](../../Works/small_instruction_boundary/work_plan.md) |
+| **경위** | [small_instruction_boundary](../../Works/small_instruction_boundary/work_plan.md)<!--r406901510938--> |
 
 ## 왜 올리나
 

@@ -609,7 +609,7 @@ tag: t489237488650
 | `skillization` | [문서 체계 절차의 skill 화](skillization/walkthrough.md)<!--r784388288558--> | 2026-07-29 |
 | `skills_axis_cleanup` | [`skills/` 축 경고 정리](skills_axis_cleanup/walkthrough.md)<!--r417737377135--> | 2026-08-14 |
 | `skills_bundle_q482_q487_q490` | [묶음 (3) skills 설계 · Chain Review(Q-482 · Q-487 · Q-490)](skills_bundle_q482_q487_q490/walkthrough.md)<!--r613244616409--> | 2026-11-19 |
-| `small_instruction_boundary` | [«작은 지시» 경계 바로잡기](small_instruction_boundary/walkthrough.md) | 2026-11-26 |
+| `small_instruction_boundary` | [«작은 지시» 경계 바로잡기](small_instruction_boundary/walkthrough.md)<!--r972261058090--> | 2026-11-26 |
 | `source_excludes_progress` | [진행 상태를 근거에서 뺀다](source_excludes_progress/walkthrough.md)<!--r318702495743--> | 2026-08-25 |
 | `source_key_resolution` | [소스 숨은번호 해소 알림 · 파일 단위 닻 자리](source_key_resolution/walkthrough.md)<!--r954932310576--> | 2026-09-15 |
 | `source_ref_false_positives` | [소스 주석의 «숨은번호 없음» 알림에 남은 사례를 갈라 없앤다 — 결과](source_ref_false_positives/walkthrough.md)<!--r423446414874--> | 2026-09-14 |

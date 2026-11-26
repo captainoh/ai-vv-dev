@@ -1,19 +1,20 @@
 ---
 type: phase
 updated: 2026-11-26
-status: draft
+status: closed
+tag: t714674252610
 ---
 
-## Phase 301 — 작업 문서가 없는 일로 보내기 전에 «작은 지시» 경계를 맞댄다 (2026-11-26)
+## Phase 301 ✅ — 작업 문서가 없는 일로 보내기 전에 «작은 지시» 경계를 맞댄다 (2026-11-26)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase 300 · 설계 [DD-SK-04]<!--r425165600321--> — 두 항목(이 Phase 에서 보탬) |
-| **조율** | [작은 지시 계획서](../../../../Works/small_instruction_boundary/work_plan.md) — 짝 Phase 는 규격 쪽 `documentation_system/doc_rules` [Phase 211](../../../documentation_system/doc_rules/feature_task/phase_211.md) |
+| **조율** | [작은 지시 계획서](../../../../Works/small_instruction_boundary/work_plan.md)<!--r406901510938--> — 짝 Phase 는 규격 쪽 `documentation_system/doc_rules` [Phase 211](../../../documentation_system/doc_rules/feature_task/phase_211.md)<!--r437445000409--> |
 | **요구** | 새 요구 없음 — 요구 [SR-179]<!--r245688593470--> 그대로 |
 | **변경 대상** | `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `skills/doc-work/SKILL.md` · `skills/doc-work/references/worker_side.md` · `skills/doc-coordinate/SKILL.md` |
-| **상태** | 작업 단계 — 설계 커밋 `79cdeb26`(사람 «작은 지시 SDD 승인») · skill 셋 |
+| **상태** | **닫았다**(2026-11-26) — 설계 `79cdeb26`(사람 «작은 지시 SDD 승인») · skill `3a21da43` · 판은 짝 Phase 211 · [완료 824차](../../../../Project_Task/completed_811_840/entry_2026-11-26_small_instruction_boundary.md)<!--r539817655949--> |
 
 ---
 

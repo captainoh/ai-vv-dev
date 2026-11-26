@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-20
+updated: 2026-11-26
 status: draft
 tag: t391690730822
 implements: [DD-RM-05, DD-RM-06, DD-RM-10, DD-RM-38, DD-RM-64]
@@ -31,6 +31,7 @@ source:
 - 신선도 `check_doc_staleness.py` — 사다리 **3단**(추적·규격·거짓 신선) · 🆕 이번 변경이 근거를 바꾼 STALE 을 ◆ «내 것» 으로 가른다(2026-09-26)
 - 신선도 해시가 줄끝을 접는다 · 옛 값도 받는다 · `--migrate-baseline` · `--update` 가 고아 키를 걷는다(2026-11-07)
 - `STALE` 이 «`source:` 도 보라» 고 함께 말한다(체계 v8.17)
+- 역조회 `--who-uses` 는 경로 조각 단위로 맞춘다 — 같은 경로이거나 한쪽이 다른 쪽 폴더 안(2026-11-26 · Phase 239)
 - 2단 — 같은 문서 **N회 연속** 감지. **사건 트리거**로 남겼다
 
 > **2026-08-14 — `change-contract` 스킬의 표기를 정리했다**(`W9`·`W2` · 기호 정의 한 줄).

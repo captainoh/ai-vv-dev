@@ -1,6 +1,6 @@
 ---
 type: work_plan
-updated: 2026-11-25
+updated: 2026-11-26
 status: draft
 tag: t137208864380
 ---
@@ -24,6 +24,7 @@ tag: t137208864380
 | **변경 대상** | 보완 Tag Peek · 링크(16 절 — Phase 295 · 조정자 승인 · 위임 2026-11-25): `obsidian/tag-peek/main.js` · `tests/test_tag_peek_plugin.py` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/open.ts` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 사슬: `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`([SR-241]<!--r484713883674--> 한 구절 · 새 요구 둘) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-18]<!--r633947974302--> · [DD-SK-13]<!--r437301324414--> 보완 4) · `documents/SDD/030_SDD_skills.md`(`implements`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool/160_tag_peek.md`([DD-TT-14]<!--r678006650716-->) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/Traceability.md` |
 | **변경 대상** | 289 diff 길 가)(조정자 승인 · 위임 2026-11-25): `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-18]<!--r633947974302--> 규범 한 줄 · «미정» 꼴 목록을 규범으로) · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
 | **변경 대상** | 결함(14 절 — 다시 읽을 때 변경 탭이 맨 위로 튐): `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/engine/layout.ts`(읽던 자리 찾기를 엔진에 두면 — 이름은 작업 단계) · `obsidian/chain-review/test/engine.test.ts` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-17]<!--r453156745323--> 한 규범) |
+| **변경 대상** | 보완 대기열 폴더 고르기 · 꾸밈만 알림 · 진행 상태 꾸민 꼴(18 절 — Phase 297 · 조정자 승인 · 위임 2026-11-26): `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/engine/mdtree.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `tests/test_tag_peek_plugin.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 사슬: `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md`([SR-243]<!--r780385520385--> · [SR-241]<!--r484713883674--> 한 구절씩 · 새 요구 [SR-246]<!--r109185877694-->) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/SDD/030_SDD_skills/0512_chain_review.md`([DD-SK-19]<!--r437622590010--> · [DD-SK-18]<!--r633947974302--> · [DD-SK-16]<!--r346509778346-->) · `documents/SDD/030_SDD_skills.md`(`implements`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Traceability.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_297.md` |
 | **고칠 안만** | 물음 3 나) 면 `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`([OC-0041]<!--r300445387112--> 흐름 7 의 구절 하나) · `documents/OCD/CHANGELOG.md` · 물음 2 나) 면 위 «변경 대상» 의 엔진 새 파일 둘 대신 `obsidian/chain-review/package.json` · `obsidian/chain-review/package-lock.json`(꾸러미 하나 더) |
 | **고치지 않는 것** | [SR-217]<!--r437315466820--> · [SR-235]<!--r979282020761--> ~ [SR-239]<!--r582995374634--> 문장(넓히지 않는다) · [DD-SK-14]<!--r884316655371--> ~ [DD-SK-17]<!--r453156745323--> · `obsidian/chain-review/src/engine/git.ts`(허용 목록 그대로 — 새 git 하위 명령 없음) · `install/deploy_obsidian_plugin.ps1` · `obsidian/tag-peek/` · 규격 문서(`documents/documentation_system/`) · 검사기 · `Integration_Test.md`(물음 10) · 다른 저장소 · 보관함(`docs_vault`) |
 | **들이기 단계에서 생성기가 맞출 파일** | `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(Phase 색인) · `documents/Traceability.md` 의 생성 부분 · `documents/metrics.md` |
@@ -597,7 +598,54 @@ K3 · K4 는 렌더 규범의 문장에는 없다 — 그러나 렌더가 그 �
 | 23 | frontmatter 를 Obsidian 의 «속성» 표처럼 그리나 | **지금대로 둔다** — 원문 글자가 사슬 문서의 머리(`type` · `status` · `implements`)를 정확히 보인다 |
 | 24 | Phase | **새 Phase 하나**(Tag Peek 붙이기 · 새 창 판정 · 목차 폭 · 제목 가림) — 번호는 장부 |
 
+## 18. 보완 — 대기열 폴더 고르기 · 꾸밈만 알림 · 진행 상태 꾸민 꼴(2026-11-26 · Phase 297)
+
+**사람의 원문**(손 확인 중 · 조정자 AI 세션이 전함):
+
+- 대기열: «chain review 의 오른쪽 화면에 대기열 탭 화면에 ai_agent_skills의 project_task.md 만 표시 됨. 왼쪽의 다른 작업자 의 목록을 클릭하면 거기에 해당하는 project_task.md의 내용이 표시 되어야 하는데 표시가 변경 되지 않음.»
+- 꾸밈만: «"꾸밈만 바뀌었다" 는 글자가 화면에 표시 되고 있는데, 표시가 되지 않게 하고자 함.»
+- 진행 상태: «chain review 의 오른쪽 화면의 진행상태 탭의 화면이 rendering mode(꾸민 꼴)에서 링크에 해당하는 글자들이 text로 그대로 보임. 일반 markdown file의 링크형태로 보이고, cursor를 가져 가면 popup 창이 떠야 함.»
+
+### 18.1 대기열 폴더 고르기 — 승인(조정자 승인 · 위임 2026-11-26 «Q-527 보완 — 대기열 폴더 고르기»)
+
+- **까닭**: [SR-243]<!--r780385520385--> · [DD-SK-19]<!--r437622590010--> 가 고른 작업 폴더를 «마지막으로 고른 문서가 든 작업 폴더» 로 정했다 — 바뀐 문서가 없는 작업 폴더는 고를 문서가 없어 대기열을 바꿀 길이 없었다.
+  그렇게 좁힌 것은 조정 쪽 풀이였고, 사람의 처음 말은 «왼쪽 pannel의 선택된 git project» 였다.
+- **고르기 규칙** — 마지막으로 누른 것이 이긴다.
+
+  | 누른 것 | 고른 작업 폴더 |
+  |---|---|
+  | 작업 폴더 줄의 이름 | 그 작업 폴더 |
+  | 저장소 줄의 이름 | 그 저장소의 원래 작업 폴더 |
+  | 문서 줄 | 그 문서가 든 작업 폴더(그대로) |
+  | 커밋 이력의 문서 | 그대로 — 같은 저장소면 바꾸지 않고, 다른 저장소거나 아직 없으면 그 저장소의 원래 작업 폴더 |
+
+- **접고 펴기**: 이름 글자를 누르면 고르기만 · 줄 앞 삼각형이 접고 편다 — 손 확인에서 손에 안 맞으면 다시 정한다.
+- **보임**: 고른 작업 폴더 줄에 고른 문서 줄과 같은 바탕 — 주황 «변경 있음» 글자색과 축이 다르다.
+- **사슬**: [SR-243]<!--r780385520385--> 는 그 자리에서 고친다(넓힘이 아니라 사람의 처음 말로 되돌림) · [DD-SK-19]<!--r437622590010--> 둘째 규범.
+- **코드**: 고르기 규칙을 엔진 함수로 옮기고 엔진 시험이 위 표 네 줄을 본다.
+
+### 18.2 꾸밈만 알림 — 승인(사람 «(가) 색은 그대로» · 조정자 승인 · 위임 2026-11-26)
+
+- **꼴**: 글자 «꾸밈만 바뀌었다» 만 빼고 옛 · 새 상자 색은 그대로 둔다 — 마우스를 올리면 뜨는 설명도 두지 않는다(사람 «표시가 되지 않게»).
+- **사슬**: [SR-241]<!--r484713883674--> 구절 고침(요구 · 왜 · 검증 — 철회가 아니다) · [DD-SK-18]<!--r633947974302--> 변경 규범 한 문장 · 왜 · 어기면.
+- **코드**: 글자를 붙이는 한 줄 · 엔진의 «꾸밈만» 판정(그 글자 말고 쓰는 곳이 없다) · 사전 키 · 꼴 규칙을 뺀다 · 엔진 시험은 «`**` 만 두른 문단이 바뀐 무리에 든다» 로 고친다.
+- **혼동이 남는 자리**: 공백 · escape 처럼 그려도 모양이 같은 꾸밈만 바뀌면 «같은 글이 빨강 · 초록에 있다» 로 보인다 — 원문 보기로 바꾸면 보인다(사람이 그 설명을 듣고 골랐다).
+
+### 18.3 진행 상태 꾸민 꼴 — 승인(조정자 승인 · 위임 2026-11-26 «Q-527 보완 — 진행 상태 꾸민 꼴»)
+
+- **까닭**: 진행 상태 탭은 머리글 표 · 단계 표의 칸을 글자로만 넣는다 — [DD-SK-16]<!--r346509778346--> 머리말 «글자로만 넣는다» 대로다.
+- **꼴**: 꾸민 꼴을 켜면 칸 안 굵게 · 기울임 · 링크 · 인라인 코드 · 숨은번호 · 줄바꿈을 꾸민 꼴 엔진으로 그린다 · 링크의 기준은 그 진행 문서 · 끄면 원문.
+- **사슬**: 새 요구 [SR-246]<!--r109185877694-->(장부) — [SR-244]<!--r446085433917--> · [SR-245]<!--r165113563100--> 의 범위가 «꾸민 꼴과 대기열 문서» 라 넓히지 않고 신설 · [DD-SK-16]<!--r346509778346--> 머리말 한 구절과 규범 하나 · 원천 표 · Traceability.
+- **시간**: 2026-11-26 실측 — Phase 가 가장 많은 Feature(152 개 · 칸 1,568 · 63,494 자)를 엔진이 3 ~ 13 ms 에 푼다 · 화면에 넣는 시간은 손 확인에서 본다 · 시간 상한 시험은 두지 않는다(부하에 흔들린다).
+
+### 18.4 새로고침 때 목록이 비지 않게 — 안을 올린다
+
+- 사람의 말(2026-11-26): «chain review 의 갱신시 왼쪽편의 project list, 작업자 list 가 몇초동안 빈 화면으로 표시 됨. 내부적으로 필요한 계산후 화면에는 한번에 표시되게 하고자 함.»
+- [DD-SK-13]<!--r437301324414--> 이 «저장소마다 읽는 대로 나무에 붙인다» 고 정해 두어 설계 문장이 바뀐다 — 고치기 전에 문장 꼴을 올리고 멈춘다.
+
 ## 변경이력
+
+- **2026-11-26 (2차)** — 18 절(대기열 폴더 고르기 · 꾸밈만 알림 · 진행 상태 꾸민 꼴 승인 · 새로고침 때 목록 안)과 머리글 «변경 대상» 의 Phase 297 행을 더했다(Claude Opus 5.5 · `aas_worker_20261125_4`).
 
 - **2026-11-26** — 17 절(Tag Peek 팝업 결함 원인 · 고칠 안 · 목차 폭 · 작은 것 둘 · 물음 21 ~ 24)을 더했다(Claude Opus 5.5 · `aas_worker_20261125_4`).
 

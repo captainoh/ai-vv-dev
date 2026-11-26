@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| `SyRS` 조각 `011_compliance_watch` 나누기(`검사 D69`) | 계획 단계 — 멈춤 «SyRS 011 나누기 계획» 앞 | [진척](Works/syrs_011_split/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

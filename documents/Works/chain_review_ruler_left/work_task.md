@@ -20,7 +20,7 @@ status: draft
 |---|---|---|
 | 계획 | 끝 — 조정자 확인 | 지금 코드 확인 · 막대만 옮기면 깨지는 것 둘 · 사슬 판정 · 코드 자리 · 화면 확인 목록 · 판 판정 · 물음 셋 |
 | 멈춤 «변경 표시 막대 자리 설계» | 끝 — 사람 승인 «막대 자리 SDD 승인» · 커밋 | 설계 0512 `DD-SK-18` 배치 구절 · 왜 · 어기면 · 설계 변경이력 |
-| 코드 · Phase | 예정 | `view.ts` · `styles.css` · Phase 302 · feature_plan 변경이력 · 엔진 시험 |
+| 코드 · Phase | 끝 — 빌드 · 엔진 시험 · 플러그인 시험 통과 · 커밋 · [Phase 302](../../Implementation/skills/doc_procedure/feature_task/phase_302.md) | `view.ts` · `styles.css` · Phase 302 · feature_plan 변경이력 · 엔진 시험 |
 | 화면 확인 | 예정 | 사람이 배포 · 조정자가 확인(계획서 4 절 목록) |
 | 들이기 | 예정 | 조정자 지시 뒤 |
 

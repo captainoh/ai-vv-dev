@@ -237,11 +237,12 @@ export class ChainReviewView extends ItemView {
     this.diffRowEl = right.createDiv({ cls: "cr-diff-row" });
     this.diffEl = this.diffRowEl.createDiv({ cls: "cr-diff" });
     this.diffEl.addEventListener("mousedown", (e) => this.pickColumn(e)); // side by side: choose in one column only
-    // The heading list of the rendered form sits between the diff and the bar of change marks (design DD-SK-18),
-    // with a border to its left that sets its width (design DD-SK-13 border norm).
+    // Order: diff · border · bar of change marks · heading list (design DD-SK-18). The border sets the list's width
+    // (design DD-SK-13 border norm), so dragging it moves the bar and the list together; a hidden list leaves the bar
+    // beside the diff.
     this.buildTocBorder(this.diffRowEl.createDiv({ cls: "cr-toc-handle" }));
-    this.tocEl = this.diffRowEl.createDiv({ cls: "cr-toc is-hidden" });
     this.rulerEl = this.diffRowEl.createDiv({ cls: "cr-ruler" });
+    this.tocEl = this.diffRowEl.createDiv({ cls: "cr-toc is-hidden" });
     this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
     this.progressEl = right.createDiv({ cls: "cr-progress" });
     // The queue tab: its document drawn the rendered way, with the same heading list (design DD-SK-19).
@@ -408,7 +409,10 @@ export class ChainReviewView extends ItemView {
     handle.setAttr("aria-label", this.plugin.t("chain_review.toc_border_label"));
     handle.tabIndex = 0;
     handle.title = this.plugin.t("chain_review.toc_border_title");
-    const width = () => (handle.nextElementSibling as HTMLElement | null)?.getBoundingClientRect().width ?? DEFAULT_TOC_WIDTH;
+    // The list is found in the border's row, not as its next sibling — in the change tab the bar of marks sits between
+    // (design DD-SK-18).
+    const width = () =>
+      handle.parentElement?.querySelector<HTMLElement>(":scope > .cr-toc")?.getBoundingClientRect().width ?? DEFAULT_TOC_WIDTH;
     let startX = 0;
     let startW = 0;
     let dragging = false;

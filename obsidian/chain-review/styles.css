@@ -277,7 +277,8 @@
   );
 }
 
-/* The bar of change marks beside the diff scrollbar (design DD-SK-13) — click a mark to scroll there. */
+/* The bar of change marks beside the diff scrollbar (design DD-SK-13) — click a mark to scroll there. It sits left of
+   the heading list (design DD-SK-18): its own left line faces the border, the list's left line closes its right. */
 .cr-diff-row { flex: 1; min-height: 0; display: flex; }
 .cr-right > .cr-diff-row.is-hidden { display: none; }
 .cr-diff { position: relative; } /* rows' offsetTop is measured within the scrolled diff */
@@ -376,7 +377,7 @@
 .cr-toc-handle:hover,
 .cr-toc-handle.is-dragging,
 .cr-toc-handle:focus-visible { background: var(--interactive-accent); outline: none; }
-.cr-toc-handle:has(+ .cr-toc.is-hidden) { display: none; }
+.cr-toc-handle:has(~ .cr-toc.is-hidden) { display: none; } /* any later sibling — the bar of marks sits between in the change tab (design DD-SK-18) */
 
 /* Where Tag Peek put its label (design DD-SK-18): its pointer, not this view's «?» of marks and links. */
 :is(.cr-r, .cr-prog-cells) .tag-peek-ref { cursor: pointer; }

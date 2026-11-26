@@ -14,7 +14,7 @@ import { ProgressBook } from "./engine/progress.ts";
 import { Gatherer, OwnedInterval, startWatching, watchPlaces } from "./engine/watch.ts";
 import type { WorkProgress } from "./engine/progress.ts";
 import type { Hunk, Segment } from "./engine/worddiff.ts";
-import { RENDER_LINE_CAP, marksIn, renderPlan, textLines, textPieces } from "./engine/mdtree.ts";
+import { RENDER_LINE_CAP, marksIn, parseInline, renderPlan, textLines, textPieces } from "./engine/mdtree.ts";
 import type { Block, Inline, RenderPlan } from "./engine/mdtree.ts";
 import { classifyLink } from "./engine/open.ts";
 import type ChainReviewPlugin from "./main.ts";
@@ -200,6 +200,7 @@ export class ChainReviewView extends ItemView {
       await this.plugin.saveSettings();
       whole.disabled = rendered.checked;
       void this.renderDiff();
+      if (this.plugin.settings.rightTab === "progress") void this.renderProgress(); // its cells follow the switch (DD-SK-16)
     });
 
     const pop = bar.createEl("button", { text: this.plugin.t("chain_review.open_window") });
@@ -901,8 +902,10 @@ export class ChainReviewView extends ItemView {
         cls: "cr-prog-meta",
         text: this.plugin.t("chain_review.progress_meta", { file: path.posix.basename(d.rel), status: d.status ?? "-", updated: d.updated ?? "-" }),
       });
-      if (d.head) this.textTable(docEl, d.head);
-      if (d.stage) this.textTable(docEl, d.stage);
+      // The rendered form on: the cells are drawn the rendered way, links relative to this document (design DD-SK-16).
+      const cells = this.plugin.settings.rendered ? { ...renderTarget(this.progressEl, this.progressEl), link: { worktree: wtPath, docRel: d.rel, inCommit: false } } : null;
+      if (d.head) this.textTable(docEl, d.head, cells);
+      if (d.stage) this.textTable(docEl, d.stage, cells);
       if (d.cut) docEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_cut") });
     }
     if (w.overCap > 0) workEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_over_cap", { count: w.overCap }) });
@@ -926,12 +929,29 @@ export class ChainReviewView extends ItemView {
     return d;
   }
 
-  /** A table whose cells are plain text — the first row is the header. Markdown marks are not interpreted. */
-  private textTable(parent: HTMLElement, rows: string[][]): void {
-    const table = parent.createEl("table", { cls: "cr-prog-table" });
+  /**
+   * A progress table — the first row is the header. Without `rendered` the cells are plain text; with it each cell is
+   * drawn by the rendered form's inline drawing (marks, links, inline code, anchors with Tag Peek labels) and its links
+   * open relative to that target's document (design DD-SK-16 · SR-246).
+   */
+  private textTable(parent: HTMLElement, rows: string[][], rendered: RenderTarget | null = null): void {
+    const table = parent.createEl("table", { cls: rendered ? "cr-prog-table cr-prog-cells" : "cr-prog-table" });
     rows.forEach((r, i) => {
       const tr = table.createEl("tr");
-      for (const c of r) tr.createEl(i === 0 ? "th" : "td", { text: c });
+      for (const c of r) {
+        const cell = tr.createEl(i === 0 ? "th" : "td");
+        if (!rendered) {
+          cell.setText(c);
+          continue;
+        }
+        const before = this.rt; // a link remembers the target it was drawn in — this document's
+        this.rt = rendered;
+        try {
+          this.drawInline(cell, parseInline(c, 0, 0, true), NO_MARKS, "add");
+        } finally {
+          this.rt = before;
+        }
+      }
     });
   }
 
@@ -1735,3 +1755,6 @@ function scrollBelowHead(pane: HTMLElement, target: HTMLElement): void {
   const cover = head ? head.getBoundingClientRect().height : 0;
   pane.scrollTop += target.getBoundingClientRect().top - pane.getBoundingClientRect().top - cover - 4;
 }
+
+/** A side with nothing changed — progress cells are drawn the rendered way with no change marks (design DD-SK-16). */
+const NO_MARKS: RenderPlan["oldSide"] = { text: "", changed: new Set(), marks: new Map() };

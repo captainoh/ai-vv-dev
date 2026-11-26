@@ -85,9 +85,19 @@ class TagPeekShapeTest(unittest.TestCase):
         self.assertIn('el.addEventListener("pointerenter", onEnter);', view)
         # 표지가 달린 링크도 테마의 링크 색이다 — 두 클래스 선택자가 Tag Peek 의 한 클래스(.tag-peek-ref)를 이긴다(2026-11-26 사람 요청)
         css = (REPO / "obsidian" / "chain-review" / "styles.css").read_text(encoding="utf-8")
-        self.assertIn(".cr-r .cr-r-link { color: var(--internal-link-color, var(--link-color, var(--text-accent)));", css)
-        self.assertIn(".cr-r .cr-r-link.cr-r-link-ext { color: var(--external-link-color,", css)
+        self.assertIn(":is(.cr-r, .cr-prog-cells) .cr-r-link { color: var(--internal-link-color, var(--link-color, var(--text-accent)));", css)
+        self.assertIn(":is(.cr-r, .cr-prog-cells) .cr-r-link.cr-r-link-ext { color: var(--external-link-color,", css)
         self.assertNotRegex(css, r"\.cr-r-link[^{]*\{[^}]*cursor: help")
+
+    def test_progress_cells_draw_the_rendered_way(self):
+        # 설계 DD-SK-16 · SR-246 — 꾸민 꼴이 켜지면 진행 상태 머리 표 칸도 꾸민 꼴의 줄 안 그리기(링크 · Tag Peek 표지)로 · 링크 기준은 그 진행 문서
+        view = (REPO / "obsidian" / "chain-review" / "src" / "view.ts").read_text(encoding="utf-8")
+        body = view.split("  private textTable(", 1)[1].split("\n  }\n", 1)[0]
+        self.assertIn('rendered ? "cr-prog-table cr-prog-cells" : "cr-prog-table"', body)
+        self.assertIn("this.drawInline(cell, parseInline(c, 0, 0, true), NO_MARKS, \"add\");", body)
+        self.assertIn("cell.setText(c);", body)  # 꾸민 꼴이 꺼지면 원문 글자
+        self.assertIn("link: { worktree: wtPath, docRel: d.rel, inCommit: false }", view)
+        self.assertIn('if (this.plugin.settings.rightTab === "progress") void this.renderProgress();', view)
 
     def test_elements_from_any_window_are_recognised(self):
         # 설계 DD-TT-14 — 새 창의 요소는 그 창의 HTMLElement 라 instanceof 로 거르면 빠진다(2026-11-26 손 확인)

@@ -26,7 +26,7 @@ import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorce
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
 import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextQueueFolder, rulerMarks, tableColumns, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
-import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, renderPlan, textPieces } from "../src/engine/mdtree.ts";
+import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, parseInline, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
 import type { Books } from "../src/engine/i18n.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT, historyTips, layoutGraph, parseLog, readHistory } from "../src/engine/history.ts";
@@ -1417,4 +1417,35 @@ test("queue tab: the last pressed in the lists picks the work folder (design DD-
   // An unknown original: a repository line keeps what was chosen, a commit with nothing to keep gives nothing.
   assert.deepEqual(nextQueueFolder(wtA2, { kind: "repo", repo: "/r/x" }, originalOf), wtA2);
   assert.equal(nextQueueFolder(null, { kind: "commit", repo: "/r/x" }, originalOf), null);
+});
+
+test("progress tab: a head-table cell parses into the rendered form's pieces (design DD-SK-16 · SR-246)", () => {
+  const text = [
+    "---",
+    "type: phase",
+    "status: draft",
+    "---",
+    "",
+    "## Phase 9 — 예 (2026-11-26)",
+    "",
+    "| 항목 | 내용 |",
+    "|------|------|",
+    "| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 설계 [DD-SK-19]<!--r437622590010--> |",
+    "| **변경 대상** | `view.ts` · `layout.ts` |",
+    "",
+  ].join("\n");
+  const doc = parseHead("x/feature_task/phase_9.md", text, true, ["단계"]);
+  assert.ok(doc.head);
+  const [head, upper, files] = doc.head!;
+  assert.deepEqual(head, ["항목", "내용"]);
+  // «**상위**» is strong; the cell beside it holds a link, a reference anchor and an alias with its anchor.
+  assert.equal(parseInline(upper[0], 0, 0, true)[0].k, "strong");
+  const cell = parseInline(upper[1], 0, 0, true);
+  const kinds = cell.map((x) => x.k);
+  assert.ok(kinds.includes("link"));
+  assert.equal(kinds.filter((k) => k === "anchor").length, 2);
+  const link = cell.find((x) => x.k === "link") as Extract<(typeof cell)[number], { k: "link" }>;
+  assert.equal(link.href, "../feature_plan.md");
+  // Inline code stays code — not a link, not plain text.
+  assert.deepEqual(parseInline(files[1], 0, 0, true).filter((x) => x.k === "code").map((x) => (x as { text: string }).text), ["view.ts", "layout.ts"]);
 });

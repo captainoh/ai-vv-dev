@@ -323,10 +323,11 @@
 .cr-r-front { color: var(--text-muted); }
 /* Links take the theme's link colours, as in reading view — themes name them differently (Blue Topaz:
    --internal-link-color · --external-link-color; Obsidian: --link-color · --link-external-color). Two classes so a
-   link Tag Peek labelled (.tag-peek-ref, one class) keeps the link colour. A click opens it — a hand, not «?». */
-.cr-r .cr-r-link { color: var(--internal-link-color, var(--link-color, var(--text-accent))); text-decoration: underline dotted; cursor: pointer; }
-.cr-r .cr-r-link.cr-r-link-ext { color: var(--external-link-color, var(--link-external-color, var(--text-accent))); }
-.cr-r .cr-r-link.tag-peek-ref { text-decoration: none; } /* Tag Peek draws its own dotted line — not two lines */
+   link Tag Peek labelled (.tag-peek-ref, one class) keeps the link colour. A click opens it — a hand, not «?».
+   The progress tab's rendered cells (.cr-prog-cells — design DD-SK-16) draw links the same way. */
+:is(.cr-r, .cr-prog-cells) .cr-r-link { color: var(--internal-link-color, var(--link-color, var(--text-accent))); text-decoration: underline dotted; cursor: pointer; }
+:is(.cr-r, .cr-prog-cells) .cr-r-link.cr-r-link-ext { color: var(--external-link-color, var(--link-external-color, var(--text-accent))); }
+:is(.cr-r, .cr-prog-cells) .cr-r-link.tag-peek-ref { text-decoration: none; } /* Tag Peek draws its own dotted line — not two lines */
 .cr-r-hit { background-color: rgba(var(--color-blue-rgb), 0.22); }
 .cr-r-markup { margin-left: 0.6em; font-size: var(--font-ui-smaller); color: var(--color-blue); border: 1px solid var(--color-blue); border-radius: 3px; padding: 0 4px; }
 .cr-r-changed { margin: 0; } /* no gap — a changed table row sits between its neighbours */
@@ -361,5 +362,5 @@
 .cr-toc-handle:has(+ .cr-toc.is-hidden) { display: none; }
 
 /* Where Tag Peek put its label (design DD-SK-18): its pointer, not this view's «?» of marks and links. */
-.cr-r .tag-peek-ref { cursor: pointer; }
+:is(.cr-r, .cr-prog-cells) .tag-peek-ref { cursor: pointer; }
 .cr-r-alias { border-radius: 2px; }

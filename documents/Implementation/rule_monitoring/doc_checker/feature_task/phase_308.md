@@ -1,10 +1,11 @@
 ---
 type: phase
 updated: 2026-11-26
-status: draft
+status: closed
+tag: t124703896795
 ---
 
-## Phase 308 — 겹친 짝 폴더도 «문서 하나 = 절 번호 공간 하나» 로 센다 (2026-11-26)
+## Phase 308 ✅ — 겹친 짝 폴더도 «문서 하나 = 절 번호 공간 하나» 로 센다 (2026-11-26)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -12,9 +13,9 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [307](phase_307.md)<!--r284685492776--> · 설계 [DD-RM-49]<!--r960543003900-->(`SDD_RM §19.2` 자기 번호 공간) · SDD_RM 의 `검사 D32` 행 |
 | **요구** | 새 요구 없음 — 규격 `체계 §4.15` 의 절 번호 규칙을 겹친 짝 폴더까지 넓힌다(SyRS 고치지 않음) |
 | **번호** | 308 — 장부 발급(`Phase-rule_monitoring.doc_checker-308` · 2026-11-26 조정자 reserve) |
-| **변경 대상** | `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_nested_pair_folder.py` · `documents/documentation_system/044_folder_form.md` · `documents/documentation_system/052_reference.md` · `documents/documentation_system/980_glossary.md` · `documents/SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/980_glossary.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_308.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` |
-| **들이기 단계에서 고칠 공유 파일** | `.doccheck.json` · `documents/documentation_system/Changelog/` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` · `documents/Project_Task.md` · `documents/Project_Task/` · `documents/documentation_system/Tag.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` |
-| **상태** | 작업 단계 — 사람 «권고대로(v8.327)» · 착수 들이기(물결 1 · 들이기 순서 1번). SDD 문장 승인 앞에서 멈춘다 |
+| **변경 대상** | `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_nested_pair_folder.py` · `documents/documentation_system/044_folder_form.md` · `documents/documentation_system/052_reference.md` · `documents/documentation_system/980_glossary.md` · `documents/Guide/system_internals/041_hook_deep_dive.md` · `documents/SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/980_glossary.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_308.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` |
+| **들이기 단계에서 고칠 공유 파일** | `.doccheck.json` · `documents/documentation_system/Changelog/` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` · `documents/Project_Task.md` · `documents/Project_Task/` · `documents/documentation_system/Tag.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` · 생성기(닻 심기 · 링크 전환)가 닿은 닫힌 Phase `documents/Implementation/rule_monitoring/relation_checkers/feature_task/phase_239.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_298.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_299.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_300.md` · `documents/Implementation/tag_tool/tag_peek/feature_task/phase_02.md` |
+| **상태** | 닫았다(2026-11-26) — 사람 «번호 공간 SDD 승인» · [완료 823차](../../../../Project_Task/completed_811_840/entry_2026-11-26_phase308_document_number_space.md)<!--r985434959657--> · 판 `v8.327` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261126-8` |
 
 ---
@@ -26,6 +27,8 @@ status: draft
 - 2026-11-26 사람의 답(조정자 전달): «번호 공간 계획 — 권고대로(v8.327)».
 - 2026-11-26 조정자 지시: 병렬 묶음이다 — 계획 문서만 제 가지에 커밋하고 작업은 착수 차례를 기다린다. 공유 파일 · 장부 · 번호는 손대지 않는다.
 - 2026-11-26 조정자 지시: 장부 열림 · Phase 308 발급 · 착수 차례를 넘긴다(이 묶음이 먼저). 사람의 원문 «둘 열고 판 둘(권고)» — 번호 공간 `체계 v8.327` → 작은 지시 `체계 v8.328`.
+- 2026-11-26 조정자 확인: `scripts/messages` 의 `D32` 안내 문장 고침은 이 묶음에 넣는다 — 새 결정이 아니고 옆 묶음과 겹치지 않는다.
+- 2026-11-26 사람의 답(조정자 전달): «번호 공간 SDD 승인» · 체계 용어집 겹침 «둘 다 두고 들일 때 풀기(권고)» — 옆 묶음이 들이기 순서 2번으로 `main` 을 합칠 때 두 행을 모두 살린다.
 
 ### 1. 무엇이 문제인가
 
@@ -97,6 +100,15 @@ status: draft
 2. 코드 → 규격 문장 → SDD_RM 셋.
 3. **멈춤** — SDD 문장 승인(«번호 공간 SDD 승인»).
 4. 승인 뒤 들이기 단계 — 판 `v8.327` 여덟 걸음 · 생성기 · 신선도 · `check_all` · 커밋 · push. 공유 파일은 이 단계에서만 고친다.
+
+### 5. 무엇을 했나 (2026-11-26)
+
+- 계획대로 했다. 계획과 다른 것은 셋이다.
+  - 체계 용어집 `980_glossary.md` 의 «번호 공간» 행을 더 고쳤다 — 변경 계약이 짚었다. 옆 묶음도 같은 파일을 고쳐 사람이 «둘 다 두고 들일 때 풀기» 로 정했다.
+  - `scripts/messages` 의 `D32` 안내 문장(ko · en)을 «문서 하나» 로 맞췄다 — 문서 추적 환기 뒤 grep 으로 찾았다.
+  - Guide `041_hook_deep_dive.md` 의 `D32` 한 줄(«폴더 안 · 폴더로 묶는다»)을 «문서 안 · 맨 바깥 짝 폴더로 묶는다» 로 고쳤다 — 들이기의 신선도 판정에서 찾았다.
+- 시험: 새 시험 넷이 고치기 전 코드에서 넷 다 실패했고, 고친 뒤 관련 시험 133개가 통과했다. 회귀 전체는 들이기의 `check_all` 이 돌렸다.
+- 숨은번호 열쇠가 바뀐 참조는 0건이다(`gen_tags --check`).
 
 ## 용어 요약표
 

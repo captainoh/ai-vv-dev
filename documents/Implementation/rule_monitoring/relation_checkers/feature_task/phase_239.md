@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-26
 status: closed
+tag: t783347419662
 ---
 
 ## Phase 239 ✅ — 역조회 `--who-uses` 가 경로 조각 단위로 맞춘다 (2026-11-26)
@@ -12,7 +13,7 @@ status: closed
 | **상위** | [계획서](../feature_plan.md)<!--r391690730822--> · 앞 Phase [238](phase_238.md)<!--r318783254888--> · 설계 [DD-RM-06]<!--r317732756789--> 동작 — «경로는 조각 단위로 맞춘다» 한 줄(이 Phase 에서 보탬) |
 | **요구** | 새 요구 없음 — [SR-34]<!--r548586679669--> 를 받는 설계 항목의 결함 고침 |
 | **변경 대상** | `scripts/check_doc_staleness.py` · `tests/test_doc_staleness.py` · `documents/SDD/020_SDD_rule_monitoring/040_relation.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` |
-| **상태** | **닫았다**(2026-11-26) — 사람 «who-uses SDD 승인» · 손 확인 없음(시험으로 선다) · [완료 819차](../../../../Project_Task/completed_811_840/entry_2026-11-26_phase239_who_uses_path_segments.md) · 판 `v8.326` 그대로 |
+| **상태** | **닫았다**(2026-11-26) — 사람 «who-uses SDD 승인» · 손 확인 없음(시험으로 선다) · [완료 819차](../../../../Project_Task/completed_811_840/entry_2026-11-26_phase239_who_uses_path_segments.md)<!--r795538830896--> · 판 `v8.326` 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261126-6` |
 
 ---

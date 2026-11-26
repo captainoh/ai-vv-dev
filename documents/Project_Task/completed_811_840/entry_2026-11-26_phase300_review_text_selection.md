@@ -2,6 +2,7 @@
 type: completed_entry
 updated: 2026-11-26
 status: reviewed
+tag: t368588092988
 ---
 
 # 821차 · 2026-11-26 — 검토 화면 오른쪽 탭의 글을 고르고 복사한다 · 판 그대로
@@ -11,7 +12,7 @@ status: reviewed
 |------|------|
 | **구간** | [811~840차](../completed_811_840.md)<!--r633520442928--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | 없음 — 대기열 칸 없이 Phase 299 손 확인 중 사람의 말로 연 일이다(사람 «닫고 고르기도 열기») · 곁에서 [Q-529](entry_2026-11-26_q529_tag_peek_timing_side_by_side.md)<!--r294372162426--> 를 «예정» 에 올렸다 |
-| **경위** | [Phase 300](../../Implementation/skills/doc_procedure/feature_task/phase_300.md) — 까닭 · 한 것 · 손 확인 |
+| **경위** | [Phase 300](../../Implementation/skills/doc_procedure/feature_task/phase_300.md)<!--r543383241438--> — 까닭 · 한 것 · 손 확인 |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---

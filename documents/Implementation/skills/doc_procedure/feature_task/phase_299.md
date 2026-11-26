@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-26
 status: closed
+tag: t721450766952
 ---
 
 ## Phase 299 ✅ — 꾸민 꼴도 왼쪽에 줄 번호를 둔다 (2026-11-26)
@@ -9,10 +10,10 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [298](phase_298.md) · 설계 [DD-SK-18]<!--r633947974302--> — «꾸민 꼴도 왼쪽에 줄 번호를 둔다» 한 항목(이 Phase 에서 보탬) |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [298](phase_298.md)<!--r422723951729--> · 설계 [DD-SK-18]<!--r633947974302--> — «꾸민 꼴도 왼쪽에 줄 번호를 둔다» 한 항목(이 Phase 에서 보탬) |
 | **요구** | 새 요구 없음 — [SR-241]<!--r484713883674--> 을 받는 설계 항목에 사람의 말 한 건 |
 | **변경 대상** | `obsidian/chain-review/src/engine/mdtree.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `documents/SDD/030_SDD_skills/0512_chain_review.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
-| **상태** | **닫았다**(2026-11-26) — 손 확인 끝(조정자 화면 · 사람 «닫고 고르기도 열기») · [완료 820차](../../../../Project_Task/completed_811_840/entry_2026-11-26_phase299_rendered_line_numbers.md) · 판 `v8.326` 그대로 |
+| **상태** | **닫았다**(2026-11-26) — 손 확인 끝(조정자 화면 · 사람 «닫고 고르기도 열기») · [완료 820차](../../../../Project_Task/completed_811_840/entry_2026-11-26_phase299_rendered_line_numbers.md)<!--r245429711900--> · 판 `v8.326` 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261126-6` |
 
 ---

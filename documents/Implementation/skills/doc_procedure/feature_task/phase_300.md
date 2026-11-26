@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-26
 status: closed
+tag: t543383241438
 ---
 
 ## Phase 300 ✅ — 검토 화면 오른쪽 탭의 글을 고르고 복사한다 (2026-11-26)
@@ -9,10 +10,10 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [299](phase_299.md) · 설계 [DD-SK-13]<!--r437301324414--> — «오른쪽 탭의 본문 글은 고르고 복사할 수 있다» 한 항목(이 Phase 에서 보탬) |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [299](phase_299.md)<!--r721450766952--> · 설계 [DD-SK-13]<!--r437301324414--> — «오른쪽 탭의 본문 글은 고르고 복사할 수 있다» 한 항목(이 Phase 에서 보탬) |
 | **요구** | 새 요구 없음 — [SR-217]<!--r437315466820--> 을 받는 설계 항목에 사람의 말 한 건(SyRS 고치지 않음 · 사람 «권고대로») |
 | **변경 대상** | `obsidian/chain-review/styles.css` · `obsidian/chain-review/src/view.ts` · `tests/test_chain_review_plugin.py` · `documents/SDD/030_SDD_skills/0512_chain_review.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
-| **상태** | **닫았다**(2026-11-26) — 손 확인 끝(조정자 화면 · 사람 «모두 됨») · [완료 821차](../../../../Project_Task/completed_811_840/entry_2026-11-26_phase300_review_text_selection.md) · 판 `v8.326` 그대로 |
+| **상태** | **닫았다**(2026-11-26) — 손 확인 끝(조정자 화면 · 사람 «모두 됨») · [완료 821차](../../../../Project_Task/completed_811_840/entry_2026-11-26_phase300_review_text_selection.md)<!--r368588092988--> · 판 `v8.326` 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261126-6` |
 
 ---

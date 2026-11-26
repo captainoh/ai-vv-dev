@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-20
+updated: 2026-11-26
 status: reviewed
 tag: t728719028696
 source:
@@ -195,7 +195,7 @@ check_section_refs 가리키는 절이 있나          R2   ← 평문 절 참�
 check_body_section_keys 평문 절 참조에 열쇠   D22  ← 같은 판독기 · 2026-09-13 부터 이 묶음에도
 check_circle_emphasis 색 원이 줄 머리에        W9
 name_finding     이름이 규격에 맞나            W10  ← 영문(전 축) + 꼴(문서 축)
-check_section_numbers 폴더 안 절 번호 유일성   D32  ← 진입점 «선언» 이 분모 · 폴더로 묶는다
+check_section_numbers 문서 안 절 번호 유일성   D32  ← 진입점 «선언» 이 분모 · 맨 바깥 짝 폴더로 묶는다(2026-11-26)
 check_declaration_mismatch 이행표 ↔ implements   D33  ← sdd 만 · 두 방향
 check_exclusion_row        「제외」 행의 규격      D34  ← moc 만 · 있을 때만 돈다
 check_multi_anchor         한 줄에 닻이 여럿인가   D36  ← 접히지 않은 통과 상태

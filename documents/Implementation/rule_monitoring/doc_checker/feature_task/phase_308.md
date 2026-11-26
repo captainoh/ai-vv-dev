@@ -11,10 +11,10 @@ status: draft
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [307](phase_307.md)<!--r926427638440--> · 설계 [DD-RM-49]<!--r960543003900-->(`SDD_RM §19.2` 자기 번호 공간) · `SDD_RM` 의 `검사 D32` 행 |
 | **요구** | 새 요구 없음 — 규격 `체계 §4.15` 의 절 번호 규칙을 겹친 짝 폴더까지 넓힌다(SyRS 고치지 않음) |
-| **번호** | 308 — **장부 발급 대기**. 조정자 AI 세션이 발급하면 확정한다 |
+| **번호** | 308 — 장부 발급(`Phase-rule_monitoring.doc_checker-308` · 2026-11-26 조정자 reserve) |
 | **변경 대상** | `scripts/check_docs.py` · `tests/test_nested_pair_folder.py` · `documents/documentation_system/044_folder_form.md` · `documents/documentation_system/052_reference.md` · `documents/SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/980_glossary.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_308.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` |
 | **들이기 단계에서 고칠 공유 파일** | `.doccheck.json` · `documents/documentation_system/Changelog/` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` · `documents/Project_Task.md` · `documents/Project_Task/` · `documents/documentation_system/Tag.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` |
-| **상태** | 계획 — 사람 «권고대로(v8.327)». 병렬 묶음이라 착수 차례를 기다린다. 작업 단계에서는 SDD 문장 승인 앞에서 멈춘다 |
+| **상태** | 작업 단계 — 사람 «권고대로(v8.327)» · 착수 들이기(물결 1 · 들이기 순서 1번). SDD 문장 승인 앞에서 멈춘다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261126-8` |
 
 ---
@@ -25,6 +25,7 @@ status: draft
 - 2026-11-26 사람의 결정(조정자 전달): «문서 하나 = 한 공간» — 짝 폴더가 몇 단으로 겹쳐도 같은 문서의 조각은 모두 한 번호 공간 · `검사 D32` 가 바깥 · 안쪽 사이의 겹침도 잡음 · 검사기 · 시험 · 규칙 문장(`체계 §4.15`)을 고침 · 판 올림 판정이 따름.
 - 2026-11-26 사람의 답(조정자 전달): «번호 공간 계획 — 권고대로(v8.327)».
 - 2026-11-26 조정자 지시: 병렬 묶음이다 — 계획 문서만 제 가지에 커밋하고 작업은 착수 차례를 기다린다. 공유 파일 · 장부 · 번호는 손대지 않는다.
+- 2026-11-26 조정자 지시: 장부 열림 · Phase 308 발급 · 착수 차례를 넘긴다(이 묶음이 먼저). 사람의 원문 «둘 열고 판 둘(권고)» — 번호 공간 `체계 v8.327` → 작은 지시 `체계 v8.328`.
 
 ### 1. 무엇이 문제인가
 

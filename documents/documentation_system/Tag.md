@@ -423,7 +423,7 @@ tag: t185390181258
 | DD-SK-10 | `247360954822` | DD-SK-10 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.9 막힌 작업자 AI 세션 알아보기 ( · DD-SK… | 17 |
 | DD-SK-11 | `341076145645` | DD-SK-11 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.10 표면 검토를 누가 맡나 — 그 저장소에 꾸러미가… | 29 |
 | DD-SK-12 | `510474408079` | DD-SK-12 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( … | 58 |
-| DD-SK-13 | `437301324414` | DD-SK-13 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12 검토 화면 — 사람이 사슬 문서의 변경을 직접 … | 242 |
+| DD-SK-13 | `437301324414` | DD-SK-13 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12 검토 화면 — 사람이 사슬 문서의 변경을 직접 … | 243 |
 | DD-SK-14 | `884316655371` | DD-SK-14 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.1 커밋 이력 보기 ( · DD-SK-14) | 11 |
 | DD-SK-15 | `396503242110` | DD-SK-15 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.2 화면 글의 언어 ( · · DD-SK-15) | 9 |
 | DD-SK-16 | `346509778346` | DD-SK-16 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.3 진행 상태 보기 ( · DD-SK-16) | 40 |
@@ -886,6 +886,7 @@ tag: t185390181258
 | Q-526 | `714243708501` | Q-526 |  | 수동 | [entry_2026-11-25_q512_chain_review_layout_i18n.md](../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md) | 812차 · 2026-11-25 — 검토 화면 plugin … | 0 |
 | Q-527 | `858448363042` | Q-527 |  | 수동 | [entry_2026-11-26_q527_chain_review_render_view.md](../Project_Task/completed_811_840/entry_2026-11-26_q527_chain_review_render_view.md) | (파일) | 13 |
 | Q-528 | `545913943905` | Q-528 |  | 수동 | [entry_2026-11-25_q528_parallel_bundle_progress_row.md](../Project_Task/completed_811_840/entry_2026-11-25_q528_parallel_bundle_progress_row.md) | (파일) | 10 |
+| Q-529 | `294372162426` | Q-529 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 3 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |
@@ -1259,7 +1260,7 @@ tag: t185390181258
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 41 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1003 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1004 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1733,7 +1734,7 @@ tag: t185390181258
 | completed_721_750 | `543676638923` |  |  | 수동 | [completed_721_750.md](../Project_Task/completed_721_750.md) | (파일) | 31 |
 | completed_751_780 | `794636593997` |  |  | 수동 | [completed_751_780.md](../Project_Task/completed_751_780.md) | (파일) | 31 |
 | completed_781_810 | `835097036277` |  |  | 수동 | [completed_781_810.md](../Project_Task/completed_781_810.md) | (파일) | 31 |
-| completed_811_840 | `633520442928` |  |  | 수동 | [completed_811_840.md](../Project_Task/completed_811_840.md) | (파일) | 11 |
+| completed_811_840 | `633520442928` |  |  | 수동 | [completed_811_840.md](../Project_Task/completed_811_840.md) | (파일) | 12 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](../Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dd_ds_05_id_home_retired_2026-11-06 | `901208069476` |  |  | 수동 | [dd_ds_05_id_home_retired_2026-11-06.md](../Analysis/dd_ds_05_id_home_retired_2026-11-06.md) | (파일) | 2 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](../Analysis/dead_key_false_alarm.md) | (파일) | 4 |

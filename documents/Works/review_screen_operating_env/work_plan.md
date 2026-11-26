@@ -63,7 +63,7 @@ tag: t950660868388
 |---|---|---|
 | Q-522 사람 몫(배포 · Obsidian 화면 확인) | 같은 편집기 plugin 무리 | 이 일은 문장만 고친다 · 배포도 화면 확인도 하지 않는다 |
 | [Q-512](../../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> 검토 화면의 화면 글자 다국어 | 같은 plugin(`obsidian/chain-review`) | 이 일은 plugin 의 코드 · 화면 글자를 건드리지 않는다 |
-| [Q-525]<!--r210753246537--> docs_vault 의 tag-peek 원본 정리 | 운용 환경 소절이 말하는 «보관함» | 이 일은 docs_vault 를 읽지도 쓰지도 않는다 · 운용 환경 소절 자신을 고치지 않는다 |
+| [Q-525](../../Project_Task/completed_811_840/entry_2026-11-26_q525_tag_peek_single_source.md)<!--r210753246537--> docs_vault 의 tag-peek 원본 정리 | 운용 환경 소절이 말하는 «보관함» | 이 일은 docs_vault 를 읽지도 쓰지도 않는다 · 운용 환경 소절 자신을 고치지 않는다 |
 
 ## 4. 맞댄 것 — 지금 문장(2026-11-25 · 바탕 `354b4e71`)
 

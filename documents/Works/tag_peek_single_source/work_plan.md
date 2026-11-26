@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-26
-status: draft
+status: closed
 tag: t246522311060
 ---
 
@@ -11,7 +11,7 @@ tag: t246522311060
 | 항목 | 내용 |
 |------|------|
 | **승인** | 사람 «Q-527 들인 뒤 Q-525 열기» · 원본 «aas 만 원본(권고)» · 받는 길 «배포 스크립트(권고)» · 물음 1 «SDD 에 넣는다(권고)» · 물음 2 «다섯 다 진행(권고)»(2026-11-26 · 조정자 AI 세션이 전함) · 위임 없음 — 설계 멈춤은 사람이 승인한다 |
-| **대기열** | [Q-525]<!--r210753246537--> 전체 |
+| **대기열** | [Q-525](../../Project_Task/completed_811_840/entry_2026-11-26_q525_tag_peek_single_source.md)<!--r210753246537--> 전체 |
 | **변경 대상** | `documents/Works/tag_peek_single_source/work_plan.md` · `documents/Works/tag_peek_single_source/work_task.md` · `documents/Works/tag_peek_single_source/walkthrough.md` |
 | **변경 대상** | `documents/SDD/050_SDD_tag_tool/160_tag_peek.md`([DD-TT-14]<!--r678006650716--> 배포 규범에 한 구절) · `documents/SDD/050_SDD_tag_tool.md`(`updated`) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` |
 | **변경 대상** | `skills/doc-adopt/SKILL.md`(새 장치 · pull 차례에 Obsidian 플러그인 배포 선택 줄 — 사람 «Q-525 에 넣기» 2026-11-26) · `skills/doc-coordinate/references/worker_names.md`(약자 표 한 행) · `documents/Guide/install.md`(§5 한 줄) · `documents/Implementation/tag_tool/tag_peek/feature_plan.md`(배경 한 문장 · 변경이력) |
@@ -58,7 +58,14 @@ Tag Peek 의 원본이 두 저장소에 있었다 — 이 저장소 `obsidian/ta
 
 문서만 고친다 — 커밋을 되돌리면 된다. docs_vault 의 추적 끊음은 그 저장소의 커밋이라 이 계획이 되돌리지 않는다.
 
+## 결과 (2026-11-26)
+
+- 2 절의 여섯을 그대로 했다 — 설계 [DD-TT-14]<!--r678006650716--> 한 구절 · `doc-adopt` 배포 줄 · 약자 `vault` · 안내서 한 줄 · Feature 계획서 한 문장 · [완료 815차](../../Project_Task/completed_811_840/entry_2026-11-26_q525_tag_peek_single_source.md)<!--r210753246537--> · 판 그대로(`v8.325`).
+- 계획과 달랐던 것: 계획 뒤에 `doc-adopt` 가 범위에 들었다(사람 «Q-525 에 넣기») — 까닭은 [결과 보고](walkthrough.md)<!--r349166190150--> 1 절.
+
 ## 변경이력
+
+- **2026-11-26 (3차)** — 들이기 — «결과» 절 · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-26 (2차)** — 자리 판정(`doc-place`) · 범위 더함 `doc-adopt`(사람 «Q-525 에 넣기») (Claude Opus 5.5).
 

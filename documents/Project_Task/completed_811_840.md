@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-11-25
+updated: 2026-11-26
 status: reviewed
 tag: t633520442928
 entrypoint: directory
@@ -18,5 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 814 | 2026-11-26 | [검토 화면에서 문서를 꾸민 꼴로 그린 채 변경을 본다 · 오른쪽 목차 · 대기열 탭(`Q-527` 닫음) · 판 그대로](completed_811_840/entry_2026-11-26_q527_chain_review_render_view.md)<!--r858448363042--> | — |
+| 813 | 2026-11-25 | [함께 연 묶음도 작업하는 동안 «진행 중» 에 한 줄씩 보인다 — 착수 들이기(`Q-528` 닫음) · 판 `v8.325`](completed_811_840/entry_2026-11-25_q528_parallel_bundle_progress_row.md)<!--r545913943905--> | — |
 | 812 | 2026-11-25 | [검토 화면 plugin 의 화면 글을 사용자 언어로 · layout 을 VSCode Source Control 꼴로 — 커밋 이력 · 진행 상태 · 저절로 다시 읽기 · 변경 위치 색 표시(`Q-512` · `Q-526` 닫음) · 판 그대로](completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> | — |
 | 811 | 2026-11-25 | [검토 화면 plugin 의 운용 · 요구가 `OCD` 운용 환경 소절을 받는다 — 운용 `OC-0041` 흐름 7 · 요구 `SR-217`(`Q-524` 닫음) · 판 그대로](completed_811_840/entry_2026-11-25_q524_review_screen_operating_env.md)<!--r378428476237--> | — |

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-26
-status: draft
+status: closed
 tag: t137208864380
 ---
 
@@ -11,7 +11,7 @@ tag: t137208864380
 | 항목 | 내용 |
 |------|------|
 | **승인** | 사람 «Q-527를 병렬로 새 작업자에서 진행이 가능한가?» 뒤 물음의 답 — 열기 «지금 병렬로 열기» · 위임 «위임 없음» · 범위 «계획 단계까지»(2026-11-25 · 조정자 AI 세션이 전함 · 전문은 2 절) — 계획 멈춤과 사슬 층(운용 · 요구 · 설계 · 시험 계획)마다 사람이 승인한다 · **그 뒤 위임**(2026-11-25 · 13 절 끝): «Q-527 관련 결정권한을 너에게 위임하겠음. 최종 검증(화면의 GUI 조정 및 확인)까지 작업자와 함께 진행할 것.» — 작업 단계의 보완 승인 · 손 확인은 조정자 AI 세션이 정한다 · 들이기 시작 · 판 올림은 사람 |
-| **대기열** | [Q-527]<!--r858448363042--> 전체 |
+| **대기열** | [Q-527](../../Project_Task/completed_811_840/entry_2026-11-26_q527_chain_review_render_view.md)<!--r858448363042--> 전체 |
 | **변경 대상** | `documents/Works/chain_review_render_view/work_plan.md` · `documents/Works/chain_review_render_view/work_task.md` · `documents/Works/chain_review_render_view/walkthrough.md` |
 | **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/collect.ts` · `obsidian/chain-review/src/engine/worddiff.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` |
 | **변경 대상** | `obsidian/chain-review/src/engine/` 새 파일 둘(마크다운을 정해진 꼴의 나무로 푸는 것 · 그 나무에 변경을 얹는 것 — 이름은 작업 단계) · `obsidian/chain-review/src/engine/watch.ts`(Project_Task 탭이 열려 있을 때 다시 읽기 — 물음 9 가 바꾸지 않으면 고치지 않는다) |
@@ -35,7 +35,7 @@ tag: t137208864380
 | **검사 무게** | 이 계획 단계는 가벼움(문서만 · `check_all`) · 작업 단계는 무거움 — plugin 엔진 시험(`node --test`)과 빌드 · 회귀 전체(`tests/test_chain_review_plugin.py` · 사전 대조 시험이 새 이름을 본다) · `check_all` · 표면 검토(`SyRS` 조각 · 설계 조각 · `Traceability.md`) · 사람이 Obsidian 에서 손으로 확인(손 확인 필요 — 8 절) |
 | **조율** | 자리가 둘이다 — 계획 단계는 `Works/` · 작업 단계는 Feature `skills/doc_procedure`(검토 화면의 앞 Phase 261 ~ 287 이 있는 곳)에 Phase 셋 — Phase 가 이 계획서를 가리킨다 |
 | **자리 판정** | `doc-place` 를 밟았다(2026-11-25 · 1 · 1-b · 2 · 3단계) — 한 작업의 산물 · 검증 문서 아님 · 성격 섞임 없음 · 검토 화면은 계속 사는 기능이라 구현은 Feature Phase 이고, 병렬 묶음의 계획 단계는 `Works/<issue>/` 에 둔다 — 같은 plugin 의 앞 계획 [`chain_review_layout_i18n`](../chain_review_layout_i18n/work_plan.md)<!--r515171758089--> 과 같은 꼴 |
-| **재료** | [Q-527]<!--r858448363042--> 칸 · 사람의 원문 셋(2 절) · 설계 [DD-SK-13]<!--r437301324414--> ~ [DD-SK-17]<!--r453156745323--> · 요구 [SR-217]<!--r437315466820--> · [SR-235]<!--r979282020761--> ~ [SR-239]<!--r582995374634--> · 첫 계획 [`chain_review_app`](../chain_review_app/work_plan.md)<!--r574612527439--> 3.3 절(금지 규범이 처음 선 자리) · 코드 `obsidian/chain-review/src/` · Obsidian 형 정의 `obsidian` 1.14.4 의 `obsidian.d.ts`(이 장치의 다른 작업 폴더에 받아 둔 것을 읽기만 함) · 실측 4 절 |
+| **재료** | [Q-527](../../Project_Task/completed_811_840/entry_2026-11-26_q527_chain_review_render_view.md)<!--r858448363042--> 칸 · 사람의 원문 셋(2 절) · 설계 [DD-SK-13]<!--r437301324414--> ~ [DD-SK-17]<!--r453156745323--> · 요구 [SR-217]<!--r437315466820--> · [SR-235]<!--r979282020761--> ~ [SR-239]<!--r582995374634--> · 첫 계획 [`chain_review_app`](../chain_review_app/work_plan.md)<!--r574612527439--> 3.3 절(금지 규범이 처음 선 자리) · 코드 `obsidian/chain-review/src/` · Obsidian 형 정의 `obsidian` 1.14.4 의 `obsidian.d.ts`(이 장치의 다른 작업 폴더에 받아 둔 것을 읽기만 함) · 실측 4 절 |
 | **진척** | [work_task.md](work_task.md)<!--r257490555001--> · 결과는 [walkthrough](walkthrough.md)<!--r600123351295--> |
 
 **최종 업데이트:** 2026-11-25 · **작성자:** Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261125_4`(떼어 낸 작업 폴더 · 바탕 `d623a99b` · 판 `v8.324`)
@@ -58,7 +58,7 @@ tag: t137208864380
 
 ## 1. 배경 · 목적
 
-**[Q-527]<!--r858448363042--> 칸 요지**(2026-11-25 등록): 검토 화면(`obsidian/chain-review`)에서 문서를 마크다운으로 그린 채 변경을 보이는 보기를 둘 수 있는지 가르고, 되면 그 보기와 오른쪽 목차를 더한다.
+**[Q-527](../../Project_Task/completed_811_840/entry_2026-11-26_q527_chain_review_render_view.md)<!--r858448363042--> 칸 요지**(2026-11-25 등록): 검토 화면(`obsidian/chain-review`)에서 문서를 마크다운으로 그린 채 변경을 보이는 보기를 둘 수 있는지 가르고, 되면 그 보기와 오른쪽 목차를 더한다.
 오른쪽에 «Project_Task» 탭을 더해 고른 작업 폴더의 `documents/Project_Task.md` 를 마크다운으로 그려 보인다.
 
 **지금 깨지는 것**(그 칸의 문장): 표 · 목록 · 제목이 많은 사슬 문서의 변경을 글자 그대로 읽어 어느 절 · 어느 표 칸이 바뀌었는지 사람이 머릿속으로 다시 그린다.
@@ -646,7 +646,15 @@ K3 · K4 는 렌더 규범의 문장에는 없다 — 그러나 렌더가 그 �
 - **코드**: 새 요소에 다 그린 뒤 한 번에 바꿔 끼운다 — 나무 · 커밋 이력 · 변경 칸 · 진행 상태 · 대기열 · 고른 줄 · 펼침 · 스크롤은 지킨다.
 - **시험**: 손 확인만 — 원본 글자 시험 자리가 계획 밖이다(목록 색과 같은 판단).
 
+## 결과 (2026-11-26)
+
+- 가능성 분석의 답 «된다 — 엔진의 자체 그리기로만» 을 그대로 들였다 — 요구 [SR-241]<!--r484713883674--> ~ [SR-246]<!--r109185877694--> · 설계 [DD-SK-18]<!--r633947974302--> · [DD-SK-19]<!--r437622590010--> · [DD-SK-13]<!--r437301324414--> 고침 · Phase `doc_procedure` 289 ~ 297 · 판 그대로(`v8.325`) · [완료 814차](../../Project_Task/completed_811_840/entry_2026-11-26_q527_chain_review_render_view.md)<!--r858448363042-->.
+- 계획과 달랐던 것: Phase 넷 → 아홉 · 요구 셋 → 여섯 · 요구 구절 고침 둘 · 계획 밖 파일 둘 · 들이기의 같은 날 차수 다시 매김 — 까닭과 교훈은 [결과 보고](walkthrough.md)<!--r600123351295--> 1 절.
+- 10 절의 예측 «안 올림 — 추정» 은 그때의 판단이고 결과도 같았다.
+
 ## 변경이력
+
+- **2026-11-26 (3차)** — 들이기 — «결과» 절 · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-26 (2차)** — 18 절(대기열 폴더 고르기 · 꾸밈만 알림 · 진행 상태 꾸민 꼴 승인 · 새로고침 때 목록 안)과 머리글 «변경 대상» 의 Phase 297 행을 더했다(Claude Opus 5.5 · `aas_worker_20261125_4`).
 

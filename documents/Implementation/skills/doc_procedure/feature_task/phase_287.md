@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t523290277235
 ---
 
 ## Phase 287 ✅ — 창 폭이 바뀔 때 좌우 두 칸 경계선이 따라오게 (2026-11-25)

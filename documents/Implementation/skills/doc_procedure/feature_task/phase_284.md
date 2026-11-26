@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t205618190346
 ---
 
 ## Phase 284 ✅ — 검토 화면의 저절로 다시 읽기 (2026-11-25)

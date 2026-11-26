@@ -11,7 +11,7 @@ tag: t206140576970
 | 항목 | 내용 |
 |------|------|
 | **현재 단계** | 끝 — [완료 812차](../../Project_Task/completed_811_840/entry_2026-11-25_q512_chain_review_layout_i18n.md)<!--r904528514515--> |
-| **다음 작업** | 없음 — 남은 것은 대기열 [Q-527]<!--r858448363042--> · [Q-528]<!--r545913943905--> |
+| **다음 작업** | 없음 — 남은 것은 대기열 [Q-527](../../Project_Task/completed_811_840/entry_2026-11-26_q527_chain_review_render_view.md)<!--r858448363042--> · [Q-528](../../Project_Task/completed_811_840/entry_2026-11-25_q528_parallel_bundle_progress_row.md)<!--r545913943905--> |
 | **차단 요소** | 없음 |
 | **계획** | [work_plan.md](work_plan.md)<!--r515171758089--> |
 

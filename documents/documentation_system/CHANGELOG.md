@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-11-23
+updated: 2026-11-25
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-25 | `v8.325` | [함께 연 묶음의 «진행 중» 한 줄을 착수 들이기로 넣는다](Changelog/change_log_2026-11-25_v8.325_parallel_bundle_progress_row.md)<!--r251613868751--> | `042_non_chain.md`([묶음병렬]<!--r397045887537--> 표 · 왜 문단 · [체계 §4.14.1]<!--r402119987912--> 한 줄) · skill `doc-coordinate` · `doc-work`(§1.6 · 곁 문서 `worker_side.md`) · 안내서 `landing_and_fast_forward.md` |
 | 2026-11-23 | `v8.324` | [검사가 글자 그대로 읽는 정의 밖 낱말도 문서 언어로 읽고 · 심고 · 가리킨다](Changelog/change_log_2026-11-23_v8.324_out_of_definition_words.md)<!--r364346486779--> | 구조 낱말표(`scripts/struct_vocab/`)의 정의 밖 갈래(`value.*` · `line.*` · `column.*` · `marker.*`) · 문서 검사(`검사 D34` · `D26` · `D48` · `D49` · `D67` · `W8` · `D5`) · «미정» 목록 · 표면 검토 후보 · 심는 도구 · 알림 사전 19 이름 |
 | 2026-11-23 | `v8.323` | [답변 측정이 언어마다의 지칭어 표지 낱말을 받는다](Changelog/change_log_2026-11-23_v8.323_answer_marker_language.md)<!--r318304050294--> | 답변 측정(`scripts/check_answer.py` · `hook H5`)의 지칭어 표지 · 지적 문장 · 기록 칸 · 구조 낱말표(`scripts/struct_vocab/`)의 «지칭어 표지» 갈래(`mark.*`) |
 | 2026-11-23 | `v8.322` | [알림 · 변경 계약 · 표면 검토 기록이 문서 언어를 따른다](Changelog/change_log_2026-11-23_v8.322_notices_records_language.md)<!--r659531392468--> | 알림 사전의 구조 낱말 자리표시 · `edition_step` 의 곁 대응 · `검사 D23` 의 구역 이름 · 변경 계약 공통 규칙(알림 이름 · 머리글 맞춤 · 본문 구절 목록) · 표면 검토 기록의 까닭 이름(`reason`) |

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t426564109827
 ---
 
 ## Phase 285 ✅ — 검토 화면의 진행 상태 접기와 변경 위치 색 표시 (2026-11-25)

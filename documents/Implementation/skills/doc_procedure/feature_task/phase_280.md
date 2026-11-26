@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t408750440863
 ---
 
 ## Phase 280 ✅ — 검토 화면의 배치와 커밋 이력 (2026-11-25)

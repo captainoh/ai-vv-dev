@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t585795197088
 ---
 
 ## Phase 281 ✅ — 검토 화면의 진행 상태 보기와 오른쪽 탭 (2026-11-25)

@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t318761632251
 ---
 
 ## Phase 286 ✅ — 검토 화면 좌우 나란히의 두 칸 폭 조절 (2026-11-25)

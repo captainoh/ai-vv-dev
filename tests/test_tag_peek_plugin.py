@@ -100,8 +100,62 @@ class TagPeekShapeTest(unittest.TestCase):
         self.assertRegex(src, r"Id\s*=\s*'tag-peek'.*Build\s*=\s*\$false")
 
 
+# 새 창의 팝업이 가리킴이 떠나면 닫히는지 — main.js 를 logic_check.js 와 같은 vm 상자에 싣고
+# 본 창 · 새 창 문서를 흉내 낸 최소 DOM 으로 «나감 → 닫기 타이머 → 지우기» 를 실제로 돌린다.
+NEW_WINDOW_CLOSE_JS = r"""
+const fs = require("fs"), vm = require("vm");
+const [, , mainJs] = process.argv;
+class FakeDoc {
+  constructor(name) { this.name = name; this.els = []; }
+  querySelectorAll(sel) { return this.els.filter((e) => "." + e.cls === sel); }
+}
+function el(doc, cls) {
+  const e = { nodeType: 1, cls, ownerDocument: doc, isConnected: true, dataset: {},
+    closest(sel) { return "." + cls === sel ? e : null; },
+    matches() { return false; },
+    remove() { doc.els = doc.els.filter((x) => x !== e); } };
+  doc.els.push(e);
+  return e;
+}
+const mainDoc = new FakeDoc("main"), popDoc = new FakeDoc("pop-out");
+const mainWin = { document: mainDoc, setTimeout, clearTimeout, setInterval, clearInterval };
+const popWin = { document: popDoc };
+const fakeObsidian = { Plugin: class {}, Notice: class {}, TFile: class {}, Component: class {},
+  ItemView: class {}, PluginSettingTab: class {}, Setting: class {}, MarkdownRenderer: {},
+  debounce: (f) => f, setTooltip: () => {} };
+const box = { require: (n) => (n === "obsidian" ? fakeObsidian : require(n)), module: { exports: {} },
+  console, setTimeout, clearTimeout, setInterval, clearInterval, Date, window: mainWin, document: mainDoc };
+box.globalThis = box;
+vm.createContext(box);
+vm.runInContext(fs.readFileSync(mainJs, "utf8"), box, { filename: mainJs });
+const plugin = new box.module.exports();
+plugin.hookedWindows = new Set([mainWin, popWin]);
+const ref = el(popDoc, "tag-peek-ref");
+const pop = el(popDoc, "tag-peek-popover");
+const away = el(popDoc, "cm-line");
+plugin.popEl = pop; plugin.popAnchor = ref; plugin.hoverNode = ref; plugin.popComponent = null;
+plugin.onHoverOut({ target: ref, relatedTarget: away });
+setTimeout(() => {
+  const left = popDoc.querySelectorAll(".tag-peek-popover").length;
+  console.log(JSON.stringify({ left, popEl: plugin.popEl === null }));
+}, 600);
+"""
+
+
 @unittest.skipUnless(HAS_NODE, NODE_REASON)
 class TagPeekNodeTest(unittest.TestCase):
+    def test_new_window_popup_closes_when_the_pointer_leaves(self):
+        # 설계 DD-TT-14 — 새 창에서 띄운 팝업도 가리킴이 떠나면 닫힌다(2026-11-26 손 확인 «pop up 된 창이 그대로 남아 있어 사라지지 않음»)
+        with tempfile.TemporaryDirectory(prefix="tag_peek_win_") as tmp:
+            harness = Path(tmp) / "close.js"
+            harness.write_text(NEW_WINDOW_CLOSE_JS, encoding="utf-8")
+            r = subprocess.run(["node", str(harness), str(MAIN_JS)], capture_output=True, text=True,
+                               timeout=120, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        got = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertTrue(got["popEl"], "나감 뒤 닫기 타이머가 돌지 않았다")
+        self.assertEqual(got["left"], 0, "새 창 문서에 팝업이 남았다")
+
     def test_main_js_parses(self):
         r = subprocess.run(["node", "--check", str(MAIN_JS)], capture_output=True, text=True, timeout=120)
         self.assertEqual(r.returncode, 0, r.stderr[-2000:])

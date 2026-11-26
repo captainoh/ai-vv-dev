@@ -1381,13 +1381,28 @@ module.exports = class TagPeekPlugin extends Plugin {
       try { this.popComponent.unload(); } catch (e) {}
       this.popComponent = null;
     }
+    const pop = this.popEl;
     this.popEl = null;
 
     // «전부» 지운다 — this.popEl 하나만 지우면, 어떤 이유로든 손에서 놓친 팝업이
     // 화면에 그대로 남는다. 실제로 그랬다(2026-08-23 사용자 보고).
-    document.querySelectorAll("." + POP_CLASS).forEach((el) => {
-      try { el.remove(); } catch (e) {}
-    });
+    // 모든 창에서 지운다 — 팝업은 가리킨 참조의 창에 붙으므로 본 창 문서만 훑으면
+    // 새 창의 팝업이 남는다(설계 DD-TT-14 · 2026-11-26 손 확인).
+    for (const doc of this.popDocuments(pop)) {
+      doc.querySelectorAll("." + POP_CLASS).forEach((el) => {
+        try { el.remove(); } catch (e) {}
+      });
+    }
+  }
+
+  /** 팝업이 있을 수 있는 문서 — 본 창 · 리스너를 건 새 창들 · 지금 팝업이 든 문서. */
+  popDocuments(pop) {
+    const docs = new Set([document]);
+    for (const win of this.hookedWindows || []) {
+      try { if (win.document) docs.add(win.document); } catch (e) {}
+    }
+    if (pop && pop.ownerDocument) docs.add(pop.ownerDocument);
+    return docs;
   }
 
   /**

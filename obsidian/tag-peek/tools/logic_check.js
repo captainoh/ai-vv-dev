@@ -19,6 +19,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { timingVerdict } = require("./timing_gate.js");
 
 /* ---------------- 인자 ---------------- */
 
@@ -514,7 +515,10 @@ console.log("\n=== 13. Tag Graph — 조립 ===");
   const ms = Date.now() - t0;
   console.log("  전체 — node " + all.nodes.length + " · 60회 " + ms + "ms  (" + (ms / 60).toFixed(1) + "ms/회)");
   check("전체 배치가 유한하다", all.nodes.every((n) => isFinite(n.x) && isFinite(n.y)));
-  check("한 회가 60ms 미만", ms / 60 < 60, (ms / 60).toFixed(1) + "ms");
+  // 회귀가 조각을 나란히 돌릴 때는 이 한 줄만 건너뛴다 — 부하가 CPU 자체를 늦춘다(Q-529 · timing_gate.js)
+  const tv = timingVerdict(ms / 60, 60, process.env);
+  if (tv.judge) check("한 회가 60ms 미만", tv.pass, tv.note);
+  else console.log("  SKIP  한 회가 60ms 미만   — " + tv.note);
 
   // 같은 입력이 같은 그림을 준다 — 난수를 안 쓰기 때문이다
   const a1 = buildGraph(recs, index, { include: seriesInclude(cat, "OC") });

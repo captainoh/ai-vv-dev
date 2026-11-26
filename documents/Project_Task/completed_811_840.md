@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 822 | 2026-11-26 | [Tag Peek 배치 시간 판정은 회귀를 조각 나란히로 돌릴 때 건너뛴다(`Q-529` 닫음) · 판 그대로](completed_811_840/entry_2026-11-26_q529_tag_peek_timing_side_by_side.md)<!--r294372162426--> | — |
 | 821 | 2026-11-26 | [검토 화면 오른쪽 탭의 글을 고르고 복사한다 — 표시는 빠지고 좌우 나란히는 시작한 칸 쪽만 · 판 그대로](completed_811_840/entry_2026-11-26_phase300_review_text_selection.md) | — |
 | 820 | 2026-11-26 | [검토 화면 꾸민 꼴도 왼쪽에 줄 번호를 둔다 — 블록마다 원문 시작 줄 · 좌우 나란히는 옛 · 새 · 판 그대로](completed_811_840/entry_2026-11-26_phase299_rendered_line_numbers.md) | — |
 | 819 | 2026-11-26 | [역조회 `--who-uses` 가 경로 조각 단위로 맞춘다 — 폴더 이름 안의 근거 글자에 걸리지 않는다 · 판 그대로](completed_811_840/entry_2026-11-26_phase239_who_uses_path_segments.md) | — |

@@ -254,6 +254,30 @@ class TagPeekNodeTest(unittest.TestCase):
             self.assertEqual(got[where]["stays"], 1, f"{where}: 커서가 팝업 안에 있는데 닫혔다")
             self.assertEqual(got[where]["after"], 0, f"{where}: 커서가 팝업 밖으로 나갔는데 남았다")
 
+    def test_timing_is_judged_alone_and_skipped_when_shards_run_side_by_side(self):
+        # Q-529 — 회귀가 조각을 나란히 돌리면 부하가 CPU 자체를 늦춰 «한 회가 60ms 미만» 이 흔들렸다.
+        # 그때(CHECK_ALL_TEST_SHARDS ≥ 2)만 시간 판정을 건너뛰고 측정값을 남긴다 · 혼자면 60ms 그대로 판정한다.
+        script = (
+            "const g = require(process.argv[1]);"
+            "const cases = [{}, {CHECK_ALL_TEST_SHARDS: '1'}, {CHECK_ALL_TEST_SHARDS: '8'},"
+            " {CHECK_ALL_TEST_SHARDS: 'x'}, {CHECK_ALL_TEST_SHARDS: ''}];"
+            "const out = [];"
+            "for (const env of cases) for (const ms of [42.5, 88.8]) out.push(g.timingVerdict(ms, 60, env));"
+            "console.log(JSON.stringify(out));"
+        )
+        r = subprocess.run(["node", "-e", script, str(PLUGIN / "tools" / "timing_gate.js")],
+                           capture_output=True, text=True, timeout=120, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        got = json.loads(r.stdout.strip().splitlines()[-1])
+        alone = [got[i] for i in (0, 1, 2, 3, 6, 7, 8, 9)]           # 신호 없음 · 1 · 숫자 아님 · 빈 값
+        self.assertTrue(all(v["judge"] for v in alone), "혼자 돌 때 시간 판정이 빠졌다")
+        self.assertEqual([v["pass"] for v in alone], [True, False] * 4, "60ms 기준이 그대로가 아니다")
+        side = got[4:6]                                              # 조각 8
+        self.assertTrue(all(not v["judge"] for v in side), "나란히 돌 때 시간 판정을 했다")
+        self.assertIn("시간 판정 건너뜀(측정값 88.8ms)", side[1]["note"])
+        src = LOGIC_CHECK.read_text(encoding="utf-8")
+        self.assertIn("timingVerdict(ms / 60, 60, process.env)", src, "logic_check 가 판정 모듈을 거치지 않는다")
+
     def test_main_js_parses(self):
         r = subprocess.run(["node", "--check", str(MAIN_JS)], capture_output=True, text=True, timeout=120)
         self.assertEqual(r.returncode, 0, r.stderr[-2000:])

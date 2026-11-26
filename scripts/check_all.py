@@ -50,6 +50,7 @@ from __future__ import annotations
 import argparse
 import re
 import json
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -477,6 +478,7 @@ def code_changed(root: Path) -> list[str]:
 # 🔴 조각 수의 상한 — 조각마다 pytest 가 새로 뜨는 값(대략 1초)이 있어
 #    무한정 늘리면 그 값이 이득을 먹는다. 실측(2026-09-10)에서 8 이면 충분했다.
 TEST_SHARDS_MAX = 8
+SHARDS_ENV = "CHECK_ALL_TEST_SHARDS"  # 조각에 넘기는 조각 수 — 2 이상이면 «나란히 돈다»
 SHARD_GAP = chr(10) * 2          # 조각 출력 사이의 빈 줄
 TALLY = re.compile(r"(\d+) (passed|failed|skipped|xfailed|xpassed|error(?:s)?)")
 
@@ -558,10 +560,14 @@ def run_tests(root: str) -> tuple[str, int, str]:
     # 🔴 라운드로빈으로 나눈다 — 파일 크기가 고르지 않아 앞뒤로 자르면 한 조각만 길어진다.
     shards = [files[i::n] for i in range(n)]
 
+    # 조각에 «나란히 돈다» 를 알린다 — 부하에 민감한 시간 판정이 그때만 건너뛴다(Q-529 · tag-peek timing_gate.js).
+    #    부하가 CPU 자체를 늦춰 재는 법으로는 못 거른다(2026-11-26 실측). 조각이 하나면 넘기지 않는다.
+    env = {**os.environ, SHARDS_ENV: str(n)}
+
     def one(shard: list[str]) -> tuple[int, str]:
         p = subprocess.run([py, "-m", "pytest", *shard, "-q",
                             "-p", "no:cacheprovider"],
-                           cwd=root, capture_output=True, text=True,
+                           cwd=root, env=env, capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         return p.returncode, (p.stdout or "") + (p.stderr or "")
 

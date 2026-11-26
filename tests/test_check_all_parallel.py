@@ -85,6 +85,24 @@ class TestShardedPytest(unittest.TestCase):
                 run.return_value = mock.Mock(returncode=0, stdout="1 passed", stderr="")
                 A.run_tests(".")
         self.assertIn("tests", run.call_args[0][0])
+        env = run.call_args[1].get("env") or {}
+        self.assertNotIn(A.SHARDS_ENV, env, "조각이 하나인데 «나란히» 신호를 넘겼다")
+
+    def test_shards_are_told_they_run_side_by_side(self):
+        """Q-529 — 조각마다 조각 수를 넘긴다. 부하에 민감한 시간 판정(tag-peek)이 그때만 건너뛴다."""
+        files = [f"tests/test_{i}.py" for i in range(4)]
+        seen = []
+
+        def fake(cmd, **kw):
+            seen.append(kw.get("env") or {})
+            return mock.Mock(returncode=0, stdout="1 passed", stderr="")
+
+        with mock.patch.object(A, "test_files", return_value=files):
+            with mock.patch.object(A.subprocess, "run", side_effect=fake):
+                A.run_tests(".")
+        self.assertEqual(len(seen), 4)
+        self.assertTrue(all(e.get(A.SHARDS_ENV) == "4" for e in seen), seen[:1])
+        self.assertTrue(all("PATH" in e or "Path" in e for e in seen), "환경을 통째로 갈아 PATH 가 빠졌다")
 
     def test_failed_shard_shows_full_output(self):
         """🔴 깨진 조각은 «전문» 을 낸다 — 어느 조각인지 몰라 다시 돌리는 일이 없게."""

@@ -12,14 +12,14 @@ status: draft
 | **대기열** | 없다 — 사람의 분석 요청에서 나온 바로잡기(«바로잡기 열기» · 2026-11-26) |
 | **이 가지** | `aas-worker-20261126-9` — 바탕 `b57a1579`(= `origin/main` · 조정자 AI 세션 확인 2026-11-26) |
 | **이 걸음** | 계획 단계 — 이 작업 문서 셋을 제 가지에 커밋하고 보고한다 · 착수 들이기(«진행 중» 한 줄)는 조정자 AI 세션의 착수 차례 뒤 · push 없음 |
-| **변경 대상** | 작업 단계에서 고칠 파일 — 권고(물음 1 · 2 · 3)대로일 때다. 다른 안이면 5 절의 목록이 바뀐다<br>`documents/documentation_system/042_non_chain.md`(§4.8.3 폴더 없는 경우 둘 · «작은 지시» 정의 소절 신설 · §4.8.10 «작업 문서가 없는 일» 행이 그 소절을 가리킴) · `documents/documentation_system/980_glossary.md`(«작업 문서가 없는 일» 행 · «작은 지시» 행) · `documents/documentation_system/Changelog/change_log_2026-11-26_v8.327_small_instruction_boundary.md`(새 파일 · 판 번호는 들이기 차례가 정한다) · `.doccheck.json`(`doc_system_version`) · `documents/SDD/030_SDD_skills/055_coordinate.md`(설계 [DD-SK-04]<!--r425165600321--> «작업 문서가 없는 일» 문단 · 표의 «언제» 행) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `skills/doc-work/SKILL.md`(§0 «부르지 않아도 되는 때» · §1.1 «하나뿐» 표) · `skills/doc-work/references/worker_side.md`(27행 · 변경이력) · `skills/doc-coordinate/SKILL.md`(§3 69행 — 지시서에 그 길을 쓰기 «전» 경계 판정) · 새 Phase 파일 둘 — `documents/Implementation/documentation_system/doc_rules/feature_task/phase_NN.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_NN.md`(번호는 장부) · 이 폴더의 작업 문서 셋 |
+| **변경 대상** | 작업 단계에서 고칠 파일 — 권고(물음 1 · 2 · 3)대로일 때다. 다른 안이면 5 절의 목록이 바뀐다<br>`documents/documentation_system/042_non_chain.md`(§4.8.3 폴더 없는 경우 둘 · «작은 지시» 정의 소절 신설 · §4.8.10 «작업 문서가 없는 일» 행이 그 소절을 가리킴) · `documents/documentation_system/980_glossary.md`(«작업 문서가 없는 일» 행 · «작은 지시» 행) · `documents/documentation_system/Changelog/change_log_2026-11-26_v8.328_small_instruction_boundary.md`(새 파일 · 판 번호는 들이기 때 확정) · `.doccheck.json`(`doc_system_version`) · `documents/SDD/030_SDD_skills/055_coordinate.md`(설계 [DD-SK-04]<!--r425165600321--> «작업 문서가 없는 일» 문단 · 표의 «언제» 행) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `skills/doc-work/SKILL.md`(§0 «부르지 않아도 되는 때» · §1.1 «하나뿐» 표) · `skills/doc-work/references/worker_side.md`(27행 · 변경이력) · `skills/doc-coordinate/SKILL.md`(§3 69행 — 지시서에 그 길을 쓰기 «전» 경계 판정) · 새 Phase 파일 둘 — `documents/Implementation/documentation_system/doc_rules/feature_task/phase_NN.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_NN.md`(번호는 장부) · 이 폴더의 작업 문서 셋 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · Phase 색인 두 벌(`doc_rules` · `doc_procedure` 진입점 표) · `documents/Works/README.md` · Tag 사전 두 벌 · 신선도 기준선(`documents/.doc_provenance.json`) · 체계 변경이력 색인(`documentation_system/CHANGELOG.md`) · 이행표(`migration_table.md`) · 사슬 집계 |
-| **손대지 않는 것** | 번호 공간 묶음(`aas_worker_20261126_8`)의 파일 — `documentation_system/044_folder_form.md` · `scripts/check_docs.py` · `tests/test_nested_pair_folder.py` · 요구 [SR-179]<!--r245688593470-->(물음 4 (가)일 때) · 지난 커밋 메시지(이력) · 박제(지난 `walkthrough` · 완료 항목 · `coordination_log_commit_message` 계획서) · 원래 작업 폴더 · 다른 저장소 |
+| **손대지 않는 것** | 번호 공간 묶음(`aas_worker_20261126_8`)의 파일 — `documentation_system/044_folder_form.md` · `documentation_system/052_reference.md` · `scripts/check_docs.py` · 검사 설계(SDD_RM) · `tests/test_nested_pair_folder.py` · 요구 [SR-179]<!--r245688593470-->(물음 4 (가)일 때) · 지난 커밋 메시지(이력) · 박제(지난 `walkthrough` · 완료 항목 · `coordination_log_commit_message` 계획서) · 원래 작업 폴더 · 다른 저장소 |
 | **제공 · 필요** | 제공 — 낱말 «작은 지시»(정의 · 판정 한 줄) · 체계 새 닻(별명 가칭 `작은지시`) · 필요 — 체계 [다중세션운용]<!--r507203020869--> · [구성]<!--r478213905566--> · 설계 [DD-SK-04]<!--r425165600321--> · 스킬 [doc-work §1.1]<!--r750537206792--> · [doc-coordinate §3]<!--r685641054517--> · [doc-edition §5]<!--r757156417553--> |
-| **필요한 번호** | Phase 2(Feature `doc_rules` · `doc_procedure`) · 요구 0 · 설계 항목 0(기존 `DD-SK-04` 고침) · 시험 0 · 대기열 0 |
+| **필요한 번호** | Phase 2 — 장부 발급(2026-11-26 · 조정자): `doc_rules` Phase 211 · `doc_procedure` Phase 301 · 요구 0 · 설계 항목 0(기존 `DD-SK-04` 고침) · 시험 0 · 대기열 0 |
 | **사슬 항목** | 고침 — 설계 [DD-SK-04]<!--r425165600321--> · 그대로 — 요구 [SR-179]<!--r245688593470-->(물음 4) · [SR-170]<!--r218002004600--> · 운용 [OC-0041]<!--r300445387112--> |
 | **사슬 층 · 멈출 자리** | (`OCD` · `SyRS` — 바뀌지 않는다고 본다 · 작업 단계 첫 걸음에서 다시 본다) → 멈춤 «체계 문장 안»(사슬 문서는 아니나 규범이라 사람 결정 — 물음 1 의 문장 꼴) → 멈춤 «SDD»(`DD-SK-04`) → skill 셋 → 판 → 들이기 전 보고 |
-| **판 올림 예측** | **올림** — 체계에 «작업 폴더 없이 되는 일» 이 하나 늘어(새로 허용된 꼴) 따르는 저장소에서 달라진다([판올림판정]<!--r822839541044--> 둘째 갈래) · 번호는 들이기 차례(번호 공간 묶음이 먼저 올리면 그 다음) |
+| **판 올림 예측** | 올림 — `v8.328`(들이기 때 확정 · 번호 공간 묶음이 `v8.327` 로 먼저 들어간다) · 체계에 «작업 폴더 없이 되는 일» 이 하나 늘어(새로 허용된 꼴) 따르는 저장소에서 달라진다([판올림판정]<!--r822839541044--> 둘째 갈래) · 번호는 들이기 차례(번호 공간 묶음이 먼저 올리면 그 다음) |
 | **검사 무게** | 가볍다 — 코드 · 시험을 고치지 않는다(13단계 회귀는 건너뛸 것) · 표면 검토는 `SDD` 한 층 |
 | **승인** | 사슬 층 · 체계 문장은 조정자 AI 세션의 내용 검토 뒤 사람에게 — 이번 지시에 위임 없음 |
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 계획 · 경위는 이 폴더 · 체계와 판은 `documentation_system/doc_rules` Phase · 설계와 skill 은 `skills/doc_procedure` Phase(2026-10-29 같은 축의 일 — 체계 Phase 186 · skill Phase 232 — 과 같은 자리) |
@@ -135,11 +135,16 @@ status: draft
 **답의 예**: «작은 지시 계획 — 권고대로» · «작은 지시 계획 — 물음 1 (나) · 나머지 권고대로».
 이 계획 승인은 착수 들이기 · 작업 단계로 가는 승인이다 — 체계 문장 · 설계 층은 작업 단계에서 각각 다시 멈춘다.
 
+**사람의 답**(2026-11-26 · 조정자 전달) — «작은 지시 계획 — 권고대로».
+물음 1 «넷 다 맞을 때만(권고)» · 물음 2 «이 묶음 완료에서 가리킴(권고)» · 물음 3 · 4 «둘 다 권고대로» · 두 묶음과 판 «둘 열고 판 둘(권고)» — 들이기 순서는 번호 공간 → 이 묶음 · 판은 번호 공간 `v8.327` → 이 묶음 `v8.328`.
+
 ## 8. 결과
 
 (작업이 끝나면 채운다.)
 
 ## 변경이력
+
+- **2026-11-26 (2차)** — 사람의 답(«작은 지시 계획 — 권고대로») · 장부 발급 Phase 211 · 301 · 판 `v8.328`(들이기 때 확정)을 적었다(Claude Opus 5.5).
 
 - **2026-11-26** — 계획 단계 작성(Claude Opus 5.5 · 작업자 AI 세션 `aas-worker-20261126-9`).
 

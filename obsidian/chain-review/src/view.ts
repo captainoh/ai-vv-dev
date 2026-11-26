@@ -513,10 +513,15 @@ export class ChainReviewView extends ItemView {
     }
     const repo = reports.some((r) => r.repo === this.historyRepo) ? this.historyRepo! : reports[0].repo;
     // Same repository (a re-read, «more»): keep the scroll; another repository starts at the top (design DD-SK-17).
-    const top = repo === this.historyRepo ? this.historyEl.scrollTop : 0;
+    const same = repo === this.historyRepo;
+    const top = same ? this.historyEl.scrollTop : 0;
     this.historyRepo = repo;
-    this.historyEl.empty();
-    this.historyEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.history_reading") });
+    // A re-read of the same repository keeps the drawn history until the new one is read (design DD-SK-13);
+    // another repository, or an empty pane, says it is reading.
+    if (!same || !this.historyEl.hasChildNodes()) {
+      this.historyEl.empty();
+      this.historyEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.history_reading") });
+    }
     try {
       await this.book.load(repo, this.historyLimit);
     } catch (e) {
@@ -782,6 +787,18 @@ export class ChainReviewView extends ItemView {
   async renderQueue(): Promise<void> {
     const tgt = this.queueTarget;
     const el = tgt.scrollEl;
+    // Read first, then empty and draw in one go — the tab is never blank while the file is read (design DD-SK-13).
+    const chosen = this.queueFolder;
+    let read: { text: string; cut: boolean } | null = null;
+    let readError: string | null = null;
+    if (chosen && this.review) {
+      try {
+        read = await this.review.queueText(chosen.repo, chosen.worktree);
+      } catch (e) {
+        readError = String((e as Error).message ?? e);
+      }
+      if (this.queueFolder !== chosen) return; // another folder was chosen while reading — its own draw follows
+    }
     // The same folder again (a re-read): the scroll goes back after the redraw (design DD-SK-17); another folder starts at the top.
     const key = this.queueFolder ? `${this.queueFolder.repo}\0${this.queueFolder.worktree}` : "";
     const top = key === this.queueShown ? el.scrollTop : 0;
@@ -806,11 +823,8 @@ export class ChainReviewView extends ItemView {
         folder,
       })}`,
     });
-    let read: { text: string; cut: boolean } | null;
-    try {
-      read = await this.review.queueText(f.repo, f.worktree);
-    } catch (e) {
-      el.createDiv({ cls: "cr-error", text: String((e as Error).message ?? e) });
+    if (readError !== null) {
+      el.createDiv({ cls: "cr-error", text: readError });
       return;
     }
     if (!read) {
@@ -855,8 +869,9 @@ export class ChainReviewView extends ItemView {
     const el = this.progressEl;
     if (!this.review) return;
     const top = el.scrollTop; // the pane's scroll goes back after the redraw (design DD-SK-17)
-    el.empty();
-    el.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_reading") });
+    // A re-read keeps the drawn progress until the new one is built, then swaps it in (design DD-SK-13);
+    // an empty pane says it is reading.
+    if (!el.hasChildNodes()) el.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.progress_reading") });
     const book = new ProgressBook(this.review, { stageWords: this.plugin.stageWords() });
     const box = el.ownerDocument.createElement("div"); // this leaf's own document — a pop-out has its own
     for (const rep of this.review.reports) {
@@ -977,9 +992,15 @@ export class ChainReviewView extends ItemView {
       const reading = this.selected ? this.readingPlace() : null;
       const was = this.selected;
       this.treeTop = this.treeEl.scrollTop;
-      this.review = new Review(repos);
+      // The first open attaches each repository as it is read; a re-read keeps the lists on screen until everything
+      // is read, then redraws them at once (design DD-SK-13 — no blank lists for seconds on refresh).
+      const first = !this.review;
+      const next = new Review(repos);
+      if (first) {
+        this.review = next;
+        this.treeEl.empty();
+      }
       void this.plugin.refreshVaultMap(); // symlinks may have changed — rebuild «real path → vault path»
-      this.treeEl.empty();
       const t0 = Date.now();
       let at = 0;
       const tick = () => {
@@ -990,16 +1011,18 @@ export class ChainReviewView extends ItemView {
       tick();
       this.stopTicker();
       this.ticker.start(this.win, tick, 1000);
-      await this.review.refresh((_rep, i) => {
+      await next.refresh((_rep, i) => {
         at = i + 1;
-        this.renderTree(); // show each repository as soon as it is read
+        if (first) this.renderTree(); // the first open: show each repository as soon as it is read
         if (at < repos.length) tick();
       });
       this.stopTicker();
+      this.review = next; // everything read — the lists switch to it now
       // History: read at the same times as the change lists — open and «refresh» (design DD-SK-13).
       this.book = new HistoryBook(this.review);
       await this.loadHistory();
       await this.keepSelection(); // keep what is still there, let go of what is gone (design DD-SK-17)
+      this.renderTree(); // one redraw with the new lists — folds, the chosen line and the scroll are kept
       this.statusEl.setText(
         this.plugin.t("chain_review.read_done", {
           count: repos.length,
@@ -1139,10 +1162,38 @@ export class ChainReviewView extends ItemView {
    * Draw the chosen document's diff. `keep` is the reading place taken before a re-read (design DD-SK-17) —
    * given, the same row goes back to the same height; not given (a new choice), the diff starts at the top.
    */
+  /**
+   * What the change pane needs, read before anything is emptied (design DD-SK-13): the old and new text for the
+   * rendered form, and the word diff for the raw view (also when the rendered form is too large to draw). `hunks`
+   * is null for a commit's document with no history book; `error` is the read failure's message.
+   */
+  private async diffData(s: Selected): Promise<{ texts: { old: string; neu: string } | null; hunks: Hunk[] | null; error: string | null }> {
+    const review = this.review!;
+    let texts: { old: string; neu: string } | null = null;
+    try {
+      if (this.plugin.settings.rendered) {
+        texts = s.commit && this.book ? await this.book.texts(s.repo, s.commit.sha, s.file.path) : await review.texts(s.repo, s.worktree, s.lane, s.file.path);
+        if (Math.max(textLines(texts.old).length, textLines(texts.neu).length) <= RENDER_LINE_CAP) return { texts, hunks: null, error: null };
+      }
+      // «Whole file» is the same diff with every line as context (design DD-SK-13 — changed files only).
+      const context = this.plugin.settings.wholeFile ? WHOLE_FILE_CONTEXT : 3;
+      if (s.commit) {
+        if (!this.book) return { texts, hunks: null, error: null };
+        return { texts, hunks: await this.book.diff(s.repo, s.commit.sha, s.file.path, context), error: null };
+      }
+      return { texts, hunks: await review.diff(s.repo, s.worktree, s.lane, s.file.path, context), error: null };
+    } catch (e) {
+      return { texts: null, hunks: null, error: String((e as Error).message ?? e) };
+    }
+  }
+
   async renderDiff(keep: ReadingPlace | null = null): Promise<void> {
     const el = this.diffEl;
     const s = this.selected;
     if (!s || !this.review) return;
+    // Read first, then empty and draw in one go — the pane is never blank while git is read (design DD-SK-13).
+    const data = await this.diffData(s);
+    if (this.selected !== s) return; // another document was chosen while reading — its own draw follows
     el.empty();
     this.drawnRows = [];
     this.rulerEl.empty();
@@ -1196,14 +1247,12 @@ export class ChainReviewView extends ItemView {
     this.diffTarget.headingEls.clear();
     this.diffTarget.link = { worktree: s.worktree, docRel: s.file.path, inCommit: !!s.commit };
     this.rt = this.diffTarget;
-    if (this.plugin.settings.rendered) {
-      let texts: { old: string; neu: string };
-      try {
-        texts = s.commit && this.book ? await this.book.texts(s.repo, s.commit.sha, s.file.path) : await this.review.texts(s.repo, s.worktree, s.lane, s.file.path);
-      } catch (e) {
-        el.createDiv({ cls: "cr-error", text: String((e as Error).message ?? e) });
-        return;
-      }
+    if (data.error !== null) {
+      el.createDiv({ cls: "cr-error", text: data.error });
+      return;
+    }
+    if (data.texts) {
+      const texts = data.texts;
       const lines = Math.max(textLines(texts.old).length, textLines(texts.neu).length);
       if (lines <= RENDER_LINE_CAP) {
         this.drawRendered(el, renderPlan(texts.old, texts.neu), countsEl);
@@ -1226,18 +1275,8 @@ export class ChainReviewView extends ItemView {
       el.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.rendered_too_big", { lines, cap: RENDER_LINE_CAP }) });
     }
 
-    let hunks: Hunk[];
-    try {
-      // «Whole file» is the same diff with every line as context (design DD-SK-13 — changed files only).
-      const context = this.plugin.settings.wholeFile ? WHOLE_FILE_CONTEXT : 3;
-      if (s.commit) {
-        if (!this.book) return;
-        hunks = await this.book.diff(s.repo, s.commit.sha, s.file.path, context);
-      } else hunks = await this.review.diff(s.repo, s.worktree, s.lane, s.file.path, context);
-    } catch (e) {
-      el.createDiv({ cls: "cr-error", text: String((e as Error).message ?? e) });
-      return;
-    }
+    const hunks = data.hunks;
+    if (!hunks) return; // a commit's document with no history book — nothing to draw
     const c = countChars(hunks);
     countsEl.createSpan({ cls: "cr-n-add", text: " " + this.plugin.t("chain_review.chars_added", { n: c.added }) });
     countsEl.createSpan({ cls: "cr-n-del", text: " " + this.plugin.t("chain_review.chars_removed", { n: c.removed }) });

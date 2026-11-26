@@ -83,6 +83,11 @@ class TagPeekShapeTest(unittest.TestCase):
         self.assertIn("if (labelled !== i) this.labelForTagPeek(a, refNum(x.text));", view)
         self.assertIn("if (peek.ready === false) return false;", view)
         self.assertIn('el.addEventListener("pointerenter", onEnter);', view)
+        # 표지가 달린 링크도 테마의 링크 색이다 — 두 클래스 선택자가 Tag Peek 의 한 클래스(.tag-peek-ref)를 이긴다(2026-11-26 사람 요청)
+        css = (REPO / "obsidian" / "chain-review" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".cr-r .cr-r-link { color: var(--internal-link-color, var(--link-color, var(--text-accent)));", css)
+        self.assertIn(".cr-r .cr-r-link.cr-r-link-ext { color: var(--external-link-color,", css)
+        self.assertNotRegex(css, r"\.cr-r-link[^{]*\{[^}]*cursor: help")
 
     def test_elements_from_any_window_are_recognised(self):
         # 설계 DD-TT-14 — 새 창의 요소는 그 창의 HTMLElement 라 instanceof 로 거르면 빠진다(2026-11-26 손 확인)

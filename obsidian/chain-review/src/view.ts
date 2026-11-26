@@ -1387,7 +1387,8 @@ export class ChainReviewView extends ItemView {
       } else if (x.k === "strong") this.drawInline(parent.createEl("strong"), x.children, side, kind);
       else if (x.k === "em") this.drawInline(parent.createEl("em"), x.children, side, kind);
       else if (x.k === "link") {
-        const l = parent.createSpan({ cls: "cr-r-link" });
+        // Coloured as the theme colours links in reading view — an outside address gets the outside-link colour.
+        const l = parent.createSpan({ cls: /^https?:\/\//i.test(x.href) ? "cr-r-link cr-r-link-ext" : "cr-r-link" });
         l.title = x.href; // the address beside; a click opens it by where it points (design DD-SK-18 · SR-244)
         const href = x.href;
         const tgt = this.rt; // the pane this link was drawn in — its document is the link's base

@@ -297,6 +297,7 @@ export class ChainReviewView extends ItemView {
   /** Obsidian calls this when the leaf's size changes, in whichever window it is. */
   onResize(): void {
     this.watchSize(); // the leaf may have moved to another window since the observer was made
+    this.watchTables(); // so may the drawn tables
     this.relayout();
   }
 
@@ -306,6 +307,8 @@ export class ChainReviewView extends ItemView {
     this.stopTicker();
     this.resizeObs?.disconnect();
     this.resizeObs = null;
+    this.tableObs?.disconnect();
+    this.tableObs = null;
     this.contentEl.empty();
   }
 
@@ -1383,6 +1386,34 @@ export class ChainReviewView extends ItemView {
     }
     this.drawToc(plan.headings);
     this.fitTables();
+    this.watchTables();
+  }
+
+  /** Watches the drawn tables' boxes — see watchTables. */
+  private tableObs: ResizeObserver | null = null;
+
+  /**
+   * Refit the tables whenever a table's box changes width. A diff drawn while its tab is hidden has boxes 0 wide, so
+   * fitTables skips them, and showing the tab is no size change of the leaf (2026-11-26 hand check: side by side chosen
+   * on the progress tab, then «변경» — the first picture kept one letter per line). The observer is the boxes' own
+   * window's: one made in another window never hears them (watchSize).
+   */
+  private watchTables(): void {
+    this.tableObs?.disconnect();
+    this.tableObs = null;
+    const live = this.fittedTables.filter((t) => t.box.isConnected);
+    if (live.length === 0) return;
+    const win = (live[0].box.ownerDocument.defaultView ?? this.win) as Window & typeof globalThis;
+    const widths = new WeakMap<Element, number>();
+    this.tableObs = new win.ResizeObserver((entries) => {
+      let changed = false;
+      for (const e of entries) {
+        if (widths.get(e.target) !== e.contentRect.width) changed = true; // heights change with every refit — not those
+        widths.set(e.target, e.contentRect.width);
+      }
+      if (changed) this.fitTables();
+    });
+    for (const t of live) this.tableObs.observe(t.box);
   }
 
   /** The rendered form's drawn tables with their columns — their pixel widths follow the box width (fitTables). */

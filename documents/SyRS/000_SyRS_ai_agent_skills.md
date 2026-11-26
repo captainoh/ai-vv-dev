@@ -10,7 +10,7 @@ implements: [OC-0001, OC-0002, OC-0003, OC-0004, OC-0005, OC-0006,
               OC-0034, OC-0035, OC-0036, OC-0037, OC-0038, OC-0039,
               OC-0040, OC-0041, OC-0042, OC-0043, OC-0044,
               OC-0045, OC-0046, OC-0047]
-updated: 2026-11-17
+updated: 2026-11-26
 status: draft
 entrypoint: directory
 tag: t689615740742
@@ -162,6 +162,8 @@ for d in skills/*/; do git log --diff-filter=A --format="%ad %f" --date=short -1
 **절 번호 · 요구 번호는 나누기 전 그대로다.** 저장소 전체가 `SR-nn` 과 `SyRS §N` 으로 이 문서를 가리킨다 — 밀지 않았다(2026-10-22).
 **`§1.2` 는 요구 묶음(다루는 대상)으로 여덟 조각에 나눴다** — 절 제목은 첫 조각만 갖고, 요구의 차례는 나누기 전과 같다.
 나눈 경위는 [syrs_split 계획서](../Works/syrs_split/work_plan.md)<!--r665799724490--> 가 갖는다.
+**`§1.1` 은 조각이 다시 커져 그 옆에 하위 짝 폴더를 열고 여섯 조각에 나눴다**(2026-11-26) — 진입 파일 `011_compliance_watch.md` 가 절 제목 · 머리말 · 조각 지도를 갖는다.
+나눈 경위는 [syrs_011_split 계획서](../Works/syrs_011_split/work_plan.md)<!--r492765924632--> 가 갖는다.
 
 ```text
 documents/SyRS/
@@ -169,7 +171,14 @@ documents/SyRS/
 ├─ CHANGELOG.md                  변경이력 (누적) — 전 절의 이력이 여기 하나에
 └─ 000_SyRS_ai_agent_skills/
     ├─ 010_deploy.md             §1 · §1.0       배포와 적용 · 공개본
-    ├─ 011_compliance_watch.md   §1.1            규칙 준수 감시 · 나눈 뒤의 확인 · 다중 세션 조정 · 실행 안전 장치
+    ├─ 011_compliance_watch.md   §1.1            규칙 준수 감시 — 진입 파일 · 조각 지도
+    ├─ 011_compliance_watch/
+    │   ├─ 010_watch_alarms.md       §1.1 (이어서)   감시가 알리는 것 · 감시가 도는 자리 · 실행 안전 장치
+    │   ├─ 020_split_after_check.md  §1.1 (이어서)   문서를 나눈 뒤의 확인
+    │   ├─ 030_session_coord.md      §1.1 (이어서)   다중 세션 조정
+    │   ├─ 040_review_screen.md      §1.1 (이어서)   사람의 검토 화면
+    │   ├─ 050_bundle_parallel.md    §1.1 (이어서)   묶음을 함께 열기
+    │   └─ 060_design_watch.md       §1.1 (이어서)   박제 지도와 설계의 «미정»
     ├─ 012_tag_dictionary.md     §1.2            문서 작성규칙 — 머리 · Tag 사전과 참조
     ├─ 013_section_refs.md       §1.2 (이어서)   절 참조가 «조용히 낡지 않는다»
     ├─ 014_anchor_scope.md       §1.2 (이어서)   배포 사본 · 닻이 사는 자리 · 정의처 · 생성물
@@ -189,7 +198,7 @@ documents/SyRS/
 |---|---|---|
 | §4 · §5 · §6 · §8 | 미작성 · 충족 현황 · 시나리오 대응 · 파일 지도 | 이 파일 |
 | §1 · §1.0 | 배포와 적용 · 공개본 | [010_deploy](000_SyRS_ai_agent_skills/010_deploy.md)<!--r719989999280--> |
-| §1.1 | 규칙 준수 감시 · 문서를 나눈 뒤의 확인 · 다중 세션 조정 · 실행 안전 장치 | [011_compliance_watch](000_SyRS_ai_agent_skills/011_compliance_watch.md)<!--r923558861086--> |
+| §1.1 | 규칙 준수 감시 · 문서를 나눈 뒤의 확인 · 다중 세션 조정 · 실행 안전 장치 · 검토 화면 · 묶음을 함께 열기 · 박제 지도 — 진입 파일, 요구는 옆 폴더의 여섯 조각 | [011_compliance_watch](000_SyRS_ai_agent_skills/011_compliance_watch.md)<!--r923558861086--> |
 | §1.2 | 문서 작성규칙 — 머리 · Tag 사전과 참조 | [012_tag_dictionary](000_SyRS_ai_agent_skills/012_tag_dictionary.md)<!--r479901917721--> |
 | §1.2 (이어서) | 절 참조가 «조용히 낡지 않는다» | [013_section_refs](000_SyRS_ai_agent_skills/013_section_refs.md)<!--r336536712303--> |
 | §1.2 (이어서) | 배포 사본 · 닻이 사는 자리 · 정의처 · 생성물 | [014_anchor_scope](000_SyRS_ai_agent_skills/014_anchor_scope.md)<!--r693809658074--> |

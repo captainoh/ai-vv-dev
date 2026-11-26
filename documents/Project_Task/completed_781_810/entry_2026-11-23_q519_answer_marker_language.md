@@ -21,7 +21,7 @@ tag: t765510127250
 
 **답**: 넷(강조 밀도 · 줄 폭 · 표 열 · 지칭어 표지)의 «셈» 은 다 언어와 무관하다고 코드에서 다시 셌다.
 한국어에 묶인 것은 표지 낱말 · 지적 문장 · 상한 값의 근거였다.
-요구 [SR-230](../../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md)<!--r919976871681--> 를 세워 답변이 어느 언어든 언어마다의 표지 낱말을 다 받게 했다.
+요구 [SR-230](../../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md)<!--r919976871681--> 를 세워 답변이 어느 언어든 언어마다의 표지 낱말을 다 받게 했다.
 설계 [DD-RM-94](../../SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r793592764664--> 는 표지 언어 합집합 · 셈과 상한은 언어로 안 가름 · 기록 `lang` 칸(판정에 안 씀) · 지적 문장 사전 · 라틴 글자 낱말의 낱말 경계를 정한다.
 구현은 구조 낱말표의 «지칭어 표지» 갈래(`mark.*` — ko 는 `check_docs` 상수와 같게 · en 은 «체계» = `system`)와 `check_answer` 다 — 시험 [IT-51](../../Integration_Test/Integration_Test.md)<!--r798593406832-->.
 

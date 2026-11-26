@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 817 | 2026-11-26 | [체계 규칙 파일 `042_non_chain.md` 를 형제 셋으로 나눴다 — `043_task_layers` · `044_folder_form` · 판 `v8.326`](completed_811_840/entry_2026-11-26_non_chain_042_split.md)<!--r968534764166--> | — |
 | 816 | 2026-11-26 | [`SyRS` 조각 `011_compliance_watch` 를 진입 파일과 하위 짝 폴더의 여섯 조각으로 나눴다 · 판 그대로](completed_811_840/entry_2026-11-26_syrs_011_split.md)<!--r307046225139--> | — |
 | 815 | 2026-11-26 | [Tag Peek 원본을 이 저장소 하나로 — 다른 장치도 배포 스크립트로 받는다(`Q-525` 닫음) · 판 그대로](completed_811_840/entry_2026-11-26_q525_tag_peek_single_source.md)<!--r210753246537--> | — |
 | 814 | 2026-11-26 | [검토 화면에서 문서를 꾸민 꼴로 그린 채 변경을 본다 · 오른쪽 목차 · 대기열 탭(`Q-527` 닫음) · 판 그대로](completed_811_840/entry_2026-11-26_q527_chain_review_render_view.md)<!--r858448363042--> | — |

@@ -2,7 +2,7 @@
 // Input is `git diff --word-diff=porcelain` output. Output is plain data — the view puts it on screen
 // as text only, never as HTML.
 
-import { diffTexts, textLines } from "./mdtree.ts";
+import { textLines } from "./mdtree.ts";
 
 export type SegKind = "ctx" | "add" | "del";
 
@@ -251,40 +251,50 @@ export function splitAnchors(text: string): TextPart[] {
  * added or removed empty line as a bare «~» (which side is not in the row) and leaves out removed line breaks, so a
  * removed line and the changed line under it come as one row. Each row's old text and new text are matched to the
  * next lines of the old and new file in turn — a glued row takes as many lines as it joins and gets the first one's
- * number; a bare row goes to the side the engine's own line comparison says changed. The segments are never touched;
- * a hunk that does not match is left as it was.
+ * number; a bare row is kept when both sides have an empty line waiting, else it belongs to the side that has one
+ * (2026-11-26 — the engine's own line comparison may align an empty line differently from git, so it is not asked).
+ * The segments are never touched; a hunk that does not match is left as it was.
  */
 export function renumber(hunks: Hunk[], oldText: string, newText: string): Hunk[] {
   const a = textLines(oldText);
   const b = textLines(newText);
-  const { oldSide, newSide } = diffTexts(oldText, newText);
-  return hunks.map((h) => renumberHunk(h, a, b, oldSide.changed, newSide.changed) ?? h);
+  return hunks.map((h) => renumberHunk(h, a, b) ?? h);
 }
 
-function renumberHunk(h: Hunk, a: string[], b: string[], oldChanged: Set<number>, newChanged: Set<number>): Hunk | null {
+function renumberHunk(h: Hunk, a: string[], b: string[]): Hunk | null {
   let i = Math.max(h.oldStart - 1, 0);
   let j = Math.max(h.newStart - 1, 0);
-  // Take the next lines of one side until they join into `text`; null when they do not.
+  // Take the next lines of one side until they join into `text`; null when they do not. Compared without whitespace:
+  // a row rebuilt from git's pieces may carry one space more than the line (« write » + «+first» + « before» gives the
+  // old side «write  before» — 2026-11-26), which made the whole hunk fall back to git's own numbers.
+  const bare = (s: string) => s.replace(/\s+/g, "");
   const take = (lines: string[], at: number, text: string): number | null => {
     if (text === "") return at < lines.length && lines[at] === "" ? at + 1 : null;
+    const want = bare(text);
     let acc = "";
     let k = at;
-    while (acc.length < text.length && k < lines.length) acc += lines[k++];
-    return acc === text ? k : null;
+    while (acc.length < want.length && k < lines.length) acc += bare(lines[k++]);
+    return acc === want ? k : null;
   };
   const out: DiffLine[] = [];
   for (const l of h.lines) {
     const oldText = l.segments.filter((g) => g.kind !== "add").map((g) => g.text).join("");
     const newText = l.segments.filter((g) => g.kind !== "del").map((g) => g.text).join("");
     if (l.segments.length === 0) {
-      // An empty row: a kept empty line (both sides unchanged), or an added or removed one — the engine says which.
-      const keptBoth = a[i] === "" && b[j] === "" && !oldChanged.has(i + 1) && !newChanged.has(j + 1);
-      if (keptBoth) out.push({ segments: l.segments, oldNo: ++i, newNo: ++j });
-      else if (a[i] === "" && oldChanged.has(i + 1)) out.push({ segments: l.segments, oldNo: ++i, newNo: null });
-      else if (b[j] === "" && newChanged.has(j + 1)) out.push({ segments: l.segments, oldNo: null, newNo: ++j });
+      // An empty row: kept when both sides have an empty line waiting, else an added or removed one on the side that has.
+      if (a[i] === "" && b[j] === "") out.push({ segments: l.segments, oldNo: ++i, newNo: ++j });
+      else if (a[i] === "") out.push({ segments: l.segments, oldNo: ++i, newNo: null });
+      else if (b[j] === "") out.push({ segments: l.segments, oldNo: null, newNo: ++j });
       else return null;
       continue;
     }
+    // An empty line removed (or added) right above a changed line has no row at all in git's output — not even a bare
+    // «~» — and would join this row invisibly ("" + text is text), sliding every number below by one. A kept empty line
+    // always comes as a row of its own, so an empty line still waiting when a row with text arrives is one git left
+    // out: it gets its own row first (2026-11-26 hand check — an empty line removed above a changed heading). The
+    // engine's own comparison is no witness here — it may align that empty line with another one.
+    if (l.oldNo !== null && oldText !== "") while (a[i] === "" && i < a.length) out.push({ segments: [], oldNo: ++i, newNo: null });
+    if (l.newNo !== null && newText !== "") while (b[j] === "" && j < b.length) out.push({ segments: [], oldNo: null, newNo: ++j });
     let oldNo: number | null = null;
     let newNo: number | null = null;
     if (l.oldNo !== null) {

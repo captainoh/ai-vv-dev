@@ -1468,3 +1468,47 @@ test("rendered form: a short head column keeps its longest word beside a long pa
   assert.ok(widths[0] >= (100 * 9) / (9 + TABLE_CELL_CAP) - 1e-9); // its whole text, counted in screen columns
   assert.ok(widths[1] > widths[0]);
 });
+
+test("worddiff: a removed empty line right above a changed line keeps its own old number (Phase 294 · 2026-11-26 hand check)", () => {
+  // git's word diff leaves such an empty line out entirely — no row, not even a bare «~» — and its old number must not
+  // slide onto the changed line under it (seen: every old number below it was one too small).
+  const dir = mkdtempSync(path.join(tmpdir(), "cr-num-"));
+  try {
+    const oldRows = ["# A", "", "- cause two", "", "### what to do — write before", "", "- one", "- two", "- three", "- test", "", "### done", "tail"];
+    const newRows = ["# A", "", "- cause two", "### what to do — write first before", "", "- one", "- two", "- three", "- added for the check", "- test", "", "### done", "tail"];
+    const oldText = oldRows.join("\n") + "\n";
+    const newText = newRows.join("\n") + "\n";
+    writeFileSync(path.join(dir, "old.md"), oldText);
+    writeFileSync(path.join(dir, "new.md"), newText);
+    let out = "";
+    try {
+      execFileSync("git", ["-c", "core.autocrlf=false", "diff", "--no-index", ...wordDiffArgs(3), "old.md", "new.md"], { cwd: dir, encoding: "utf8" });
+    } catch (e) {
+      out = (e as { stdout: string }).stdout; // --no-index exits 1 when the files differ
+    }
+    const raw = parsePorcelain(out);
+    const fixed = renumber(raw, oldText, newText);
+    const rows = fixed.flatMap((h) => h.lines);
+    // Every old number from the first to the last row appears once, in order — none skipped, none doubled.
+    const olds = rows.map((l) => l.oldNo).filter((n): n is number => n !== null);
+    for (let k = 1; k < olds.length; k++) assert.equal(olds[k], olds[k - 1] + 1, `old numbers ${olds.join(",")}`);
+    const news = rows.map((l) => l.newNo).filter((n): n is number => n !== null);
+    for (let k = 1; k < news.length; k++) assert.equal(news[k], news[k - 1] + 1, `new numbers ${news.join(",")}`);
+    // The removed empty line is a row of its own (old 4 only); the changed heading is old 5 / new 4.
+    assert.ok(rows.some((l) => l.oldNo === 4 && l.newNo === null && l.segments.length === 0));
+    assert.ok(rows.some((l) => l.oldNo === 6 && l.newNo === 5 && l.segments.length === 0)); // the kept empty line under it stays one row
+    const head = rows.find((l) => l.segments.some((g) => g.text.includes("### what")))!;
+    assert.deepEqual([head.oldNo, head.newNo], [5, 4]);
+    // Each numbered row is that very line of its side.
+    for (const l of rows) {
+      const o = l.segments.filter((g) => g.kind !== "add").map((g) => g.text).join("");
+      const n = l.segments.filter((g) => g.kind !== "del").map((g) => g.text).join("");
+      if (l.oldNo !== null && l.segments.length) assert.equal(o.replace(/\s+/g, " ").trim(), oldRows[l.oldNo - 1].replace(/\s+/g, " ").trim(), `old ${l.oldNo}`);
+      if (l.newNo !== null && l.segments.length) assert.equal(n.replace(/\s+/g, " ").trim(), newRows[l.newNo - 1].replace(/\s+/g, " ").trim(), `new ${l.newNo}`);
+    }
+    // The words are what git gave — the rows git gave are untouched.
+    assert.deepEqual(rows.filter((l) => l.segments.length).map((l) => l.segments), raw.flatMap((h) => h.lines).filter((l) => l.segments.length).map((l) => l.segments));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

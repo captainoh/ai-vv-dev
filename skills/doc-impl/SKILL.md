@@ -16,7 +16,7 @@ description: "Decide what to create, and what not to, in Implementation-layer do
 > | 계획서·진척 규격 | [체계 §4.5]<!--r942332757555--> · [체계 §4.6]<!--r707445536403--> |
 > | 배치와 경로 · 단 수 | [체계 §2.1](../../documents/documentation_system/020_scope.md)<!--r675127520621--> |
 > | 작업 문서 3종 · **끝나는 때** | [체계 §4.8.3]<!--r478213905566--> · [체계 §4.8.7]<!--r336404081098--> · [체계 §4.8.8]<!--r135776853986--> |
-> | `feature_task` 는 폴더 · 색인 | [체계 §4.13.3](../../documents/documentation_system/042_non_chain.md)<!--r781179298565--> |
+> | `feature_task` 는 폴더 · 색인 | [체계 §4.13.3](../../documents/documentation_system/043_task_layers.md)<!--r781179298565--> |
 > | frontmatter · `implements` | [체계 §5.2]<!--r703342184161--> · [체계 §5.2.5]<!--r619387331328--> |
 > | 검사 코드 | [체계 §5.6](../../documents/documentation_system/051_checks.md)<!--r111260224460--> |
 

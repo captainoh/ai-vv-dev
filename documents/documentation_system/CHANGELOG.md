@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-11-25
+updated: 2026-11-26
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-11-26 | `v8.326` | [규칙 파일 `042_non_chain.md` 를 형제 셋으로 나눴다](Changelog/change_log_2026-11-26_v8.326_non_chain_split.md)<!--r258539059153--> | `042_non_chain.md`(체계 §4.8 ~ §4.12 만 남김 · 맨 위 제목 · 머리글 «이 파일») · 새 `043_task_layers.md`([체계 §4.13]<!--r212867740441--> · [체계 §4.14]<!--r358220900784-->) · 새 `044_folder_form.md`([체계 §4.15]<!--r684398677296-->) · 진입점 [체계 진입점 §2]<!--r379045470857--> 파일 지도 · `040_documents.md` · `030_map.md` · `templates.md`(`source:`) |
 | 2026-11-25 | `v8.325` | [함께 연 묶음의 «진행 중» 한 줄을 착수 들이기로 넣는다](Changelog/change_log_2026-11-25_v8.325_parallel_bundle_progress_row.md)<!--r251613868751--> | `042_non_chain.md`([묶음병렬]<!--r397045887537--> 표 · 왜 문단 · [체계 §4.14.1]<!--r402119987912--> 한 줄) · skill `doc-coordinate` · `doc-work`(§1.6 · 곁 문서 `worker_side.md`) · 안내서 `landing_and_fast_forward.md` |
 | 2026-11-23 | `v8.324` | [검사가 글자 그대로 읽는 정의 밖 낱말도 문서 언어로 읽고 · 심고 · 가리킨다](Changelog/change_log_2026-11-23_v8.324_out_of_definition_words.md)<!--r364346486779--> | 구조 낱말표(`scripts/struct_vocab/`)의 정의 밖 갈래(`value.*` · `line.*` · `column.*` · `marker.*`) · 문서 검사(`검사 D34` · `D26` · `D48` · `D49` · `D67` · `W8` · `D5`) · «미정» 목록 · 표면 검토 후보 · 심는 도구 · 알림 사전 19 이름 |
 | 2026-11-23 | `v8.323` | [답변 측정이 언어마다의 지칭어 표지 낱말을 받는다](Changelog/change_log_2026-11-23_v8.323_answer_marker_language.md)<!--r318304050294--> | 답변 측정(`scripts/check_answer.py` · `hook H5`)의 지칭어 표지 · 지적 문장 · 기록 칸 · 구조 낱말표(`scripts/struct_vocab/`)의 «지칭어 표지» 갈래(`mark.*`) |

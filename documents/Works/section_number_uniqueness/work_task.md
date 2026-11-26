@@ -27,7 +27,7 @@ tag: t693531451026
 
 ## 1단 — 규격 🟢
 
-- [x] [체계 §4.15](../../documentation_system/042_non_chain.md)<!--r684398677296--> 에 절 하나 · 머리글 표 1행
+- [x] [체계 §4.15](../../documentation_system/044_folder_form.md)<!--r684398677296--> 에 절 하나 · 머리글 표 1행
 - [x] 판 `v8.161` · `Changelog/` 한 건 → `doc_rules` [Phase 147](../../Implementation/documentation_system/doc_rules/feature_task/phase_147.md)<!--r154769143046-->
 
 ## 2단 — 검사기 🟢

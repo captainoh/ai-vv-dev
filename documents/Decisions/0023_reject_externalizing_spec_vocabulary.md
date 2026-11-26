@@ -50,7 +50,7 @@ source:
 ## 🔴 규격 어휘를 빼면 «같은 규격이 이름 둘» 을 갖는다
 
 `Works/<issue>/` 와 `Implementation/<Unit>/` 는 [체계 §4.8.3](../documentation_system/042_non_chain.md)<!--r478213905566--> 과
-[체계 §4.13.3](../documentation_system/042_non_chain.md)<!--r781179298565--> 이 **이름까지 정한다.**
+[체계 §4.13.3](../documentation_system/043_task_layers.md)<!--r781179298565--> 이 **이름까지 정한다.**
 채택한 project 는 그 이름을 쓰므로 **project 마다 다를 이유가 없다.**
 
 인자로 빼면 *「우리는 `Tasks/` 로 부른다」* 가 가능해지고,

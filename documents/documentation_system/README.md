@@ -80,7 +80,9 @@ documents/
     ├─ 030_map.md             체계 §3        문서 지도
     ├─ 040_documents.md       체계 §4        입구 표 — 네 문서가 답하는 질문
     ├─ 041_chain.md           체계 §4.1~4.7  사슬 문서 — MRS 부터 시험까지
-    ├─ 042_non_chain.md       체계 §4.8~4.15 사슬 밖 — 작업 · 상시 · task 3층
+    ├─ 042_non_chain.md       체계 §4.8~4.12 사슬 밖 — 작업 · 상시
+    ├─ 043_task_layers.md     체계 §4.13~4.14 task 문서 — Project_Task · task 3층
+    ├─ 044_folder_form.md     체계 §4.15     폴더가 된 문서
     ├─ 050_format.md          체계 §5        공통 형식 · 링크
     ├─ 051_checks.md          체계 §5.6      서식 검사 — 검사 코드 전수
     ├─ 052_reference.md       체계 §5.3      가리킴 — SSOT · Tag
@@ -113,8 +115,10 @@ documents/
 | §3 | 문서 지도(폴더 나무) | [`030_map.md`](030_map.md)<!--r420129203425--> |
 | §4 | 각 문서 상세 — **입구 표** | [`040_documents.md`](040_documents.md)<!--r660008067751--> |
 | §4.1 · §4.2 · §4.3 · §4.4 · §4.5 · §4.6 · §4.7 | **사슬 문서** — MRS 부터 시험까지 | [`041_chain.md`](041_chain.md)<!--r374333725022--> |
-| §4.8 · §4.9 · §4.10 · §4.11 · §4.12 · §4.13 · §4.14 · §4.15 | **사슬 밖** — 작업 · 상시 · task 3층 | [`042_non_chain.md`](042_non_chain.md)<!--r150836452926--> |
-| §4.14.2 | 흡수된 module 의 **`module_task.md`** — task 3층의 «부분집합» | [`042_non_chain.md`](042_non_chain.md)<!--r150836452926--> |
+| §4.8 · §4.9 · §4.10 · §4.11 · §4.12 | **사슬 밖** — 작업 · 상시 | [`042_non_chain.md`](042_non_chain.md)<!--r150836452926--> |
+| §4.13 · §4.14 | **task 문서** — `Project_Task` · task 3층 | [`043_task_layers.md`](043_task_layers.md)<!--r222231527686--> |
+| §4.14.2 | 흡수된 module 의 **`module_task.md`** — task 3층의 «부분집합» | [`043_task_layers.md`](043_task_layers.md)<!--r222231527686--> |
+| §4.15 | **폴더가 된 문서** — 한 문서가 여러 파일이 될 때 | [`044_folder_form.md`](044_folder_form.md)<!--r250702710284--> |
 | §4 짝 | 각 문서의 **작성예시** | [documentation_system/templates.md](templates.md)<!--r822565670541--> |
 | §5 | 서식 · 링크 | [`050_format.md`](050_format.md)<!--r667921356548--> |
 | §5.2 | **frontmatter 규격** | [`053_frontmatter.md`](053_frontmatter.md)<!--r902054625665--> |

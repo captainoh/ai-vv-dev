@@ -7,6 +7,8 @@ source:
   - documents/documentation_system/040_documents.md
   - documents/documentation_system/041_chain.md
   - documents/documentation_system/042_non_chain.md
+  - documents/documentation_system/043_task_layers.md
+  - documents/documentation_system/044_folder_form.md
   - documents/documentation_system/050_format.md
   - documents/documentation_system/053_frontmatter.md
 ---

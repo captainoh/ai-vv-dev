@@ -140,13 +140,13 @@
     "documents/SDD/040_SDD_documentation_system.md": "74afef7fd3c2472304a63319ff3fa9bd479581d3773331db20a8b067a5831c95",
     "documents/SDD/040_SDD_documentation_system/030_traceability.md": "fa803c6e973d685a78ec43246ec51ff6f6d088c62030b40207a9691495eb7665",
     "documents/SDD/040_SDD_documentation_system/032_edition.md": "fbab166e5e9be054d1f48b77f3d583a740fb798402904f1b2bc1725b1fd14d4b",
-    "documents/SDD/040_SDD_documentation_system/033_absorb.md": "f2d5053975ddd1185c033427e0f513bcd3cac16e7f260de52b9d50d98224f266",
+    "documents/SDD/040_SDD_documentation_system/033_absorb.md": "7ae2b408c2997ba3afc9c12d35c0b757374252afe6151b0ce6e6507faae9b9ff",
     "documents/SDD/040_SDD_documentation_system/034_generated.md": "15fff25340fe02940f8c9e25b65043330a03c28c8c4975335814f438b757874f",
-    "documents/SDD/040_SDD_documentation_system/": "6af54027291171a328f5a5868c8d0d7134a373faa80d8d2ee5105eeb9df56980"
+    "documents/SDD/040_SDD_documentation_system/": "fba5930fa6232c603ea4f6c92ae0f45e36783944ae495316cf2a1c3557707c26"
   },
   "documents/Implementation/documentation_system/edition_migration/feature_plan.md": {
     "documents/SDD/040_SDD_documentation_system/032_edition.md": "fbab166e5e9be054d1f48b77f3d583a740fb798402904f1b2bc1725b1fd14d4b",
-    "documents/SDD/040_SDD_documentation_system/033_absorb.md": "f2d5053975ddd1185c033427e0f513bcd3cac16e7f260de52b9d50d98224f266",
+    "documents/SDD/040_SDD_documentation_system/033_absorb.md": "7ae2b408c2997ba3afc9c12d35c0b757374252afe6151b0ce6e6507faae9b9ff",
     "documents/SDD/040_SDD_documentation_system/034_generated.md": "15fff25340fe02940f8c9e25b65043330a03c28c8c4975335814f438b757874f",
     "scripts/gen_migration_table.py": "53ed320eec43c668eb3bc760a8350060325f8d2adf90f749ef402abb73b9e4f1"
   },
@@ -216,7 +216,7 @@
     "skills/doc-sdd/references/placement.md": "eaad1830592712b11c9a3734c728693aefdf15dad13c270be05e304f5a2fc4c1",
     "skills/doc-sdd/references/code_map.md": "406f23a0b465ca70618981699f45b7b30e4c996fc28501533a0c6dd6f268ace2",
     "skills/doc-sdd/references/normative_round.md": "99f43ec71ae5a913adda3b5133ff46c6067d5eb516ebed6124ac0a345b92b902",
-    "skills/doc-impl/SKILL.md": "69f9bafe6b8fd8b0be2ce9fba4801d66f9871d1f514fc7d0780a14f3c72eddc5",
+    "skills/doc-impl/SKILL.md": "dea31c9349c1a745e260cd12cf5a46270ca0f49db0666d6bc2b195c8c37614b6",
     "skills/doc-edition/SKILL.md": "bf9d2b492c7fe9806062e461f6c31c94f5b5dae90f83821decacfca256069e1f",
     "skills/doc-adopt/SKILL.md": "168d3b0af5998ff217b05a70d9e08de1de8d956ab15148bc22af18bc9552bb2a",
     "skills/doc-language/SKILL.md": "391dc4f46910ae53a7f3c31019caa59044c71b8491416504c9828f55be676a33",
@@ -415,7 +415,7 @@
     "scripts/check_docs.py": "8d8f15270e9e2073d36291f031c175cb0512b3f48d5ec8eed6b60477219b6a8b",
     "scripts/gen_tags.py": "457867be8c99dd793aa29aa38e713fb65bad2721ddefbd0b2280c242edee1347",
     "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
-    ".doccheck.json": "c132b222e50d54be7af0c664ba5688adc8f843e3a80952d8a6eb7999f105af20"
+    ".doccheck.json": "98b0a00f5495c82de620d1b048eb9a3ad9188c618c9a6434eb8874afb163736c"
   },
   "documents/SDD/020_SDD_rule_monitoring/170_spec_example.md": {
     "scripts/check_docs.py": "8d8f15270e9e2073d36291f031c175cb0512b3f48d5ec8eed6b60477219b6a8b",
@@ -479,31 +479,31 @@
     "scripts/display_language.py": "a2e8f7834a0608c10ae2e5e3dc0d2750a58fb0781b19e3205a1fcb7428cfa3a9"
   },
   "documents/SDD/030_SDD_skills.md": {
-    "skills/": "6665b8080df31c9ac1bd4c12bfd151f565299e40ead91d401b6e59fe7cb088bf",
+    "skills/": "45616e60c6f2fa584ba8660166612651e85de09f49732e9a02040095fd28fff2",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3",
     "obsidian/chain-review/src/": "6f3a839d308b669a81737882b1eaaf9877eb772e6a18b8e9ff95b61ef24b123f",
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21"
   },
   "documents/SDD/030_SDD_skills/010_scope.md": {
-    "skills/": "6665b8080df31c9ac1bd4c12bfd151f565299e40ead91d401b6e59fe7cb088bf",
+    "skills/": "45616e60c6f2fa584ba8660166612651e85de09f49732e9a02040095fd28fff2",
     "manifest.yaml": "a9061d691206a7446acbd005a9183ce013b7ddc014f1ca800c25589b72aa9fa3"
   },
   "documents/SDD/030_SDD_skills/050_procedures.md": {
-    "skills/": "6665b8080df31c9ac1bd4c12bfd151f565299e40ead91d401b6e59fe7cb088bf"
+    "skills/": "45616e60c6f2fa584ba8660166612651e85de09f49732e9a02040095fd28fff2"
   },
   "documents/SDD/030_SDD_skills/0512_chain_review.md": {
     "obsidian/chain-review/src/": "6f3a839d308b669a81737882b1eaaf9877eb772e6a18b8e9ff95b61ef24b123f",
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21"
   },
   "documents/SDD/030_SDD_skills/055_coordinate.md": {
-    "skills/": "6665b8080df31c9ac1bd4c12bfd151f565299e40ead91d401b6e59fe7cb088bf"
+    "skills/": "45616e60c6f2fa584ba8660166612651e85de09f49732e9a02040095fd28fff2"
   },
   "documents/SDD/040_SDD_documentation_system.md": {
-    "documents/documentation_system/README.md": "13119383da1b41d75d247fd95a7021a5106ed8309c22f70d7553ad19bc803bd8",
+    "documents/documentation_system/README.md": "a537a147da1619da1e5f0088787aa3fcbac3a7d2baea63e0225190c39d9c032d",
     "documents/documentation_system/020_scope.md": "d566825a631e1a163cc54c6b7b4f57dfbd4a1875e31c6b42e13e385f75f56e77"
   },
   "documents/SDD/040_SDD_documentation_system/030_traceability.md": {
-    "documents/documentation_system/050_format.md": "6dd1f027ab8c308dfec13e953c6941d179489faac32098d32677c4bbab36b5ff",
+    "documents/documentation_system/050_format.md": "af48bc6da26dc7d114b53e7f891e86905035d438861ae59c2cf4fa246fc3cbf2",
     "documents/documentation_system/070_traceability.md": "360ccd25b0bd148bc47837d53dcfcf7e2bf5d410baf2c20ef6abdab13b0f355b",
     "documents/documentation_system/052_reference.md": "d78f47e4fb7096fa7a8de962f0b814faf5e5a4c3b4dabf2a19b821b973bc0d83",
     "scripts/gen_tags.py": "457867be8c99dd793aa29aa38e713fb65bad2721ddefbd0b2280c242edee1347"
@@ -518,7 +518,8 @@
     "scripts/gen_migration_table.py": "53ed320eec43c668eb3bc760a8350060325f8d2adf90f749ef402abb73b9e4f1"
   },
   "documents/SDD/040_SDD_documentation_system/033_absorb.md": {
-    "documents/documentation_system/042_non_chain.md": "d988c23634edbe0fba321755c6b1979a70212b7f1649366f8deed6c34bb4cf6a"
+    "documents/documentation_system/042_non_chain.md": "4871a9ccb7e0860c4e8976914a0a33196cda41605fcb69eb473516d5fa21849c",
+    "documents/documentation_system/043_task_layers.md": "5f36e5da49ad18e3bdbe2cbb3e0dc9ecc8c730d363ee34652cf175fb5d4f987a"
   },
   "documents/SDD/040_SDD_documentation_system/034_generated.md": {
     "scripts/gen_common.py": "23584adb081a140bac9ebed57cd1643c286c0e4b2e3c16f3ec5900250af051de"
@@ -566,14 +567,16 @@
     "install/bootstrap_profile.ps1": "bb33e6dd575f267e8cc08df592f47d41c3c2cb628b36df18c558b706a840e1bf"
   },
   "documents/documentation_system/templates.md": {
-    "documents/documentation_system/040_documents.md": "875bbdb068f1e3ffe76429747cb915a4c555d8fbff2ddf30bfa836ebf9da9c63",
+    "documents/documentation_system/040_documents.md": "181285be92cc160409178e282980e4f331e7ec30b845776a322653fc46df0f23",
     "documents/documentation_system/041_chain.md": "54ee8bcac9430d1d1381290cca0d029a7d3ba15c50034cb397a527764646446c",
-    "documents/documentation_system/042_non_chain.md": "d988c23634edbe0fba321755c6b1979a70212b7f1649366f8deed6c34bb4cf6a",
-    "documents/documentation_system/050_format.md": "6dd1f027ab8c308dfec13e953c6941d179489faac32098d32677c4bbab36b5ff",
-    "documents/documentation_system/053_frontmatter.md": "21e342c620bfcad01899d85d2893994b36fc889a0fe0c8076f3feef47b7c230b"
+    "documents/documentation_system/042_non_chain.md": "4871a9ccb7e0860c4e8976914a0a33196cda41605fcb69eb473516d5fa21849c",
+    "documents/documentation_system/050_format.md": "af48bc6da26dc7d114b53e7f891e86905035d438861ae59c2cf4fa246fc3cbf2",
+    "documents/documentation_system/053_frontmatter.md": "21e342c620bfcad01899d85d2893994b36fc889a0fe0c8076f3feef47b7c230b",
+    "documents/documentation_system/043_task_layers.md": "5f36e5da49ad18e3bdbe2cbb3e0dc9ecc8c730d363ee34652cf175fb5d4f987a",
+    "documents/documentation_system/044_folder_form.md": "d25676d2f52470f20d24944afaed39e247df36e936dc3eea02af21b47f1171ba"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "ad158cada649f4d53624ca68cee6d53916b3f2be212935d448710496bc90dfe0"
+    "documents/SDD/": "fa492f5a79a031fef23871f178a05bd53852ccd08b6735de8f069e7c0cdc5b42"
   },
   "documents/SDD/050_SDD_tag_tool/160_tag_peek.md": {
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21",

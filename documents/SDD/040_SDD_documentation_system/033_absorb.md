@@ -5,6 +5,7 @@ status: reviewed
 tag: t477291135066
 source:
   - documents/documentation_system/042_non_chain.md
+  - documents/documentation_system/043_task_layers.md
 ---
 
 # §3.13 · §3.14 · §3.21 ~ §3.24 — 흡수한 module 의 자족 · 걸침 · subtree 왕복
@@ -28,7 +29,7 @@ source:
 
 | 자리 | 무엇을 맡나 | 정본 |
 |---|---|---|
-| 규격 | 무엇을 담고 어디에 두나 | [체계 §4.14.2](../../documentation_system/042_non_chain.md)<!--r183608548257--> |
+| 규격 | 무엇을 담고 어디에 두나 | [체계 §4.14.2](../../documentation_system/043_task_layers.md)<!--r183608548257--> |
 | 생성기 | 실제로 옮긴다 | `gen_module_task.py` |
 | 대조 | 어긋남을 알린다 | `check_all` 의 생성물 대조 |
 

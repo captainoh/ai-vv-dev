@@ -1394,7 +1394,6 @@ export class ChainReviewView extends ItemView {
           host = parent.createEl("hr");
           break;
       }
-      if (plan.markupOnly.has(b)) host.createSpan({ cls: "cr-r-markup", text: this.plugin.t("chain_review.rendered_markup_only") });
     }
   }
 

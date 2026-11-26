@@ -1237,11 +1237,13 @@ test("mdtree: changes laid on the rendered form — a table cell word, a removed
   const oldRow = changed.flatMap((g) => (g.kind === "changed" ? g.old : [])).find((b) => b.kind === "row")!;
   const oldCell = textPieces(oldRow).find((p) => p.text.includes("old"))!;
   assert.deepEqual(marksIn(oldCell, plan.oldSide.marks).map((r) => oldCell.text.slice(r.from, r.to)), ["old"]);
-  // The removed paragraph is an old block only; the paragraph that only gained «**» is marks-only.
+  // The removed paragraph is an old block only; the paragraph that only gained «**» still sits in a changed group,
+  // old above new — coloured as changed with no note beside it (design DD-SK-18 · 2026-11-26 «(가) 색은 그대로»).
   const olds = changed.flatMap((g) => (g.kind === "changed" ? g.old : []));
   assert.ok(olds.some((b) => b.kind === "para" && b.from === 9 && b.to === 10));
-  const bolded = changed.flatMap((g) => (g.kind === "changed" ? g.neu : [])).find((b) => b.kind === "para")!;
-  assert.ok(plan.markupOnly.has(bolded));
+  const bolded = changed.find((g) => g.kind === "changed" && g.neu.some((b) => b.kind === "para" && b.inline?.some((x) => x.k === "strong")));
+  assert.ok(bolded && bolded.kind === "changed" && bolded.old.some((b) => b.kind === "para"));
+  assert.equal("markupOnly" in plan, false);
   // Both headings' sections hold a change.
   assert.deepEqual(plan.headings.map((h) => [h.level, h.changed]), [[1, true], [2, true]]);
   // The old side is the old text itself — git's word diff glued «gone two» and «plain text here» into one line.

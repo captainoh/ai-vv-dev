@@ -50,6 +50,11 @@ status: draft
   - 꼴: 표에 `cr-prog-cells` · 링크 색 · Tag Peek 커서 규칙을 `:is(.cr-r, .cr-prog-cells)` 로 넓혔다(같은 무게).
   - 시험: 엔진 한 건(진행 문서 머리 칸 — 굵게 · 링크 · 숨은번호 둘 · 인라인 코드) · 원본 한 건(꾸민 칸 · 원문 칸 · 링크 기준 · 체크가 바뀌면 다시 그림) · 링크 색 단언을 새 선택자로.
 
+- **꾸밈만 알림**:
+  - `view.ts` 에서 글자를 붙이던 한 줄 · `mdtree.ts` 의 `markupOnly` 와 그것만 쓰던 도움 함수 셋(`drawnText` · `isChanged` · `hasDrawnMark`) · 사전 키 `chain_review.rendered_markup_only`(두 언어) · 꼴 `.cr-r-markup` 을 뺐다.
+  - 옛 · 새 상자 색은 그대로다 — 꾸밈만 바뀐 문단도 바뀐 무리로 옛 위 · 새 아래에 그려진다.
+  - 시험: 엔진 — «`**` 만 두른 문단이 옛 · 새 문단을 가진 바뀐 무리에 든다» · 그리기 계획에 `markupOnly` 가 없다.
+
 ## 용어 요약표
 
 | 용어 | 쉬운 설명 |

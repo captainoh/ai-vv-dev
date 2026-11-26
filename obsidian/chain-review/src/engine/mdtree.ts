@@ -328,8 +328,6 @@ export interface RenderPlan {
   oldSide: Side;
   newSide: Side;
   groups: Group[];
-  /** Changed blocks whose change is in marks only — nothing drawn to colour (design DD-SK-18 «꾸밈만 바뀌었다»). */
-  markupOnly: Set<Block>;
   headings: Array<HeadingEntry & { changed: boolean }>;
 }
 
@@ -581,23 +579,6 @@ export function renderPlan(oldText: string, newText: string): RenderPlan {
     }
     if (o.newNo !== null) lastNew = o.newNo;
   }
-  const markupOnly = new Set<Block>();
-  for (const g of groups) {
-    if (g.kind !== "changed") continue;
-    // A new block whose drawn text equals an old block's in the same group changed in marks only (a word that
-    // gained «**» comes from git as a replaced word, so its ranges meet drawn text; this catches it).
-    const unpaired = [...g.old];
-    for (const b of g.neu) {
-      const i = unpaired.findIndex((o) => drawnText([o]) === drawnText([b]));
-      if (i < 0) continue;
-      markupOnly.add(b);
-      markupOnly.add(unpaired[i]);
-      unpaired.splice(i, 1);
-    }
-    for (const [blocks, side] of [[g.old, oldSide], [g.neu, newSide]] as const) {
-      for (const b of blocks) if (!markupOnly.has(b) && isChanged(b, side) && !hasDrawnMark(b, side)) markupOnly.add(b);
-    }
-  }
   const heads = headingList(newBlocks, newSide.text);
   const headings = heads.map((h, i) => {
     const next = i + 1 < heads.length ? heads[i + 1].line : Number.MAX_SAFE_INTEGER;
@@ -606,19 +587,7 @@ export function renderPlan(oldText: string, newText: string): RenderPlan {
     );
     return { ...h, changed };
   });
-  return { oldSide, newSide, groups, markupOnly, headings };
-}
-
-/** What a reader sees of blocks: their text pieces and code lines, with the kind of each block. */
-function drawnText(blocks: Block[]): string {
-  return blocks
-    .map((b) => `${b.kind}:${b.kind === "code" || b.kind === "front" ? (b.lines ?? []).map((l) => l.text).join("\n") : textPieces(b).map((p) => p.text).join("")}`)
-    .join("\n");
-}
-
-function isChanged(b: Block, side: Side): boolean {
-  for (let n = b.from; n <= b.to; n++) if (side.changed.has(n)) return true;
-  return false;
+  return { oldSide, newSide, groups, headings };
 }
 
 /** Text-like pieces of a block, in order. */
@@ -633,16 +602,6 @@ export function textPieces(b: Block): Array<Extract<Inline, { line: number }>> {
   if (b.inline) walk(b.inline);
   if (b.cells) for (const c of b.cells) walk(c);
   return out;
-}
-
-/** A changed block has something drawn to colour: a coloured range meets a text piece, or it is a code / front line. */
-function hasDrawnMark(b: Block, side: Side): boolean {
-  if (b.kind === "code" || b.kind === "front") {
-    for (const l of b.lines ?? []) if (side.marks.has(l.line) || side.changed.has(l.line)) return true;
-    return false;
-  }
-  for (const p of textPieces(b)) if (marksIn(p, side.marks).length > 0) return true;
-  return false;
 }
 
 /**

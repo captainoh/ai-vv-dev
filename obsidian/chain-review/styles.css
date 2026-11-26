@@ -329,7 +329,6 @@
 :is(.cr-r, .cr-prog-cells) .cr-r-link.cr-r-link-ext { color: var(--external-link-color, var(--link-external-color, var(--text-accent))); }
 :is(.cr-r, .cr-prog-cells) .cr-r-link.tag-peek-ref { text-decoration: none; } /* Tag Peek draws its own dotted line — not two lines */
 .cr-r-hit { background-color: rgba(var(--color-blue-rgb), 0.22); }
-.cr-r-markup { margin-left: 0.6em; font-size: var(--font-ui-smaller); color: var(--color-blue); border: 1px solid var(--color-blue); border-radius: 3px; padding: 0 4px; }
 .cr-r-changed { margin: 0; } /* no gap — a changed table row sits between its neighbours */
 /* Unchanged blocks keep the same left inset as the old · new boxes (their 3 px mark + 8 px) — table columns line up. */
 .cr-r-same:not(.cr-r-split), .cr-r-same > .cr-r-col { border-left: 3px solid transparent; padding-left: 8px; }

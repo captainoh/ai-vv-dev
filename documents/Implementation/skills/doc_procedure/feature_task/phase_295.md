@@ -1,10 +1,11 @@
 ---
 type: phase
-updated: 2026-11-25
-status: draft
+updated: 2026-11-26
+status: closed
+tag: t509088835182
 ---
 
-## Phase 295 — 꾸민 꼴의 링크 열기 · 참조 번호에 Tag Peek (2026-11-25)
+## Phase 295 ✅ — 꾸민 꼴의 링크 열기 · 참조 번호에 Tag Peek (2026-11-25)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -13,7 +14,7 @@ status: draft
 | **조율** | [계획서](../../../../Works/chain_review_render_view/work_plan.md)<!--r137208864380--> 16 절 — 차례 … → 294 → **295** → 291 |
 | **요구** | [SR-244]<!--r446085433917--> · [SR-245]<!--r165113563100--> |
 | **변경 대상** | `obsidian/chain-review/src/engine/open.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/test/engine.test.ts` · `obsidian/tag-peek/main.js` · `tests/test_tag_peek_plugin.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` |
-| **상태** | 진행 중 — 코드 · 시험 → 마지막 묶음 손 확인 |
+| **상태** | **닫았다**(2026-11-26) — 조정자 승인(위임 · coordinator approval under delegation) · 손 확인 끝(사람 «넷 보고 닫기» · «둘다 되는 것으로 보임») |
 
 ---
 
@@ -42,6 +43,21 @@ status: draft
 - 시험: 엔진(위) · Tag Peek 원본 단언 둘(새 창 리스너 · 팝업의 창 · 본 창 리스너 그대로 / `attach` 서명과 검토 화면의 부름을 맞댐) · 기존 시험 그대로 통과(본 창 · 보관함 문서 — 원본 검사 도구로 저장소 문서 전체를 맞댐).
 - 늘 흔들리던 시간 시험 «한 회가 60ms 미만»: `tests/test_tag_peek_plugin.py` · `tests/test_chain_review_plugin.py` 만 따로 돌리면 통과했다(2026-11-25 · 20 통과 · 71 초) — `check_all` 13단계가 시험을 8 조각으로 동시에 돌릴 때만 넘는다. 원인은 부하로 보고 그대로 둔다(지시 «원인이 부하면 그대로 두고 기록»).
 - 확신도: 새 창 동작은 코드 읽기와 원본 단언까지다 — Obsidian 의 `window-open` 이 그 창을 넘기는지는 손 확인에서 본다.
+
+### 손 확인 · 닫기(2026-11-26)
+
+**조정자 승인(위임 2026-11-25 · 11-26 다시 줌)** — 사람 «Q-527 관련 결정권한을 너에게 위임하겠음. 최종 검증(화면의 GUI 조정 및 확인)까지 작업자와 함께 진행할 것.» · 닫기의 말 사람 «넷 보고 닫기» · 마지막 손 확인 사람 «둘다 되는 것으로 보임»(2026-11-26).
+
+누가 보았나 — 사람 = 사람이 화면에서 보고 말함 · 조정자 = 조정자 AI 세션이 화면을 원문과 맞댐 · 첨부 = 사람이 첨부한 화면을 조정자가 맞댐.
+
+| 본 것 | 누가 · 결과 |
+|---|---|
+| 본 창에서 참조 번호 Tag Peek 팝업 | 사람 «chain Review 의 본창 및 일반 .md 파일에서 동작함» — 통과 |
+| 새 창에서 Tag Peek 팝업 · 팝업 안에서 유지 | 사람 «새 창 팝업 유지 됨» — 통과(Phase 296 에서 고침) |
+| 링크 글자가 테마 링크 색 | 조정자 — 통과(이 가지에만 있는 문서를 가리키는 링크는 Tag Peek «닻 없음» 색 — 들인 뒤 링크 색) |
+| 링크를 눌러 열기(Obsidian · VSCode · 브라우저 · 알림) | 기록 없음 — 오늘 손 확인 목록에 따로 오르지 않았다 · 사람 «넷 보고 닫기» 로 닫는다 |
+
+- 이 Phase 는 요구 [SR-244]<!--r446085433917--> · [SR-245]<!--r165113563100--> 를 이행한다.
 
 ## 용어 요약표
 

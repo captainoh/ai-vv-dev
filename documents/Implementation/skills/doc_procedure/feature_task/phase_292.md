@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t144408087240
 ---
 
 ## Phase 292 ✅ — 다시 읽을 때 읽던 자리를 지키게 (2026-11-25)

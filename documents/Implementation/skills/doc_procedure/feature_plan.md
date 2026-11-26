@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-25
+updated: 2026-11-26
 status: draft
 tag: t682138365086
 source:
@@ -36,7 +36,7 @@ source:
   - install/deploy_obsidian_plugin.ps1
 implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
              DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09, DD-SK-10, DD-SK-11, DD-SK-12,
-             DD-SK-13, DD-SK-14, DD-SK-15, DD-SK-16, DD-SK-17]
+             DD-SK-13, DD-SK-14, DD-SK-15, DD-SK-16, DD-SK-17, DD-SK-18, DD-SK-19]
 ---
 
 # 문서 절차 스킬 묶음 — 계획

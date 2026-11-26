@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-26
 status: draft
+tag: t453474609213
 ---
 
 ## Phase 297 — 대기열 폴더 고르기 · 꾸밈만 알림 · 진행 상태 꾸민 꼴 (2026-11-26)
@@ -13,7 +14,7 @@ status: draft
 | **조율** | [계획서](../../../../Works/chain_review_render_view/work_plan.md)<!--r137208864380--> 18 절 — 손 확인 중 사람이 낸 보완 |
 | **요구** | [SR-243]<!--r780385520385--> «고른 작업 폴더» 구절 고침 · [SR-241]<!--r484713883674--> «꾸밈만» 구절 고침 · 새 요구 [SR-246]<!--r109185877694--> |
 | **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/engine/mdtree.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `tests/test_tag_peek_plugin.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/SDD/030_SDD_skills/0512_chain_review.md` · `documents/SDD/030_SDD_skills.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Traceability.md` |
-| **상태** | 진행 중 — 사슬 → 코드 · 시험(대기열 폴더 → 진행 상태 꾸민 꼴 → 꾸밈만 → 새로고침 때 목록) → 손 확인 |
+| **상태** | 진행 중 — 손 확인 끝(표 글자 크기 보완만 남음 · 사람 «꾸민꼴에서 표안의 글자 크기가 평문보다 더 큰 것으로 보이는데, 같은 크기로 보이게 하고자 함.») |
 
 ---
 
@@ -98,6 +99,14 @@ status: draft
     진행 상태 표는 꼴 규칙이라 손 확인으로 본다.
   - 함께 본 것: «조율» 행의 «계획서» 링크가 링크 색이 아닌 것은 Tag Peek 의 «닻 없음» 표시다.
     그 계획서(`work_plan.md`)가 이 가지에만 있어 보관함 색인에 번호가 없다 — 들인 뒤에는 링크 색이 된다(코드로 확인 · 고치지 않음).
+
+- **꾸민 꼴 표 글자 크기**(손 확인 중 사람 요청 · 조정자 승인 · 위임 2026-11-26):
+  사람의 말 «꾸민꼴에서 표안의 글자 크기가 평문보다 더 큰 것으로 보이는데, 같은 크기로 보이게 하고자 함.»
+  - 까닭(추정 — 테마의 `p` 규칙은 화면에서 재지 못했다): 꾸민 꼴은 변경 칸(`.cr-diff`) 안에 그려지는데, 그 칸이 원문 보기를 위해 코드 글꼴(`--font-monospace`) · `--font-ui-small` 을 준다.
+    표 칸은 그것을 물려받고, 문단(`p`)은 편집기 · 테마의 본문 글꼴을 받아 둘이 달라 보였다.
+  - 고침(`styles.css`): 꾸민 꼴(`.cr-r`)에 읽기 화면의 본문 글꼴 · 크기(`--font-text` · `--font-text-size`) · 표 · 칸 · 문단은 그것을 물려받는다 · 인라인 코드만 코드 글꼴.
+    대기열 탭도 같은 꾸민 꼴이라 함께 바뀐다 · 진행 상태 표 칸의 인라인 코드도 코드 글꼴.
+  - 시험: 꼴 규칙이라 손 확인으로 본다.
 
 ## 용어 요약표
 

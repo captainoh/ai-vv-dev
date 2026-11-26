@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-25
 status: closed
+tag: t223886003807
 ---
 
 ## Phase 293 ✅ — 새로 더해진 파일의 옛 쪽에 줄 번호가 붙지 않게 (2026-11-25)

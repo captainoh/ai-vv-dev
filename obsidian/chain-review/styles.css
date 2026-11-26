@@ -310,7 +310,11 @@
 .cr-split > .cr-cell { min-width: 0; } /* a long line must not hold a column wider than its share */
 
 /* The rendered form (design DD-SK-18) — fixed elements only, theme variables only. */
-.cr-r { padding: 4px 12px 24px; line-height: var(--line-height-normal); }
+.cr-r { padding: 4px 12px 24px; line-height: var(--line-height-normal); font-family: var(--font-text); font-size: var(--font-text-size); }
+/* The rendered form reads like a note: body font and size for every block — the change pane around it is set to the
+   code font for the raw view, and a table must not keep that (2026-11-26 — table text looked larger than paragraphs). */
+.cr-r table, .cr-r p, .cr-r th, .cr-r td { font-family: inherit; font-size: inherit; }
+.cr-r code, .cr-prog-cells code { font-family: var(--font-monospace); font-size: 0.9em; }
 .cr-r .cr-r-h { margin: 0.8em 0 0.3em; }
 .cr-r .cr-r-p { margin: 0.4em 0; }
 .cr-r-item { margin: 0.15em 0; }

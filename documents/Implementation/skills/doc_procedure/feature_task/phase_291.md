@@ -1,10 +1,11 @@
 ---
 type: phase
 updated: 2026-11-26
-status: draft
+status: closed
+tag: t369169561535
 ---
 
-## Phase 291 — 대기열 문서 탭 (2026-11-26)
+## Phase 291 ✅ — 대기열 문서 탭 (2026-11-26)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -13,7 +14,7 @@ status: draft
 | **조율** | [계획서](../../../../Works/chain_review_render_view/work_plan.md)<!--r137208864380--> 7 절 ㄷ — 차례 … → 294 → 295 → **291** |
 | **요구** | [SR-243]<!--r780385520385--> · [SR-242]<!--r358890356887--> · [SR-244]<!--r446085433917--> · [SR-245]<!--r165113563100--> |
 | **변경 대상** | `obsidian/chain-review/src/engine/collect.ts` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` |
-| **상태** | 진행 중 — 코드 · 시험 → 마지막 묶음 손 확인 |
+| **상태** | **닫았다**(2026-11-26) — 조정자 승인(위임 · coordinator approval under delegation) · 손 확인 끝(사람 «넷 보고 닫기» · «둘다 되는 것으로 보임») |
 
 ---
 
@@ -44,6 +45,20 @@ status: draft
   - 링크 · 참조 번호는 꾸민 꼴과 같다 — 링크 기준 문서는 그 작업 폴더의 `documents/Project_Task.md`.
 - `styles.css` — 대기열 칸 · 사전 이름 넷(탭 · 고르세요 · 없다 · 잘렸다).
 - 시험 — 엔진 1(원래 · 떼어 낸 작업 폴더 각자 · 미커밋 고침 · 없는 폴더 · 목록 밖 거절 · 상한을 넘으면 줄 끝에서 자름 · `.git` 그대로).
+
+### 손 확인 · 닫기(2026-11-26)
+
+**조정자 승인(위임 2026-11-25 · 11-26 다시 줌)** — 사람 «Q-527 관련 결정권한을 너에게 위임하겠음. 최종 검증(화면의 GUI 조정 및 확인)까지 작업자와 함께 진행할 것.» · 닫기의 말 사람 «넷 보고 닫기» · 마지막 손 확인 사람 «둘다 되는 것으로 보임»(2026-11-26).
+
+누가 보았나 — 사람 = 사람이 화면에서 보고 말함 · 조정자 = 조정자 AI 세션이 화면을 원문과 맞댐 · 첨부 = 사람이 첨부한 화면을 조정자가 맞댐.
+
+| 본 것 | 누가 · 결과 |
+|---|---|
+| 대기열 탭 — 고른 작업 폴더의 Project_Task.md 를 꾸민 꼴로 | 조정자(07:5x 판 · 10:25 판) — 통과 |
+| 변경 없는 작업 폴더 · 저장소 줄로 고르기(Phase 297) | 조정자(aas-worker-20261125-2 · ai_agent_skills → main) — 통과 |
+| 새로고침 동안 대기열 칸이 비지 않음(Phase 297) | 조정자 — 통과 |
+
+- 이 Phase 는 요구 [SR-243]<!--r780385520385--> 를 이행한다.
 
 ## 용어 요약표
 

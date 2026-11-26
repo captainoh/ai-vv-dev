@@ -9,11 +9,11 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 설계 [DD-SK-19]<!--r437622590010--> 둘째 규범(고른 작업 폴더) · [DD-SK-18]<!--r633947974302--> 변경 규범(꾸밈만) · [DD-SK-16]<!--r346509778346--> 꾸민 칸 규범 |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 설계 [DD-SK-19]<!--r437622590010--> 둘째 규범(고른 작업 폴더) · [DD-SK-18]<!--r633947974302--> 변경 규범(꾸밈만) · [DD-SK-16]<!--r346509778346--> 꾸민 칸 규범 · [DD-SK-13]<!--r437301324414--> 다시 읽기 그리기 |
 | **조율** | [계획서](../../../../Works/chain_review_render_view/work_plan.md)<!--r137208864380--> 18 절 — 손 확인 중 사람이 낸 보완 |
 | **요구** | [SR-243]<!--r780385520385--> «고른 작업 폴더» 구절 고침 · [SR-241]<!--r484713883674--> «꾸밈만» 구절 고침 · 새 요구 [SR-246]<!--r109185877694--> |
 | **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/engine/mdtree.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `tests/test_tag_peek_plugin.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/SDD/030_SDD_skills/0512_chain_review.md` · `documents/SDD/030_SDD_skills.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Traceability.md` |
-| **상태** | 진행 중 — 사슬 → 코드 · 시험(대기열 폴더 → 진행 상태 꾸민 꼴 → 꾸밈만) · 새로고침 때 목록은 안을 올림 |
+| **상태** | 진행 중 — 사슬 → 코드 · 시험(대기열 폴더 → 진행 상태 꾸민 꼴 → 꾸밈만 → 새로고침 때 목록) → 손 확인 |
 
 ---
 
@@ -32,7 +32,7 @@ status: draft
 - **꾸밈만 알림**: 글자 «꾸밈만 바뀌었다» 를 빼고 옛 · 새 상자 색은 그대로 둔다.
   - 엔진의 «꾸밈만» 판정 · 사전 키 · 꼴 규칙도 뺀다(쓰는 곳이 그 글자뿐) · 엔진 시험은 «`**` 만 두른 문단이 바뀐 무리에 든다» 로 고친다.
 - **사슬**: [SR-243]<!--r780385520385--> · [SR-241]<!--r484713883674--> 한 구절씩 · 새 요구 [SR-246]<!--r109185877694--> · 원천 표 · [DD-SK-19]<!--r437622590010--> · [DD-SK-18]<!--r633947974302--> · [DD-SK-16]<!--r346509778346--> · 진입 파일 `implements` · Traceability · 두 변경이력.
-- **새로고침 때 목록이 비지 않게**: 설계 [DD-SK-13]<!--r437301324414--> 문장이 바뀌어 안을 올리고 멈춘다 — 정해지면 이 Phase 에 더한다.
+- **새로고침 때 목록이 비지 않게**(조정자 승인 · 위임 2026-11-26 «새로고침 때 목록 — 안대로 · 손 확인만»): 다시 읽을 때 나무 · 커밋 이력 · 변경 칸 · 진행 상태 · 대기열을 새 요소에 다 그린 뒤 한 번에 바꿔 끼운다 — 고른 줄 · 펼침 · 스크롤은 지킨다 · 처음 열 때는 지금처럼 읽는 대로 붙인다 · [DD-SK-13]<!--r437301324414--> 한 구절 · 시험은 손 확인만.
 
 ### 한 것 (2026-11-26)
 

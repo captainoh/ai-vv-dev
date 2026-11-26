@@ -1280,6 +1280,62 @@ class SiblingFolderSource(unittest.TestCase):
                           buf.getvalue())
 
 
+class WhoUsesMatchesPathSegments(unittest.TestCase):
+    """`--who-uses` 는 경로 «조각» 단위로 맞춘다 — 2026-11-26 재현 꼴 그대로 ([DD-RM-06] · Phase 239).
+
+    종전 맞춤은 글자 포함(`n in s or s in n`)이라 `000_SyRS_ai_agent_skills/011_….md` 를 물으면
+    `source: skills/` 를 건 문서가 떴다. 짝으로 둔다 — «안 뜨는가» 만 두면 전부 끊어도 초록이다.
+    """
+
+    DOCS = {
+        "documents/skills_user.md": "skills/",
+        "documents/skill_file_user.md": "skills/a/SKILL.md",
+        "documents/script_user.md": "scripts/x.py",
+        "documents/ignore_user.md": ".gitignore",
+        "documents/readme_user.md": "documents/guide/README.md",
+    }
+
+    def _asked(self, *targets: str) -> set[str]:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "documents" / "SyRS" / "000_SyRS_x_skills").mkdir(parents=True)
+            (root / "documents" / "SyRS" / "000_SyRS_x_skills" / "011_a.md").write_bytes(_md("type: syrs\n"))
+            for doc, src in self.DOCS.items():
+                (root / doc).write_bytes(_md(f"type: sdd\nsource:\n  - {src}\n"))
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                S.who_uses(root, ["documents"], list(targets))
+        return {ln.strip() for ln in buf.getvalue().splitlines()
+                if ln.startswith("  documents/") and "←" not in ln}
+
+    def test_folder_name_containing_a_source_is_not_a_hit(self):
+        """재현 — 폴더 «이름» 안의 `skills/` 글자에 걸리지 않는다."""
+        self.assertEqual(set(), self._asked("documents/SyRS/000_SyRS_x_skills/011_a.md"))
+
+    def test_file_inside_a_source_folder_is_a_hit(self):
+        self.assertEqual({"documents/skills_user.md", "documents/skill_file_user.md"},
+                         self._asked("skills/a/SKILL.md"))
+
+    def test_folder_asked_finds_files_cited_inside_it(self):
+        """역방향 — 폴더를 물으면 그 안 파일을 건 문서도 나온다(끝 `/` 는 있어도 없어도)."""
+        want = {"documents/skills_user.md", "documents/skill_file_user.md"}
+        self.assertEqual(want, self._asked("skills"))
+        self.assertEqual(want, self._asked("skills/"))
+
+    def test_dot_paths_and_spellings_are_kept(self):
+        """앞의 `./` 만 벗긴다 — 점으로 시작하는 이름 · 역슬래시 표기가 맞는다."""
+        self.assertEqual({"documents/ignore_user.md"}, self._asked(".gitignore"))
+        self.assertEqual({"documents/ignore_user.md"}, self._asked("./.gitignore"))
+        self.assertEqual({"documents/script_user.md"}, self._asked(".\\scripts\\x.py"))
+
+    def test_tail_of_a_path_is_not_a_hit(self):
+        """경로의 «꼬리» 만 같아서는 맞지 않는다 — `README.md` · `x.py` · `gitignore`."""
+        self.assertEqual(set(), self._asked("README.md"))
+        self.assertEqual(set(), self._asked("x.py"))
+        self.assertEqual(set(), self._asked("gitignore"))
+        self.assertEqual(set(), self._asked("other/.gitignore"))
+
+
 class AllUsersStamp(unittest.TestCase):
     """Q-365 — 근거 하나로 모아 찍기 (`--source X --all-users` · 감시 설계 §4.2 · Phase 235).
 

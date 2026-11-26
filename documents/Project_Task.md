@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 신선도 검사기 — 역조회 `--who-uses` 오검출(경로 조각 맞춤) | 코드 · 시험 · SDD 한 줄 끝 · SDD 승인 앞 | [Phase 239](Implementation/rule_monitoring/relation_checkers/feature_task/phase_239.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

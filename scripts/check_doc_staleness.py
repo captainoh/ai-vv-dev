@@ -322,6 +322,26 @@ def collect_source_docs(root: Path, scan_dirs: list[str],
     return result
 
 
+def _strip_dot_slash(path: str) -> str:
+    """앞의 `./` 만 되풀이해 벗긴다 — `.gitignore` · `.claude-plugin/` 의 점은 남긴다.
+
+    🔴 `lstrip("./")` 를 쓰지 않는다 — 글자 «집합» 을 벗겨 `.doccheck.json` 이 `doccheck.json` 이 된다.
+    """
+    while path.startswith("./"):
+        path = path[2:]
+    return path
+
+
+def _path_overlaps(target: str, source: str) -> bool:
+    """역조회 맞춤 — 경로 «조각» 단위로 견준다 ([DD-RM-06]<!--r317732756789-->).
+
+    같은 경로이거나, 한쪽이 다른 쪽 폴더 안일 때만 맞는다(양방향 — 폴더를 물으면 그 안 파일을 건 문서도 나온다).
+    🔴 글자 포함으로 견주지 않는다 — `000_SyRS_ai_agent_skills/…` 를 물으면 `skills/` 를 건 문서가 떴다(2026-11-26).
+    """
+    a, b = target.rstrip("/"), source.rstrip("/")
+    return a == b or a.startswith(b + "/") or b.startswith(a + "/")
+
+
 def who_uses(root: Path, scan_dirs: list[str], targets: list[str]) -> int:
     """이 경로를 «근거로 선언한» 문서를 찾는다 — `source:` 의 역인덱스 (SR-36 · `doc-trace` 1단).
 
@@ -331,10 +351,10 @@ def who_uses(root: Path, scan_dirs: list[str], targets: list[str]) -> int:
        그래서 doc-trace 는 여기서 끝내지 않고 변경 계약·grep 으로 이어 간다.
     """
     docs = collect_source_docs(root, scan_dirs)
-    norm = [t.replace("\\", "/").lstrip("./") for t in targets]
+    norm = [_strip_dot_slash(t.replace("\\", "/")) for t in targets]
     total = 0
     for t, n in zip(targets, norm):
-        hits = {d: [s for s in srcs if n in s or s in n] for d, srcs in sorted(docs.items())}
+        hits = {d: [s for s in srcs if _path_overlaps(n, s)] for d, srcs in sorted(docs.items())}
         hits = {d: s for d, s in hits.items() if s}
         print()
         print(DL.t("staleness.who_uses_head", target=t))
@@ -544,9 +564,7 @@ def norm_source(given: str, known: set[str]) -> str:
 
     🔴 경로를 «풀지» 않는다 — 선언이 이미 루트 기준 문자열이라 글자로 견준다. 맞출 것은 표기뿐이다.
     """
-    s = given.replace("\\", "/")
-    while s.startswith("./"):
-        s = s[2:]
+    s = _strip_dot_slash(given.replace("\\", "/"))
     for alt in (s, s.rstrip("/") + "/", s.rstrip("/")):
         if alt in known:
             return alt

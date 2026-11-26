@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 820 | 2026-11-26 | [검토 화면 꾸민 꼴도 왼쪽에 줄 번호를 둔다 — 블록마다 원문 시작 줄 · 좌우 나란히는 옛 · 새 · 판 그대로](completed_811_840/entry_2026-11-26_phase299_rendered_line_numbers.md) | — |
 | 819 | 2026-11-26 | [역조회 `--who-uses` 가 경로 조각 단위로 맞춘다 — 폴더 이름 안의 근거 글자에 걸리지 않는다 · 판 그대로](completed_811_840/entry_2026-11-26_phase239_who_uses_path_segments.md) | — |
 | 818 | 2026-11-26 | [검토 화면 꾸민 꼴의 표 열이 낱말보다 좁아지지 않는다 · 잠긴 «파일 전체» 가 보인다 · 새 창 Tag Peek 크기 조절 · 판 그대로](completed_811_840/entry_2026-11-26_phase298_rendered_table_columns.md) | — |
 | 817 | 2026-11-26 | [체계 규칙 파일 `042_non_chain.md` 를 형제 셋으로 나눴다 — `043_task_layers` · `044_folder_form` · 판 `v8.326`](completed_811_840/entry_2026-11-26_non_chain_042_split.md)<!--r968534764166--> | — |

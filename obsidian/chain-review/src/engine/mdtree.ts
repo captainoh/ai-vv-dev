@@ -321,8 +321,14 @@ export interface Side {
   marks: Map<number, Range[]>;
 }
 
-/** A group of the drawn form: unchanged blocks drawn once (new side), or changed blocks drawn old and new. */
-export type Group = { kind: "same"; blocks: Block[] } | { kind: "changed"; old: Block[]; neu: Block[]; at: number };
+/**
+ * A group of the drawn form: unchanged blocks drawn once (new side), or changed blocks drawn old and new.
+ * `oldFrom[i]` is the old text's line where `blocks[i]` starts — the left column's line number when side by side
+ * (design DD-SK-18 line numbers); null when that line has no old partner.
+ */
+export type Group =
+  | { kind: "same"; blocks: Block[]; oldFrom: Array<number | null> }
+  | { kind: "changed"; old: Block[]; neu: Block[]; at: number };
 
 export interface RenderPlan {
   oldSide: Side;
@@ -571,11 +577,15 @@ export function renderPlan(oldText: string, newText: string): RenderPlan {
       if (o.newNo !== null && newAt[o.newNo] >= 0 && !g.neu.includes(newBlocks[newAt[o.newNo]])) g.neu.push(newBlocks[newAt[o.newNo]]);
     } else if (o.newNo !== null && newAt[o.newNo] >= 0) {
       if (!g || g.kind !== "same") {
-        g = { kind: "same", blocks: [] };
+        g = { kind: "same", blocks: [], oldFrom: [] };
         groups.push(g);
       }
       const b = newBlocks[newAt[o.newNo]];
-      if (!g.blocks.includes(b)) g.blocks.push(b);
+      if (!g.blocks.includes(b)) {
+        g.blocks.push(b);
+        // The old line paired with the block's first new line — the old text's numbering, not the new one's.
+        g.oldFrom.push(o.newNo === b.from ? o.oldNo : null);
+      }
     }
     if (o.newNo !== null) lastNew = o.newNo;
   }

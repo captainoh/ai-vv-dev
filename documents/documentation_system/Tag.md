@@ -423,13 +423,13 @@ tag: t185390181258
 | DD-SK-10 | `247360954822` | DD-SK-10 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.9 막힌 작업자 AI 세션 알아보기 ( · DD-SK… | 17 |
 | DD-SK-11 | `341076145645` | DD-SK-11 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.10 표면 검토를 누가 맡나 — 그 저장소에 꾸러미가… | 29 |
 | DD-SK-12 | `510474408079` | DD-SK-12 |  | 수동 | [055_coordinate.md](../SDD/030_SDD_skills/055_coordinate.md) | 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( … | 58 |
-| DD-SK-13 | `437301324414` | DD-SK-13 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12 검토 화면 — 사람이 사슬 문서의 변경을 직접 … | 239 |
+| DD-SK-13 | `437301324414` | DD-SK-13 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12 검토 화면 — 사람이 사슬 문서의 변경을 직접 … | 240 |
 | DD-SK-14 | `884316655371` | DD-SK-14 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.1 커밋 이력 보기 ( · DD-SK-14) | 11 |
 | DD-SK-15 | `396503242110` | DD-SK-15 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.2 화면 글의 언어 ( · · DD-SK-15) | 9 |
 | DD-SK-16 | `346509778346` | DD-SK-16 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.3 진행 상태 보기 ( · DD-SK-16) | 40 |
 | DD-SK-17 | `453156745323` | DD-SK-17 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.4 저절로 다시 읽기 ( · DD-SK-17) | 30 |
-| DD-SK-18 | `633947974302` | DD-SK-18 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.5 꾸민 꼴 보기와 제목 목록 ( · · · ·… | 50 |
-| DD-SK-19 | `437622590010` | DD-SK-19 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.6 대기열 문서 보기 ( · DD-SK-19) | 27 |
+| DD-SK-18 | `633947974302` | DD-SK-18 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.5 꾸민 꼴 보기와 제목 목록 ( · · · ·… | 52 |
+| DD-SK-19 | `437622590010` | DD-SK-19 |  | 수동 | [0512_chain_review.md](../SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.6 대기열 문서 보기 ( · DD-SK-19) | 28 |
 | DD-TM-01 | `504749541962` | DD-TM-01 |  | 수동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 29 |
 | DD-TM-02 | `924630875732` | DD-TM-02 |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | 13. 프로필 «적용기» 아키텍처 — 적용기 실행 경로 (D… | 22 |
 | DD-TM-03 | `471504244070` | DD-TM-03 |  | 수동 | [030_deployer.md](../SDD/010_SDD_deploy/030_deployer.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 13 |
@@ -1151,7 +1151,7 @@ tag: t185390181258
 | SR-239 | `582995374634` | SR-239 |  | 수동 | [040_review_screen.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md) | SR-239 · 그 창은 사람이 «새로고침» 을 누르지 않아… | 30 |
 | SR-24 | `817421952459` | SR-24 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-24 · MCP 의 장치 종속 값 이식 | 5 |
 | SR-240 | `517239630283` | SR-240 |  | 수동 | [050_bundle_parallel.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/050_bundle_parallel.md) | SR-240 · 함께 연 묶음도 작업하는 동안 그 저장소의 … | 29 |
-| SR-241 | `484713883674` | SR-241 |  | 수동 | [040_review_screen.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md) | SR-241 · 사람은 고른 문서의 변경을 꾸민 꼴 위에서도… | 51 |
+| SR-241 | `484713883674` | SR-241 |  | 수동 | [040_review_screen.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md) | SR-241 · 사람은 고른 문서의 변경을 꾸민 꼴 위에서도… | 52 |
 | SR-242 | `358890356887` | SR-242 |  | 수동 | [040_review_screen.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md) | SR-242 · 사람은 꾸민 꼴로 보는 문서의 제목 목록을 … | 18 |
 | SR-243 | `780385520385` | SR-243 |  | 수동 | [040_review_screen.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md) | SR-243 · 사람은 고른 작업 폴더의 대기열 문서를 같은… | 42 |
 | SR-244 | `446085433917` | SR-244 |  | 수동 | [040_review_screen.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md) | SR-244 · 사람은 꾸민 꼴의 링크를 눌러 그 문서를 연… | 21 |
@@ -2269,7 +2269,7 @@ tag: t185390181258
 | feature_plan | `532428285252` |  |  | 수동 | [feature_plan.md](../Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 23 |
 | feature_plan | `549921881512` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/edition_migration/feature_plan.md) | (파일) | 6 |
 | feature_plan | `580529733832` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/profile_bootstrap/feature_plan.md) | (파일) | 20 |
-| feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](../Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 115 |
+| feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](../Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 116 |
 | feature_plan | `709545326309` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 15 |
 | feature_plan | `768323328709` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 7 |
 | feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 52 |
@@ -5038,7 +5038,7 @@ tag: t185390181258
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 13 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [050_procedures.md](../SDD/030_SDD_skills/050_procedures.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 1 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](130_edition.md) | 13.6 누가 판정하나 | 0 |
-| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 315 |
+| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 316 |
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 4 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [043_task_layers.md](043_task_layers.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 9 |

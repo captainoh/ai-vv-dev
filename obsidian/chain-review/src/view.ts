@@ -6,7 +6,7 @@ import * as path from "node:path";
 import { QUEUE_DOC, Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, nextQueueFolder, rowKind, rulerMarks, SPLIT_RATIO_STEP, fitColumns, tableColumns } from "./engine/layout.ts";
+import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, nextQueueFolder, rowKind, rulerMarks, SPLIT_RATIO_STEP, LINE_NO_COLS, fitTable, tableColumns } from "./engine/layout.ts";
 import type { QueuePick, RowKind, RowPlace, TableColumn } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
@@ -864,7 +864,7 @@ export class ChainReviewView extends ItemView {
     const before = this.rt;
     this.rt = tgt;
     try {
-      this.drawRendered(el, renderPlan(read.text, read.text), null, false);
+      this.drawRendered(el, renderPlan(read.text, read.text), null, false, false); // a reading tab — no line numbers
     } finally {
       this.rt = before;
     }
@@ -1353,8 +1353,10 @@ export class ChainReviewView extends ItemView {
   /**
    * Draw a rendering plan: unchanged groups once, changed groups old above new (one line) or in two columns (side by
    * side). Every element is a fixed kind; every text goes in as text. Fills the heading list.
+   * `numbered`: each block carries the line where it starts in its own source on the left (design DD-SK-18 — the
+   * change view only; the queue tab reads without them).
    */
-  private drawRendered(el: HTMLElement, plan: RenderPlan, countsEl: HTMLElement | null, split = this.plugin.settings.layout === "split"): void {
+  private drawRendered(el: HTMLElement, plan: RenderPlan, countsEl: HTMLElement | null, split = this.plugin.settings.layout === "split", numbered = true): void {
     const sum = (side: RenderPlan["oldSide"]) => [...side.marks.values()].flat().reduce((n, r) => n + (r.to - r.from), 0);
     if (countsEl) {
       countsEl.createSpan({ cls: "cr-n-add", text: " " + this.plugin.t("chain_review.chars_added", { n: sum(plan.newSide) }) });
@@ -1369,8 +1371,9 @@ export class ChainReviewView extends ItemView {
         // Side by side shows the unchanged blocks in both columns, like the raw view's context lines, so the
         // column border and ratio hold for the whole pane (design DD-SK-18 · DD-SK-13 border norm).
         const box = body.createDiv({ cls: split ? "cr-r-same cr-r-split" : "cr-r-same" });
-        if (split) this.drawBlocks(box.createDiv({ cls: "cr-r-col" }), g.blocks, plan, plan.newSide, false, cols);
-        this.drawBlocks(split ? box.createDiv({ cls: "cr-r-col" }) : box, g.blocks, plan, plan.newSide, true, cols);
+        // Line numbers: the left (old) column counts in the old text, the right one and one-line in the new text.
+        if (split) this.drawBlocks(box.createDiv({ cls: "cr-r-col" }), g.blocks, plan, plan.newSide, false, cols, numbered ? g.oldFrom : null);
+        this.drawBlocks(split ? box.createDiv({ cls: "cr-r-col" }) : box, g.blocks, plan, plan.newSide, true, cols, numbered ? g.blocks.map((b) => b.from) : null);
         const first = g.blocks[0];
         if (first && this.rt === this.diffTarget) this.drawnRows.push({ el: box, kind: "ctx", place: { text: blockText(first), oldNo: null, newNo: first.from } });
         continue;
@@ -1378,8 +1381,8 @@ export class ChainReviewView extends ItemView {
       const wrap = body.createDiv({ cls: split ? "cr-r-changed cr-r-split" : "cr-r-changed" });
       const oldBox = wrap.createDiv({ cls: "cr-r-old" });
       const newBox = wrap.createDiv({ cls: "cr-r-new" });
-      this.drawBlocks(oldBox, g.old, plan, plan.oldSide, false, cols);
-      this.drawBlocks(newBox, g.neu, plan, plan.newSide, true, cols);
+      this.drawBlocks(oldBox, g.old, plan, plan.oldSide, false, cols, numbered ? g.old.map((b) => b.from) : null);
+      this.drawBlocks(newBox, g.neu, plan, plan.newSide, true, cols, numbered ? g.neu.map((b) => b.from) : null);
       const kind: RowKind = g.old.length && g.neu.length ? "chg" : g.old.length ? "del" : "add";
       const lead = g.neu[0] ?? g.old[0];
       if (this.rt === this.diffTarget) this.drawnRows.push({ el: wrap, kind, place: { text: lead ? blockText(lead) : "", oldNo: g.old[0]?.from ?? null, newNo: g.neu[0]?.from ?? null } });
@@ -1417,7 +1420,7 @@ export class ChainReviewView extends ItemView {
   }
 
   /** The rendered form's drawn tables with their columns — their pixel widths follow the box width (fitTables). */
-  private fittedTables: Array<{ box: HTMLElement; table: HTMLElement; cols: HTMLElement[]; widths: TableColumn[] }> = [];
+  private fittedTables: Array<{ box: HTMLElement; table: HTMLElement; no: HTMLElement | null; cols: HTMLElement[]; widths: TableColumn[] }> = [];
 
   /**
    * Give every drawn table its columns in pixels for the width its box has now: each column at least its longest word,
@@ -1438,31 +1441,45 @@ export class ChainReviewView extends ItemView {
     for (const t of live) {
       const width = t.box.clientWidth;
       if (width <= 0) continue;
-      const px = fitColumns(t.widths, width, colPx);
-      t.cols.forEach((c, i) => (c.style.width = `${px[i].toFixed(1)}px`));
-      t.table.style.width = `${Math.max(width, px.reduce((a, x) => a + x, 0)).toFixed(1)}px`;
+      const fit = fitTable(t.widths, width, colPx, t.no !== null);
+      if (t.no) t.no.style.width = `${fit.no.toFixed(1)}px`;
+      t.cols.forEach((c, i) => (c.style.width = `${fit.cols[i].toFixed(1)}px`));
+      t.table.style.width = `${fit.table.toFixed(1)}px`;
     }
   }
 
-  /** Blocks of one side into `parent` — consecutive table rows share a table, list items keep their mark. */
-  private drawBlocks(parent: HTMLElement, blocks: Block[], plan: RenderPlan, side: RenderPlan["oldSide"], headings: boolean, cols: Map<Block, TableColumn[]>): void {
+  /**
+   * Blocks of one side into `parent` — consecutive table rows share a table, list items keep their mark.
+   * `nos[i]`, when given, is the line `blocks[i]` starts at in its own source: it goes on the left of the block, and of
+   * each table row in a column that stays put when the table scrolls sideways (design DD-SK-18 line numbers).
+   */
+  private drawBlocks(parent: HTMLElement, blocks: Block[], plan: RenderPlan, side: RenderPlan["oldSide"], headings: boolean, cols: Map<Block, TableColumn[]>, nos: Array<number | null> | null = null): void {
     const kind: "add" | "del" = headings ? "add" : "del"; // the new side (and unchanged blocks) colours added words
     let table: { id: number; el: HTMLElement } | null = null;
-    for (const b of blocks) {
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      const no = nos ? nos[i] ?? null : null;
       if (b.kind !== "row") table = null;
+      // A numbered block sits in a line of its own: the number on the left, the block beside it. Indents stay inside.
+      let at = parent;
+      if (nos && b.kind !== "row") {
+        at = parent.createDiv({ cls: "cr-r-line" });
+        at.createSpan({ cls: "cr-no cr-r-no", text: no === null ? "" : String(no) }); // the raw view's number look
+        at = at.createDiv({ cls: "cr-r-body" });
+      }
       let host: HTMLElement;
       switch (b.kind) {
         case "heading":
-          host = parent.createEl(`h${Math.min(Math.max(b.level ?? 1, 1), 6)}` as "h1", { cls: "cr-r-h" });
+          host = at.createEl(`h${Math.min(Math.max(b.level ?? 1, 1), 6)}` as "h1", { cls: "cr-r-h" });
           this.drawInline(host, b.inline ?? [], side, kind);
           if (headings) this.rt.headingEls.set(b.from, host);
           break;
         case "para":
-          host = parent.createEl("p", { cls: "cr-r-p" });
+          host = at.createEl("p", { cls: "cr-r-p" });
           this.drawInline(host, b.inline ?? [], side, kind);
           break;
         case "item":
-          host = parent.createDiv({ cls: "cr-r-item" });
+          host = at.createDiv({ cls: "cr-r-item" });
           host.style.paddingLeft = `${1.2 * ((b.depth ?? 0) + 1)}em`;
           host.createSpan({ cls: "cr-r-mark", text: b.ordered ? b.marker ?? "1." : "•" });
           this.drawInline(host, b.inline ?? [], side, kind);
@@ -1477,27 +1494,31 @@ export class ChainReviewView extends ItemView {
             const widths = cols.get(b);
             if (widths) {
               const group = table.el.createEl("colgroup");
+              // The line-number column first, as wide as the blocks' number column; fitTables gives it pixels too.
+              const noCol = nos ? group.createEl("col") : null;
+              if (noCol) noCol.style.width = `${LINE_NO_COLS}ch`;
               const colEls = widths.map((w) => {
                 const col = group.createEl("col");
                 col.style.width = `${w.share.toFixed(2)}%`;
                 return col;
               });
-              this.fittedTables.push({ box, table: table.el, cols: colEls, widths });
+              this.fittedTables.push({ box, table: table.el, no: noCol, cols: colEls, widths });
             }
           }
           host = table.el.createEl("tr");
+          if (nos) host.createEl(b.header ? "th" : "td", { cls: "cr-no cr-r-no", text: no === null ? "" : String(no) });
           for (const c of b.cells ?? []) this.drawInline(host.createEl(b.header ? "th" : "td"), c, side, kind);
           break;
         }
         case "quote":
-          host = parent.createDiv({ cls: b.callout ? "cr-r-quote cr-r-callout" : "cr-r-quote" });
+          host = at.createDiv({ cls: b.callout ? "cr-r-quote cr-r-callout" : "cr-r-quote" });
           host.style.marginLeft = `${(b.depth ?? 0) * 1.2}em`;
           if (b.callout) host.createSpan({ cls: "cr-r-callout-kind", text: b.callout.toUpperCase() });
           this.drawInline(host, b.inline ?? [], side, kind);
           break;
         case "code":
         case "front": {
-          host = parent.createEl("pre", { cls: b.kind === "front" ? "cr-r-code cr-r-front" : "cr-r-code" });
+          host = at.createEl("pre", { cls: b.kind === "front" ? "cr-r-code cr-r-front" : "cr-r-code" });
           for (const l of b.lines ?? []) {
             const row = host.createDiv();
             this.drawPiece(row, { text: l.text, line: l.line, col: 0, len: l.text.length }, side, kind);
@@ -1506,7 +1527,7 @@ export class ChainReviewView extends ItemView {
           break;
         }
         case "hr":
-          host = parent.createEl("hr");
+          host = at.createEl("hr");
           break;
       }
     }

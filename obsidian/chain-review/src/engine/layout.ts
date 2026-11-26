@@ -300,6 +300,24 @@ export function fitColumns(cols: TableColumn[], width: number, colPx: number): n
   }
 }
 
+/**
+ * Screen columns of the rendered form's line-number column (design DD-SK-18 line numbers): five digits — the
+ * rendered form's line cap is 20,000 — and a gap before the text. Blocks and table rows use the same width, so the
+ * numbers stand in one vertical line.
+ */
+export const LINE_NO_COLS = 6;
+
+/**
+ * Pixel widths of a drawn table in a box `width` pixels wide: the line-number column (0 when the table has none), the
+ * text columns (fitColumns over what is left), and the whole table — never narrower than the box, wider when the
+ * columns' minimums do not fit (it scrolls sideways; the number column stays put on the left).
+ */
+export function fitTable(cols: TableColumn[], width: number, colPx: number, numbered: boolean): { no: number; cols: number[]; table: number } {
+  const no = numbered ? LINE_NO_COLS * colPx : 0;
+  const px = fitColumns(cols, Math.max(width - no, 0), colPx);
+  return { no, cols: px, table: Math.max(width, no + px.reduce((a, x) => a + x, 0)) };
+}
+
 /** Screen columns of a text: a wide character (Hangul, CJK, full width) takes two, others one. */
 export function textWidth(s: string): number {
   let n = 0;

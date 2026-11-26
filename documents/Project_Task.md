@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 검토 화면 — 꾸민 꼴 왼쪽 줄 번호 | 코드 · 시험 · SDD 한 항목 · SDD 승인 앞 | [Phase 299](Implementation/skills/doc_procedure/feature_task/phase_299.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

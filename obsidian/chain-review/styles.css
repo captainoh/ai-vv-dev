@@ -350,6 +350,12 @@
 .cr-r-split { display: grid; grid-template-columns: var(--cr-split-cols, 1fr 1fr); column-gap: 8px; } /* the same ratio as the raw view */
 .cr-r-split > div { min-width: 0; } /* both columns may get narrow — the border keeps their minimum */
 .cr-r-split > .cr-r-old:empty, .cr-r-split > .cr-r-new:empty { display: block; background: var(--background-secondary-alt); border-left-color: transparent; }
+/* Line numbers of the rendered form (design DD-SK-18): the block's start line on the left, in the raw view's number look.
+   The number is placed, not laid out beside — the blocks' margins still collapse as without numbers. Its width is
+   LINE_NO_COLS (layout.ts) screen columns, the same as a table's number column, so all numbers stand in one line. */
+.cr-r-line { position: relative; padding-left: 6ch; }
+.cr-r-line > .cr-r-no { position: absolute; left: 0; top: 0; width: 6ch; box-sizing: border-box; }
+.cr-r-table .cr-r-no { position: sticky; left: 0; z-index: 1; background: var(--background-primary); padding: 2px 0.6em 2px 0; } /* stays put when the table scrolls sideways */
 
 /* The heading list beside the rendered form (design DD-SK-18). */
 .cr-toc { flex: 0 0 var(--cr-toc-w, 220px); min-width: 0; overflow: auto; border-left: 1px solid var(--background-modifier-border); padding: 4px 6px; font-size: var(--font-ui-small); }

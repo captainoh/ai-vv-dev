@@ -24,7 +24,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextQueueFolder, rulerMarks, fitColumns, tableColumns, textWidth, TABLE_CELL_CAP, TABLE_CELL_PAD_PX, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextQueueFolder, rulerMarks, fitColumns, fitTable, LINE_NO_COLS, tableColumns, textWidth, TABLE_CELL_CAP, TABLE_CELL_PAD_PX, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, parseInline, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
@@ -1538,4 +1538,69 @@ test("worddiff: a removed empty line right above a changed line keeps its own ol
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// ---------- line numbers of the rendered form (design DD-SK-18 · Phase 299) ----------
+
+test("mdtree: unchanged blocks carry their old start line — lines added above shift the new numbers only", () => {
+  const oldText = ["# A", "", "keep one", "", "| k | v |", "|---|---|", "| x | y |", ""].join("\n");
+  const newText = ["# A", "", "added", "", "more", "", "keep one", "", "| k | v |", "|---|---|", "| x | y |", ""].join("\n");
+  const plan = renderPlan(oldText, newText);
+  const same = plan.groups.flatMap((g) => (g.kind === "same" ? g.blocks.map((b, i) => [b, g.oldFrom[i]] as const) : []));
+  const at = (pred: (b: (typeof same)[number][0]) => boolean) => same.find(([b]) => pred(b))!;
+  // The paragraph: new line 7, old line 3 — side by side the left column shows 3, the right one 7.
+  const [para, paraOld] = at((b) => b.kind === "para" && b.from === 7);
+  assert.equal(para.from, 7);
+  assert.equal(paraOld, 3);
+  // Table rows: the header row counts from its own line (the separator belongs to it), the body row from its line.
+  const [head, headOld] = at((b) => b.kind === "row" && !!b.header);
+  assert.deepEqual([head.from, headOld], [9, 5]);
+  const [row, rowOld] = at((b) => b.kind === "row" && !b.header);
+  assert.deepEqual([row.from, rowOld], [11, 7]);
+  // A block above every change keeps the same number on both sides.
+  const [title, titleOld] = at((b) => b.kind === "heading");
+  assert.deepEqual([title.from, titleOld], [1, 1]);
+  // One old line per unchanged block — the arrays stay side by side.
+  for (const g of plan.groups) if (g.kind === "same") assert.equal(g.oldFrom.length, g.blocks.length);
+});
+
+test("mdtree: changed blocks number in their own source — a removed line right above a changed one", () => {
+  // The form git's word diff glues into one line (design DD-SK-13 line numbers, 2026-11-25): numbers come from the texts.
+  const oldText = ["# A", "", "gone", "old tail", "", "after", ""].join("\n");
+  const newText = ["# A", "", "new tail", "", "after", ""].join("\n");
+  const plan = renderPlan(oldText, newText);
+  const changed = plan.groups.filter((g) => g.kind === "changed");
+  const olds = changed.flatMap((g) => (g.kind === "changed" ? g.old : []));
+  const news = changed.flatMap((g) => (g.kind === "changed" ? g.neu : []));
+  assert.deepEqual(olds.map((b) => b.from), [3]); // «gone» + «old tail» is one paragraph starting at old line 3
+  assert.deepEqual(news.map((b) => b.from), [3]);
+  const after = plan.groups.flatMap((g) => (g.kind === "same" ? g.blocks.map((b, i) => [b.from, g.oldFrom[i]]) : [])).find(([n]) => n === 5);
+  assert.deepEqual(after, [5, 6]); // «after»: new 5, old 6
+});
+
+test("mdtree: a block's number is its first line — list items, a paragraph over lines, a code block, the front matter", () => {
+  const text = ["---", "type: sdd", "---", "", "- one", "- two", "  more", "", "line a", "line b", "", "```ts", "x", "```", ""].join("\n");
+  const plan = renderPlan(text, text);
+  const blocks = plan.groups.flatMap((g) => (g.kind === "same" ? g.blocks : []));
+  assert.deepEqual(blocks.map((b) => [b.kind, b.from]), [["front", 1], ["item", 5], ["item", 6], ["para", 9], ["code", 12]]);
+  // Nothing changed: each old start line is the same line.
+  const olds = plan.groups.flatMap((g) => (g.kind === "same" ? g.oldFrom : []));
+  assert.deepEqual(olds, [1, 5, 6, 9, 12]);
+});
+
+test("layout: a numbered table gives its number column LINE_NO_COLS screen columns and fits the rest beside it", () => {
+  const widths = tableColumns(renderPlan("| a | b |\n|---|---|\n| 1 | 2 |\n", "| a | b |\n|---|---|\n| 1 | 2 |\n").groups).values().next().value!;
+  const colPx = 8;
+  const plain = fitTable(widths, 400, colPx, false);
+  assert.equal(plain.no, 0);
+  assert.deepEqual(plain.cols, fitColumns(widths, 400, colPx));
+  const numbered = fitTable(widths, 400, colPx, true);
+  assert.equal(numbered.no, LINE_NO_COLS * colPx);
+  assert.deepEqual(numbered.cols, fitColumns(widths, 400 - LINE_NO_COLS * colPx, colPx));
+  assert.equal(numbered.table, 400); // the columns fill what is left — the table is as wide as its box
+  // Too narrow: the minimums stand, the table grows past its box and scrolls; the number column keeps its width.
+  const tight = fitTable(widths, 20, colPx, true);
+  assert.equal(tight.no, LINE_NO_COLS * colPx);
+  assert.ok(tight.table > 20);
+  assert.equal(tight.table, tight.no + tight.cols.reduce((a, x) => a + x, 0));
 });

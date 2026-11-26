@@ -9,10 +9,10 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [307](phase_307.md)<!--r926427638440--> · 설계 [DD-RM-49]<!--r960543003900-->(`SDD_RM §19.2` 자기 번호 공간) · `SDD_RM` 의 `검사 D32` 행 |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [307](phase_307.md)<!--r284685492776--> · 설계 [DD-RM-49]<!--r960543003900-->(`SDD_RM §19.2` 자기 번호 공간) · SDD_RM 의 `검사 D32` 행 |
 | **요구** | 새 요구 없음 — 규격 `체계 §4.15` 의 절 번호 규칙을 겹친 짝 폴더까지 넓힌다(SyRS 고치지 않음) |
 | **번호** | 308 — 장부 발급(`Phase-rule_monitoring.doc_checker-308` · 2026-11-26 조정자 reserve) |
-| **변경 대상** | `scripts/check_docs.py` · `tests/test_nested_pair_folder.py` · `documents/documentation_system/044_folder_form.md` · `documents/documentation_system/052_reference.md` · `documents/SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/980_glossary.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_308.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` |
+| **변경 대상** | `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_nested_pair_folder.py` · `documents/documentation_system/044_folder_form.md` · `documents/documentation_system/052_reference.md` · `documents/documentation_system/980_glossary.md` · `documents/SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/980_glossary.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_308.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` |
 | **들이기 단계에서 고칠 공유 파일** | `.doccheck.json` · `documents/documentation_system/Changelog/` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` · `documents/Project_Task.md` · `documents/Project_Task/` · `documents/documentation_system/Tag.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` |
 | **상태** | 작업 단계 — 사람 «권고대로(v8.327)» · 착수 들이기(물결 1 · 들이기 순서 1번). SDD 문장 승인 앞에서 멈춘다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261126-8` |
@@ -77,8 +77,9 @@ status: draft
 - `044_folder_form.md` «절 번호» 행 → «**문서 하나가 절 번호 공간 하나다** — 짝 폴더가 몇 단으로 겹쳐도 같은 문서의 조각은 모두 한 공간이고, 조각 사이에서도 번호는 유일하다(아래 · 이 문서 v8.327)».
 - 같은 파일 `[절번호유일]` 절 — 제목을 «문서 안에서» 로 바꾸고 닻은 그대로 둔다. «짝 폴더가 겹쳐도 공간은 하나다» 문단을 하나 더한다.
 - `052_reference.md` 의 «자기 절» 행 — «한 파일, 또는 폴더형 진입점과 그 조각 전부» 뒤에 «(겹친 짝 폴더의 조각까지)».
+- `980_glossary.md` 의 «번호 공간» — 같은 말을 덧붙인다. 계획 뒤에 더했다(2026-11-26 · 작업 단계) — 변경 계약 `rule-file-to-glossary` 가 같은 정의를 가진 용어표를 짚었다.
 
-#### 3.4 설계 문장 — `SDD_RM`(사슬 · 사람 검토에서 멈춘다)
+#### 3.4 설계 문장 — SDD_RM(사슬 · 사람 검토에서 멈춘다)
 
 - `190_doc_plain_ref.md`(`SDD_RM §19.2`) — «짝 폴더가 겹치면 맨 바깥 진입까지 올라가 한 공간으로 묶는다 · `entrypoint: file` 진입은 제 폴더 안에 있어 오르기를 거기서 멈춘다» 한 줄.
 - `020_overview.md` 의 `검사 D32` 대상 행 — «문서 하나가 절 번호 공간 하나다(겹친 짝 폴더의 조각은 바깥 문서와 함께 센다 · 진입 파일은 세지 않는다)».
@@ -93,7 +94,7 @@ status: draft
 ### 4. 차례
 
 1. 착수 차례를 받으면 시험을 먼저 쓴다 — 새 시험이 지금 코드에서 실패하는지 확인한다.
-2. 코드 → 규격 문장 → `SDD_RM` 셋.
+2. 코드 → 규격 문장 → SDD_RM 셋.
 3. **멈춤** — SDD 문장 승인(«번호 공간 SDD 승인»).
 4. 승인 뒤 들이기 단계 — 판 `v8.327` 여덟 걸음 · 생성기 · 신선도 · `check_all` · 커밋 · push. 공유 파일은 이 단계에서만 고친다.
 

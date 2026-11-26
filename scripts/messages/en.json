@@ -137,7 +137,7 @@
   "D31.unit_not_in_design_map_fix": "Create the design that takes that Unit and record it in the map table as «짝 Unit» (paired Unit) — if there is none, start with the design (system §3)",
   "D32.desc": "section numbers overlap inside a document turned into a folder",
   "D32.duplicate_section_number": "Section number §{num} is already used in this folder — {v1}:{v2}",
-  "D32.duplicate_section_number_fix": "One folder is one section-number space (system §4.15) — give the later one a free number. Plant the section anchor «first» and references follow",
+  "D32.duplicate_section_number_fix": "One document is one section-number space — pieces in nested pair folders too (system §4.15) — give the later one a free number. Plant the section anchor «first» and references follow",
   "D33.declaration_only": "Requirement only in the declaration {v1}",
   "D33.declaration_only_fix": "The trace table does not say «which section takes» that requirement — add a row to `Traceability.md` §4",
   "D33.desc": "implementation table and design implements disagree",

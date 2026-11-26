@@ -13,7 +13,8 @@
   · 진입점 찾기(`entry_dirs` · 절 노드) — 두 짝 폴더가 저마다 제 진입점을 갖는다.
   · 위임 면제(`W14` 용어표 · `L2` 상위) — 하위 짝 폴더의 조각도 면제된다.
   · `검사 D62` — 진입마다 «자기» 짝 폴더의 지도만 본다.
-  · 번호 공간 · `검사 D32` — 하위 짝 폴더의 조각은 그 진입과 한 공간이다.
+  · 번호 공간 · `검사 D32` — 문서 하나가 한 공간이다. 하위 짝 폴더의 조각도 바깥 조각 · 맨 바깥 진입과 한 공간이다
+    (Phase 308 · 2026-11-26 — 그 전에는 폴더마다 따로 셌다).
   · 신선도(짝 폴더 덧붙임) — 하위 조각을 고치면 바깥 진입을 건 문서도 · 안 진입을 건 문서도 뜬다.
 
 🔴 검사기 코드는 고치지 않았다 — 지금 동작을 재는 시험이다.
@@ -231,10 +232,38 @@ def test_D62_바깥_지도에_적어도_하위_지도의_빈자리는_메우지_
     assert [x.path for x in got] == [_rel(tmp_path, f["inner"])]
 
 
-def test_하위_조각의_번호_공간은_하위_진입과_형제_조각이다(tmp_path: Path) -> None:
+def test_번호_공간은_문서_전체다__어느_조각에서_재도_같다(tmp_path: Path) -> None:
+    """맨 바깥 진입 · 바깥 조각 · 조각이자 진입 · 하위 조각 — 어디서 재도 문서 하나다(Phase 308)."""
     f = _design(tmp_path)
-    space = {Path(x).name for x in C._space_of_path(tmp_path, "documents", f["p"])}
-    assert {"010_a.md", "010_p.md", "020_q.md"} <= space
+    want = {"020_SDD_x.md", "010_a.md", "020_b.md", "010_p.md", "020_q.md"}
+    for k in ("outer", "inner", "b", "p", "q"):
+        assert {Path(x).name for x in C._space_of_path(tmp_path, "documents", f[k])} == want, k
+
+
+def test_D32_바깥_조각과_하위_조각_사이의_겹침을_잡는다(tmp_path: Path) -> None:
+    """바깥 `020_b.md` 의 `## 2.` 와 하위 `010_p.md` 의 `## 2.` — 폴더마다 세면 못 본다."""
+    _design(tmp_path, p_body=["## 2. 겹침", ""])
+    got = [x for x in C.check_section_numbers(tmp_path, _docs(tmp_path)) if x.code == "D32"]
+    assert len(got) == 1 and "2" in got[0].message
+
+
+def test_하위_조각의_맨_절_참조가_바깥_조각의_제목으로_산다(tmp_path: Path) -> None:
+    f = _design(tmp_path, p_body=["### 1.1 첫째", "", "이어지는 것은 §2 가 갖는다.", ""])
+    refs = [r for r in C.plain_section_refs(C.load(f["p"], tmp_path), tmp_path) if r.num == "2"]
+    assert refs and refs[0].files is not None and C._ref_live(refs[0].files, "2") is True
+
+
+def test_진입이_제_폴더_안에_있는_꼴에서도_공간_계산이_끝난다(tmp_path: Path) -> None:
+    """`entrypoint: file` 진입은 자기 폴더 안에 있다 — 위로 오르는 계산이 제자리를 돌면 안 된다."""
+    top = tmp_path / "documents" / "rules"
+    _w(top / "README.md", _fm(["entrypoint: file"]) + [
+        "# 규칙", "", "| 절 | 파일 |", "|---|---|", "| §1 | [010_a](010_a.md) |", ""])
+    _w(top / "010_a.md", _fm(["entrypoint: directory"]) + ["## 1. 앞", "", *INNER_MAP, ""])
+    p = _w(top / "010_a" / "010_p.md", _fm() + ["### 1.1 첫째", ""])
+    _w(top / "010_a" / "020_q.md", _fm() + ["### 1.2 둘째", ""])
+    want = {"README.md", "010_a.md", "010_p.md", "020_q.md"}
+    for x in (top / "README.md", top / "010_a.md", p):
+        assert {Path(y).name for y in C._space_of_path(tmp_path, "documents", x)} == want, x.name
 
 
 def test_D32_하위_짝_폴더_안에서_겹친_절_번호를_잡는다(tmp_path: Path) -> None:

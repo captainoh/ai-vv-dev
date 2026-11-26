@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-25
+updated: 2026-11-26
 status: reviewed
 entrypoint: directory
 tag: t400381723350

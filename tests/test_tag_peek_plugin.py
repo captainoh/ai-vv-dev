@@ -105,52 +105,76 @@ class TagPeekShapeTest(unittest.TestCase):
         self.assertRegex(src, r"Id\s*=\s*'tag-peek'.*Build\s*=\s*\$false")
 
 
-# 새 창의 팝업이 가리킴이 떠나면 닫히는지 — main.js 를 logic_check.js 와 같은 vm 상자에 싣고
-# 본 창 · 새 창 문서를 흉내 낸 최소 DOM 으로 «나감 → 닫기 타이머 → 지우기» 를 실제로 돌린다.
+# 새 창 · 본 창 팝업의 열림 유지와 닫힘 — main.js 를 logic_check.js 와 같은 vm 상자에 싣고,
+# 본 창 · 새 창 문서를 흉내 낸 최소 DOM 으로 «가리킴 사건 → 감시(400 ms) · 닫기 타이머 → 지우기» 를 실제로 돌린다.
+# 새 창 문서는 `:hover` 가 늘 «아니오» 다(Obsidian 새 창에서 본 것) · 본 창 문서는 `:hover` 가 커서를 따른다.
 NEW_WINDOW_CLOSE_JS = r"""
 const fs = require("fs"), vm = require("vm");
 const [, , mainJs] = process.argv;
 class FakeDoc {
-  constructor(name) { this.name = name; this.els = []; }
+  constructor(name, hoverWorks) { this.name = name; this.els = []; this.hoverWorks = hoverWorks; this.under = null; }
   querySelectorAll(sel) { return this.els.filter((e) => "." + e.cls === sel); }
 }
-function el(doc, cls) {
-  const e = { nodeType: 1, cls, ownerDocument: doc, isConnected: true, dataset: {},
-    closest(sel) { return "." + cls === sel ? e : null; },
-    matches() { return false; },
+function el(doc, cls, parent = null) {
+  const e = { nodeType: 1, cls, parent, ownerDocument: doc, dataset: {},
+    get isConnected() { return doc.els.includes(e) || (!!parent && parent.isConnected); },
+    contains(x) { for (let n = x; n; n = n.parent) if (n === e) return true; return false; },
+    closest(sel) { for (let n = e; n; n = n.parent) if ("." + n.cls === sel) return n; return null; },
+    matches(sel) { return sel === ":hover" && doc.hoverWorks && !!doc.under && e.contains(doc.under); },
     remove() { doc.els = doc.els.filter((x) => x !== e); } };
-  doc.els.push(e);
+  if (!parent) doc.els.push(e);
   return e;
 }
-const mainDoc = new FakeDoc("main"), popDoc = new FakeDoc("pop-out");
-const mainWin = { document: mainDoc, setTimeout, clearTimeout, setInterval, clearInterval };
-const popWin = { document: popDoc };
 const fakeObsidian = { Plugin: class {}, Notice: class {}, TFile: class {}, Component: class {},
   ItemView: class {}, PluginSettingTab: class {}, Setting: class {}, MarkdownRenderer: {},
   debounce: (f) => f, setTooltip: () => {} };
-const box = { require: (n) => (n === "obsidian" ? fakeObsidian : require(n)), module: { exports: {} },
-  console, setTimeout, clearTimeout, setInterval, clearInterval, Date, window: mainWin, document: mainDoc };
-box.globalThis = box;
-vm.createContext(box);
-vm.runInContext(fs.readFileSync(mainJs, "utf8"), box, { filename: mainJs });
-const plugin = new box.module.exports();
-plugin.hookedWindows = new Set([mainWin, popWin]);
-const ref = el(popDoc, "tag-peek-ref");
-const pop = el(popDoc, "tag-peek-popover");
-const away = el(popDoc, "cm-line");
-plugin.popEl = pop; plugin.popAnchor = ref; plugin.hoverNode = ref; plugin.popComponent = null;
-plugin.onHoverOut({ target: ref, relatedTarget: away });
-setTimeout(() => {
-  const left = popDoc.querySelectorAll(".tag-peek-popover").length;
-  console.log(JSON.stringify({ left, popEl: plugin.popEl === null }));
-}, 600);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function scenario(popOut) {
+  const mainDoc = new FakeDoc("main", true);
+  const popDoc = popOut ? new FakeDoc("pop-out", false) : mainDoc;
+  const mainWin = { document: mainDoc, setTimeout, clearTimeout, setInterval, clearInterval };
+  const box = { require: (n) => (n === "obsidian" ? fakeObsidian : require(n)), module: { exports: {} },
+    console, setTimeout, clearTimeout, setInterval, clearInterval, Date, window: mainWin, document: mainDoc };
+  box.globalThis = box;
+  vm.createContext(box);
+  vm.runInContext(fs.readFileSync(mainJs, "utf8"), box, { filename: mainJs });
+  const plugin = new box.module.exports();
+  plugin.hookedWindows = new Set(popOut ? [mainWin, { document: popDoc }] : [mainWin]);
+  const ref = el(popDoc, "tag-peek-ref");
+  const pop = el(popDoc, "tag-peek-popover");
+  const inside = el(popDoc, "tag-peek-pop-body", pop);
+  const away = el(popDoc, "cm-line");
+  const move = (from, to) => {
+    plugin.onHoverOut({ target: from, relatedTarget: to });
+    popDoc.under = to;
+    plugin.onHover({ target: to, stopPropagation() {} });
+  };
+  const left = () => popDoc.querySelectorAll(".tag-peek-popover").length;
+  popDoc.under = ref;
+  plugin.popEl = pop; plugin.popAnchor = ref; plugin.hoverNode = ref; plugin.popComponent = null;
+  plugin.onHover({ target: ref, stopPropagation() {} });
+  plugin.startPopWatch();
+  move(ref, inside); // reference → into the popup
+  await wait(1300); // three watch rounds and more than the close delay
+  const stays = left();
+  move(inside, away); // out of the popup
+  await wait(900);
+  const after = left();
+  plugin.stopPopWatch();
+  return { stays, after };
+}
+(async () => {
+  console.log(JSON.stringify({ popOut: await scenario(true), main: await scenario(false) }));
+})();
 """
 
 
 @unittest.skipUnless(HAS_NODE, NODE_REASON)
 class TagPeekNodeTest(unittest.TestCase):
-    def test_new_window_popup_closes_when_the_pointer_leaves(self):
-        # 설계 DD-TT-14 — 새 창에서 띄운 팝업도 가리킴이 떠나면 닫힌다(2026-11-26 손 확인 «pop up 된 창이 그대로 남아 있어 사라지지 않음»)
+    def test_popup_stays_while_the_pointer_is_inside_and_closes_when_it_leaves(self):
+        # 설계 DD-TT-14 — 새 창에서도 팝업 안에 커서가 있으면 남고, 밖으로 나가면 닫힌다 · 본 창은 그대로
+        # (2026-11-26 손 확인 «pop up 된 창이 그대로 남아 있어 사라지지 않음.» · «팝업 뜨고 1~2초사이에 바로 사라짐.»)
         with tempfile.TemporaryDirectory(prefix="tag_peek_win_") as tmp:
             harness = Path(tmp) / "close.js"
             harness.write_text(NEW_WINDOW_CLOSE_JS, encoding="utf-8")
@@ -158,8 +182,9 @@ class TagPeekNodeTest(unittest.TestCase):
                                timeout=120, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr[-2000:])
         got = json.loads(r.stdout.strip().splitlines()[-1])
-        self.assertTrue(got["popEl"], "나감 뒤 닫기 타이머가 돌지 않았다")
-        self.assertEqual(got["left"], 0, "새 창 문서에 팝업이 남았다")
+        for where in ("popOut", "main"):
+            self.assertEqual(got[where]["stays"], 1, f"{where}: 커서가 팝업 안에 있는데 닫혔다")
+            self.assertEqual(got[where]["after"], 0, f"{where}: 커서가 팝업 밖으로 나갔는데 남았다")
 
     def test_main_js_parses(self):
         r = subprocess.run(["node", "--check", str(MAIN_JS)], capture_output=True, text=True, timeout=120)

@@ -1159,6 +1159,7 @@ module.exports = class TagPeekPlugin extends Plugin {
   onHover(ev) {
     const t = isEl(ev.target) ? ev.target : null;
     if (!t) return;
+    this.overEl = t; // 커서가 마지막으로 들어온 자리 — 새 창에서 감시의 둘째 증인(startPopWatch)
 
     // 팝업 «안» 으로 들어오면 닫기를 멈춘다 — 안에서 읽을 수 있어야 한다
     if (this.popEl && t.closest("." + POP_CLASS)) {
@@ -1194,6 +1195,7 @@ module.exports = class TagPeekPlugin extends Plugin {
   }
 
   onHoverOut(ev) {
+    if (!ev.relatedTarget) this.overEl = null; // 창 밖으로 나갔다 — 이 창에는 커서 아래가 없다
     const t = isEl(ev.target) ? ev.target : null;
     if (!t) return;
     if (!t.closest("." + REF_CLASS) && !t.closest("." + POP_CLASS)) return;
@@ -1429,6 +1431,15 @@ module.exports = class TagPeekPlugin extends Plugin {
         overRef = !!this.popAnchor && this.popAnchor.isConnected && this.popAnchor.matches(":hover");
       } catch (e) {
         return;
+      }
+      // 새 창(pop-out)에서는 `:hover` 가 커서를 못 본다 — 팝업 안에 있어도 «아니오» 라 1초 남짓에 닫혔다
+      // (2026-11-26 손 확인 «팝업 뜨고 1~2초사이에 바로 사라짐»). 그 창에서는 가리킴 사건이 남긴 자리를
+      // 둘째 증인으로 함께 본다 — 창 밖으로 나가면 onHoverOut 이 그 자리를 비운다. 본 창은 그대로 `:hover` 만.
+      const pop = this.popEl;
+      const last = this.overEl;
+      if (pop.ownerDocument !== document && last && last.isConnected) {
+        if (pop.contains(last)) overPop = true;
+        else if (this.popAnchor && this.popAnchor.contains(last)) overRef = true;
       }
       if (!overPop && !overRef) this.hidePopover();
     }, 400);

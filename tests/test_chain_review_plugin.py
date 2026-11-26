@@ -192,5 +192,58 @@ class DeployNotices(unittest.TestCase):
         self.assertEqual(left, [], "\n".join(left))
 
 
+STYLES_CSS = PLUGIN / "styles.css"
+
+
+class ChoosingAndCopying(unittest.TestCase):
+    """오른쪽 세 탭의 글을 고르고 복사한다 — 설계 DD-SK-13 · Phase 300(2026-11-26 사람 «… (선택, 복사, 붙여 넣기 안됨)»).
+
+    Obsidian 은 `body` 의 고르기를 끄고 자기 보기만 다시 연다 — 화면을 돌리지 못해 소스를 읽어 단언한다.
+    """
+
+    def rule(self, css: str, selector_part: str) -> str:
+        """`selector_part` 를 고르개에 품은 첫 규칙의 본문."""
+        for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):
+            if selector_part in m.group(1):
+                return m.group(2)
+        self.fail(f"{selector_part} 를 고르는 규칙이 없다")
+
+    def test_three_tab_bodies_take_a_choice(self):
+        css = STYLES_CSS.read_text(encoding="utf-8")
+        body = self.rule(css, ".cr-diff, .cr-progress, .cr-queue")
+        self.assertRegex(body, r"(?<!-)user-select:\s*text")
+        self.assertRegex(body, r"-webkit-user-select:\s*text")
+
+    def test_shown_marks_stay_out_of_a_copy(self):
+        """줄 번호 · 숨은번호 # · 덩어리 머리 · 목록 표지 · 알림 종류 · 머리 줄 · 안내 글 · 경계는 고를 수 없다."""
+        css = STYLES_CSS.read_text(encoding="utf-8")
+        m = re.search(r":is\(\.cr-diff, \.cr-progress, \.cr-queue\) :is\(([^)]*)\)\s*\{([^{}]*)\}", css)
+        self.assertIsNotNone(m, "세 탭 안의 표시 요소를 고르는 규칙")
+        marks = {x.strip() for x in m.group(1).split(",")}
+        for cls in (".cr-no", ".cr-anchor", ".cr-hunk", ".cr-r-mark", ".cr-r-callout-kind", ".cr-diff-head", ".cr-note", ".cr-empty"):
+            self.assertIn(cls, marks)
+        self.assertRegex(m.group(2), r"(?<!-)user-select:\s*none")
+
+    def test_side_by_side_chooses_in_the_started_column(self):
+        """좌우 나란히는 시작한 칸 쪽만 — 누른 칸을 표시하고, 반대 칸을 고를 수 없게 한다(원문 보기 · 꾸민 꼴 둘 다)."""
+        css = STYLES_CSS.read_text(encoding="utf-8")
+        old = self.rule(css, ".cr-diff.cr-pick-old")
+        self.assertRegex(old, r"(?<!-)user-select:\s*none")
+        self.assertRegex(css, r"\.cr-pick-old :is\(\.cr-split > \.cr-cell:nth-child\(even\), \.cr-r-split > :nth-child\(2\)\)")
+        self.assertRegex(css, r"\.cr-pick-new :is\(\.cr-split > \.cr-cell:nth-child\(odd\), \.cr-r-split > :nth-child\(1\)\)")
+        text = VIEW_TS.read_text(encoding="utf-8")
+        self.assertIn('this.diffEl.addEventListener("mousedown", (e) => this.pickColumn(e))', text)
+        m = re.search(r"\n  private pickColumn\(e: MouseEvent\): void \{(.*?)\n  \}", text, re.S)
+        self.assertIsNotNone(m)
+        self.assertIn('toggleClass("cr-pick-old"', m.group(1))
+        self.assertIn('toggleClass("cr-pick-new"', m.group(1))
+
+    def test_the_view_writes_no_clipboard_and_takes_no_paste(self):
+        """복사는 브라우저가 한다 — 화면은 클립보드에 쓰지 않고 복사 · 붙여 넣기 사건을 받지 않는다."""
+        src = "\n".join(p.read_text(encoding="utf-8") for p in (PLUGIN / "src").rglob("*.ts"))
+        for word in ("clipboardData", "navigator.clipboard", '"copy"', '"cut"', '"paste"', "contenteditable", "contentEditable"):
+            self.assertNotIn(word, src)
+
+
 if __name__ == "__main__":
     unittest.main()

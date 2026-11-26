@@ -381,3 +381,21 @@
 /* Where Tag Peek put its label (design DD-SK-18): its pointer, not this view's «?» of marks and links. */
 :is(.cr-r, .cr-prog-cells) .tag-peek-ref { cursor: pointer; }
 .cr-r-alias { border-radius: 2px; }
+
+/* Choosing and copying text (design DD-SK-13). Obsidian turns choosing off for the whole window (body) and turns it
+   back on only in its own views — a plugin view has to open its own. The three right-hand tabs' bodies take a choice;
+   what is shown but is not the document's text stays out of it, so a copy holds the text only. The browser copies —
+   this view writes nothing to the clipboard and takes no paste. */
+.cr-diff, .cr-progress, .cr-queue { user-select: text; -webkit-user-select: text; }
+:is(.cr-diff, .cr-progress, .cr-queue) :is(.cr-no, .cr-anchor, .cr-hunk, .cr-r-mark, .cr-r-callout-kind, .cr-diff-head, .cr-note, .cr-empty, .cr-split-border) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Side by side: only the column the choice started in (view.ts pickColumn marks it) — the rows hold an old cell and a
+   new cell in turn, so a free choice would copy the two texts line by line in turn. Raw view: cells alternate in the
+   grid (odd = old, even = new); rendered form: each row box holds the old column then the new one. */
+.cr-diff.cr-pick-old :is(.cr-split > .cr-cell:nth-child(even), .cr-r-split > :nth-child(2)),
+.cr-diff.cr-pick-new :is(.cr-split > .cr-cell:nth-child(odd), .cr-r-split > :nth-child(1)) {
+  user-select: none;
+  -webkit-user-select: none;
+}

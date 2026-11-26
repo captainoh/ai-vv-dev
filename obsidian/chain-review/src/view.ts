@@ -236,6 +236,7 @@ export class ChainReviewView extends ItemView {
     // The diff and, beside its scrollbar, the bar of change marks (design DD-SK-13).
     this.diffRowEl = right.createDiv({ cls: "cr-diff-row" });
     this.diffEl = this.diffRowEl.createDiv({ cls: "cr-diff" });
+    this.diffEl.addEventListener("mousedown", (e) => this.pickColumn(e)); // side by side: choose in one column only
     // The heading list of the rendered form sits between the diff and the bar of change marks (design DD-SK-18),
     // with a border to its left that sets its width (design DD-SK-13 border norm).
     this.buildTocBorder(this.diffRowEl.createDiv({ cls: "cr-toc-handle" }));
@@ -1816,6 +1817,27 @@ export class ChainReviewView extends ItemView {
   }
 
   /** A line-number cell — empty when the line is not on that side. Not selectable, so copying takes text only. */
+  /**
+   * Side by side, a text choice stays in the column it started in (design DD-SK-13 choosing and copying): pressing in
+   * an old or new column marks the diff so that the other column takes no choice until the next press (styles.css
+   * `.cr-pick-old` · `.cr-pick-new`). The raw view's cells alternate old · new in the grid; the rendered form's row
+   * boxes hold the old column then the new one. A press anywhere else clears the mark. Nothing is copied here — the
+   * browser copies what is chosen.
+   */
+  private pickColumn(e: MouseEvent): void {
+    if (e.button !== 0) return;
+    const at = e.target instanceof Element ? e.target : null;
+    let side: "old" | "new" | null = null;
+    const cell = at?.closest(".cr-split > .cr-cell");
+    if (cell?.parentElement) side = Array.prototype.indexOf.call(cell.parentElement.children, cell) % 2 === 0 ? "old" : "new";
+    else {
+      const col = at?.closest(".cr-r-split > *");
+      if (col?.parentElement) side = col.parentElement.firstElementChild === col ? "old" : "new";
+    }
+    this.diffEl.toggleClass("cr-pick-old", side === "old");
+    this.diffEl.toggleClass("cr-pick-new", side === "new");
+  }
+
   private lineNo(target: HTMLElement, n: number | null): void {
     target.createSpan({ cls: "cr-no", text: n === null ? "" : String(n) });
   }

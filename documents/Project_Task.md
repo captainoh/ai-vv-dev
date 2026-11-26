@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 체계 규칙 파일 `042_non_chain.md` 나누기(`검사 D69`) | 계획 단계 — 멈춤 «042 나누기 계획» 앞 | [진척](Works/non_chain_042_split/work_task.md)<!--r221043104177--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

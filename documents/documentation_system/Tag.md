@@ -1811,11 +1811,11 @@ tag: t185390181258
 | doc-work §1.0 | `689075837980` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.0 내가 «안 만든 것» 을 만났을 때 — 먼저 무엇이 … | 1 |
 | doc-work §1.1 | `750537206792` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.1 판정하지 않는다 — 3종을 다 만든다 (체계 v7.2… | 8 |
 | doc-work §1.2 | `459597609410` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.2 위치 판정 | 9 |
-| doc-work §1.3 | `194771593753` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.3 사슬 문서를 여나 — 열면 «위층부터» | 55 |
+| doc-work §1.3 | `194771593753` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.3 사슬 문서를 여나 — 열면 «위층부터» | 56 |
 | doc-work §1.4 | `450158098393` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.4 골격 생성 | 2 |
 | doc-work §1.5 | `402430726297` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.5 상위 링크 판정 | 39 |
 | doc-work §1.6 | `960668980829` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.6 `Project_Task.md` 등록 | 11 |
-| doc-work §1.7 | `155400701074` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.7 Tag 를 손댈 때 — 먼저 본다 | 48 |
+| doc-work §1.7 | `155400701074` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.7 Tag 를 손댈 때 — 먼저 본다 | 49 |
 | doc-work §1.8 | `408603174538` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 1.8 조정자 AI 세션에게 지시를 받았을 때 — 작업자 A… | 29 |
 | doc-work §2 | `333211666110` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2. 종료 모드 | 4 |
 | doc-work §2.0 | `279194350569` | doc-work |  | 자동 | [SKILL.md](../../skills/doc-work/SKILL.md) | 2.0 사슬 문서를 «먼저» 본다 🔴 | 6 |
@@ -3586,6 +3586,7 @@ tag: t185390181258
 | walkthrough | `607002880145` |  |  | 수동 | [walkthrough.md](../Works/chain_review_units/walkthrough.md) | (파일) | 5 |
 | walkthrough | `610697760920` |  |  | 수동 | [walkthrough.md](../Works/mapping_table_parse/walkthrough.md) | (파일) | 6 |
 | walkthrough | `611514891188` |  |  | 수동 | [walkthrough.md](../Works/subtree_split_fallback/walkthrough.md) | (파일) | 4 |
+| walkthrough | `611782522691` |  |  | 수동 | [walkthrough.md](../Works/non_chain_042_split/walkthrough.md) | (파일) | 2 |
 | walkthrough | `612103750557` |  |  | 수동 | [walkthrough.md](../Works/project_task_changelog_split/walkthrough.md) | (파일) | 6 |
 | walkthrough | `613244616409` |  |  | 수동 | [walkthrough.md](../Works/skills_bundle_q482_q487_q490/walkthrough.md) | (파일) | 11 |
 | walkthrough | `613345222229` |  |  | 수동 | [walkthrough.md](../Works/external_alias_sync/walkthrough.md) | (파일) | 6 |
@@ -3818,6 +3819,7 @@ tag: t185390181258
 | work_plan | `119784181029` |  |  | 수동 | [work_plan.md](../Works/rm_chain_cleanup/work_plan.md) | (파일) | 7 |
 | work_plan | `120207964480` |  |  | 수동 | [work_plan.md](../Works/parallel_bundles_w19/work_plan.md) | (파일) | 13 |
 | work_plan | `121481306136` |  |  | 수동 | [work_plan.md](../Works/syrs_flat_form_and_template_sync/work_plan.md) | (파일) | 2 |
+| work_plan | `122435674009` |  |  | 수동 | [work_plan.md](../Works/non_chain_042_split/work_plan.md) | (파일) | 2 |
 | work_plan | `124300303612` |  |  | 수동 | [work_plan.md](../Works/edition_drift_alarm/work_plan.md) | (파일) | 6 |
 | work_plan | `125630853975` |  |  | 수동 | [work_plan.md](../Works/surface_s1_precision/work_plan.md) | (파일) | 8 |
 | work_plan | `127865929220` |  |  | 수동 | [work_plan.md](../Works/antigravity_hook_port/work_plan.md) | (파일) | 1 |
@@ -4367,6 +4369,7 @@ tag: t185390181258
 | work_task | `207097437753` |  |  | 수동 | [work_task.md](../Works/subtree_split_fallback/work_task.md) | (파일) | 0 |
 | work_task | `208471101230` |  |  | 수동 | [work_task.md](../Works/chain_review_popout/work_task.md) | (파일) | 4 |
 | work_task | `210176891966` |  |  | 수동 | [work_task.md](../Works/source_key_resolution/work_task.md) | (파일) | 1 |
+| work_task | `221043104177` |  |  | 수동 | [work_task.md](../Works/non_chain_042_split/work_task.md) | (파일) | 2 |
 | work_task | `221425011463` |  |  | 수동 | [work_task.md](../Works/format_section_split/work_task.md) | (파일) | 0 |
 | work_task | `222431242108` |  |  | 수동 | [work_task.md](../Works/adr_closed_queue_row/work_task.md) | (파일) | 1 |
 | work_task | `223954963569` |  |  | 수동 | [work_task.md](../Works/ledger_worktree_ops_q458_q460/work_task.md) | (파일) | 6 |
@@ -4822,7 +4825,7 @@ tag: t185390181258
 | 공개사본clone | `273156711016` | 공개사본clone |  | 수동 | [public_export.md](../Guide/public_export.md) | 7. 보낸 뒤 — 같은 장치의 공개 사본 clone | 4 |
 | 관계검사기 | `464105706355` | 관계검사기 |  | 수동 | [040_relation.md](../SDD/020_SDD_rule_monitoring/040_relation.md) | 4. 관계 검사기 — 범주 `A+` ·· 이행 | 7 |
 | 규약3층 | `114306707585` | 규약3층 |  | 수동 | [130_applicator.md](../SDD/010_SDD_deploy/130_applicator.md) | 13.3 규약 3층 — 같은 원칙을 왜 세 곳에 두나 | 3 |
-| 꼴고르기 | `360079279269` | 꼴고르기 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 어느 꼴로 나누나 — 진입 파일 경로를 지키는 꼴이 기본이다… | 15 |
+| 꼴고르기 | `360079279269` | 꼴고르기 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 어느 꼴로 나누나 — 진입 파일 경로를 지키는 꼴이 기본이다… | 16 |
 | 끊김따로 | `786231764031` | 끊김따로 |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.5 끊김은 «따로» 잰다 — `검사 D25` (2026… | 3 |
 | 나누기절차 | `273417193971` | 나누기절차 |  | 수동 | [050_procedures.md](../SDD/030_SDD_skills/050_procedures.md) | 5.4 커진 문서를 나누는 절차도 부를 수 있어야 한다 — | 5 |
 | 누적정정 | `894995930484` | 누적정정 |  | 수동 | [060_lifecycle.md](060_lifecycle.md) | 6.3.1 누적 문서의 **정정** — 옛 항목은 두고 정정… | 9 |
@@ -4842,7 +4845,7 @@ tag: t185390181258
 | 머리글표선언 | `352123207082` | 머리글표선언 |  | 수동 | [050_format.md](050_format.md) | 선언 — 어느 표가 머리글 표인지 «밝힌다» (이 문서 v8… | 4 |
 | 목적칸 | `429007638165` | 목적칸 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 둘째 칸은 «목적» 이다 — 이름이 아니다 (2026-08-… | 1 |
 | 무시규칙손으로 | `261749328486` | 무시규칙손으로 |  | 수동 | [035_secret_grades.md](../SDD/040_SDD_documentation_system/035_secret_grades.md) | 무시 규칙을 정책에서 짓지 않는다 | 0 |
-| 묶음병렬 | `397045887537` | 묶음병렬 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 4.8.11 묶음을 함께 열 때 — 공유 파일은 들이기 단계… | 58 |
+| 묶음병렬 | `397045887537` | 묶음병렬 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 4.8.11 묶음을 함께 열 때 — 공유 파일은 들이기 단계… | 59 |
 | 미정목록 | `708907531025` | 미정목록 |  | 수동 | [050_format.md](050_format.md) | 5.5.6 «미정» 목록 — `metrics.md` 의 한 … | 12 |
 | 박제지도 | `519830492315` | 박제지도 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 4.11.1 박제 지도 — `code_map/` (이 문서 … | 81 |
 | 밖참조 | `339827672678` | 밖참조 |  | 수동 | [052_reference.md](052_reference.md) | 저장소 «밖» 참조 — 2층으로 푼다 (2026-09-04 … | 4 |
@@ -4945,7 +4948,7 @@ tag: t185390181258
 | 체계 §4.12.1 | `989667223799` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.1 `glossary.md` — **수확은 자동, … | 18 |
 | 체계 §4.12.2 | `242670707620` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.2 저장소 루트 `README.md` — **담지 … | 31 |
 | 체계 §4.13 | `212867740441` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13 `Project_Task.md` — 프로젝트 전체 | 12 |
-| 체계 §4.13.1 | `498091526149` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 98 |
+| 체계 §4.13.1 | `498091526149` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 99 |
 | 체계 §4.13.2 | `263143846134` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 77 |
 | 체계 §4.13.3 | `781179298565` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.13.3 `feature_task` 를 Phase 별로 … | 43 |
 | 체계 §4.14 | `358220900784` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.14 `task` 문서의 3층 구조 | 51 |
@@ -4996,7 +4999,7 @@ tag: t185390181258
 | 체계 §5.6.1 | `337233200915` | 체계 |  | 자동 | [051_checks.md](051_checks.md) | 5.6.1 골격 문서(skeleton) — 사슬을 잇되 속이… | 63 |
 | 체계 §5.7 | `329403770371` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.7 네이밍 | 10 |
 | 체계 §5.7.1 | `674405830696` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.7.1 파일명은 영문으로 쓴다 (v8.1) | 26 |
-| 체계 §5.7.2 | `443776816272` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.7.2 번호 접두 — 세 경우 (v8.1 · 이 문서 `… | 23 |
+| 체계 §5.7.2 | `443776816272` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.7.2 번호 접두 — 세 경우 (v8.1 · 이 문서 `… | 24 |
 | 체계 §5.8 | `441713911741` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.8 가독성 | 0 |
 | 체계 §5.9 | `333758366061` | 체계 |  | 자동 | [050_format.md](050_format.md) | 5.9 추적성 링크 — 생애주기 사슬을 링크로 잇는다 | 180 |
 | 체계 §6 | `694602488538` | 체계 |  | 자동 | [060_lifecycle.md](060_lifecycle.md) | 6. 수명주기 — 3분류로 단순화 | 74 |
@@ -5011,7 +5014,7 @@ tag: t185390181258
 | 체계 §8.2 | `738893163210` | 체계 |  | 자동 | [070_traceability.md](070_traceability.md) | 8.2 기존 가이드 문서를 어떻게 정리하나 | 18 |
 | 체계 링크규칙 | `686728186292` | 체계 | 링크규칙 | 수동 | [052_reference.md](052_reference.md) | 링크는 Tag 의 «경로» 로만 건다 (이 문서 v8.111) | 29 |
 | 체계 진입점 §1 | `633659866866` | 체계 진입점 |  | 자동 | [README.md](README.md) | 1. 어디를 볼 것인가 | 1 |
-| 체계 진입점 §2 | `379045470857` | 체계 진입점 |  | 자동 | [README.md](README.md) | 2. 파일 지도 | 1 |
+| 체계 진입점 §2 | `379045470857` | 체계 진입점 |  | 자동 | [README.md](README.md) | 2. 파일 지도 | 2 |
 | 체계 진입점 §3 | `506280693822` | 체계 진입점 |  | 자동 | [README.md](README.md) | 3. 세 갈래로 갈라 둔 이유 | 1 |
 | 초기구간 | `555925399849` | 초기구간 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 초기 구간은 나누는 날 닫힌다 (이 문서 v8.247) | 9 |
 | 출력 스타일 §10 | `712172255039` | 출력 스타일 |  | 자동 | [readable-explanatory.md](../../profiles/claude/output-styles/readable-explanatory.md) | 10. 문맥은 «Tag 그래프» 로 연다 — `grep` 은… | 1 |
@@ -5031,7 +5034,7 @@ tag: t185390181258
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 13 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [050_procedures.md](../SDD/030_SDD_skills/050_procedures.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 1 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](130_edition.md) | 13.6 누가 판정하나 | 0 |
-| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 312 |
+| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 313 |
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 4 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 9 |

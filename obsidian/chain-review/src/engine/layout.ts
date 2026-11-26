@@ -195,11 +195,17 @@ export function clampTocWidth(want: number | null, rowWidth: number): number | n
 
 // ---------- one table in pieces (design DD-SK-18 — changed rows sit in their table) ----------
 
-/** A cell's share of the width counts its text up to this many characters — a long cell does not starve the rest. */
+/** A cell's share of the width counts its text up to this many columns — a long cell does not starve the rest. */
 export const TABLE_CELL_CAP = 40;
 
-/** A narrow column (a number, a mark) still gets this many characters' share. */
+/** A narrow column (a number, a mark) still gets this many columns' share. */
 export const TABLE_CELL_FLOOR = 3;
+
+/**
+ * The longest unbreakable word a column keeps on one line, in columns — a longer one (a run with no space) may break.
+ * Words are counted outside inline code: a path in code breaks anywhere.
+ */
+export const TABLE_WORD_CAP = 24;
 
 /**
  * Column widths (percent) for every table row of a rendering plan. A changed row is drawn apart from its unchanged
@@ -235,8 +241,10 @@ export function tableColumns(groups: Group[]): Map<Block, number[]> {
   for (const [b, key] of keyOf) {
     const w = weights.get(key) ?? [];
     (b.cells ?? []).forEach((c, j) => {
-      const n = Math.min(Math.max(inlineLength(c), TABLE_CELL_FLOOR), TABLE_CELL_CAP);
-      w[j] = Math.max(w[j] ?? TABLE_CELL_FLOOR, n);
+      // Its text's share, and never less than its longest word — a short head cell («항목», «변경 대상») beside a
+      // long path keeps its words on one line instead of one letter per line (2026-11-26 hand check).
+      const n = Math.min(Math.max(inlineWidth(c), TABLE_CELL_FLOOR), TABLE_CELL_CAP);
+      w[j] = Math.max(w[j] ?? TABLE_CELL_FLOOR, n, Math.min(longestWord(c), TABLE_WORD_CAP));
     });
     weights.set(key, w);
   }
@@ -250,13 +258,45 @@ export function tableColumns(groups: Group[]): Map<Block, number[]> {
   return out;
 }
 
-function inlineLength(xs: Inline[]): number {
+/** Screen columns of a text: a wide character (Hangul, CJK, full width) takes two, others one. */
+export function textWidth(s: string): number {
   let n = 0;
-  for (const x of xs) {
-    if (x.k === "text" || x.k === "code" || x.k === "anchor") n += x.k === "anchor" ? 1 : x.text.length;
-    else if (x.k !== "br") n += inlineLength(x.children);
+  for (const ch of s) {
+    const c = ch.codePointAt(0)!;
+    const wide = (c >= 0x1100 && c <= 0x115f) || (c >= 0x2e80 && c <= 0xa4cf) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0xf900 && c <= 0xfaff) || (c >= 0xfe30 && c <= 0xfe4f) || (c >= 0xff00 && c <= 0xff60) || (c >= 0xffe0 && c <= 0xffe6);
+    n += wide ? 2 : 1;
   }
   return n;
+}
+
+function inlineWidth(xs: Inline[]): number {
+  let n = 0;
+  for (const x of xs) {
+    if (x.k === "text" || x.k === "code" || x.k === "anchor") n += x.k === "anchor" ? 1 : textWidth(x.text);
+    else if (x.k !== "br") n += inlineWidth(x.children);
+  }
+  return n;
+}
+
+/** The widest space-separated word of a cell's text, outside inline code (a path in code may break anywhere). */
+function longestWord(xs: Inline[]): number {
+  let best = 0;
+  let run = 0; // a word may run across pieces («**변경** 대상» → «변경» then « 대상»)
+  const walk = (ys: Inline[]) => {
+    for (const x of ys) {
+      if (x.k === "text") {
+        const parts = x.text.split(/\s+/);
+        parts.forEach((p, i) => {
+          if (i > 0) run = 0;
+          run += textWidth(p);
+          best = Math.max(best, run);
+        });
+      } else if (x.k === "strong" || x.k === "em" || x.k === "link") walk(x.children);
+      else run = 0; // code, anchor, line break end a word
+    }
+  };
+  walk(xs);
+  return best;
 }
 
 // ---------- the queue tab's work folder (design DD-SK-19) ----------

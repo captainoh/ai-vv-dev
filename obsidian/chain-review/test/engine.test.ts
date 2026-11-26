@@ -24,7 +24,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextQueueFolder, rulerMarks, tableColumns, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextQueueFolder, rulerMarks, tableColumns, textWidth, TABLE_CELL_CAP, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, parseInline, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
@@ -1450,4 +1450,21 @@ test("progress tab: a head-table cell parses into the rendered form's pieces (de
   assert.equal(link.href, "../feature_plan.md");
   // Inline code stays code — not a link, not plain text.
   assert.deepEqual(parseInline(files[1], 0, 0, true).filter((x) => x.k === "code").map((x) => (x as { text: string }).text), ["view.ts", "layout.ts"]);
+});
+
+test("rendered form: a short head column keeps its longest word beside a long path (design DD-SK-18 · 2026-11-26)", () => {
+  assert.equal(textWidth("항목"), 4);
+  assert.equal(textWidth("a b"), 3);
+  const paths = Array.from({ length: 12 }, (_, i) => `\`obsidian/chain-review/src/part_${i}.ts\``).join(" · ");
+  const text = `| 항목 | 내용 |\n|------|------|\n| **변경 대상** | ${paths} |\n| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> |\n`;
+  const plan = renderPlan(text, text);
+  const cols = tableColumns(plan.groups);
+  const widths = [...cols.values()][0];
+  assert.equal(widths.length, 2);
+  // «변경» · «대상» are 4 columns each, the whole «변경 대상» 9 — the head column gets at least its longest word's
+  // share against a capped long column, so no word is split letter by letter.
+  const share = (100 * textWidth("변경")) / (textWidth("변경") + TABLE_CELL_CAP);
+  assert.ok(widths[0] >= share, `head column ${widths[0].toFixed(1)}% < ${share.toFixed(1)}%`);
+  assert.ok(widths[0] >= (100 * 9) / (9 + TABLE_CELL_CAP) - 1e-9); // its whole text, counted in screen columns
+  assert.ok(widths[1] > widths[0]);
 });

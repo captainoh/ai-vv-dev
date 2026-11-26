@@ -256,7 +256,10 @@
 .cr-prog-title { font-weight: var(--font-semibold); }
 .cr-prog-meta { color: var(--text-faint); font-size: var(--font-ui-smaller); }
 .cr-prog-table { border-collapse: collapse; margin: 4px 0; }
-.cr-prog-table th, .cr-prog-table td { border: 1px solid var(--background-modifier-border); padding: 2px 6px; vertical-align: top; }
+.cr-prog-table th, .cr-prog-table td { border: 1px solid var(--background-modifier-border); padding: 2px 6px; vertical-align: top; word-break: keep-all; }
+/* Words break only at spaces (Korean too) — a short head cell keeps «항목» on one line; a path in code breaks anywhere
+   instead of widening its column (2026-11-26 hand check — one letter per line beside a long path). */
+.cr-prog-table code, .cr-r-table code { overflow-wrap: anywhere; word-break: break-all; }
 .cr-prog-table th { background: var(--background-secondary); }
 
 /* Whole-line tints and hatched filler rows — as in the person's pictures of the whole-file view (design DD-SK-13). */
@@ -313,7 +316,7 @@
 .cr-r-item { margin: 0.15em 0; }
 .cr-r-mark { display: inline-block; min-width: 1.4em; color: var(--text-muted); }
 .cr-r-table { border-collapse: collapse; margin: 0; width: 100%; table-layout: fixed; } /* every piece of one table gets the same columns (layout.ts tableColumns) */
-.cr-r-table td, .cr-r-table th { overflow-wrap: anywhere; }
+.cr-r-table td, .cr-r-table th { overflow-wrap: anywhere; word-break: keep-all; } /* each column is at least its longest word wide (tableColumns) */
 .cr-r-table th, .cr-r-table td { border: 1px solid var(--background-modifier-border); padding: 2px 6px; vertical-align: top; }
 .cr-r-table th { background: var(--background-secondary); }
 .cr-r-quote { border-left: 3px solid var(--background-modifier-border); padding: 2px 8px; margin: 0.2em 0; color: var(--text-muted); }

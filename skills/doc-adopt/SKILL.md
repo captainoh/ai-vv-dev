@@ -98,6 +98,11 @@ pwsh install\bootstrap_profile.ps1 -WorkspaceRoot C:\<작업공간>    # 🔴 -W
 
 # 4) 도는지 본다 — 요약의 «마지막 줄» 까지 읽는다
 python <ai_agent_skills>\scripts\check_all.py --root . --quiet
+
+# 5) (선택) Obsidian 플러그인 둘(Chain Review · Tag Peek)을 쓸 때 — install §5
+#    보관함은 local.config.yaml 의 obsidian.vaults 에 적는다(없으면 -Vault <보관함 폴더>) · 켜기는 사람이 한다
+pwsh install\deploy_obsidian_plugin.ps1 -WhatIf -Language ko   # 어디에 무엇을 놓을지만 본다
+pwsh install\deploy_obsidian_plugin.ps1 -Language ko
 ```
 
 **작업공간 표지는 3) 의 부트스트랩이 심는다** — 루트의 `CLAUDE.md` · `GEMINI.md` 쌍이다(체계 `v8.169`).
@@ -121,6 +126,7 @@ git -C <ai_agent_skills> pull
 pwsh install\install.ps1            # 신규 skill · Antigravity(copy) · directives · transform
 pwsh install\install.ps1 -Prune     # 삭제·개명을 pull 했다면
 # Claude 는 /reload-plugins — 그 명령이 없는 판이면 /reload-skills
+pwsh install\deploy_obsidian_plugin.ps1 -Language ko   # Obsidian 플러그인을 쓰면 — 다시 놓아야 새 판이 뜬다(Obsidian 에서 껐다 켠다)
 ```
 
 **이 걸음을 빠뜨리면 새로 만든 skill 자체가 그 장치에서 안 보인다.**

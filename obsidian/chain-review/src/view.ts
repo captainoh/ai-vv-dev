@@ -1042,7 +1042,11 @@ export class ChainReviewView extends ItemView {
       branch: wt.branch ?? this.plugin.t("chain_review.detached"),
       folder: path.basename(wt.path),
     });
-    const sum = wtEl.createEl("summary", { text: this.plugin.t(total > 0 ? "chain_review.worktree_count" : "chain_review.worktree_unchanged", { label, total }) });
+    // A work folder with changes reads in another colour than «no change» — the same test that picks the label.
+    const sum = wtEl.createEl("summary", {
+      cls: total > 0 ? "cr-wt-changed" : undefined,
+      text: this.plugin.t(total > 0 ? "chain_review.worktree_count" : "chain_review.worktree_unchanged", { label, total }),
+    });
     sum.title = wt.path;
     if (wt.error) wtEl.createDiv({ cls: "cr-error", text: wt.error });
     if (wt.baseNote) wtEl.createDiv({ cls: "cr-note", text: this.plugin.t("chain_review.base_note", { note: this.plugin.say(wt.baseNote) }) });

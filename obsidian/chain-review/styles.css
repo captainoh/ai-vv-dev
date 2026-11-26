@@ -115,6 +115,8 @@
 .cr-tree summary { cursor: pointer; padding: 2px 0; }
 .cr-repo > summary { font-weight: var(--font-semibold); }
 .cr-wt { margin-left: 10px; }
+/* A work folder with changes (person 2026-11-26) — a theme colour that reads in light and dark, and not the link colour. */
+.cr-wt > summary.cr-wt-changed { color: var(--color-orange); }
 .cr-lane { margin-left: 12px; }
 .cr-lane-name { color: var(--text-muted); margin: 4px 0 2px; }
 

@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-documentation_system.doc_rules-211",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261126-9",
+  "issued_at": "2026-11-26T22:10:42",
+  "by": "local_caaa2ace-8960-4e8f-81dd-0c784639da91",
+  "purpose": "small instruction boundary - spec rules (2026-11-26)"
+}

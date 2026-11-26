@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| `Q-525` Tag Peek 원본을 이 저장소 하나로(aas 쪽 마무리) | 설계 층 — 멈춤 «Q-525 설계 승인» 앞 | [진척](Works/tag_peek_single_source/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

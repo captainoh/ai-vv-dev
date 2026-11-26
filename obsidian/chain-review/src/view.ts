@@ -6,8 +6,8 @@ import * as path from "node:path";
 import { QUEUE_DOC, Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, rulerMarks, SPLIT_RATIO_STEP, tableColumns } from "./engine/layout.ts";
-import type { RowKind, RowPlace } from "./engine/layout.ts";
+import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, nextQueueFolder, rowKind, rulerMarks, SPLIT_RATIO_STEP, tableColumns } from "./engine/layout.ts";
+import type { QueuePick, RowKind, RowPlace } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
 import { ProgressBook } from "./engine/progress.ts";
@@ -646,7 +646,7 @@ export class ChainReviewView extends ItemView {
       if (this.selected?.commit?.sha === c.sha && this.selected.file.path === f.path) fileRow.addClass("is-selected");
       fileRow.addEventListener("click", () => {
         this.selected = { repo, worktree: "", lane: "committed", file: f, commit: c };
-        this.chooseQueueFolder(repo, null);
+        this.chooseQueueFolder({ kind: "commit", repo });
         this.renderTree();
         this.renderHistory();
         void this.renderDiff();
@@ -748,20 +748,30 @@ export class ChainReviewView extends ItemView {
   }
 
   /**
-   * The chosen work folder follows the person's choice (design DD-SK-19): a document in the tree is in a work folder;
-   * a document picked from commit history keeps the chosen folder unless that was another repository's (or none) —
-   * then the commit's repository's original work folder. Redraws the queue tab when it is open and the folder changed.
+   * The chosen work folder follows the person's last press in the lists (design DD-SK-19 — the rule is the engine's
+   * `nextQueueFolder`). Redraws the queue tab when it is open and the folder changed; returns whether it changed.
    */
-  private chooseQueueFolder(repo: string, worktree: string | null): void {
-    let next = this.queueFolder;
-    if (worktree) next = { repo, worktree };
-    else if (!next || next.repo !== repo) {
-      const original = this.review?.reports.find((r) => r.repo === repo)?.worktrees.find((w) => w.isMain)?.path;
-      next = original ? { repo, worktree: original } : null;
-    }
+  private chooseQueueFolder(pick: QueuePick): boolean {
+    const originalOf = (repo: string) => this.review?.reports.find((r) => r.repo === repo)?.worktrees.find((w) => w.isMain)?.path ?? null;
+    const next = nextQueueFolder(this.queueFolder, pick, originalOf);
     const changed = next?.repo !== this.queueFolder?.repo || next?.worktree !== this.queueFolder?.worktree;
     this.queueFolder = next;
     if (changed && this.plugin.settings.rightTab === "queue") void this.renderQueue();
+    return changed;
+  }
+
+  /**
+   * A tree line's name as the place to choose a work folder for the queue tab (design DD-SK-19): pressing the name
+   * chooses and does not fold — the triangle before it folds. The tree redraws to show the chosen line.
+   */
+  private pickableName(summary: HTMLElement, text: string, pick: QueuePick): void {
+    const name = summary.createSpan({ cls: "cr-pick", text });
+    name.title = this.plugin.t("chain_review.queue_pick_title");
+    name.addEventListener("click", (ev) => {
+      ev.preventDefault(); // a click inside <summary> would fold it — the name only chooses
+      ev.stopPropagation();
+      if (this.chooseQueueFolder(pick)) this.renderTree();
+    });
   }
 
   /**
@@ -1005,7 +1015,8 @@ export class ChainReviewView extends ItemView {
     for (const rep of reports) {
       const repoEl = tree.createEl("details", { cls: "cr-repo" });
       this.keepFold(repoEl, `r\0${rep.repo}`, true);
-      const sum = repoEl.createEl("summary", { text: path.basename(rep.repo) });
+      const sum = repoEl.createEl("summary");
+      this.pickableName(sum, path.basename(rep.repo), { kind: "repo", repo: rep.repo }); // its original work folder
       sum.title = rep.repo;
       if (rep.error) repoEl.createDiv({ cls: "cr-error", text: rep.error });
       for (const wt of rep.worktrees) this.renderWorktree(repoEl, rep, wt);
@@ -1043,9 +1054,12 @@ export class ChainReviewView extends ItemView {
       folder: path.basename(wt.path),
     });
     // A work folder with changes reads in another colour than «no change» — the same test that picks the label.
-    const sum = wtEl.createEl("summary", {
-      cls: total > 0 ? "cr-wt-changed" : undefined,
-      text: this.plugin.t(total > 0 ? "chain_review.worktree_count" : "chain_review.worktree_unchanged", { label, total }),
+    const chosen = this.queueFolder?.repo === rep.repo && this.queueFolder.worktree === wt.path;
+    const sum = wtEl.createEl("summary", { cls: [total > 0 ? "cr-wt-changed" : "", chosen ? "is-chosen" : ""].join(" ").trim() || undefined });
+    this.pickableName(sum, this.plugin.t(total > 0 ? "chain_review.worktree_count" : "chain_review.worktree_unchanged", { label, total }), {
+      kind: "worktree",
+      repo: rep.repo,
+      worktree: wt.path,
     });
     sum.title = wt.path;
     if (wt.error) wtEl.createDiv({ cls: "cr-error", text: wt.error });
@@ -1074,7 +1088,7 @@ export class ChainReviewView extends ItemView {
         if (this.isSelected(rep.repo, wt.path, lane, f)) row.addClass("is-selected");
         row.addEventListener("click", () => {
           this.selected = { repo: rep.repo, worktree: wt.path, lane, file: f, commit: null };
-          this.chooseQueueFolder(rep.repo, wt.path);
+          this.chooseQueueFolder({ kind: "document", repo: rep.repo, worktree: wt.path });
           this.renderTree();
           this.renderHistory();
           void this.renderDiff();

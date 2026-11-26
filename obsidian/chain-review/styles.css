@@ -117,6 +117,10 @@
 .cr-wt { margin-left: 10px; }
 /* A work folder with changes (person 2026-11-26) — a theme colour that reads in light and dark, and not the link colour. */
 .cr-wt > summary.cr-wt-changed { color: var(--color-orange); }
+/* The queue tab's work folder is chosen by a line's name (design DD-SK-19) — the chosen line shares the selected background. */
+.cr-pick { cursor: pointer; }
+.cr-pick:hover { text-decoration: underline; }
+.cr-wt > summary.is-chosen { background: var(--background-modifier-active-hover); border-radius: 3px; }
 .cr-lane { margin-left: 12px; }
 .cr-lane-name { color: var(--text-muted); margin: 4px 0 2px; }
 

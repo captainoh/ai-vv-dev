@@ -24,7 +24,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, rulerMarks, tableColumns, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextQueueFolder, rulerMarks, tableColumns, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
@@ -1395,4 +1395,26 @@ test("rendered form: a table's separator line is never drawn as a row (design DD
   // A line after a table that only looks like a separator but is a rule («---») does not make a header.
   const ruled = parseBlocks("| x | y |\n---\n");
   assert.equal(ruled.filter((b) => b.kind === "row" && b.header).length, 0);
+});
+
+test("queue tab: the last pressed in the lists picks the work folder (design DD-SK-19)", () => {
+  const originals: Record<string, string> = { "/r/a": "/r/a", "/r/b": "/r/b" };
+  const originalOf = (repo: string) => originals[repo] ?? null;
+  const wtA2 = { repo: "/r/a", worktree: "/w/a-2" };
+  // Nothing chosen yet: a work folder line, a repository line, a document, a commit each pick something.
+  assert.deepEqual(nextQueueFolder(null, { kind: "worktree", repo: "/r/a", worktree: "/w/a-2" }, originalOf), wtA2);
+  assert.deepEqual(nextQueueFolder(null, { kind: "repo", repo: "/r/b" }, originalOf), { repo: "/r/b", worktree: "/r/b" });
+  assert.deepEqual(nextQueueFolder(null, { kind: "document", repo: "/r/a", worktree: "/w/a-2" }, originalOf), wtA2);
+  assert.deepEqual(nextQueueFolder(null, { kind: "commit", repo: "/r/a" }, originalOf), { repo: "/r/a", worktree: "/r/a" });
+  // A repository line always goes to the original work folder, even over another folder of the same repository.
+  assert.deepEqual(nextQueueFolder(wtA2, { kind: "repo", repo: "/r/a" }, originalOf), { repo: "/r/a", worktree: "/r/a" });
+  // A commit of the same repository keeps the chosen folder; another repository's commit takes its original folder.
+  assert.deepEqual(nextQueueFolder(wtA2, { kind: "commit", repo: "/r/a" }, originalOf), wtA2);
+  assert.deepEqual(nextQueueFolder(wtA2, { kind: "commit", repo: "/r/b" }, originalOf), { repo: "/r/b", worktree: "/r/b" });
+  // The last pressed wins: a work folder line after a repository line.
+  const afterRepo = nextQueueFolder(null, { kind: "repo", repo: "/r/a" }, originalOf);
+  assert.deepEqual(nextQueueFolder(afterRepo, { kind: "worktree", repo: "/r/a", worktree: "/w/a-2" }, originalOf), wtA2);
+  // An unknown original: a repository line keeps what was chosen, a commit with nothing to keep gives nothing.
+  assert.deepEqual(nextQueueFolder(wtA2, { kind: "repo", repo: "/r/x" }, originalOf), wtA2);
+  assert.equal(nextQueueFolder(null, { kind: "commit", repo: "/r/x" }, originalOf), null);
 });

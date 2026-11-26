@@ -258,3 +258,32 @@ function inlineLength(xs: Inline[]): number {
   }
   return n;
 }
+
+// ---------- the queue tab's work folder (design DD-SK-19) ----------
+
+/** A work folder the queue tab reads `documents/Project_Task.md` from. */
+export interface QueueFolder {
+  repo: string;
+  worktree: string;
+}
+
+/** What the person last pressed in the review screen's lists — each one picks the queue tab's work folder its own way. */
+export type QueuePick =
+  | { kind: "worktree"; repo: string; worktree: string } // a work folder line's name
+  | { kind: "repo"; repo: string } // a repository line's name — its original work folder
+  | { kind: "document"; repo: string; worktree: string } // a document in a work folder
+  | { kind: "commit"; repo: string }; // a document picked from commit history
+
+/**
+ * The queue tab's work folder after a pick (design DD-SK-19): the last pressed wins. A work folder line or a document
+ * gives its work folder; a repository line gives that repository's original work folder; a document from commit
+ * history keeps the chosen folder when it is the same repository's, else (another repository, or none yet) that
+ * repository's original work folder. `originalOf` names a repository's original work folder, null when unknown.
+ */
+export function nextQueueFolder(current: QueueFolder | null, pick: QueuePick, originalOf: (repo: string) => string | null): QueueFolder | null {
+  if (pick.kind === "worktree" || pick.kind === "document") return { repo: pick.repo, worktree: pick.worktree };
+  if (pick.kind === "commit" && current && current.repo === pick.repo) return current;
+  const original = originalOf(pick.repo);
+  if (original) return { repo: pick.repo, worktree: original };
+  return pick.kind === "repo" ? current : null;
+}

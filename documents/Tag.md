@@ -423,12 +423,12 @@ tag: t299259570106
 | DD-SK-10 | `247360954822` | DD-SK-10 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.9 막힌 작업자 AI 세션 알아보기 ( · DD-SK… | 17 |
 | DD-SK-11 | `341076145645` | DD-SK-11 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.10 표면 검토를 누가 맡나 — 그 저장소에 꾸러미가… | 29 |
 | DD-SK-12 | `510474408079` | DD-SK-12 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( … | 58 |
-| DD-SK-13 | `437301324414` | DD-SK-13 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12 검토 화면 — 사람이 사슬 문서의 변경을 직접 … | 238 |
+| DD-SK-13 | `437301324414` | DD-SK-13 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12 검토 화면 — 사람이 사슬 문서의 변경을 직접 … | 239 |
 | DD-SK-14 | `884316655371` | DD-SK-14 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.1 커밋 이력 보기 ( · DD-SK-14) | 11 |
 | DD-SK-15 | `396503242110` | DD-SK-15 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.2 화면 글의 언어 ( · · DD-SK-15) | 9 |
 | DD-SK-16 | `346509778346` | DD-SK-16 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.3 진행 상태 보기 ( · DD-SK-16) | 40 |
 | DD-SK-17 | `453156745323` | DD-SK-17 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.4 저절로 다시 읽기 ( · DD-SK-17) | 30 |
-| DD-SK-18 | `633947974302` | DD-SK-18 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.5 꾸민 꼴 보기와 제목 목록 ( · · · ·… | 49 |
+| DD-SK-18 | `633947974302` | DD-SK-18 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.5 꾸민 꼴 보기와 제목 목록 ( · · · ·… | 50 |
 | DD-SK-19 | `437622590010` | DD-SK-19 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.6 대기열 문서 보기 ( · DD-SK-19) | 27 |
 | DD-TM-01 | `504749541962` | DD-TM-01 |  | 수동 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 29 |
 | DD-TM-02 | `924630875732` | DD-TM-02 |  | 수동 | [130_applicator.md](SDD/010_SDD_deploy/130_applicator.md) | 13. 프로필 «적용기» 아키텍처 — 적용기 실행 경로 (D… | 22 |
@@ -457,7 +457,7 @@ tag: t299259570106
 | DD-TT-11 | `155865516680` | DD-TT-11 |  | 수동 | [100_anchor_alias.md](SDD/050_SDD_tag_tool/100_anchor_alias.md) | 13. 자기 절 참조의 별명 — 앞머리를 «비운 채» 둔다 … | 11 |
 | DD-TT-12 | `166118996311` | DD-TT-12 |  | 수동 | [140_context.md](SDD/050_SDD_tag_tool/140_context.md) | 14. 번호 하나로 절을 연다 — 본문과 이웃을 한 번에 (… | 7 |
 | DD-TT-13 | `131723856081` | DD-TT-13 |  | 수동 | [030_scope_modes.md](SDD/050_SDD_tag_tool/030_scope_modes.md) | 3.7 비밀 등급 폴더 — 훑지 않고, 그리로 가는 참조는 … | 11 |
-| DD-TT-14 | `678006650716` | DD-TT-14 |  | 수동 | [160_tag_peek.md](SDD/050_SDD_tag_tool/160_tag_peek.md) | 16. 읽는 화면에서 번호를 따라간다 — 편집기 plugin… | 41 |
+| DD-TT-14 | `678006650716` | DD-TT-14 |  | 수동 | [160_tag_peek.md](SDD/050_SDD_tag_tool/160_tag_peek.md) | 16. 읽는 화면에서 번호를 따라간다 — 편집기 plugin… | 43 |
 | Feature구성 | `554792231098` | Feature구성 |  | 수동 | [020_SDD_rule_monitoring.md](SDD/020_SDD_rule_monitoring.md) | 12. Feature 구성 — 이 설계를 누가 이행하나 | 6 |
 | H1시작절차 | `882574952911` | H1시작절차 |  | 수동 | [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md) | 3.6 hook `H1` — 세션 시작 절차를 띄운다 () | 3 |
 | H2확장 | `624051512088` | H2확장 |  | 수동 | [031_hook_doc.md](SDD/020_SDD_rule_monitoring/031_hook_doc.md) | 3.7 hook `H2` 확장 — 문서가 «새로» 생겼다고 … | 8 |
@@ -2269,7 +2269,7 @@ tag: t299259570106
 | feature_plan | `532428285252` |  |  | 수동 | [feature_plan.md](Implementation/tag_tool/gen_tags/feature_plan.md) | (파일) | 23 |
 | feature_plan | `549921881512` |  |  | 수동 | [feature_plan.md](Implementation/documentation_system/edition_migration/feature_plan.md) | (파일) | 6 |
 | feature_plan | `580529733832` |  |  | 수동 | [feature_plan.md](Implementation/deploy/profile_bootstrap/feature_plan.md) | (파일) | 20 |
-| feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 114 |
+| feature_plan | `682138365086` |  |  | 수동 | [feature_plan.md](Implementation/skills/doc_procedure/feature_plan.md) | (파일) | 115 |
 | feature_plan | `709545326309` |  |  | 수동 | [feature_plan.md](Implementation/deploy/asset_sync/feature_plan.md) | (파일) | 15 |
 | feature_plan | `768323328709` |  |  | 수동 | [feature_plan.md](Implementation/rule_monitoring/answer_checker/feature_plan.md) | (파일) | 7 |
 | feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 52 |

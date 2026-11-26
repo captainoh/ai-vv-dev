@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 검토 화면 — 꾸민 꼴 표 열 폭 · 잠긴 «파일 전체» · 새 창 Tag Peek 크기 조절 | 코드 · 시험 끝 · 손 확인 앞 | [Phase 298](Implementation/skills/doc_procedure/feature_task/phase_298.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

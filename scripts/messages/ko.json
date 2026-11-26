@@ -714,6 +714,7 @@
   "chain_review.range_new": "새 {from}–{to}",
   "chain_review.layout_whole": "파일 전체",
   "chain_review.layout_rendered": "꾸민 꼴",
+  "chain_review.layout_whole_locked": "꾸민 꼴에서는 늘 파일 전체입니다 — 끄려면 «꾸민 꼴» 을 끄세요",
   "chain_review.rendered_toc": "목차",
   "chain_review.rendered_toc_changed": "이 절 안에 바뀐 곳이 있다",
   "chain_review.rendered_too_big": "문서가 {lines}줄이라 꾸민 꼴로 그리지 않았다(상한 {cap}줄) — 원문 보기로 보인다",

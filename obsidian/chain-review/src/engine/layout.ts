@@ -207,13 +207,22 @@ export const TABLE_CELL_FLOOR = 3;
  */
 export const TABLE_WORD_CAP = 24;
 
+/** A cell's padding and border in pixels (styles.css `.cr-r-table td` — 6px each side, one border) — added to its words. */
+export const TABLE_CELL_PAD_PX = 14;
+
+/** One drawn column: its share of the table (percent) and the screen columns its longest word needs. */
+export interface TableColumn {
+  share: number;
+  min: number;
+}
+
 /**
- * Column widths (percent) for every table row of a rendering plan. A changed row is drawn apart from its unchanged
+ * Column widths (share and minimum) for every table row of a rendering plan. A changed row is drawn apart from its unchanged
  * neighbours (old above new, or in two columns), so one source table becomes several drawn tables. Each piece gets
  * the widths of the whole table it came from — the drawn columns line up across pieces. An old row belongs to the
  * table of the new rows beside it in its changed group, else the table touching that group above or below.
  */
-export function tableColumns(groups: Group[]): Map<Block, number[]> {
+export function tableColumns(groups: Group[]): Map<Block, TableColumn[]> {
   const isRow = (b: Block | undefined): b is Block => !!b && b.kind === "row";
   const newKey = (b: Block) => `n${b.table ?? 0}`;
   const oldKeys = new Map<number, string>();
@@ -238,24 +247,57 @@ export function tableColumns(groups: Group[]): Map<Block, number[]> {
     }
   }
   const weights = new Map<string, number[]>();
+  const mins = new Map<string, number[]>();
   for (const [b, key] of keyOf) {
     const w = weights.get(key) ?? [];
+    const m = mins.get(key) ?? [];
     (b.cells ?? []).forEach((c, j) => {
-      // Its text's share, and never less than its longest word — a short head cell («항목», «변경 대상») beside a
-      // long path keeps its words on one line instead of one letter per line (2026-11-26 hand check).
+      // Its text's share — a share alone can still leave a short column narrower than its word (a 5-column table in
+      // half a pane: «case» got 2.4%, 15px — 2026-11-26 hand check), so the longest word is kept apart as a minimum
+      // that fitColumns holds in pixels.
       const n = Math.min(Math.max(inlineWidth(c), TABLE_CELL_FLOOR), TABLE_CELL_CAP);
-      w[j] = Math.max(w[j] ?? TABLE_CELL_FLOOR, n, Math.min(longestWord(c), TABLE_WORD_CAP));
+      const word = Math.min(longestWord(c), TABLE_WORD_CAP);
+      w[j] = Math.max(w[j] ?? TABLE_CELL_FLOOR, n, word);
+      m[j] = Math.max(m[j] ?? 1, word);
     });
     weights.set(key, w);
+    mins.set(key, m);
   }
-  const widths = new Map<string, number[]>();
+  const widths = new Map<string, TableColumn[]>();
   for (const [key, w] of weights) {
     const sum = w.reduce((a, x) => a + x, 0) || 1;
-    widths.set(key, w.map((x) => (100 * x) / sum));
+    const m = mins.get(key)!;
+    widths.set(key, w.map((x, j) => ({ share: (100 * x) / sum, min: m[j] ?? 1 })));
   }
-  const out = new Map<Block, number[]>();
+  const out = new Map<Block, TableColumn[]>();
   for (const [b, key] of keyOf) out.set(b, widths.get(key)!);
   return out;
+}
+
+/**
+ * Pixel widths of a table's columns in a box `width` pixels wide, one screen column being `colPx` pixels: each column
+ * keeps its share, but never less than its longest word plus the cell's padding. Columns held at their minimum leave
+ * the rest of the width to the others by their shares. When the minimums alone are wider than the box, the columns get
+ * their minimums and the table is wider than the box (it scrolls sideways there). Pieces of one table in boxes of one
+ * width get the same widths — the columns still line up. The browser cannot do this itself: a fixed-layout table
+ * ignores a column width that mixes percent with a length (Chromium 156, 2026-11-26 probe — `max(%, …)`,
+ * `calc(% + px)` fall back to equal columns).
+ */
+export function fitColumns(cols: TableColumn[], width: number, colPx: number): number[] {
+  const floor = cols.map((c) => c.min * colPx + TABLE_CELL_PAD_PX);
+  const held = new Set<number>();
+  for (;;) {
+    const free = width - [...held].reduce((a, i) => a + floor[i], 0);
+    const open = cols.map((_, i) => i).filter((i) => !held.has(i));
+    const shares = open.reduce((a, i) => a + cols[i].share, 0);
+    const short = open.filter((i) => (shares > 0 ? (cols[i].share / shares) * free : 0) < floor[i]);
+    if (short.length === 0 && open.length > 0) {
+      return cols.map((c, i) => (held.has(i) ? floor[i] : (c.share / shares) * free));
+    }
+    if (short.length === 0) return floor;
+    for (const i of short) held.add(i);
+    if (held.size === cols.length) return floor;
+  }
 }
 
 /** Screen columns of a text: a wide character (Hangul, CJK, full width) takes two, others one. */

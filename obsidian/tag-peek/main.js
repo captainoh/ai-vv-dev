@@ -1323,10 +1323,15 @@ module.exports = class TagPeekPlugin extends Plugin {
    *
    * 끄는 동안에는 «닫지 않는다» — 손이 팝업 밖으로 나가도 마찬가지다.
    * 다 끌고 나서야 그 크기를 설정에 되돌려 저장하므로, 설정 탭과 갈라지지 않는다.
+   *
+   * 끄는 사건은 팝업이 있는 창의 문서에서 받는다 — 새 창(pop-out)의 끌기는 본 창 문서에 오지 않는다
+   * (설계 DD-TT-14 «새 창에서도 같다» · 2026-11-26 손 확인 «popup 된 창에서 창의 크기 조절이 안됨.»).
    */
   startResize(ev, pop) {
     ev.preventDefault();
     ev.stopPropagation();
+    const doc = pop.ownerDocument || window.document;
+    const win = doc.defaultView || window;
 
     this.resizing = true;
     this.cancelClose();
@@ -1348,20 +1353,20 @@ module.exports = class TagPeekPlugin extends Plugin {
     };
 
     const onUp = () => {
-      document.removeEventListener("mousemove", onMove, true);
-      document.removeEventListener("mouseup", onUp, true);
+      doc.removeEventListener("mousemove", onMove, true);
+      doc.removeEventListener("mouseup", onUp, true);
       pop.classList.remove("is-resizing");
       this.resizing = false;
       // 끌고 난 «직후의 click» 은 이동 명령이 아니다 — 삼킨다
       this.justResized = true;
-      window.setTimeout(() => (this.justResized = false), 250);
+      win.setTimeout(() => (this.justResized = false), 250);
       // 커진 팝업이 화면 밖으로 나갔을 수 있다
       if (this.popEl === pop && this.popAnchor) this.positionPopover(pop, this.popAnchor);
       this.saveSettings();
     };
 
-    document.addEventListener("mousemove", onMove, true);
-    document.addEventListener("mouseup", onUp, true);
+    doc.addEventListener("mousemove", onMove, true);
+    doc.addEventListener("mouseup", onUp, true);
   }
 
   hidePopover() {

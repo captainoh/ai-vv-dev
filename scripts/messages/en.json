@@ -714,6 +714,7 @@
   "chain_review.range_new": "new {from}–{to}",
   "chain_review.layout_whole": "Whole file",
   "chain_review.layout_rendered": "Rendered",
+  "chain_review.layout_whole_locked": "The rendered form always shows the whole file — turn off «Rendered» to choose",
   "chain_review.rendered_toc": "Contents",
   "chain_review.rendered_toc_changed": "Something changed in this section",
   "chain_review.rendered_too_big": "The document has {lines} lines, so it is not rendered (limit {cap}) — shown as the raw view",

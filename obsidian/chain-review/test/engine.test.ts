@@ -24,7 +24,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextQueueFolder, rulerMarks, tableColumns, textWidth, TABLE_CELL_CAP, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextQueueFolder, rulerMarks, fitColumns, tableColumns, textWidth, TABLE_CELL_CAP, TABLE_CELL_PAD_PX, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, parseInline, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
@@ -1370,8 +1370,8 @@ test("rendered form: a changed table row gets its whole table's column widths (d
   const first = cols.get(rows[0])!;
   for (const r of rows) assert.deepEqual(cols.get(r), first, `row at line ${r.from}`);
   assert.equal(first.length, 3);
-  assert.ok(Math.abs(first.reduce((a, x) => a + x, 0) - 100) < 1e-9);
-  assert.ok(first[2] > first[0]); // the text column is wider than the date column
+  assert.ok(Math.abs(first.reduce((a, x) => a + x.share, 0) - 100) < 1e-9);
+  assert.ok(first[2].share > first[0].share); // the text column is wider than the date column
   // A table removed whole (no new rows beside it, nothing around) keeps its own widths.
   const gone = tableColumns(renderPlan("| a | b |\n|---|---|\n| 1 | 2 |\n", "").groups);
   assert.equal(gone.size, 2);
@@ -1464,9 +1464,36 @@ test("rendered form: a short head column keeps its longest word beside a long pa
   // «변경» · «대상» are 4 columns each, the whole «변경 대상» 9 — the head column gets at least its longest word's
   // share against a capped long column, so no word is split letter by letter.
   const share = (100 * textWidth("변경")) / (textWidth("변경") + TABLE_CELL_CAP);
-  assert.ok(widths[0] >= share, `head column ${widths[0].toFixed(1)}% < ${share.toFixed(1)}%`);
-  assert.ok(widths[0] >= (100 * 9) / (9 + TABLE_CELL_CAP) - 1e-9); // its whole text, counted in screen columns
-  assert.ok(widths[1] > widths[0]);
+  assert.ok(widths[0].share >= share, `head column ${widths[0].share.toFixed(1)}% < ${share.toFixed(1)}%`);
+  assert.ok(widths[0].share >= (100 * 9) / (9 + TABLE_CELL_CAP) - 1e-9); // its whole text, counted in screen columns
+  assert.ok(widths[1].share > widths[0].share);
+  assert.equal(widths[0].min, textWidth("변경")); // its longest word, apart from its share
+});
+
+test("rendered form: a short column keeps its word in pixels however narrow the box (Phase 298 · 2026-11-26 hand check)", () => {
+  // The shape of the case table in SDD_skills §5.5.4<!--r682768128807--> (055_coordinate.md): a short head column beside four long ones. As a share alone «case» got 2.4% — 15px in half a
+  // pane, one letter per line.
+  const long = "사람이 여는 문 · 시작(사람의 말 · 카드) · 자리(작업 폴더를 사람이 말한다) · 권한(작업자 창에서 승인)";
+  const text = `| case | 길 | 환경 | 문 | 누가 |\n|:-:|---|---|---|---|\n| 1 | ${long} | ${long} | ${long} | ${long} |\n`;
+  const plan = renderPlan(text, text);
+  const widths = [...tableColumns(plan.groups).values()][0];
+  assert.equal(widths[0].min, 4); // «case»
+  assert.ok(widths[0].share < 5);
+  const colPx = 8;
+  const floor = (i: number) => widths[i].min * colPx + TABLE_CELL_PAD_PX;
+  for (const box of [600, 1200]) {
+    const px = fitColumns(widths, box, colPx);
+    assert.ok(px[0] >= floor(0) - 1e-9, `box ${box}: «case» ${px[0].toFixed(1)}px < ${floor(0)}px`);
+    px.forEach((x, i) => assert.ok(x >= floor(i) - 1e-9, `box ${box}: column ${i}`));
+    const sum = px.reduce((a, x) => a + x, 0);
+    if (widths.reduce((a, _, i) => a + floor(i), 0) <= box) assert.ok(Math.abs(sum - box) < 1e-6); // fills the box
+    assert.ok(px[1] > px[0]); // a long column still gets more by its share
+  }
+  // Minimums wider than the box: every column at its minimum — the table is wider and scrolls sideways.
+  const tight = fitColumns(widths, 100, colPx);
+  tight.forEach((x, i) => assert.equal(x, floor(i)));
+  // Pieces of one table in boxes of one width get the same pixels — they still line up.
+  assert.deepEqual(fitColumns(widths, 600, colPx), fitColumns(widths, 600, colPx));
 });
 
 test("worddiff: a removed empty line right above a changed line keeps its own old number (Phase 294 · 2026-11-26 hand check)", () => {

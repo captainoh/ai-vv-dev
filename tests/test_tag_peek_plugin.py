@@ -180,8 +180,66 @@ async function scenario(popOut) {
 """
 
 
+# 새 창 · 본 창의 크기 조절 — 손잡이를 누르면 끄는 사건(mousemove · mouseup)을 «팝업이 있는 창의 문서» 에서 받는지,
+# 끌면 폭 · 높이가 바뀌고 손을 떼면 그 귀를 떼는지 main.js 를 vm 상자에 싣고 돌린다.
+RESIZE_JS = r"""
+const fs = require("fs"), vm = require("vm");
+const [, , mainJs] = process.argv;
+class FakeDoc {
+  constructor(name, win) { this.name = name; this.ears = []; this.defaultView = win; }
+  addEventListener(type, fn) { this.ears.push({ type, fn }); }
+  removeEventListener(type, fn) { this.ears = this.ears.filter((e) => !(e.type === type && e.fn === fn)); }
+  fire(type, ev) { for (const e of [...this.ears]) if (e.type === type) e.fn(ev); }
+}
+const fakeObsidian = { Plugin: class {}, Notice: class {}, TFile: class {}, Component: class {},
+  ItemView: class {}, PluginSettingTab: class {}, Setting: class {}, MarkdownRenderer: {},
+  debounce: (f) => f, setTooltip: () => {} };
+function scenario(popOut) {
+  const mainWin = { setTimeout, clearTimeout, setInterval, clearInterval };
+  const mainDoc = new FakeDoc("main", mainWin);
+  mainWin.document = mainDoc;
+  const popWin = popOut ? { setTimeout, clearTimeout } : mainWin;
+  const popDoc = popOut ? new FakeDoc("pop-out", popWin) : mainDoc;
+  const box = { require: (n) => (n === "obsidian" ? fakeObsidian : require(n)), module: { exports: {} },
+    console, setTimeout, clearTimeout, setInterval, clearInterval, Date, window: mainWin, document: mainDoc };
+  box.globalThis = box;
+  vm.createContext(box);
+  vm.runInContext(fs.readFileSync(mainJs, "utf8"), box, { filename: mainJs });
+  const plugin = new box.module.exports();
+  plugin.settings = { width: 400, maxHeight: 300 };
+  plugin.saveSettings = () => {};
+  const classes = new Set();
+  const pop = { ownerDocument: popDoc, style: {}, classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c) },
+    getBoundingClientRect: () => ({ width: 400, height: 300 }) };
+  plugin.startResize({ clientX: 100, clientY: 100, preventDefault() {}, stopPropagation() {} }, pop);
+  const heard = { pop: popDoc.ears.length, main: popOut ? mainDoc.ears.length : 0 };
+  popDoc.fire("mousemove", { clientX: 160, clientY: 140 });
+  const width = pop.style.width;
+  popDoc.fire("mouseup", {});
+  return { heard, width, left: popDoc.ears.length, resizing: plugin.resizing };
+}
+console.log(JSON.stringify({ popOut: scenario(true), main: scenario(false) }));
+"""
+
+
 @unittest.skipUnless(HAS_NODE, NODE_REASON)
 class TagPeekNodeTest(unittest.TestCase):
+    def test_resize_drag_is_heard_in_the_popups_own_window(self):
+        # 설계 DD-TT-14 «새 창에서도 같다» — 새 창의 끌기는 본 창 문서에 오지 않는다
+        # (2026-11-26 손 확인 «popup 된 창에서 창의 크기 조절이 안됨.» · Phase 298)
+        with tempfile.TemporaryDirectory(prefix="tag_peek_resize_") as tmp:
+            harness = Path(tmp) / "resize.js"
+            harness.write_text(RESIZE_JS, encoding="utf-8")
+            r = subprocess.run(["node", str(harness), str(MAIN_JS)], capture_output=True, text=True,
+                               timeout=120, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        got = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertEqual(got["popOut"]["heard"], {"pop": 2, "main": 0}, "새 창 팝업의 끌기 귀가 본 창 문서에 걸렸다")
+        for where in ("popOut", "main"):
+            self.assertEqual(got[where]["width"], "460px", f"{where}: 끌었는데 폭이 바뀌지 않았다")
+            self.assertEqual(got[where]["left"], 0, f"{where}: 손을 뗐는데 끌기 귀가 남았다")
+            self.assertFalse(got[where]["resizing"], f"{where}: 손을 뗐는데 크기 조절이 끝나지 않았다")
+
     def test_popup_stays_while_the_pointer_is_inside_and_closes_when_it_leaves(self):
         # 설계 DD-TT-14 — 새 창에서도 팝업 안에 커서가 있으면 남고, 밖으로 나가면 닫힌다 · 본 창은 그대로
         # (2026-11-26 손 확인 «pop up 된 창이 그대로 남아 있어 사라지지 않음.» · «팝업 뜨고 1~2초사이에 바로 사라짐.»)

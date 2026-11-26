@@ -6,8 +6,8 @@ import * as path from "node:path";
 import { QUEUE_DOC, Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, nextQueueFolder, rowKind, rulerMarks, SPLIT_RATIO_STEP, tableColumns } from "./engine/layout.ts";
-import type { QueuePick, RowKind, RowPlace } from "./engine/layout.ts";
+import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, nextQueueFolder, rowKind, rulerMarks, SPLIT_RATIO_STEP, fitColumns, tableColumns } from "./engine/layout.ts";
+import type { QueuePick, RowKind, RowPlace, TableColumn } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
 import { ProgressBook } from "./engine/progress.ts";
@@ -194,11 +194,18 @@ export class ChainReviewView extends ItemView {
     const rendered = renderLabel.createEl("input", { type: "checkbox" });
     rendered.checked = this.plugin.settings.rendered;
     renderLabel.createSpan({ text: this.plugin.t("chain_review.layout_rendered") });
-    whole.disabled = rendered.checked;
+    // Locked, it is drawn dimmed with the reason as its title — a locked box looked like one that would not turn off
+    // (2026-11-26 hand check). What it does is unchanged.
+    const lockWhole = (locked: boolean) => {
+      whole.disabled = locked;
+      wholeLabel.toggleClass("cr-check-locked", locked);
+      wholeLabel.title = locked ? this.plugin.t("chain_review.layout_whole_locked") : "";
+    };
+    lockWhole(rendered.checked);
     rendered.addEventListener("change", async () => {
       this.plugin.settings.rendered = rendered.checked;
       await this.plugin.saveSettings();
-      whole.disabled = rendered.checked;
+      lockWhole(rendered.checked);
       void this.renderDiff();
       if (this.plugin.settings.rightTab === "progress") void this.renderProgress(); // its cells follow the switch (DD-SK-16)
     });
@@ -1352,6 +1359,7 @@ export class ChainReviewView extends ItemView {
       countsEl.title = this.plugin.t("chain_review.chars_title");
     }
     const body = el.createDiv({ cls: "cr-r" });
+    this.fittedTables = [];
     const cols = tableColumns(plan.groups); // one source table drawn in pieces keeps one set of column widths
     for (const g of plan.groups) {
       if (g.kind === "same") {
@@ -1374,10 +1382,39 @@ export class ChainReviewView extends ItemView {
       if (this.rt === this.diffTarget) this.drawnRows.push({ el: wrap, kind, place: { text: lead ? blockText(lead) : "", oldNo: g.old[0]?.from ?? null, newNo: g.neu[0]?.from ?? null } });
     }
     this.drawToc(plan.headings);
+    this.fitTables();
+  }
+
+  /** The rendered form's drawn tables with their columns — their pixel widths follow the box width (fitTables). */
+  private fittedTables: Array<{ box: HTMLElement; table: HTMLElement; cols: HTMLElement[]; widths: TableColumn[] }> = [];
+
+  /**
+   * Give every drawn table its columns in pixels for the width its box has now: each column at least its longest word,
+   * a table wider than its box scrolls sideways in that box (layout.ts fitColumns). Called after drawing and on every
+   * width change (placeMarks) — the rows' heights follow, so the marks are placed after.
+   */
+  private fitTables(): void {
+    const live = this.fittedTables.filter((t) => t.table.isConnected);
+    this.fittedTables = live;
+    if (live.length === 0) return;
+    // One screen column in the table's own font: ten digits measured once per pass.
+    const probe = live[0].table.ownerDocument.createElement("span");
+    probe.textContent = "0000000000";
+    probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
+    live[0].box.appendChild(probe);
+    const colPx = probe.getBoundingClientRect().width / 10 || 8;
+    probe.remove();
+    for (const t of live) {
+      const width = t.box.clientWidth;
+      if (width <= 0) continue;
+      const px = fitColumns(t.widths, width, colPx);
+      t.cols.forEach((c, i) => (c.style.width = `${px[i].toFixed(1)}px`));
+      t.table.style.width = `${Math.max(width, px.reduce((a, x) => a + x, 0)).toFixed(1)}px`;
+    }
   }
 
   /** Blocks of one side into `parent` — consecutive table rows share a table, list items keep their mark. */
-  private drawBlocks(parent: HTMLElement, blocks: Block[], plan: RenderPlan, side: RenderPlan["oldSide"], headings: boolean, cols: Map<Block, number[]>): void {
+  private drawBlocks(parent: HTMLElement, blocks: Block[], plan: RenderPlan, side: RenderPlan["oldSide"], headings: boolean, cols: Map<Block, TableColumn[]>): void {
     const kind: "add" | "del" = headings ? "add" : "del"; // the new side (and unchanged blocks) colours added words
     let table: { id: number; el: HTMLElement } | null = null;
     for (const b of blocks) {
@@ -1401,12 +1438,20 @@ export class ChainReviewView extends ItemView {
           break;
         case "row": {
           if (!table || table.id !== b.table) {
-            table = { id: b.table ?? 0, el: parent.createEl("table", { cls: "cr-r-table" }) };
+            // The table sits in its own box, which scrolls sideways when the columns' minimums are wider than it.
+            const box = parent.createDiv({ cls: "cr-r-table-box" });
+            table = { id: b.table ?? 0, el: box.createEl("table", { cls: "cr-r-table" }) };
             // Fixed column widths from the whole source table — a changed row drawn apart lines up with the rest.
+            // The shares hold until fitTables puts pixels in (each column at least its longest word).
             const widths = cols.get(b);
             if (widths) {
               const group = table.el.createEl("colgroup");
-              for (const w of widths) group.createEl("col").style.width = `${w.toFixed(2)}%`;
+              const colEls = widths.map((w) => {
+                const col = group.createEl("col");
+                col.style.width = `${w.share.toFixed(2)}%`;
+                return col;
+              });
+              this.fittedTables.push({ box, table: table.el, cols: colEls, widths });
             }
           }
           host = table.el.createEl("tr");
@@ -1699,6 +1744,7 @@ export class ChainReviewView extends ItemView {
    * places in the scrolled content, three colours, a click scrolls there. Re-placed when the size changes.
    */
   private placeMarks(): void {
+    this.fitTables(); // every width change comes here — table columns first, the rows' heights follow them
     const bar = this.rulerEl;
     if (!bar) return;
     bar.empty();

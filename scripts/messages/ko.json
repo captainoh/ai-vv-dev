@@ -137,7 +137,7 @@
   "D31.unit_not_in_design_map_fix": "그 Unit 을 받는 설계를 만들고 지도 표에 «짝 Unit» 으로 적는다 — 없으면 설계부터 (체계 §3)",
   "D32.desc": "폴더가 된 문서 안에서 절 번호가 겹쳤다",
   "D32.duplicate_section_number": "절 번호 §{num} 이 이 폴더에서 이미 쓰였다 — {v1}:{v2}",
-  "D32.duplicate_section_number_fix": "폴더 하나가 절 번호 공간 하나다 (체계 §4.15) — 뒤엣것에 빈 번호를 준다. 절 닻을 «먼저» 심으면 참조가 따라온다",
+  "D32.duplicate_section_number_fix": "문서 하나가 절 번호 공간 하나다 — 겹친 짝 폴더의 조각도 함께다 (체계 §4.15) — 뒤엣것에 빈 번호를 준다. 절 닻을 «먼저» 심으면 참조가 따라온다",
   "D33.declaration_only": "선언에만 있는 요구 {v1}",
   "D33.declaration_only_fix": "이행표가 그 요구를 «어느 절이 받는지» 안 적었다 — `Traceability.md` §4 에 행을 더한다",
   "D33.desc": "이행표와 설계의 implements 가 갈렸다",

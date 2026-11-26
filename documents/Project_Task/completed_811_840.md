@@ -18,11 +18,12 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 823 | 2026-11-26 | [겹친 짝 폴더도 «문서 하나 = 절 번호 공간 하나» 로 센다 · 판 `v8.327`](completed_811_840/entry_2026-11-26_phase308_document_number_space.md)<!--r985434959657--> | — |
 | 822 | 2026-11-26 | [Tag Peek 배치 시간 판정은 회귀를 조각 나란히로 돌릴 때 건너뛴다(`Q-529` 닫음) · 판 그대로](completed_811_840/entry_2026-11-26_q529_tag_peek_timing_side_by_side.md)<!--r294372162426--> | — |
-| 821 | 2026-11-26 | [검토 화면 오른쪽 탭의 글을 고르고 복사한다 — 표시는 빠지고 좌우 나란히는 시작한 칸 쪽만 · 판 그대로](completed_811_840/entry_2026-11-26_phase300_review_text_selection.md) | — |
-| 820 | 2026-11-26 | [검토 화면 꾸민 꼴도 왼쪽에 줄 번호를 둔다 — 블록마다 원문 시작 줄 · 좌우 나란히는 옛 · 새 · 판 그대로](completed_811_840/entry_2026-11-26_phase299_rendered_line_numbers.md) | — |
-| 819 | 2026-11-26 | [역조회 `--who-uses` 가 경로 조각 단위로 맞춘다 — 폴더 이름 안의 근거 글자에 걸리지 않는다 · 판 그대로](completed_811_840/entry_2026-11-26_phase239_who_uses_path_segments.md) | — |
-| 818 | 2026-11-26 | [검토 화면 꾸민 꼴의 표 열이 낱말보다 좁아지지 않는다 · 잠긴 «파일 전체» 가 보인다 · 새 창 Tag Peek 크기 조절 · 판 그대로](completed_811_840/entry_2026-11-26_phase298_rendered_table_columns.md) | — |
+| 821 | 2026-11-26 | [검토 화면 오른쪽 탭의 글을 고르고 복사한다 — 표시는 빠지고 좌우 나란히는 시작한 칸 쪽만 · 판 그대로](completed_811_840/entry_2026-11-26_phase300_review_text_selection.md)<!--r368588092988--> | — |
+| 820 | 2026-11-26 | [검토 화면 꾸민 꼴도 왼쪽에 줄 번호를 둔다 — 블록마다 원문 시작 줄 · 좌우 나란히는 옛 · 새 · 판 그대로](completed_811_840/entry_2026-11-26_phase299_rendered_line_numbers.md)<!--r245429711900--> | — |
+| 819 | 2026-11-26 | [역조회 `--who-uses` 가 경로 조각 단위로 맞춘다 — 폴더 이름 안의 근거 글자에 걸리지 않는다 · 판 그대로](completed_811_840/entry_2026-11-26_phase239_who_uses_path_segments.md)<!--r795538830896--> | — |
+| 818 | 2026-11-26 | [검토 화면 꾸민 꼴의 표 열이 낱말보다 좁아지지 않는다 · 잠긴 «파일 전체» 가 보인다 · 새 창 Tag Peek 크기 조절 · 판 그대로](completed_811_840/entry_2026-11-26_phase298_rendered_table_columns.md)<!--r343624991887--> | — |
 | 817 | 2026-11-26 | [체계 규칙 파일 `042_non_chain.md` 를 형제 셋으로 나눴다 — `043_task_layers` · `044_folder_form` · 판 `v8.326`](completed_811_840/entry_2026-11-26_non_chain_042_split.md)<!--r968534764166--> | — |
 | 816 | 2026-11-26 | [`SyRS` 조각 `011_compliance_watch` 를 진입 파일과 하위 짝 폴더의 여섯 조각으로 나눴다 · 판 그대로](completed_811_840/entry_2026-11-26_syrs_011_split.md)<!--r307046225139--> | — |
 | 815 | 2026-11-26 | [Tag Peek 원본을 이 저장소 하나로 — 다른 장치도 배포 스크립트로 받는다(`Q-525` 닫음) · 판 그대로](completed_811_840/entry_2026-11-26_q525_tag_peek_single_source.md)<!--r210753246537--> | — |

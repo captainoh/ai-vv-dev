@@ -66,7 +66,7 @@ tag: t766860068899
 | 236 | [계약의 `from_trigger` 가 `has` 와 함께면 목록을 받는다 `Q-510` (2026-11-20)](feature_task/phase_236.md)<!--r802208338995--> | 🟢 |
 | 237 | [계약 `phase-to-feature-plan` 의 링크 항목이 Phase 색인을 본다 `Q-513` (2026-11-20)](feature_task/phase_237.md)<!--r883285126725--> | 🟢 |
 | 238 | [Phase 238 ✅ — 변경 계약 공통 규칙이 문서 언어를 따른다 (2026-11-23)](feature_task/phase_238.md)<!--r318783254888--> | 🟢 |
-| 239 | [Phase 239 ✅ — 역조회 `--who-uses` 가 경로 조각 단위로 맞춘다 (2026-11-26)](feature_task/phase_239.md) | 🟢 |
+| 239 | [Phase 239 ✅ — 역조회 `--who-uses` 가 경로 조각 단위로 맞춘다 (2026-11-26)](feature_task/phase_239.md)<!--r783347419662--> | 🟢 |
 
 ## 이 Feature 밖에서 고친 것
 

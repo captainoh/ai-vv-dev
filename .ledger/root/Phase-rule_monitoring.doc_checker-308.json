@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-308",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261126",
+  "issued_at": "2026-11-26T22:10:41",
+  "by": "local_caaa2ace-8960-4e8f-81dd-0c784639da91",
+  "purpose": "nested pair folder: one document is one numbering space (2026-11-26)"
+}

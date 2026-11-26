@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-23
+updated: 2026-11-26
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76, DD-RM-77, DD-RM-78, DD-RM-79, DD-RM-80, DD-RM-81, DD-RM-82, DD-RM-83, DD-RM-84, DD-RM-86, DD-RM-87, DD-RM-91]
@@ -37,6 +37,7 @@ source:
 - **`Project_Task` 를 «폴더로» 읽는다**(2026-08-08 · `project_task_files()`) —
   `W8`·`W4`·`_completed_zone` 셋이 진입점 + 완료 아카이브를 함께 본다.
   **폴더가 없으면 진입점 하나만** 돌려주므로 분할 전에도 동작이 같다(`SDD` §2 · Phase 57)
+- **절 번호 공간은 «문서 하나»** 다(2026-11-26 · [Phase 308](feature_task/phase_308.md)<!--r124703896795-->) — 짝 폴더가 겹쳐도 맨 바깥 진입과 모든 단의 조각을 한 공간으로 센다. `검사 D32` 도 맨 바깥 짝 폴더로 묶는다.
 - `--file` — hook `H2` 가 그 파일 하나만 본다
   - `is_new=True` 면 **박제·누적 면제(`W2`·`W9`)를 끈다**(2026-08-06 · [상태검사집합](../../../SDD/020_SDD_rule_monitoring/020_overview.md)<!--r132571989905-->).
     **검사기는 git 을 모른다** — 판정은 부르는 쪽이 넘긴다

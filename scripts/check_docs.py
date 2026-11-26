@@ -4899,7 +4899,9 @@ def check_multi_anchor(root: Path, docs_dir: Path) -> list[Finding]:
 
 
 # ── D32 폴더가 된 문서 안에서 절 번호가 겹쳤다 (체계 §4.15 · v8.161) ─────────
-#   🔴 «폴더 하나 = 절 번호 공간 하나» 다. 조각을 열면 그 파일의 번호만 보여
+#   🔴 «문서 하나 = 절 번호 공간 하나» 다(Phase 308 · 체계 v8.327 — 종전 «폴더 하나»). 짝 폴더가 겹쳐도
+#      맨 바깥 짝 폴더로 묶는다. 진입 파일은 세지 않는다 — 지도 제목이 조각 번호와 겹친다(실측 오탐 4).
+#      조각을 열면 그 파일의 번호만 보여
 #      다른 조각과 겹쳤는지는 «구조적으로» 안 보인다 — 열네 파일을 함께 펼쳐야 안다.
 #   🔴 대상을 진입점이 «절 노드» 로 선언한 폴더의 조각으로 «좁히는 것» 이 이 검사의 전부다(v8.181 · `type` 을 보지 않는다). 문서마다 독립인
 #      `Analysis/`·`Decisions/` 를 함께 세면 각 문서의 `§1`~`§7` 이 전부 걸려
@@ -4915,6 +4917,8 @@ def check_section_numbers(root: Path, docs_dir: Path) -> list[Finding]:
     🔴 조각 하나뿐인 폴더도 본다 — 한 파일 «안» 의 중복이 실측 2건이었다.
     """
     groups: dict[str, list[tuple[str, str, int]]] = {}
+    nodes = _node_folders(str(root), os.path.relpath(docs_dir, root))
+    root_res = resolved(root)
     for path in iter_docs(docs_dir):
         try:
             d = load(path, root)
@@ -4927,7 +4931,13 @@ def check_section_numbers(root: Path, docs_dir: Path) -> list[Finding]:
         #    가르는 열쇠는 진입점 대응표의 첫 칸이 `§N` 꼴인가다.
         if not in_section_node(root, docs_dir, d):
             continue
-        key = d.rel.rsplit("/", 1)[0]
+        # 🔴 «문서 하나» 로 묶는다 (Phase 308) — 겹친 짝 폴더의 조각은 맨 바깥 짝 폴더와 한 무리다.
+        #    폴더마다 묶으면 바깥 조각과 하위 조각이 같은 번호를 써도 못 본다.
+        top = _doc_top(resolved((root / d.rel).parent), nodes)
+        try:
+            key = top.relative_to(root_res).as_posix()
+        except ValueError:
+            key = d.rel.rsplit("/", 1)[0]
         for i, line in enumerate(d.lines, 1):
             if d.in_fence[i - 1]:
                 continue
@@ -7130,8 +7140,40 @@ def _node_folders(root_str: str, docs: str) -> dict:
     return out
 
 
+def _doc_top(folder: Path, nodes: dict) -> Path:
+    """그 절 노드 폴더가 속한 문서의 «맨 바깥» 절 노드 폴더 — 겹친 짝 폴더를 거슬러 오른다(Phase 308).
+
+    🔴 진입의 부모가 «다른» 절 노드 폴더일 때만 오른다 — `entrypoint: file` 진입은 자기 폴더 안에 있어
+       부모가 곧 자기라 제자리를 돈다(2026-11-26 시제품이 멈췄다). 한 번 본 폴더로는 다시 오르지 않는다.
+    """
+    seen = {str(folder)}
+    while True:
+        e = nodes.get(str(folder))
+        if not e:
+            return folder
+        up = Path(e).parent
+        if str(up) in seen or str(up) not in nodes:
+            return folder
+        seen.add(str(up))
+        folder = up
+
+
+def _doc_files(top: Path, nodes: dict) -> set:
+    """맨 바깥 폴더 `top` 의 문서 한 벌 — 맨 바깥 진입 + 모든 단의 절 노드 폴더에 든 조각."""
+    files: set = set()
+    for d in nodes:
+        if _doc_top(Path(d), nodes) == top:
+            files |= {str(resolved(x)) for x in Path(d).glob("*.md")}
+    if nodes.get(str(top)):
+        files.add(nodes[str(top)])
+    return files
+
+
 def _space_of_path(root: Path, docs: str, here: Path) -> tuple:
-    """그 파일의 번호 공간 — 한 파일, 또는 «절 노드» 폴더의 진입점과 조각 전부 ([SDD_RM §19.2]<!--r923014578080-->)."""
+    """그 파일의 번호 공간 — 한 파일, 또는 «문서 하나» 의 진입점과 모든 단의 조각 ([SDD_RM §19.2]<!--r923014578080-->).
+
+    🔴 문서 하나가 한 공간이다(Phase 308 · 체계 §4.15) — 짝 폴더가 겹쳐도 맨 바깥 진입까지 올라가 함께 센다.
+    """
     here = resolved(Path(here))
     nodes = _node_folders(str(root), docs)
     folder = None
@@ -7143,10 +7185,7 @@ def _space_of_path(root: Path, docs: str, here: Path) -> tuple:
             folder = pair
     if folder is None:
         return (str(here),)
-    files = {str(resolved(x)) for x in folder.glob("*.md")}
-    if nodes.get(str(folder)):
-        files.add(nodes[str(folder)])
-    return tuple(sorted(files))
+    return tuple(sorted(_doc_files(_doc_top(folder, nodes), nodes)))
 
 
 def _number_space(root: Path, docs: str, doc: Doc) -> tuple:

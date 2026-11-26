@@ -2,6 +2,7 @@
 type: completed_entry
 updated: 2026-11-26
 status: reviewed
+tag: t795538830896
 ---
 
 # 819차 · 2026-11-26 — 역조회 `--who-uses` 가 경로 조각 단위로 맞춘다 · 판 그대로
@@ -11,7 +12,7 @@ status: reviewed
 |------|------|
 | **구간** | [811~840차](../completed_811_840.md)<!--r633520442928--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | 없음 — 대기열 칸 없이 조정자 재현 보고로 연 일이다(사람 «근거로 쓰는 곳 검사 오검출 진행») |
-| **경위** | [Phase 239](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_239.md) — 원인 · 한 것 · 시험 |
+| **경위** | [Phase 239](../../Implementation/rule_monitoring/relation_checkers/feature_task/phase_239.md)<!--r783347419662--> — 원인 · 한 것 · 시험 |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---

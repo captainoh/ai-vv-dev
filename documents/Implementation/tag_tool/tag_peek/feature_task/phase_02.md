@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-26
 status: closed
+tag: t607204821541
 ---
 
 ## Phase 02 ✅ — 배치 시간 판정은 회귀를 조각 나란히로 돌릴 때 건너뛴다 `Q-529` (2026-11-26)
@@ -13,7 +14,7 @@ status: closed
 | **대기열** | `Q-529` |
 | **요구** | 새 요구 없음 — 시험 도구의 흔들림 고침 |
 | **변경 대상** | `obsidian/tag-peek/tools/logic_check.js` · `obsidian/tag-peek/tools/timing_gate.js`(새 파일) · `scripts/check_all.py` · `tests/test_tag_peek_plugin.py` · `tests/test_check_all_parallel.py` |
-| **상태** | **닫았다**(2026-11-26) — 사람 «나란히 때 빼기(권고)» · 손 확인 없음(시험으로 선다) · [완료 822차](../../../../Project_Task/completed_811_840/entry_2026-11-26_q529_tag_peek_timing_side_by_side.md) · 판 `v8.326` 그대로 |
+| **상태** | **닫았다**(2026-11-26) — 사람 «나란히 때 빼기(권고)» · 손 확인 없음(시험으로 선다) · [완료 822차](../../../../Project_Task/completed_811_840/entry_2026-11-26_q529_tag_peek_timing_side_by_side.md)<!--r294372162426--> · 판 `v8.326` 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261126-7` |
 
 ---
@@ -59,7 +60,7 @@ status: closed
 - `tests/test_tag_peek_plugin.py` 의 `test_timing_is_judged_alone_and_skipped_when_shards_run_side_by_side`(합성) — 신호 없음 · 1 · 숫자 아님 · 빈 값에서는 60ms 로 판정하고(42.5 통과 · 88.8 실패), 8 에서는 건너뛰며 측정값을 남긴다. `logic_check` 가 그 모듈을 거치는지도 본다.
 - `tests/test_check_all_parallel.py` — 조각 넷이 모두 `CHECK_ALL_TEST_SHARDS=4` 를 받고 `PATH` 를 잃지 않는다 · 조각 하나의 길은 신호를 넘기지 않는다.
 - 손으로 돌림(2026-11-26): 혼자 — `PASS 한 회가 60ms 미만 — 47.5ms` · 신호 8 — `SKIP … 시간 판정 건너뜀(측정값 52.5ms)` · 기존 `test_logic_check_on_repo_documents_without_tests` 는 신호 8 에서도 통과.
-- `check_all` 결과는 [완료 822차](../../../../Project_Task/completed_811_840/entry_2026-11-26_q529_tag_peek_timing_side_by_side.md) 가 적는다.
+- `check_all` 결과는 [완료 822차](../../../../Project_Task/completed_811_840/entry_2026-11-26_q529_tag_peek_timing_side_by_side.md)<!--r294372162426--> 가 적는다.
 
 ## 용어 요약표
 

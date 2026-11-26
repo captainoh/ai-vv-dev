@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-26
 status: closed
+tag: t422723951729
 ---
 
 ## Phase 298 ✅ — 꾸민 꼴 표 열이 낱말보다 좁아지지 않는다 · 잠긴 «파일 전체» 가 보인다 · 새 창 Tag Peek 크기 조절 (2026-11-26)

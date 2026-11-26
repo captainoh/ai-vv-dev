@@ -31,6 +31,7 @@ tag: t589388193006
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | 겹친 짝 폴더 — 문서 하나 = 절 번호 공간 하나 | 작업 단계 — 시험 · 코드 · 규격 문장 · SDD 승인 앞 · 판 v8.327 | [Phase 308](Implementation/rule_monitoring/doc_checker/feature_task/phase_308.md) |
+| «작은 지시» 경계 바로잡기 — 작업 폴더 없이 되는 일의 경계 | 작업 단계 — 체계 문장 · SDD `DD-SK-04` 승인 앞 · Phase 211 · 301 · 판 v8.328 | [work_task](Works/small_instruction_boundary/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

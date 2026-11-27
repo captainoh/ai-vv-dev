@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-27
-status: draft
+status: closed
 ---
 
 # 검토 화면(Chain Review) 변경 표시 막대를 목차 왼쪽으로 — 계획
@@ -11,7 +11,7 @@ status: draft
 |------|------|
 | **대기열** | 없다 — 사람의 직접 요청(2026-11-27 · 조정자 전달)에서 나온 일이다 · 번호가 필요하면 조정자 AI 세션이 정한다 |
 | **이 가지** | `aas-worker-20261127` — 바탕 `8528e11e`(= `origin/main` · 판 `v8.328` · 조정자 AI 세션 확인 2026-11-27) · 병렬 가지가 아니다 |
-| **이 걸음** | 계획 단계 — 이 작업 문서 셋을 쓰고 커밋하지 않고 멈춰 보고한다 |
+| **이 걸음** | 닫았다(2026-11-27) — 결과는 7 절 · [walkthrough](walkthrough.md) |
 | **변경 대상** | `documents/SDD/030_SDD_skills/0512_chain_review.md`(설계 [DD-SK-18]<!--r633947974302--> 제목 목록 규범의 배치 구절 · 그 항목의 «왜» · «어기면») · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `obsidian/chain-review/src/view.ts`(diff 줄의 만드는 차례 · 목차 경계의 너비 재기) · `obsidian/chain-review/styles.css`(목차 경계를 숨기는 선택자) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/skills/doc_procedure/feature_task/phase_302.md`(새 Phase) · `documents/Works/chain_review_ruler_left/work_plan.md` · `documents/Works/chain_review_ruler_left/work_task.md` · `documents/Works/chain_review_ruler_left/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · Phase 색인(`doc_procedure` 진입점 표 · 생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선(`documents/.doc_provenance.json`) · 사슬 집계 |
 | **손대지 않는 것** | 엔진(`obsidian/chain-review/src/engine/` — 표시 자리 셈 `rulerMarks` · 목차 폭 상한 `clampTocWidth` 는 그대로) · 대기열 탭의 줄 · 요구 [SR-242]<!--r358890356887--> · 설계 [DD-SK-13]<!--r437301324414-->(3.2 절 판정) · `documents/Guide/install.md`(3.3 절 판정) · 원래 작업 폴더 · 다른 저장소 · 배포(`deploy_obsidian_plugin.ps1` 은 사람이 돌린다) |
@@ -145,7 +145,16 @@ DOM 차례와 CSS 는 엔진 시험이 닿지 않는 자리라 조정자의 화�
 | 2 | `DD-SK-13` 두 문장(86 · 89행)은 그대로 두나 | 그대로 — 차례는 `DD-SK-18` 한 자리가 갖는다 |
 | 3 | 새 자동 시험 없이 화면 확인으로 재나 | 화면 확인 — 엔진이 바뀌지 않는다 |
 
+## 7. 결과(2026-11-27)
+
+- 설계 [DD-SK-18]<!--r633947974302--> 배치 구절 — 사람 승인 «막대 자리 SDD 승인» · 커밋 `53446880`.
+- 코드 — `view.ts` · `styles.css`(막대 차례 · 경계 너비 재기 · 숨기기 선택자) `7e806f0c` · 목차 항목 선을 오른쪽으로(4.1 절) `a1901e75`.
+- 화면 확인 6 항 통과(조정자 · 화살표 키로만) · 판 안 올림 · 완료 825차.
+- 계획대로 되지 않은 것은 [walkthrough](walkthrough.md) 2 절이 갖는다.
+
 ## 변경이력
+
+- **2026-11-27** — 마감 — 7 절 결과 · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-27** — 4.1 절 더함 — 목차 항목의 «바뀐 절» 표시를 오른쪽으로(사람의 말 · 조정자 지시) · 4 절 표 한 행 · 화면 확인 6 항(Claude Opus 5.5).
 

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-11-27
 status: closed
+tag: t329132423464
 ---
 
 # 결과 보고 — 표면 검토 «검토 중» 표지 쌓임

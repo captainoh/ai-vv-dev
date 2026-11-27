@@ -18,7 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
-| 828 | 2026-11-27 | [표면 검토 «검토 중» 표지 쌓임 — 검토자 안 hook 의 흩기 재귀를 끊고 끊긴 회차의 고아를 남기지 않는다 · 판 그대로](completed_811_840/entry_2026-11-27_surface_reviewing_marker_pileup.md) | — |
+| 828 | 2026-11-27 | [표면 검토 «검토 중» 표지 쌓임 — 검토자 안 hook 의 흩기 재귀를 끊고 끊긴 회차의 고아를 남기지 않는다 · 판 그대로](completed_811_840/entry_2026-11-27_surface_reviewing_marker_pileup.md)<!--r237245462083--> | — |
 | 827 | 2026-11-27 | [`doc-work` 를 밟게 하는 장치 셋 — 지시서 칸 고정 · 검사 W16 · hook H13 · 판 `v8.329`](completed_811_840/entry_2026-11-27_doc_work_enforcement.md)<!--r324067026997--> | — |
 | 826 | 2026-11-27 | [검토 화면 머리 줄이 스크롤한 본문에 가려지지 않고 위쪽 틈이 없다 · 판 그대로](completed_811_840/entry_2026-11-27_phase303_review_head_row.md)<!--r818926660698--> | — |
 | 825 | 2026-11-27 | [검토 화면의 변경 표시 막대를 목차 왼쪽으로 · 목차의 «바뀐 절» 선은 오른쪽으로 · 판 그대로](completed_811_840/entry_2026-11-27_chain_review_ruler_left.md)<!--r154340569059--> | — |

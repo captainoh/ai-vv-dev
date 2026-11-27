@@ -246,7 +246,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-27** — [Phase 175](feature_task/phase_175.md) 를 열었다 — 표면 검토 hook 이 검사기를 끊을 때 트리째(조율 [surface_reviewing_marker_pileup](../../../Works/surface_reviewing_marker_pileup/work_plan.md) · Claude Opus 5.5).
+- **2026-11-27** — [Phase 175](feature_task/phase_175.md)<!--r674336327635--> 를 열었다 — 표면 검토 hook 이 검사기를 끊을 때 트리째(조율 [surface_reviewing_marker_pileup](../../../Works/surface_reviewing_marker_pileup/work_plan.md)<!--r432201198277--> · Claude Opus 5.5).
 
 - **2026-11-27** — [Phase 174](feature_task/phase_174.md)<!--r160057060077--> 를 열었다 — 작업 단위를 열고 `doc-work` 를 부르지 않았으면 되짚는 `hook H13`(설계 [DD-RM-95]<!--r232346746849--> — `implements` 에 더함). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)<!--r735948563192-->(Claude Opus 5.5).
 

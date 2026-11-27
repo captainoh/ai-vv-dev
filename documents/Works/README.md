@@ -661,6 +661,7 @@ tag: t489237488650
 | `surface_reproducibility` | [표면 검사의 흔들림은 «외부 모델» 이다](surface_reproducibility/walkthrough.md)<!--r665588908215--> | 2026-08-28 |
 | `surface_review_refit` | [표면 검토를 재정비한다](surface_review_refit/walkthrough.md)<!--r368499344729--> | 2026-11-11 |
 | `surface_review_timeout` | [사슬 문서의 표면 검토가 시간 초과로 건너뛰지 않게 한다 — 결과](surface_review_timeout/walkthrough.md)<!--r915952297444--> | 2026-09-13 |
+| `surface_reviewing_marker_pileup` | [표면 검토 «검토 중» 표지 쌓임](surface_reviewing_marker_pileup/walkthrough.md)<!--r329132423464--> | 2026-11-27 |
 | `surface_s1_precision` | [`S1` 정밀도 재측정](surface_s1_precision/walkthrough.md)<!--r264292699450--> | 2026-09-01 |
 | `surface_section_grain` | [절 단위 «판정» 은 기각했다](surface_section_grain/walkthrough.md)<!--r508640090059--> | 2026-08-28 |
 | `surface_settled_sections` | [표면 검사의 되풀이와 후보 없는 항목](surface_settled_sections/walkthrough.md)<!--r442595072704--> | 2026-08-27 |

@@ -50,7 +50,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-27** — [Phase 242](feature_task/phase_242.md) 를 열었다 — 흩기 부모가 «검토자 안» 을 한 번 판정 · 형제에 문서별 상한(조율 [surface_reviewing_marker_pileup](../../../Works/surface_reviewing_marker_pileup/work_plan.md) · Claude Opus 5.5).
+- **2026-11-27** — [Phase 242](feature_task/phase_242.md)<!--r172150082804--> 를 열었다 — 흩기 부모가 «검토자 안» 을 한 번 판정 · 형제에 문서별 상한(조율 [surface_reviewing_marker_pileup](../../../Works/surface_reviewing_marker_pileup/work_plan.md)<!--r432201198277--> · Claude Opus 5.5).
 
 - **2026-11-23 (`Q-509` 구현 묶음 3-3)** — [Phase 241](feature_task/phase_241.md)<!--r693115955529--> 을 열고 닫았다(완료 805차) — 실패 · 건너뜀 행의 까닭 이름(`reason`) · 건너뜀 판정을 이름으로 · `implements` 에 `DD-RM-93`. 조율은 [3-3 계획서](../../../Works/multilingual_notices_records/work_plan.md)<!--r617364178245-->.
 

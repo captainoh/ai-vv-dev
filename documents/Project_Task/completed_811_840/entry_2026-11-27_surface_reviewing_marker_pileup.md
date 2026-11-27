@@ -2,6 +2,7 @@
 type: completed_entry
 updated: 2026-11-27
 status: reviewed
+tag: t237245462083
 ---
 
 # 828차 · 2026-11-27 — 표면 검토 «검토 중» 표지 쌓임 — 검토자 안 hook 의 흩기 재귀를 끊고 끊긴 회차의 고아를 남기지 않는다 · 판 그대로
@@ -11,7 +12,7 @@ status: reviewed
 |------|------|
 | **구간** | [811~840차](../completed_811_840.md)<!--r633520442928--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | 없음 — 대기열 칸 없이 사람의 직접 요청에서 연 일이다 |
-| **경위** | [계획서](../../Works/surface_reviewing_marker_pileup/work_plan.md) · [진척](../../Works/surface_reviewing_marker_pileup/work_task.md)(조정 기록) · [결과 보고](../../Works/surface_reviewing_marker_pileup/walkthrough.md) · [surface_checker Phase 242](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_242.md) · [hooks Phase 175](../../Implementation/rule_monitoring/hooks/feature_task/phase_175.md) |
+| **경위** | [계획서](../../Works/surface_reviewing_marker_pileup/work_plan.md)<!--r432201198277--> · [진척](../../Works/surface_reviewing_marker_pileup/work_task.md)<!--r827050885850-->(조정 기록) · [결과 보고](../../Works/surface_reviewing_marker_pileup/walkthrough.md)<!--r329132423464--> · [surface_checker Phase 242](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_242.md)<!--r172150082804--> · [hooks Phase 175](../../Implementation/rule_monitoring/hooks/feature_task/phase_175.md)<!--r674336327635--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---

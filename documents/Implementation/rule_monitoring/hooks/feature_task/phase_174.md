@@ -27,6 +27,20 @@ status: draft
 - **`hook H7` 의 같은 결함**(폴더 하나를 문서 여럿으로 센다)은 이 Phase 밖이다 — 대기열 [Q-530]<!--r384428585712-->.
 - **코드는 설계 승인 뒤** — 이 Phase 의 설계 층 몫은 hook 설계 항목과 [Traceability §4.2]<!--r770347958625--> 한 행이다.
 
+
+### 무엇을 바꿨나
+
+- `hooks/session_close_notice.py` — `unfollowed_work_start`(`H13`) · `mode_stop` 에서 `H7` 바로 뒤 · 단위 열쇠 `_unit_of`(작업 폴더는 폴더째 · Phase 는 파일) · 호출 판정 `_called_work_skill` · 이 세션에서 연 작업 폴더의 계획서가 적은 Phase 는 뺀다.
+- `hooks/harness.py` — 자기 출력 표지 `MARK_H13`.
+- `scripts/messages/ko.json` · `en.json` — `H13.not_followed` · `H13.scope` · `H13.result_free` · `H13.and_more`.
+- `hooks/hooks.json` 은 고치지 않았다 — `H13` 은 이미 걸린 `session_close_notice.py --mode stop` 안에서 돈다.
+- 안내서 `documents/Guide/system_internals/041_hook_deep_dive.md` — `mode_stop` 그림과 범위 표에 `H13`.
+
+### 시험
+
+- `tests/test_hook_h13.py` — 안 부르면 되짚음 · 부르면 침묵 · 순서 무관 · 단위가 호출보다 많으면 나중 것 · 문서 셋을 한꺼번에 쓴 폴더가 단위 하나 · 다른 skill 은 안 셈 · 이름을 적은 것은 호출이 아님 · 작업 단위 아닌 문서 무시 · 계획서가 적은 Phase 는 안 셈 · `Stop` 에서 문서만 고친 세션에서도 돌고 한 번 말한 뒤 되풀이 안 함.
+- 이 세션의 실제 기록에 돌려 봄(2026-11-27) — 연 단위 여덟 · 호출 다섯 · 계획서가 적은 Phase 넷을 빼면 넷이라 침묵.
+
 ## 용어 요약표
 
 | 용어 | 쉬운 설명 |

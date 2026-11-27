@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-26
+updated: 2026-11-27
 status: reviewed
 tag: t728719028696
 source:
@@ -69,6 +69,13 @@ mode_stop(g, payload, all_paths, transcript)
   │        ├─ 우리 자신의 H7 출력(표지 [H7:unfollowed_placement])을 만나면 pending 을 비운다
   │        └─ 남은 pending 에서 호출 횟수만큼 덜어 낸다
   │
+  ├─ [H13] unfollowed_work_start(transcript)   ← «세션 전체» 범위 (2026-11-27 · DD-RM-95)
+  │        ├─ 표지 [H2:new_doc] 알림에서 work_plan · work_task · feature_task/phase_* 를 거둔다
+  │        ├─ 작업 폴더는 폴더째 단위 하나 · Phase 파일은 하나가 단위 하나
+  │        ├─ 이 세션에서 연 작업 폴더의 계획서가 경로를 적은 Phase 는 빼고
+  │        ├─ doc-work 호출은 «횟수» 만 센다 · 자기 표지 [H13:unfollowed_work_start] 를 만나면 비운다
+  │        └─ 남은 단위에서 호출 횟수만큼 덜어 낸다
+  │
   ├─ [H8]  by_repo(all_paths) 로 저장소별로 묶고, 그 루트 기준 상대경로가
   │        │        documents/Project_Task* 로 시작하나            ← cwd 를 쓰지 «않는다»
   │        ├─ check_docs.check_project_task(...) 를 «지금» 돌린다
@@ -82,7 +89,7 @@ mode_stop(g, payload, all_paths, transcript)
 경로에서 올라가 `documents/Project_Task.md` 를 가진 첫 조상이 루트이고, 못 찾으면 건너뛴다.
 `H8`·`H9`·`H11` 이 같은 규칙을 쓴다.
 
-**같은 함수인데 문턱이 독립이다** — `H7` 은 문서만 고친 턴에도 돌아야 한다.
+**같은 함수인데 문턱이 독립이다** — `H7` · `H13` 은 문서만 고친 턴에도 돌아야 한다.
 폴더의 첫 문서는 문서 작업이라 `H3` 의 문턱을 **영영 안 넘기 때문**이다.
 
 **세 범위가 한 화면에 있다**
@@ -92,6 +99,7 @@ mode_stop(g, payload, all_paths, transcript)
 | `H3` 발화 | **이 턴** | 방금 무엇을 고쳤나 |
 | 앞 문서화 한 줄 | **세션 전체** | 계획이 어딘가엔 있었나 |
 | `H7` | **세션 전체** | 환기는 앞 턴에 왔을 수 있다 |
+| `H13` | **세션 전체** | 작업 단위를 연 턴과 `doc-work` 를 부른 턴이 다를 수 있다 |
 | `H8` | **이 턴의 편집 + 저장소 현재 상태** | 트리거는 편집이고, 판정은 «지금 파일» 을 다시 읽는다 |
 
 #### `mode_end()` — `H4`

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-25
+updated: 2026-11-27
 status: draft
 tag: t836007015662
 implements: [DD-DS-01, DD-DS-02, DD-DS-03, DD-DS-04, DD-DS-06, DD-DS-07, DD-DS-12, DD-DS-16, DD-DS-17, DD-DS-23, DD-DS-28, DD-DS-29, DD-SK-05]
@@ -69,6 +69,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-11-27** — [Phase 212](feature_task/phase_212.md) 를 열었다 — 검사 `W16` 을 규격 [검사목록]<!--r111260224460--> 에 올리고 판 `v8.329`. 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)(Claude Opus 5.5).
 
 - **2026-11-23 (`Q-509` 구현 묶음 3-2)** — [Phase 209](feature_task/phase_209.md)<!--r288102977509--> 을 열고 닫았다(완료 804차 · `v8.321`) — 본문 언어 표 · 용어집이 «seed 도 구조 낱말을 고를 때 문서 언어를 읽는다» 로 · 이행 없음. 조율은 [3-2 계획서](../../../Works/multilingual_seed_language/work_plan.md)<!--r738344412240-->.
 

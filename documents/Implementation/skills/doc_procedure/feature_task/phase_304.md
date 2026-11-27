@@ -28,6 +28,13 @@ status: draft
 - **skill**: [doc-coordinate §3]<!--r685641054517--> 이 그 칸을 가리키고(옮겨 적지 않는다) · 함정 표에 한 행 · 교대 지시문 «지킬 것» 에 한 줄.
 - **판을 올리지 않는다(이 Phase 몫)** — skill · 설계뿐이다. 묶음 전체의 판은 규격 Phase 가 정한다.
 
+
+### 무엇을 바꿨나
+
+- 설계 [DD-SK-03]<!--r486446433449--> — 설계 층 커밋 `71a2a38f`(사람 승인 «doc-work 강제 설계 승인»).
+- `skills/doc-coordinate/SKILL.md` — §3 «늘 넣는 줄» 목록에 «범위의 `doc-work` 줄» · 지시서 꼴의 «■ 범위» 줄 · 함정 표 25.
+- `skills/doc-coordinate/references/handover.md` — 시작 지시문 «지킬 것» 에 한 줄 · 변경이력.
+
 ## 용어 요약표
 
 | 용어 | 쉬운 설명 |

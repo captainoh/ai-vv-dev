@@ -93,6 +93,7 @@ CLOSING_UNIT = re.compile(r"(?:work_task|feature_task)(?:\.md|/phase_[^/]+\.md)$
 #    합성 시험은 못 잡는다 — fixture 가 실물 형식만 흉내 내고 «주변 소음» 은 담지 않기 때문이다.
 NOTICE_RE = re.compile(re.escape(harness.MARK_NEW_DOC) + r" (\S+?\.md) —")
 NOTICE_RE_OLD = re.compile(r"\[doc_check\] (\S+?\.md) — 새 문서다")
+NOTICE_RE_MARK = harness.MARK_NEW_DOC           # 값싼 선별 — H13 이 새 문서 알림을 찾는다
 # 🔴 «Bash 로 스크립트를 돌려 고친 파일» 은 여기 안 잡힌다([SDD_RM §3.1]<!--r538582104184--> 사각지대 2 · [SDD_RM §3.4]<!--r656240867854-->).
 #    실측 2026-08-04 — 문서 94개가 바뀐 날 이 집합이 본 것은 8개였다.
 #    Bash 를 더할 수 없다: 그 도구는 «명령 문자열» 만 주고 대상 파일을 말하지 않으며,
@@ -440,6 +441,80 @@ def unfollowed_placement(transcript: Path) -> list[str]:
     return rest[calls:] if calls else rest
 
 
+# ── H13 (SR-248 · DD-RM-95) — 작업 단위를 열고 `doc-work` 를 밟았나 ─────────────────
+H13_HEAD = harness.MARK_H13                          # ← 우리 자신의 출력 — 문장은 사전(H13.not_followed)
+WORK_SKILL_MARK = "ai-vv-dev:doc-work"               # ← Skill 도구 호출
+# 작업 단위가 되는 새 문서 — Works 작업 폴더의 계획 · 진척 · Feature 의 Phase 파일
+WORK_UNIT_DOC = re.compile(r"(?:^|/)(Works/[^/]+)/(?:work_plan|work_task)\.md$|(?:^|/)feature_task/phase_[^/]+\.md$")
+PLAN_PHASE = re.compile(r"[\w./-]*feature_task/phase_[^/\s`|)]+\.md")
+
+
+def _called_work_skill(entry: dict) -> bool:
+    """`doc-work` 를 «불렀나» — 이름을 적은 것과 가른다(`_called_skill` 과 같은 수법)."""
+    if entry.get("type") != "assistant":
+        return False
+    for b in entry.get("message", {}).get("content", []):
+        if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") == "Skill" \
+                and WORK_SKILL_MARK in json.dumps(b.get("input") or {}, ensure_ascii=False):
+            return True
+    return False
+
+
+def _unit_of(rel: str) -> str | None:
+    """새 문서 경로 → 작업 단위 열쇠 — 작업 폴더는 폴더째 · Phase 는 파일 하나(DD-RM-95)."""
+    p = rel.replace("\\", "/")
+    m = WORK_UNIT_DOC.search(p)
+    if not m:
+        return None
+    if m.group(1):
+        return p[:p.rindex("/")]                     # 작업 폴더 — 문서 몇이든 단위 하나
+    return p
+
+
+def unfollowed_work_start(transcript: Path) -> list[str]:
+    """H13 — 이 세션에서 작업 단위를 열고 `doc-work` 를 부르지 않은 것 ([SR-248]<!--r695011476019--> · [DD-RM-95]<!--r232346746849-->).
+
+    🔴 `H7`(`unfollowed_placement`)과 같은 «세션 · 개수» 판정이다 — «턴» · «순서» 를 쓰지 않는다.
+       skill 결과가 사용자 차례로 기록돼 스스로 턴 경계를 만든다(2026-08-08).
+    🔴 연 단위는 «문서» 가 아니라 «작업 폴더 · Phase 파일» 로 묶어 센다 — 작업 폴더의 문서 셋을 한꺼번에 쓰면
+       새 문서 알림이 셋 와도 단위는 하나다(2026-11-27 · `H7` 이 문서로 세어 헛 발화했다 · 대기열 Q-530).
+    🔴 이 세션에서 연 작업 폴더의 계획서가 경로를 적은 Phase 는 그 계획 몫이라 세지 않는다(사람 «권고대로»).
+    """
+    units: dict[str, str | None] = {}                # 단위 열쇠 → 그 알림의 cwd
+    calls = 0
+    for line in _iter_lines(transcript):
+        if not any(m in line for m in (NOTICE_RE_MARK, WORK_SKILL_MARK, H13_HEAD)):
+            continue
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        t = d.get("type")
+        if _called_work_skill(d):
+            calls += 1
+        elif H13_HEAD in line and t != "assistant":
+            units.clear()                              # 이미 말했다
+        if NOTICE_RE_MARK in line and t != "assistant":
+            cwd = d.get("cwd")
+            for text in _texts(d):
+                for rel in NOTICE_RE.findall(text):
+                    key = _unit_of(rel)
+                    if key and key not in units and _exists(rel, cwd):
+                        units[key] = cwd
+    # 계획 몫 Phase 를 뺀다 — 이 세션에서 연 작업 폴더의 계획서가 그 경로를 적었나
+    planned: set[str] = set()
+    for key, cwd in units.items():
+        if key.endswith(".md") or not cwd:
+            continue
+        try:
+            text = (Path(cwd) / key / "work_plan.md").read_text(encoding="utf-8")
+        except OSError:
+            continue
+        planned |= {m.lstrip("./") for m in PLAN_PHASE.findall(text)}
+    rest = [k for k in units if not (k.endswith(".md") and any(k.endswith(p) or p.endswith(k) for p in planned))]
+    return rest[calls:] if calls else rest
+
+
 def _said_before(transcript: Path, head: str) -> bool:
     """이 세션에서 그 말을 «이미 냈나» — 세션 범위 판정의 재발화 방지 (H7 과 같은 수법).
 
@@ -732,7 +807,7 @@ def repo_regressions(root: Path) -> list[str]:
 
 def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
               transcript: Path | None = None) -> int:
-    """`Stop` 시점의 판정 «다섯» 을 담는다 — H3(문서 검토) · H7(배치 이행) ·
+    """`Stop` 시점의 판정 «여섯» 을 담는다 — H3(문서 검토) · H7(배치 이행) · H13(작업 시작 이행) ·
        H8(마감 규격) · H9(저장소 단위) · H11(닫힌 시점 등재).
 
     🔴 문턱이 «저마다 다르다». H3 은 문서 아닌 편집이 있어야 돌지만, H7 은 문서만 고친
@@ -775,6 +850,16 @@ def mode_stop(g: dict, payload: dict, all_paths: list[str] | None = None,
             say(f"{H7_HEAD} " + _m("H7.unfollowed", docs=head))
             say(_m("H7.scope"))
             say(_m("H7.in_place_ok"))
+
+    # H13 — 작업 단위를 열고 doc-work 를 부르지 않았나 («세션 전체» · H3 문턱과 독립 · DD-RM-95)
+    if transcript is not None:
+        left13 = unfollowed_work_start(transcript)
+        if left13:
+            said = True
+            head = ", ".join(left13[:3]) + (" " + _m("H13.and_more") if len(left13) > 3 else "")
+            say(f"{H13_HEAD} " + _m("H13.not_followed", units=head))
+            say(_m("H13.scope"))
+            say(_m("H13.result_free"))
 
     # H8 — 마감 규격이 «기준선보다 늘었나» (« 세션 전체»)
     #    🔴 문턱은 «이 세션에 Project_Task 계열을 고쳤나» 다. 안 고쳤으면 볼 이유가 없다.

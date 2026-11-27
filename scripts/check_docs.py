@@ -2111,6 +2111,120 @@ def check_project_task(root: Path, docs_dir: Path, th: "Thresholds") -> list[Fin
     return out + _completed_archive(root, docs_dir, th)
 
 
+def _git_lines(root: Path, *args: str) -> list[str] | None:
+    """git 의 줄 출력 — 답하지 못하면 None(판정하지 않는다)."""
+    try:
+        r = subprocess.run(["git", "-C", str(root), "-c", "core.quotepath=false", *args],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode != 0:
+        return None
+    return [l for l in r.stdout.splitlines() if l.strip()]
+
+
+def _changed_since_base(root: Path) -> tuple[set[str] | None, bool]:
+    """(«이번 변경» 의 파일 — 저장소 맨 위 기준 경로, 기준 가지를 찾았나) — `W16` 의 범위([DD-RM-14]<!--r566646774720-->).
+
+    «이번 변경» = 커밋하지 않은 변경(추적 안 된 새 파일 포함) + `merge-base(기준 가지, HEAD)` 뒤로 이 가지의 커밋이 손댄 파일.
+    🔴 기준 가지는 번호 장부의 정의를 그대로 쓴다(`number_ledger.base_branch` · DD-RM-79) — 원래 작업 폴더가 꺼낸 가지다.
+       `origin/HEAD` · upstream 은 쓰지 않는다 — 많은 저장소에 없고, 떼어 낸 가지에는 upstream 이 없다(2026-11-27).
+    🔴 git 저장소가 아니면 (None, True) — 판정하지 않고 알리지도 않는다(시험 fixture · 저장소 밖).
+    """
+    status = _git_lines(root, "status", "--porcelain=v1", "--untracked-files=all")
+    if status is None:
+        return None, True
+    files: set[str] = set()
+    for line in status:
+        path = line[3:]
+        if " -> " in path:                         # 이름 바꿈은 새 이름을 본다
+            path = path.split(" -> ", 1)[1]
+        files.add(path.strip().strip('"'))
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from number_ledger import base_branch  # noqa: PLC0415 — 기준 가지의 정의는 한 벌이다
+        bb = base_branch(root)
+    except Exception:                              # noqa: BLE001 — 못 읽으면 기준을 모른다
+        bb = None
+    base = _git_lines(root, "merge-base", bb, "HEAD") if bb else None
+    if not base:
+        return files, False
+    diff = _git_lines(root, "diff", "--name-only", base[0].strip(), "HEAD")
+    if diff is None:
+        return files, False
+    return files | {d.strip() for d in diff}, True
+
+
+def _in_progress_targets(task: Path, docs_dir: Path) -> set[Path]:
+    """`Project_Task.md` «진행 중» 표의 행이 가리키는 파일 — 링크 풀이는 `W11` 과 같다(풀지 않고 `..` 만 접는다)."""
+    out: set[Path] = set()
+    try:
+        lines = task.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return out
+    sec = 0
+    for line in lines:
+        s = task_section_of(line)
+        if s is not None:
+            sec = s
+            continue
+        if line.startswith("## "):
+            sec = 0
+            continue
+        if sec == 1 and line.startswith("|"):
+            for target in LINK.findall(line):
+                out.add(Path(os.path.normpath(docs_dir / target.split("#")[0])))
+    return out
+
+
+def check_unregistered_units(root: Path, docs_dir: Path) -> list[Finding]:
+    """W16 이번 변경에서 연 작업이 «진행 중» 에 없다 ([SR-247]<!--r139490310639--> · [DD-RM-14]<!--r566646774720-->).
+
+    🔴 `W11` · `W15` 와 방향이 반대다 — 저쪽은 진행 중 표의 행에서 진척 파일로 가고, 이쪽은 이번 변경의 진척 파일에서 진행 중 표로 간다.
+    🔴 이번 변경만 본다 — 옛 열린 단위는 묻지 않는다(저장소 전체를 보면 첫날부터 무더기로 운다).
+    🔴 기준 가지를 못 찾으면 커밋하지 않은 변경만 보고, 그 사실을 정보 한 줄로 알린다 — 지적이 아니라 기준선에 들지 않는다.
+       출력은 stderr 다 — 검사가 여러 프로세스로 흩어져 돌고 기계용 출력(JSON)은 stdout 을 쓴다.
+    🔴 닫힌 단위 · Feature 진입점 · 골격 Phase 는 침묵한다 — 닫힌 것은 `W11` 의 몫이다.
+    """
+    task = docs_dir / TASK_FILE
+    if not task.is_file():
+        return []
+    changed, base_known = _changed_since_base(root)
+    if changed is None:
+        return []
+    if not base_known:
+        print(DL.t("W16.base_unknown"), file=sys.stderr)
+    top = _git_lines(root, "rev-parse", "--show-toplevel")
+    repo_top = Path(top[0]) if top else root
+    units: set[Path] = set()
+    for rel in changed:
+        f = Path(os.path.normpath(repo_top / rel))
+        try:
+            f.relative_to(docs_dir)
+        except ValueError:
+            continue
+        if f.name == "work_plan.md" and f.parent.parent.name == "Works":
+            f = f.parent / "work_task.md"           # 계획서만 손대도 그 폴더를 본다
+        if not CLOSING_UNIT.search(f.as_posix()) or f.name == "feature_task.md":
+            continue                                # Feature 진입점은 «걸지 말라» 규칙이 막는다
+        units.add(f)
+    if not units:
+        return []
+    linked = {resolved(p) for p in _in_progress_targets(task, docs_dir)}
+    out: list[Finding] = []
+    for f in sorted(units):
+        if not f.is_file():
+            continue
+        status = load(f, root).status
+        if "closed" in status or "skeleton" in status:
+            continue
+        if resolved(f) in linked:
+            continue
+        rel = str(f.relative_to(root)).replace("\\", "/") if f.is_relative_to(root) else f.as_posix()
+        out.append(finding("W16.not_in_progress", rel, 1, DL.t("W16.register"), target=rel))
+    return out
+
+
 def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> list[Finding]:
     """W8 Project_Task.md 양식 ([체계 §4.13.1]<!--r498091526149--> · v7.23) · D6 죽은 예정 참조.
 
@@ -2477,7 +2591,7 @@ ANY_TYPE: frozenset = frozenset()
 UNIVERSAL_CODES = (
     "E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
     "W1", "W2", "W3", "W5", "W6", "W7", "W8", "W9",
-    "W10", "W11", "W12", "W13", "W14", "W15", "L1", "L3", "L4",
+    "W10", "W11", "W12", "W13", "W14", "W15", "W16", "L1", "L3", "L4",
     "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D35",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
@@ -9110,6 +9224,7 @@ def _run_repo_front(root: Path, docs: str, th: Thresholds,
     findings += check_ascii_names(root, docs_dir)
     findings += check_work_set(root, docs_dir)
     findings += check_project_task(root, docs_dir, th)
+    findings += check_unregistered_units(root, docs_dir)
     findings += check_queue_issue(root, docs_dir)
     findings += check_design_ids(root, docs_dir)
     findings += check_design_ranges(root, docs_dir)
@@ -9249,7 +9364,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
-              "W13", "W14", "W15",
+              "W13", "W14", "W15", "W16",
               "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 class _CodeDesc(Mapping):
@@ -9415,6 +9530,7 @@ CODE_SINCE: dict[str, str] = {
     "D67": "v8.302",       # 이행 선언 «이행물» 빈칸 ([DD-RM-83]<!--r888416594577-->)
     "D68": "v8.302",       # 설계 제목에만 있는 요구 ([DD-RM-84]<!--r573520322140-->)
     "D69": "v8.305",       # 고쳐 나가는 문서가 나눌 만큼 커졌다 ([DD-RM-86]<!--r252669589737-->)
+    "W16": "v8.329",       # 이번 변경에서 연 작업이 진행 중에 없다 ([DD-RM-14]<!--r566646774720--> · SR-247)
 }
 HELD_MARK = "[판 거름]"                   # 옛 첫 줄의 머리 — 표지를 달기 전 출력을 읽는 쪽이 쓴다
 # 🔴 거른 지적의 첫 줄은 `check_all.HELD_LINE` 이 다시 읽는다 — 문장이 아니라 언어와 무관한 표지로 찾는다

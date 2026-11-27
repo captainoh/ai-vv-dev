@@ -41,6 +41,7 @@ MARK_NEW_DIR = "[H2:new_dir]"                 # H2 — 폴더 첫 문서 환기�
 MARK_CLOSING = "[H2:closing]"                 # H2 — 마감 환기의 머리(파일당 1회)
 MARK_H7 = "[H7:unfollowed_placement]"         # H7 자기 출력의 머리
 MARK_H11 = "[H11:no_completion_entry]"        # H11 자기 출력의 머리
+MARK_H13 = "[H13:unfollowed_work_start]"      # H13 자기 출력의 머리 — 재발화 방지가 이것으로 찾는다(DD-RM-95)
 
 
 def which(payload: dict | None = None) -> str:

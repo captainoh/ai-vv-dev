@@ -28,6 +28,17 @@ status: draft
 - **헛 발화 대책 · 시험에 심을 경우** — 계획서 5.2 절.
 - **코드는 설계 승인 뒤** — 이 Phase 의 설계 층 몫은 검사 설계 항목과 [Traceability §4.2]<!--r770347958625--> 한 행이다.
 
+
+### 무엇을 바꿨나
+
+- `scripts/check_docs.py` — `check_unregistered_units`(`W16`) · 이번 변경을 모으는 `_changed_since_base`(미커밋 + `merge-base(기준 가지, HEAD)` 뒤 · 기준 가지는 `number_ledger.base_branch`) · 진행 중 표의 링크 대상 `_in_progress_targets` · 저장소 단위 검사 묶음에서 `check_project_task` 바로 뒤에 부른다 · 코드 목록(`UNIVERSAL_CODES` · `CODE_ORDER`) · `CODE_SINCE` 에 `W16: v8.329`.
+- 기준 가지를 못 찾으면 «정보 한 줄» 을 stderr 로 낸다 — 검사가 여러 프로세스로 흩어져 돌고 기계용 출력(JSON)이 stdout 이라 지적으로 세지 않는다.
+- `scripts/messages/ko.json` · `en.json` — `W16.desc` · `W16.not_in_progress` · `W16.register` · `W16.base_unknown`.
+
+### 시험
+
+- `tests/test_check_docs_w16.py` — 실제 git 저장소와 떼어 낸 작업 폴더로 잰다(`origin/HEAD` · upstream 없음): 가지에 커밋한 미등록 Phase 알림 · 등록하면 침묵 · 미커밋 알림 · 기준 가지 `main2` · 원래 작업 폴더의 커밋은 침묵 · 미커밋은 알림 · 원래 작업 폴더가 가지 없이 있으면 미커밋만 + 정보 한 줄 · 닫힘 · 골격 · Feature 진입점 · git 밖 침묵 · 계획서만 바꾼 작업 폴더.
+
 ## 용어 요약표
 
 | 용어 | 쉬운 설명 |

@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| `doc-work` 를 밟게 하는 장치 셋 — 지시서 칸 고정 · 진행 중 미등록 검사 · 미호출 되짚기 hook | 설계 층 — 요구 층 승인 · 다음은 멈춤 «doc-work 강제 설계» | [doc_work_enforcement 진척](Works/doc_work_enforcement/work_task.md) |
+| `doc-work` 를 밟게 하는 장치 셋 — 지시서 칸 고정 · 진행 중 미등록 검사 · 미호출 되짚기 hook | 시험 계획 층 — 요구 · 설계 층 승인 · 다음은 멈춤 «doc-work 강제 시험 계획» | [doc_work_enforcement 진척](Works/doc_work_enforcement/work_task.md) · [doc_procedure Phase 304](Implementation/skills/doc_procedure/feature_task/phase_304.md) · [doc_checker Phase 309](Implementation/rule_monitoring/doc_checker/feature_task/phase_309.md) · [hooks Phase 174](Implementation/rule_monitoring/hooks/feature_task/phase_174.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

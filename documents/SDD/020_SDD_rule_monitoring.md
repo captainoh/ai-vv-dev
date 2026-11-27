@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-23
+updated: 2026-11-27
 status: reviewed
 entrypoint: directory
 tag: t141733652089
@@ -15,7 +15,8 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
              SR-154, SR-155, SR-156, SR-159, SR-163, SR-188, SR-189,
              SR-190, SR-191, SR-194, SR-195, SR-196, SR-198,
              SR-200, SR-201, SR-202, SR-203, SR-204, SR-205, SR-209, SR-210, SR-211, SR-212, SR-213, SR-216, SR-218, SR-220, SR-221,
-             SR-222, SR-223, SR-224, SR-225, SR-227, SR-229, SR-230, SR-231, SR-233]
+             SR-222, SR-223, SR-224, SR-225, SR-227, SR-229, SR-230, SR-231, SR-233,
+             SR-247, SR-248]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)
@@ -57,7 +58,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 | §2 | 세 층 · 알림형·되먹임형 · 상태 검사기 · **코드별 판정 절차**([DD-RM-14]<!--r566646774720-->) | [020_overview](020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> |
 | §3.1·§3.7·§3.11·§3.12·§3.15 | hook 의 공통([DD-RM-02]<!--r725022693428-->) · `hook H2`·`H10` — 문서 규격 · 신설 환기 · **마감 환기**([SDD_RM §3.7.1]<!--r928192092251-->) · 문장 검토 · 「누가 고쳤나」 · 체계 밖 침묵([DD-RM-68]<!--r529845604762-->) | [031_hook_doc](020_SDD_rule_monitoring/031_hook_doc.md)<!--r578108176232--> |
 | §3.2 | `hook H5` — 답변 가독성 | [032_hook_answer](020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> |
-| §3.3·§3.4·§3.8·§3.9·§3.10·§3.13·§3.14 | `hook H3`·`H7`·`H8`·`H9`·`H11` — `Stop` 시점의 판정 · **저장소 단위 검사**(`H9`) · **닫힌 시점 등재**(`H11`) · 어느 저장소를 보나 | [033_hook_code](020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> |
+| §3.3·§3.4·§3.8·§3.9·§3.10·§3.13·§3.14·§3.17 | `hook H3`·`H7`·`H8`·`H9`·`H11`·`H13` — `Stop` 시점의 판정 · **저장소 단위 검사**(`H9`) · **닫힌 시점 등재**(`H11`) · 어느 저장소를 보나 · **작업 단위를 연 절차**(`H13`) | [033_hook_code](020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> |
 | §3.5·§3.6 | `hook H4`·`H1` — 세션 종료 · 시작 | [034_hook_session](020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> |
 | §3.16 | `hook H12` — 표준 입력으로 python 에 코드를 넘기는 셸 명령을 돌기 전에 막는다 · 감시가 아닌 실행 안전 장치 · 표지 문 밖 | [035_hook_exec_guard](020_SDD_rule_monitoring/035_hook_exec_guard.md)<!--r438441711682--> |
 | §4 | 변경 계약 · 신선도 추적 · **판 올림 환기**([DD-RM-38]<!--r983605047019-->) · 나뉜 문서의 옆 폴더([DD-RM-64]<!--r206470931883-->) | [040_relation](020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> |

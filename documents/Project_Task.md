@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **표면 검토 «검토 중» 표지 쌓임** — 검토자 안 hook 의 흩기 재귀 막기 · 끊긴 회차의 고아 정리 | 작업 단계 — 설계 층(`SDD` 031) | [진척](Works/surface_reviewing_marker_pileup/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -2,6 +2,7 @@
 type: completed_entry
 updated: 2026-11-27
 status: reviewed
+tag: t324067026997
 ---
 
 # 827차 · 2026-11-27 — `doc-work` 를 밟게 하는 장치 셋 — 지시서 칸 고정 · 검사 W16 · hook H13 · 판 `v8.329`
@@ -11,7 +12,7 @@ status: reviewed
 |------|------|
 | **구간** | [811~840차](../completed_811_840.md)<!--r633520442928--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | 없음 — 대기열 칸 없이 사람의 직접 요청에서 연 일이다 |
-| **경위** | [계획서](../../Works/doc_work_enforcement/work_plan.md) · [진척](../../Works/doc_work_enforcement/work_task.md)(조정 기록) · [결과 보고](../../Works/doc_work_enforcement/walkthrough.md) · [doc_procedure Phase 304](../../Implementation/skills/doc_procedure/feature_task/phase_304.md) · [doc_checker Phase 309](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_309.md) · [hooks Phase 174](../../Implementation/rule_monitoring/hooks/feature_task/phase_174.md) · [doc_rules Phase 212](../../Implementation/documentation_system/doc_rules/feature_task/phase_212.md) |
+| **경위** | [계획서](../../Works/doc_work_enforcement/work_plan.md)<!--r735948563192--> · [진척](../../Works/doc_work_enforcement/work_task.md)<!--r891466086791-->(조정 기록) · [결과 보고](../../Works/doc_work_enforcement/walkthrough.md)<!--r292268971696--> · [doc_procedure Phase 304](../../Implementation/skills/doc_procedure/feature_task/phase_304.md)<!--r705023422122--> · [doc_checker Phase 309](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_309.md)<!--r958683181916--> · [hooks Phase 174](../../Implementation/rule_monitoring/hooks/feature_task/phase_174.md)<!--r160057060077--> · [doc_rules Phase 212](../../Implementation/documentation_system/doc_rules/feature_task/phase_212.md)<!--r233554594436--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -28,4 +29,4 @@ status: reviewed
 |---|---|
 | 판 | `v8.329` — 검사가 새로 운다 · 이행 없음 |
 | 함께 | 대기열 [Q-530]<!--r384428585712--> 등록(`H7` 이 문서로 세는 결함) · `Tag.md` `Q-529` 행 바로잡기(822차 누락) |
-| 남은 것 | 옛 열린 단위 정리 — [결과 보고](../../Works/doc_work_enforcement/walkthrough.md) 3 절의 후보 |
+| 남은 것 | 옛 열린 단위 정리 — [결과 보고](../../Works/doc_work_enforcement/walkthrough.md)<!--r292268971696--> 3 절의 후보 |

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-27
 status: closed
+tag: t735948563192
 ---
 
 # `doc-work` 를 밟게 하는 장치 셋 — 지시서 칸 고정(A) · 진행 중 미등록 검사(B′) · 미호출 되짚기 hook(C′) — 계획
@@ -11,7 +12,7 @@ status: closed
 |------|------|
 | **대기열** | 없다 — 사람의 직접 요청(2026-11-27 · 조정자 전달)에서 연 일이다 · 번호가 필요하면 조정자 AI 세션이 정한다(7 절 물음 5) |
 | **이 가지** | `aas-worker-20261127` — 바탕 `24f52178`(= `origin/main` · 판 `v8.328`) · 병렬 가지가 아니다 |
-| **이 걸음** | 닫았다(2026-11-27) — 결과는 8 절 · [walkthrough](walkthrough.md) |
+| **이 걸음** | 닫았다(2026-11-27) — 결과는 8 절 · [walkthrough](walkthrough.md)<!--r292268971696--> |
 | **변경 대상** | 작업 단계에서 고칠 파일 — 권고(7 절)대로일 때다<br>**요구** `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md`(새 요구 둘)<br>**요구 층 짝(2026-11-27 SyRS 층에서 찾음 · 조정자 «더한다»)** `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행) · `documents/SyRS/CHANGELOG.md`(신설 항목) · `documents/Traceability.md`(«운용 → 요구» 의 `OC-0001` 행에 새 요구 둘 · 변경이력)<br>**설계 층 짝(2026-11-27 · 조정자 «더한다»)** `documents/SDD/020_SDD_rule_monitoring.md`(진입 파일 `implements` 에 새 요구 둘 · 절 → 파일 표의 `033_hook_code` 행에 `§3.17` · `H13`) · hook 설계는 `034_hook_session.md` 가 아니라 `033_hook_code.md` §3.17(같은 Stop 판정 묶음 · 머리 제목 · «이 파일» 행 함께 — 조정자 «그대로»)<br>**계획 밖 — 822차 누락 바로잡기(조정자 «고친다»)** `documents/Tag.md` 의 `Q-529` 행 사람 칸 — 완료 822차 들이기에서 «문서명» 칸에 `Q-529` 를 적는 걸음이 빠져 `--next-queue` 가 `Q-529` 를 다시 내놓았다 · 대기열 [Q-530]<!--r384428585712--> 을 올릴 때 드러났다<br>**계획 밖 — D3 등재처 둘(2026-11-27 · 조정자 «더한다»)** `skills/doc-verify/SKILL.md`(§3 표 한 행) · `documents/Guide/system_internals.md`(hook 표 · `Stop` 줄 · 저장소 단위 검사 목록 · `W` 범위 · 변경이력)<br>**대기열** `documents/Project_Task.md`(«예정» 에 [Q-530]<!--r384428585712--> 한 줄 — 사람 «대기열에 올림»)<br>**시험 계획** `documents/Integration_Test/Integration_Test.md`(새 요구의 검증 행)<br>**설계** `documents/SDD/030_SDD_skills/055_coordinate.md`([DD-SK-03]<!--r486446433449--> «범위» 칸 · [조정skill하나]<!--r810991217424--> 근거 한 줄) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(새 검사의 설계 · `W11` · `W15` 곁) · `documents/SDD/020_SDD_rule_monitoring/034_hook_session.md`(새 hook 의 설계 · `H7` 곁) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`<br>**규격** `documents/documentation_system/051_checks.md`(새 검사 코드 행) · 체계 변경이력 새 파일 · `.doccheck.json`(판)<br>**코드** `scripts/check_docs.py`(새 검사 · 코드 목록 · `CODE_SINCE`) · 검사 문구 사전(새 코드의 문장 — 자리는 작업 단계에서 찾는다) · `hooks/session_close_notice.py`(새 판정) · `hooks/harness.py`(새 표지) · hook 문구 사전<br>**시험** `tests/` 의 검사 시험 · hook 시험(파일 이름은 작업 단계에서 기존 `W11` · `H7` 시험 곁으로)<br>**skill** `skills/doc-coordinate/SKILL.md`(§3 · 함정 표 한 행) · `skills/doc-coordinate/references/handover.md`(«지킬 것» 한 줄)<br>**안내서** `documents/Guide/system_internals/041_hook_deep_dive.md`(hook 목록)<br>**Phase** 넷 — `documents/Implementation/skills/doc_procedure/feature_task/phase_304.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_309.md` · `documents/Implementation/rule_monitoring/hooks/feature_task/phase_174.md` · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_212.md` · 각 Feature 계획서 변경이력 한 줄<br>이 폴더의 작업 문서 셋 · `documents/Project_Task.md`(«진행 중» 한 줄) |
 | **들이기 단계에서 고칠 공유 파일** | 완료 이력 새 항목과 구간 색인 · Phase 색인 넷(생성물) · `documents/Works/README.md` · Tag 사전 두 벌 · 신선도 기준선 · 체계 변경이력 색인 · 이행표 · 사슬 집계 |
 | **손대지 않는 것** | 따르는 저장소(판 따라가기는 조정자가 따로) · 옛 열린 Phase · Works 의 정리(5.2 절 — 저장소마다 대기열 후보로만) · 원래 작업 폴더 · 기존 `H7` · `W11` 의 판정 |
@@ -24,7 +25,7 @@ status: closed
 | **승인** | 사슬 층마다 조정자 AI 세션의 내용 검토 뒤 **사람이** 승인한다 — 사람의 답 «사슬 승인은 내가»(위임 없음) |
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 계획 · 경위는 이 폴더 · 몫은 Feature 넷의 Phase(3 절 조율표) |
 | **자리 판정** | `doc-place` · `doc-impl` — 고치는 skill · 검사기 · hook · 규격은 계속 산다(`Implementation` 넷) · 이 요청의 계획 · 경위는 끝난다(`Works/<issue>/`) · 작업 문서 자리가 넷이라 조율형 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r891466086791--> · 결과는 [walkthrough](walkthrough.md)<!--r292268971696--> |
 | **작성** | 2026-11-27 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261127`) |
 
 ---
@@ -192,7 +193,7 @@ B′ 는 검사기의 단위 시험으로 재고 되풀이 접점 시험은 두�
 
 - 요구 [SR-247]<!--r139490310639--> · [SR-248]<!--r695011476019--> · 설계 [DD-SK-03]<!--r486446433449--> «범위» 칸 · `검사 W16`([DD-RM-14]<!--r566646774720-->) · `hook H13`([DD-RM-95]<!--r232346746849-->) · 시험 계획 [IT-15]<!--r508353257109--> · [IT-20]<!--r555366273361--> — 층마다 사람 승인.
 - 코드 · 시험 · skill · 안내서 · 판 `v8.329`(이행 없음) · 완료 827차.
-- 계획대로 되지 않은 것은 [walkthrough](walkthrough.md) 2 절이 갖는다.
+- 계획대로 되지 않은 것은 [walkthrough](walkthrough.md)<!--r292268971696--> 2 절이 갖는다.
 
 ## 변경이력
 

@@ -641,7 +641,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-11-27** — [Phase 309](feature_task/phase_309.md) 를 열었다 — 이번 변경에서 연 작업이 «진행 중» 에 없으면 알리는 `검사 W16`(설계 [DD-RM-14]<!--r566646774720--> 판정 절차 — `implements` 그대로). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)(Claude Opus 5.5).
+- **2026-11-27** — [Phase 309](feature_task/phase_309.md)<!--r958683181916--> 를 열었다 — 이번 변경에서 연 작업이 «진행 중» 에 없으면 알리는 `검사 W16`(설계 [DD-RM-14]<!--r566646774720--> 판정 절차 — `implements` 그대로). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)<!--r735948563192-->(Claude Opus 5.5).
 
 **이 계획서의 변경이력은 같은 폴더 [`CHANGELOG.md`](CHANGELOG.md)<!--r816159677606--> 가 갖는다** — 새 줄은 그 파일 맨 위에 쓴다.
 2026-11-20 에 문턱(`검사 D69`)을 넘어 문장 그대로 옮겼다([체계 §5.1]<!--r682374265893-->).

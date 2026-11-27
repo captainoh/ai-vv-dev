@@ -368,6 +368,7 @@ tag: t489237488650
 | `doc_system_relocate` | [체계 폴더 완결](doc_system_relocate/walkthrough.md)<!--r245522556625--> | 2026-08-05 |
 | `doc_system_requirement` | [문서 작성규칙을 요구 사슬에 올린다](doc_system_requirement/walkthrough.md)<!--r582142031823--> | 2026-08-09 |
 | `doc_system_split` | [체계 문서 3분할](doc_system_split/walkthrough.md)<!--r873044251447--> | 2026-08-05 |
+| `doc_work_enforcement` | [`doc-work` 를 밟게 하는 장치 셋(A · B′ · C′)](doc_work_enforcement/walkthrough.md)<!--r292268971696--> | 2026-11-27 |
 | `document_set_fixation` | [작업 문서 3종 고정 (체계 v7.23·v7.24)](document_set_fixation/walkthrough.md)<!--r122453160231--> | 2026-08-02 |
 | `duplicate_anchor_guard` | [닻이 겹친 번호는 생성기가 손대지 않는다](duplicate_anchor_guard/walkthrough.md)<!--r169308424875--> | 2026-09-02 |
 | `e3_outside_root_note` | [`검사 E3` 의 「root 밖」 단서](e3_outside_root_note/walkthrough.md)<!--r692524747765--> | 2026-08-25 |

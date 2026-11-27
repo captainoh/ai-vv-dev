@@ -170,7 +170,7 @@ skills/
 
 ## 변경이력
 
-- **2026-11-27 (2차 · doc-work 강제)** — [Phase 304](feature_task/phase_304.md) 를 열었다 — 지시서 «범위» 칸에 `doc-work` 줄을 늘 넣는다(설계 [DD-SK-03]<!--r486446433449--> — `implements` 그대로). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)(Claude Opus 5.5).
+- **2026-11-27 (2차 · doc-work 강제)** — [Phase 304](feature_task/phase_304.md)<!--r705023422122--> 를 열었다 — 지시서 «범위» 칸에 `doc-work` 줄을 늘 넣는다(설계 [DD-SK-03]<!--r486446433449--> — `implements` 그대로). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)<!--r735948563192-->(Claude Opus 5.5).
 
 - **2026-11-27 (2차)** — [Phase 303](feature_task/phase_303.md)<!--r986969162538--> 를 열었다 — 검토 화면 머리 줄(경로 · 문서 열기 단추)이 스크롤한 꾸민 꼴 줄 · 표 줄 번호 · 좌우 경계에 가려지던 결함 — `.cr-diff-head` 에 쌓임 순서(설계 그대로 — `implements` 그대로)(Claude Opus 5.5).
 

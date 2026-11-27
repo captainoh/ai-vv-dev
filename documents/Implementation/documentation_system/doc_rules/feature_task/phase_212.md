@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-27
 status: closed
+tag: t233554594436
 ---
 
 ## Phase 212 ✅ — 검사 `W16` 을 규격에 올리고 판을 올린다 (2026-11-27)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r836007015662--> · 앞 Phase [211](phase_211.md)<!--r437445000409--> · 조율: [doc_work_enforcement 계획서](../../../../Works/doc_work_enforcement/work_plan.md) 3 절 · 요구 [SR-247]<!--r139490310639--> · 설계 [DD-RM-14]<!--r566646774720--> |
+| **상위** | [계획서](../feature_plan.md)<!--r836007015662--> · 앞 Phase [211](phase_211.md)<!--r437445000409--> · 조율: [doc_work_enforcement 계획서](../../../../Works/doc_work_enforcement/work_plan.md)<!--r735948563192--> 3 절 · 요구 [SR-247]<!--r139490310639--> · 설계 [DD-RM-14]<!--r566646774720--> |
 | **요구** | [SR-247]<!--r139490310639-->(2026-11-27 신설 · 사람 승인 «doc-work 강제 요구 승인») |
 | **변경 대상** | `documents/documentation_system/051_checks.md`(검사 코드 표에 `W16` 한 행) · 체계 변경이력 새 파일 · `.doccheck.json`(판) · 이행표(마지막 · 생성기) · 이 파일 · `documents/Implementation/documentation_system/doc_rules/feature_plan.md`(변경이력 한 줄) |
 | **상태** | **닫았다**(2026-11-27) — 완료 827차 · 판 `v8.329` · 사람 «들이기 진행» |
@@ -19,7 +20,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/doc_work_enforcement/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/doc_work_enforcement/work_task.md)<!--r891466086791--> 이 갖는다.
 
 ### 무엇을 하나 — 쓰기 전에 적는다(2026-11-27)
 
@@ -30,14 +31,14 @@ status: closed
 
 ### 무엇을 바꿨나
 
-- `documents/documentation_system/051_checks.md` — [검사목록]<!--r111260224460--> 표에 `W16` 한 행(`v8.329` 표기) — 승인된 설계([DD-RM-14]<!--r566646774720-->)와 같은 규범만 적었다(약속 · 보지 않는 것 · 등급).
+- `documents/documentation_system/051_checks.md` — [체계 §5.6]<!--r111260224460--> 표에 `W16` 한 행(`v8.329` 표기) — 승인된 설계([DD-RM-14]<!--r566646774720-->)와 같은 규범만 적었다(약속 · 보지 않는 것 · 등급).
 - 체계 변경이력 `Changelog/change_log_2026-11-27_v8.329_doc_work_enforcement.md` · `.doccheck.json` `doc_system_version: v8.329`.
 - 생성기(닻 심기 · 변경로그 색인 · 이행표)와 이행표 칸 «이행 없음» 은 들이기 때 — `v8.328` 과 같은 차례다.
 
 ### 마감(2026-11-27)
 
 - 사람의 원문 «들이기 진행»(조정자 물음 «sync_all(전역 지침 배포)을 포함해 들이기를 진행할까요?» 에 대한 답).
-- 사슬 층 셋(요구 · 설계 · 시험 계획)은 층마다 사람 승인 뒤 커밋했다 — 조정 기록은 [진척](../../../../Works/doc_work_enforcement/work_task.md) 이 갖는다.
+- 사슬 층 셋(요구 · 설계 · 시험 계획)은 층마다 사람 승인 뒤 커밋했다 — 조정 기록은 [진척](../../../../Works/doc_work_enforcement/work_task.md)<!--r891466086791--> 이 갖는다.
 - 판 `v8.329` · 이행표 칸 «이행 없음» · 생성기는 들이기 커밋에서 돌았다.
 
 > **이 문서가 쓰는 기호**: ✅ **닫힌 Phase**

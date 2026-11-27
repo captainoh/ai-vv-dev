@@ -246,7 +246,7 @@ source:
 
 ## 변경이력
 
-- **2026-11-27** — [Phase 174](feature_task/phase_174.md) 를 열었다 — 작업 단위를 열고 `doc-work` 를 부르지 않았으면 되짚는 `hook H13`(설계 [DD-RM-95]<!--r232346746849--> — `implements` 에 더함). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)(Claude Opus 5.5).
+- **2026-11-27** — [Phase 174](feature_task/phase_174.md)<!--r160057060077--> 를 열었다 — 작업 단위를 열고 `doc-work` 를 부르지 않았으면 되짚는 `hook H13`(설계 [DD-RM-95]<!--r232346746849--> — `implements` 에 더함). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)<!--r735948563192-->(Claude Opus 5.5).
 
 - **2026-11-19 (`Q-502`)** — [Phase 173](feature_task/phase_173.md)<!--r500319396374--> 을 열고 닫았다(완료 781차) — Codex · Antigravity hook 변환 handler 가 공백 든 저장소 경로를 만나면 생성물을 쓰지 않고 멈춘다(감시 설계 [DD-RM-44]<!--r836101048345--> `§18.5` · 사람 결정 «가) 배포 전제 + 멈춤») · 조율은 [묶음 2 계획서](../../../Works/deploy_codex_q497_q502/work_plan.md)<!--r248732924534-->(Claude Opus 5.5).
 

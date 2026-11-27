@@ -2,6 +2,7 @@
 type: changelog_entry
 updated: 2026-11-27
 status: reviewed
+tag: t699629755125
 ---
 
 # 2026-11-27 · v8.329 — 이번 변경에서 연 작업이 «진행 중» 에 없으면 알리는 검사 W16 · 작업 단위를 열고 doc-work 를 안 부르면 되짚는 hook H13
@@ -12,7 +13,7 @@ status: reviewed
 | **대상** | `051_checks.md` — [검사목록]<!--r111260224460--> 표에 `W16` 한 행 · 검사기(`check_docs.py` · `CODE_SINCE`) · hook(`session_close_notice.py` 의 `H13`) |
 | **색인** | [CHANGELOG](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다 |
-| **경위** | [doc_work_enforcement](../../Works/doc_work_enforcement/work_plan.md) |
+| **경위** | [doc_work_enforcement](../../Works/doc_work_enforcement/work_plan.md)<!--r735948563192--> |
 
 ## 왜 올리나
 
@@ -23,7 +24,7 @@ status: reviewed
 
 ## 무엇이 바뀌었나
 
-- [검사목록]<!--r111260224460--> — `W16` «이번 변경에서 연 작업이 «진행 중» 에 없다» · 경고 · 이번 변경만 · 기준 가지를 못 찾으면 커밋하지 않은 변경만 보고 정보 한 줄 · 닫힌 단위 · Feature 진입점 · 골격 Phase 침묵.
+- [체계 §5.6]<!--r111260224460--> — `W16` «이번 변경에서 연 작업이 «진행 중» 에 없다» · 경고 · 이번 변경만 · 기준 가지를 못 찾으면 커밋하지 않은 변경만 보고 정보 한 줄 · 닫힌 단위 · Feature 진입점 · 골격 Phase 침묵.
 - `hook H13` — 세션에서 작업 단위(작업 폴더 · Phase)를 열고 `doc-work` 를 부르지 않았으면 `Stop` 에서 되짚는다 · 폴더째 하나로 센다 · 같은 세션의 계획 문서가 연 Phase 는 세지 않는다.
 - 요구 [SR-247]<!--r139490310639--> · [SR-248]<!--r695011476019--> · 설계 [DD-RM-14]<!--r566646774720--> · [DD-RM-95]<!--r232346746849--> 가 근거다.
 

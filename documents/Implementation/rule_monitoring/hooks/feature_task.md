@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-19
+updated: 2026-11-27
 status: draft
 entrypoint: directory
 tag: t680742804093
@@ -84,6 +84,7 @@ tag: t680742804093
 | 171 | [Phase 171 ✅ — hook 진입점의 최상위 예외 받기 · 회수된 낱말 «session» (2026-11-19)](feature_task/phase_171.md)<!--r555431140898--> | 🟢 |
 | 172 | [Phase 172 ✅ — hook H12 막기로 정한 뒤의 예외는 막는다 (2026-11-19)](feature_task/phase_172.md)<!--r330659944934--> | 🟢 |
 | 173 | [Phase 173 ✅ — 공백 든 저장소 경로에서 hook 변환 handler 가 쓰지 않고 멈춘다 (2026-11-19)](feature_task/phase_173.md)<!--r500319396374--> | 🟢 |
+| 174 | [Phase 174 ✅ — 작업 단위를 열고 `doc-work` 를 부르지 않았으면 되짚는다(C′) (2026-11-27)](feature_task/phase_174.md)<!--r160057060077--> | 🟢 |
 
 ## 변경이력
 

@@ -158,10 +158,14 @@
 .cr-diff {
   flex: 1;
   overflow: auto;
-  padding: 6px 10px;
+  /* no top padding: a sticky head sticks inside the padding, so 6px of scrolled text showed above it (2026-11-27) —
+     the 6px moves into the head (below) or onto a first line that is not the head */
+  padding: 0 10px 6px;
   font-family: var(--font-monospace);
   font-size: var(--font-ui-small);
 }
+.cr-diff > .cr-diff-head { padding-top: 10px; } /* 4px + the 6px the pane gave up — the head's text stays put */
+.cr-diff > :first-child:not(.cr-diff-head) { margin-top: 6px; } /* «pick a document» and the like stay put */
 
 .cr-diff-head {
   position: sticky;

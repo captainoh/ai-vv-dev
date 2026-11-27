@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 검토 화면 머리 줄이 스크롤한 본문에 가려지지 않게 · 위쪽 틈 없애기 | 코드 커밋 · 들이기 전 — 재배포(사람) · 화면 확인(조정자) 대기 | [doc_procedure Phase 303](Implementation/skills/doc_procedure/feature_task/phase_303.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

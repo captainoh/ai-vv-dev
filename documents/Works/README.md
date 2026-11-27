@@ -486,6 +486,7 @@ tag: t489237488650
 | `ocd_scenario_item_rollout` | [시나리오 «항목» 규격 잇기 — 경위](ocd_scenario_item_rollout/walkthrough.md)<!--r729263319416--> | 2026-09-05 |
 | `ocd_scope_and_mapping` | [`OCD` 범위 절 이동과 요구 20건 잇기](ocd_scope_and_mapping/walkthrough.md)<!--r296950231815--> | 2026-08-23 |
 | `ocd_split` | [운용 개념 `OCD` 를 짝 폴더의 조각으로 나눈다](ocd_split/walkthrough.md)<!--r850828539669--> | 2026-11-17 |
+| `old_open_units_cleanup` | [옛 열린 단위 정리](old_open_units_cleanup/walkthrough.md)<!--r480113301095--> | 2026-11-27 |
 | `out_of_definition_words` | [Q-521 구조 낱말 정의 밖 낱말을 문서 언어로](out_of_definition_words/walkthrough.md)<!--r116553522273--> | 2026-11-23 |
 | `output_style_tool_recall` | [계획대로 되지 않은 것 — 도구 환기를 매 턴 자리로](output_style_tool_recall/walkthrough.md)<!--r432331322910--> | 2026-09-18 |
 | `parallel_bundle_progress_row` | [Q-528 병렬 묶음의 «진행 중» 표시](parallel_bundle_progress_row/walkthrough.md)<!--r291816521478--> | 2026-11-25 |
@@ -504,7 +505,7 @@ tag: t489237488650
 | `powershell51_parse_failure` | [Q-523 Windows PowerShell 5.1 에서 설치 스크립트 구문 분해 실패](powershell51_parse_failure/walkthrough.md)<!--r180594896487--> | 2026-11-23 |
 | `powershell_help_language` | [Q-520 PowerShell 주석 도움말을 표시 언어로](powershell_help_language/walkthrough.md)<!--r897140872828--> | 2026-11-23 |
 | `prefix_ref_retirement` | [접두형 은퇴](prefix_ref_retirement/walkthrough.md)<!--r882629775530--> | 2026-08-22 |
-| `principles_template_compression` | [작업 원칙 템플릿 압축](principles_template_compression/walkthrough.md)<!--r970511110931--> | 2026-09-16 |
+| `principles_template_compression` | [작업 원칙 템플릿 압축](principles_template_compression/walkthrough.md)<!--r970511110931--> | 2026-11-27 |
 | `print_config_facts` | [실효 설정 출력에 «저장소 사실» 셋을 잇는다](print_config_facts/walkthrough.md)<!--r924743680334--> | 2026-09-02 |
 | `profile_layer_upstream` | [프로필 적용 층을 상위 문서에 역반영](profile_layer_upstream/walkthrough.md)<!--r474697031886--> | 2026-08-02 |
 | `profile_shape_exemption` | [CLI 규격 면제를 모양으로](profile_shape_exemption/walkthrough.md)<!--r551316516259--> | 2026-09-02 |

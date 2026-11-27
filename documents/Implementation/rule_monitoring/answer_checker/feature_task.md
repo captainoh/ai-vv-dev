@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-23
+updated: 2026-11-27
 status: draft
 entrypoint: directory
 tag: t717772834647
@@ -26,7 +26,7 @@ tag: t717772834647
 |--:|---|:--:|
 | 5 | [커스텀 output style 배치 ✅ (2026-07-31) · 트랙 B](feature_task/phase_05.md)<!--r858577422640--> | 🟢 |
 | 7 | [답변 측정기와 원칙 축소 ✅ (2026-07-31) · 트랙 B](feature_task/phase_07.md)<!--r935445893034--> | 🟢 |
-| 8 | [남은 것 ⬜ · 트랙 B](feature_task/phase_08.md)<!--r570874255917--> | 🟡 |
+| 8 | [남은 것 ✅ · 트랙 B](feature_task/phase_08.md)<!--r570874255917--> | 🟢 |
 | 80 | [로그 회전과 요구 수준 시험 ✅ (2026-08-15)](feature_task/phase_80.md)<!--r363301758530--> | 🟢 |
 | 81 | [답변 측정도 같은 펜스 판정을 쓴다 🟢 (2026-08-22)](feature_task/phase_81.md)<!--r131938746520--> | 🟢 |
 | 82 | [답변 측정도 열쇠 붙은 별명을 문서 검사와 같이 읽는다 (2026-09-14)](feature_task/phase_82.md)<!--r543488766449--> | 🟢 |

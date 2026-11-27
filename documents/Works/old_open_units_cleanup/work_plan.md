@@ -24,7 +24,7 @@ tag: t316937825893
 | **검사 무게** | 가볍다 — 문서 `status` 와 생성물뿐 · `check_all` 한 번 · 회귀 시험은 돌릴 코드 변경이 없다 |
 | **승인** | 단위마다의 판정 «닫기 / 예정으로 옮기기 / 그대로» 는 조정자 AI 세션이 근거를 보고 승인한다(사람의 답 «조정자에게 위임») · 끝나면 최종 평가 목록으로 사람에게 올린다 |
 | **자리 판정** | `doc-place` — 이 정리는 끝나는 일이다(`Works/<issue>/`) · 닫히는 Phase 는 각 Feature 의 것이라 자기 자리에서 고친다 · 새 Phase 를 열지 않는다(코드 · 규범을 바꾸지 않는 상태 정리) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r779014965718--> · 결과는 [walkthrough](walkthrough.md)<!--r480113301095--> |
 | **작성** | 2026-11-27 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261127-3`) |
 
 ---
@@ -94,7 +94,7 @@ tag: t316937825893
 
 | 단위 | 근거 요지 | 권고 | 확신도 |
 |---|---|---|---|
-| `principles_template_compression` | 끝났다(`1ceffc19` · `bb38b8ab`) · 완료 541 · 계획서 `closed` · 진척 · 보고만 `reviewed` — `reviewed` 는 작성 진행도라 종료가 아니다([status목록]<!--r497268568364--> · `doc-work §2.4`) | **닫기** — 진척 · 보고를 `closed` 로 | 높음 |
+| `principles_template_compression` | 끝났다(`1ceffc19` · `bb38b8ab`) · 완료 541 · 계획서 `closed` · 진척 · 보고만 `reviewed` — `reviewed` 는 작성 진행도라 종료가 아니다([체계 §5.2.1]<!--r497268568364--> · `doc-work §2.4`) | **닫기** — 진척 · 보고를 `closed` 로 | 높음 |
 | `ref_marks_gap_and_stock` | 끝났다(닫기 `c26ae604`) · 완료 항목 있음 · 계획서 · 보고 `closed` · 진척만 `draft`(본문은 «완료 — 508차») | **닫기** — 진척을 `closed` 로 | 높음 |
 | `codex_subagent_visibility` | 남은 것은 사람이 Codex 세션에서 한 번 확인하는 것 · 이미 예정 `Q-12` 에 있다(`9cab29dd` 가 되돌렸다) | **그대로** | 높음 |
 | `public_release` | 남은 것은 되돌릴 수 없는 공개 전환(사람 판정) · 이미 예정 `Q-375` 에 있다(`5af402f7`) | **그대로** | 높음 |

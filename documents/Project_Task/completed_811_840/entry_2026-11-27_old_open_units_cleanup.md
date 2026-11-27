@@ -2,6 +2,7 @@
 type: completed_entry
 updated: 2026-11-27
 status: reviewed
+tag: t366721002471
 ---
 
 # 829차 · 2026-11-27 — 옛 열린 단위 정리 — 닫히지 않고 남은 Phase 20 · Works 4 를 근거로 가른다 · 판 그대로

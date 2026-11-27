@@ -166,6 +166,9 @@
 .cr-diff-head {
   position: sticky;
   top: 0;
+  /* above every positioned thing that scrolls under it — rendered lines (relative), table numbers and the
+     side-by-side border (z-index 1); without it they were drawn over the path and buttons (2026-11-27) */
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

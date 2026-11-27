@@ -170,7 +170,7 @@ skills/
 
 ## 변경이력
 
-- **2026-11-27** — [Phase 302](feature_task/phase_302.md) 를 열었다 — 검토 화면 변경 탭의 변경 표시 막대를 목차 왼쪽으로(본문 · 경계 · 막대 · 목록) · 경계의 너비 재기와 숨기기 선택자가 사이에 낀 막대를 넘는다(설계 [DD-SK-18]<!--r633947974302--> 배치 구절 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_ruler_left/work_plan.md)(Claude Opus 5.5).
+- **2026-11-27** — [Phase 302](feature_task/phase_302.md)<!--r802379956718--> 를 열었다 — 검토 화면 변경 탭의 변경 표시 막대를 목차 왼쪽으로(본문 · 경계 · 막대 · 목록) · 경계의 너비 재기와 숨기기 선택자가 사이에 낀 막대를 넘는다(설계 [DD-SK-18]<!--r633947974302--> 배치 구절 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_ruler_left/work_plan.md)<!--r797604434214-->(Claude Opus 5.5).
 
 - **2026-11-23 (`Q-509` 구현 묶음 3-2)** — [Phase 278](feature_task/phase_278.md)<!--r843690894960--> 을 열고 닫았다(완료 804차) — `doc-language` · `doc-adopt` · `skeleton.md` 가 «구조 낱말은 심을 때 이미 그 언어 · 표의 낱말만» 을 가르친다. 조율은 [3-2 계획서](../../../Works/multilingual_seed_language/work_plan.md)<!--r738344412240-->.
 

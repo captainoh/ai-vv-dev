@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-27
 status: closed
+tag: t802379956718
 ---
 
 ## Phase 302 ✅ — 검토 화면 변경 표시 막대를 목차 왼쪽으로 (2026-11-27)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [301](phase_301.md)<!--r714674252610--> · 설계 [DD-SK-18]<!--r633947974302--> — 제목 목록 규범의 배치 구절(이 Phase 에서 고침) · 경위: [계획서](../../../../Works/chain_review_ruler_left/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [301](phase_301.md)<!--r714674252610--> · 설계 [DD-SK-18]<!--r633947974302--> — 제목 목록 규범의 배치 구절(이 Phase 에서 고침) · 경위: [계획서](../../../../Works/chain_review_ruler_left/work_plan.md)<!--r797604434214--> |
 | **요구** | 새 요구 없음 — [SR-242]<!--r358890356887--> 그대로(목록을 «둔다» 는 약속이고 막대와의 차례를 말하지 않는다) |
 | **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/styles.css` · `documents/SDD/030_SDD_skills/0512_chain_review.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
 | **상태** | **닫았다**(2026-11-27) — 화면 확인 끝(조정자) · 완료 825차 · 판 `v8.328` 그대로 |
@@ -19,7 +20,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/chain_review_ruler_left/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/chain_review_ruler_left/work_task.md)<!--r231047758300--> 이 갖는다.
 
 ### 무엇을 하나 — 코드를 쓰기 전에 적는다(2026-11-27)
 

@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-11-26
+updated: 2026-11-27
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -286,6 +286,7 @@ tag: t489237488650
 | `chain_review_newtab` | [검토 화면(Chain Review) 새 창에 빈 탭이 생기는 결함](chain_review_newtab/walkthrough.md)<!--r631999212961--> | 2026-11-17 |
 | `chain_review_popout` | [검토 화면(Chain Review) 새 창 결함 고침](chain_review_popout/walkthrough.md)<!--r299295364668--> | 2026-11-17 |
 | `chain_review_render_view` | [Q-527 검토 화면 꾸민 꼴 보기 · 목차 · Project_Task 탭](chain_review_render_view/walkthrough.md)<!--r600123351295--> | 2026-11-26 |
+| `chain_review_ruler_left` | [검토 화면(Chain Review) 변경 표시 막대를 목차 왼쪽으로](chain_review_ruler_left/walkthrough.md)<!--r683984545909--> | 2026-11-27 |
 | `chain_review_units` | [검토 화면(Chain Review) 다듬기 — 수에 단위 · 덩어리 머리의 숨은번호 · 나무 폭 끌기](chain_review_units/walkthrough.md)<!--r607002880145--> | 2026-11-17 |
 | `chain_silence_table_titles` | [침묵 표 제목 가르기 · 절 순서 교정](chain_silence_table_titles/walkthrough.md)<!--r678490220372--> | 2026-09-01 |
 | `chain_skill_for_implementation` | [사슬의 넷째 층에 skill 을 세웠다](chain_skill_for_implementation/walkthrough.md)<!--r794085478180--> | 2026-08-25 |

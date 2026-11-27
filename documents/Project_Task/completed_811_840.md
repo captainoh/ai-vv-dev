@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-11-26
+updated: 2026-11-27
 status: reviewed
 tag: t633520442928
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 825 | 2026-11-27 | [검토 화면의 변경 표시 막대를 목차 왼쪽으로 · 목차의 «바뀐 절» 선은 오른쪽으로 · 판 그대로](completed_811_840/entry_2026-11-27_chain_review_ruler_left.md)<!--r154340569059--> | — |
 | 824 | 2026-11-26 | [«작은 지시» 에 경계를 준다 — 작업 폴더 없이 되는 일은 넷이 모두 맞을 때만 · 지난 세 커밋을 가리킴 · 판 `v8.328`](completed_811_840/entry_2026-11-26_small_instruction_boundary.md)<!--r539817655949--> | — |
 | 823 | 2026-11-26 | [겹친 짝 폴더도 «문서 하나 = 절 번호 공간 하나» 로 센다 · 판 `v8.327`](completed_811_840/entry_2026-11-26_phase308_document_number_space.md)<!--r985434959657--> | — |
 | 822 | 2026-11-26 | [Tag Peek 배치 시간 판정은 회귀를 조각 나란히로 돌릴 때 건너뛴다(`Q-529` 닫음) · 판 그대로](completed_811_840/entry_2026-11-26_q529_tag_peek_timing_side_by_side.md)<!--r294372162426--> | — |

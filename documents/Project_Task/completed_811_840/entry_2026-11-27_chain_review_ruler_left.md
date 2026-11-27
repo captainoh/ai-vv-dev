@@ -2,6 +2,7 @@
 type: completed_entry
 updated: 2026-11-27
 status: reviewed
+tag: t154340569059
 ---
 
 # 825차 · 2026-11-27 — 검토 화면의 변경 표시 막대를 목차 왼쪽으로 · 목차의 «바뀐 절» 선은 오른쪽으로 · 판 그대로
@@ -11,7 +12,7 @@ status: reviewed
 |------|------|
 | **구간** | [811~840차](../completed_811_840.md)<!--r633520442928--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | 없음 — 대기열 칸 없이 사람의 직접 요청에서 연 일이다 |
-| **경위** | [계획서](../../Works/chain_review_ruler_left/work_plan.md) · [진척](../../Works/chain_review_ruler_left/work_task.md)(조정 기록) · [결과 보고](../../Works/chain_review_ruler_left/walkthrough.md) · [doc_procedure Phase 302](../../Implementation/skills/doc_procedure/feature_task/phase_302.md) |
+| **경위** | [계획서](../../Works/chain_review_ruler_left/work_plan.md)<!--r797604434214--> · [진척](../../Works/chain_review_ruler_left/work_task.md)<!--r231047758300-->(조정 기록) · [결과 보고](../../Works/chain_review_ruler_left/walkthrough.md)<!--r683984545909--> · [doc_procedure Phase 302](../../Implementation/skills/doc_procedure/feature_task/phase_302.md)<!--r802379956718--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---
@@ -30,4 +31,4 @@ status: reviewed
 | 판 | `v8.328` 그대로 — 규격과 검사기를 고치지 않았다 |
 | 요구 | 새 요구 없음 — [SR-242]<!--r358890356887--> 그대로 |
 | 화면 확인 | 6 항 통과(조정자) — 경계는 화살표 키로만 움직였고 마우스 끌기는 하지 않았다 |
-| 결정 | 원문 전부는 [진척](../../Works/chain_review_ruler_left/work_task.md) 조정 기록 |
+| 결정 | 원문 전부는 [진척](../../Works/chain_review_ruler_left/work_task.md)<!--r231047758300--> 조정 기록 |

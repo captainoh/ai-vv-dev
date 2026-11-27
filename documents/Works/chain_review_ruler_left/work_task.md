@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-11-27
 status: closed
+tag: t231047758300
 ---
 
 # 진척 — 검토 화면(Chain Review) 변경 표시 막대를 목차 왼쪽으로
@@ -12,7 +13,7 @@ status: closed
 | **현재 단계** | 닫았다(2026-11-27) — 설계 `53446880` · 코드 `7e806f0c` · `a1901e75` · 들이기(완료 825차) |
 | **다음 작업** | 없다 — 작업 폴더 · 가지 정리는 조정자가 사람에게 묻는다 |
 | **차단 요소** | 없음 |
-| **계획** | [work_plan.md](work_plan.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r797604434214--> |
 
 ## 단계
 
@@ -20,7 +21,7 @@ status: closed
 |---|---|---|
 | 계획 | 끝 — 조정자 확인 | 지금 코드 확인 · 막대만 옮기면 깨지는 것 둘 · 사슬 판정 · 코드 자리 · 화면 확인 목록 · 판 판정 · 물음 셋 |
 | 멈춤 «변경 표시 막대 자리 설계» | 끝 — 사람 승인 «막대 자리 SDD 승인» · 커밋 | 설계 0512 `DD-SK-18` 배치 구절 · 왜 · 어기면 · 설계 변경이력 |
-| 코드 · Phase | 끝 — 빌드 · 엔진 시험 · 플러그인 시험 통과 · 커밋 · [Phase 302](../../Implementation/skills/doc_procedure/feature_task/phase_302.md) | `view.ts` · `styles.css` · Phase 302 · feature_plan 변경이력 · 엔진 시험 |
+| 코드 · Phase | 끝 — 빌드 · 엔진 시험 · 플러그인 시험 통과 · 커밋 · [Phase 302](../../Implementation/skills/doc_procedure/feature_task/phase_302.md)<!--r802379956718--> | `view.ts` · `styles.css` · Phase 302 · feature_plan 변경이력 · 엔진 시험 |
 | 화면 확인 | 끝 — 6 항 통과(조정자 · 화살표 키로만 · 마우스 끌기는 하지 않음) | 사람이 배포 · 조정자가 확인(계획서 4 절 목록) |
 | 들이기 | 끝 | 완료 825차 · 앞으로 감기 · 생성기 · 신선도 · push |
 

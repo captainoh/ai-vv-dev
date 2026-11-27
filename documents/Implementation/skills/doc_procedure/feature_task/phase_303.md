@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-27
 status: closed
+tag: t986969162538
 ---
 
 ## Phase 303 ✅ — 검토 화면 머리 줄이 스크롤한 본문에 가려지지 않게 (2026-11-27)

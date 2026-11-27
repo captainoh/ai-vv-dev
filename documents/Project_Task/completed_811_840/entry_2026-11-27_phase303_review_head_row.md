@@ -2,6 +2,7 @@
 type: completed_entry
 updated: 2026-11-27
 status: reviewed
+tag: t818926660698
 ---
 
 # 826차 · 2026-11-27 — 검토 화면 머리 줄이 스크롤한 본문에 가려지지 않고 위쪽 틈이 없다 · 판 그대로
@@ -11,7 +12,7 @@ status: reviewed
 |------|------|
 | **구간** | [811~840차](../completed_811_840.md)<!--r633520442928--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | 없음 — 대기열 칸 없이 사람의 직접 요청에서 연 일이다 |
-| **경위** | [doc_procedure Phase 303](../../Implementation/skills/doc_procedure/feature_task/phase_303.md)(조정 기록 · 화면 확인 · 마감 절차) |
+| **경위** | [doc_procedure Phase 303](../../Implementation/skills/doc_procedure/feature_task/phase_303.md)<!--r986969162538-->(조정 기록 · 화면 확인 · 마감 절차) |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---

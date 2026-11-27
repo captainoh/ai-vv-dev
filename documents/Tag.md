@@ -2258,7 +2258,7 @@ tag: t299259570106
 | entry_2026-11-26_phase299_rendered_line_numbers | `245429711900` |  |  | 수동 | [entry_2026-11-26_phase299_rendered_line_numbers.md](Project_Task/completed_811_840/entry_2026-11-26_phase299_rendered_line_numbers.md) | (파일) | 2 |
 | entry_2026-11-26_phase300_review_text_selection | `368588092988` |  |  | 수동 | [entry_2026-11-26_phase300_review_text_selection.md](Project_Task/completed_811_840/entry_2026-11-26_phase300_review_text_selection.md) | (파일) | 2 |
 | entry_2026-11-26_phase308_document_number_space | `985434959657` |  |  | 수동 | [entry_2026-11-26_phase308_document_number_space.md](Project_Task/completed_811_840/entry_2026-11-26_phase308_document_number_space.md) | (파일) | 2 |
-| entry_2026-11-26_q529_tag_peek_timing_side_by_side | `294372162426` |  |  | 수동 | [entry_2026-11-26_q529_tag_peek_timing_side_by_side.md](Project_Task/completed_811_840/entry_2026-11-26_q529_tag_peek_timing_side_by_side.md) | (파일) | 6 |
+| Q-529 | `294372162426` | Q-529 |  | 수동 | [entry_2026-11-26_q529_tag_peek_timing_side_by_side.md](Project_Task/completed_811_840/entry_2026-11-26_q529_tag_peek_timing_side_by_side.md) | (파일) | 6 |
 | entry_2026-11-26_small_instruction_boundary | `539817655949` |  |  | 수동 | [entry_2026-11-26_small_instruction_boundary.md](Project_Task/completed_811_840/entry_2026-11-26_small_instruction_boundary.md) | (파일) | 6 |
 | entry_2026-11-26_syrs_011_split | `307046225139` |  |  | 수동 | [entry_2026-11-26_syrs_011_split.md](Project_Task/completed_811_840/entry_2026-11-26_syrs_011_split.md) | (파일) | 5 |
 | entry_2026-11-27_chain_review_ruler_left | `154340569059` |  |  | 수동 | [entry_2026-11-27_chain_review_ruler_left.md](Project_Task/completed_811_840/entry_2026-11-27_chain_review_ruler_left.md) | (파일) | 1 |

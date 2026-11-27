@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-27
-status: draft
+status: closed
 ---
 
-## Phase 309 — 이번 변경에서 연 작업이 «진행 중» 에 없으면 알린다(B′) (2026-11-27)
+## Phase 309 ✅ — 이번 변경에서 연 작업이 «진행 중» 에 없으면 알린다(B′) (2026-11-27)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -12,7 +12,7 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [308](phase_308.md)<!--r124703896795--> · 조율: [doc_work_enforcement 계획서](../../../../Works/doc_work_enforcement/work_plan.md) 3 · 5 절 · 요구 [SR-247]<!--r139490310639--> |
 | **요구** | [SR-247]<!--r139490310639-->(2026-11-27 신설 · 사람 승인 «doc-work 강제 요구 승인») |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(새 검사의 설계 항목) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Traceability.md`(§4.2 한 행) · 코드 · 시험은 설계 승인 뒤(`scripts/check_docs.py` · 검사 문구 사전 · `tests/`) · 이 파일 · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(변경이력 한 줄) |
-| **상태** | 열었다 — 설계 층(멈춤 «doc-work 강제 설계») |
+| **상태** | **닫았다**(2026-11-27) — 완료 827차 · 판 `v8.329` · 사람 «들이기 진행» |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261127` |
 
 ---
@@ -38,6 +38,14 @@ status: draft
 ### 시험
 
 - `tests/test_check_docs_w16.py` — 실제 git 저장소와 떼어 낸 작업 폴더로 잰다(`origin/HEAD` · upstream 없음): 가지에 커밋한 미등록 Phase 알림 · 등록하면 침묵 · 미커밋 알림 · 기준 가지 `main2` · 원래 작업 폴더의 커밋은 침묵 · 미커밋은 알림 · 원래 작업 폴더가 가지 없이 있으면 미커밋만 + 정보 한 줄 · 닫힘 · 골격 · Feature 진입점 · git 밖 침묵 · 계획서만 바꾼 작업 폴더.
+
+### 마감(2026-11-27)
+
+- 사람의 원문 «들이기 진행»(조정자 물음 «sync_all(전역 지침 배포)을 포함해 들이기를 진행할까요?» 에 대한 답).
+- 사슬 층 셋(요구 · 설계 · 시험 계획)은 층마다 사람 승인 뒤 커밋했다 — 조정 기록은 [진척](../../../../Works/doc_work_enforcement/work_task.md) 이 갖는다.
+- 판 `v8.329` · 이행표 칸 «이행 없음» · 생성기는 들이기 커밋에서 돌았다.
+
+> **이 문서가 쓰는 기호**: ✅ **닫힌 Phase**
 
 ## 용어 요약표
 

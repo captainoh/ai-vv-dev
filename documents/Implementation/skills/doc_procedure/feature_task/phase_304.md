@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-27
-status: draft
+status: closed
 ---
 
-## Phase 304 — 지시서 «범위» 칸에 `doc-work` 줄을 늘 넣는다(A) (2026-11-27)
+## Phase 304 ✅ — 지시서 «범위» 칸에 `doc-work` 줄을 늘 넣는다(A) (2026-11-27)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -12,7 +12,7 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [303](phase_303.md)<!--r986969162538--> · 조율: [doc_work_enforcement 계획서](../../../../Works/doc_work_enforcement/work_plan.md) 3 절 조율표 · 설계 [DD-SK-03]<!--r486446433449-->(이 Phase 에서 고침) |
 | **요구** | 새 요구 없음 — 지시서 칸의 요구([SR-174]<!--r677797775813--> 등)는 그대로 · 같은 묶음의 요구 둘([SR-247]<!--r139490310639--> · [SR-248]<!--r695011476019-->)은 검사 · hook Phase 가 받는다 |
 | **변경 대상** | `documents/SDD/030_SDD_skills/055_coordinate.md`([DD-SK-03]<!--r486446433449--> 표 «범위» 행 · 표 아래 항목 · [조정skill하나]<!--r810991217424--> 근거 한 줄) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `skills/doc-coordinate/SKILL.md`(§3 · 함정 표 한 행) · `skills/doc-coordinate/references/handover.md`(«지킬 것» 한 줄) · 이 파일 · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄) |
-| **상태** | 열었다 — 설계 층(멈춤 «doc-work 강제 설계») |
+| **상태** | **닫았다**(2026-11-27) — 완료 827차 · 판 `v8.329` · 사람 «들이기 진행» |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261127` |
 
 ---
@@ -34,6 +34,14 @@ status: draft
 - 설계 [DD-SK-03]<!--r486446433449--> — 설계 층 커밋 `71a2a38f`(사람 승인 «doc-work 강제 설계 승인»).
 - `skills/doc-coordinate/SKILL.md` — §3 «늘 넣는 줄» 목록에 «범위의 `doc-work` 줄» · 지시서 꼴의 «■ 범위» 줄 · 함정 표 25.
 - `skills/doc-coordinate/references/handover.md` — 시작 지시문 «지킬 것» 에 한 줄 · 변경이력.
+
+### 마감(2026-11-27)
+
+- 사람의 원문 «들이기 진행»(조정자 물음 «sync_all(전역 지침 배포)을 포함해 들이기를 진행할까요?» 에 대한 답).
+- 사슬 층 셋(요구 · 설계 · 시험 계획)은 층마다 사람 승인 뒤 커밋했다 — 조정 기록은 [진척](../../../../Works/doc_work_enforcement/work_task.md) 이 갖는다.
+- 판 `v8.329` · 이행표 칸 «이행 없음» · 생성기는 들이기 커밋에서 돌았다.
+
+> **이 문서가 쓰는 기호**: ✅ **닫힌 Phase**
 
 ## 용어 요약표
 

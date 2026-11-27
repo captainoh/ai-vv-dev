@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-27
-status: draft
+status: closed
 ---
 
-## Phase 174 — 작업 단위를 열고 `doc-work` 를 부르지 않았으면 되짚는다(C′) (2026-11-27)
+## Phase 174 ✅ — 작업 단위를 열고 `doc-work` 를 부르지 않았으면 되짚는다(C′) (2026-11-27)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -12,7 +12,7 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [173](phase_173.md)<!--r500319396374--> · 조율: [doc_work_enforcement 계획서](../../../../Works/doc_work_enforcement/work_plan.md) 3 · 6 절 · 요구 [SR-248]<!--r695011476019--> |
 | **요구** | [SR-248]<!--r695011476019-->(2026-11-27 신설 · 사람 승인 «doc-work 강제 요구 승인») |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/034_hook_session.md`(새 hook 의 설계 항목) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Traceability.md`(§4.2 한 행) · 시험 계획(`documents/Integration_Test/Integration_Test.md` — 다음 멈춤) · 코드 · 시험은 설계 승인 뒤(`hooks/session_close_notice.py` · `hooks/harness.py` · hook 문구 사전 · `tests/`) · 안내서 hook 목록(`documents/Guide/system_internals/041_hook_deep_dive.md`) · 이 파일 · `documents/Implementation/rule_monitoring/hooks/feature_plan.md`(변경이력 한 줄) |
-| **상태** | 열었다 — 설계 층(멈춤 «doc-work 강제 설계») |
+| **상태** | **닫았다**(2026-11-27) — 완료 827차 · 판 `v8.329` · 사람 «들이기 진행» |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261127` |
 
 ---
@@ -40,6 +40,14 @@ status: draft
 
 - `tests/test_hook_h13.py` — 안 부르면 되짚음 · 부르면 침묵 · 순서 무관 · 단위가 호출보다 많으면 나중 것 · 문서 셋을 한꺼번에 쓴 폴더가 단위 하나 · 다른 skill 은 안 셈 · 이름을 적은 것은 호출이 아님 · 작업 단위 아닌 문서 무시 · 계획서가 적은 Phase 는 안 셈 · `Stop` 에서 문서만 고친 세션에서도 돌고 한 번 말한 뒤 되풀이 안 함.
 - 이 세션의 실제 기록에 돌려 봄(2026-11-27) — 연 단위 여덟 · 호출 다섯 · 계획서가 적은 Phase 넷을 빼면 넷이라 침묵.
+
+### 마감(2026-11-27)
+
+- 사람의 원문 «들이기 진행»(조정자 물음 «sync_all(전역 지침 배포)을 포함해 들이기를 진행할까요?» 에 대한 답).
+- 사슬 층 셋(요구 · 설계 · 시험 계획)은 층마다 사람 승인 뒤 커밋했다 — 조정 기록은 [진척](../../../../Works/doc_work_enforcement/work_task.md) 이 갖는다.
+- 판 `v8.329` · 이행표 칸 «이행 없음» · 생성기는 들이기 커밋에서 돌았다.
+
+> **이 문서가 쓰는 기호**: ✅ **닫힌 Phase**
 
 ## 용어 요약표
 

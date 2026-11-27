@@ -1,0 +1,9 @@
+{
+  "alias": "Q-533",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261127-3",
+  "issued_at": "2026-11-27T14:01:48",
+  "by": "local_df333c52-b9bf-412b-9e61-4d4c2f361c75",
+  "purpose": "hooks Phase 55 남은 재측정 — 답변 기록(--log) 다시 켤 때 H7 전후 이행률(기준 12.7% · 38.5%)"
+}

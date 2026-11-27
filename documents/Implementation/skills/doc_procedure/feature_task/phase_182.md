@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t707646838818
 ---
 
@@ -13,6 +13,8 @@ tag: t707646838818
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> |
 | **조율** | [`entrypoint_declaration`](../../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 2 |
 | **변경 대상** | `doc-sdd/SKILL.md` · `doc-work/SKILL.md` · `doc-place/SKILL.md` |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · `e04e2723` 에서 했고 세 skill 에 반영이 실재한다 · 조율 Works `entrypoint_declaration` 닫힘(완료 444).
 
 ---
 
@@ -31,5 +33,7 @@ tag: t707646838818
 그 자리는 Phase 5 다 — 검사 셋을 세울 때 함께 적는다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06** — 작성. 조율형 `Works` 의 Phase 2 몫이다.

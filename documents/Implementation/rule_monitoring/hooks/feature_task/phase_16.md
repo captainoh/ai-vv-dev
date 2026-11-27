@@ -1,16 +1,18 @@
 ---
 type: phase
-updated: 2026-08-09
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t273535257018
 ---
 
-## Phase 16 — hook `H5` 등재 🟡 착수 (2026-08-02) · 트랙 B · [SR-32]<!--r561898453301-->
+## Phase 16 — hook `H5` 등재 ✅ 착수 (2026-08-02) · 트랙 B · [SR-32]<!--r561898453301-->
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r281039382772--> |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · `hook H5` 는 `hooks/hooks.json` 에 등재되어 있고 재측정은 Phase 19 가 했다.
 
 > **계획은 [계획서 §6.3 hook등재](../feature_plan.md)<!--r218229159571--> 이 갖는다**(앞 문서화 · 작업 원칙 [WP-27]<!--r755489042361--> (1)).
 > Phase 8 첫 항목(*"`Stop` hook 을 실제로 걸지 판단"*)을 이어받는다.

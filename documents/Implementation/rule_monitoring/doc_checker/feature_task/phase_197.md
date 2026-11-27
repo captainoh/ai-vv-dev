@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t694482220054
 ---
 
@@ -13,6 +13,8 @@ tag: t694482220054
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> |
 | **조율** | [`entrypoint_declaration`](../../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 6 |
 | **변경 대상** | `check_docs.py` 열여덟 자리 · `gen_traceability.py` · 시험 넷 |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · `8c8c31f0` 에서 했고 코드에 남은 `sdd_top` 은 «걷었다» 는 주석뿐이다.
 
 ---
 
@@ -59,5 +61,7 @@ tag: t694482220054
 `test_sdd_top_lifecycle_is_update` → `test_sdd_top_value_is_retired` 로 축을 바꿨다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06** — 작성. Phase 6 의 코드 몫이다.

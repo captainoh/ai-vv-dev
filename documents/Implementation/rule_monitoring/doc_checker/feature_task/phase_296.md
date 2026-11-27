@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-11-17
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t358692176177
 ---
 
@@ -14,8 +14,10 @@ tag: t358692176177
 | **대기열** | 없다 — 조정자 AI 세션이 추천해 사람이 고른 묶음(«권고안으로 선택») |
 | **이행** | 감시 설계 [DD-RM-87]<!--r448901216770-->(`OCD` 를 이루는 문서들을 읽는다 · 도우미는 층 이름과 `type` 을 받는 한 짝 · 같은 답 · `검사 D25` 는 진입 파일에) · 그 짝이 [DD-RM-58]<!--r631566135488--> 의 `SyRS` 읽기도 받는다 |
 | **변경 대상** | `scripts/check_docs.py`(`layer_entry` · `layer_docs` 신설 · `syrs_entry` · `syrs_docs` 는 그것을 부른다 · `ocd_entry` · `ocd_docs` 신설 · `_scenarios` · `검사 D25` 의 짚는 자리) · `scripts/gen_traceability.py`(`MRS` 단의 `OCD` 진입) · 새 시험 `tests/test_ocd_split_readers.py` · `tests/test_edition_commit_delegation.py`(실물 `OCD` 를 이루는 문서들을 읽는다) |
-| **상태** | 열었다(2026-11-17) — 코드 층 · `OCD` 는 아직 한 파일이다(옮김은 다음 멈춤) |
+| **상태** | 닫았다(2026-11-27) — 열 때(2026-11-17)는 코드 층이었고 `OCD` 는 아직 한 파일이었다 · 옮김은 그 뒤 조율 Works `ocd_split` 이 마쳤다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261117-12` |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · 코드 층은 `404b83e6` 에서 했고 `OCD` 는 그 뒤 나뉘었다 · 조율 Works `ocd_split` 닫힘(완료 757) · 다음 Phase 297 닫힘.
 
 ### 조정 기록
 
@@ -58,5 +60,7 @@ tag: t358692176177
 - 나뉜 `SyRS` 를 읽는 길이 일반화 뒤에도 같은 답을 낸다는 것이 첫 행이다 — 나뉜 `OCD` 의 같은 답은 다음 멈춤(옮김)에서 실물로 잰다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-11-17** — 열었다(코드 층). Claude (Opus 5.5).

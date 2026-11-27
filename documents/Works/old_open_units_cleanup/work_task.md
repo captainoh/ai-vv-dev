@@ -1,7 +1,8 @@
 ---
 type: work_task
 updated: 2026-11-27
-status: draft
+status: closed
+tag: t779014965718
 ---
 
 # 진척 — 옛 열린 단위 정리
@@ -9,8 +10,8 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 작업 단계 — 착수 들이기 |
-| **다음 작업** | 판정대로 닫기 · 예정 줄 둘(`Q-532` · `Q-533`) · 종료 절차 · 들이기 |
+| **현재 단계** | 마감 — 완료 829차 · 들이기만 남았다 |
+| **다음 작업** | 들이기(생성기 · `check_all` · 장부 `land` · push) |
 | **차단 요소** | 없음 |
 
 ## 조정 기록
@@ -31,17 +32,38 @@ status: draft
 - [x] 단위 24개의 근거 — 커밋 · 완료 기록 · 대기열 대응 · 코드 실재(하위 agent 셋 + 직접 맞대기)
 - [x] 판정표 — 닫기 20 · 예정으로 옮긴 뒤 닫기 2 · 그대로 2([계획서 3 절](work_plan.md))
 
-## 2. 작업 단계 ⬜
+## 2. 작업 단계 ✅ (2026-11-27)
 
-- [ ] Phase 18 닫기 — `status` · `updated` · 닫음 한 줄 · 제목의 진행 표시
-- [ ] `answer_checker` 08 · `hooks` 55 — 예정 줄을 낸 뒤 닫기(번호는 장부)
-- [ ] Works 둘의 진척 · 보고 `status`
-- [ ] 색인 다시 만들기 · `check_all`
+- [x] 새 `main` `14b6c259` 합치기(fast-forward) · 착수 들이기 `8bddcc16`(원래 작업 폴더 fast-forward · push)
+- [x] Phase 18 닫기 — `status` · `updated` · 닫음 한 줄 · 제목의 진행 표시 · `doc_checker` 296 은 머리 «상태» 행도
+- [x] `answer_checker` 08 · `hooks` 55 — 예정 줄 [Q-532]<!--r310563285717--> · [Q-533]<!--r165007215564--> 을 낸 뒤 닫기
+- [x] Works 둘의 진척 · 보고 `status`
+- [x] 완료 829차 · «진행 중» 줄 옮기기 · 결과 보고 — 계획대로 안 된 것은 [결과 보고](walkthrough.md)<!--r480113301095-->
 
-## 3. 들이기 ⬜
+## 3. 들이기 — 마감 커밋 뒤
 
-- [ ] 기준 가지 합치기 · 완료 이력 · 생성물 · 장부 `land`
+- [ ] 생성기 · Tag 사전 «문서명» 칸 · 신선도 판정 · `check_all` · 장부 `land` · push
+
+## 최종 평가 목록
+
+조정자 AI 세션의 판정 승인(위임 원문 «조정자에게 위임»)으로 들어간 자리마다 한 행. 커밋은 마감 커밋(«Close (old open units cleanup)»)이다.
+
+| # | 자리 | 무엇을 정하나 | 근거 |
+|---|---|---|---|
+| 1 | `doc_rules` Phase 152 ~ 156 | 닫기 | `773f171d` · `e04e2723` · `8c8c31f0` · `e8f47b9a` · `5c05bbb7` · 완료 444 · 445 |
+| 2 | `doc_checker` Phase 195 ~ 200 | 닫기 | `6814e881` · `54285ca8` · `8c8c31f0` · `bc1faff2` · `9dcc5e4d` · `c1cb801f` |
+| 3 | `doc_checker` Phase 296 | 닫기 · 머리 «상태» 행 | `404b83e6` · `ocd_split` 닫힘(완료 757) |
+| 4 | `hooks` Phase 04 · 16 · 45 | 닫기 | 뒤 Phase 28 · 30 · 33 · 42 · 75 · `hooks.json` · Phase 19 · Phase 48(`3e7c53fd`) |
+| 5 | `relation_checkers` Phase 51 | 닫기 | Phase 52(`c855f5b9`) |
+| 6 | `doc_procedure` Phase 182 · 183 | 닫기 | `e04e2723` · `54285ca8` · 완료 444 |
+| 7 | `answer_checker` Phase 08 | 예정 `Q-532` 로 옮긴 뒤 닫기 | (1) · (3) 해소 · (2) 는 `050_thresholds.md` «미정 … (대기열)» |
+| 8 | `hooks` Phase 55 | 예정 `Q-533` 으로 옮긴 뒤 닫기 | 남은 칸 «적용 후 재측정» · 트리거 «`--log` 를 다시 켤 때»(조정자) |
+| 9 | Works `principles_template_compression` | 진척 · 보고 `closed` | 완료 541 · `reviewed` 는 종료 축이 아니다 |
+| 10 | Works `ref_marks_gap_and_stock` | 진척 `closed` | 닫기 `c26ae604` · 완료 항목 |
+| 11 | Works `codex_subagent_visibility` · `public_release` | 그대로 | 이미 예정 `Q-12` · `Q-375` — 사람 확인 · 판정 대기 |
 
 ## 변경이력
+
+- **2026-11-27 (2차)** — 작업 단계 · 마감 — 최종 평가 목록(Claude Opus 5.5).
 
 - **2026-11-27** — 최초 작성(계획 단계 · Claude Opus 5.5).

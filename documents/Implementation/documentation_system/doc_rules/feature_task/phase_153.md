@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t832247749361
 ---
 
@@ -13,6 +13,8 @@ tag: t832247749361
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> |
 | **조율** | [`entrypoint_declaration`](../../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 2 |
 | **변경 대상** | `040_format.md` §4.2·§4.2.0·§4.1.1·§4.7.2·§4.7.5 · `031_chain.md` §3.4 · `032_non_chain.md` §3.15 |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · `v8.181` · `v8.182` 는 `e04e2723` 에서 섰고 이 Phase 가 미룬 몫은 154 · 196 · 197 이 했다.
 
 ---
 
@@ -51,6 +53,8 @@ tag: t832247749361
 그 자리는 Phase 5 다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06 (3차)** — §4.7.2 에 둘을 더했다 — **밀어야 할 때 Tag 가 받는 절차**와
   **사이값이 모자랄 때의 하위 폴더**. *「뒤 파일을 밀지 않는다」* 는 의무처럼 읽혀

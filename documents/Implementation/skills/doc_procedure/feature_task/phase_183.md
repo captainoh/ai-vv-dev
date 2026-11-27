@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t548642234459
 ---
 
@@ -13,6 +13,8 @@ tag: t548642234459
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> |
 | **조율** | [`entrypoint_declaration`](../../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 5 |
 | **변경 대상** | `doc-verify/SKILL.md` §3 · `doc-work/SKILL.md` §4 |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · `54285ca8` 에서 했고 `doc-verify` 에 `D38` ~ `D40` 이 있다 · 조율 Works 닫힘(완료 444).
 
 ---
 
@@ -26,5 +28,7 @@ tag: t548642234459
 **Phase 182 에서 미룬 것을 여기서 마쳤다** — 그때는 새 검사가 없어 적을 코드가 없었다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06** — 작성. Phase 182 가 미룬 `doc-verify` 몫을 마쳤다.

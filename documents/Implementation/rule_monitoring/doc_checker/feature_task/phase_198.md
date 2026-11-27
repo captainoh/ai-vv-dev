@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t989537452956
 ---
 
@@ -13,6 +13,8 @@ tag: t989537452956
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> |
 | **조율** | [`chain_entry_rename`](../../../../Works/chain_entry_rename/work_plan.md)<!--r796295916258--> Phase 1 |
 | **변경 대상** | `change_contract.common.yaml` · 주석 다섯 · 시험 하나 |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · 이 파일을 쓴 커밋 `bc1faff2`(제목은 다른 일)에서 했고 계약의 옛 경로가 0건이다 · 조율 Works `chain_entry_rename` 닫힘.
 
 ---
 
@@ -90,5 +92,7 @@ PY
 | — | 오류·경고 증가 | **0** |
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06** — 작성. `G1` 검토 대기 상태로 연다.

@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t939410286678
 ---
 
@@ -13,6 +13,8 @@ tag: t939410286678
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> |
 | **조율** | [`entrypoint_declaration`](../../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 6 |
 | **변경 대상** | `040_format.md` §4.1.1·§4.2.0·§4.2.4·§4.9 · `050_lifecycle.md` |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · `v8.184` 는 `8c8c31f0` 에서 섰다(완료 444).
 
 ---
 
@@ -35,5 +37,7 @@ tag: t939410286678
 **부착 → 코드 전환 → 이름 회수 → 값 회수** 순서를 그대로 밟았다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06** — 작성. Phase 6 의 규격 몫이다.

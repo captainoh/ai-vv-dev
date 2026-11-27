@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t335443307968
 ---
 
@@ -13,6 +13,8 @@ tag: t335443307968
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> |
 | **조율** | [`chain_entry_rename`](../../../../Works/chain_entry_rename/work_plan.md)<!--r796295916258--> Phase 2 |
 | **변경 대상** | `check_docs.py` 네 자리 · 시험 고정값 아홉 |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · `9dcc5e4d` 에서 했고 뒤 판 `v8.187` · `v8.188` 이 이었다.
 
 ---
 
@@ -59,5 +61,7 @@ tag: t335443307968
 | — | 회귀 시험 | **1,210 통과** |
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06** — 작성. Phase 2 의 코드 몫이다.

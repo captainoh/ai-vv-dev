@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t957637705562
 ---
 
@@ -13,6 +13,8 @@ tag: t957637705562
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> |
 | **변경 대상** | `040_format.md` §4.7.5 · `980_glossary.md` · `doc-sdd/SKILL.md` |
 | **계기** | 사용자 지적(2026-09-06) |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · `v8.185` 는 `e8f47b9a` 에서 섰다(완료 445).
 
 ---
 
@@ -39,5 +41,7 @@ tag: t957637705562
 `v8.181` 이 `Unit` 종속을 관행으로 내리면서 그 폴더가 규격의 일부가 아니게 됐다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06** — 작성. 사용자 지적으로 열었다.

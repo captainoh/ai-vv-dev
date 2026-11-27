@@ -1,16 +1,18 @@
 ---
 type: phase
-updated: 2026-08-09
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t719825251803
 ---
 
-## Phase 4 — hook H3·hook H4 🟡 구현 완료 · 로직 확인 · **실발화 대기** (2026-07-31)
+## Phase 4 — hook H3·hook H4 ✅ 구현 완료 · 로직 확인 · **실발화 대기** (2026-07-31)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r281039382772--> |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · 실발화는 뒤 Phase 28 · 30 · 33 · 42 · 75 가 기록했고 오탐 관찰도 그 Phase 들이 받았다.
 
 - [x] `hooks/session_close_notice.py` 신설 — `--mode stop`(hook H3) · `--mode end`(hook H4)
 - [x] **알림형으로만** 추가 — 어떤 경우에도 `exit 0`

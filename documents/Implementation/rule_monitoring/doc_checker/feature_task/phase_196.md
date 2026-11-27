@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t972410997927
 ---
 
@@ -13,6 +13,8 @@ tag: t972410997927
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> |
 | **조율** | [`entrypoint_declaration`](../../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 5 |
 | **변경 대상** | `check_docs.py` · `04_format.md` §4.7.5 · 등재처 넷 · 시험 1 |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · `v8.183` 은 `54285ca8` 에서 섰고 `check_entrypoint_integrity` 가 코드에 있다.
 
 ---
 
@@ -61,5 +63,7 @@ tag: t972410997927
 **옛 계약을 그대로 두면 회수한 규칙이 시험에 남는다.**
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06** — 작성. `G5` 검토 대기 상태로 연다.

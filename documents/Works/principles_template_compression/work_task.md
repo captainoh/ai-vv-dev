@@ -1,7 +1,7 @@
 ---
 type: work_task
-updated: 2026-09-16
-status: reviewed
+updated: 2026-11-27
+status: closed
 tag: t263854335189
 ---
 
@@ -65,6 +65,8 @@ tag: t263854335189
 - 압축이 죽인 지목 셋(`R1`·`D47`·`W9`)과 부록 A 여파 한 건을 고쳤다.
 
 ## 변경이력
+
+- **2026-11-27** — `status` 를 `reviewed` 에서 `closed` 로 — 일은 그때 끝났고 닫는 걸음만 빠졌다(`Works/old_open_units_cleanup` · Claude Opus 5.5).
 
 - **2026-09-16 (3차)** — D~G 를 마치고 닫았다. 템플릿 37,288 → 19,645.
 

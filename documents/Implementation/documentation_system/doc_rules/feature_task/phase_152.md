@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t671300511259
 ---
 
@@ -13,6 +13,8 @@ tag: t671300511259
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> |
 | **조율** | [`entrypoint_declaration`](../../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 1 |
 | **변경 대상** | `Decisions/ADR-DS-0028` 신설 · `ADR-DS-0029` 신설 · `Decisions/README.md` |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · ADR 둘은 `773f171d` 에서 섰고 조율 Works `entrypoint_declaration` 은 완료 444 로 닫혔다.
 
 ---
 
@@ -44,6 +46,8 @@ ADR 은 *「왜 그렇게 정했나」* 를 박제할 뿐이고, 규칙은 규�
 **코드도 손대지 않았다.** 부착이 먼저이고 그 앞에 `VALID_FIELDS` 가 새 키를 받아야 한다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06 (2차)** — `G1` 검토 반영. ADR-DS-0028 §6.1 · ADR-DS-0029 §4.1 을 더해
   이름 관행의 새 꼴(`NNN_`)을 못 박았다. 규격 개정 항목 둘이 Phase 153 으로 늘었다.

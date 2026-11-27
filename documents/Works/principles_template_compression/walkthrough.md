@@ -1,7 +1,7 @@
 ---
 type: walkthrough
-updated: 2026-09-16
-status: reviewed
+updated: 2026-11-27
+status: closed
 tag: t970511110931
 ---
 
@@ -122,6 +122,8 @@ C 단계에서 그 구역을 비웠으므로 **지목이 실물을 잃었다.**
 ---
 
 ## 변경이력
+
+- **2026-11-27** — `status` 를 `reviewed` 에서 `closed` 로 — 일은 그때 끝났고 닫는 걸음만 빠졌다(`Works/old_open_units_cleanup` · Claude Opus 5.5).
 
 - **2026-09-16 (2차)** — D~G 를 마치고 본문을 채웠다. 목표를 크게 밑돌아 Antigravity 상한까지 들어왔다.
 

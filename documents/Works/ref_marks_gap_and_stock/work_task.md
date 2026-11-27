@@ -1,7 +1,7 @@
 ---
 type: work_task
-updated: 2026-09-11
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t878316000226
 ---
 
@@ -49,6 +49,8 @@ tag: t878316000226
 - [x] 기준선 재기록 · **508차** 등재
 
 ## 변경이력
+
+- **2026-11-27** — `status` 를 `draft` 에서 `closed` 로 — 일은 그때 끝났고 닫는 걸음만 빠졌다(`Works/old_open_units_cleanup` · Claude Opus 5.5).
 
 - **2026-09-11 (2차)** — Phase 1~3 완료 · Phase 4 는 부분. 508차로 마감했다.
 

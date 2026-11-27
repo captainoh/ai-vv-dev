@@ -1,7 +1,7 @@
 ---
 type: phase
-updated: 2026-09-06
-status: draft
+updated: 2026-11-27
+status: closed
 tag: t900513797764
 ---
 
@@ -13,6 +13,8 @@ tag: t900513797764
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> |
 | **조율** | [`entrypoint_declaration`](../../../../Works/entrypoint_declaration/work_plan.md)<!--r802616511092--> Phase 4 |
 | **변경 대상** | `check_docs.py` · `seed_docs.py` · 시험 셋 |
+
+> **닫음**(2026-11-27) — 옛 열린 단위 정리(`Works/old_open_units_cleanup`)에서 닫았다 · `6814e881` 에서 했고 도우미 셋이 코드에 있다 · 조율 Works `entrypoint_declaration` 닫힘(완료 444).
 
 ---
 
@@ -101,5 +103,7 @@ tag: t900513797764
 `why` 가 옳고 `grade` 가 틀렸다는 것은 **인용된 줄을 열어 보고서야** 갈렸다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫음(`status: closed`) — `Works/old_open_units_cleanup` · Claude Opus 5.5.
 
 - **2026-09-06** — 작성. `G4` 검토 대기 상태로 연다.

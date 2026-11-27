@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-26
+updated: 2026-11-27
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76, DD-RM-77, DD-RM-78, DD-RM-79, DD-RM-80, DD-RM-81, DD-RM-82, DD-RM-83, DD-RM-84, DD-RM-86, DD-RM-87, DD-RM-91]
@@ -640,6 +640,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-11-27** — [Phase 309](feature_task/phase_309.md) 를 열었다 — 이번 변경에서 연 작업이 «진행 중» 에 없으면 알리는 `검사 W16`(설계 [DD-RM-14]<!--r566646774720--> 판정 절차 — `implements` 그대로). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)(Claude Opus 5.5).
 
 **이 계획서의 변경이력은 같은 폴더 [`CHANGELOG.md`](CHANGELOG.md)<!--r816159677606--> 가 갖는다** — 새 줄은 그 파일 맨 위에 쓴다.
 2026-11-20 에 문턱(`검사 D69`)을 넘어 문장 그대로 옮겼다([체계 §5.1]<!--r682374265893-->).

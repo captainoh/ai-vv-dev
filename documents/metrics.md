@@ -26,12 +26,11 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 67건 · 가장 오래된 것 167일** (기준일 2026-11-27)
+**미정 66건 · 가장 오래된 것 167일** (기준일 2026-11-27)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md)<!--r872807045730--> · 6. 버전 관리 전략 | 2026-06-13 | 167 |
-| [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r214130400267--> · DD-RM-07 | 2026-07-31 | 119 |
 | [040_relation.md](SDD/020_SDD_rule_monitoring/040_relation.md)<!--r902514521578--> · 자기 참조 규칙은 만들 수 없다 | 2026-08-01 | 118 |
 | [010_categories.md](SDD/020_SDD_rule_monitoring/010_categories.md)<!--r475985684991--> · 1.2 「검사기」와 「hook」은 마주 세울 수 없다 | 2026-08-02 | 117 |
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 이 층에만 있는 위험 — 대리 지표가 가장 얇다 | 2026-08-02 | 117 |

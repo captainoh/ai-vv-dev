@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-11-27
 status: closed
+tag: t662999312108
 ---
 
 # 결과 보고 — 대기열 셋 묶음(Q-530 · Q-531 · Q-532)
@@ -20,8 +21,8 @@ status: closed
 
 ## 2. 무엇을 만들었나
 
-- 설계 — 셈 단위(폴더) · 공용 파일은 혼자 선다 · 조이는 때 · 누가 · 어떻게 · 기록. 문장은 [계획서 5 절](work_plan.md) 이 갖는다.
-- 코드 · 시험 — [doc_checker Phase 310](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md) · [hooks Phase 176](../../Implementation/rule_monitoring/hooks/feature_task/phase_176.md).
+- 설계 — 셈 단위(폴더) · 공용 파일은 혼자 선다 · 조이는 때 · 누가 · 어떻게 · 기록. 문장은 [계획서 5 절](work_plan.md)<!--r594209913936--> 이 갖는다.
+- 코드 · 시험 — [doc_checker Phase 310](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md)<!--r355911802815--> · [hooks Phase 176](../../Implementation/rule_monitoring/hooks/feature_task/phase_176.md)<!--r758047247780-->.
 
 ## 3. 계획대로 되지 않은 것
 
@@ -35,7 +36,7 @@ status: closed
 
 ## 4. 판단
 
-- **판을 올리지 않는다** — 셋 다 따르는 저장소에서 새로 울거나 쓸 것이 바뀌지 않는다([판올림판정]<!--r822839541044--> 네 갈래 · [계획서 7 절](work_plan.md)) · 상한 값은 조이지 않았다(사람 «넷 모두 권고대로» 의 물음 2).
+- **판을 올리지 않는다** — 셋 다 따르는 저장소에서 새로 울거나 쓸 것이 바뀌지 않는다([판올림판정]<!--r822839541044--> 네 갈래 · [계획서 7 절](work_plan.md)<!--r594209913936-->) · 상한 값은 조이지 않았다(사람 «넷 모두 권고대로» 의 물음 2).
 - **ADR 은 두지 않는다** — 버린 갈래(날짜 주기 회차 · 검사기 알림)는 계획서 9 절의 트리거 후보 표가 갖는다 · 여러 문서를 가로지르는 결정이 아니다.
 
 ## 5. 남은 것

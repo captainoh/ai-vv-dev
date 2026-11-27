@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-11-27
 status: closed
+tag: t594209913936
 ---
 
 # 대기열 셋 묶음 — `hook H7` 폴더 셈(Q-530) · `gen_common` 짝 모듈(Q-531) · 상한 조이는 트리거(Q-532) — 계획
@@ -9,10 +10,10 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-530]<!--r384428585712--> · [Q-531]<!--r645517096448--> · [Q-532]<!--r310563285717--> — 셋 다 이어받는다(예정 줄은 지우고 «진행 중» 첫 칸에 번호) |
+| **대기열** | [Q-530](../../Project_Task/completed_811_840/entry_2026-11-27_h7_loader_ratchet_bundle.md)<!--r384428585712--> · [Q-531]<!--r645517096448--> · [Q-532]<!--r310563285717--> — 셋 다 이어받는다(예정 줄은 지우고 «진행 중» 첫 칸에 번호) |
 | **이 가지** | `aas-worker-20261127-4` — 바탕 `18a9dcb0`(= `origin/main` · 판 `v8.329`) · 병렬 가지가 아니다 |
-| **이 걸음** | 닫았다(2026-11-27) — 결과는 11 절 · [walkthrough](walkthrough.md) · 완료 830차 |
-| **변경 대상** | 작업 단계에서 고칠 파일 — 권고(9 절)대로일 때다<br>**설계(`SDD`)** `documents/SDD/020_SDD_rule_monitoring/033_hook_code.md`(§3.8<!--r499634772542--> 셈 단위 한 문단 — Q-530) · `documents/SDD/040_SDD_documentation_system/034_generated.md`(§3.26<!--r149924754519--> «닿는 법» 한 문단 — Q-531) · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md`(§5<!--r297807378910--> «미정» 을 걷고 규범 — Q-532) · 각 설계의 `CHANGELOG.md`(`documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/040_SDD_documentation_system/CHANGELOG.md`)<br>**시험 계획** `documents/Integration_Test/Integration_Test.md`([IT-20]<!--r555366273361--> 한 구절 — Q-530)<br>**코드** `hooks/session_close_notice.py`(`unfollowed_placement` — Q-530) · `scripts/gen_common.py`(짝 모듈 불러오기 — Q-531)<br>**시험** `tests/test_hook_h7.py`(Q-530) · `tests/test_gen_common_path_load.py`(새 파일 — Q-531)<br>**안내서** `documents/Guide/system_internals/041_hook_deep_dive.md`(H7 흐름도 두 줄 — Q-530)<br>**skill(물음 4 가 «둔다» 일 때만)** `skills/doc-verify/references/check_all_steps.md`(기준선 굳히기 곁 한 줄 — Q-532)<br>**Phase 둘** `documents/Implementation/rule_monitoring/hooks/feature_task/phase_176.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md`<br>**대기열** `documents/Project_Task.md`(«예정» 세 줄 지움 · «진행 중» 한 줄)<br>이 폴더의 작업 문서 셋<br>**계획 밖 — 조정자 허락**(2026-11-27 · 들이기 지시) `documents/Guide/system_internals.md`(변경이력 한 줄 — 안내서 `041_hook_deep_dive` 의 이력 자리) |
+| **이 걸음** | 닫았다(2026-11-27) — 결과는 11 절 · [walkthrough](walkthrough.md)<!--r662999312108--> · 완료 830차 |
+| **변경 대상** | 작업 단계에서 고칠 파일 — 권고(9 절)대로일 때다<br>**설계(`SDD`)** `documents/SDD/020_SDD_rule_monitoring/033_hook_code.md`(§3.8<!--r499634772542--> 셈 단위 한 문단 — Q-530) · `documents/SDD/040_SDD_documentation_system/034_generated.md`(§3.26<!--r149924754519--> «닿는 법» 한 문단 — Q-531) · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md`(§5<!--r297807378910--> «미정» 을 걷고 규범 — Q-532) · 각 설계의 `CHANGELOG.md`(`documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/040_SDD_documentation_system/CHANGELOG.md`)<br>**시험 계획** `documents/Integration_Test/Integration_Test.md`([IT-20]<!--r555366273361--> 한 구절 — Q-530)<br>**코드** `hooks/session_close_notice.py`(`unfollowed_placement` — Q-530) · `scripts/gen_common.py`(짝 모듈 불러오기 — Q-531)<br>**시험** `tests/test_hook_h7.py`(Q-530) · `tests/test_gen_common_path_load.py`(새 파일 — Q-531)<br>**안내서** `documents/Guide/system_internals/041_hook_deep_dive.md`(H7 흐름도 두 줄 — Q-530)<br>**skill(물음 4 가 «둔다» 일 때만)** `skills/doc-verify/references/check_all_steps.md`(기준선 굳히기 곁 한 줄 — Q-532)<br>**Phase 둘** `documents/Implementation/rule_monitoring/hooks/feature_task/phase_176.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md`<br>**대기열** `documents/Project_Task.md`(«예정» 세 줄 지움 · «진행 중» 한 줄)<br>이 폴더의 작업 문서 셋<br>**계획 밖 — 조정자 허락**(2026-11-27 · 들이기 지시) `documents/Guide/system_internals.md`(변경이력 한 줄 — 안내서 `041_hook_deep_dive` 의 이력 자리 · hook 표 `H7` 행 본문 한 행 — 세는 것이 «폴더 수» · 신선도 판정에서 찾음) |
 | **들이기 단계에서 고칠 공유 파일** | 완료 이력 새 항목과 구간 색인 · Phase 색인 둘(`hooks` · `doc_checker` — 생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · «미정» 목록(`metrics.md` — Q-532 가 «미정» 하나를 걷는다) |
 | **손대지 않는 것** | 따르는 저장소(`triangle_game` 의 `tools/spec_repo.py` — 읽기만 · 우회 `PYTHONPATH` 를 걷는 것은 그쪽 몫) · 상한 «값»(물음 2 가 «조인다» 가 아니면) · `hook H13` 의 판정 · `hook H2` 의 «폴더 첫 문서» 판정(`is_new_dir`) · 원래 작업 폴더 |
 | **제공 · 필요** | 제공 — 함수 `gen_common._sibling`(가칭 · 제 폴더의 짝 모듈을 파일 경로로 불러온다) · 함수 `session_close_notice._placement_unit`(가칭 · 새 문서 경로 → 폴더 열쇠) · 필요 — `session_close_notice._unit_of`(H13 의 묶기 · 본보기) · `check_docs --metrics` · `struct_words` |
@@ -22,9 +23,9 @@ status: closed
 | **판 올림 예측** | 안 올림 — 셋 다 따르는 저장소에서 달라지는 것이 없다(7 절) · **물음 2 가 «지금 조인다» 면 올림**(기본값이 따르는 쪽에서 새로 운다) |
 | **검사 무게** | 중간 — hook · 공용 생성기 파일을 고쳐 회귀 전체를 돈다 · 표면 검토는 `SDD` 셋 · 시험 계획 |
 | **승인** | 사슬 층마다 조정자 AI 세션의 내용 검토 뒤 **사람이** 승인한다 — 사람의 답 «사슬 승인은 내가»(위임 없음) |
-| **성격** | 조율형 `Works`([조율형]<!--r135776853986-->) — 계획 · 경위와 Q-532 의 몫은 이 폴더 · 코드 몫은 Feature 둘의 Phase(3 절 조율표) |
+| **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 계획 · 경위와 Q-532 의 몫은 이 폴더 · 코드 몫은 Feature 둘의 Phase(3 절 조율표) |
 | **자리 판정** | `doc-place` · `doc-impl` — 고치는 hook · 공용 생성기 파일은 계속 산다(`Implementation` 둘) · 이 묶음의 계획 · 경위와 설계만 고치는 Q-532 는 끝난다(`Works/<issue>/`) · 작업 문서 자리가 셋이라 조율형 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r355767952940--> · 결과는 [walkthrough](walkthrough.md)<!--r662999312108--> |
 | **작성** | 2026-11-27 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261127-4`) |
 
 ---
@@ -55,7 +56,7 @@ Q-532 의 방향 물음에 «조이는 트리거 정하기» · 위임 물음에
 - **다른 공용 파일은**: 따르는 쪽이 경로로 부르는 것은 `gen_common` 하나다(작업공간 `*/tools/*.py` 를 읽어 본 범위 · 2026-11-27).
   `struct_words` 는 자기 자료를 `Path(__file__)` 로 찾아 더 내려가는 짝이 없다.
 
-### 2.2 Q-530 — 살아 있다 · 차단이 풀렸다 [Q-530]<!--r384428585712-->
+### 2.2 Q-530 — 살아 있다 · 차단이 풀렸다 [Q-530](../../Project_Task/completed_811_840/entry_2026-11-27_h7_loader_ratchet_bundle.md)<!--r384428585712-->
 
 - **차단**: «`doc_work_enforcement` 의 C′ 가 묶어 세기를 세운 뒤» — 섰다.
   `unfollowed_work_start`(`hook H13`)의 `_unit_of` 가 작업 폴더를 폴더째 단위 하나로 센다.
@@ -88,8 +89,8 @@ Q-532 의 방향 물음에 «조이는 트리거 정하기» · 위임 물음에
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| `doc_checker` 310 | Q-531 — `gen_common` 이 짝 모듈을 제 폴더에서 찾는다 · 따르는 쪽 로더를 흉내 낸 격리 시험 | [`Implementation/rule_monitoring/doc_checker/` Phase 310](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md) |
-| `hooks` 176 | Q-530 — `H7` 을 폴더로 묶어 센다 · 시험 · 안내서 흐름도 | [`Implementation/rule_monitoring/hooks/` Phase 176](../../Implementation/rule_monitoring/hooks/feature_task/phase_176.md) |
+| `doc_checker` 310 | Q-531 — `gen_common` 이 짝 모듈을 제 폴더에서 찾는다 · 따르는 쪽 로더를 흉내 낸 격리 시험 | [`Implementation/rule_monitoring/doc_checker/` Phase 310](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md)<!--r355911802815--> |
+| `hooks` 176 | Q-530 — `H7` 을 폴더로 묶어 센다 · 시험 · 안내서 흐름도 | [`Implementation/rule_monitoring/hooks/` Phase 176](../../Implementation/rule_monitoring/hooks/feature_task/phase_176.md)<!--r758047247780--> |
 | (이 폴더) | 계획 · 경위 · Q-532 — 설계 `050` 의 «미정» 을 트리거 규범으로 닫는다(코드 없음) · 세 설계 절의 멈춤 | 여기(`Works/h7_loader_ratchet_bundle/`) |
 
 > **Phase 파일은 작업 단계에서 만든다** — 그때 각 Phase 머리글에 이 계획서로 되돌아오는 «경위» 링크를 둔다(양방향 링크).
@@ -238,8 +239,8 @@ Q-532 의 방향 물음에 «조이는 트리거 정하기» · 위임 물음에
 ## 11. 결과
 
 - 계획대로 들어갔다 — 설계 `4162c1e7`(사람 «묶음 설계 승인») · 코드 · 시험 `146d80cd` · 들이기(사람 «들이기 진행»).
-- 계획 밖 파일 하나 — `Guide/system_internals.md` 변경이력 한 줄(조정자 허락).
-- 판 그대로(`v8.329`) · 완료 830차 · 계획대로 되지 않은 것은 [walkthrough 3 절](walkthrough.md).
+- 계획 밖 파일 하나 — `Guide/system_internals.md` 변경이력 한 줄과 hook 표 `H7` 행 본문(조정자 허락 · 본문 행은 신선도 판정에서 찾았다).
+- 판 그대로(`v8.329`) · 완료 830차 · 계획대로 되지 않은 것은 [walkthrough 3 절](walkthrough.md)<!--r662999312108-->.
 
 ## 변경이력
 

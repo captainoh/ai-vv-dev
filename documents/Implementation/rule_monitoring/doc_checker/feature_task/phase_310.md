@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-27
 status: closed
+tag: t355911802815
 ---
 
 ## Phase 310 ✅ — 공용 생성기 파일이 짝 모듈을 제 폴더에서 스스로 찾는다 (2026-11-27)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [309](phase_309.md)<!--r958683181916--> · 조율: [h7_loader_ratchet_bundle 계획서](../../../../Works/h7_loader_ratchet_bundle/work_plan.md) 3 · 5.2 · 6 절 · 설계 [DD-DS-29]<!--r149924754519--> |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [309](phase_309.md)<!--r958683181916--> · 조율: [h7_loader_ratchet_bundle 계획서](../../../../Works/h7_loader_ratchet_bundle/work_plan.md)<!--r594209913936--> 3 · 5.2 · 6 절 · 설계 [DD-DS-29]<!--r149924754519--> |
 | **지킬 요구** | [SR-130]<!--r676400006624--> · [SR-84]<!--r447547107633--> — 요구는 그대로다(계획서 4 절) |
 | **변경 대상** | `scripts/gen_common.py`(짝 모듈 불러오기) · `tests/test_gen_common_path_load.py`(새 파일 · 격리 재현 시험) · 이 파일 · 설계는 `4162c1e7` 에서 들어갔다(사람 «묶음 설계 승인») |
 | **상태** | **닫았다**(2026-11-27) — 완료 830차 · 판 그대로 · 사람 «들이기 진행» |
@@ -19,7 +20,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/h7_loader_ratchet_bundle/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/h7_loader_ratchet_bundle/work_task.md)<!--r355767952940--> 이 갖는다.
 
 ### 무엇을 하나 — 코드를 쓰기 전에 적는다(2026-11-27)
 

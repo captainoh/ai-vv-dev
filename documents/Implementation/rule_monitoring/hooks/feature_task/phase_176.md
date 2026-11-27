@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-11-27
 status: closed
+tag: t758047247780
 ---
 
 ## Phase 176 ✅ — `hook H7` 이 폴더로 묶어 센다 (2026-11-27)
@@ -9,7 +10,7 @@ status: closed
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [175](phase_175.md)<!--r674336327635--> · 조율: [h7_loader_ratchet_bundle 계획서](../../../../Works/h7_loader_ratchet_bundle/work_plan.md) 3 · 5.1 · 6 절 · 설계 hook [H7이행되짚기]<!--r499634772542--> |
+| **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [175](phase_175.md)<!--r674336327635--> · 조율: [h7_loader_ratchet_bundle 계획서](../../../../Works/h7_loader_ratchet_bundle/work_plan.md)<!--r594209913936--> 3 · 5.1 · 6 절 · 설계 hook [H7이행되짚기]<!--r499634772542--> |
 | **지킬 요구** | [SR-41]<!--r659844952337--> — 요구는 그대로다(계획서 4 절) |
 | **변경 대상** | `hooks/session_close_notice.py`(`unfollowed_placement`) · `tests/test_hook_h7.py` · `documents/Guide/system_internals/041_hook_deep_dive.md`(H7 흐름도) · 이 파일 · 설계 · 시험 계획은 `4162c1e7` 에서 들어갔다(사람 «묶음 설계 승인») |
 | **상태** | **닫았다**(2026-11-27) — 완료 830차 · 판 그대로 · 사람 «들이기 진행» |
@@ -19,7 +20,7 @@ status: closed
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/h7_loader_ratchet_bundle/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/h7_loader_ratchet_bundle/work_task.md)<!--r355767952940--> 이 갖는다.
 
 ### 무엇을 하나 — 코드를 쓰기 전에 적는다(2026-11-27)
 

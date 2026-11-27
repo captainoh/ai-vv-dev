@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-11-27
 status: closed
+tag: t355767952940
 ---
 
 # 진척 — 대기열 셋 묶음(Q-530 · Q-531 · Q-532)
@@ -30,9 +31,9 @@ status: closed
 
 ## 1. 계획 단계 ✅ (2026-11-27)
 
-- [x] 대기열 칸 셋을 읽고 코드에서 다시 확인 — 목적 셋 다 살아 있다([계획서 2 절](work_plan.md))
-- [x] 사슬 판정 · 문장 후보 · 판 판정 · 시험 계획([계획서 4 ~ 7 절](work_plan.md))
-- [x] 사람에게 물을 것 넷([계획서 9 절](work_plan.md))
+- [x] 대기열 칸 셋을 읽고 코드에서 다시 확인 — 목적 셋 다 살아 있다([계획서 2 절](work_plan.md)<!--r594209913936-->)
+- [x] 사슬 판정 · 문장 후보 · 판 판정 · 시험 계획([계획서 4 ~ 7 절](work_plan.md)<!--r594209913936-->)
+- [x] 사람에게 물을 것 넷([계획서 9 절](work_plan.md)<!--r594209913936-->)
 
 ## 2. 설계 층 — 멈춤 «묶음 설계» (2026-11-27)
 
@@ -45,8 +46,8 @@ status: closed
 ## 3. 코드 · 시험 ⬜
 
 - [x] 설계 층 커밋 `4162c1e7`
-- [x] Q-531 — `gen_common` · 격리 시험 — 고치기 전 실패 · 고친 뒤 통과([`doc_checker` Phase 310](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md))
-- [x] Q-530 — `H7` 폴더 셈 · 시험 셋 · 안내서 흐름도 — 고치기 전 셋 실패 · 고친 뒤 통과([`hooks` Phase 176](../../Implementation/rule_monitoring/hooks/feature_task/phase_176.md))
+- [x] Q-531 — `gen_common` · 격리 시험 — 고치기 전 실패 · 고친 뒤 통과([`doc_checker` Phase 310](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md)<!--r355911802815-->)
+- [x] Q-530 — `H7` 폴더 셈 · 시험 셋 · 안내서 흐름도 — 고치기 전 셋 실패 · 고친 뒤 통과([`hooks` Phase 176](../../Implementation/rule_monitoring/hooks/feature_task/phase_176.md)<!--r758047247780-->)
 - [x] Q-532 — `doc-verify` 곁 문서 한 줄(물음 4 «둔다»)
 - [x] `check_all`(2026-11-27) — 회귀 440 통과 · 1 건너뜀 · 1 실패(`TestDeployMatrix` — Antigravity copy 배포본의 `doc-verify` 곁 문서가 아직 옛 것 · 들이기 때 원래 작업 폴더의 `sync_all` 몫) · 지적 단계 넷(Phase 색인 · Tag 사전 · Works 색인 · «미정» 목록)은 생성기 몫 · 신선도 STALE 쌍은 들이기 때 판정 · 변경 계약의 계획서 두 칸(`implements` · `updated`)은 이미 맞다
 - [x] 가지에 커밋
@@ -54,7 +55,7 @@ status: closed
 ## 4. 종료 · 들이기 ✅ (2026-11-27)
 
 - [x] 종료 절차([doc-work §2]<!--r333211666110-->) — 2.0 됨(사슬: `SDD` 셋 · 시험 계획 한 구절 — 승인됨 · `OCD` · `SyRS` 그대로 · ADR 없음 — 결과 보고 4 절) · 2.0.1 됨(판 안 올림 — 결과 보고 4 절) · 2.1 채움(walkthrough) · 2.2 채움(이 진척 · Phase 310 · 176 닫기) · 2.3 채움(완료 830차 — `Q-530` 닻 승계 · `Q-531` · `Q-532` 는 머리글 행마다 · «진행 중» 줄 지움) · 2.4 됨(계획서 · 진척 `closed`) · 2.5 됨(되풀이 접점 시험 · 문서 지도 바뀜 없음) · 2.6 됨(새 기호 없음) · 2.7 · 2.8 들이기(원래 작업 폴더)
-- [x] 들이기 — 생성기 · `sync_all` · 신선도 판정 · `check_all` · push(원래 작업 폴더 · 커밋은 진입 [완료 830차](../../Project_Task/completed_811_840/entry_2026-11-27_h7_loader_ratchet_bundle.md) 의 들이기 커밋)
+- [x] 들이기 — 생성기 · `sync_all` · 신선도 판정 · `check_all` · push(원래 작업 폴더 · 커밋은 진입 [완료 830차](../../Project_Task/completed_811_840/entry_2026-11-27_h7_loader_ratchet_bundle.md)<!--r384428585712--> 의 들이기 커밋)
 
 ## 변경이력
 

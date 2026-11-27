@@ -14,7 +14,7 @@ tag: t384428585712
 | **닫은 칸** | `Q-530` — 이 파일이 그 닻을 이었다 |
 | **함께 닫은 칸** | [Q-531]<!--t645517096448--> — `gen_common` 이 짝 모듈 `struct_words` 를 제 폴더에서 스스로 찾는다 |
 | **함께 닫은 칸 (2)** | [Q-532]<!--t310563285717--> — 문서 · 답변 검사의 상한을 «다시 재서 조이는 때» 를 정한다 |
-| **경위** | [계획서](../../Works/h7_loader_ratchet_bundle/work_plan.md) · [진척](../../Works/h7_loader_ratchet_bundle/work_task.md)(조정 기록) · [결과 보고](../../Works/h7_loader_ratchet_bundle/walkthrough.md) · [doc_checker Phase 310](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md) · [hooks Phase 176](../../Implementation/rule_monitoring/hooks/feature_task/phase_176.md) |
+| **경위** | [계획서](../../Works/h7_loader_ratchet_bundle/work_plan.md)<!--r594209913936--> · [진척](../../Works/h7_loader_ratchet_bundle/work_task.md)<!--r355767952940-->(조정 기록) · [결과 보고](../../Works/h7_loader_ratchet_bundle/walkthrough.md)<!--r662999312108--> · [doc_checker Phase 310](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md)<!--r355911802815--> · [hooks Phase 176](../../Implementation/rule_monitoring/hooks/feature_task/phase_176.md)<!--r758047247780--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---

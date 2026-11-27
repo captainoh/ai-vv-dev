@@ -88,8 +88,8 @@ Q-532 의 방향 물음에 «조이는 트리거 정하기» · 위임 물음에
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| `doc_checker` 310 | Q-531 — `gen_common` 이 짝 모듈을 제 폴더에서 찾는다 · 따르는 쪽 로더를 흉내 낸 격리 시험 | `Implementation/rule_monitoring/doc_checker/` |
-| `hooks` 176 | Q-530 — `H7` 을 폴더로 묶어 센다 · 시험 · 안내서 흐름도 | `Implementation/rule_monitoring/hooks/` |
+| `doc_checker` 310 | Q-531 — `gen_common` 이 짝 모듈을 제 폴더에서 찾는다 · 따르는 쪽 로더를 흉내 낸 격리 시험 | [`Implementation/rule_monitoring/doc_checker/` Phase 310](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md) |
+| `hooks` 176 | Q-530 — `H7` 을 폴더로 묶어 센다 · 시험 · 안내서 흐름도 | [`Implementation/rule_monitoring/hooks/` Phase 176](../../Implementation/rule_monitoring/hooks/feature_task/phase_176.md) |
 | (이 폴더) | 계획 · 경위 · Q-532 — 설계 `050` 의 «미정» 을 트리거 규범으로 닫는다(코드 없음) · 세 설계 절의 멈춤 | 여기(`Works/h7_loader_ratchet_bundle/`) |
 
 > **Phase 파일은 작업 단계에서 만든다** — 그때 각 Phase 머리글에 이 계획서로 되돌아오는 «경위» 링크를 둔다(양방향 링크).

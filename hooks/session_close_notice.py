@@ -368,6 +368,30 @@ def _texts(node) -> list[str]:
     return []
 
 
+def _placement_unit(rel: str) -> str:
+    """새 문서 경로 → 되짚는 단위 — 그 문서가 놓인 폴더([H7이행되짚기]<!--r499634772542--> «되짚는 단위»).
+
+    🔴 `H2` 의 «폴더 첫 문서» 환기는 문서가 아니라 «폴더» 의 자리를 묻는다. 문서로 세면 작업 폴더의
+       문서 셋이 셋으로 세어져 `doc-place` 를 부른 뒤에도 되짚었다(2026-11-27 · 대기열 Q-530).
+    """
+    p = rel.replace("\\", "/")
+    return p[:p.rindex("/")] if "/" in p else "."
+
+
+def _add_placement_unit(pending: dict[str, str], unit: str, rel: str) -> None:
+    """단위를 더한다 — 이미 단위가 된 폴더의 하위 폴더는 그 폴더 몫이다(같은 세션).
+
+    값은 그 단위를 처음 알린 문서다 — 되짚는 문구가 문서 경로로 말한다(문구 사전은 그대로).
+    🔴 쓰는 차례는 정해져 있지 않다 — 하위 폴더가 먼저 들어왔으면 윗폴더가 들어올 때 그것을 거둔다.
+       Feature 를 열면 `<F>/` 와 `<F>/feature_task/` 가 함께 생긴다 — 윗폴더의 자리가 정해지면 아래도 정해진다.
+    """
+    if unit in pending or any(unit.startswith(k + "/") for k in pending):
+        return
+    for k in [k for k in pending if k.startswith(unit + "/")]:
+        del pending[k]
+    pending[unit] = rel
+
+
 def unfollowed_placement(transcript: Path) -> list[str]:
     """H7 — 「폴더 첫 문서」 환기를 받고 `doc-place` 를 부르지 않은 문서 (SR-41 · [SDD_RM §3.8]<!--r499634772542-->).
 
@@ -406,7 +430,7 @@ def unfollowed_placement(transcript: Path) -> list[str]:
        H3 도 같은 이유로 순서를 버렸다 — 한 세션에 작업이 여럿이면 순서가 성립하지 않는다.
        **느슨해지는 만큼 오탐이 사라진다.** 오탐이 잦으면 그 줄은 통째로 무시된다([체계 §5.6.3]<!--r384691331686-->).
     """
-    pending: dict[str, None] = {}                  # 환기를 받은 문서 — 순서와 무관하게 모은다
+    pending: dict[str, str] = {}                   # 환기를 받은 폴더 → 처음 알린 문서 — 순서와 무관하게 모은다
     calls = 0                                      # 이 «세션» 의 skill 호출 «횟수»
     for line in _iter_lines(transcript):
         # 값싼 선별 — 셋 중 아무것도 없는 줄은 파싱하지 않는다
@@ -431,13 +455,14 @@ def unfollowed_placement(transcript: Path) -> list[str]:
                     continue
                 for rel in NOTICE_RE.findall(text) + NOTICE_RE_OLD.findall(text):
                     if _exists(rel, cwd):
-                        pending[rel] = None
+                        _add_placement_unit(pending, _placement_unit(rel), rel)
     # 🔴 «개수» 로 가른다 (2026-08-14) — 종전에는 «세션에 한 번이라도» 부르면 전부 해소했다.
     #    그 판정은 «한 세션 = 한 작업» 을 전제한다. 여섯 작업을 한 세션에 하면
     #    둘째부터 무조건 면제된다(2026-08-14 실측: 폴더 5 · 호출 1 · 발화 0).
     #    순서는 여전히 안 쓴다 — 2026-08-08 에 「환기 뒤」와 「같은 턴」이 둘 다 실패했다.
     #    남기는 쪽은 «나중 것» 이다: 앞엣것은 이미 절차를 밟았을 수 있다.
-    rest = list(pending)
+    #    세는 것은 «폴더» 다(2026-11-27 · Q-530) — 낸 값은 그 폴더를 처음 알린 문서다.
+    rest = list(pending.values())
     return rest[calls:] if calls else rest
 
 

@@ -64,7 +64,7 @@ mode_stop(g, payload, all_paths, transcript)
   │
   ├─ [H7]  unfollowed_placement(transcript)     ← «세션 전체» 범위
   │        ├─ 표지 [H2:new_dir] 가 «줄 머리» 인 덩어리를 찾고(옛 한국어 문구도 받는다)
-  │        ├─ 그 덩어리 «안»의 경로를 pending 에
+  │        ├─ 그 덩어리 «안»의 경로가 놓인 «폴더» 를 pending 에(이미 든 폴더의 하위 폴더는 그 몫 · 2026-11-27)
   │        ├─ doc-place 호출은 «횟수» 만 센다   (비우지 않는다 · 2026-08-14)
   │        ├─ 우리 자신의 H7 출력(표지 [H7:unfollowed_placement])을 만나면 pending 을 비운다
   │        └─ 남은 pending 에서 호출 횟수만큼 덜어 낸다

@@ -41,9 +41,12 @@ status: draft
 
 ## 3. 코드 · 시험 ⬜
 
-- [ ] Q-531 — `gen_common` · 격리 시험(`doc_checker` Phase 310)
-- [ ] Q-530 — `H7` 폴더 셈 · 시험 · 안내서(`hooks` Phase 176)
-- [ ] 물음 4 가 «둔다» 면 `doc-verify` 곁 문서 한 줄
+- [x] 설계 층 커밋 `4162c1e7`
+- [x] Q-531 — `gen_common` · 격리 시험 — 고치기 전 실패 · 고친 뒤 통과([`doc_checker` Phase 310](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md))
+- [x] Q-530 — `H7` 폴더 셈 · 시험 셋 · 안내서 흐름도 — 고치기 전 셋 실패 · 고친 뒤 통과([`hooks` Phase 176](../../Implementation/rule_monitoring/hooks/feature_task/phase_176.md))
+- [x] Q-532 — `doc-verify` 곁 문서 한 줄(물음 4 «둔다»)
+- [x] `check_all`(2026-11-27) — 회귀 440 통과 · 1 건너뜀 · 1 실패(`TestDeployMatrix` — Antigravity copy 배포본의 `doc-verify` 곁 문서가 아직 옛 것 · 들이기 때 원래 작업 폴더의 `sync_all` 몫) · 지적 단계 넷(Phase 색인 · Tag 사전 · Works 색인 · «미정» 목록)은 생성기 몫 · 신선도 STALE 쌍은 들이기 때 판정 · 변경 계약의 계획서 두 칸(`implements` · `updated`)은 이미 맞다
+- [x] 가지에 커밋
 
 ## 4. 종료 · 들이기 ⬜
 

@@ -87,6 +87,28 @@ class TestUnfollowedPlacement(_Base):
         with self.transcript(new_dir_notice_turn(REL), new_dir_notice_turn(b)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [REL, b])
 
+    def test_one_folder_three_docs_one_call_is_silent(self):
+        """작업 폴더의 문서 셋을 한꺼번에 써도 단위는 폴더 하나다(2026-11-27 · Q-530)."""
+        docs = [f"documents/Works/new_thing/{n}.md" for n in ("work_plan", "work_task", "walkthrough")]
+        with self.transcript(*[new_dir_notice_turn(d) for d in docs], skill_turn()) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
+    def test_two_folders_one_call_recalls_one(self):
+        """폴더 둘 · 호출 하나 — 남는 하나(나중 것)를 되짚는다 · 낸 값은 그 폴더를 처음 알린 문서다."""
+        b1, b2 = "documents/Works/second/work_plan.md", "documents/Works/second/work_task.md"
+        with self.transcript(new_dir_notice_turn(REL), new_dir_notice_turn(b1),
+                             new_dir_notice_turn(b2), skill_turn()) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [b1])
+
+    def test_subfolder_belongs_to_unit_folder(self):
+        """`<F>/` 와 `<F>/feature_task/` 는 단위 하나 — 하위 폴더가 먼저 와도 윗폴더가 거둔다."""
+        f = "documents/Implementation/U/F"
+        phase, plan = f"{f}/feature_task/phase_01.md", f"{f}/feature_plan.md"
+        with self.transcript(new_dir_notice_turn(phase), new_dir_notice_turn(plan)) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [plan])
+        with self.transcript(new_dir_notice_turn(plan), new_dir_notice_turn(phase), skill_turn()) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), [])
+
     def test_same_doc_not_duplicated(self):
         with self.transcript(new_dir_notice_turn(REL), new_dir_notice_turn(REL)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [REL])

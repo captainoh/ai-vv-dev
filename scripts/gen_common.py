@@ -154,7 +154,29 @@ def undecided_mark(lang: str | None = None) -> "re.Pattern":
 _FENCE = re.compile(r"^\s*(```|~~~)")
 _INLINE_CODE = re.compile(r"`[^`\n]*`")
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
-import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
+def _sibling(name: str):
+    """제 폴더의 짝 모듈을 파일 경로로 불러온다 — 경로로 불려도 혼자 선다([DD-DS-29]<!--r149924754519-->).
+
+    🔴 맨 이름 import 는 `scripts/` 가 import 경로에 있다고 가정한다. 따르는 저장소의 경로 로더는
+       그 폴더를 올리지 않아 `ModuleNotFoundError` 로 멈췄다(2026-11-27 · 대기열 Q-531).
+    🔴 `sys.path` 를 건드리지 않는다 — 부르는 쪽의 import 를 바꾸지 않는다.
+    🔴 이미 올라 있고 그 파일이 제 짝이면 그것을 쓴다 — 한 프로세스에 두 벌이 되면 표 캐시가 갈린다.
+    """
+    import importlib.util
+    import sys
+    path = Path(__file__).resolve().parent / f"{name}.py"
+    have = sys.modules.get(name)
+    if have is not None and getattr(have, "__file__", None) \
+            and Path(have.__file__).resolve() == path:
+        return have
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+SW = _sibling("struct_words")  # 구조 낱말은 표에서 고른다(DD-RM-91)
 
 UNDECIDED_MARK = undecided_mark("ko")   # 옛 이름 — 한국어 꼴(부르는 쪽이 문서 언어를 모를 때)
 

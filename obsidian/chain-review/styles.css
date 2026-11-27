@@ -362,9 +362,11 @@
 .cr-toc { flex: 0 0 var(--cr-toc-w, 220px); min-width: 0; overflow: auto; border-left: 1px solid var(--background-modifier-border); padding: 4px 6px; font-size: var(--font-ui-small); }
 .cr-toc.is-hidden { display: none; }
 .cr-toc-fold > summary { cursor: pointer; font-weight: var(--font-semibold); }
-.cr-toc-item { cursor: pointer; padding: 1px 0; border-left: 3px solid transparent; }
+/* The «changed section» line sits on the item's right, away from the bar of change marks to the list's left
+   (design DD-SK-18 · 2026-11-27 — on the left the two read as one). */
+.cr-toc-item { cursor: pointer; padding: 1px 0; border-right: 3px solid transparent; }
 .cr-toc-item:hover { background: var(--background-modifier-hover); }
-.cr-toc-item.is-changed { border-left-color: var(--color-blue); }
+.cr-toc-item.is-changed { border-right-color: var(--color-blue); }
 .cr-toc:has(> .cr-toc-fold:not([open])) { flex-basis: auto; }
 
 /* The queue tab (design DD-SK-19) — the rendered form of the chosen work folder's queue document, with its heading list. */

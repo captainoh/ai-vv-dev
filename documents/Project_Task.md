@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| **옛 열린 단위 정리** — 닫히지 않고 남은 Phase 20 · Works 4 를 닫기 · 예정으로 옮기기 · 그대로로 가른다 | 작업 단계 — 판정 승인됨(조정자 위임) | [진척](Works/old_open_units_cleanup/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

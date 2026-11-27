@@ -96,8 +96,8 @@ status: draft
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| `surface_checker` Phase 242(작업 단계에서 연다) | 흩기 부모가 «검토자 안» 을 한 번 판정 · 형제 띄우기의 끊김 | `scripts/check_surface.py` · 시험 둘 |
-| `hooks` Phase 175(작업 단계에서 연다) | 검사기를 부를 때 시간 상한에서 트리째 끊기 | `hooks/surface_check_notice.py` · hook 시험 |
+| [`surface_checker` Phase 242](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_242.md) | 흩기 부모가 «검토자 안» 을 한 번 판정 · 형제 띄우기의 끊김 | `scripts/check_surface.py` · 시험 둘 |
+| [`hooks` Phase 175](../../Implementation/rule_monitoring/hooks/feature_task/phase_175.md) | 검사기를 부를 때 시간 상한에서 트리째 끊기 | `hooks/surface_check_notice.py` · hook 시험 |
 
 ## 4. 사슬 판정
 

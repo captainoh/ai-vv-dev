@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-27
-status: draft
+status: closed
 ---
 
-## Phase 242 — 흩기 부모가 «검토자 안» 을 한 번 판정한다 · 형제에 문서별 상한 (2026-11-27)
+## Phase 242 ✅ — 흩기 부모가 «검토자 안» 을 한 번 판정한다 · 형제에 문서별 상한 (2026-11-27)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -12,7 +12,7 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r914266666500--> · 앞 Phase [241](phase_241.md)<!--r693115955529--> · 조율: [surface_reviewing_marker_pileup 계획서](../../../../Works/surface_reviewing_marker_pileup/work_plan.md) 3 · 6 절 |
 | **지킬 요구** | [SR-44]<!--r587004512699-->(그 작업 안에서 돈다) · [SR-45]<!--r779814695026-->(못 돌면 그 사실이 남는다) · [SR-27]<!--r239583953602-->(막지 않는다) — 요구는 그대로다(2026-11-27 `doc-syrs §0` 재확인) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md`(설계 [DD-RM-51]<!--r518019415053--> · [DD-RM-17]<!--r286005509756-->) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 코드 · 시험은 설계 승인 뒤(`scripts/check_surface.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_surface_reviewer_guard.py` · `tests/test_surface_fanout.py` · 계획 밖 — 조정자 승인(2026-11-27) `tests/test_surface_sweep_parallel.py` · `tests/test_surface_marker_pileup.py`) · 이 파일 · `documents/Implementation/rule_monitoring/surface_checker/feature_plan.md`(변경이력 한 줄) |
-| **상태** | 코드 · 시험 — 들이기 전 · 설계 승인 «표지 쌓임 설계 승인»(2026-11-27) |
+| **상태** | **닫았다**(2026-11-27) — 완료 828차 · 판 그대로 · 사람 «들이기 진행» |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261127-2` |
 
 ---
@@ -46,6 +46,8 @@ status: draft
 - 기존 시험 — 흩기 시험 둘(`test_surface_fanout.py` · `test_surface_sweep_parallel.py`)이 바꿔 끼우던 `subprocess.run` 을 `run_tree` 로 옮겼다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫았다 — 완료 828차 · 사람 «들이기 진행»(Claude Opus 5.5).
 
 - **2026-11-27** — 코드 · 시험(Claude Opus 5.5).
 

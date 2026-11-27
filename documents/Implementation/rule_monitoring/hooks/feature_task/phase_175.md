@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-27
-status: draft
+status: closed
 ---
 
-## Phase 175 — 표면 검토 hook 이 검사기를 끊을 때 트리째 끊는다 (2026-11-27)
+## Phase 175 ✅ — 표면 검토 hook 이 검사기를 끊을 때 트리째 끊는다 (2026-11-27)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -12,7 +12,7 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [174](phase_174.md)<!--r160057060077--> · 조율: [surface_reviewing_marker_pileup 계획서](../../../../Works/surface_reviewing_marker_pileup/work_plan.md) 3 · 6 절 |
 | **지킬 요구** | [SR-44]<!--r587004512699--> · [SR-45]<!--r779814695026--> · [SR-27]<!--r239583953602--> — 요구는 그대로다(2026-11-27 `doc-syrs §0` 재확인) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md`(설계 [DD-RM-17]<!--r286005509756--> «여러 문서는 흩는다») · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 코드 · 시험은 설계 승인 뒤(`hooks/surface_check_notice.py` · hook 시험 `tests/test_surface_hook.py` · `tests/test_surface_reviewer_guard.py`) · 이 파일 · `documents/Implementation/rule_monitoring/hooks/feature_plan.md`(변경이력 한 줄) |
-| **상태** | 코드 · 시험 — 들이기 전 · 설계 승인 «표지 쌓임 설계 승인»(2026-11-27) |
+| **상태** | **닫았다**(2026-11-27) — 완료 828차 · 판 그대로 · 사람 «들이기 진행» |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261127-2` |
 
 ---
@@ -37,6 +37,8 @@ status: draft
 - 기존 hook 시험 셋(`test_surface_hook.py` · `test_surface_fanout.py` · `test_surface_reviewer_guard.py`)이 `subprocess.run` 과 함께 `run_checker` 도 바꿔 끼운다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫았다 — 완료 828차 · 사람 «들이기 진행»(Claude Opus 5.5).
 
 - **2026-11-27** — 코드 · 시험(Claude Opus 5.5).
 

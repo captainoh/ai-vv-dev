@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-11-27
-status: draft
+status: closed
 ---
 
 # 표면 검토 «검토 중» 표지 쌓임 — 검토자 안 hook 의 흩기 재귀 막기 · 끊긴 회차의 고아 정리 — 계획
@@ -11,7 +11,7 @@ status: draft
 |------|------|
 | **대기열** | 없다 — 사람의 직접 요청(2026-11-27 · 조정자 전달 «대기열 후보 둘을 올리고, 지금 진행하고자 함.»)에서 연 일이다 · 번호는 조정자 AI 세션이 장부로 준다 |
 | **이 가지** | `aas-worker-20261127-2` — 바탕 `23386bfe`(= `origin/main` · 판 `v8.329`) · 같은 저장소에 병렬 묶음 하나(옛 열린 단위 정리)가 함께 열린다 |
-| **이 걸음** | 작업 단계 — 착수 들이기 뒤 설계 층(`SDD` 031)을 고치고 멈춤 «표지 쌓임 설계» · 물음 여섯의 답 «여섯 모두 권고대로»(2026-11-27 · 조정자 전달) · 장부 물결 1 로 열렸다 |
+| **이 걸음** | 닫았다(2026-11-27) — 결과는 7 절 · [walkthrough](walkthrough.md) |
 | **변경 대상** | 작업 단계에서 고칠 파일 — 권고(6 절)대로일 때다<br>**설계** `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md`(§3.11.2 [DD-RM-51]<!--r518019415053--> 의 «흩은 형제는 표지를 묻지 않는다» 문단 · 표 1행 · §3.11 [DD-RM-17]<!--r286005509756--> 의 «여러 문서는 흩는다» 에 끊을 때 트리째 한 줄) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`<br>**코드** `scripts/check_surface.py`(`fan_out` 앞 «검토자 안» 판정 · 형제 띄우기의 끊김) · `hooks/surface_check_notice.py`(검사기를 부를 때 시간 상한에서 트리째 끊기) · 문구 사전 `scripts/messages/ko.json` · `scripts/messages/en.json`(새 문구가 생기면)<br>**시험** `tests/test_surface_reviewer_guard.py`(흩기 부모의 판정 · 형제는 그대로) · `tests/test_surface_fanout.py`(흩기 경로) · hook 시험 `tests/test_surface_hook.py`<br>**계획 밖 — 조정자 승인(2026-11-27)** `tests/test_surface_sweep_parallel.py`(바꿔 끼우던 `subprocess.run` 을 `run_tree` 로) · `tests/test_surface_marker_pileup.py`(새 시험 · 가짜 검토자 재현)<br>**Phase** 둘 — `documents/Implementation/rule_monitoring/surface_checker/feature_task/phase_242.md` · `documents/Implementation/rule_monitoring/hooks/feature_task/phase_175.md`(번호는 장부가 줬다) · 각 Feature 계획서 변경이력 한 줄(`documents/Implementation/rule_monitoring/surface_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/hooks/feature_plan.md`)<br>이 폴더의 작업 문서 셋 · `documents/Project_Task.md`(«진행 중» 한 줄 — 착수 들이기로) |
 | **들이기 단계에서 고칠 공유 파일** | 완료 이력 새 항목과 구간 색인 · Phase 색인 둘(생성물) · `documents/Works/README.md` · Tag 사전 두 벌 · 신선도 기준선 · 사슬 집계 |
 | **손대지 않는 것** | 지금 남은 표지 · 살아 있는 검토 프로세스(관찰만) · 요구(`SyRS`) · 시험 계획 · 검토자 설정(`.surface_check.json` — 장치별) · Antigravity 의 전역 hook 설정 · 큰 파일을 나눠 묻는 장치(5 절 — 만들지 않는다) · 원래 작업 폴더 |
@@ -148,7 +148,16 @@ status: draft
 
 **재현 시험(작업 단계)** — 가짜 검토자가 «자기 Stop hook» 처럼 검사기를 여러 문서로 다시 부르게 해, 고치기 전에는 고리가 돌고 고친 뒤에는 한 단계에서 멈추는지 본다.
 
+## 7. 결과(2026-11-27)
+
+- 설계 [DD-RM-51]<!--r518019415053--> · [DD-RM-17]<!--r286005509756--> — 사람 승인 «표지 쌓임 설계 승인» · 요구 · 운용 · 시험 계획 그대로.
+- 코드 · 시험 — [Phase 242](../../Implementation/rule_monitoring/surface_checker/feature_task/phase_242.md) · [Phase 175](../../Implementation/rule_monitoring/hooks/feature_task/phase_175.md) · 재현에서 검토자 호출 13번 → 2번.
+- 판 그대로(4.4 절 판정을 들이기에서 다시 봤다) · 대기열 [Q-531]<!--r645517096448--> 등록 · 완료 828차.
+- 계획대로 되지 않은 것은 [walkthrough](walkthrough.md) 2 절이 갖는다.
+
 ## 변경이력
+
+- **2026-11-27** — 닫았다 — 7 절 결과 · `status: closed`(Claude Opus 5.5).
 
 - **2026-11-27** — 물음 여섯의 답(사람 «여섯 모두 권고대로» · 조정자 전달 — 계획 물음의 답이지 사슬 승인이 아니다) · 장부 번호 Phase 242 · 175 · 이 걸음을 작업 단계로(Claude Opus 5.5).
 

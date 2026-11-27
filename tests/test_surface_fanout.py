@@ -197,7 +197,7 @@ class TestFanOutGates(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "documents").mkdir()
-            with mock.patch.object(S.subprocess, "run") as run, \
+            with mock.patch.object(S, "run_tree") as run, \
                  mock.patch.object(S, "keep_failure") as kept, \
                  mock.patch("builtins.print") as pr:
                 rc = S.fan_out(root, FILES, args(**kw))
@@ -232,7 +232,7 @@ class TestFanOutGates(unittest.TestCase):
         """🔴 `--file` 여럿의 형제는 `--sibling` 이다 — `--sweep` 이면 「바뀐 자리」가 빠진다."""
         seen = []
         with tempfile.TemporaryDirectory() as d:
-            with mock.patch.object(S.subprocess, "run",
+            with mock.patch.object(S, "run_tree",
                                    side_effect=lambda c, **k: (seen.append(c),
                                                                mock.Mock(returncode=0, stdout="", stderr=""))[1]):
                 S.fan_out(Path(d), FILES, args())
@@ -240,7 +240,7 @@ class TestFanOutGates(unittest.TestCase):
 
     def test_hook_round_marks_each_document(self):
         with tempfile.TemporaryDirectory() as d:
-            with mock.patch.object(S.subprocess, "run",
+            with mock.patch.object(S, "run_tree",
                                    return_value=mock.Mock(returncode=0, stdout="보임", stderr="")), \
                  mock.patch("builtins.print") as pr:
                 S.fan_out(Path(d), FILES, args(via="hook"))
@@ -250,7 +250,7 @@ class TestFanOutGates(unittest.TestCase):
     def test_held_documents_are_not_written(self):
         outs = iter([f"{S.STATE_MARK} {f}" for f in FILES])
         with tempfile.TemporaryDirectory() as d:
-            with mock.patch.object(S.subprocess, "run",
+            with mock.patch.object(S, "run_tree",
                                    side_effect=lambda c, **k: mock.Mock(returncode=0, stdout=next(outs), stderr="")), \
                  mock.patch.object(S, "resolve_layer", return_value="SyRS"), \
                  mock.patch.object(S, "item_digest", return_value="d0"), \
@@ -338,7 +338,7 @@ class TestHookSendsOnce(unittest.TestCase):
         with mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
              mock.patch.object(H, "changed_chain_docs", return_value=FILES[:2]), \
              mock.patch.object(H.harness, "doc_system_root", return_value=Path(".")), \
-             mock.patch.object(H.subprocess, "run", return_value=done) as run, \
+             mock.patch.object(H.subprocess, "run", return_value=done), mock.patch.object(H, "run_checker", return_value=done) as run, \
              redirect_stderr(buf):
             H.main()
         calls = [c.args[0] for c in run.call_args_list if "--file" in c.args[0]]   # git 같은 다른 호출은 뺀다
@@ -357,7 +357,7 @@ class TestHookSendsOnce(unittest.TestCase):
         with mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
              mock.patch.object(H, "changed_chain_docs", return_value=FILES[:2]), \
              mock.patch.object(H.harness, "doc_system_root", return_value=Path(".")), \
-             mock.patch.object(H.subprocess, "run", return_value=done), \
+             mock.patch.object(H.subprocess, "run", return_value=done), mock.patch.object(H, "run_checker", return_value=done), \
              redirect_stderr(buf):
             H.main()
         self.assertIn(MA.rendered("H10.checker_failed", doc=FILES[1], code=1, reason="Boom"), buf.getvalue())

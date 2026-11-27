@@ -958,6 +958,7 @@
   "check_surface.passed_unreviewed": "[surface] {why} — {rel} passed «without review»",
   "check_surface.rerun_hint": "[surface] not reviewed — this is not «0 findings». Run a direct round again: python {script} --root {root} --file {rel} --timeout {timeout}",
   "check_surface.reviewing_skip": "[surface] another review is running — skipped ({rel}) · state not written. The next round asks again",
+  "check_surface.reviewing_who": "live markers {live} · oldest {minutes} min",
   "check_surface.round": "[surface] {where} — questions {asked} · findings {found}",
   "check_surface.scatter": "[surface] scattering {jobs} at a time",
   "check_surface.state_not_written": "[surface] {why} — state not written. The next round asks again",

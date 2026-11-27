@@ -347,6 +347,24 @@ def _keep_hook_failure(root: Path, rel: str, why: str, reentry: bool = False, na
         pass
 
 
+def run_checker(cmd: list[str], timeout: float) -> subprocess.CompletedProcess:
+    """검사기를 부른다 — 시간 상한에서 «트리째» 끊는다 (2026-11-27 · [DD-RM-17]<!--r286005509756-->).
+
+    🔴 `subprocess.run(timeout=…)` 은 검사기만 끊어 그 아래 검토자가 고아로 남았다 —
+       몫을 계속 쓰고, 끝나면 자기 Stop hook 으로 검토를 다시 불렀다(2026-11-27 들이기).
+    끊는 함수는 검사기의 것을 쓴다(`check_surface.run_tree`) — 두 벌을 두면 한쪽만 고쳐진다.
+    검사기를 못 읽으면 종전대로 부른다 — 막지 않는다([SR-27]).
+    """
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import check_surface
+        tree = check_surface.run_tree
+    except Exception:                      # noqa: BLE001 — 막지 않는다([SR-27])
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                              encoding="utf-8", errors="replace")
+    return tree(cmd, timeout=timeout)
+
+
 def budget_for(doc_limit: int) -> int:
     """새 물결을 띄울 수 있는 초 — 마지막 물결이 끝날 자리(문서별 제한 하나)를 남긴다 ([DD-RM-17]<!--r286005509756-->)."""
     return max(HOOK_LIMIT - HOOK_MARGIN - doc_limit, 0)
@@ -508,8 +526,7 @@ def _main() -> int:
         rel = docs[0]
         cmd = [*base, "--file", rel] + (["--defer-state"] if held_docs else [])
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=doc_limit,
-                               encoding="utf-8", errors="replace")
+            r = run_checker(cmd, timeout=doc_limit)
         except (OSError, subprocess.TimeoutExpired) as e:
             cannot_call(rel, e)
         else:
@@ -525,9 +542,7 @@ def _main() -> int:
             cmd += ["--held", rel]
         cmd += ["--budget", str(budget_for(doc_limit))]
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True,
-                               timeout=HOOK_LIMIT - HOOK_MARGIN,
-                               encoding="utf-8", errors="replace")
+            r = run_checker(cmd, timeout=HOOK_LIMIT - HOOK_MARGIN)
         except (OSError, subprocess.TimeoutExpired) as e:
             for rel in docs:
                 cannot_call(rel, e)

@@ -91,7 +91,7 @@ class TestRenamedPathIsRead(unittest.TestCase):
     def _docs(self, porcelain: str) -> list[str]:
         from unittest import mock
         done = subprocess.CompletedProcess([], 0, stdout=porcelain, stderr="")
-        with mock.patch.object(H.subprocess, "run", return_value=done):
+        with mock.patch.object(H.subprocess, "run", return_value=done), mock.patch.object(H, "run_checker", return_value=done):
             return H.changed_chain_docs(Path("."))
 
     def test_rename_yields_the_destination(self):
@@ -127,7 +127,7 @@ class TestCheckerFailureIsSaid(unittest.TestCase):
         buf = io.StringIO()
         with mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
              mock.patch.object(H, "changed_chain_docs", return_value=[self.REL]), \
-             mock.patch.object(H.subprocess, "run", return_value=done), \
+             mock.patch.object(H.subprocess, "run", return_value=done), mock.patch.object(H, "run_checker", return_value=done), \
              redirect_stderr(buf):
             rc = H.main()
         return rc, buf.getvalue()
@@ -178,7 +178,7 @@ class TestSessionAttribution(unittest.TestCase):
 
         done = subprocess.CompletedProcess([], 0, "[표면] 지적 1", "")
         buf = io.StringIO()
-        with mock.patch.object(H.sys, "stdin", io.StringIO(json.dumps(payload))),              mock.patch.object(H, "find_root", return_value=root),              mock.patch.object(H, "load_config", return_value={"cmd": "x"}),              mock.patch.object(H, "changed_chain_docs", return_value=[self.REL]),              mock.patch.object(H.subprocess, "run", return_value=done),              redirect_stderr(buf):
+        with mock.patch.object(H.sys, "stdin", io.StringIO(json.dumps(payload))),              mock.patch.object(H, "find_root", return_value=root),              mock.patch.object(H, "load_config", return_value={"cmd": "x"}),              mock.patch.object(H, "changed_chain_docs", return_value=[self.REL]),              mock.patch.object(H.subprocess, "run", return_value=done), mock.patch.object(H, "run_checker", return_value=done),              redirect_stderr(buf):
             H.main()
         return buf.getvalue()
 
@@ -228,7 +228,7 @@ class TestSessionAttribution(unittest.TestCase):
                 mock.patch.object(H.sys, "stdin", io.StringIO(json.dumps({}))), \
                 mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
                 mock.patch.object(H, "changed_chain_docs", return_value=[self.REL]), \
-                mock.patch.object(H.subprocess, "run", return_value=done), \
+                mock.patch.object(H.subprocess, "run", return_value=done), mock.patch.object(H, "run_checker", return_value=done), \
                 redirect_stderr(buf):
             with mock.patch.object(H, "find_root", return_value=Path(d)):
                 rc = H.main()
@@ -320,7 +320,7 @@ class TestCoordinatorSeenLines(unittest.TestCase):
              mock.patch.object(H, "find_root", return_value=root), \
              mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
              mock.patch.object(H, "changed_chain_docs", return_value=[self.REL]), \
-             mock.patch.object(H.subprocess, "run", return_value=done) as run, \
+             mock.patch.object(H.subprocess, "run", return_value=done), mock.patch.object(H, "run_checker", return_value=done) as run, \
              redirect_stderr(buf):
             rc = H.main()
         return run.call_args.args[0], buf.getvalue(), rc

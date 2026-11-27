@@ -364,7 +364,7 @@ class TestHookReentry(unittest.TestCase):
              mock.patch.object(H, "coordinator_session", lambda p: False), \
              mock.patch.object(H, "_keep_reentry_failure", lambda *a: cmds.append(["kept", *a])), \
              mock.patch.object(H, "log_file", lambda root: root.parent / H.LOG_NAME), \
-             mock.patch.object(H.subprocess, "run", fake_run), \
+             mock.patch.object(H.subprocess, "run", fake_run), mock.patch.object(H, "run_checker", fake_run), \
              mock.patch.object(sys, "stdout", out), mock.patch.object(sys, "stderr", out):
             code = H.main()
         return code, looked, cmds, out.getvalue()

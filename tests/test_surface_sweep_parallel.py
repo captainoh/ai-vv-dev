@@ -72,7 +72,7 @@ class TestParentWritesOnce(unittest.TestCase):
                 return mock.Mock(returncode=0, stdout=next(it), stderr="")
 
             saved = []
-            with mock.patch.object(S.subprocess, "run", side_effect=fake), \
+            with mock.patch.object(S, "run_tree", side_effect=fake), \
                  mock.patch.object(S, "resolve_layer", return_value="SyRS"), \
                  mock.patch.object(S, "item_digest", return_value="d0"), \
                  mock.patch.object(S, "mark_seen",
@@ -118,7 +118,7 @@ class TestParentWritesOnce(unittest.TestCase):
             root = Path(d)
             (root / "documents").mkdir()
             it = iter(outs)
-            with mock.patch.object(S.subprocess, "run",
+            with mock.patch.object(S, "run_tree",
                                    side_effect=lambda c, **k: mock.Mock(
                                        returncode=0, stdout=next(it), stderr="")), \
                  mock.patch.object(S, "resolve_layer", return_value="SyRS"), \
@@ -147,7 +147,7 @@ class TestOrderSurvives(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "documents").mkdir()
-            with mock.patch.object(S.subprocess, "run", side_effect=fake), \
+            with mock.patch.object(S, "run_tree", side_effect=fake), \
                  mock.patch.object(S, "resolve_layer", return_value="SyRS"), \
                  mock.patch.object(S, "item_digest", return_value="d0"), \
                  mock.patch("builtins.print") as pr:
@@ -173,7 +173,7 @@ class TestLogShards(unittest.TestCase):
                     (json.dumps({"doc": rel}, ensure_ascii=False) + chr(10)).encode("utf-8"))
                 return mock.Mock(returncode=0, stdout="", stderr="")
 
-            with mock.patch.object(S.subprocess, "run", side_effect=fake), \
+            with mock.patch.object(S, "run_tree", side_effect=fake), \
                  mock.patch.object(S, "resolve_layer", return_value="SyRS"), \
                  mock.patch.object(S, "item_digest", return_value="d0"):
                 S.sweep_parallel(root, FILES, args(log=str(log)))

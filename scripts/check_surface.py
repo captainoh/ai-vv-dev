@@ -761,7 +761,8 @@ def timeout_hint(why: str, log_arg: str | None) -> str | None:
     return DL.t("check_surface.timeout_hint")
 
 
-RERUN_TIMEOUT = 900   # 다시 돌릴 때 권하는 검토자 제한의 바닥 — 2026-11-19 직접 회차가 이 값으로 끝났다
+SIBLING_SLACK = 60    # 흩은 형제의 상한 = 검토자 상한 + 이것 — 형제가 검토자를 띄우고 거두는 몫(2026-11-27)
+RERUN_TIMEOUT = 900  # 다시 돌릴 때 권하는 검토자 제한의 바닥 — 2026-11-19 직접 회차가 이 값으로 끝났다
 
 
 def rerun_hint(root: Path, rel: str, timeout: int) -> str:
@@ -852,6 +853,32 @@ def _lock_dir(root: Path) -> Path:
     return GUARD_DIR / "reviewing" / _root_key(root)
 
 
+def reviewing_state(root: Path) -> tuple[int, float]:
+    """살아 있는 «남의» 표지 수와 그 가운데 가장 오래된 나이(초) — 죽은 표지는 이때 치운다.
+
+    🔴 죽은 표지는 «묻는» 회차만 치운다 (2026-11-27 · [DD-RM-51]<!--r518019415053-->) — 표지를 둘 때는 치우지 않는다.
+       지우는 자리가 늘면 살아 있는 남의 표지를 건드릴 길이 생긴다.
+    🔴 수와 나이는 «건너뛴다» 줄이 함께 말한다 — 2026-11-27 에 무엇이 막나를 표지 폴더를 열어야 알았다.
+    """
+    d = _lock_dir(root)
+    if not d.is_dir():
+        return 0, 0.0
+    live, oldest, now = 0, 0.0, time.time()
+    for f in d.glob("*.pid"):
+        try:
+            pid, age = int(f.stem), now - f.stat().st_mtime
+        except (ValueError, OSError):
+            continue
+        if age < LOCK_MAX_AGE and pid != os.getpid() and _pid_alive(pid):
+            live, oldest = live + 1, max(oldest, age)
+        elif pid != os.getpid():
+            try:
+                f.unlink()
+            except OSError:
+                pass
+    return live, oldest
+
+
 def reviewing_now(root: Path) -> bool:
     """이 저장소에서 «지금» 검토자를 부르는 중인가 — 그렇다면 나는 그 검토자 «안» 의 hook 일 수 있다.
 
@@ -859,23 +886,15 @@ def reviewing_now(root: Path) -> bool:
        한도가 막힌 동안 확인할 수 없었고, 파일은 검토자의 동작과 무관하게 선다.
     🔴 죽은 표지는 치운다 — 끊긴 회차가 남긴 표지가 검토를 영영 막으면 안 된다.
     """
-    d = _lock_dir(root)
-    if not d.is_dir():
-        return False
-    alive, now = False, time.time()
-    for f in d.glob("*.pid"):
-        try:
-            pid, age = int(f.stem), now - f.stat().st_mtime
-        except (ValueError, OSError):
-            continue
-        if age < LOCK_MAX_AGE and pid != os.getpid() and _pid_alive(pid):
-            alive = True
-        elif pid != os.getpid():
-            try:
-                f.unlink()
-            except OSError:
-                pass
-    return alive
+    return reviewing_state(root)[0] > 0
+
+
+def reviewing_line(root: Path, rel: str) -> str:
+    """«다른 검토가 도는 중 — 건너뛴다» 한 줄 — 살아 있는 표지 수 · 가장 오래된 나이를 함께 말한다."""
+    live, oldest = reviewing_state(root)
+    return (DL.t("check_surface.reviewing_skip", rel=rel) + " · "
+            + DL.t("check_surface.reviewing_who", live=live, minutes=int(oldest // 60))
+            + "  " + SKIP_TAG)
 
 
 @contextmanager
@@ -963,6 +982,32 @@ def _kill_tree(proc: subprocess.Popen) -> None:
         proc.wait(timeout=10)
     except Exception:                                   # noqa: BLE001
         pass
+
+
+def run_tree(cmd: list[str], timeout: float | None = None,
+             cwd: Path | None = None) -> subprocess.CompletedProcess:
+    """`subprocess.run(capture_output=True, text=True)` 과 같은 꼴 — 시간 상한에서 «트리째» 끊는다.
+
+    🔴 `subprocess.run(timeout=…)` 은 바로 아래 자식만 끊는다 (2026-11-27 · [DD-RM-17]<!--r286005509756-->) —
+       그 아래 검토자가 고아로 남아 몫을 쓰고, 끝나면 자기 Stop hook 으로 검토를 다시 불렀다.
+       끊는 것은 «첫 `429`» 와 같은 `_kill_tree` 다 — 두 벌을 두면 한쪽만 고쳐진다.
+    넘으면 `subprocess.TimeoutExpired` 를 그대로 낸다 — 부르는 쪽의 처리가 종전과 같다.
+    """
+    group = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt"
+             else {"start_new_session": True})
+    proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace",
+                            cwd=str(cwd) if cwd else None, **group)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        _kill_tree(proc)
+        try:
+            out, err = proc.communicate(timeout=10)
+        except Exception:                               # noqa: BLE001 — 끊은 뒤 남은 출력은 없어도 된다
+            out, err = "", ""
+        raise subprocess.TimeoutExpired(cmd, timeout, output=out, stderr=err) from None
+    return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
 
 
 def _read_tail(p: Path, size: int = 64 * 1024) -> str:
@@ -1077,9 +1122,20 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
     held = set(getattr(a, "held", None) or [])
     budget = getattr(a, "budget", None)
     start = time.time()
+    # 🔴 부모가 띄우기 «전» 에 표지를 한 번 묻는다 (2026-11-27 · [DD-RM-51]<!--r518019415053-->).
+    #    검토자 «안» 의 hook 이 바뀐 문서를 여럿 보면 이리 온다 — 종전에는 부모도 형제도 묻지 않아
+    #    형제마다 검토자를 새로 부르고 그 검토자의 hook 이 다시 흩었다(2026-11-27 들이기 · 세 문서가 매분 셋씩).
+    #    형제는 그대로 묻지 않는다 — 각자 표지를 두므로 서로를 막는다. 사람이 부른 전수(`sweep`)는 묻지 않는다.
+    inside = not sweep and reviewing_now(root)
+    limit = a.timeout + SIBLING_SLACK
 
     def one(pair: tuple[int, str]) -> tuple[str, int, str, str | None]:
         i, rel = pair
+        if inside:
+            keep_failure(a.log, rel, rel, DL.t(REVIEWING_NAME), 0, 0,
+                         repo_name(root) if a.log else root.name, key=SKIPPED_KEY,
+                         worktree=worktree_name(root) if a.log else "", name=REVIEWING_NAME)
+            return rel, 0, reviewing_line(root, rel), None
         # 🔴 띄우기 «전» 에 두 가지를 본다 (W18) — 둘 다 «검토 없이 지나갔다» 로 남긴다([SR-45]).
         #    시간 예산: 도구가 hook 을 끊기 전에 새 물결을 멈춘다. 몫 소진: 남은 형제가 저마다 실패하지 않게.
         if budget is not None and time.time() - start > budget:
@@ -1102,8 +1158,17 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
         part = f"{a.log}.part{i:03d}" if a.log else None
         # 🔴 부모가 기록하지 않으면 자식도 안 한다 — 자식은 `--log` 가 없으면 기본 자리에 바로 쓴다(`Q-397`)
         cmd += ["--log", part] if part else ["--no-log"]
-        p = subprocess.run(cmd, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace")
+        # 🔴 형제에도 문서별 상한을 주고, 넘으면 «트리째» 끊는다 (2026-11-27 · [DD-RM-17]<!--r286005509756-->).
+        #    형제는 검토자 상한으로 스스로 끝나야 하지만, 그 밖에서 막히면 부모가 끝없이 기다린다.
+        try:
+            p = run_tree(cmd, timeout=limit)
+        except subprocess.TimeoutExpired:
+            why = DL.t("check_surface.fail.reviewer_failed", detail=f"시간 초과 — {limit}초에 끊었다")
+            keep_failure(part or a.log, rel, rel, why, 0, 0,
+                         repo_name(root) if a.log else root.name,
+                         worktree=worktree_name(root) if a.log else "",
+                         name="check_surface.fail.reviewer_failed")
+            return rel, 0, DL.t("check_surface.passed_unreviewed", why=why, rel=rel), part
         return rel, p.returncode, (p.stdout or "") + (p.stderr or ""), part
 
     jobs = max(1, min(len(files), a.jobs))
@@ -1300,7 +1365,7 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if not (sweep or sibling) and reviewing_now(root):
         keep_failure(log, rel, rel, DL.t(REVIEWING_NAME),
                      len(prompt), len(fresh), repo, key=SKIPPED_KEY, worktree=wt, name=REVIEWING_NAME)
-        print(DL.t("check_surface.reviewing_skip", rel=rel) + "  " + SKIP_TAG)
+        print(reviewing_line(root, rel))
         return 0
     # 🔴 몫이 소진 중이면 부르지 않는다 (`Q-247`) — 부르면 Stop 마다 몇 분씩 막힌다.
     until = quota_until(cmd)

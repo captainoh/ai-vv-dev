@@ -958,6 +958,7 @@
   "check_surface.passed_unreviewed": "[표면] {why} — {rel} 이 «검토 없이» 지나갔다",
   "check_surface.rerun_hint": "[표면] 검토 없음 — 지적 0 이 아니다. 직접 회차로 다시 돌린다: python {script} --root {root} --file {rel} --timeout {timeout}",
   "check_surface.reviewing_skip": "[표면] 다른 검토가 도는 중 — 건너뛴다 ({rel}) · 상태를 쓰지 않았다. 다음 회차가 다시 묻는다",
+  "check_surface.reviewing_who": "살아 있는 표지 {live} · 가장 오래된 {minutes}분",
   "check_surface.round": "[표면] {where} — 물음 {asked} · 지적 {found}",
   "check_surface.scatter": "[표면] 동시 {jobs}건씩 흩는다",
   "check_surface.state_not_written": "[표면] {why} — 상태를 쓰지 않았다. 다음 회차가 다시 묻는다",

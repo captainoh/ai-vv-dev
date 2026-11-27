@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **대기열 셋 묶음** — `hook H7` 폴더 셈 · `gen_common` 짝 모듈 · 상한 조이는 트리거 ([Q-530]<!--r384428585712--> · [Q-531]<!--r645517096448--> · [Q-532]<!--r310563285717-->) | 코드 · 시험 — 들이기 전 | [진척](Works/h7_loader_ratchet_bundle/work_task.md) · [Phase 310](Implementation/rule_monitoring/doc_checker/feature_task/phase_310.md) · [Phase 176](Implementation/rule_monitoring/hooks/feature_task/phase_176.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -1,10 +1,10 @@
 ---
 type: phase
 updated: 2026-11-27
-status: draft
+status: closed
 ---
 
-## Phase 176 — `hook H7` 이 폴더로 묶어 센다 (2026-11-27)
+## Phase 176 ✅ — `hook H7` 이 폴더로 묶어 센다 (2026-11-27)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -12,7 +12,7 @@ status: draft
 | **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [175](phase_175.md)<!--r674336327635--> · 조율: [h7_loader_ratchet_bundle 계획서](../../../../Works/h7_loader_ratchet_bundle/work_plan.md) 3 · 5.1 · 6 절 · 설계 hook [H7이행되짚기]<!--r499634772542--> |
 | **지킬 요구** | [SR-41]<!--r659844952337--> — 요구는 그대로다(계획서 4 절) |
 | **변경 대상** | `hooks/session_close_notice.py`(`unfollowed_placement`) · `tests/test_hook_h7.py` · `documents/Guide/system_internals/041_hook_deep_dive.md`(H7 흐름도) · 이 파일 · 설계 · 시험 계획은 `4162c1e7` 에서 들어갔다(사람 «묶음 설계 승인») |
-| **상태** | 작업 중 |
+| **상태** | **닫았다**(2026-11-27) — 완료 830차 · 판 그대로 · 사람 «들이기 진행» |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261127-4` |
 
 ---
@@ -40,6 +40,8 @@ status: draft
 - 되풀이 안 함(자기 출력 표지)은 기존 시험 `test_own_output_clears` · `test_notice_after_own_output_fires_again` 이 그대로 받는다.
 
 ## 변경이력
+
+- **2026-11-27** — 닫았다 — 완료 830차 · 사람 «들이기 진행»(Claude Opus 5.5).
 
 - **2026-11-27** — 코드 · 시험(Claude Opus 5.5).
 

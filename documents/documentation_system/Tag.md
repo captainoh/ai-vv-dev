@@ -729,9 +729,9 @@ tag: t185390181258
 | Q-370 | `483873995512` | Q-370 |  | 수동 | [entry_2026-11-11_q370_repo_plugin_scope.md](../Project_Task/completed_661_690/entry_2026-11-11_q370_repo_plugin_scope.md) | (파일) | 23 |
 | Q-371 | `547070973495` | Q-371 |  | 수동 | [entry_2026-11-12_w4_checker_alignment.md](../Project_Task/completed_691_720/entry_2026-11-12_w4_checker_alignment.md) | 693차 · 2026-11-12 — 감시 층 검사기를 규범에… | 4 |
 | Q-372 | `597504220190` | Q-372 |  | 수동 | [entry_2026-11-07_q372_undecided_host_run.md](../Project_Task/completed_661_690/entry_2026-11-07_q372_undecided_host_run.md) | (파일) | 2 |
-| Q-373 | `339687450590` | Q-373 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
+| Q-373 | `339687450590` | Q-373 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 5 |
 | Q-374 | `774512895880` | Q-374 |  | 수동 | [entry_2026-11-07_q374_sdd_pilot_feedback_round4.md](../Project_Task/completed_661_690/entry_2026-11-07_q374_sdd_pilot_feedback_round4.md) | (파일) | 23 |
-| Q-375 | `943543687467` | Q-375 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 14 |
+| Q-375 | `943543687467` | Q-375 |  | 수동 | [work_plan.md](../Works/public_release/work_plan.md) | 9. 재개 — 공개본 갱신 (2026-11-30) | 17 |
 | Q-376 | `866980144891` | Q-376 |  | 수동 | [entry_2026-11-17_q376_workspace_principles_load_margin.md](../Project_Task/completed_751_780/entry_2026-11-17_q376_workspace_principles_load_margin.md) | (파일) | 9 |
 | Q-377 | `431028354421` | Q-377 |  | 수동 | [entry_2026-11-06_q377_agents_tracked_overlap.md](../Project_Task/completed_661_690/entry_2026-11-06_q377_agents_tracked_overlap.md) | (파일) | 1 |
 | Q-378 | `910556170591` | Q-378 |  | 수동 | [entry_2026-11-13_q378_repo_session_entry.md](../Project_Task/completed_691_720/entry_2026-11-13_q378_repo_session_entry.md) | (파일) | 7 |
@@ -743,7 +743,7 @@ tag: t185390181258
 | Q-384 | `107785621233` | Q-384 |  | 수동 | [entry_2026-11-13_w10_new_alarm_checks.md](../Project_Task/completed_691_720/entry_2026-11-13_w10_new_alarm_checks.md) | 700차 · 2026-11-13 — 진입점 지도와 `SKIL… | 3 |
 | Q-385 | `342915576474` | Q-385 |  | 수동 | [entry_2026-11-08_q385_test_plan_sr99_sr68.md](../Project_Task/completed_661_690/entry_2026-11-08_q385_test_plan_sr99_sr68.md) | (파일) | 2 |
 | Q-386 | `910908945013` | Q-386 |  | 수동 | [entry_2026-11-13_w11_sdd_spec_questions.md](../Project_Task/completed_691_720/entry_2026-11-13_w11_sdd_spec_questions.md) | 703차 · 2026-11-13 — 주제 설계의 늘 쓰는 칸… | 1 |
-| Q-387 | `831340130596` | Q-387 |  | 수동 | [entry_2026-11-11_q387_surface_review_refit.md](../Project_Task/completed_661_690/entry_2026-11-11_q387_surface_review_refit.md) | (파일) | 15 |
+| Q-387 | `831340130596` | Q-387 |  | 수동 | [entry_2026-11-11_q387_surface_review_refit.md](../Project_Task/completed_661_690/entry_2026-11-11_q387_surface_review_refit.md) | (파일) | 14 |
 | Q-388 | `777944617326` | Q-388 |  | 수동 | [entry_2026-11-12_w3_rm_chain_cleanup.md](../Project_Task/completed_691_720/entry_2026-11-12_w3_rm_chain_cleanup.md) | 691차 · 2026-11-12 — 감시 층 개편의 사슬 뒷… | 6 |
 | Q-389 | `689465381208` | Q-389 |  | 수동 | [entry_2026-11-12_q389_q400_q401_hook_touchups.md](../Project_Task/completed_661_690/entry_2026-11-12_q389_q400_q401_hook_touchups.md) | (파일) | 12 |
 | Q-39 | `185646683518` | Q-39 |  | 수동 | [entry_2026-11-17_q39_precommit_check_closed.md](../Project_Task/completed_721_750/entry_2026-11-17_q39_precommit_check_closed.md) | (파일) | 5 |
@@ -962,7 +962,7 @@ tag: t185390181258
 | SDD_deploy §14.1 | `505962367531` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.1 동작 — 한 번 내보내기의 차례 | 6 |
 | SDD_deploy §14.2 | `142470163266` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.2 정리 규칙 — 무엇을 어떻게 바꾸나 | 12 |
 | SDD_deploy §14.3 | `308453377920` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.3 대응표 — 옛 커밋 표기를 푸는 자리 | 13 |
-| SDD_deploy §14.4 | `338891494350` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.4 가린 문서와 그것을 가리키던 참조 | 4 |
+| SDD_deploy §14.4 | `338891494350` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.4 가린 문서와 그것을 가리키던 참조 | 3 |
 | SDD_deploy §14.5 | `278285981390` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.5 관문 — 보내기 전에 다 통과한다 | 10 |
 | SDD_deploy §14.6 | `639521885576` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.6 갱신 — 앞선 공개본 위에 이어진다 | 9 |
 | SDD_deploy §14.7 | `153899241775` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.7 공개 전 검증 — 받은 그대로 돈다 | 11 |
@@ -3926,7 +3926,7 @@ tag: t185390181258
 | work_plan | `207000702618` |  |  | 수동 | [work_plan.md](../Works/scenario_flow_and_sibling_alias/work_plan.md) | (파일) | 10 |
 | work_plan | `208957558778` |  |  | 수동 | [work_plan.md](../Works/doc_system_relocate/work_plan.md) | (파일) | 3 |
 | work_plan | `208970626981` |  |  | 수동 | [work_plan.md](../Works/head_table_declaration/work_plan.md) | (파일) | 7 |
-| work_plan | `213213563302` |  |  | 수동 | [work_plan.md](../Works/public_release/work_plan.md) | (파일) | 31 |
+| work_plan | `213213563302` |  |  | 수동 | [work_plan.md](../Works/public_release/work_plan.md) | (파일) | 33 |
 | work_plan | `216745567149` |  |  | 수동 | [work_plan.md](../Works/answer_measure_by_language/work_plan.md) | (파일) | 6 |
 | work_plan | `218628221406` |  |  | 수동 | [work_plan.md](../Works/skill_layer_fill/work_plan.md) | (파일) | 11 |
 | work_plan | `221500495826` |  |  | 수동 | [work_plan.md](../Works/chain_review_newtab/work_plan.md) | (파일) | 6 |
@@ -5016,7 +5016,7 @@ tag: t185390181258
 | 체계 §4.13.2 | `263143846134` | 체계 |  | 자동 | [043_task_layers.md](043_task_layers.md) | 4.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 79 |
 | 체계 §4.13.3 | `781179298565` | 체계 |  | 자동 | [043_task_layers.md](043_task_layers.md) | 4.13.3 `feature_task` 를 Phase 별로 … | 43 |
 | 체계 §4.14 | `358220900784` | 체계 |  | 자동 | [043_task_layers.md](043_task_layers.md) | 4.14 `task` 문서의 3층 구조 | 53 |
-| 체계 §4.14.1 | `402119987912` | 체계 |  | 자동 | [043_task_layers.md](043_task_layers.md) | 4.14.1 세 층을 오갈 때 | 26 |
+| 체계 §4.14.1 | `402119987912` | 체계 |  | 자동 | [043_task_layers.md](043_task_layers.md) | 4.14.1 세 층을 오갈 때 | 25 |
 | 체계 §4.14.2 | `183608548257` | 체계 |  | 자동 | [043_task_layers.md](043_task_layers.md) | 4.14.2 흡수된 module 이 있을 때 — `modul… | 54 |
 | 체계 §4.15 | `684398677296` | 체계 |  | 자동 | [044_folder_form.md](044_folder_form.md) | 4.15 폴더가 된 문서 — 한 문서가 여러 파일이 될 때 … | 149 |
 | 체계 §4.2 | `567375572245` | 체계 |  | 자동 | [041_chain.md](041_chain.md) | 4.2 OCD — Operation Concept Descr… | 30 |

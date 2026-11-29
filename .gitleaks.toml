@@ -14,3 +14,9 @@ description = "문서 신선도 기준선의 내용 해시 — 이름에 token �
 condition = "AND"
 paths = ['''^documents/\.doc_provenance\.json$''']
 regexes = ['''^[0-9a-f]{12,64}$''']
+
+[[allowlists]]
+description = "검사 코드 이름 — 시험이 검사 코드 이름 둘을 견주는 assert 를 일반 API 키 규칙이 읽었다(2026-11-30 오탐 1건 · 대기열 Q-375 · 사람 «비밀값 예외 — 권고대로 (Recommended)»)"
+condition = "AND"
+paths = ['''^tests/test_check_d22\.py$''']
+regexes = ['''^D\d{1,3}\.[a-z_]+$''']

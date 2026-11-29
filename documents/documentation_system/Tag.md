@@ -892,7 +892,7 @@ tag: t185390181258
 | Q-531 | `645517096448` | Q-531 |  | 수동 | [entry_2026-11-27_h7_loader_ratchet_bundle.md](../Project_Task/completed_811_840/entry_2026-11-27_h7_loader_ratchet_bundle.md) | 830차 · 2026-11-27 — 대기열 셋 묶음 — `h… | 6 |
 | Q-532 | `310563285717` | Q-532 |  | 수동 | [entry_2026-11-27_h7_loader_ratchet_bundle.md](../Project_Task/completed_811_840/entry_2026-11-27_h7_loader_ratchet_bundle.md) | 830차 · 2026-11-27 — 대기열 셋 묶음 — `h… | 6 |
 | Q-533 | `165007215564` | Q-533 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
-| Q-534 | `427777863534` | Q-534 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-534 | `427777863534` | Q-534 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |
@@ -5010,7 +5010,7 @@ tag: t185390181258
 | 체계 §4.11 | `170247067565` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.11 Analysis | 6 |
 | 체계 §4.12 | `782348426187` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12 상시 문서 | 14 |
 | 체계 §4.12.1 | `989667223799` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.1 `glossary.md` — **수확은 자동, … | 18 |
-| 체계 §4.12.2 | `242670707620` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.2 저장소 루트 `README.md` — **담지 … | 31 |
+| 체계 §4.12.2 | `242670707620` | 체계 |  | 자동 | [042_non_chain.md](042_non_chain.md) | 4.12.2 저장소 루트 `README.md` — **담지 … | 32 |
 | 체계 §4.13 | `212867740441` | 체계 |  | 자동 | [043_task_layers.md](043_task_layers.md) | 4.13 `Project_Task.md` — 프로젝트 전체 | 15 |
 | 체계 §4.13.1 | `498091526149` | 체계 |  | 자동 | [043_task_layers.md](043_task_layers.md) | 4.13.1 양식 — 절마다 형태가 정해져 있다 (v7.23) | 99 |
 | 체계 §4.13.2 | `263143846134` | 체계 |  | 자동 | [043_task_layers.md](043_task_layers.md) | 4.13.2 완료 구역은 «언제나» 폴더로 뺀다 (v8.28… | 79 |

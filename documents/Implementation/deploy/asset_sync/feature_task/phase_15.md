@@ -14,7 +14,7 @@ tag: t819915079476
 | **대기열** | `Q-375 의 일부` |
 | **이행** | 설계 [DD-TM-01]<!--r504749541962-->(미등록 자산 — 그 밖의 점 이름은 센다) · 배포 설계 030 «배포의 규칙» 에 더할 감지 규범(멈춤 «SDD 030 승인») |
 | **변경 대상** | `manifest.yaml`(CLI 마다 감지 경로) · `install/install.ps1`(감지 · 미등록 자산의 숨김 속성) · `tests/`(감지 · 점 이름 시험) · `documents/Guide/install.md`(2.1 앞 «1 절 먼저») · `documents/SDD/010_SDD_deploy/030_deployer.md` · `documents/SDD/010_SDD_deploy/CHANGELOG.md` |
-| **상태** | 코드 확인 대기(2026-12-01) — 설계는 사람 «SDD 030 승인»(`dd3ae300`) · 다음: 조정자 «Phase 코드 확인» · 닫기는 다시 보낸 뒤 |
+| **상태** | 코드 승인(2026-12-01) — 설계는 사람 «SDD 030 승인»(`dd3ae300`) · 코드는 조정자 «Phase 코드 확인» 승인(`80b3fcc7`) · 닫기는 다시 보낸 뒤 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261130` |
 
 ### 조정 기록

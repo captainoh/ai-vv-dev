@@ -19,6 +19,10 @@ tag: t652601066923
 
 ---
 
+- **2026-11-30 (Q-375 범위 추가 · 3차)** — **설치된 CLI 에만 배포한다** — `030` [배포규칙]<!--r662925089628--> 에 규범 한 줄: 켜진 CLI 라도 CLI 마다 선언한 감지 경로가 있을 때만 배포한다 · 배포 경로의 상위로 미루지 않는다.
+  공개본 `01e26ffa` 의 Mac 회차에서 Codex 가 없는 장치에 `~/.codex` 가 생겼다 — 감지가 «배포 경로의 상위가 있나» 라 홈 바로 아래 놓이는 CLI 는 늘 참이었고, 그 뜻은 `manifest.yaml` 주석(«설치기가 감지로 override»)에만 있었다.
+  사람의 원문(2026-11-30 · 조정자 전달): «이번에 고침». 이행은 [asset_sync Phase 15](../../Implementation/deploy/asset_sync/feature_task/phase_15.md)<!--r819915079476-->.
+
 - **2026-11-30 (Q-375 범위 추가 · 2차)** — **1겹 검증도 뺀 닻 목록을 넘긴다** — `140` [SDD_deploy §14.7]<!--r153899241775--> 에 규범 한 줄: 1겹의 시험은 받는 곳이 싣는 뺀 닻 목록(스테이징이면 `history-map` · 내보낸 사본이면 그 회차)을 tag-peek 검사에 넘기고, 못 구하면 까닭을 남긴다.
   공개본 `ebec08c3` 을 보낸 뒤 1겹 검증의 시험이 뺀 문서를 가리키는 참조로 실패했다 — 관문은 [public_export Phase 16](../../Implementation/deploy/public_export/feature_task/phase_16.md)<!--r880631536050--> 으로 거르지만 1겹은 받은 그대로를 잰다.
   사람의 원문(2026-11-30 · 조정자 전달): «범위 추가 승인». 이행은 [Phase 17](../../Implementation/deploy/public_export/feature_task/phase_17.md)<!--r859074257451-->.

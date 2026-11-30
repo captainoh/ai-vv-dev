@@ -535,7 +535,7 @@
   },
   "documents/SDD/050_SDD_tag_tool.md": {
     "scripts/gen_tags.py": "457867be8c99dd793aa29aa38e713fb65bad2721ddefbd0b2280c242edee1347",
-    "obsidian/tag-peek/": "114be6495f66f84e10557cab350a2ec4c7c19ea7f4811c327db0269b3e7660ff"
+    "obsidian/tag-peek/": "e3b0536f7c457dc1b7b67d1460602754aca93c6f144bed570c9d2f142d9d0d37"
   },
   "documents/SDD/050_SDD_tag_tool/010_core.md": {
     "scripts/gen_tags.py": "457867be8c99dd793aa29aa38e713fb65bad2721ddefbd0b2280c242edee1347"
@@ -580,10 +580,10 @@
   },
   "documents/SDD/050_SDD_tag_tool/160_tag_peek.md": {
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21",
-    "obsidian/tag-peek/": "114be6495f66f84e10557cab350a2ec4c7c19ea7f4811c327db0269b3e7660ff"
+    "obsidian/tag-peek/": "e3b0536f7c457dc1b7b67d1460602754aca93c6f144bed570c9d2f142d9d0d37"
   },
   "documents/Implementation/tag_tool/tag_peek/feature_plan.md": {
     "documents/SDD/050_SDD_tag_tool/160_tag_peek.md": "c8d9cfad15a5a1fda77f04f940f7954c257a812452bf941228323a26c19111a6",
-    "obsidian/tag-peek/": "114be6495f66f84e10557cab350a2ec4c7c19ea7f4811c327db0269b3e7660ff"
+    "obsidian/tag-peek/": "e3b0536f7c457dc1b7b67d1460602754aca93c6f144bed570c9d2f142d9d0d37"
   }
 }

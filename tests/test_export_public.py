@@ -938,6 +938,44 @@ class TestCompareSelfChecks(unittest.TestCase):
         line = "FAILED tests/test_x.py::test_a - AssertionError\n"
         self.assertEqual(self.extra(line, line * 2), [line.strip()])
 
+    # ── 정리가 만드는 알려진 차이 — 설계 [SDD_deploy §14.5]<!--r278285981390--> (2026-11-30 · Q-375 · Phase 16) ──
+    def test_code_map_keep_notice_does_not_count(self):
+        # 다시 쓴 이력에서는 기준 커밋을 몰라 적힌 수를 둔다 — 설계가 정한 동작의 알림이지 지적이 아니다
+        for lang in ("ko", "en"):
+            notice = E.DL.message("gen_code_map.keep_count", lang, file="020_rule_monitoring/hooks_2026-11-11.md")
+            self.assertEqual(self.extra("", notice + "\n"), [], lang)
+
+    def test_ms_timing_values_do_not_count(self):
+        base = "E         FAIL  한 회가 60ms 미만   — 63.7ms\n"
+        copy = "E         FAIL  한 회가 60ms 미만   — 70.0ms\n"
+        self.assertEqual(self.extra(base, copy), [])
+
+    def test_a_timing_failure_only_in_copy_still_counts(self):
+        # 걸러지는 것은 «값» 이다 — 통과/실패가 갈린 것은 세다(셋에 그친다)
+        self.assertEqual(len(self.extra("", "E         FAIL  한 회가 60ms 미만   — 70.0ms\n")), 1)
+
+    def test_other_new_findings_still_count(self):
+        copy = "  (keep) 이 저장소가 기준 커밋을 모른다 — 세지 못해 적힌 수를 둔다: a.md\n  ⚠ STALE     documents/x.md\n"
+        self.assertEqual(self.extra("", copy), ["  ⚠ STALE     documents/x.md"])
+
+    def test_excluded_anchor_list_goes_only_to_the_copy_checks(self):
+        # 알려진 차이 (3) — 뺀 닻은 줄로 못 가른다. 목록 파일을 사본 검사에만 환경 변수로 넘긴다([SDD_tag_tool §16]<!--r678006650716-->)
+        probe = [sys.executable, "-c", f"import os; print('KD=' + os.environ.get('{E.KNOWN_DEAD_ENV}', 'none'))"]
+        with tempfile.TemporaryDirectory(prefix="gate_self_env_") as tmp:
+            tmp = Path(tmp)
+            work, copy, known = tmp / "out" / "work", tmp / "copy", tmp / "excluded_anchors.txt"
+            for d in (work, copy, work.parent / E.BASELINE_DIR / "repo"):   # 기준 사본이 있으면 clone 을 건너뛴다
+                d.mkdir(parents=True)
+            known.write_bytes(b"900000000101\n")
+            with unittest.mock.patch.object(E, "SELF_CHECKS", {"probe": probe}):
+                given = E.gate_self(tmp, copy, work, RULES, known)
+                report = (work / "self_check.txt").read_text(encoding="utf-8")
+                without = E.gate_self(tmp, copy, work, RULES)
+        self.assertFalse(given.ok, "사본만 목록을 받았다면 사본에만 있는 줄이 하나 생겨야 한다")
+        self.assertEqual(report.count("KD="), 1, report)
+        self.assertIn(f"KD={known}", report, "사본 검사가 목록 경로를 받지 못했다")
+        self.assertTrue(without.ok, "목록을 주지 않았는데 두 쪽의 환경이 갈렸다")
+
 
 def _git_ok(cwd: Path, *args: str) -> bool:
     return subprocess.run(["git", *args], cwd=str(cwd), capture_output=True).returncode == 0

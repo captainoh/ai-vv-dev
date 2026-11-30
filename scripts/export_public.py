@@ -313,6 +313,23 @@ SELF_CHECKS = {
 }
 # 견줄 때 버리는 줄 — 돌 때마다 달라지는 값(걸린 시간)이다
 VOLATILE = re.compile(r"\d+(?:\.\d+)?\s*(?:s|초|seconds)\b|passed|warnings? summary|^=+$")
+# 정리가 만드는 알려진 차이([SDD_deploy §14.5]<!--r278285981390--> · 2026-11-30) — 이 셋에 그친다. 넓히면 진짜로 늘린 지적이 묻힌다.
+#   (1) 다시 쓴 이력에서 기준 커밋을 몰라 적힌 수를 둔다는 코드 지도의 알림 — 설계가 정한 동작의 알림이지 지적이 아니다
+#   (2) 걸린 시간의 «값»(ms) — 값만 지운다. 통과/실패가 갈린 줄은 그대로 센다
+#   (3) 뺀 닻 번호만 가리키는 «닻 없는 참조» 실패 — 그 실패 줄은 번호 없이 수만 내 줄 비교로는 못 가른다.
+#       사본 검사에만 뺀 닻 목록 파일을 KNOWN_DEAD_ENV 로 넘기고, 셈은 tag-peek 검사 도구가 뺀다([SDD_tag_tool §16]<!--r678006650716-->)
+KEEP_NOTICE = "gen_code_map.keep_count"
+KNOWN_DEAD_ENV = "TAG_PEEK_KNOWN_DEAD"   # obsidian/tag-peek/tools/known_dead.js 가 읽는다
+MS_VALUE = re.compile(r"\d+(?:\.\d+)?\s*ms\b")
+
+
+def _keep_notice_heads() -> tuple[str, ...]:
+    """코드 지도 «적힌 수를 둔다» 알림의 머리 — 표시 언어마다 하나. 파일 이름 앞까지다."""
+    heads = []
+    for lang in ("ko", "en"):
+        mark = "\x00"
+        heads.append(DL.message(KEEP_NOTICE, lang, file=mark).split(mark)[0].strip())
+    return tuple(h for h in heads if h)
 
 
 def _normalize(text: str, root: Path, rules: Rules) -> list[str]:
@@ -328,7 +345,10 @@ def _normalize(text: str, root: Path, rules: Rules) -> list[str]:
         text = re.sub(re.escape(mail), rules.noreply, text, flags=re.I)
     for pattern, repl in rules.replace:
         text = re.sub(pattern, repl, text, flags=re.I)
-    return [ln.rstrip() for ln in text.splitlines() if ln.strip() and not VOLATILE.search(ln)]
+    text = MS_VALUE.sub("<ms>", text)                     # 알려진 차이 (2) — 값만
+    heads = _keep_notice_heads()                          # 알려진 차이 (1)
+    return [ln.rstrip() for ln in text.splitlines()
+            if ln.strip() and not VOLATILE.search(ln) and not ln.strip().startswith(heads)]
 
 
 def compare_self_checks(base: str, copy: str, base_root: Path, copy_root: Path, rules: Rules) -> list[str]:
@@ -337,7 +357,7 @@ def compare_self_checks(base: str, copy: str, base_root: Path, copy_root: Path, 
     return sorted(extra.elements())
 
 
-def gate_self(repo: Path, copy: Path, work: Path, rules: Rules) -> Gate:
+def gate_self(repo: Path, copy: Path, work: Path, rules: Rules, known_dead: Path | None = None) -> Gate:
     """공개본 자체 — 정리하지 않은 기준 사본보다 지적 · 실패한 시험이 «늘지 않아야» 한다(SR-138 · 설계 그대로).
 
     🔴 «exit 0» 으로 재지 않는다 — 작업공간 밖의 새 clone 이면 늘 나는 것(형제 저장소 링크 · git 밖 파일)까지
@@ -350,15 +370,17 @@ def gate_self(repo: Path, copy: Path, work: Path, rules: Rules) -> Gate:
         subprocess.run(["git", "clone", "--no-local", "--quiet", "--single-branch", "--no-tags",
                         "--branch", REF, str(repo), str(base)], check=True, capture_output=True)
 
-    def run(where: Path, cmd: list[str]) -> str:
+    def run(where: Path, cmd: list[str], env: dict | None = None) -> str:
         r = subprocess.run(cmd, cwd=str(where), capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", stdin=subprocess.DEVNULL)
+                           errors="replace", stdin=subprocess.DEVNULL, env=env)
         return f"{r.stdout}\n{r.stderr}"
 
+    # 알려진 차이 (3) — 뺀 닻 목록은 «사본» 검사에만 넘긴다. 기준 사본은 아무것도 빼지 않았으니 셈을 바꾸지 않는다
+    copy_env = {**os.environ, KNOWN_DEAD_ENV: str(known_dead)} if known_dead else None
     report, extra = [], []
     for name, cmd in SELF_CHECKS.items():
         with ThreadPoolExecutor(max_workers=2) as ex:
-            fb, fc = ex.submit(run, base, cmd), ex.submit(run, copy, cmd)
+            fb, fc = ex.submit(run, base, cmd), ex.submit(run, copy, cmd, copy_env)
             b_out, c_out = fb.result(), fc.result()
         more = compare_self_checks(b_out, c_out, base, copy, rules)
         extra += [f"[{name}] {ln}" for ln in more]
@@ -1073,7 +1095,7 @@ def _export(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str)
                commit_map=r.commit_map))
     work = out / WORK_DIR
     gates = [gate_secrets(r.copy, rules, work), gate_personal(r.copy, rules), gate_anchors(repo, r.copy)]
-    gates.append(Gate(DL.t("export.gate_self"), False, DL.t("export.self_skipped")) if a.no_self else gate_self(repo, r.copy, work, rules))
+    gates.append(Gate(DL.t("export.gate_self"), False, DL.t("export.self_skipped")) if a.no_self else gate_self(repo, r.copy, work, rules, r.excluded_anchors))
     since = None
     if rules.remote:
         gates.append(check_continuity(r.copy, rules.remote))

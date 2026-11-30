@@ -964,7 +964,7 @@ tag: t185390181258
 | SDD_deploy §14.2 | `142470163266` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.2 정리 규칙 — 무엇을 어떻게 바꾸나 | 12 |
 | SDD_deploy §14.3 | `308453377920` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.3 대응표 — 옛 커밋 표기를 푸는 자리 | 13 |
 | SDD_deploy §14.4 | `338891494350` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.4 가린 문서와 그것을 가리키던 참조 | 3 |
-| SDD_deploy §14.5 | `278285981390` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.5 관문 — 보내기 전에 다 통과한다 | 16 |
+| SDD_deploy §14.5 | `278285981390` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.5 관문 — 보내기 전에 다 통과한다 | 17 |
 | SDD_deploy §14.6 | `639521885576` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.6 갱신 — 앞선 공개본 위에 이어진다 | 9 |
 | SDD_deploy §14.7 | `153899241775` | SDD_deploy |  | 자동 | [140_exporter.md](../SDD/010_SDD_deploy/140_exporter.md) | 14.7 공개 전 검증 — 받은 그대로 돈다 | 11 |
 | SDD_deploy §15 | `609022077134` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](../SDD/010_SDD_deploy.md) | 15. 파일 지도 — 어느 절이 어느 파일에 있나 | 1 |
@@ -2646,7 +2646,7 @@ tag: t185390181258
 | phase_16 | `264341611623` |  |  | 수동 | [phase_16.md](../Implementation/documentation_system/seed_tool/feature_task/phase_16.md) | (파일) | 2 |
 | phase_16 | `273535257018` |  |  | 수동 | [phase_16.md](../Implementation/rule_monitoring/hooks/feature_task/phase_16.md) | (파일) | 1 |
 | phase_16 | `771679230538` |  |  | 수동 | [phase_16.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_16.md) | (파일) | 4 |
-| phase_16 | `880631536050` |  |  | 수동 | [phase_16.md](../Implementation/deploy/public_export/feature_task/phase_16.md) | (파일) | 6 |
+| phase_16 | `880631536050` |  |  | 수동 | [phase_16.md](../Implementation/deploy/public_export/feature_task/phase_16.md) | (파일) | 7 |
 | phase_16 | `913066566384` |  |  | 수동 | [phase_16.md](../Implementation/tag_tool/gen_tags/feature_task/phase_16.md) | (파일) | 4 |
 | phase_160 | `198060582333` |  |  | 수동 | [phase_160.md](../Implementation/documentation_system/doc_rules/feature_task/phase_160.md) | (파일) | 4 |
 | phase_160 | `510250168722` |  |  | 수동 | [phase_160.md](../Implementation/rule_monitoring/hooks/feature_task/phase_160.md) | (파일) | 5 |

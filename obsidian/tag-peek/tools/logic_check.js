@@ -20,6 +20,9 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const { timingVerdict } = require("./timing_gate.js");
+const { loadKnownDead, countKnownDead } = require("./known_dead.js");
+// 공개본 내보내기가 넘긴 뺀 닻 번호 — 없으면 빈 목록이라 셈도 출력도 그대로다([SDD_tag_tool §16]<!--r678006650716--> · known_dead.js)
+const KNOWN_DEAD = loadKnownDead(process.env);
 
 /* ---------------- 인자 ---------------- */
 
@@ -228,7 +231,7 @@ check("모든 절 닻이 기록된 줄에 실재 (" + sec + "건 전수)", bad.l
 /* ---------------- 6. 참조 추출 + 해석 ---------------- */
 
 console.log("\n=== 6. 참조 추출 + 해석 (decorate 와 같은 경로) ===");
-let linked = 0, bare = 0, skipped = 0, resolved = 0, dead = 0;
+let linked = 0, bare = 0, skipped = 0, resolved = 0, dead = 0, knownGone = 0;
 const deadNums = new Map();
 for (const f of files) {
   for (const L of maskCode(raws.get(f))) {
@@ -239,12 +242,14 @@ for (const f of files) {
     while ((m = RE_REF.exec(L))) {
       if (m[2]) linked++; else bare++;
       if (index.has(m[3])) resolved++;
+      else if (KNOWN_DEAD.has(m[3])) knownGone++;   // 뺀 닻 — 목록에 적힌 번호만
       else { dead++; deadNums.set(m[3], (deadNums.get(m[3]) || 0) + 1); }
     }
   }
 }
 console.log("  형태3(링크) " + linked + " · 형태2(글자) " + bare + " · 합계 " + (linked + bare));
 console.log("  해석됨 " + resolved + " · 닻 없음 " + dead);
+if (KNOWN_DEAD.size) console.log("  뺀 닻 목록 " + KNOWN_DEAD.size + "개 — 그 번호를 가리켜 셈에서 뺀 참조 " + knownGone);
 check("장식 대상이 있다", linked + bare > 0, String(linked + bare));
 check("닻 없는 참조 0건", dead === 0, JSON.stringify([...deadNums].slice(0, 5)));
 
@@ -457,7 +462,9 @@ console.log("\n=== 13. Tag Graph — 조립 ===");
   );
 
   check("edge 가 선다", all.edges.length > 1000, String(all.edges.length));
-  check("닻 없는 참조가 거의 없다", all.stats.dead <= 5, String(all.stats.dead));
+  const graphKnown = countKnownDead(recs, index, KNOWN_DEAD);   // 목록이 없으면 0
+  if (KNOWN_DEAD.size) console.log("  뺀 닻을 가리켜 «닻없음» 에서 뺀 참조 " + graphKnown);
+  check("닻 없는 참조가 거의 없다", all.stats.dead - graphKnown <= 5, String(all.stats.dead - graphKnown));
   check("고립 node 를 안 만든다", all.nodes.every((n) => n.deg >= 1));
   check("node 는 파일 단위 — 중복 없음", new Set(all.nodes.map((n) => n.id)).size === all.nodes.length);
 

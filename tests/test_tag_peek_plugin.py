@@ -8,6 +8,7 @@ plugin 은 빌드 없는 `main.js` 하나라 원본이 곧 보관함에 놓이�
 🔴 Node 가 없거나 22 보다 낮으면 까닭을 적고 건너뛴다 — 회귀를 깨지 않는다.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -39,6 +40,29 @@ NODE = node_version()
 HAS_NODE = NODE is not None and NODE >= NODE_MIN
 HAS_GIT = shutil.which("git") is not None
 NODE_REASON = f"Node {NODE_MIN[0]} 이상이 없다(있는 것: {NODE}) — 해석기 시험을 건너뛴다"
+KNOWN_DEAD_ENV = "TAG_PEEK_KNOWN_DEAD"   # 공개본 내보내기가 넘기는 뺀 닻 목록(tools/known_dead.js)
+
+
+def copy_tracked_docs(root: Path) -> int:
+    """저장소의 추적 문서에서 시험 자료(`tests/`)를 뺀 사본을 root 에 만든다 — 옮긴 파일 수."""
+    files = subprocess.run(["git", "ls-files", "-z", "--", "*.md"], cwd=REPO,
+                           capture_output=True, check=True, timeout=120).stdout.decode("utf-8").split("\0")
+    n = 0
+    for f in files:
+        src = REPO / f
+        if not f or f.startswith("tests/") or not src.is_file():
+            continue
+        dst = root / f
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+        n += 1
+    return n
+
+
+def run_logic_check(root: Path, env: dict) -> tuple[int, str]:
+    r = subprocess.run(["node", str(LOGIC_CHECK), "--plugin", str(MAIN_JS), "--root", str(root)],
+                       capture_output=True, timeout=600, cwd=str(root), env=env)
+    return r.returncode, r.stdout.decode("utf-8", errors="replace") + r.stderr.decode("utf-8", errors="replace")
 
 
 class TagPeekShapeTest(unittest.TestCase):
@@ -284,24 +308,126 @@ class TagPeekNodeTest(unittest.TestCase):
 
     @unittest.skipUnless(HAS_GIT, "git 이 없다 — 추적 문서 목록을 git 에서 받는다")
     def test_logic_check_on_repo_documents_without_tests(self):
-        files = subprocess.run(["git", "ls-files", "-z", "--", "*.md"], cwd=REPO,
-                               capture_output=True, check=True, timeout=120).stdout.decode("utf-8").split("\0")
-        files = [f for f in files if f and not f.startswith("tests/")]
-        self.assertGreater(len(files), 100, "추적 문서가 너무 적다 — git 목록을 받지 못했다")
         with tempfile.TemporaryDirectory(prefix="tag_peek_root_") as tmp:
             root = Path(tmp)
-            for f in files:
-                src = REPO / f
-                if not src.is_file():
-                    continue
-                dst = root / f
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(src, dst)
-            r = subprocess.run(["node", str(LOGIC_CHECK), "--plugin", str(MAIN_JS), "--root", str(root)],
-                               capture_output=True, timeout=600, cwd=tmp)
-        out = r.stdout.decode("utf-8", errors="replace")
+            self.assertGreater(copy_tracked_docs(root), 100, "추적 문서가 너무 적다 — git 목록을 받지 못했다")
+            # 환경은 물려받는다 — 공개본 자체 관문이 사본 검사에 뺀 닻 목록을 넘기면 여기까지 온다
+            rc, out = run_logic_check(root, dict(os.environ))
         fails = [l for l in out.splitlines() if "FAIL" in l]
-        self.assertEqual(r.returncode, 0, "\n".join(fails[:20]) or out[-2000:])
+        self.assertEqual(rc, 0, "\n".join(fails[:20]) or out[-2000:])
+
+    def test_known_dead_list_is_read_only_from_the_env_and_counts_only_listed_missing_numbers(self):
+        # SDD_tag_tool §16 — 목록이 없으면 빈 목록 · 목록 밖 번호와 색인에 있는 번호는 빼지 않는다
+        with tempfile.TemporaryDirectory(prefix="tag_peek_known_") as tmp:
+            lst = Path(tmp) / "excluded_anchors.txt"
+            lst.write_bytes(b"111111111111\n\nnot-a-number\r\n444444444444\n")
+            script = (
+                "const k = require(process.argv[1]);"
+                "const recs = {a: {refs: [['111111111111'], ['333333333333'], ['444444444444'], ['111111111111']]},"
+                " b: {refs: []}, c: {}};"
+                "const index = new Map([['444444444444', {}]]);"
+                "const known = k.loadKnownDead({" + KNOWN_DEAD_ENV + ": process.argv[2]});"
+                "let threw = false;"
+                "try { k.loadKnownDead({" + KNOWN_DEAD_ENV + ": process.argv[2] + '.none'}); } catch (e) { threw = true; }"
+                "console.log(JSON.stringify({none: k.loadKnownDead({}).size, blank: k.loadKnownDead({"
+                + KNOWN_DEAD_ENV + ": ''}).size, known: [...known].sort(), count: k.countKnownDead(recs, index, known),"
+                " empty: k.countKnownDead(recs, index, new Set()), threw}));"
+            )
+            r = subprocess.run(["node", "-e", script, str(PLUGIN / "tools" / "known_dead.js"), str(lst)],
+                               capture_output=True, text=True, timeout=120, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        got = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertEqual(got["none"], 0, "환경 변수가 없는데 목록이 생겼다")
+        self.assertEqual(got["blank"], 0)
+        self.assertEqual(got["known"], ["111111111111", "444444444444"], "번호가 아닌 줄을 걸러야 한다")
+        self.assertEqual(got["count"], 2, "목록에 있고 색인에 없는 번호만 세야 한다(333 은 목록 밖 · 444 는 색인에 있다)")
+        self.assertEqual(got["empty"], 0)
+        self.assertTrue(got["threw"], "받은 경로를 못 읽으면 빈 목록으로 삼키지 않아야 한다")
+        src = LOGIC_CHECK.read_text(encoding="utf-8")
+        self.assertIn("loadKnownDead(process.env)", src, "logic_check 가 목록을 환경 변수에서 받지 않는다")
+        self.assertIn("all.stats.dead - graphKnown <= 5", src, "그래프 셈이 목록을 거치지 않는다")
+
+
+def _numbers(pattern: str, text: str) -> list[int]:
+    return [int(x) for x in re.findall(pattern, text)]
+
+
+@unittest.skipUnless(HAS_NODE, NODE_REASON)
+@unittest.skipUnless(HAS_GIT, "git 이 없다 — 추적 문서 목록을 git 에서 받는다")
+class TagPeekKnownDeadEndToEndTest(unittest.TestCase):
+    """저장소 문서 사본에서 한 파일을 빼 «닻 없음» 을 일부러 만들고, 뺀 닻 목록이 셈을 어떻게 바꾸는지 맞댄다."""
+
+    DEAD = r"해석됨 \d+ · 닻 없음 (\d+)"
+    SECTION6 = r"(PASS|FAIL)  닻 없는 참조 0건(?:   — (.*))?"
+    GRAPH = r"(?:PASS|FAIL)  닻 없는 참조가 거의 없다   — (\d+)"
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory(prefix="tag_peek_known_root_")
+        tmp = Path(cls._tmp.name)
+        cls.root = tmp / "root"
+        copy_tracked_docs(cls.root)
+        docs = {p: p.read_text(encoding="utf-8", errors="replace") for p in cls.root.rglob("*.md")}
+        refs, homes, owns = {}, {}, {}
+        for p, text in docs.items():
+            for n in re.findall(r"<!--r(\d{12,})-->", text):
+                refs[n] = refs.get(n, 0) + 1
+            owns[p] = set(re.findall(r"<!--t(\d{12,})-->", text)) | set(re.findall(r"(?m)^tag:\s*t(\d{12,})", text))
+            for n in owns[p]:
+                homes[n] = homes.get(n, 0) + 1
+        # 뺄 파일 — 남은 문서가 가리키는 절 닻을 둘 이상 가진 파일 가운데 경로 순 첫째(고정된 이름에 기대지 않는다).
+        # 🔴 닻이 «이 파일 하나에만» 있는 번호만 센다 — 분석 문서는 남의 닻을 인용해 두어, 빼도 원래 자리에 살아 있다.
+        pick = None
+        for p in sorted(docs, key=lambda q: q.as_posix()):
+            own = {n for n in owns[p] if homes[n] == 1}
+            hit = sorted((n for n in own if refs.get(n, 0) >= 3), key=lambda n: (-refs[n], n))
+            if len(hit) >= 2:
+                pick = (p, own, hit)
+                break
+        assert pick, "가리켜지는 닻을 둘 이상 가진 파일을 못 찾았다"
+        path, own, hit = pick
+        path.unlink()
+        cls.unlisted = hit[0]                       # 목록 밖 — 그대로 «닻 없음» 으로 세야 한다
+        listed = sorted(own - {cls.unlisted})
+        base = dict(os.environ)
+        inherited = base.pop(KNOWN_DEAD_ENV, None)  # 공개본 사본 안에서 돌 때 물려받은 목록은 «목록 있음» 쪽에만 더한다
+        extra = Path(inherited).read_text(encoding="utf-8").split() if inherited else []
+        cls.listed = listed
+        lst, empty = tmp / "known.txt", tmp / "empty.txt"
+        lst.write_bytes(("\n".join(listed + extra) + "\n").encode("utf-8"))
+        empty.write_bytes(b"")
+        cls.none = run_logic_check(cls.root, base)
+        cls.empty = run_logic_check(cls.root, {**base, KNOWN_DEAD_ENV: str(empty)})
+        cls.with_list = run_logic_check(cls.root, {**base, KNOWN_DEAD_ENV: str(lst)})
+        cls.base_had_list = bool(inherited)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def test_without_a_list_the_output_does_not_change(self):
+        # 빈 목록과 목록 없음의 출력이 같다 — 한 회 ms 값만 돌 때마다 달라 가리고 견준다
+        mask = lambda s: re.sub(r"\d+(?:\.\d+)?ms", "<ms>", s)
+        self.assertEqual(mask(self.none[1]), mask(self.empty[1]))
+        self.assertNotIn("뺀 닻", self.none[1], "목록이 없는데 뺀 닻 줄을 찍었다")
+
+    def test_only_listed_numbers_leave_the_count_and_others_still_fail(self):
+        out_none, out_list = self.none[1], self.with_list[1]
+        n_none, n_list = _numbers(self.DEAD, out_none)[0], _numbers(self.DEAD, out_list)[0]
+        gone = _numbers(r"그 번호를 가리켜 셈에서 뺀 참조 (\d+)", out_list)[0]
+        self.assertGreater(gone, 0, "목록의 번호를 가리키는 참조를 하나도 빼지 않았다")
+        self.assertEqual(n_none, n_list + gone, "뺀 수와 줄어든 «닻 없음» 이 맞지 않는다")
+        self.assertGreater(n_list, 0, "목록 밖 번호까지 셈에서 빠졌다")
+        status, detail = re.search(self.SECTION6, out_list).groups()
+        self.assertEqual(status, "FAIL", "목록 밖 «닻 없음» 이 남았는데 통과했다")
+        self.assertIn(self.unlisted, detail or "")
+        for n in self.listed:
+            self.assertNotIn(n, detail or "", f"목록의 번호 {n} 가 아직 «닻 없음» 이다")
+        self.assertNotEqual(self.with_list[0], 0, "목록 밖 «닻 없음» 이 있는데 검사가 통과로 끝났다")
+        g_none, g_list = _numbers(self.GRAPH, out_none)[0], _numbers(self.GRAPH, out_list)[0]
+        g_gone = _numbers(r"«닻없음» 에서 뺀 참조 (\d+)", out_list)[0]
+        self.assertGreater(g_gone, 0)
+        self.assertEqual(g_none, g_list + g_gone, "그래프 셈이 목록의 번호만 빼지 않았다")
 
 
 if __name__ == "__main__":

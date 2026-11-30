@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-23
+updated: 2026-11-30
 status: reviewed
 tag: t925536952542
 source:
@@ -27,10 +27,34 @@ source:
 | 무엇 | 범위 | 근거 |
 |---|---|---|
 | AI CLI | Claude Code · Antigravity · Codex — skill · agent · 명령을 셋 모두에 배포한다 | [실구동 결과 2026-06-14](../Integration_Test/results/2026-06-14.md)<!--r257430676829--> |
-| CLI 마다 다른 것 | 프로필 적용 · MCP 자동 등록은 Claude Code 만이다 | [install §4.2]<!--r434246425512--> |
+| CLI 마다 다른 것 | MCP 자동 등록은 Claude Code 만이다 · 갈래별 지원 수준은 아래 1.1 | [install §4.2]<!--r434246425512--> · 작업 원칙이 Codex · Antigravity 에도 실림 — [IT-33]<!--r197854145631--> · [IT-44]<!--r338620369128--> · [CLI지원수준]<!--r682419796165--> |
 | 운영체제 | Windows — 주 개발 장치 · macOS — 공개 전 회차 통과(2026-10-28 · macOS 26 · Apple Silicon: 배포 · 적용 · 검사 · 전체 시험 · GitHub 원본 plugin) · Linux — 확인한 적 없다 | [install §1]<!--r614660224842--> |
 | 실행 도구 | PowerShell 7 · Python 3.9 이상 · Git — 설치 명령은 설치 안내가 갖는다. macOS 에서 hook 은 `python` 이 PATH 에 있어야 돈다(아래 알려진 한계) | [install §1]<!--r614660224842--> |
 | 문서 언어 | 이 저장소의 문서는 한국어다 · 채택한 project 는 본문 언어를 따로 정할 수 있다 | [`doc-language`](../../skills/doc-language/SKILL.md) |
+
+### 1.1 CLI 별 지원 수준 — 2026-11-30 기준 [CLI지원수준]<!--t682419796165-->
+
+**기준일 2026-11-30 — 그날 문서로 확인한 것만 적었다.**
+그 뒤에 새로 재면 이 표를 고치고 기준일을 올린다.
+기호: 🟢 구현하고 실측했다 · 🟡 구현했으나 실측하지 않았다 · ⬜ 아직 하지 않았다 · — 하지 않기로 했거나 그 CLI 에 자리가 없다.
+
+| 갈래 | Claude Code | Codex | Antigravity |
+|---|:-:|:-:|:-:|
+| skill | 🟢 | 🟢 | 🟢 |
+| hook — 세션 시작 · 편집 뒤 · 턴 끝 환기 | 🟢 | 🟡 | 🟢 |
+| 문서 검사 환기 | 🟢 | 🟡 | 🟢 |
+| 배포 — skill · 작업 원칙 | 🟢 | 🟢 | 🟢 |
+| 배포 — MCP 자동 등록 | 🟢 | — | — |
+| 조정자 · 작업자 세션 운용 | 🟢 | — | — |
+
+| 갈래 | 근거 | 앞으로 진행할 부분 |
+|---|---|---|
+| skill | [실구동 결과 2026-06-14](../Integration_Test/results/2026-06-14.md)<!--r257430676829--> — 세 CLI 모두 인식 | — |
+| hook | Claude: [결과 2026-11-12](../Integration_Test/results/2026-11-12.md)<!--r287429882609--> · Codex: [hook 이식 진척](../Works/codex_hook_port/work_task.md)<!--r312617203084--> — 시험용 hook 발화(2026-09-11) · 실제 hook 배포 · 사람이 한 번 신뢰 승인해야 돈다 · Antigravity: [hook 이식 진척](../Works/antigravity_hook_port/work_task.md)<!--r872630238862--> — 실물 발화(2026-09-11) · 세션 끝 이벤트가 없어 세션 끝 판정은 못 한다([SyRS 의 «이 harness 에서 못 하는 것»](../SyRS/000_SyRS_ai_agent_skills.md)<!--r689615740742-->) | Codex — 실제 세션에서 배포한 hook 의 발화를 잰다([Q-536]<!--r721654788172-->) |
+| 문서 검사 환기 | Claude: [결과 2026-11-12 둘째](../Integration_Test/results/2026-11-12_2.md)<!--r516430776223--> — 턴 끝 표면 검토 · Antigravity: [결과 2026-11-13](../Integration_Test/results/2026-11-13.md)<!--r845176032053--> — 답변 측정 hook 발화 · Codex: 위 hook 과 같다 | Codex — 위와 같은 실측([Q-536]<!--r721654788172-->) |
+| 배포 — skill · 작업 원칙 | [결과 2026-11-13](../Integration_Test/results/2026-11-13.md)<!--r845176032053--> — Codex · Antigravity 세션에 작업 원칙이 실림 · Antigravity 는 한 번 물음 모드만 쟀다 | Antigravity — 대화형 세션에서 잰다([Q-537]<!--r232596005714-->) · Codex — 하위 에이전트가 목록에 안 뜨는 원인([Q-12]<!--r176280844688-->) |
+| 배포 — MCP 자동 등록 | [SR-29]<!--r499982228672--> · [install §4.2]<!--r434246425512--> — 다른 CLI 는 사람이 직접 설치한다 | — |
+| 조정자 · 작업자 세션 운용 | Claude: [결과 2026-11-12 둘째](../Integration_Test/results/2026-11-12_2.md)<!--r516430776223--> · 다른 CLI: [SR-176]<!--r912511396551--> — 다른 종류 CLI 세션과 주고받는 통로를 만들지 않는다 · 사람이 지시서와 보고를 나른다 | — |
 
 ## 2. 알려진 한계 — 실패가 아니라 알고 쓰는 것
 
@@ -76,6 +100,8 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 번호만 실려 있다 — 뺀 문서의 경로 · 제목은 싣지 않는다.
 
 ## 변경이력
+
+- **2026-11-30** — 1.1 «CLI 별 지원 수준 — 2026-11-30 기준» 을 더했다 — 갈래 여섯 × CLI 셋의 상태 · 근거 · 앞으로 진행할 부분. 1 절 «CLI 마다 다른 것» 의 «프로필 적용 · MCP 자동 등록은 Claude Code 만» 을 «MCP 자동 등록만» 으로 고쳤다 — 작업 원칙이 Codex · Antigravity 세션에도 실리는 것을 2026-11-13 에 쟀다. 사람 «지금 넣기. 넣을 때 시점을 기술해서 문장이 낡는 것을 예방하고, 앞으로 진행할 부분으로 기술하고자 함.»(조정자 전달) · 대기열 `Q-375` (Claude Opus 5.5)
 
 - **2026-11-23 (2차)** — «Windows PowerShell 5.1 의 한국어» 행을 «5.1 은 지원하지 않음 · `#requires 7.0` 이 거절» 로 고쳤다(Claude Opus 5.5 · `Q-523`).
 

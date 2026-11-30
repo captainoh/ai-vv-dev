@@ -48,7 +48,7 @@ tag: t299259570106
 | 0009_vv_process_as_collaboration_model | `379897924270` |  |  | 수동 | [0009_vv_process_as_collaboration_model.md](Decisions/0009_vv_process_as_collaboration_model.md) | (파일) | 8 |
 | 000_OCD_ai_agent_skills | `268616193816` |  |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | (파일) | 42 |
 | 000_SDD_ai_agent_skills | `480729162539` |  |  | 수동 | [000_SDD_ai_agent_skills.md](SDD/000_SDD_ai_agent_skills.md) | (파일) | 22 |
-| 000_SyRS_ai_agent_skills | `689615740742` |  |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | (파일) | 83 |
+| 000_SyRS_ai_agent_skills | `689615740742` |  |  | 수동 | [000_SyRS_ai_agent_skills.md](SyRS/000_SyRS_ai_agent_skills.md) | (파일) | 84 |
 | 0010_pilot_hello_spec_exemption | `340398109046` |  |  | 수동 | [0010_pilot_hello_spec_exemption.md](Decisions/0010_pilot_hello_spec_exemption.md) | (파일) | 7 |
 | 0011_drop_applied_system_version | `762869056553` |  |  | 수동 | [0011_drop_applied_system_version.md](Decisions/0011_drop_applied_system_version.md) | (파일) | 2 |
 | 0012_reject_h7_generalization | `829770068011` |  |  | 수동 | [0012_reject_h7_generalization.md](Decisions/0012_reject_h7_generalization.md) | (파일) | 11 |
@@ -180,7 +180,7 @@ tag: t299259570106
 | 180_harness_port | `522656490288` |  |  | 수동 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md) | (파일) | 8 |
 | 190_doc_plain_ref | `848721078554` |  |  | 수동 | [190_doc_plain_ref.md](SDD/020_SDD_rule_monitoring/190_doc_plain_ref.md) | (파일) | 5 |
 | 200_source_plain_ref | `156369407223` |  |  | 수동 | [200_source_plain_ref.md](SDD/020_SDD_rule_monitoring/200_source_plain_ref.md) | (파일) | 2 |
-| 2026-06-14 | `257430676829` |  |  | 수동 | [2026-06-14.md](Integration_Test/results/2026-06-14.md) | (파일) | 5 |
+| 2026-06-14 | `257430676829` |  |  | 수동 | [2026-06-14.md](Integration_Test/results/2026-06-14.md) | (파일) | 7 |
 | 2026-07-28_doc-system | `931676317867` |  |  | 수동 | [2026-07-28_doc-system.md](session_handoff/done/2026-07-28_doc-system.md) | (파일) | 0 |
 | 2026-07-29_doc-system | `825453428091` |  |  | 수동 | [2026-07-29_doc-system.md](session_handoff/done/2026-07-29_doc-system.md) | (파일) | 0 |
 | 2026-07-31_hook-verification | `747151554137` |  |  | 수동 | [2026-07-31_hook-verification.md](session_handoff/done/2026-07-31_hook-verification.md) | (파일) | 0 |
@@ -195,9 +195,9 @@ tag: t299259570106
 | 2026-08-26_bulk-attach-recovery | `590740301193` |  |  | 수동 | [2026-08-26_bulk-attach-recovery.md](session_handoff/done/2026-08-26_bulk-attach-recovery.md) | (파일) | 0 |
 | 2026-08-30_comment-audit | `680919394101` |  |  | 수동 | [2026-08-30_comment-audit.md](session_handoff/done/2026-08-30_comment-audit.md) | (파일) | 0 |
 | 2026-10-26_public-release-step15 | `151183207529` |  |  | 수동 | [2026-10-26_public-release-step15.md](session_handoff/done/2026-10-26_public-release-step15.md) | (파일) | 0 |
-| 2026-11-12 | `287429882609` |  |  | 수동 | [2026-11-12.md](Integration_Test/results/2026-11-12.md) | (파일) | 5 |
-| 2026-11-12_2 | `516430776223` |  |  | 수동 | [2026-11-12_2.md](Integration_Test/results/2026-11-12_2.md) | (파일) | 6 |
-| 2026-11-13 | `845176032053` |  |  | 수동 | [2026-11-13.md](Integration_Test/results/2026-11-13.md) | (파일) | 3 |
+| 2026-11-12 | `287429882609` |  |  | 수동 | [2026-11-12.md](Integration_Test/results/2026-11-12.md) | (파일) | 6 |
+| 2026-11-12_2 | `516430776223` |  |  | 수동 | [2026-11-12_2.md](Integration_Test/results/2026-11-12_2.md) | (파일) | 8 |
+| 2026-11-13 | `845176032053` |  |  | 수동 | [2026-11-13.md](Integration_Test/results/2026-11-13.md) | (파일) | 6 |
 | 210_queue_number | `380052670397` |  |  | 수동 | [210_queue_number.md](SDD/020_SDD_rule_monitoring/210_queue_number.md) | (파일) | 5 |
 | 220_structural_words | `380692935483` |  |  | 수동 | [220_structural_words.md](SDD/020_SDD_rule_monitoring/220_structural_words.md) | (파일) | 3 |
 | 230_secret_grades | `426489581873` |  |  | 수동 | [230_secret_grades.md](SDD/020_SDD_rule_monitoring/230_secret_grades.md) | (파일) | 2 |
@@ -282,6 +282,7 @@ tag: t299259570106
 | CHANGELOG | `834299139213` |  |  | 수동 | [CHANGELOG.md](SDD/050_SDD_tag_tool/CHANGELOG.md) | (파일) | 21 |
 | CHANGELOG | `896882644873` |  |  | 수동 | [CHANGELOG.md](SDD/030_SDD_skills/CHANGELOG.md) | (파일) | 10 |
 | CLI배포 | `617824947187` | CLI배포 |  | 수동 | [adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md) | 1-3. 각 CLI 로 배포한다 | 1 |
+| CLI지원수준 | `682419796165` | CLI지원수준 |  | 수동 | [support_and_limits.md](Guide/support_and_limits.md) | 1.1 CLI 별 지원 수준 — 2026-11-30 기준 | 1 |
 | CodexTOML결정 | `220493092217` | CodexTOML결정 |  | 수동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 2.3 Codex 에이전트는 TOML 로 낸다 | 0 |
 | D13판정절차 | `850776771356` | D13판정절차 |  | 수동 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md) | 10.6 판정 절차 — 무엇을 읽고 무엇으로 가르나 | 4 |
 | DD-DS-01 | `378441645391` | DD-DS-01 |  | 수동 | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | 1. 설계 원칙 — 여섯 (DD-DS-01) | 9 |
@@ -497,7 +498,7 @@ tag: t299259570106
 | IT-30 | `896248919029` | IT-30 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 0 |
 | IT-31 | `977556431403` | IT-31 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 17 |
 | IT-32 | `837026628020` | IT-32 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 5 |
-| IT-33 | `197854145631` | IT-33 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 2 |
+| IT-33 | `197854145631` | IT-33 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
 | IT-34 | `278135735977` | IT-34 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 6 |
 | IT-35 | `845338643959` | IT-35 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
 | IT-36 | `825091593323` | IT-36 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 5 |
@@ -508,7 +509,7 @@ tag: t299259570106
 | IT-41 | `694529779644` | IT-41 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 7 |
 | IT-42 | `474137365623` | IT-42 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 7 |
 | IT-43 | `973108798278` | IT-43 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 13 |
-| IT-44 | `338620369128` | IT-44 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 9 |
+| IT-44 | `338620369128` | IT-44 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 10 |
 | IT-45 | `399958674641` | IT-45 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
 | IT-46 | `439354295175` | IT-46 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
 | IT-47 | `731190652700` | IT-47 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 6 |
@@ -581,7 +582,7 @@ tag: t299259570106
 | Project_Task | `589388193006` |  |  | 수동 | [Project_Task.md](Project_Task.md) | (파일) | 55 |
 | Q-1 | `852319586767` | Q-1 |  | 수동 | [entry_2026-11-17_q1_hand_metrics_closed.md](Project_Task/completed_721_750/entry_2026-11-17_q1_hand_metrics_closed.md) | (파일) | 1 |
 | Q-114 | `456630641282` | Q-114 |  | 수동 | [entry_2026-09-12_metrics_exemption.md](Project_Task/completed_511_540/entry_2026-09-12_metrics_exemption.md) | (파일) | 1 |
-| Q-12 | `176280844688` | Q-12 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
+| Q-12 | `176280844688` | Q-12 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-128 | `127424622588` | Q-128 |  | 수동 | [entry_2026-08-26_surface_measure_material.md](Project_Task/completed_271_300/entry_2026-08-26_surface_measure_material.md) | 2. `Q-128` — 접두 없는 스크립트 파일명 (`C1`) | 0 |
 | Q-13 | `743369971913` | Q-13 |  | 수동 | [entry_2026-09-15_antigravity_context_files.md](Project_Task/completed_511_540/entry_2026-09-15_antigravity_context_files.md) | (파일) | 2 |
 | Q-166 | `890879545197` | Q-166 |  | 수동 | [entry_2026-09-27_comment_sweep_series.md](Project_Task/completed_571_600/entry_2026-09-27_comment_sweep_series.md) | (파일) | 5 |
@@ -894,6 +895,8 @@ tag: t299259570106
 | Q-533 | `165007215564` | Q-533 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 4 |
 | Q-534 | `427777863534` | Q-534 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | Q-535 | `725168485804` | Q-535 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
+| Q-536 | `721654788172` | Q-536 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
+| Q-537 | `232596005714` | Q-537 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |
@@ -1087,7 +1090,7 @@ tag: t299259570106
 | SR-173 | `293411612097` | SR-173 |  | 수동 | [030_session_coord.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md) | SR-173 · 작업자 AI 세션에게 전해진 사람의 결정은 … | 10 |
 | SR-174 | `677797775813` | SR-174 |  | 수동 | [030_session_coord.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md) | SR-174 · 지시서 하나로 작업자 AI 세션이 일을 시작… | 21 |
 | SR-175 | `293846315220` | SR-175 |  | 수동 | [030_session_coord.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md) | SR-175 · 조정자 AI 세션이 쥔 예정 일은 실행할 저… | 10 |
-| SR-176 | `912511396551` | SR-176 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-176 · 다른 종류 CLI 의 작업자 AI 세션과 지… | 6 |
+| SR-176 | `912511396551` | SR-176 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-176 · 다른 종류 CLI 의 작업자 AI 세션과 지… | 7 |
 | SR-177 | `992824313794` | SR-177 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | ~~SR-177~~ · 조정 구성에서 한 저장소에 작업자 A… | 17 |
 | SR-178 | `507387024713` | SR-178 |  | 수동 | [030_session_coord.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md) | SR-178 · 사람이 정할 결정은 파일 작업 «전» 에 한… | 11 |
 | SR-179 | `245688593470` | SR-179 |  | 수동 | [030_session_coord.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md) | SR-179 · 작업 문서가 없는 조정 지시는 그 결과 커밋… | 29 |
@@ -1171,7 +1174,7 @@ tag: t299259570106
 | SR-26 | `363013313210` | SR-26 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-26 · 프로젝트 소스 코드 이식 | 20 |
 | SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 85 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 234 |
-| SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 13 |
+| SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 14 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 91 |
 | SR-31 | `987475076542` | SR-31 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-31 · 코드가 바뀌었으니 «관련 문서를 검토하라» 고… | 102 |
 | SR-32 | `561898453301` | SR-32 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 173 |
@@ -2333,7 +2336,7 @@ tag: t299259570106
 | install §1.3 | `255062187652` | install |  | 자동 | [install.md](Guide/install.md) | 1.3 PowerShell 버전 주의 | 11 |
 | install §2 | `823653478601` | install |  | 자동 | [install.md](Guide/install.md) | 2. 스킬·에이전트·명령 배포 | 2 |
 | install §3 | `927160511843` | install |  | 자동 | [install.md](Guide/install.md) | 3. Claude — 플러그인 등록 (최초 1회) | 23 |
-| install §4.2 | `434246425512` | install |  | 자동 | [install.md](Guide/install.md) | 4.2 MCP 서버 — **Claude 만 자동, 나머지는 … | 3 |
+| install §4.2 | `434246425512` | install |  | 자동 | [install.md](Guide/install.md) | 4.2 MCP 서버 — **Claude 만 자동, 나머지는 … | 4 |
 | install §5 | `397175342639` | install |  | 자동 | [install.md](Guide/install.md) | 5. 검토 화면 · Tag Peek — Obsidian 플러… | 27 |
 | interfaces_2026-11-06 | `178715765211` |  |  | 수동 | [interfaces_2026-11-06.md](Analysis/code_map/040_documentation_system/interfaces_2026-11-06.md) | (파일) | 1 |
 | interfaces_2026-11-06 | `304801288591` |  |  | 수동 | [interfaces_2026-11-06.md](Analysis/code_map/050_tag_tool/interfaces_2026-11-06.md) | (파일) | 1 |
@@ -3305,7 +3308,7 @@ tag: t299259570106
 | subtree-absorb §3 | `692840319059` | subtree-absorb |  | 자동 | [SKILL.md](../skills/subtree-absorb/SKILL.md) | 3. 🔴 함정 11건 — 전부 실측이다 | 10 |
 | subtree-absorb §4 | `578308113331` | subtree-absorb |  | 자동 | [SKILL.md](../skills/subtree-absorb/SKILL.md) | 4. 문서 재배치 — `module형` 프로파일 | 2 |
 | subtree_split_death_2026-11-06 | `835895093201` |  |  | 수동 | [subtree_split_death_2026-11-06.md](Analysis/subtree_split_death_2026-11-06.md) | (파일) | 2 |
-| support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](Guide/support_and_limits.md) | (파일) | 14 |
+| support_and_limits | `925536952542` |  |  | 수동 | [support_and_limits.md](Guide/support_and_limits.md) | (파일) | 18 |
 | surface_answer_recheck | `977367766052` |  |  | 수동 | [surface_answer_recheck.md](Analysis/surface_answer_recheck.md) | (파일) | 4 |
 | surface_c2_target | `380131209114` |  |  | 수동 | [surface_c2_target.md](Analysis/surface_c2_target.md) | (파일) | 7 |
 | surface_c2_target walkthrough §1.4 | `982835015919` | surface_c2_target walkthrough |  | 자동 | [walkthrough.md](Works/surface_c2_target/walkthrough.md) | 1.4 새 시험이 «두 번» 물지 않았다 | 1 |
@@ -4482,7 +4485,7 @@ tag: t299259570106
 | work_task | `308020834862` |  |  | 수동 | [work_task.md](Works/spec_repo_sdd_normative/work_task.md) | (파일) | 7 |
 | work_task | `309355211892` |  |  | 수동 | [work_task.md](Works/sdd_remainder_q489/work_task.md) | (파일) | 4 |
 | work_task | `312564280266` |  |  | 수동 | [work_task.md](Works/alias_target_mismatch/work_task.md) | (파일) | 2 |
-| work_task | `312617203084` |  |  | 수동 | [work_task.md](Works/codex_hook_port/work_task.md) | (파일) | 7 |
+| work_task | `312617203084` |  |  | 수동 | [work_task.md](Works/codex_hook_port/work_task.md) | (파일) | 9 |
 | work_task | `314846918067` |  |  | 수동 | [work_task.md](Works/worktree_principles_followup/work_task.md) | (파일) | 2 |
 | work_task | `316175510814` |  |  | 수동 | [work_task.md](Works/doc_system_requirement/work_task.md) | (파일) | 2 |
 | work_task | `317299054619` |  |  | 수동 | [work_task.md](Works/decl_heading_check_q443/work_task.md) | (파일) | 4 |
@@ -4791,7 +4794,7 @@ tag: t299259570106
 | work_task | `866239838981` |  |  | 수동 | [work_task.md](Works/doc_eol_check/work_task.md) | (파일) | 1 |
 | work_task | `867871787573` |  |  | 수동 | [work_task.md](Works/adapters_feature/work_task.md) | (파일) | 2 |
 | work_task | `870557773311` |  |  | 수동 | [work_task.md](Works/delegated_approval_q444/work_task.md) | (파일) | 6 |
-| work_task | `872630238862` |  |  | 수동 | [work_task.md](Works/antigravity_hook_port/work_task.md) | (파일) | 3 |
+| work_task | `872630238862` |  |  | 수동 | [work_task.md](Works/antigravity_hook_port/work_task.md) | (파일) | 4 |
 | work_task | `874022368719` |  |  | 수동 | [work_task.md](Works/system_internals_split_q517/work_task.md) | (파일) | 2 |
 | work_task | `876541535258` |  |  | 수동 | [work_task.md](Works/closed_queue_row_widened/work_task.md) | (파일) | 1 |
 | work_task | `877571168801` |  |  | 수동 | [work_task.md](Works/syrs_split/work_task.md) | (파일) | 3 |

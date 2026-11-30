@@ -24,6 +24,18 @@ The AI answers in your language; this repository's documents and specification a
 - **Check** — the English Quick Start in [Guide/verify.md](documents/Guide/verify.md).
 - **Your own documents in another language** — the [doc-language](skills/doc-language/SKILL.md) skill.
 
+**Support by CLI — as of 2026-11-30**
+
+| Area | Claude Code | Codex | Antigravity |
+|---|:-:|:-:|:-:|
+| skills · principles deployed | 🟢 | 🟢 | 🟢 |
+| hooks · document-check reminders | 🟢 | 🟡 | 🟢 |
+| MCP auto-registration · coordinator/worker sessions | 🟢 | — | — |
+
+🟢 built and measured · 🟡 built, not yet measured · — decided against, or no place for it in that CLI.
+Next: measure Codex hooks in a real session · measure Antigravity in an interactive session · fix Codex sub-agents not showing in the agent list.
+Evidence and the full table: section 1.1 of [support and limits](documents/Guide/support_and_limits.md) (Korean).
+
 AI CLI(Claude Code · Antigravity · Codex)와 함께 개발할 때 쓰는 skill · hook · 문서 체계를 모은 저장소입니다.
 운용 → 요구 → 설계 → 구현 → 시험을 문서로 잇고, 그 문서가 규칙을 지키는지 검사기가 봅니다.
 
@@ -95,6 +107,18 @@ Claude 는 plugin 으로 원본을 바로 읽고, Codex 는 원본을 가리키�
 | skill · hook | 작업 앞뒤의 문서 절차를 부르고, 규칙을 그 자리에서 환기한다 | [system_internals](documents/Guide/system_internals.md) |
 | 배포기 | 원본 하나를 세 CLI 가 쓰게 한다 — Claude 는 plugin 으로 원본을 바로 읽고, Codex · Antigravity 로는 내보낸다 | [SDD_deploy](documents/SDD/010_SDD_deploy.md) |
 | 적용기 | 작업 원칙 · 출력 스타일 · 설정을 새 장치에 되살린다 | [profiles](profiles/README.md) |
+
+### CLI 별 지원 수준 — 2026-11-30 기준
+
+| 갈래 | Claude Code | Codex | Antigravity |
+|---|:-:|:-:|:-:|
+| skill · 작업 원칙 배포 | 🟢 | 🟢 | 🟢 |
+| hook · 문서 검사 환기 | 🟢 | 🟡 | 🟢 |
+| MCP 자동 등록 · 조정자/작업자 운용 | 🟢 | — | — |
+
+🟢 구현하고 실측 · 🟡 구현했으나 실측 전 · — 하지 않기로 했거나 그 CLI 에 자리가 없음.
+앞으로 진행할 부분: Codex hook 의 실제 세션 실측 · Antigravity 대화형 세션 실측 · Codex 하위 에이전트가 목록에 안 뜨는 문제.
+근거와 갈래별 자세한 표 — [지원 범위와 한계](documents/Guide/support_and_limits.md) 1.1 절.
 
 ## Quick Start
 

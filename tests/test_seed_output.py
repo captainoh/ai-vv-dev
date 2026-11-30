@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -97,6 +98,55 @@ class SeedOutput(unittest.TestCase):
             hit = [(f.code, f.path, f.line) for f in C.run(root, "documents")
                    if any(f.path.endswith(rel) and f.line == ln for rel, ln in banner_lines)]
             self.assertEqual(hit, [], f"{kind}: 배너 줄에서 지적이 났다")
+
+    # ── 사슬 골격 본문 예시의 자리표 — 설계 DD-DS-13 «뽑아 심을 때 걷는 것» (2026-11-30 · Q-375 · Phase 17) ──
+    SKELETON_DIRS = ("MRS", "OCD", "SyRS", "SDD")
+
+    def _skeleton_text(self, root: Path) -> dict[str, str]:
+        out = {}
+        for d in self.SKELETON_DIRS:
+            for p in (root / "documents" / d).glob("*.md"):
+                out[p.relative_to(root / "documents").as_posix()] = p.read_text(encoding="utf-8")
+        return out
+
+    def test_골격에_자리표가_남지_않는다(self):
+        for kind in ("tool", "product"):
+            texts = self._skeleton_text(self._seed(kind, f"ph_{kind}"))
+            self.assertTrue(texts, kind)
+            for rel, t in texts.items():
+                self.assertNotIn("<!--t번호-->", t, f"{kind} {rel}: 예시 제목의 닻 자리표가 남았다")
+                self.assertNotIn("<!--r번호-->", t, f"{kind} {rel}: 예시 참조의 자리표가 남았다")
+                self.assertNotRegex(t, r"이 문서 §\d+(?!\]<!--r)", f"{kind} {rel}: 열쇠 없는 자기 절 참조가 남았다")
+
+    def test_골격_자리표가_검사를_울리지_않는다(self):
+        for kind in ("tool", "product"):
+            root = self._seed(kind, f"pc_{kind}")
+            hit = [(f.code, f.path, f.line) for f in C.run(root, "documents")
+                   if f.code in ("D11", "D22", "D53") and any(f"/{d}/" in f"/{f.path}" for d in self.SKELETON_DIRS)]
+            self.assertEqual(hit, [], f"{kind}: 골격에서 자리표 경고가 났다")
+
+    def test_예시는_남고_참조는_정의를_가리킨다(self):
+        texts = self._skeleton_text(self._seed("product", "pe_product"))
+        ocd = next(t for r, t in texts.items() if r.startswith("OCD/"))
+        mrs = next(t for r, t in texts.items() if r.startswith("MRS/"))
+        self.assertIn("지하철에서 작성", ocd, "예시 본문이 걷혔다")
+        num = re.search(r"\[MRS-003\]<!--t(\d{12})-->", mrs)
+        self.assertTrue(num, "MRS 골격의 예시 ID 에 닻이 심기지 않았다")
+        self.assertIn(f"[MRS-003]<!--r{num.group(1)}-->", ocd, "OCD 의 예시 참조가 MRS 의 정의로 잇지 않았다")
+        tool_ocd = next(t for r, t in self._skeleton_text(self._seed("tool", "pe_tool")).items() if r.startswith("OCD/"))
+        self.assertNotIn("MRS-003", tool_ocd, "도구형에는 MRS 가 없다 — 참조를 걷어야 한다")
+        self.assertIn("지하철에서 작성", tool_ocd)
+
+    def test_밑줄_없는_골격_이름에도_죽지_않는다(self):
+        """자기 절 닻의 이름은 파일 이름의 종류 조각에서 온다 — 조각이 없으면 이름 그대로 쓴다(seed 가 죽지 않는다)."""
+        p = Path(self._td) / "OCD.md"
+        p.write_bytes("## 1. 역할\n\n| 남이 한다 | 이 문서 §1 |\n".encode("utf-8"))
+        with unittest.mock.patch.object(S, "mint", return_value=["t900000000301"]):
+            n = S.fix_placeholders(Path(self._td), [p])
+        t = p.read_text(encoding="utf-8")
+        self.assertEqual(n, 1)
+        self.assertIn("## 1. 역할 [OCD §1]<!--t900000000301-->", t)
+        self.assertIn("이 문서 [§1]<!--r900000000301-->", t)
 
     def test_실재하는_링크는_남는다(self):
         """🔴 짝 — 전부 낮추면 이 시험이 깨진다. 심는 파일은 링크로 남아야 한다."""

@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-23
+updated: 2026-11-30
 status: draft
 entrypoint: directory
 tag: t846729299149
@@ -40,6 +40,7 @@ tag: t846729299149
 | 14 | [seed 가 열쇠 붙은 참조를 코드 꼴이 아니라 대괄호 별명 꼴로 남긴다 (`Q-314` · 2026-10-21)](feature_task/phase_14.md)<!--r985441114980--> | 🟢 |
 | 15 | [Phase 15 ✅ — seed 가 구조 낱말을 문서 언어 표의 낱말로 심는다 (2026-11-23)](feature_task/phase_15.md)<!--r548476110429--> | 🟢 |
 | 16 | [Phase 16 ✅ — seed 가 정의 밖 낱말도 문서 언어 표의 낱말로 심는다 (2026-11-23)](feature_task/phase_16.md)<!--r264341611623--> | 🟢 |
+| 17 | [seed 가 사슬 골격의 자리표를 그 저장소의 사실로 고쳐 심는다](feature_task/phase_17.md)<!--r134795173208--> | 🟡 |
 
 ## 변경이력
 

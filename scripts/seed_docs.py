@@ -481,6 +481,63 @@ def mint(root: Path, n: int) -> list[str]:
     return [s for s in got if s.startswith("t") and s[1:].isdigit()][:n]
 
 
+# 사슬 골격 본문 예시의 자리표 — 예시는 남기고 검사가 읽는 자리표만 그 저장소의 사실로 고친다
+#   ([DD-DS-13]<!--r612952399365--> «뽑아 심을 때 걷는 것» · 2026-11-30 · 공개본 Claude Code 회차 지적 12).
+#   🔴 골격을 파일로 쓴 «뒤» 에 고친다 — 닻 번호(`mint`)가 그 문서들의 번호를 피해야 한다.
+T_SLOT = re.compile(r"\[([^\]\n]+)\]<!--t번호-->")
+R_SLOT = re.compile(r"\[([^\]\n]+)\]<!--r번호-->")
+SELF_SECTION = re.compile(r"이 문서 §(\d+(?:\.\d+)*)(?!\]<!--r)")
+
+
+def fix_placeholders(root: Path, paths: list[Path]) -> int:
+    """골격의 자리표 셋을 고쳐 다시 쓴다 — 고친 자리 수. 번호를 못 받으면 아무것도 안 고친다.
+
+    - 예시 ID 제목의 `[ID]<!--t번호-->` → 새 닻 번호(예시 ID 가 그 골격의 정의가 된다)
+    - 예시 참조 `[ID]<!--r번호-->` → 같은 seed 가 정의했으면 그 번호 · 없으면 별명째 걷는다(«(→ …)» 괄호째)
+    - 열쇠 없는 «이 문서 §N» → 그 절 제목에 닻을 심고 `[§N]<!--r번호-->` 로
+    🔴 번호가 모자라면 자리표를 그대로 둔다 — 검사가 경고로 드러낸다(조용히 묻지 않는다).
+    """
+    texts = {p: p.read_bytes().decode("utf-8") for p in paths if p.is_file()}
+    slots = [(p, m.group(1)) for p, t in texts.items() for m in T_SLOT.finditer(t)]
+    selfs = [(p, sec) for p, t in texts.items() for sec in dict.fromkeys(SELF_SECTION.findall(t))]
+    need = len(slots) + len(selfs)
+    if not need:
+        return 0
+    nums = mint(root, need)
+    if len(nums) < need:
+        return 0
+    got = iter(n[1:] for n in nums)
+    defined: dict[str, str] = {}
+    fixed = 0
+    for p, ident in slots:
+        n = next(got)
+        texts[p] = texts[p].replace(f"[{ident}]<!--t번호-->", f"[{ident}]<!--t{n}-->", 1)
+        defined.setdefault(ident, n)
+        fixed += 1
+    for p, sec in selfs:
+        n = next(got)
+        head = re.compile(rf"^(#+ {re.escape(sec)}\.?\s[^\n]*?)[ \t]*$", re.M)
+        m = head.search(texts[p])
+        if not m:
+            continue
+        parts = p.stem.split("_")
+        kind_part = parts[1] if len(parts) > 1 else p.stem  # 파일 이름의 종류 조각(`000_OCD_<project>` 의 `OCD`) · 없으면 이름 그대로
+        alias = f"{kind_part} §{sec}"
+        t = texts[p][:m.end(1)] + f" [{alias}]<!--t{n}-->" + texts[p][m.end(1):]
+        texts[p] = re.sub(rf"이 문서 §{re.escape(sec)}(?!\]<!--r)", f"이 문서 [§{sec}]<!--r{n}-->", t)
+        fixed += 1
+    for p, t in texts.items():
+        for ident in dict.fromkeys(R_SLOT.findall(t)):
+            if ident in defined:
+                t = t.replace(f"[{ident}]<!--r번호-->", f"[{ident}]<!--r{defined[ident]}-->")
+            else:
+                t = re.sub(rf"\s*\(→\s*\[{re.escape(ident)}\]<!--r번호-->\)", "", t)
+                t = t.replace(f"[{ident}]<!--r번호-->", "")
+            fixed += 1
+        p.write_bytes(t.encode("utf-8"))
+    return fixed
+
+
 def next_queue(root: Path) -> int:
     """다음 대기열 번호 — `gen_tags.py --next-queue` 를 «불러» 받는다 (`Q-309`).
 
@@ -805,6 +862,7 @@ def main() -> int:
         contract.parent.mkdir(parents=True, exist_ok=True)
         contract.write_bytes(CONTRACT_TEMPLATE.read_bytes())
     if skels:
+        fix_placeholders(docs_root(root).parent, [p for p, _, _ in skels])
         n = register_triggers(docs_root(root), skels)
         print(DL.t("seed.triggers_registered", count=n))
         print(DL.t("seed.anchors_minted"))

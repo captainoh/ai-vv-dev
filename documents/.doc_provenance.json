@@ -1,6 +1,6 @@
 {
   "documents/Guide/adopt_in_new_workspace.md": {
-    "scripts/seed_docs.py": "2b5f2418ffb66dbb29790e2bc801ea21d9d87a77d8722b26446c5e15c1c6977f",
+    "scripts/seed_docs.py": "22774913bda1e45f022dcb64e0c7274817d66f5cdd54f28ab8c1d7c37cd5ae84",
     "scripts/check_all.py": "cdf64f7b289b690dd15ea82fbe14f8ecee0dd03b97b01eb43d587a519f0c525a",
     "install/install.ps1": "26c9c495ddafff4474d1fcf093e33ca61415068bb782e5983d4fe1eab2d620fe",
     "scripts/check_docs.py": "dc915d2210f77e90e3fa2cd2207bcbfa8651b5d3e523310295719b9efb433285",
@@ -39,7 +39,7 @@
     "hooks/hooks.json": "656e1ee1dfe625dbfc1fc5e19164bd9bdeedfdca354a3ea959187a243df7bbab",
     "scripts/check_all.py": "cdf64f7b289b690dd15ea82fbe14f8ecee0dd03b97b01eb43d587a519f0c525a",
     "scripts/edition_step.py": "2f5dedeca4f6b233357f8c6df54193ea5e173e9264e8d67c0ec2c65b9b19959b",
-    "scripts/seed_docs.py": "2b5f2418ffb66dbb29790e2bc801ea21d9d87a77d8722b26446c5e15c1c6977f",
+    "scripts/seed_docs.py": "22774913bda1e45f022dcb64e0c7274817d66f5cdd54f28ab8c1d7c37cd5ae84",
     "skills/doc-work/SKILL.md": "5c5b08ca47bf06288dab055cd83c957d6894ec68422022cba71af0d18dbd852f",
     "documents/OCD/000_OCD_ai_agent_skills/": "04fcc2612917080a1af8352a667a86ba7312f802af512204e329da7dd9d40768"
   },
@@ -142,7 +142,7 @@
     "documents/SDD/040_SDD_documentation_system/032_edition.md": "fbab166e5e9be054d1f48b77f3d583a740fb798402904f1b2bc1725b1fd14d4b",
     "documents/SDD/040_SDD_documentation_system/033_absorb.md": "7ae2b408c2997ba3afc9c12d35c0b757374252afe6151b0ce6e6507faae9b9ff",
     "documents/SDD/040_SDD_documentation_system/034_generated.md": "10360605195c271f0d97e4c9672c8c08692a9b665352a7e34d8f00e9b69d51b3",
-    "documents/SDD/040_SDD_documentation_system/": "20c644085f715039a7f5d3981461a338236071d93b17818b3bbff43021863a23"
+    "documents/SDD/040_SDD_documentation_system/": "440071d5a7e0aa68522fbb0543ff3986ce4f7c9a3c533317236a7440529c59d0"
   },
   "documents/Implementation/documentation_system/edition_migration/feature_plan.md": {
     "documents/SDD/040_SDD_documentation_system/032_edition.md": "fbab166e5e9be054d1f48b77f3d583a740fb798402904f1b2bc1725b1fd14d4b",
@@ -151,7 +151,7 @@
     "scripts/gen_migration_table.py": "53ed320eec43c668eb3bc760a8350060325f8d2adf90f749ef402abb73b9e4f1"
   },
   "documents/Implementation/documentation_system/seed_tool/feature_plan.md": {
-    "documents/SDD/040_SDD_documentation_system/031_seed.md": "8c5d96e39c418f073a014a740e9e80b4edb95da4026393607e605b43b8bb069b"
+    "documents/SDD/040_SDD_documentation_system/031_seed.md": "e9dcc2b7f81b1a12b8c9126183af9b84c34e92f3e4fa89181878a59577a1a14f"
   },
   "documents/Implementation/rule_monitoring/answer_checker/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/032_hook_answer.md": "7461464db5f644aef24c248c4a2dc23f9ec742f8f9873fcbd8060d2c826f9266"
@@ -252,7 +252,7 @@
     "scripts/gen_tags.py": "457867be8c99dd793aa29aa38e713fb65bad2721ddefbd0b2280c242edee1347"
   },
   "documents/Integration_Test/Integration_Test.md": {
-    "tests/": "7dd6df108167ff65b0f1f3f2790ef0a522213ff6cc8b7e280e2dd1372f049952"
+    "tests/": "47b8529a4aa0cced5420f6e90bfa54e20f090e032f90708eb24dd08d7fb307e9"
   },
   "documents/Reference/change_contract_internals.md": {
     "scripts/check_change_contract.py": "0e7aecb9e75d43c98d6925f67180f44ffdaf3599b404d38c92f7c709d8c82651",
@@ -380,7 +380,7 @@
     "scripts/relink_docs.py": "bd779b6668dad194c1debf24aa8b24db4228199e661b51794e1aef5fc4492be7"
   },
   "documents/SDD/020_SDD_rule_monitoring/090_tests.md": {
-    "tests/": "7dd6df108167ff65b0f1f3f2790ef0a522213ff6cc8b7e280e2dd1372f049952"
+    "tests/": "47b8529a4aa0cced5420f6e90bfa54e20f090e032f90708eb24dd08d7fb307e9"
   },
   "documents/SDD/020_SDD_rule_monitoring/100_chain.md": {
     "scripts/check_docs.py": "dc915d2210f77e90e3fa2cd2207bcbfa8651b5d3e523310295719b9efb433285",
@@ -509,7 +509,7 @@
     "scripts/gen_tags.py": "457867be8c99dd793aa29aa38e713fb65bad2721ddefbd0b2280c242edee1347"
   },
   "documents/SDD/040_SDD_documentation_system/031_seed.md": {
-    "scripts/seed_docs.py": "2b5f2418ffb66dbb29790e2bc801ea21d9d87a77d8722b26446c5e15c1c6977f",
+    "scripts/seed_docs.py": "22774913bda1e45f022dcb64e0c7274817d66f5cdd54f28ab8c1d7c37cd5ae84",
     "scripts/struct_words.py": "71de50dcf15db7227ca9b2643cb0fe38f907430fc184d159b1f486990ef080ac",
     "documents/documentation_system/020_scope.md": "d566825a631e1a163cc54c6b7b4f57dfbd4a1875e31c6b42e13e385f75f56e77"
   },

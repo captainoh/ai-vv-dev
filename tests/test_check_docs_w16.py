@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import contextlib
+import os
 import io
 import subprocess
 import tempfile
@@ -182,6 +183,38 @@ class TestPlanOnlyFolder(unittest.TestCase):
             self.assertEqual(run(r.wt)[0], [])                         # 아직 아무것도 안 바꿨다
             write(r.wt, "documents/Works/x/work_plan.md", "---\ntype: work_plan\nstatus: draft\n---\n")
             self.assertEqual(run(r.wt)[0], ["W16.not_in_progress"])    # 계획서만 바꿔도 그 폴더를 본다
+
+
+def _link_dir(link: Path, target: Path) -> bool:
+    """폴더 링크를 만든다 — POSIX 는 symlink, Windows 는 권한 없이 되는 junction. 못 만들면 False."""
+    try:
+        if os.name == "nt":
+            r = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)], capture_output=True)
+            return r.returncode == 0
+        link.symlink_to(target, target_is_directory=True)
+        return True
+    except OSError:
+        return False
+
+
+class TestLinkedPath(unittest.TestCase):
+    """저장소 경로가 링크를 지난다 — git 은 실경로를 내고 받은 루트는 풀지 않은 경로다(doc_checker Phase 311).
+
+    🔴 2026-11-30 Mac 회차 — macOS 임시 폴더 `/var` 는 `/private/var` 를 가리켜 이 검사가 조용했다.
+    """
+
+    def test_linked_root_still_reports(self):
+        with _Repo() as r:
+            link = Path(r._td.name) / "via_link"
+            if not _link_dir(link, r.wt):
+                self.skipTest("폴더 링크를 만들 수 없다")
+            try:
+                write(r.wt, PHASE, phase_text())
+                names, _ = run(link)
+                self.assertEqual(names, ["W16.not_in_progress"])
+            finally:
+                with contextlib.suppress(OSError):
+                    os.rmdir(link) if os.name == "nt" else link.unlink()
 
 
 if __name__ == "__main__":

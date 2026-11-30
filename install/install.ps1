@@ -169,9 +169,12 @@ foreach ($name in $manifest.clis.Keys) {
   $cli     = $manifest.clis[$name]
   $root    = Resolve-Home ([string]$cli.root)
   $enabled = [bool]$cli.enabled
-  # 감지: root의 상위(CLI 홈, 예: ~/.codex)가 존재하면 설치된 것으로 간주
-  $cliHome = Split-Path -Parent $root
-  $detected = Test-Path $cliHome
+  # 감지: 그 CLI 가 스스로 만드는 폴더(`detect`)가 있어야 설치된 것이다(설계 SDD_deploy 030 «배포의 규칙»).
+  #    🔴 root 의 상위로 미루지 않는다 — `~/.codex` 의 상위는 홈이라 늘 참이었다(2026-11-30 Mac 회차).
+  #       `detect` 가 비면 종전처럼 상위를 본다 — 선언을 잊은 CLI 를 조용히 끄지 않는다.
+  #    인덱싱 접근 — `detect` 가 없는 선언의 StrictMode 크래시 방지
+  $cliHome = if ($cli['detect']) { Resolve-Home ([string]$cli['detect']) } else { Split-Path -Parent $root }
+  $detected = Test-Path -LiteralPath $cliHome
   if ($enabled -and $detected) {
     $activeClis[$name] = @{ root = $root; cli = $cli }
     Write-Step (Get-Message 'install.cli_active' @{ name = $name; root = $root })
@@ -479,8 +482,12 @@ if ($Validate) {
       $rel = $af.FullName.Substring($RepoRoot.Length).TrimStart('\', '/') -replace '\\', '/'
       if (@($rel -split '/' | Where-Object { $_ -match $deviceNames }).Count) { continue }   # 장치가 남기는 이름의 마디
       $hidden = $false
-      for ($it = $af; $it -and $it.FullName.Length -gt $topPath.Length; $it = $(if ($it -is [System.IO.FileInfo]) { $it.Directory } else { $it.Parent })) {
-        if ($it.Attributes -band [System.IO.FileAttributes]::Hidden) { $hidden = $true; break }   # 파일이나 자산 폴더 아래 조상의 숨김 속성
+      #    🔴 숨김 «속성» 은 Windows 의 것만 본다 — POSIX 의 .NET 은 점 이름이면 Hidden 을 켜므로, 그대로 보면
+      #       «그 밖의 점 이름은 센다» 가 macOS · Linux 에서 통째로 꺼진다(2026-11-30 Mac 회차).
+      if ($IsWindows) {
+        for ($it = $af; $it -and $it.FullName.Length -gt $topPath.Length; $it = $(if ($it -is [System.IO.FileInfo]) { $it.Directory } else { $it.Parent })) {
+          if ($it.Attributes -band [System.IO.FileAttributes]::Hidden) { $hidden = $true; break }   # 파일이나 자산 폴더 아래 조상의 숨김 속성
+        }
       }
       if ($hidden) { continue }
       $hit = $false

@@ -2195,12 +2195,14 @@ def check_unregistered_units(root: Path, docs_dir: Path) -> list[Finding]:
     if not base_known:
         print(DL.t("W16.base_unknown"), file=sys.stderr)
     top = _git_lines(root, "rev-parse", "--show-toplevel")
-    repo_top = Path(top[0]) if top else root
+    # 🔴 git 은 실경로를 낸다 — 받은 루트가 링크를 지나면(macOS 의 `/var` → `/private/var`) 앞머리가 갈려
+    #    모든 파일이 «문서 폴더 밖» 이 된다(2026-11-30 Mac 회차). 실경로끼리 맞대고, 이어지는 판정 · 지적은 받은 루트 기준으로 낸다.
+    repo_top = resolved(Path(top[0]) if top else root)
+    docs_real = resolved(docs_dir)
     units: set[Path] = set()
     for rel in changed:
-        f = Path(os.path.normpath(repo_top / rel))
         try:
-            f.relative_to(docs_dir)
+            f = docs_dir / Path(os.path.normpath(repo_top / rel)).relative_to(docs_real)
         except ValueError:
             continue
         if f.name == "work_plan.md" and f.parent.parent.name == "Works":

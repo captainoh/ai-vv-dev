@@ -214,6 +214,38 @@ def test_배포기_속성_없는_Thumbs_db_는_자산으로_세지_않는다(tmp
     assert MA.message_head("install.validate_unregistered", "en") not in out
 
 
+# ── 배포기의 CLI 감지 — 설치된 CLI 에만 배포한다(설계 `SDD_deploy` 030 «배포의 규칙» · asset_sync Phase 15) ──
+
+def _codex_on(root: Path) -> None:
+    """예시 설정처럼 Codex 를 켠다 — 설치 블록을 따른 사람의 장치 설정이다."""
+    (root / "local.config.yaml").write_bytes(b"clis:\n  codex:\n    enabled: true\n")
+
+
+def test_배포기_감지_폴더가_없는_CLI_는_켜져_있어도_건너뛴다(tmp_path):
+    """🔴 2026-11-30 Mac 회차 — `~/.codex` 의 상위(홈)를 보아 늘 «설치됨» 이었다."""
+    root, home = _repo(tmp_path), tmp_path / "home"
+    home.mkdir()
+    _skill(root, "a", "alpha")
+    _codex_on(root)
+    r = _run(root, home, "install.ps1", "-DryRun")
+    out = r.stdout + r.stderr
+    assert "CLI 'codex' active" not in out, out
+    assert "CLI 'claude' active" not in out, out           # `~/.claude` 도 같은 꼴이었다
+    assert not (home / ".codex").exists()
+
+
+def test_배포기_감지_폴더가_있으면_배포한다(tmp_path):
+    root, home = _repo(tmp_path), tmp_path / "home"
+    (home / ".codex").mkdir(parents=True)
+    (home / ".claude").mkdir()
+    _skill(root, "a", "alpha")
+    _codex_on(root)
+    r = _run(root, home, "install.ps1", "-DryRun")
+    out = r.stdout + r.stderr
+    assert "CLI 'codex' active" in out, out
+    assert "CLI 'claude' active" in out, out
+
+
 # ── 적용기 `bootstrap_profile.ps1 -Validate` ───────────────────────────────
 
 def test_적용기_적용_전_빈_작업공간이면_0_이_아니다(tmp_path):

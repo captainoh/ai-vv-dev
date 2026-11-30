@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-30
+updated: 2026-12-01
 status: draft
 tag: t172115493465
 source: [scripts/export_public.py]
@@ -134,7 +134,7 @@ git diff --name-only $old HEAD
 
 | 차례 | 할 일 | 통과 |
 |:-:|---|---|
-| 1 | 빈 폴더를 하나 만들고, 환경변수 `CLAUDE_CONFIG_DIR` 를 그 폴더로 준 셸에서 `claude plugin list` 를 먼저 돈다 | «plugin 없음» — 이 장치의 plugin · hook 이 섞이지 않는다 · 실제 설정은 그대로 |
+| 1 | 빈 폴더를 하나 만들고, 환경변수 `CLAUDE_CONFIG_DIR` 를 그 폴더로 준 셸에서 `claude plugin list` 를 먼저 돈다 | «plugin 없음» — 이 장치의 plugin · hook 이 섞이지 않는다 · 실제 설정은 그대로 · **전역 지침(`~/.claude/CLAUDE.md`)은 섞일 수 있다** — 2026-11-30 Mac 회차에서 빈 설정 폴더의 세션도 그것을 읽었다. 지침 없는 사용자의 경험은 이 회차가 재지 못한다 |
 | 2 | 같은 셸에서 Claude Code 새 세션을 연다 → 받은 사본을 marketplace 로 더하고 plugin 을 깐다 — 명령은 [install §3]<!--r927160511843--> · 경로만 받은 사본으로 → skill 하나를 부른다 | skill 이 불린다 · hook 이 오류 없이 돈다 |
 | 3 | 저장소 밖에 빈 git 저장소를 만들고 그 세션에서 채택한다 — `doc-adopt` → `doc-seed` → 본문 언어 맞추기(`doc-language`) | `check_all` 오류 0 |
 | 4 | 그 저장소에서 `doc-work` 로 작업 하나를 시작하고 마감한 뒤 커밋한다 | 마감 환기가 뜬다 · `check_all` 오류 0 · 커밋이 선다 |
@@ -219,6 +219,8 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 - 하나라도 멈추면 끝 코드가 0 이 아니다 — 출력마다 «지움» 이나 «멈춤» 과 그 까닭이 한 줄씩 나온다.
 
 ## 변경이력
+
+- **2026-12-01** — 5.1 의 1 차례 통과 칸에 «전역 지침은 섞일 수 있다 · 지침 없는 사용자의 경험은 재지 못한다» 를 더했다 — 2026-11-30 Mac 회차의 관찰. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «Mac 회차» 13 · 대기열 `Q-375` (Claude Opus 5.5)
 
 - **2026-11-30 (2차)** — §5 에 «시험 단계에는 받는 곳의 뺀 닻 목록을 넘긴다 · 그 출처는 시험 로그 첫 줄» 을 더했다. 경위: [Phase 17](../Implementation/deploy/public_export/feature_task/phase_17.md)<!--r859074257451--> · 대기열 `Q-375` (Claude Opus 5.5)
 

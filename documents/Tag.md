@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-11-30
+updated: 2026-12-01
 status: reviewed
 tag: t299259570106
 ---
@@ -2332,8 +2332,8 @@ tag: t299259570106
 | hardcoding_audit | `239298267164` |  |  | 수동 | [hardcoding_audit.md](Analysis/hardcoding_audit.md) | (파일) | 2 |
 | hooks 계획서 §3 | `122266629520` | hooks 계획서 |  | 자동 | [feature_plan.md](Implementation/rule_monitoring/hooks/feature_plan.md) | 3. 도입 순서 — 옛 Unit 계획서 §6.x | 1 |
 | hooks_2026-11-11 | `311790527047` |  |  | 수동 | [hooks_2026-11-11.md](Analysis/code_map/020_rule_monitoring/hooks_2026-11-11.md) | (파일) | 36 |
-| install | `701349874799` |  |  | 수동 | [install.md](Guide/install.md) | (파일) | 30 |
-| install §1 | `614660224842` | install |  | 자동 | [install.md](Guide/install.md) | 1. 사전 준비 — 하나라도 없으면 멈춘다 | 6 |
+| install | `701349874799` |  |  | 수동 | [install.md](Guide/install.md) | (파일) | 29 |
+| install §1 | `614660224842` | install |  | 자동 | [install.md](Guide/install.md) | 1. 사전 준비 — 하나라도 없으면 멈춘다 | 7 |
 | install §1.3 | `255062187652` | install |  | 자동 | [install.md](Guide/install.md) | 1.3 PowerShell 버전 주의 | 11 |
 | install §2 | `823653478601` | install |  | 자동 | [install.md](Guide/install.md) | 2. 스킬·에이전트·명령 배포 | 2 |
 | install §3 | `927160511843` | install |  | 자동 | [install.md](Guide/install.md) | 3. Claude — 플러그인 등록 (최초 1회) | 23 |
@@ -2613,7 +2613,7 @@ tag: t299259570106
 | phase_15 | `480269000864` |  |  | 수동 | [phase_15.md](Implementation/skills/doc_procedure/feature_task/phase_15.md) | (파일) | 2 |
 | phase_15 | `548476110429` |  |  | 수동 | [phase_15.md](Implementation/documentation_system/seed_tool/feature_task/phase_15.md) | (파일) | 5 |
 | phase_15 | `682534800367` |  |  | 수동 | [phase_15.md](Implementation/tag_tool/gen_tags/feature_task/phase_15.md) | (파일) | 3 |
-| phase_15 | `819915079476` |  |  | 수동 | [phase_15.md](Implementation/deploy/asset_sync/feature_task/phase_15.md) | (파일) | 5 |
+| phase_15 | `819915079476` |  |  | 수동 | [phase_15.md](Implementation/deploy/asset_sync/feature_task/phase_15.md) | (파일) | 6 |
 | phase_15 | `836685384717` |  |  | 수동 | [phase_15.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_15.md) | (파일) | 2 |
 | phase_150 | `162543199604` |  |  | 수동 | [phase_150.md](Implementation/documentation_system/doc_rules/feature_task/phase_150.md) | (파일) | 2 |
 | phase_150 | `351402997951` |  |  | 수동 | [phase_150.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_150.md) | (파일) | 4 |
@@ -4824,7 +4824,7 @@ tag: t299259570106
 | work_task | `911361396853` |  |  | 수동 | [work_task.md](Works/third_party_readability/work_task.md) | (파일) | 2 |
 | work_task | `913891144656` |  |  | 수동 | [work_task.md](Works/surface_log_append/work_task.md) | (파일) | 1 |
 | work_task | `915440193813` |  |  | 수동 | [work_task.md](Works/source_ref_guard/work_task.md) | (파일) | 2 |
-| work_task | `917204758454` |  |  | 수동 | [work_task.md](Works/public_release/work_task.md) | (파일) | 53 |
+| work_task | `917204758454` |  |  | 수동 | [work_task.md](Works/public_release/work_task.md) | (파일) | 55 |
 | work_task | `920082241214` |  |  | 수동 | [work_task.md](Works/check_code_layer_map/work_task.md) | (파일) | 2 |
 | work_task | `923952532407` |  |  | 수동 | [work_task.md](Works/queue_reference_integrity/work_task.md) | (파일) | 0 |
 | work_task | `923967435733` |  |  | 수동 | [work_task.md](Works/chain_document_grammar/work_task.md) | (파일) | 2 |

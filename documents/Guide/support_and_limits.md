@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-30
+updated: 2026-12-01
 status: reviewed
 tag: t925536952542
 source:
@@ -29,7 +29,7 @@ source:
 | AI CLI | Claude Code · Antigravity · Codex — skill · agent · 명령을 셋 모두에 배포한다 | [실구동 결과 2026-06-14](../Integration_Test/results/2026-06-14.md)<!--r257430676829--> |
 | CLI 마다 다른 것 | MCP 자동 등록은 Claude Code 만이다 · 갈래별 지원 수준은 아래 1.1 | [install §4.2]<!--r434246425512--> · 작업 원칙이 Codex · Antigravity 에도 실림 — [IT-33]<!--r197854145631--> · [IT-44]<!--r338620369128--> · [CLI지원수준]<!--r682419796165--> |
 | 운영체제 | Windows — 주 개발 장치 · macOS — 공개 전 회차 통과(2026-10-28 · macOS 26 · Apple Silicon: 배포 · 적용 · 검사 · 전체 시험 · GitHub 원본 plugin) · 2026-11-30 회차(`v8.329-2` · macOS 26.6 · Apple Silicon): 설치 · hook(`python` · `python3` 둘 다) · Codex hook 선언 · GitHub 원본 plugin 통과, 1겹 검증은 관문 8 중 6 — 검사의 알려진 차이 하나와 macOS 경로 · Node 판에서 나는 시험 실패가 남았다 · Linux — 확인한 적 없다 | [install §1]<!--r614660224842--> |
-| 실행 도구 | PowerShell 7 · Python 3.9 이상 · Git — 설치 명령은 설치 안내가 갖는다. macOS 에서 hook 은 `python` 이 PATH 에 있어야 돈다(아래 알려진 한계) | [install §1]<!--r614660224842--> |
+| 실행 도구 | PowerShell 7 · Python 3.9 이상 · Git — 설치 명령은 설치 안내가 갖는다. hook 은 `python` 을 먼저, 없으면 `python3` 를 고른다 — macOS 기본의 `python3` 만 있어도 돈다(2026-11-30 Mac 회차) | [install §1]<!--r614660224842--> |
 | 문서 언어 | 이 저장소의 문서는 한국어다 · 채택한 project 는 본문 언어를 따로 정할 수 있다 | [`doc-language`](../../skills/doc-language/SKILL.md) |
 
 ### 1.1 CLI 별 지원 수준 — 2026-11-30 기준 [CLI지원수준]<!--t682419796165-->
@@ -61,13 +61,12 @@ source:
 | 무엇 | 어떻게 보이나 | 어떻게 하나 |
 |---|---|---|
 | 완료 메시지 | `bootstrap_profile.ps1` · `sync_all.ps1` 이 끝에 «커밋·푸시는 사용자가 직접 수행» 을 찍는다 | 만든 사람의 운용 문구가 남은 것이다 — 동작에는 영향이 없다 |
-| hook 의 `python` 명령 | hook 선언이 `python <경로>` 로 부른다 — `python3` 만 있는 장치(macOS 기본 등)에서는 hook 이 돌지 않는다 | `python` 을 PATH 에 둔다 — 가상환경을 켠 셸에서 Claude Code 를 열거나 별칭을 둔다([설치 안내](install.md)<!--r701349874799--> 의 «macOS · Linux 도 같은 배포기를 쓴다» 절) |
 | macOS · Linux 진입 | `install.sh` 는 배포하지 않는다 — `install.ps1` 을 부르는 법과 언어를 고르는 법만 영어로 알리고 0 이 아닌 종료 코드로 끝난다(2026-11-20 · bash 배포기를 걷었다) | macOS · Linux 에서도 배포기는 `install.ps1` 이다([install §1]<!--r614660224842-->) |
 | 설치 안내의 언어 | 설치 · 동기화 · 적용 스크립트의 안내는 인자 없이 돌리면 영어다(2026-11-20) | `-Language ko` 처럼 언어 코드를 준다 — 고를 수 있는 것은 `scripts/messages/` 의 사전 파일이다 |
 | 알림 · 도움말의 언어 | 저장소 안에서 도는 검사 · hook · 도구의 알림과 `--help` 는 그 저장소의 표시 언어로 나온다 — 정하지 않으면 문서 본문 언어(`doc_language`), 그것도 없으면 한국어다(2026-11-21) | 저장소 루트 `.doccheck.json` 에 `"display_language": "en"` 을 적는다 — 혼자만 바꾸려면 장치 설정 `.surface_check.json` 에 같은 열쇠를 적는다 |
 | PowerShell 의 `Get-Help` | 설치 · 적용 · 어댑터 스크립트(`install/` · `adapters/` 아홉)의 주석 도움말은 한 블록에 영어 문단 먼저 · 한국어 문단 다음이다(2026-11-23 · 대기열 [Q-520](../Project_Task/completed_781_810/entry_2026-11-23_q520_powershell_help_language.md)<!--r719904716000-->) — 주석 도움말은 알림 사전 밖이라 표시 언어를 따르지 않고 두 언어를 다 보인다 | 실행 안내는 `-Language` 로 고른다 — 인자 설명은 [설치 안내](install.md)<!--r701349874799--> 의 옵션 표가 갖는다 |
 | Windows PowerShell 5.1 의 한국어 | 스크립트 파일에 BOM 이 없어 5.1 은 한국어를 깨뜨린다 — 그래서 설치 · 적용 · 어댑터 스크립트는 5.1 을 지원하지 않고 첫 줄 `#requires -Version 7.0` 으로 실행 전에 거절한다(2026-11-23 · 대기열 `Q-523`) · `Get-Help` 로 도움말만 볼 때는 한국어 문단이 깨진다 | PowerShell 7 이상(`pwsh`)으로 돌린다([install §1.3]<!--r255062187652-->) — 도움말의 영어 문단은 5.1 에서도 읽힌다 |
-| Claude 설정 폴더 바꾸기 | Claude Code 의 환경변수 CLAUDE_CONFIG_DIR 로 설정 폴더를 바꿔도 `install.ps1` 은 전역 지침을 기본 폴더(`~/.claude`)에 심는다 — 바꾼 폴더의 Claude 에는 지침이 안 닿고, `doc-adopt` 의 «배포기가 돌았나» 확인도 기본 폴더를 본다(2026-10-27 관찰) | 기본 설정 폴더로 쓴다. plugin(`/plugin install`)은 바꾼 폴더 안에 깔리므로 skill · hook 은 돈다 |
+| Claude 설정 폴더 바꾸기 | Claude Code 의 환경변수 CLAUDE_CONFIG_DIR 로 설정 폴더를 바꿔도 `install.ps1` 은 전역 지침을 기본 폴더(`~/.claude`)에 심는다 — `doc-adopt` 의 «배포기가 돌았나» 확인도 기본 폴더를 본다(2026-10-27 관찰) · 그때는 바꾼 폴더의 Claude 에 지침이 안 닿는다고 보았으나, 2026-11-30 Mac 회차(Claude Code 2.1.326)에서는 빈 설정 폴더로 연 세션에도 기본 폴더의 전역 지침이 실렸다 — Claude Code 판에 따라 다를 수 있다 | 기본 설정 폴더로 쓴다. plugin(`/plugin install`)은 바꾼 폴더 안에 깔리므로 skill · hook 은 돈다 |
 | 저장소 이름 | 문서 · 지침 · 마커 문자열이 이 저장소를 `ai_agent_skills` 라 부른다 | 작업 저장소의 이름이다. 코드는 폴더 이름을 경로로 쓰지 않으므로 어느 이름으로 clone 해도 된다.<br>**skill 의 `<ai_agent_skills>/…` 는 자리표다 — «clone 한 이 저장소 폴더»(공개본이면 `ai-vv-dev`)로 읽는다.** 경로 뒤의 숨은 번호(`<!--r…-->`)로 제자리를 찾을 수도 있다 |
 | 다른 저장소로 가는 링크 | 완료 기록 · 체계 문서 몇 곳이 `github.com/captainoh/` 의 다른 저장소(`triangle_game` · `md_to_video` · 작업 저장소)를 가리킨다 — 비공개라 열리지 않는다 | 만든 사람의 기록이다 — 그 경위는 링크 글자와 둘레 문장이 갖는다 |
 | auto mode 의 실행 거부 | Claude Code 의 auto mode 가 저장소의 검사 스크립트(`scripts/check_all.py` 등) 실행을 «외부 코드» 로 거부할 수 있다(2026-10-27 관찰) | 그 명령을 허용하거나 모드를 바꾼다 |
@@ -100,6 +99,8 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 번호만 실려 있다 — 뺀 문서의 경로 · 제목은 싣지 않는다.
 
 ## 변경이력
+
+- **2026-12-01** — 1 절 «실행 도구» 행의 hook 문장을 «`python` 을 먼저, 없으면 `python3`» 로 고치고 알려진 한계 «hook 의 `python` 명령» 행을 걷었다 — 2026-11-30 Mac 회차가 `python3` 만으로 hook 이 도는 것을 쟀다. «Claude 설정 폴더 바꾸기» 행에 그 회차의 관찰(빈 설정 폴더로 연 세션에도 기본 폴더의 전역 지침이 실렸다)을 날짜와 함께 더했다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «Mac 회차» 12 · 13 · 대기열 `Q-375` (Claude Opus 5.5)
 
 - **2026-11-30 (2차)** — 1 절 «운영체제» 행의 macOS 에 2026-11-30 Mac 회차(`v8.329-2`)의 결과를 더했다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «Mac 회차» · 대기열 `Q-375` (Claude Opus 5.5)
 

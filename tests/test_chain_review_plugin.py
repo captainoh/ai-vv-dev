@@ -107,7 +107,7 @@ class PopoutSafe(unittest.TestCase):
 class EngineTests(unittest.TestCase):
     def test_node_engine_tests_pass(self):
         proc = subprocess.run(
-            ["node", "--test", str(ENGINE_TEST.relative_to(REPO))],
+            ["node", "--test", "--test-reporter=tap", str(ENGINE_TEST.relative_to(REPO))],   # 🔴 Node 23 부터 파이프에서도 기본이 spec 꼴이다(2026-11-30 Mac 회차 · Node 24)
             cwd=REPO,
             capture_output=True,
             text=True,

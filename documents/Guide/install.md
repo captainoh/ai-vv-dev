@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-26
+updated: 2026-12-01
 status: reviewed
 tag: t701349874799
 source: [install/install.ps1, install/bootstrap_profile.ps1, manifest.yaml, local.config.example.yaml]
@@ -96,7 +96,8 @@ git --version && python3 --version && pwsh -v
 
 ### 1.4 대상 AI CLI — 최소 1개
 
-배포는 `local.config.yaml` 의 `enabled: true` 인 CLI 에만 수행된다.
+배포는 `local.config.yaml` 의 `enabled: true` 인 CLI 가운데 **이 장치에 설치된 것**에만 수행된다 — 그 CLI 가 만드는 폴더(`~/.claude` · `~/.codex` · `~/.gemini/config/plugins` — `manifest.yaml` 의 `detect`)가 없으면 건너뛴다(2026-12-01).
+그 폴더는 대개 그 CLI 를 처음 실행할 때 생긴다 — 설치만 하고 한 번도 열지 않은 CLI 는 먼저 한 번 열고 닫은 뒤 설치기를 돌린다(건너뛴 CLI 는 `-DryRun` 출력에 `detected=False` 로 보인다).
 
 | CLI | 배포 방식 | 설치 / 확인 |
 |---|---|---|
@@ -168,6 +169,8 @@ pwsh install/install.ps1 -Validate   # 무결성 점검
 > 최상위 키는 **hook 이름** 자리라, 거기 문자열을 하나 두면 **파일 전체가 죽는다**(`SDD` §18.3.2).
 
 ### 2.1 macOS · Linux 도 «같은» 배포기를 쓴다 (2026-09-18)
+
+**먼저 [install §1]<!--r614660224842--> 의 사전 준비를 마친다** — pwsh 7 · powershell-yaml 이 없으면 설치기가 «모듈 필요» 로 멈춘다. 설치 명령은 1.2 의 macOS 블록이 갖는다.
 
 ```bash
 cp local.config.example.yaml local.config.yaml    # 🔴 최초 1회 — 장치별 값은 여기만
@@ -365,6 +368,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-12-01** — 1.4 에 «이 장치에 설치된 CLI 에만 배포한다(`detect` 폴더) · 처음 한 번 연 뒤 돌린다» 를 · 2.1 앞에 «1 절의 사전 준비를 먼저» 를 더했다 — 2026-11-30 Mac 회차가 Codex 없는 장치에 `~/.codex` 가 생기는 것과 그 빠진 안내를 짚었다(대기열 `Q-375` · [asset_sync Phase 15](../Implementation/deploy/asset_sync/feature_task/phase_15.md)<!--r819915079476--> · Claude Opus 5.5).
 
 - **2026-11-26 (2차)** — [install §5]<!--r397175342639--> 에 한 줄 — 다른 장치도 이 저장소를 받아 같은 스크립트로 놓는다 · 원본은 이 저장소 하나(대기열 `Q-525` · 설계 [DD-TT-14]<!--r678006650716--> 배포 규범).
 

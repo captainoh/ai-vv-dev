@@ -28,7 +28,7 @@ source:
 |---|---|---|
 | AI CLI | Claude Code · Antigravity · Codex — skill · agent · 명령을 셋 모두에 배포한다 | [실구동 결과 2026-06-14](../Integration_Test/results/2026-06-14.md)<!--r257430676829--> |
 | CLI 마다 다른 것 | MCP 자동 등록은 Claude Code 만이다 · 갈래별 지원 수준은 아래 1.1 | [install §4.2]<!--r434246425512--> · 작업 원칙이 Codex · Antigravity 에도 실림 — [IT-33]<!--r197854145631--> · [IT-44]<!--r338620369128--> · [CLI지원수준]<!--r682419796165--> |
-| 운영체제 | Windows — 주 개발 장치 · macOS — 공개 전 회차 통과(2026-10-28 · macOS 26 · Apple Silicon: 배포 · 적용 · 검사 · 전체 시험 · GitHub 원본 plugin) · Linux — 확인한 적 없다 | [install §1]<!--r614660224842--> |
+| 운영체제 | Windows — 주 개발 장치 · macOS — 공개 전 회차 통과(2026-10-28 · macOS 26 · Apple Silicon: 배포 · 적용 · 검사 · 전체 시험 · GitHub 원본 plugin) · 2026-11-30 회차(`v8.329-2` · macOS 26.6 · Apple Silicon): 설치 · hook(`python` · `python3` 둘 다) · Codex hook 선언 · GitHub 원본 plugin 통과, 1겹 검증은 관문 8 중 6 — 검사의 알려진 차이 하나와 macOS 경로 · Node 판에서 나는 시험 실패가 남았다 · Linux — 확인한 적 없다 | [install §1]<!--r614660224842--> |
 | 실행 도구 | PowerShell 7 · Python 3.9 이상 · Git — 설치 명령은 설치 안내가 갖는다. macOS 에서 hook 은 `python` 이 PATH 에 있어야 돈다(아래 알려진 한계) | [install §1]<!--r614660224842--> |
 | 문서 언어 | 이 저장소의 문서는 한국어다 · 채택한 project 는 본문 언어를 따로 정할 수 있다 | [`doc-language`](../../skills/doc-language/SKILL.md) |
 
@@ -100,6 +100,8 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 번호만 실려 있다 — 뺀 문서의 경로 · 제목은 싣지 않는다.
 
 ## 변경이력
+
+- **2026-11-30 (2차)** — 1 절 «운영체제» 행의 macOS 에 2026-11-30 Mac 회차(`v8.329-2`)의 결과를 더했다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «Mac 회차» · 대기열 `Q-375` (Claude Opus 5.5)
 
 - **2026-11-30** — 1.1 «CLI 별 지원 수준 — 2026-11-30 기준» 을 더했다 — 갈래 여섯 × CLI 셋의 상태 · 근거 · 앞으로 진행할 부분. 1 절 «CLI 마다 다른 것» 의 «프로필 적용 · MCP 자동 등록은 Claude Code 만» 을 «MCP 자동 등록만» 으로 고쳤다 — 작업 원칙이 Codex · Antigravity 세션에도 실리는 것을 2026-11-13 에 쟀다. 사람 «지금 넣기. 넣을 때 시점을 기술해서 문장이 낡는 것을 예방하고, 앞으로 진행할 부분으로 기술하고자 함.»(조정자 전달) · 대기열 `Q-375` (Claude Opus 5.5)
 

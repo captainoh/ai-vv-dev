@@ -19,12 +19,15 @@ The AI answers in your language; this repository's documents and specification a
 6. **Hooks mostly point things out** — they remind at session start, after an edit and at the end of a turn; only one dangerous command is blocked ([system internals](documents/Guide/system_internals.md)).
 7. **The person decides** — across several repositories, a coordinator AI session hands out the work, worker AI sessions write, and approvals come from the person in their own words ([operational concept](documents/OCD/000_OCD_ai_agent_skills.md)).
 
+- **Overview video** — [https://youtu.be/JuE8urNnubg](https://youtu.be/JuE8urNnubg) (Korean: [https://youtu.be/KVBvKK4SwQQ](https://youtu.be/KVBvKK4SwQQ)).
 - **Install** — the three lines under Quick Start below, then the English Quick Start in [Guide/install.md](documents/Guide/install.md).
 - **Check** — the English Quick Start in [Guide/verify.md](documents/Guide/verify.md).
 - **Your own documents in another language** — the [doc-language](skills/doc-language/SKILL.md) skill.
 
 AI CLI(Claude Code · Antigravity · Codex)와 함께 개발할 때 쓰는 skill · hook · 문서 체계를 모은 저장소입니다.
 운용 → 요구 → 설계 → 구현 → 시험을 문서로 잇고, 그 문서가 규칙을 지키는지 검사기가 봅니다.
+
+개요 소개 영상(한국어): [https://youtu.be/KVBvKK4SwQQ](https://youtu.be/KVBvKK4SwQQ)
 
 ## 한눈에 — 왜 문서이고, 어떻게 굴러가나
 

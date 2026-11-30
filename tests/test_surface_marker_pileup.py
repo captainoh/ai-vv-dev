@@ -196,11 +196,12 @@ class TestHookUsesTree(unittest.TestCase):
 
 FAKE_REVIEWER = textwrap.dedent('''
     """가짜 검토자 — 답을 마치면 «자기 Stop hook» 처럼 검사기를 여러 문서로 다시 부른다."""
-    import os, subprocess, sys
+    import os, subprocess, sys, uuid
     sys.stdin.read()
     count, script, root, me = sys.argv[1:5]
-    with open(count, "a", encoding="utf-8") as f:
-        f.write("x\\n")
+    # 부를 때마다 셈 폴더에 고유 파일 하나 — 나란히 불린 검토자가 한 파일에 덧붙이면 Windows 에서 한 줄을 잃었다(2026-11-30)
+    with open(os.path.join(count, uuid.uuid4().hex), "w", encoding="utf-8") as f:
+        f.write("x")
     depth = int(os.environ.get("FAKE_DEPTH", "0"))
     if depth < 2:
         env = dict(os.environ, FAKE_DEPTH=str(depth + 1))
@@ -217,8 +218,9 @@ def reproduce(script: Path, work: Path) -> int:
     for rel in DOCS:
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         (root / rel).write_text(BODY, encoding="utf-8")
-    fake, count = work / "fake_reviewer.py", work / "count.txt"
+    fake, count = work / "fake_reviewer.py", work / "calls"
     fake.write_text(FAKE_REVIEWER, encoding="utf-8")
+    count.mkdir()
     tmp = work / "tmp"
     tmp.mkdir()
     env = dict(os.environ, TEMP=str(tmp), TMP=str(tmp), TMPDIR=str(tmp), FAKE_DEPTH="0")
@@ -226,7 +228,7 @@ def reproduce(script: Path, work: Path) -> int:
     subprocess.run([sys.executable, str(script), "--root", str(root), "--cmd", cmd, "--no-log",
                     "--timeout", "60", "--file", DOCS[0], "--file", DOCS[1]],
                    env=env, capture_output=True, timeout=600)
-    return len(count.read_text(encoding="utf-8").splitlines()) if count.exists() else 0
+    return len(list(count.iterdir()))
 
 
 @unittest.skipIf(" " in sys.executable, "검토자 명령을 빈칸으로 나눈다 — 실행 파일 경로에 빈칸이 있으면 못 돈다")

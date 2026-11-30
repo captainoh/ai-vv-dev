@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-20
+updated: 2026-11-30
 status: draft
 tag: t915970382932
 source:
@@ -175,6 +175,9 @@ python ...\scripts\check_docs.py --root . --print-config
 
 ## 2. [OC-0013]<!--r569795094030--> — 문서가 «없는» project 에 seed 를 심는다 [seed심기]<!--t225416841694-->
 
+**Claude Code 세션으로 심는다면 규격 저장소 폴더를 그 세션이 읽게 둔다** — 세션은 연 폴더만 허용한다.
+규격 저장소가 project 폴더 밖이면 세션에 더하거나(`/add-dir <규격 저장소>`) 작업공간 루트에서 세션을 연다 — 안 하면 첫 스크립트 호출부터 막힌다(2026-11-30 공개본 Claude Code 회차).
+
 ### 2-1. 유형을 «사람이» 고른다
 
 ```powershell
@@ -304,7 +307,12 @@ Set-Content -Path C:\<작업공간>\<project>\.surface_check.json `
 ```
 
 - **표면 검토 대상을 둔 저장소만** — `MRS`·`OCD`·`SyRS`·`SDD` 가 하나도 없으면 검토할 문장이 없다
-- **템플릿이 없다** — 명령이 **장치마다 다르다.** 실물은 `ai_agent_skills` 의 것을 본다
+- **템플릿이 없다** — 명령이 **장치마다 다르다.** 검토기는 물음을 표준 입력으로 받아 답을 표준 출력으로 내는 명령이면 된다.
+  이 저장소가 쓰는 꼴(2026-11-30 · `agy`) — 실물 파일은 git 밖이라 공개본에 없어서 꼴만 옮긴다. 모델 이름과 경로는 장치마다 다르다.
+
+  ```json
+  { "cmd": "agy --sandbox --model <모델 이름> --effort high --add-dir <project 폴더>", "log_file_arg": "--log-file" }
+  ```
 - **git 에서 제외한다** — 절대경로가 들어간다([SR-10]<!--r837442057675--> 과 같은 이유). `Add-Content -Path <project>/.gitignore -Value ".surface_check.json"`
 - 없으면 표면 검토가 **안 돈다** — 그 사실은 **표면 검토 대상을 고칠 때만** 뜬다
 - **검토기가 `agy` 면 `"log_file_arg": "--log-file"` 도 둔다**(2026-09-13) — 검사기가 그 로그를 지켜보다
@@ -414,6 +422,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-11-30** — 공개본 Claude Code 회차의 지적을 반영했다 — 2 절 머리에 «Claude Code 세션이면 규격 저장소 폴더를 세션이 읽게 둔다(`/add-dir`)» · 4-2 의 검토기 설정에 입출력 약속과 이 저장소가 쓰는 꼴의 예시(실물 파일은 git 밖이라 공개본에 없다). 사람 «(1) 이번에 고침.»(조정자 전달) · 대기열 `Q-375` (Claude Opus 5.5)
 
 - **2026-11-20** — 제목의 «들이는 절차» 를 «쓰기 시작하는 절차(adoption)» 로 · 머리글에 «용어» 행 — «들이기 단계»(landing)와 가른다(대기열 `Q-516` · 사람 «가) adoption (권장)»)(Claude Opus 5.5).
 

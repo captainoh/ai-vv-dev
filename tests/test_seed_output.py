@@ -83,6 +83,21 @@ class SeedOutput(unittest.TestCase):
         self.assertIn("| **상위** |", t, "머리글 표가 사라졌다")
         self.assertIn("SR-0001", t, "예시 텍스트가 사라졌다")
 
+    def test_골격_배너는_검사를_울리지_않는다(self):
+        """🔴 배너가 심은 `Project_Task.md` 의 절을 번호로 가리키면 그 절에 닻이 없어 골격마다 D22 가 울었다
+        (2026-11-30 · 공개본 Claude Code 회차 지적 12). 배너 줄에서는 어떤 지적도 나지 않아야 한다."""
+        for kind in ("tool", "product"):
+            root = self._seed(kind, f"banner_{kind}")
+            banner_lines = {}
+            for p in (root / "documents").rglob("*.md"):
+                for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                    if "골격이다 — 아직 내용이 없다" in line:
+                        banner_lines[(p.relative_to(root / "documents").as_posix(), i)] = line
+            self.assertTrue(banner_lines, f"{kind}: 배너를 단 골격이 없다")
+            hit = [(f.code, f.path, f.line) for f in C.run(root, "documents")
+                   if any(f.path.endswith(rel) and f.line == ln for rel, ln in banner_lines)]
+            self.assertEqual(hit, [], f"{kind}: 배너 줄에서 지적이 났다")
+
     def test_실재하는_링크는_남는다(self):
         """🔴 짝 — 전부 낮추면 이 시험이 깨진다. 심는 파일은 링크로 남아야 한다."""
         root = self._seed("product")

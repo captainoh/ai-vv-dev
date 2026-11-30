@@ -33,7 +33,7 @@ The AI answers in your language; this repository's documents and specification a
 | MCP auto-registration · coordinator/worker sessions | 🟢 | — | — |
 
 🟢 built and measured · 🟡 built, not yet measured · — decided against, or no place for it in that CLI.
-Next: measure Codex hooks in a real session · measure Antigravity in an interactive session · fix Codex sub-agents not showing in the agent list.
+Next: measure Codex hooks in a real session · measure Antigravity in an interactive session · fix Codex sub-agents not showing in the agent list · two-line install for Claude (GitHub marketplace).
 Evidence and the full table: section 1.1 of [support and limits](documents/Guide/support_and_limits.md) (Korean).
 
 AI CLI(Claude Code · Antigravity · Codex)와 함께 개발할 때 쓰는 skill · hook · 문서 체계를 모은 저장소입니다.
@@ -117,7 +117,7 @@ Claude 는 plugin 으로 원본을 바로 읽고, Codex 는 원본을 가리키�
 | MCP 자동 등록 · 조정자/작업자 운용 | 🟢 | — | — |
 
 🟢 구현하고 실측 · 🟡 구현했으나 실측 전 · — 하지 않기로 했거나 그 CLI 에 자리가 없음.
-앞으로 진행할 부분: Codex hook 의 실제 세션 실측 · Antigravity 대화형 세션 실측 · Codex 하위 에이전트가 목록에 안 뜨는 문제.
+앞으로 진행할 부분: Codex hook 의 실제 세션 실측 · Antigravity 대화형 세션 실측 · Codex 하위 에이전트가 목록에 안 뜨는 문제 · Claude 두 줄 설치(GitHub marketplace).
 근거와 갈래별 자세한 표 — [지원 범위와 한계](documents/Guide/support_and_limits.md) 1.1 절.
 
 ## Quick Start

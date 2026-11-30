@@ -132,7 +132,9 @@ def fit_upper(block: str, doc_type: str, kind: str | None) -> str:
         return block
     return re.sub(r"^\| \*\*상위\*\* \|.*$", lambda _m: row, block, count=1, flags=re.M)
 
-BANNER = ("> 🚧 **골격이다 — 아직 내용이 없다.** 채울 시점은 `Project_Task.md` §2 가 갖는다"
+# 🔴 심은 저장소의 절을 절 번호로 가리키지 않는다 — 갓 심은 `Project_Task.md` 의 그 절에는 닻이 없어
+#    골격마다 `검사 D22` 가 울었다(2026-11-30 · 공개본 Claude Code 회차 지적 12). 절 이름으로 가리킨다.
+BANNER = ("> 🚧 **골격이다 — 아직 내용이 없다.** 채울 시점은 `Project_Task.md` 의 «예정» 절이 갖는다"
           "([체계 §5.6.1] 허용 조건 4).\n")
 
 # 사슬 골격을 «언제» 채우나 — 트리거는 문서마다 다르다([SDD_DS §3.12]<!--r120433489555-->)

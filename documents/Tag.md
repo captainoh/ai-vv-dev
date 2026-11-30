@@ -966,7 +966,7 @@ tag: t299259570106
 | SDD_deploy §14.4 | `338891494350` | SDD_deploy |  | 자동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | 14.4 가린 문서와 그것을 가리키던 참조 | 3 |
 | SDD_deploy §14.5 | `278285981390` | SDD_deploy |  | 자동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | 14.5 관문 — 보내기 전에 다 통과한다 | 19 |
 | SDD_deploy §14.6 | `639521885576` | SDD_deploy |  | 자동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | 14.6 갱신 — 앞선 공개본 위에 이어진다 | 9 |
-| SDD_deploy §14.7 | `153899241775` | SDD_deploy |  | 자동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | 14.7 공개 전 검증 — 받은 그대로 돈다 | 15 |
+| SDD_deploy §14.7 | `153899241775` | SDD_deploy |  | 자동 | [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md) | 14.7 공개 전 검증 — 받은 그대로 돈다 | 16 |
 | SDD_deploy §15 | `609022077134` | SDD_deploy |  | 자동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 15. 파일 지도 — 어느 절이 어느 파일에 있나 | 1 |
 | SDD_deploy §5.3 | `989512209874` | SDD_deploy |  | 자동 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md) | 5.3 transform 은 단방향·온디맨드다 — 설계 원칙 | 1 |
 | SDD_deploy §5.4 | `674045653667` | SDD_deploy |  | 자동 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md) | 5.4 신규 CLI 추가 — 설계상 고려사항 | 1 |
@@ -2685,7 +2685,7 @@ tag: t299259570106
 | phase_16_fold_display | `345664975979` |  |  | 수동 | [phase_16_fold_display.md](Implementation/rule_monitoring/surface_checker/feature_task/phase_16_fold_display.md) | (파일) | 2 |
 | phase_17 | `248278085249` |  |  | 수동 | [phase_17.md](Implementation/tag_tool/gen_tags/feature_task/phase_17.md) | (파일) | 3 |
 | phase_17 | `555473969151` |  |  | 수동 | [phase_17.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_17.md) | (파일) | 2 |
-| phase_17 | `859074257451` |  |  | 수동 | [phase_17.md](Implementation/deploy/public_export/feature_task/phase_17.md) | (파일) | 6 |
+| phase_17 | `859074257451` |  |  | 수동 | [phase_17.md](Implementation/deploy/public_export/feature_task/phase_17.md) | (파일) | 7 |
 | phase_17 | `876242929257` |  |  | 수동 | [phase_17.md](Implementation/skills/doc_procedure/feature_task/phase_17.md) | (파일) | 2 |
 | phase_17 | `943518440388` |  |  | 수동 | [phase_17.md](Implementation/deploy/profile_bootstrap/feature_task/phase_17.md) | (파일) | 6 |
 | phase_170 | `344951244075` |  |  | 수동 | [phase_170.md](Implementation/rule_monitoring/hooks/feature_task/phase_170.md) | (파일) | 7 |

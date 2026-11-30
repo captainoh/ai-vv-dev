@@ -967,6 +967,27 @@ def clone_name(rules: Rules, source: str) -> str:
     return Path((rules.remote or source).rstrip("/\\")).name.removesuffix(".git")
 
 
+def _verify_known_dead(clone: Path, source: str | None, dest: Path) -> tuple[Path | None, str]:
+    """받는 곳이 싣는 뺀 닻 목록 — (파일, 어디서 구했나) · 못 구하면 (None, 까닭)([SDD_deploy §14.7]<!--r153899241775-->).
+
+    내보낸 사본(`<회차>/copy`)이면 그 회차의 목록, 그 밖(스테이징 원격)이면 받은 clone 의 원격 `history-map` 가지의 목록이다.
+    🔴 못 구해도 검증을 멈추지 않는다 — 까닭을 시험 로그에 남겨 «넘겼다» 와 «못 넘겼다» 를 가른다.
+    """
+    if source:
+        here = Path(source).parent / EXCLUDED_ANCHORS
+        if Path(source).is_dir() and here.is_file():
+            return here, DL.t("export.known_dead_from", where=here)
+    r = subprocess.run(["git", "fetch", "--quiet", "origin", f"refs/heads/{HISTORY_MAP}"], cwd=str(clone),
+                       capture_output=True, stdin=subprocess.DEVNULL)
+    if r.returncode == 0:
+        blob = subprocess.run(["git", "show", f"FETCH_HEAD:{EXCLUDED_ANCHORS}"], cwd=str(clone),
+                              capture_output=True, stdin=subprocess.DEVNULL)
+        if blob.returncode == 0:
+            dest.write_bytes(blob.stdout)
+            return dest, DL.t("export.known_dead_from", where=f"{HISTORY_MAP}:{EXCLUDED_ANCHORS}")
+    return None, DL.t("export.known_dead_none", where=f"{HISTORY_MAP}:{EXCLUDED_ANCHORS}")
+
+
 def verify(rules: Rules, out: Path, source: str | None = None) -> list[Gate]:
     """받은 그대로를 격리 폴더 · 빈 가상환경에서 설치 · 적용 · 검사 · 시험한다([SR-139]<!--r473781334833-->).
 
@@ -993,11 +1014,12 @@ def verify(rules: Rules, out: Path, source: str | None = None) -> list[Gate]:
     logs = base / "logs"
     logs.mkdir(exist_ok=True)
 
-    def step(key: str, cmd: list[str], cwd: Path) -> Gate:
-        r = subprocess.run(cmd, cwd=str(cwd), env=env, capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", stdin=subprocess.DEVNULL)
+    def step(key: str, cmd: list[str], cwd: Path, extra: dict | None = None, note: str = "") -> Gate:
+        r = subprocess.run(cmd, cwd=str(cwd), env={**env, **(extra or {})}, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
         log = logs / f"{len(list(logs.iterdir())) + 1:02d}_{key}.txt"
-        _write(log, f"$ {' '.join(cmd)}\n\n{r.stdout}\n{r.stderr}")
+        head = f"# {note}\n" if note else ""
+        _write(log, f"{head}$ {' '.join(cmd)}\n\n{r.stdout}\n{r.stderr}")
         return Gate(DL.t(f"export.step_{key}"), r.returncode == 0, f"exit {r.returncode} — {log}")
 
     install, boot = clone / "install" / "install.ps1", clone / "install" / "bootstrap_profile.ps1"
@@ -1012,8 +1034,10 @@ def verify(rules: Rules, out: Path, source: str | None = None) -> list[Gate]:
     vpy = str(_venv_python(venv))
     gates.append(step("packages", [vpy, "-m", "pip", "install", "--quiet", *REQUIRED_PY], clone))
     gates.append(step("checks", [vpy, "-X", "utf8", "scripts/check_all.py", "--root", "."], clone))
+    # 뺀 닻 목록은 시험 단계에만 — tag-peek 검사가 그 번호만 «닻 없음» 셈에서 뺀다([SDD_tag_tool §16]<!--r678006650716-->)
+    known, note = _verify_known_dead(clone, source, base / EXCLUDED_ANCHORS)
     gates.append(step("tests", [vpy, "-X", "utf8", "-m", "pytest", "tests", "-q", "-rfE", "-p", "no:cacheprovider"],
-                      clone))
+                      clone, {KNOWN_DEAD_ENV: str(known)} if known else None, note))
     after = home_snapshot(real)
     moved = [rel for rel in WATCH if before[rel] != after[rel]]
     gates.append(Gate(DL.t("export.gate_real_home"), not moved,

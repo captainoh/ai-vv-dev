@@ -1053,6 +1053,73 @@ class TestVerify(unittest.TestCase):
         for pkg in E.REQUIRED_PY:
             self.assertIn(pkg.lower(), guide, pkg)
 
+    # ── 1겹도 뺀 닻 목록을 넘긴다 — 설계 [SDD_deploy §14.7]<!--r153899241775--> (2026-11-30 · Q-375 · Phase 17) ──
+    def test_known_dead_list_from_an_exported_copy(self):
+        with tempfile.TemporaryDirectory() as d:
+            run = Path(d) / "20261130-000000_export"
+            (run / "copy").mkdir(parents=True)
+            (run / E.EXCLUDED_ANCHORS).write_bytes(b"900000000101\n")
+            got, note = E._verify_known_dead(Path(d) / "clone", str(run / "copy"), Path(d) / "dest.txt")
+            self.assertEqual(got, run / E.EXCLUDED_ANCHORS, note)
+
+    def test_known_dead_list_from_history_map_of_the_remote(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            src, bare, clone = d / "src", d / "remote.git", d / "clone"
+            src.mkdir()
+            _git(src, "init", "-q", "-b", "main")
+            (src / "a.md").write_text("a\n", encoding="utf-8")
+            _git(src, "add", "-A")
+            _git(src, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "a")
+            _git(src, "checkout", "-q", "--orphan", E.HISTORY_MAP)
+            _git(src, "rm", "-rqf", ".")
+            (src / E.EXCLUDED_ANCHORS).write_bytes(b"900000000101\n900000000102\n")
+            _git(src, "add", "-A")
+            _git(src, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "map")
+            subprocess.run(["git", "clone", "-q", "--bare", str(src), str(bare)], check=True, capture_output=True)
+            subprocess.run(["git", "clone", "-q", str(bare), str(clone)], check=True, capture_output=True)
+            got, note = E._verify_known_dead(clone, str(bare), d / "dest.txt")
+            self.assertEqual(got, d / "dest.txt", note)
+            self.assertEqual(got.read_bytes(), b"900000000101\n900000000102\n")
+
+    def test_known_dead_list_missing_says_why(self):
+        # 못 구하면 조용히 건너뛰지 않는다 — «넘겼다» 와 «못 넘겼다» 가 같은 얼굴이 되지 않게 까닭을 돌려준다
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            src = d / "src"
+            src.mkdir()
+            _git(src, "init", "-q", "-b", "main")
+            (src / "a.md").write_text("a\n", encoding="utf-8")
+            _git(src, "add", "-A")
+            _git(src, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "a")
+            clone = d / "clone"
+            subprocess.run(["git", "clone", "-q", str(src), str(clone)], check=True, capture_output=True)
+            got, note = E._verify_known_dead(clone, str(src), d / "dest.txt")
+            self.assertIsNone(got)
+            self.assertIn(E.HISTORY_MAP, note)
+
+    def test_verify_hands_the_list_only_to_the_tests_step(self):
+        calls = []
+
+        def fake_run(cmd, *a, **kw):
+            calls.append((cmd, kw.get("env")))
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+
+        with tempfile.TemporaryDirectory() as d:
+            known = Path(d) / "known.txt"
+            known.write_bytes(b"900000000101\n")
+            rules = E.Rules(noreply=NOREPLY, emails=[], replace=[], remote="https://example.invalid/r.git")
+            with unittest.mock.patch.object(E.subprocess, "run", side_effect=fake_run), \
+                    unittest.mock.patch.object(E, "prepare_clone", return_value=False), \
+                    unittest.mock.patch.object(E, "_verify_known_dead", return_value=(known, "note-from")):
+                E.verify(rules, Path(d) / "out")
+            tests_log = next((Path(d) / "out" / E.VERIFY_DIR / "logs").glob("*_tests.txt")).read_text(encoding="utf-8")
+        envs = {("pytest" if "pytest" in cmd else "check_all" if any("check_all" in c for c in cmd) else ""): env
+                for cmd, env in calls}
+        self.assertEqual(envs["pytest"].get(E.KNOWN_DEAD_ENV), str(known), "시험 단계가 목록을 받지 못했다")
+        self.assertNotEqual(envs["check_all"].get(E.KNOWN_DEAD_ENV), str(known), "검사 단계까지 목록을 받았다")
+        self.assertIn("note-from", tests_log, "목록을 어디서 구했는지 시험 로그에 남지 않았다")
+
     def test_verify_needs_a_source(self):
         with tempfile.TemporaryDirectory() as d:
             rules = E.Rules(noreply=NOREPLY, emails=[], replace=[])        # 공개용 원격도 --source 도 없다

@@ -1166,6 +1166,8 @@
   "export.step_install_check": "설치 확인",
   "export.step_packages": "패키지",
   "export.step_tests": "시험",
+  "export.known_dead_from": "뺀 닻 목록을 tag-peek 검사에 넘긴다 — {where}",
+  "export.known_dead_none": "뺀 닻 목록을 못 구했다({where}) — tag-peek 검사에 넘기지 않는다",
   "export.swept": "[export_public] 출력에서 걷었다 — {gone}",
   "export.verify_failed": "[export_public] 1겹 검증 실패 — 로그를 본다",
   "export.verify_passed": "[export_public] 1겹 검증 통과",

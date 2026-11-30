@@ -1166,6 +1166,8 @@
   "export.step_install_check": "install check",
   "export.step_packages": "packages",
   "export.step_tests": "tests",
+  "export.known_dead_from": "excluded-anchor list handed to the tag-peek check — {where}",
+  "export.known_dead_none": "no excluded-anchor list found ({where}) — the tag-peek check gets none",
   "export.swept": "[export_public] swept from the output — {gone}",
   "export.verify_failed": "[export_public] first-layer verification failed — read the logs",
   "export.verify_passed": "[export_public] first-layer verification passed",

@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **공개본 갱신** — 공개본을 지금 작업 저장소까지 맞추고 공개 전환 판정까지 간다 ([Q-375]<!--r943543687467-->) | 범위 추가(관문의 알려진 차이) — 보냈다(`ebec08c3` · 비공개) · 1겹 검증 실패 넷 — 판단 대기(조정자 · 사람) | [진척](Works/public_release/work_task.md)<!--r917204758454--> · [public_export Phase 16](Implementation/deploy/public_export/feature_task/phase_16.md)<!--r880631536050--> |
+| **공개본 갱신** — 공개본을 지금 작업 저장소까지 맞추고 공개 전환 판정까지 간다 ([Q-375]<!--r943543687467-->) | 범위 추가(관문의 알려진 차이) — 보냈다(`ebec08c3` · 비공개) · 1겹 검증 실패 넷 — 신선도는 고쳤다 · 둘은 조사 보고 · 하나는 사람 답 대기 | [진척](Works/public_release/work_task.md)<!--r917204758454--> · [public_export Phase 16](Implementation/deploy/public_export/feature_task/phase_16.md)<!--r880631536050--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 66건 · 가장 오래된 것 171일** (기준일 2026-12-01)
+**미정 68건 · 가장 오래된 것 171일** (기준일 2026-12-01)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -96,6 +96,8 @@ source:
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-85 | 2026-11-17 | 14 |
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-85 | 2026-11-17 | 14 |
 | [060_helper.md](SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> · 여기 없는 것 — 두 Unit 에 걸치는 것 | 2026-11-19 | 12 |
+| [140_exporter.md](SDD/010_SDD_deploy/140_exporter.md)<!--r722526924383--> · 14.5 관문 — 보내기 전에 다 통과한다 | 2026-12-01 | 0 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드마다 — 왜 그 층인가 | 2026-12-01 | 0 |
 
 ## 용어 요약표
 

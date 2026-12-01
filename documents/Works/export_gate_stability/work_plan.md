@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-01
 status: draft
+tag: t567829341559
 ---
 
 # 내보내기 관문 · 깨끗한 clone 묶음(Q-539 · Q-535 · Q-373) — 계획
@@ -33,7 +34,7 @@ status: draft
 | **승인** | 사슬 층은 조정자 AI 세션의 내용 검토 뒤 **사람이** 직접 승인한다 — 위임 «둘 다 Q-375 처럼 (Recommended)» · 작업 문서 · 체계 · 커밋 · 작은 판단은 조정자 AI 세션 |
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 계획 · 경위는 이 폴더 · 코드 몫은 Feature 넷의 Phase(3 절 조율표) |
 | **자리 판정** | `doc-place`(2026-12-01) — 고치는 도구 넷(tag-peek 검사 도구 · 내보내기 도구 · `check_all` · `check_docs`)은 계속 산다(`Implementation` 넷) · 묶음의 계획 · 경위는 끝난다 · 병렬 묶음의 계획 단계라 `Works/<issue>/`([묶음병렬]<!--r397045887537-->) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r704015947217--> · 결과는 [walkthrough](walkthrough.md)<!--r597083828771--> |
 | **작성** | 2026-12-01 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261201-2`) |
 
 > **이 문서가 쓰는 기호**([체계 §1.2]<!--r786734686802-->): 🔴 **가장 자주 틀리는 곳**

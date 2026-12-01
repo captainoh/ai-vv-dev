@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-01
 status: skeleton
+tag: t597083828771
 ---
 
 # 결과 보고 — 내보내기 관문 · 깨끗한 clone 묶음(Q-539 · Q-535 · Q-373)

@@ -387,7 +387,7 @@ tag: t489237488650
 | `eol_across_languages` | [줄끝 규율이 «언어» 를 건너게 한다](eol_across_languages/walkthrough.md)<!--r414885187171--> | 2026-09-09 |
 | `eol_requirement` | [줄끝을 요구로 올린다](eol_requirement/walkthrough.md)<!--r656291868269--> | 2026-08-17 |
 | `escape_damage_repair` | [이스케이프 손상 복구](escape_damage_repair/walkthrough.md)<!--r281799777411--> | 2026-08-28 |
-| `export_gate_stability` | [내보내기 관문 · 깨끗한 clone 묶음(Q-539 · Q-535 · Q-373)](export_gate_stability/walkthrough.md) | 2026-12-01 |
+| `export_gate_stability` | [내보내기 관문 · 깨끗한 clone 묶음(Q-539 · Q-535 · Q-373)](export_gate_stability/walkthrough.md)<!--r597083828771--> | 2026-12-01 |
 | `external_alias_sync` | [밖 참조 별명 갱신 — 경위](external_alias_sync/walkthrough.md)<!--r613345222229--> | 2026-09-05 |
 | `family_table_copies` | [사본을 없애는 것이 언제나 옳지는 않다](family_table_copies/walkthrough.md)<!--r400439845726--> | 2026-08-30 |
 | `feature_plan_changelog_q510` | [Feature 계획서 변경이력의 자리(Q-510)](feature_plan_changelog_q510/walkthrough.md)<!--r198389385008--> | 2026-11-20 |

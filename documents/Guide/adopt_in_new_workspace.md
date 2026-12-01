@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-30
+updated: 2026-12-01
 status: draft
 tag: t915970382932
 source:
@@ -42,6 +42,11 @@ project 마다 하나를 고른다
 
 **(2)와 (3)을 섞지 않는다.** 문서가 없는 project 에 migration 절차를 밟으면
 [체계 §11.2]<!--r978976547801--> 의 2단계(백업 복사)부터 성립하지 않는다.
+
+**(1) 의 다른 길 — Claude 만 쓰면 clone 없이 두 줄로 세울 수 있다**([OC-0048]<!--r279413549044-->).
+`/plugin marketplace add captainoh/ai-vv-dev` → `/plugin install ai-vv-dev` → `python -m pip install pyyaml` 뒤 (2) · (3) 으로 간다 — 절차는 [install](install.md)<!--r701349874799--> 3.1 이 갖는다.
+그 길은 작업 원칙 · 답변 형식 · Codex · Antigravity 배포를 놓지 않는다 — 아래 1 절이 전부를 놓는다.
+그 길에서는 아래 명령의 `<ai_agent_skills>` 가 깐 사본의 자리다 — 채택 skill(`doc-adopt`)이 알아본다([DD-SK-20]<!--r233496784526-->).
 
 ---
 
@@ -422,6 +427,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-12-01** — 0 절에 «(1) 의 다른 길 — Claude 만 쓰면 clone 없이 두 줄로» 단락 — 세 줄과 그 길이 놓지 않는 것 · 자리표가 깐 사본을 가리킨다(대기열 `Q-538` · [OC-0048]<!--r279413549044--> · Claude Opus 5.5).
 
 - **2026-11-30** — 공개본 Claude Code 회차의 지적을 반영했다 — 2 절 머리에 «Claude Code 세션이면 규격 저장소 폴더를 세션이 읽게 둔다(`/add-dir`)» · 4-2 의 검토기 설정에 입출력 약속과 이 저장소가 쓰는 꼴의 예시(실물 파일은 git 밖이라 공개본에 없다). 사람 «(1) 이번에 고침.»(조정자 전달) · 대기열 `Q-375` (Claude Opus 5.5)
 

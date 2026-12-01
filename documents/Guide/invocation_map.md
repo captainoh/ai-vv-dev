@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-24
+updated: 2026-12-01
 status: reviewed
 tag: t888072314972
 source:
@@ -185,6 +185,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | 설계의 규범 · 미정 · 박제 지도 | `OC-0042`·`0043` | **`doc-sdd`** — [doc-sdd §11]<!--r150458838445-->(박제 지도 만들기) · [doc-sdd §12]<!--r921271937714-->(규범 확인 회차) → `gen_code_map_index`(지도 색인) · `gen_common.undecided_section` · `gen_undecided`(«미정» 목록) · `check_all` 17 · 18 |
 | 저장소별 꾸러미 켜기 | `OC-0044` | `install/enable_repo_plugin.ps1` → `repo_plugin.py` · `check_all` 19 단계(켜짐 알림) · hook 의 표지 문턱 |
 | 표준 입력 python 막기 | `OC-0045` | `hook H12`(`stdin_python_guard.py`) — 부르지 않는다 · 셸 명령마다 그 앞에 돈다 |
+| 두 줄 채택(Claude · clone 없이) | `OC-0048` | Claude 의 `/plugin marketplace add` → `/plugin install` → **`doc-adopt`** 의 G0(깐 사본을 규격 저장소로 — [DD-SK-20]<!--r233496784526-->) → `doc-seed` · `doc-migrate` · 절차는 [install](install.md)<!--r701349874799--> 3.1 |
 | 새 세션이 저장소를 처음 연다 | `OC-0046` | 저장소 루트 `CLAUDE.md`(Claude 는 저절로 읽는다 · 다른 CLI 는 전역 지침의 한 줄이 보낸다) · `검사 D65`(있나 · 그 안의 길) — 부르지 않는다 · 함정은 handoff 를 닫을 때 승격 표로 옮긴다 · handoff 가 없으면 `main` 보다 앞선 로컬 가지를 본다 |
 
 ### 묶음 1 · 조회 — 사람이 묻는다
@@ -543,6 +544,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-01** — 시나리오 → 진입점 표에 `OC-0048` 행 — 두 줄 채택의 진입점(Claude 의 plugin 두 줄 → `doc-adopt` G0)(대기열 `Q-538` · Claude Opus 5.5).
 
 - **2026-11-24** — 시나리오 → 진입점 표의 `OC-0034` 행에 사람이 읽는 화면의 진입점 «Tag Peek»(편집기 plugin · 설계 [DD-TT-14]<!--r678006650716-->)을 더했다(Claude Opus 5.5 · `Q-522`).
 

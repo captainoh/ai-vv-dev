@@ -129,6 +129,7 @@ pwsh install/install.ps1 -DryRun     # 계획만 본다 — 실제 배포는 -Dr
 ```
 
 사전 준비 · 프로필 적용 · Claude Code plugin 등록까지의 전체 절차는 [Guide/install.md](documents/Guide/install.md) 가 갖습니다.
+Claude Code 만 쓴다면 clone 없이 plugin 두 줄로도 시작할 수 있습니다 — 그 길이 놓지 않는 것과 함께 같은 문서 3.1 절이 갖습니다.
 
 ## 어디부터 읽나
 

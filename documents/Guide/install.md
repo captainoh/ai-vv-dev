@@ -29,6 +29,8 @@ This guide is written in Korean; this section is the short path. The numbered se
 3. **Claude Code plugin** — `/plugin marketplace add <repo path>`, then `/plugin install ai-vv-dev` (this order). Details: [install §3]<!--r927160511843-->.
 4. **Check** — follow the English Quick Start of [verify.md](verify.md)<!--r285635143294-->.
 
+**Claude only, no clone** — `/plugin marketplace add captainoh/ai-vv-dev`, then `/plugin install ai-vv-dev`, then `python -m pip install pyyaml`; open a session in your project and ask to adopt. This path does not place the working principles, the answer format or the Codex and Antigravity deploys — the numbered steps above do. Details: section 3.1 below.
+
 The AI answers in your language. To write your own project's documents in another language, see the `doc-language` skill.
 
 ## 1. 사전 준비 — 하나라도 없으면 멈춘다 [install §1]<!--t614660224842-->
@@ -224,6 +226,25 @@ pwsh install/bootstrap_profile.ps1 -WorkspaceRoot <작업공간>
 - **끄는 법** — 같은 스크립트에 `-Disable`(켤 때 넣은 열쇠를 지운다). 장치 전체로 켰는데 한 저장소에서만 끄려면 그 저장소의 `.claude/settings.local.json` 의 `enabledPlugins` 에 `false` 를 둔다.
 - **켜졌는지** — `python scripts/repo_plugin.py status --root <저장소>` · `check_all` 19 단계가 같은 것을 알린다(막지 않는다).
 
+### 3.1 clone 없이 두 줄로 — Claude 만 (공개본)
+
+**clone · `pwsh` · 설치기 없이 Claude 에서 바로 시작하는 길이다**(운용 [OC-0048]<!--r279413549044--> · 배포 [배포규칙]<!--r662925089628--> «두 줄 채택»).
+
+```text
+/plugin marketplace add captainoh/ai-vv-dev
+/plugin install ai-vv-dev
+```
+
+```powershell
+python -m pip install pyyaml     # 검사기가 쓴다 — plugin 이 깔 수 없다
+```
+
+- 그 다음 채택할 저장소 폴더로 새 세션을 열고 채택을 청한다 — `doc-adopt` 의 G0 «두 줄 채택» 이 깐 사본을 규격 저장소로 쓴다([DD-SK-20]<!--r233496784526-->).
+- **이 길이 놓지 않는 것** — 작업 원칙(전역 지침의 merge-block) · 답변 형식(출력 스타일) · Codex · Antigravity 배포. 전부 받으려면 이 문서의 1 ~ 3 절(clone 과 설치기)로 간다.
+- **깐 사본은 고치지 않는다** — Claude 설정 폴더 아래 놓이고(작업공간 밖), 다음 갱신(`/plugin marketplace update`)에 덮인다(overwrite). 편집은 clone 한 저장소에서 한다.
+- **켤 범위** — 위 표와 같다. `/plugin install` 에서 user 범위를 고르면 이 체계를 쓰지 않는 폴더의 세션에도 skill 목록이 실린다.
+- 작업공간에 규격 저장소를 따로 두면 그쪽이 먼저다 — 두 판이 섞이지 않는다.
+
 **규격 저장소의 떼어 낸 작업 폴더를 준비한다**([SR-197]<!--r828456343667--> · [DD-TM-12]<!--r938986521241-->) — 규격 저장소의 작업자 AI 세션이 일할 worktree 다([DD-SK-12]<!--r510474408079-->).
 
 - **준비** — `pwsh install/prepare_spec_worktree.ps1 -Repo <규격 저장소> -DryRun` 으로 미리 보고, 괜찮으면 `-DryRun` 없이 돌린다.
@@ -368,6 +389,8 @@ diff 의 줄마다 옛 · 새 줄 번호가, 덩어리 위에 줄 범위와 가�
 ---
 
 ## 변경이력
+
+- **2026-12-01 (2차)** — 3.1 «clone 없이 두 줄로 — Claude 만(공개본)» 소절과 Quick Start 한 단락을 더했다 — 두 줄 · PyYAML 한 줄 · 이 길이 놓지 않는 것 · 사본은 고치지 않는다 · 켤 범위 · 작업공간 쪽이 먼저(대기열 `Q-538` · [OC-0048]<!--r279413549044--> · [DD-SK-20]<!--r233496784526--> · Claude Opus 5.5).
 
 - **2026-12-01** — 1.4 에 «이 장치에 설치된 CLI 에만 배포한다(`detect` 폴더) · 처음 한 번 연 뒤 돌린다» 를 · 2.1 앞에 «1 절의 사전 준비를 먼저» 를 더했다 — 2026-11-30 Mac 회차가 Codex 없는 장치에 `~/.codex` 가 생기는 것과 그 빠진 안내를 짚었다(대기열 `Q-375` · [asset_sync Phase 15](../Implementation/deploy/asset_sync/feature_task/phase_15.md)<!--r819915079476--> · Claude Opus 5.5).
 

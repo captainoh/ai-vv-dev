@@ -10,14 +10,15 @@ tag: t269497028730
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 작업 단계 — `SDD` 층 승인 · 커밋([DD-SK-20]<!--r233496784526-->) |
-| **다음 작업** | 구현 단계 — `skills/README.md` 자리표 줄 · `doc-adopt` G1 · G2 · 안내 · Phase 셋(번호는 그때 청함) |
+| **현재 단계** | 작업 단계 — 구현(skill · 안내 · Phase 셋) |
+| **다음 작업** | 시험 계획(시험 항목 하나 — 번호를 청함) → 멈춤 «시험 계획 승인» → 시험 회차 |
 | **차단 요소** | 없다 — 조정자 AI 세션의 다음 지시 |
 
 ## 조정 기록
 
 | 날짜 | 지시(원문 요지) | 결과 |
 |---|---|---|
+| 2026-12-01 (12차) | 조정자 AI 세션 확인 «SDD 층 8f9a6b7b 확인 · Phase 셋 발급 — 구현 단계로 가세요.» — Phase 번호(장부): `asset_sync` 16 · `doc_procedure` 305 · `doc_rules` 213 · skill 을 고치면 들이기 전에 `sync_all` · `support_and_limits.md` 는 덧붙이기만 · 시험 계획 → 멈춤 «시험 계획 승인» · 시험 회차는 승인 뒤 · 로그인을 다시 요구하면 멈춤 | 자리표 줄 · `doc-adopt` G0 · 안내 여섯 · 계획서 `implements` · Phase 셋 → 검사 → 커밋 |
 | 2026-12-01 (11차) | 사람이 작업자 창에 직접 «SDD 승인» — 앞서 조정자 AI 세션의 내용 검토 · 계획 밖 `documents/Implementation/skills/doc_procedure/feature_plan.md` 를 «변경 대상» 에(조정 쪽 판단) | `SDD` 층 커밋(SHA 는 보고에) · 다음은 구현 단계(`skills/README.md` 자리표 줄 · `doc-adopt` · 안내 · Phase 셋) |
 | 2026-12-01 (10차) | 조정자 AI 세션 확인 — `SDD` 층으로 · 설계 항목 번호 `DD-SK-20`(장부) · 변경 대상 조정(조정 쪽 판단): `020_SDD_rule_monitoring/150_spec_repo_link.md` · 그 `CHANGELOG.md` 를 걷고 `documents/SDD/030_SDD_skills.md` 를 더함 · `010_SDD_deploy/CHANGELOG.md` 는 묶음 나와 L1(들이기 때 두 쪽 항목) · 표면 검토 → 멈춤 «SDD 승인»(커밋하지 않음) | `030_deployer.md` [배포규칙]<!--r662925089628--> 한 줄 · [배포매트릭스]<!--r759838578601--> Claude 칸 · `010_scope.md` §1.5 [DD-SK-20]<!--r233496784526--> · 진입 파일 `implements` · CHANGELOG 둘 → 표면 검토 → 멈춤 |
 | 2026-12-01 (9차) | 커밋 메시지 `dd25ea07` — 조정자 전달 사람 원문(조정자 창) «amend 승인» · 이 작업자 창에서 이름 없이 «승인» → 이름으로 되물음(작업 원칙 WP-34) → 사람이 작업자 창에 직접 «둘 다 승인»(amend · `SyRS` 층) | `dd25ea07` 메시지에서 잘못 들어간 구절 «person «(1)... (2)...» not applicable;» 만 걷어 amend → `51aee4d4`(파일 차이 0) · 작업 가지에만 `--force-with-lease`(원격이 `dd25ea07` 일 때만) push · `main` · 원래 작업 폴더는 그대로 · `SyRS` 층 커밋(SHA 는 보고에) |
@@ -92,6 +93,11 @@ M2 는 공개본 skill 에 `${CLAUDE_PLUGIN_ROOT}` 를 쓴 것이 없어, 본문
 
 **`SDD` 층의 신선도 짝 — 판정**(2026-12-01 · 기준선은 들이기 때 찍는다): `SDD_deploy` · `SDD_skills` 를 근거로 삼는 Feature 계획서 — `deploy/asset_sync` 는 구현 단계에 그 Phase 를 열 때 함께 본다 · `skills/doc_procedure` 는 이미 «변경 대상» 이다 · `deploy/adapters` · `deploy/profile_bootstrap` · `deploy/public_export` · `skills/pandoc_slide` · `skills/repo_ops` 는 두 줄 채택 · 자리표 풀이를 말하지 않는다(무관) · `metrics.md` 는 생성물이고 새 항목에 «미정» 이 없다(무관).
 
+**구현 걸음의 검사**(2026-12-01 · `check_all`):
+- 회귀 시험 실패 둘 — `test_tag_peek_plugin` 의 «저장소 문서 논리 검사»(git 이 추적하는 문서만 복사해 재는데 새 Phase 셋이 커밋 전이라 그 닻을 가리키는 참조 셋이 «닻 없음» — 커밋 뒤 다시 돈다) · `test_integration` 의 `TestDeployMatrix`(skill 을 고쳐 Antigravity copy 사본이 뒤처짐 — 들이기 때 원래 작업 폴더에서 `install/sync_all.ps1`).
+- `검사 D62` 셋 · Phase 색인(5단계) — 새 Phase 셋이 Feature 진입 파일 색인에 없다 — 들이기 단계 공유 파일(`gen_work_task_index.py`).
+- `검사 W16` 셋 — 새 Phase 셋이 `Project_Task.md` «진행 중» 에 없다 — 이 묶음의 «진행 중» 줄은 조율 진척을 가리키고 Phase 셋은 조율표가 잇는다 · `Project_Task.md` 는 들이기 단계 공유 파일이라 작업 단계에서 고치지 않는다(조정자 AI 세션에게 알림).
+
 ## 단계
 
 | # | 단계 | 상태 |
@@ -103,11 +109,13 @@ M2 는 공개본 skill 에 `${CLAUDE_PLUGIN_ROOT}` 를 쓴 것이 없어, 본문
 | 5 | `OCD` — 멈춤 | 끝 — [OC-0048]<!--r279413549044--> · 사람 «OCD 승인»(2026-12-01 · 작업자 창 직접) |
 | 6 | `SyRS` · ADR — 멈춤 | 끝 — [SR-249]<!--r749307026202--> · `ADR-0047` · 사람 «둘 다 승인»(2026-12-01 · 작업자 창 직접) |
 | 7 | `SDD` — 멈춤 | 끝 — [DD-SK-20]<!--r233496784526--> · 배포의 규칙 한 줄 · 사람 «SDD 승인»(2026-12-01 · 작업자 창 직접) |
-| 8 | hook · skill · 안내 · Phase 넷 | 대기 |
+| 8 | skill · 안내 · Phase 셋 | 고침 — [Phase 16](../../Implementation/deploy/asset_sync/feature_task/phase_16.md)<!--r200525009351--> · [Phase 305](../../Implementation/skills/doc_procedure/feature_task/phase_305.md)<!--r902078697625--> · [Phase 213](../../Implementation/documentation_system/doc_rules/feature_task/phase_213.md)<!--r789198956804--> · 지원 수준(1 절 · README)은 시험 회차 뒤 · Phase 색인은 들이기 때 |
 | 9 | 시험 계획 — 멈춤 · 시험 회차 | 대기 |
 | 10 | 판 · 들이기 · 마감 | 대기 |
 
 ## 변경이력
+
+- **2026-12-01 (10차)** — 구현 걸음 — 조정 기록 · 단계 · 머리글(Claude Opus 5.5).
 
 - **2026-12-01 (9차)** — `SDD` 층 승인 · 조정 기록 두 행 · 표면 검토 · 남겨 둔 경고(Claude Opus 5.5).
 

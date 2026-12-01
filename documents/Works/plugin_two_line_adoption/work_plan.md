@@ -123,6 +123,14 @@ tag: t678997257551
 | 8 | 시험 회차(빈 설정 세션) — marketplace 사본의 skill 에 «Base directory» 줄이 붙는지 함께 본다 · 결과는 박제 | 시험 결과 | 결과 보고(조정자) · 줄이 서지 않으면 (가) 보조를 더하고 다시 묻는다 |
 | 9 | 판 · 들이기 · 마감 | — | 들이기 차례(조정자) |
 
+**조율표**(2026-12-01 · 번호는 장부)
+
+| Phase | 무엇 | 자리 |
+|---|---|---|
+| [Phase 16](../../Implementation/deploy/asset_sync/feature_task/phase_16.md)<!--r200525009351--> | 두 줄 채택 — 배포의 규칙 · 안내 · `Q-534` 배포 줄 | `Implementation/deploy/asset_sync` |
+| [Phase 305](../../Implementation/skills/doc_procedure/feature_task/phase_305.md)<!--r902078697625--> | 자리표의 둘째 풀이 · `doc-adopt` G0 | `Implementation/skills/doc_procedure` |
+| [Phase 213](../../Implementation/documentation_system/doc_rules/feature_task/phase_213.md)<!--r789198956804--> | 대기열 등록 예외 · 판(`Q-540`) | `Implementation/documentation_system/doc_rules` |
+
 - **층마다 표면 검토를 턴 안에서 돌리고** 물음 · 지적의 내용을 보고에 담는다([doc-work §1.8]<!--r408603174538-->).
 - 2 를 `OCD` 앞에 두는 까닭 — `Q-540` 은 사슬과 무관하고 작아, 사슬 멈춤 사이에 끼면 두 일이 한 보고에 섞인다.
 

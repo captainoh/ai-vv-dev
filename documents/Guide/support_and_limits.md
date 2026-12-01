@@ -71,6 +71,7 @@ source:
 | 다른 저장소로 가는 링크 | 완료 기록 · 체계 문서 몇 곳이 `github.com/captainoh/` 의 다른 저장소(`triangle_game` · `md_to_video` · 작업 저장소)를 가리킨다 — 비공개라 열리지 않는다 | 만든 사람의 기록이다 — 그 경위는 링크 글자와 둘레 문장이 갖는다 |
 | auto mode 의 실행 거부 | Claude Code 의 auto mode 가 저장소의 검사 스크립트(`scripts/check_all.py` 등) 실행을 «외부 코드» 로 거부할 수 있다(2026-10-27 관찰) | 그 명령을 허용하거나 모드를 바꾼다 |
 | 문서 속 커밋 번호 | 계획서 · 변경이력이 적은 8자리 번호가 공개본 이력에 없다 | 아래 «문서 속 커밋 번호» 절의 대응표로 푼다 |
+| 두 줄 채택(Claude · plugin 만) | clone 없이 `/plugin marketplace add` → `/plugin install` 로 깔면 skill 과 hook 은 돌지만, 작업 원칙(전역 지침) · 답변 형식(출력 스타일) · Codex · Antigravity 배포는 놓이지 않는다 · 검사에는 PyYAML 이 든다 | 전부 받으려면 clone 하고 설치기를 돌린다 — [install](install.md)<!--r701349874799--> 3.1 · 1 ~ 3 절 |
 | 개발 기록 | `Works/` · `Analysis/` · `Decisions/` 에 버린 대안과 그때의 사실이 그대로 있다 | 「지금 어떻게 하나」는 `Guide/` 가 갖는다 — 기록을 절차로 읽지 않는다 |
 
 ## 3. 문서 속 커밋 번호 — 대응표로 푼다
@@ -99,6 +100,8 @@ git show FETCH_HEAD:commit_map.tsv | grep '^8d6f339f'
 번호만 실려 있다 — 뺀 문서의 경로 · 제목은 싣지 않는다.
 
 ## 변경이력
+
+- **2026-12-01 (2차)** — 알려진 한계에 «두 줄 채택(Claude · plugin 만)» 행을 더했다 — 그 길이 놓지 않는 것과 PyYAML · 전부 받는 길(대기열 `Q-538` · [OC-0048]<!--r279413549044--> · Claude Opus 5.5). 1 절의 «앞으로 진행할 부분» 은 시험 회차 뒤에 고친다.
 
 - **2026-12-01** — 1 절 «실행 도구» 행의 hook 문장을 «`python` 을 먼저, 없으면 `python3`» 로 고치고 알려진 한계 «hook 의 `python` 명령» 행을 걷었다 — 2026-11-30 Mac 회차가 `python3` 만으로 hook 이 도는 것을 쟀다. «Claude 설정 폴더 바꾸기» 행에 그 회차의 관찰(빈 설정 폴더로 연 세션에도 기본 폴더의 전역 지침이 실렸다)을 날짜와 함께 더했다. 경위: [public_release 진척](../Works/public_release/work_task.md)<!--r917204758454--> «Mac 회차» 12 · 13 · 대기열 `Q-375` (Claude Opus 5.5)
 

@@ -31,7 +31,7 @@ Mac 재측정의 시험 여섯(macOS 임시 폴더 링크)은 시험 쪽이라 �
 | Phase | [public_export Phase 16](../../Implementation/deploy/public_export/feature_task/phase_16.md)<!--r880631536050--> · [Phase 17](../../Implementation/deploy/public_export/feature_task/phase_17.md)<!--r859074257451--> · [seed_tool Phase 17](../../Implementation/documentation_system/seed_tool/feature_task/phase_17.md)<!--r134795173208--> · [asset_sync Phase 15](../../Implementation/deploy/asset_sync/feature_task/phase_15.md)<!--r819915079476--> · [doc_checker Phase 311](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_311.md)<!--r455465792467--> |
 | 설계 | 배포 설계 140(14.5 · 14.7) · 030(«설치된 CLI 에만») · 도구 설계 160 · 문서체계 설계 031(DD-DS-13 한 행) |
 | 판 | 그대로(`v8.329`) — 결함 고침과 시험만 바뀌었다 · 따르는 저장소 판 따라잡기는 해당 없음 |
-| 남은 것 | 대기열 [Q-539]<!--r418535474518-->(관문 속도 · 흔들림 · `Q-535` 를 받는다) · `Q-373` · 사이트의 운영 공개 범위(사이트 저장소로) · 출력 `--clean`(사람 승인 뒤) |
+| 남은 것 | 대기열 [Q-539](entry_2026-12-01_q539_export_gate_stability.md)<!--r418535474518-->(관문 속도 · 흔들림 · `Q-535` 를 받는다) · `Q-373` · 사이트의 운영 공개 범위(사이트 저장소로) · 출력 `--clean`(사람 승인 뒤) |
 
 ## 용어 요약표
 

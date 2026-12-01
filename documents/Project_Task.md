@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **내보내기 관문 · 깨끗한 clone 묶음** — 관문 속도 · 흔들림과 clone 의 밖 참조 ([Q-539]<!--r418535474518--> · [Q-535]<!--r725168485804--> · [Q-373]<!--r339687450590-->) | 작업 단계 — 코드 · 시험 | [진척](Works/export_gate_stability/work_task.md) · [Phase 03](Implementation/tag_tool/tag_peek/feature_task/phase_03.md) · [Phase 18](Implementation/deploy/public_export/feature_task/phase_18.md) · [Phase 73](Implementation/rule_monitoring/regression_tests/feature_task/phase_73.md) · [Phase 312](Implementation/rule_monitoring/doc_checker/feature_task/phase_312.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -68,7 +67,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **811~840차** | 2026-11-25 ~ | 22 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
+| **811~840차** | 2026-11-25 ~ | 23 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |
 | 751~780차 | 2026-11-17 ~ 11-19 | 30 — 찼다 | [completed_751_780](Project_Task/completed_751_780.md)<!--r794636593997--> |
 | 721~750차 | 2026-11-14 ~ 11-17 | 30 — 찼다 | [completed_721_750](Project_Task/completed_721_750.md)<!--r543676638923--> |

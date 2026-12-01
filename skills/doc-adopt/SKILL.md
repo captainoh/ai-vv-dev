@@ -41,6 +41,8 @@ description: "Decide how to bring this documentation system into a project (seed
 ## 0. 게이트 — case 를 세지 않고 «상태» 를 잰다 [doc-adopt §0]<!--t322428296055-->
 
 ```text
+먼저 이 작업공간에 규격 저장소가 있나 ──그렇다──▶ 그것이 <ai_agent_skills> 다 · G0 를 묻지 않고 G1 로 (G2 는 🟢)
+              │ 아니오
 G0  Claude 에서 marketplace 로만 깔았나 ──그렇다──▶ 아래 «두 줄 채택» → G3 로 간다
               │ 아니오
 G1  이 장치에 배포기가 돌았나        ──아니오──▶ §1 장치를 세운다
@@ -81,7 +83,7 @@ Test-Path C:\<작업공간>\<저장소 폴더>\documents\documentation_system
 - **규격 저장소 자리** — 그 «Base directory» 의 두 단계 위다. 아래 명령의 `<ai_agent_skills>` 를 그 경로로 바꿔 친다. G1 · G2 는 건너뛴다 — 설치기 · 링크 · clone 이 들지 않는다.
 - **빠진 것을 사람에게 알린다** — 이 길은 작업 원칙(전역 지침의 merge-block) · 답변 형식(출력 스타일) · Claude 밖 CLI 배포를 놓지 않는다 · 검사에는 PyYAML 이 든다(`python -m pip install pyyaml`). 전부 받으려면 [doc-adopt §1]<!--r272759132355--> 설치기 길로 간다.
 - **사본은 고치지 않는다** — 원본은 공개본 저장소다. 다음 갱신(`/plugin marketplace update`)에 덮인다(overwrite).
-- 작업공간에 규격 저장소가 있으면 G0 는 «아니오» 다 — 그쪽이 먼저다.
+- **작업공간을 «먼저» 잰다** — G0 를 묻기 전에 아래 G2 명령으로 작업공간에 규격 저장소가 있나를 본다. 있으면 그것이 `<ai_agent_skills>` 이고 G0 는 묻지 않는다 — 깐 사본보다 그쪽이 먼저다([DD-SK-20]<!--r233496784526-->). «Base directory» 만 보고 사본으로 가지 않는다(2026-12-01 시험 회차에서 그렇게 갔다).
 
 **그래서 사람에게 물을 것이 다섯으로 준다**([doc-adopt §4]<!--r307686968480-->).
 

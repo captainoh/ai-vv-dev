@@ -42,7 +42,7 @@ def _put(p: Path, cmd: str) -> None:
 class TestFind(unittest.TestCase):
     def test_module_inherits_containing_config(self):
         with tempfile.TemporaryDirectory() as d:
-            top, mod = _repo(Path(d))
+            top, mod = _repo(Path(d).resolve())   # 찾는 함수는 git 최상위(실경로)를 돌려준다 — macOS 임시 폴더는 링크다(2026-11-30 Mac 회차)
             _put(top / CFG, "host")
             self.assertEqual(D.find(mod), top / CFG)
             self.assertEqual(S.reviewer_config(mod)["cmd"], "host")   # 손 검사기도 같은 함수

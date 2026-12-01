@@ -259,7 +259,7 @@ class TestCodeHeld(unittest.TestCase):
 
     def setUp(self):
         self._td = tempfile.TemporaryDirectory()
-        self.root = Path(self._td.name)
+        self.root = Path(self._td.name).resolve()   # 검사기 입구가 루트를 실경로로 풀어 넘긴다 — 가짜 지적 함수가 그것과 견준다(2026-11-30 Mac 회차)
         (self.root / "documents").mkdir()
         p = mock.patch.dict(C.CODE_SINCE, {"W99": "v8.279", "E99": "v8.280"}, clear=True)
         p.start()

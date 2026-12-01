@@ -694,7 +694,7 @@ class HookW21(W21Base):
         lim = L.read_limit(self.repo.orig)
         self.assertEqual(lim["value"], 9)
         self.assertIn(MA.rendered("H1.ledger_limit_set", open=1, limit=9, at=lim.get("at"), by=lim.get("by"),
-                                  path=L.config_path(self.repo.orig)), text)
+                                  path=L.config_path(self.repo.orig.resolve())), text)   # hook 은 실경로로 찍는다(2026-11-30 Mac 회차)
         self.assertIn(MA.rendered("H1.ledger_wave", wave=1, pos=1, total=1), text)
 
 

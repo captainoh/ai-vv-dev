@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, existsSync, rmSync, unlinkSync, utimesSync, symlinkSync } from "node:fs";
+import { realpathSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, existsSync, rmSync, unlinkSync, utimesSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import * as path from "node:path";
 
@@ -70,7 +70,8 @@ interface Fixture {
 }
 
 function plant(): Fixture {
-  const root = mkdtempSync(path.join(tmpdir(), "chain-review-test-"));
+  // real path: the engine reads only the work folders git lists (real paths) — the macOS temp folder is a link (2026-11-30 Mac round)
+  const root = mkdtempSync(path.join(realpathSync(tmpdir()), "chain-review-test-"));
   const repo = path.join(root, "repo");
   mkdirSync(repo);
   g(repo, "init", "-q", "-b", "main");

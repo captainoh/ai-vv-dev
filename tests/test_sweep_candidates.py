@@ -70,8 +70,9 @@ class TestPlaces(unittest.TestCase):
             (Path(td) / "documents").mkdir()
             (Path(td) / "documents/Tag.md").write_text(DICT, encoding="utf-8")
             got = S.read_places(Path(td))
-            self.assertEqual((Path(td) / "documents/c.md", "(파일)"), got["109324729036"])
-            self.assertEqual((Path(td) / "documents/d.md", "2.3 옛 절"), got["111111111111"],
+            real = Path(td).resolve()   # 사전의 파일 칸은 실경로로 푼다 — macOS 임시 폴더는 링크다(2026-11-30 Mac 회차)
+            self.assertEqual((real / "documents/c.md", "(파일)"), got["109324729036"])
+            self.assertEqual((real / "documents/d.md", "2.3 옛 절"), got["111111111111"],
                              "7열 옛 판의 파일 칸을 못 읽었다")
 
 

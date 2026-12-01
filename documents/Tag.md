@@ -520,6 +520,7 @@ tag: t299259570106
 | IT-50 | `591547388885` | IT-50 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 4 |
 | IT-51 | `798593406832` | IT-51 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 3 |
 | IT-52 | `158644599342` | IT-52 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 7 |
+| IT-53 | `577045571424` | IT-53 |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 5 |
 | Integration_Test | `233517272191` |  |  | 수동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | (파일) | 15 |
 | Integration_Test §1 | `174842774702` | Integration_Test |  | 자동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 1. 접점 지도 — 무엇이 무엇과 맞물리나 | 1 |
 | Integration_Test §2 | `716408385624` | Integration_Test |  | 자동 | [Integration_Test.md](Integration_Test/Integration_Test.md) | 2. 시험 항목 | 1 |
@@ -1176,7 +1177,7 @@ tag: t299259570106
 | SR-246 | `109185877694` | SR-246 |  | 수동 | [040_review_screen.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md) | SR-246 · 사람은 진행 상태의 머리 표를 꾸민 꼴로 보… | 18 |
 | SR-247 | `139490310639` | SR-247 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-247 · 이번 변경에서 연 작업이 «진행 중» 에 등… | 22 |
 | SR-248 | `695011476019` | SR-248 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-248 · 작업 단위를 열고 작업 절차 skill 을 … | 17 |
-| SR-249 | `749307026202` | SR-249 |  | 수동 | [018_spec_link.md](SyRS/000_SyRS_ai_agent_skills/018_spec_link.md) | SR-249 · Claude 에서 plugin 으로 깐 규격… | 16 |
+| SR-249 | `749307026202` | SR-249 |  | 수동 | [018_spec_link.md](SyRS/000_SyRS_ai_agent_skills/018_spec_link.md) | SR-249 · Claude 에서 plugin 으로 깐 규격… | 17 |
 | SR-25 | `850340688487` | SR-25 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-25 · 외부 배포 플러그인 관리 | 13 |
 | SR-26 | `363013313210` | SR-26 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-26 · 프로젝트 소스 코드 이식 | 20 |
 | SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 86 |
@@ -4201,7 +4202,7 @@ tag: t299259570106
 | work_plan | `674622795492` |  |  | 수동 | [work_plan.md](Works/source_ref_keys_migration/work_plan.md) | (파일) | 2 |
 | work_plan | `675973835632` |  |  | 수동 | [work_plan.md](Works/tag_id_index/work_plan.md) | (파일) | 8 |
 | work_plan | `677443126089` |  |  | 수동 | [work_plan.md](Works/powershell51_parse_failure/work_plan.md) | (파일) | 10 |
-| work_plan | `678997257551` |  |  | 수동 | [work_plan.md](Works/plugin_two_line_adoption/work_plan.md) | (파일) | 7 |
+| work_plan | `678997257551` |  |  | 수동 | [work_plan.md](Works/plugin_two_line_adoption/work_plan.md) | (파일) | 8 |
 | work_plan | `679324046182` |  |  | 수동 | [work_plan.md](Works/type_moc_template/work_plan.md) | (파일) | 5 |
 | work_plan | `680386023221` |  |  | 수동 | [work_plan.md](Works/tag_notation_by_position/work_plan.md) | (파일) | 5 |
 | work_plan | `680562597098` |  |  | 수동 | [work_plan.md](Works/id_width_to_project/work_plan.md) | (파일) | 2 |

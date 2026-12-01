@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 쉬운 설치 — plugin 두 줄로 채택까지 · 배포 문구 · 대기열 등록의 작은 지시(묶음 가 · Q-538 · Q-534 · Q-540) | 계획 단계 — 사람의 답을 기다림 | [work_task](Works/plugin_two_line_adoption/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

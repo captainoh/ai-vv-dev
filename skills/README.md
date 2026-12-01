@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-08-14
+updated: 2026-12-01
 status: reviewed
 ---
 
@@ -29,5 +29,5 @@ skills/<skill_name>/
 | 등록·배포 절차 | [`Guide/workflow`](../documents/Guide/workflow.md)<!--r812776368279--> 의 [신규스킬추가](../documents/Guide/workflow.md)<!--r306856030345--> |
 | 인식 확인 | [`Guide/verify`](../documents/Guide/verify.md)<!--r285635143294--> 의 [호출로확인](../documents/Guide/verify.md)<!--r648752998348--> — **직접 호출**로 한다 |
 
-> 배포: Antigravity/Codex 는 `install` 이 junction. Claude 는 `.claude-plugin` 패키징으로 로드.
+> 배포: Codex 는 `install` 이 junction · Antigravity 는 `install` 이 복사(per-item copy) · Claude 는 plugin(`.claude-plugin`)이 원본을 바로 읽는다.
 > 상세는 [`SDD_deploy`](../documents/SDD/010_SDD_deploy.md)<!--r993724034032-->.

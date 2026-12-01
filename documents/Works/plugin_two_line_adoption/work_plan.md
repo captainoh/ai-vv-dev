@@ -19,22 +19,22 @@ tag: t678997257551
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/018_spec_link.md`(새 요구 — 물음 2) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(출처 행) · `documents/SyRS/CHANGELOG.md` |
 | **변경 대상** | `documents/Decisions/0047_plugin_install_spec_root.md`(새 ADR · 번호는 가칭 — 장부 밖이라 조정자 AI 세션이 확인) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/150_spec_repo_link.md`(규격 자리 풀기) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/010_SDD_deploy/030_deployer.md`(211행 자산 표 · plugin 만의 채택 길) · `documents/SDD/010_SDD_deploy/CHANGELOG.md` · `documents/SDD/030_SDD_skills/010_scope.md`(자리표의 뜻) · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
-| **변경 대상** | `hooks/session_handoff_notice.py`(`hook H1` — 규격 자리 알림 · 물음 1 (가)일 때) · `tests/test_hook_handoff_units.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` |
 | **변경 대상** | `skills/doc-adopt/SKILL.md`([doc-adopt §0]<!--r322428296055--> 게이트 G1 · G2 · [doc-adopt §2]<!--r316137370207--> 설치기 경고) |
 | **변경 대상** | `documents/Guide/install.md`(두 줄 채택 절) · `documents/Guide/support_and_limits.md`(55행 지원 수준) · `documents/Guide/application_scope.md`(SR-84 를 가리키는 자리) · `README.md`(120행 «앞으로 진행할 부분» · 설치 요약) |
 | **변경 대상** | `documents/Integration_Test/Integration_Test.md`(새 시험 항목 — 두 줄 채택) |
-| **변경 대상** | `documents/Implementation/deploy/asset_sync/feature_task/` · `documents/Implementation/rule_monitoring/hooks/feature_task/` · `documents/Implementation/skills/doc_procedure/feature_task/` · `documents/Implementation/documentation_system/doc_rules/feature_task/`(Phase 넷 · 번호는 장부) · 이 폴더의 작업 문서 셋 |
-| **고칠 안만** | skill 열여섯(`doc-adopt` 밖)과 부속 여섯 파일의 `<ai_agent_skills>` 자리표 — 물음 1 이 (나)이면 «변경 대상» 으로 옮긴다(5 절 표) |
+| **변경 대상** | `documents/Implementation/deploy/asset_sync/feature_task/` · `documents/Implementation/skills/doc_procedure/feature_task/` · `documents/Implementation/documentation_system/doc_rules/feature_task/`(Phase 셋 · 번호는 장부) · 이 폴더의 작업 문서 셋 |
+| **고칠 안만** | skill 열여섯(`doc-adopt` 밖)과 부속 여섯 파일의 `<ai_agent_skills>` 자리표 — 물음 1 이 (다)라 고치지 않는다 |
+| **고칠 안만** | (가) 보조 — 시험 회차에서 marketplace 사본의 «Base directory» 줄이 서지 않으면 `hooks/session_handoff_notice.py` · `tests/test_hook_handoff_units.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` 과 Phase 하나(`rule_monitoring/hooks`)가 «변경 대상» 으로 들어온다(물음 1) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 예정 셋 지우기 · 닫기) · 완료 이력 새 항목과 색인 · Phase 색인 네 벌 · `documents/Works/README.md` · Tag 사전 · 신선도 기준선(`documents/.doc_provenance.json`) · 체계 변경이력 색인(`documentation_system/CHANGELOG.md`) · 이행표(`migration_table.md`) · `documents/Traceability.md` · 사슬 집계 |
 | **손대지 않는 것** | 묶음 나(`aas_worker_20261201_2` · [Q-539]<!--r418535474518--> · Q-373)의 파일 — `scripts/export_public.py` · `tests/test_export_public.py` · `obsidian/tag-peek/` · `scripts/check_docs.py` 의 `D6` · `D37` · `R3` 처리 · 요구 [SR-84]<!--r447547107633--> 문장(물음 2 (가)일 때) · [ADR-0036](../../Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308-->(박제) · 박제(지난 `walkthrough` · 완료 항목 · `public_release` 계획서) · 원래 작업 폴더 · 공개본 저장소 · 다른 저장소 |
-| **제공 · 필요** | 제공 — 낱말 «plugin 자리»(GitHub marketplace 로 깐 규격 사본) · «두 줄 채택» · `hook H1` 의 규격 자리 알림 줄 · 필요 — `${CLAUDE_PLUGIN_ROOT}`(Claude 가 hook 명령에서 푼다) · 요구 [SR-84]<!--r447547107633--> · [SR-89]<!--r482523507459--> · [SR-100]<!--r405296724713--> · 시나리오 [OC-0012]<!--r673771277108--> · [OC-0044]<!--r242783410934--> |
-| **필요한 번호** | 시나리오 1 · 요구 1 · 설계 항목 1 ~ 2 · 시험 항목 1 · Phase 4 · 대기열 0 · ADR 1(장부 밖) — 받지 않았다 · 5 절 표 |
+| **제공 · 필요** | 제공 — 낱말 «plugin 자리»(GitHub marketplace 로 깐 규격 사본) · «두 줄 채택» · 자리표 `<ai_agent_skills>` 의 둘째 풀이(skill 자리의 두 단계 위) · 필요 — Claude 가 skill 본문 앞에 붙이는 «Base directory for this skill» 줄 · 요구 [SR-84]<!--r447547107633--> · [SR-89]<!--r482523507459--> · [SR-100]<!--r405296724713--> · 시나리오 [OC-0012]<!--r673771277108--> · [OC-0044]<!--r242783410934--> |
+| **필요한 번호** | 시나리오 1 · 요구 1 · 설계 항목 1 ~ 2 · 시험 항목 1 · Phase 3 · 대기열 0 · ADR 1(`0047` · 장부 밖) — 받지 않았다 · 5 절 표 |
 | **사슬 항목** | 새로 — `OC` 1 · `SR` 1 · `DD` 1 ~ 2 · `IT` 1 · 그대로 — 요구 [SR-84]<!--r447547107633-->(물음 2) · [SR-100]<!--r405296724713--> · 시나리오 [OC-0012]<!--r673771277108--> · [OC-0044]<!--r242783410934--> |
 | **사슬 층 · 멈출 자리** | 0 실측 → 1 `Q-534` 한 줄 → 2 체계 [작은지시]<!--r330907604190--> → 멈춤 «`OCD` 승인» → 멈춤 «`SyRS` 승인»(ADR 함께) → 멈춤 «`SDD` 승인» → 코드 · skill · 안내 → 멈춤 «시험 계획 승인» → 시험 회차 → 판 · 들이기 — 6 절 |
 | **판 올림 예측** | 올림 — 한 번 · 체계에 «작업 폴더 없이 되는 일» 이 하나 늘고(`Q-540`) 채택 길이 하나 는다(`Q-538`) · 번호는 들이기 차례 — 7 절 |
-| **검사 무게** | 무겁다 — hook 코드와 시험을 고친다(13단계 회귀) · 표면 검토는 `OCD` · `SyRS` · `SDD` · 시험 계획 넷 |
+| **검사 무게** | 보통 — 코드를 고치지 않는다 · `skills/` 를 고쳐 13단계 회귀가 돈다 · 표면 검토는 `OCD` · `SyRS` · `SDD` · 시험 계획 넷 |
 | **승인** | 사슬 문서(`OCD` · `SyRS` · `SDD` · 시험 계획) 승인 · 공개본 push · tag · 되돌리기 어려운 일은 사람이 이 창에 직접 · 작업 문서 승인 · 커밋 · 작은 판단은 조정자 AI 세션(사람 «둘 다 Q-375 처럼 (Recommended)») |
-| **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 묶음의 계획 · 실측 · 경위는 이 폴더 · 만드는 차례는 Feature 넷의 Phase |
+| **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 묶음의 계획 · 실측 · 경위는 이 폴더 · 만드는 차례는 Feature 셋의 Phase |
 | **자리 판정** | `doc-place` — 체계 · skill · hook · 배포는 계속 산다(`Implementation`) · 세 대기열 항목을 묶은 계획과 실측은 끝난다(`Works`) |
 | **진척** | [work_task.md](work_task.md)<!--r269497028730--> · 결과는 [walkthrough](walkthrough.md)<!--r952635811330--> |
 | **작성** | 2026-12-01 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261201` · 묶음 가) |
@@ -101,7 +101,7 @@ tag: t678997257551
 | 요구 `SR` | 1 | «Claude 에서 plugin 으로 깐 사본은 작업공간 밖이어도 규격 저장소로 선다 — 그 자리를 세션이 안다» — [SR-84]<!--r447547107633--> 를 넓히지 않는다 |
 | 설계 항목 `DD` | 1 ~ 2 | 규격 자리 풀기(감시 설계 `150_spec_repo_link`) · 두 줄 채택의 배포 꼴(배포 설계 `030_deployer` — 기존 항목 고침으로 될 수 있다) |
 | 시험 항목 `IT` | 1 | 두 줄 채택 — 빈 설정에서 skill 하나가 스크립트를 부르고 검사가 돈다 |
-| Phase | 4 | `deploy/asset_sync` · `rule_monitoring/hooks` · `skills/doc_procedure` · `documentation_system/doc_rules` |
+| Phase | 3 | `deploy/asset_sync` · `skills/doc_procedure` · `documentation_system/doc_rules` — (가) 보조가 들어오면 `rule_monitoring/hooks` 하나가 는다 |
 | 대기열 `Q` | 0 | 셋을 닫는다 |
 | ADR | 1 | 장부 밖 — 지금 다음 빈 번호는 `0047` 이다(조정자 AI 세션이 확인) |
 
@@ -115,11 +115,11 @@ tag: t678997257551
 | 1 | `skills/README.md` 32행 — `Q-534` | skill 안내 | 없다(조정자 승인) |
 | 2 | 체계 [작은지시]<!--r330907604190--> 에 대기열 등록 한 줄 · 용어표 — `Q-540` | 체계(규범 · 사슬 밖) | 조정자 AI 세션의 내용 검토(위임) |
 | 3 | 새 시나리오 — 행위자 · Trigger · 흐름 · 어긋날 때(PyYAML 없음 · 작업 원칙 안 실림 · hook 이 안 돎) | `OCD` | **멈춤 «OCD 승인»(사람)** |
-| 4 | 새 요구 · 출처 행 · 새 ADR(`${CLAUDE_PLUGIN_ROOT}` 를 hook 이 푸는 자리로 · ADR-0036 안 B 는 보류 그대로) | `SyRS` · ADR | **멈춤 «SyRS 승인»(사람 — ADR 을 함께 본다)** |
+| 4 | 새 요구 · 출처 행 · 새 ADR(자리표를 «skill 자리의 두 단계 위» 로도 푼다 · ADR-0036 안 B 는 보류 그대로) | `SyRS` · ADR | **멈춤 «SyRS 승인»(사람 — ADR 을 함께 본다)** |
 | 5 | 규격 자리 풀기 설계 항목 · 배포 표의 Claude 칸 · skill 범위의 자리표 뜻 | `SDD` | **멈춤 «SDD 승인»(사람)** |
-| 6 | `hook H1` 알림 줄 · 메시지 두 벌 · 시험 · `doc-adopt` G1 · G2 · 안내 넷 · Phase 넷 | 구현 | 없다(조정자 승인) |
+| 6 | `skills/README.md` 의 자리표 풀이 한 줄 · `doc-adopt` G1 · G2 · 안내 넷 · Phase 셋 | 구현 | 없다(조정자 승인) |
 | 7 | 두 줄 채택 시험 항목 | 시험 계획 | **멈춤 «시험 계획 승인»(사람)** |
-| 8 | 시험 회차(빈 설정 세션) — 결과는 박제 | 시험 결과 | 결과 보고(조정자) |
+| 8 | 시험 회차(빈 설정 세션) — marketplace 사본의 skill 에 «Base directory» 줄이 붙는지 함께 본다 · 결과는 박제 | 시험 결과 | 결과 보고(조정자) · 줄이 서지 않으면 (가) 보조를 더하고 다시 묻는다 |
 | 9 | 판 · 들이기 · 마감 | — | 들이기 차례(조정자) |
 
 - **층마다 표면 검토를 턴 안에서 돌리고** 물음 · 지적의 내용을 보고에 담는다([doc-work §1.8]<!--r408603174538-->).
@@ -137,6 +137,7 @@ tag: t678997257551
 
 **답(2026-12-01 · 조정자 전달)**: 사람 «전부 권고 · 겹침 허용» — 물음 일곱 모두 (가)다. 물음 1 은 실측 M3 이 안 서면 다시 묻는다.
 조정자 판단: 착수 들이기 때 예정 셋을 지우고 닻을 이 계획서 절 제목으로 옮긴다 · ADR 번호는 `0047`.
+**바뀐 답(2026-12-01 · 조정자 전달)**: 물음 1 은 사람 «(다)로 바꿈» — 실측 M2 에서 셋째 길이 보였다(진척 «실측 2차» 절). 아래 물음 1 의 (다)다.
 
 ### 물음 1 — skill 이 plugin 사본의 스크립트를 어떻게 찾나
 
@@ -147,6 +148,15 @@ tag: t678997257551
 
 - 근거: (가)는 CLI 에 매이지 않는 글을 지키고([ADR-0036](../../Decisions/0036_link_spec_repo_into_workspace.md)<!--r506130074308--> 안 A 의 근거), Claude 가 이미 푸는 자리(hook 명령)만 쓴다.
 - 확신도: (가)가 서는지는 실측 M3 이 가른다 — 모른다. M2 가 서고 M3 이 안 서면 (나)로 다시 묻는다.
+
+**(다) — 정한 길(2026-12-01 · 사람 «(다)로 바꿈»)**
+
+| 안 | 무엇 | 고치는 곳 | 대가 |
+|---|---|---|---|
+| **(다) 정함** | 자리표 `<ai_agent_skills>` 를 «작업공간의 규격 저장소 — 없으면 이 skill 자리의 두 단계 위» 로 푼다 · Claude 가 skill 본문 앞에 «Base directory for this skill» 을 붙이므로 AI 가 그 자리를 안다 · skill 글 · hook 은 그대로 | skill 범위 설계의 자리표 뜻 · `skills/README.md` 한 줄 | 그 줄이 Claude 의 동작이라 판이 바뀌면 사라질 수 있다 · 작업공간에 규격 저장소가 있으면 그쪽이 먼저다 |
+
+- 근거: 실측 M3 · M2(진척 «실측 2차» 절) — hook 줄도 서지만, hook 은 문서 체계 밖에서 말하지 않아 채택 전 저장소에서는 문턱을 옮겨야 한다. (다)는 hook · python 에 기대지 않는다.
+- 확인 조건(조정자 권고의 꼴 «(다)로 바꾸고, (가)는 시험 회차 결과에 따라 보조로만 둔다»): «Base directory» 줄은 시험용 plugin 과 directory 원본 plugin 에서만 보았다 — 시험 회차(6 절 차례 8)에서 marketplace 사본의 skill 로 다시 본다. 서지 않으면 (가)를 보조로 더하고 머리글의 «고칠 안만» 둘째 행이 «변경 대상» 으로 옮겨진다.
 
 ### 물음 2 — 요구 [SR-84]<!--r447547107633--> 와의 관계
 
@@ -213,15 +223,17 @@ tag: t678997257551
 | 판 올림 | 따르는 저장소마다 판 따라가기(skill `doc-edition`) — 이행표 «이행 없음» 이면 판 표기만 |
 | `Q-540` | 따르는 저장소의 대기열 등록이 규격으로 작은 지시가 된다 — `cloudflare_proj` 의 `Q-24` 꼴이 전례에서 규칙으로 선다 |
 | `doc-adopt` · 안내 | 새로 채택하는 저장소가 두 줄 길을 받는다 · 이미 채택한 저장소는 바뀌지 않는다 |
-| `hook H1` 알림 줄 | 작업공간에 규격 저장소가 있으면 줄을 내지 않는다(물음 1 (가)) — 지금 장치의 세션에는 보이는 차이가 없다 |
+| 자리표의 둘째 풀이 | 작업공간에 규격 저장소가 있으면 그쪽이 먼저다(물음 1 (다)) — 지금 장치의 세션에는 보이는 차이가 없다 |
 | 공개본 | 들인 뒤의 내보내기 · push · tag 는 이 묶음 밖 — 사람과 묶음 나의 몫 |
 
 ## 10. 검증 · 되돌리기
 
-- 검증: `check_all` 전 단계 · `hook H1` 시험 · 표면 검토 넷 · 시험 회차(빈 설정 세션에서 두 줄 → skill 하나가 스크립트를 부른다 → `check_docs` 가 돈다).
-- 되돌리기: Phase 마다 커밋이 하나 이상이라 그 커밋을 되돌린다. `hook H1` 의 알림 줄은 함수 하나를 지우면 걷힌다. 판 올림은 들이기 커밋에 묶인다.
+- 검증: `check_all` 전 단계 · 표면 검토 넷 · 시험 회차(빈 설정 세션에서 두 줄 → skill 하나가 스크립트를 부른다 → `check_docs` 가 돈다).
+- 되돌리기: Phase 마다 커밋이 하나 이상이라 그 커밋을 되돌린다. 자리표의 둘째 풀이는 `skills/README.md` 한 줄과 설계 한 문장을 걷으면 된다. 판 올림은 들이기 커밋에 묶인다.
 
 ## 변경이력
+
+- **2026-12-01 (4차)** — 물음 1 을 (다)로 — 사람 «(다)로 바꿈»(조정자 전달) · 8 절에 (다)와 확인 조건 · 머리글 «변경 대상» 에서 (가)에만 쓰이던 hook · 시험 · 메시지 두 벌과 Phase 하나를 걷고 «고칠 안만» 에 보조로 남김 · 5 · 6 · 9 · 10 절을 맞춤(Claude Opus 5.5).
 
 - **2026-12-01 (3차)** — 착수 들이기 — 대기열 `Q-538` · `Q-534` · `Q-540` 의 예정 칸을 지우고 그 닻을 1 절 제목 · 1 절 `Q-534` 줄 · 8 절 물음 7 제목으로 옮겼다(조정자 «착수 차례» · Claude Opus 5.5).
 

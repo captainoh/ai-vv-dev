@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| Chain Review 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게(`Q-542`) | 작업 단계 — SDD `DD-SK-14` 승인 앞 · Phase 306 · 판 안 올림 | [work_task](Works/chain_review_history_repo/work_task.md) |
 | 두 줄 채택의 세션 회차 — GitHub 사본 꼴로 마저 잰다(대기열 `Q-541` · 시험 `IT-53`) · 덧일 약자 `et` | 계획 단계 | [진척](Works/plugin_two_line_session_round/work_task.md)<!--r484394869942--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —

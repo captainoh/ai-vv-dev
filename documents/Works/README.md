@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-01
+updated: 2026-12-02
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -281,6 +281,7 @@ tag: t489237488650
 | `chain_ownership_rule` | [사슬 규칙을 «방향» 에서 «소유» 로](chain_ownership_rule/walkthrough.md)<!--r122590050458--> | 2026-08-23 |
 | `chain_review_app` | [사슬 문서 검토 앱(aas 묶음 마) `Q-461`](chain_review_app/walkthrough.md)<!--r918581391357--> | 2026-11-17 |
 | `chain_review_base_fix` | [검토 화면(Chain Review)의 기준 가지 · 느린 첫 읽기 고침 `Q-463`](chain_review_base_fix/walkthrough.md)<!--r929617313004--> | 2026-11-17 |
+| `chain_review_history_repo` | [검토 화면(Chain Review) 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게](chain_review_history_repo/walkthrough.md)<!--r849182232205--> | 2026-12-02 |
 | `chain_review_layout_i18n` | [Q-512 + 검토 화면 layout 개편](chain_review_layout_i18n/walkthrough.md)<!--r756853981374--> | 2026-11-25 |
 | `chain_review_line_numbers` | [검토 화면(Chain Review) diff 에 줄 번호 · 문서 열기 고르기 `Q-464`](chain_review_line_numbers/walkthrough.md)<!--r496360397372--> | 2026-11-17 |
 | `chain_review_newtab` | [검토 화면(Chain Review) 새 창에 빈 탭이 생기는 결함](chain_review_newtab/walkthrough.md)<!--r631999212961--> | 2026-11-17 |
@@ -505,6 +506,7 @@ tag: t489237488650
 | `plain_ref_check` | [밖 참조의 «평문형» 을 기계가 짚게 한다 — 결과](plain_ref_check/walkthrough.md)<!--r865220421415--> | 2026-09-12 |
 | `plain_section_key_widening` | [평문 절 참조를 갱신형 본문까지 쟀다](plain_section_key_widening/walkthrough.md)<!--r576540220932--> | 2026-08-25 |
 | `plugin_two_line_adoption` | [쉬운 설치 · plugin 두 줄로 채택까지 (묶음 가)](plugin_two_line_adoption/walkthrough.md)<!--r952635811330--> | 2026-12-01 |
+| `plugin_two_line_session_round` | [두 줄 채택의 세션 회차](plugin_two_line_session_round/walkthrough.md)<!--r172701555669--> | 2026-12-02 |
 | `powershell51_parse_failure` | [Q-523 Windows PowerShell 5.1 에서 설치 스크립트 구문 분해 실패](powershell51_parse_failure/walkthrough.md)<!--r180594896487--> | 2026-11-23 |
 | `powershell_help_language` | [Q-520 PowerShell 주석 도움말을 표시 언어로](powershell_help_language/walkthrough.md)<!--r897140872828--> | 2026-11-23 |
 | `prefix_ref_retirement` | [접두형 은퇴](prefix_ref_retirement/walkthrough.md)<!--r882629775530--> | 2026-08-22 |

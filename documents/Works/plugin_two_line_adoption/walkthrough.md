@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-01
 status: skeleton
+tag: t952635811330
 ---
 
 # 결과 보고 — 쉬운 설치 · plugin 두 줄로 채택까지 (묶음 가)

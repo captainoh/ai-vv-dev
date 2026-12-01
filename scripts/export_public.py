@@ -307,16 +307,22 @@ def gate_anchors(repo: Path, copy: Path) -> Gate:
 
 BASELINE_DIR = "baseline"          # 출력 폴더 안의 기준 사본 — 정리하지 않은 clone
 SELF_CHECKS = {
-    "check_all": [sys.executable, "-X", "utf8", "scripts/check_all.py", "--root", "."],
-    # 🔴 `check_all` 은 미커밋 변경이 없으면 시험을 건너뛰므로 시험은 따로 돈다.
-    "tests": [sys.executable, "-m", "pytest", "tests", "-q", "-rfE", "-p", "no:cacheprovider"],
+    # 🔴 시험은 `check_all` 의 시험 단계로 돈다 — `--tests` 가 미커밋 변경과 무관하게 돌린다(Q-539 (3) · [SDD_deploy §14.5]<!--r278285981390-->).
+    #    조각 실행과 조각마다 따로 쓰는 임시 폴더를 그대로 받는다 — 내보내기 도구가 조각 실행을 다시 짓지 않는다.
+    #    종전(2026-12-01 까지)에는 `pytest` 를 한 프로세스로 따로 돌아 느렸고, 두 쪽이 사용자 임시 폴더를 함께 썼다.
+    "check_all": [sys.executable, "-X", "utf8", "scripts/check_all.py", "--root", ".", "--tests"],
 }
+# 기준 · 사본을 동시에 돌리고 각자 조각 실행 — 설계 결정(2026-12-01 측정 · [SDD_deploy §14.5]<!--r278285981390-->) · 조각 실행 꼴 관문에서 흔들림이 나오면 False(차례로)
+SIDE_BY_SIDE = True
+# 기준 결과를 다시 쓰는 자리 — 장치 설정 `out_root` 아래 · 회차 폴더 밖(Q-539 (2))
+BASELINE_CACHE = "baseline_cache"
 # 견줄 때 통째로 버리는 줄 — 시험 도구의 집계 줄과 `=` 로 둘러싼 구획 머리뿐이다(Q-539 (5) · 2026-12-01).
 #   🔴 «숫자 뒤 s» · «passed» 가 든 줄을 통째로 버리지 않는다 — 실패 줄의 이름(`test_5s`)이나
 #      메시지(«3 passed»)가 그 꼴을 품으면 사본에만 있는 실패를 놓친다. 걸린 시간은 아래 TIME_VALUE 로 «값만» 지운다.
 #   집계 줄은 실패 수가 실패 줄로 따로 나오므로 버려도 잃지 않는다 — 통과 · 건너뜀 수가 두 쪽에서 갈리는 것을 세지 않으려고 버린다.
 _TALLY_ITEM = r"\d+ (?:passed|failed|skipped|xfailed|xpassed|deselected|errors?|warnings?|rerun)"
-VOLATILE = re.compile(rf"^=+.*=+$|^=*\s*{_TALLY_ITEM}(?:,\s*{_TALLY_ITEM})*(?:\s+in\s+\S+)?\s*=*$")
+# 집계 줄 끝의 시간은 «in 12.3s» 에 1 분이 넘으면 «(0:23:24)» 꼴이 덧붙는다 — 그 꼬리도 집계 줄이다(2026-12-01 측정)
+VOLATILE = re.compile(rf"^=+.*=+$|^=*\s*{_TALLY_ITEM}(?:,\s*{_TALLY_ITEM})*(?:\s+in\s+\S+(?:\s+\(\d+:\d\d:\d\d\))?)?\s*=*$")
 TIME_VALUE = re.compile(r"(?<![\w.])\d+(?:\.\d+)?\s*(?:s|초|seconds)\b")
 SHARD_TALLY = "check_all.shards"     # `check_all` 의 조각 집계 줄 — 집계 줄과 같다
 # 정리가 만드는 알려진 차이([SDD_deploy §14.5]<!--r278285981390--> · 2026-11-30) — 이 셋에 그친다. 넓히면 진짜로 늘린 지적이 묻힌다.
@@ -381,7 +387,37 @@ def compare_self_checks(base: str, copy: str, base_root: Path, copy_root: Path, 
     return sorted(extra.elements())
 
 
-def gate_self(repo: Path, copy: Path, work: Path, rules: Rules, known_dead: Path | None = None) -> Gate:
+def env_fingerprint(repo: Path) -> str:
+    """기준 결과를 다시 쓰는 열쇠의 «환경» 몫 — Python · Node 판 · 운영체제 · 작업공간의 형제 저장소 목록.
+
+    🔴 정리 규칙은 넣지 않는다 — 날 출력에 규칙을 걸지 않고 견줄 때 두 쪽에 건다(사람 «전부 권고» 2026-12-01 · 계획 물음 3).
+    🔴 형제 저장소 목록이 든다 — 작업공간 밖 clone 이면 늘 나는 지적이 있어 기준 결과가 그것에 따라 달라진다(2026-10-27 실측).
+    """
+    import platform
+    try:
+        node = subprocess.run(["node", "--version"], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        node = ""
+    try:
+        import check_docs as _CD                    # noqa: PLC0415 — 형제 저장소를 «발견» 하는 자리는 하나다
+        siblings = sorted(_CD._sibling_repo_names(repo))
+    except Exception:                               # noqa: BLE001 — 못 구하면 빈 목록으로 열쇠를 짓는다
+        siblings = []
+    blob = json.dumps({"python": sys.version.split()[0], "node": node, "os": platform.platform(),
+                       "siblings": siblings}, sort_keys=True)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def baseline_cache_dir(repo: Path, rules: Rules) -> Path | None:
+    """기준 결과의 자리 — `<out_root>/baseline_cache/<원본 커밋 12>_<환경 12>/`. `out_root` 가 없으면 None(다시 쓰지 않는다)."""
+    if not rules.out_root:
+        return None
+    sha = _git("rev-parse", REF, cwd=repo).strip()
+    return Path(rules.out_root) / BASELINE_CACHE / f"{sha[:12]}_{env_fingerprint(repo)[:12]}"
+
+
+def gate_self(repo: Path, copy: Path, work: Path, rules: Rules, known_dead: Path | None = None,
+              reuse: bool = True) -> Gate:
     """공개본 자체 — 정리하지 않은 기준 사본보다 지적 · 실패한 시험이 «늘지 않아야» 한다(SR-138 · 설계 그대로).
 
     🔴 «exit 0» 으로 재지 않는다 — 작업공간 밖의 새 clone 이면 늘 나는 것(형제 저장소 링크 · git 밖 파일)까지
@@ -390,7 +426,11 @@ def gate_self(repo: Path, copy: Path, work: Path, rules: Rules, known_dead: Path
     # 🔴 기준 사본을 사본과 «다른 부모» 아래에 둔다 — 시험 몇은 저장소의 부모 폴더에 탐침을 만든다
     #    (`../ws_probe_skill`). 같은 부모에서 둘이 동시에 돌면 서로의 탐침을 건드려 사본 쪽만 실패했다(2026-10-27 재실측).
     base = work.parent / BASELINE_DIR / "repo"
-    if not base.exists():
+    # 기준 결과는 원본 커밋 · 환경 지문이 같으면 다시 쓴다 — `--push` 는 다시 쓰지 않는다(Q-539 (2) · [SDD_deploy §14.5]<!--r278285981390-->)
+    cache = baseline_cache_dir(repo, rules)
+    cached = {n: (cache / f"{n}.txt").read_text(encoding="utf-8")
+              for n in SELF_CHECKS if reuse and cache and (cache / f"{n}.txt").is_file()}
+    if len(cached) < len(SELF_CHECKS) and not base.exists():
         subprocess.run(["git", "clone", "--no-local", "--quiet", "--single-branch", "--no-tags",
                         "--branch", REF, str(repo), str(base)], check=True, capture_output=True)
 
@@ -403,9 +443,20 @@ def gate_self(repo: Path, copy: Path, work: Path, rules: Rules, known_dead: Path
     copy_env = {**os.environ, KNOWN_DEAD_ENV: str(known_dead)} if known_dead else None
     report, extra = [], []
     for name, cmd in SELF_CHECKS.items():
-        with ThreadPoolExecutor(max_workers=2) as ex:
-            fb, fc = ex.submit(run, base, cmd), ex.submit(run, copy, cmd, copy_env)
-            b_out, c_out = fb.result(), fc.result()
+        if name in cached:
+            b_out, c_out = cached[name], run(copy, cmd, copy_env)
+            report.append(DL.t("export.baseline_reused", name=name, where=cache))
+        elif SIDE_BY_SIDE:
+            with ThreadPoolExecutor(max_workers=2) as ex:
+                fb, fc = ex.submit(run, base, cmd), ex.submit(run, copy, cmd, copy_env)
+                b_out, c_out = fb.result(), fc.result()
+        else:
+            b_out = run(base, cmd)
+            c_out = run(copy, cmd, copy_env)
+        if name not in cached and cache:
+            cache.mkdir(parents=True, exist_ok=True)
+            _write(cache / f"{name}.txt", b_out)        # 날 출력 — 규칙은 견줄 때 건다
+        # 기준 쪽 자리는 다시 쓴 결과든 새 결과든 같은 꼴로 지운다 — 다시 쓴 결과는 그때의 기준 사본 자리를 담는다
         more = compare_self_checks(b_out, c_out, base, copy, rules)
         extra += [f"[{name}] {ln}" for ln in more]
         report.append(f"== {name} — 사본에만 {len(more)}줄\n" + "\n".join(more))
@@ -1093,12 +1144,27 @@ def main() -> int:
                     help=DL.t("export.help.verify"))
     ap.add_argument("--source", default=None,
                     help=DL.t("export.help.source"))
+    ap.add_argument("--retry", type=Path, default=None, metavar=DL.t("export.help.metavar_out"),
+                    help=DL.t("export.help.retry"))
     a = ap.parse_args()
     repo = a.repo.resolve()
     DL.bind(repo)
     if a.clean:                                     # 출력을 지우는 길은 이것 하나다([DD-TM-10]<!--r500991567046-->)
         return clean(repo, a.clean, load_rules(a.config or repo / "local.config.yaml"))
     config = a.config or repo / "local.config.yaml"
+    if a.retry:                                     # 흔들린 관문만 다시 — 보낼 때는 늘 전부 다시 돈다(Q-539 (4))
+        if a.push or a.verify:
+            raise SystemExit(DL.t("export.retry_push_refused"))
+        rules = load_rules(config)
+        out = a.retry.resolve()
+        print(DL.t("export.output", out=out))
+        try:
+            return retry(a, repo, out, rules, rules_fingerprint(rules))
+        finally:
+            if a.keep:
+                print(DL.t("export.kept", out=out))
+            elif gone := sweep(out):
+                print(DL.t("export.swept", gone=" · ".join(gone)))
     rules = None
     if a.out:                                       # 0 자리를 본다 — 아무것도 만들기 전에(SR-169)
         out = a.out.resolve()
@@ -1134,6 +1200,81 @@ def main() -> int:
             print(DL.t("export.swept", gone=" · ".join(gone)))
 
 
+GATES_RECORD = "gates.json"   # 회차의 관문 기록 — 원본 커밋 · 규칙 지문 · 관문마다 통과 여부(Q-539 (4))
+
+
+def run_gates(a: argparse.Namespace, repo: Path, r: Export, work: Path, rules: Rules,
+              only: set[str] | None = None, kept: dict[str, bool] | None = None) -> list[tuple[str, Gate]]:
+    """관문 여섯을 그 차례로 — 열쇠와 결과의 짝. `only` 를 주면 그 열쇠만 돌고 나머지는 앞 회차 결과(`kept`)를 옮겨 적는다."""
+    def want(key: str) -> bool:
+        return only is None or key in only
+
+    def kept_gate(key: str, name: str) -> tuple[str, Gate]:
+        return key, Gate(name, bool((kept or {}).get(key)), DL.t("export.retry_kept"))
+
+    out: list[tuple[str, Gate]] = []
+    out.append(("secrets", gate_secrets(r.copy, rules, work)) if want("secrets")
+               else kept_gate("secrets", DL.t("export.gate_secrets")))
+    out.append(("personal", gate_personal(r.copy, rules)) if want("personal")
+               else kept_gate("personal", DL.t("export.gate_personal")))
+    out.append(("anchors", gate_anchors(repo, r.copy)) if want("anchors")
+               else kept_gate("anchors", DL.t("export.gate_anchors")))
+    if a.no_self:
+        out.append(("self", Gate(DL.t("export.gate_self"), False, DL.t("export.self_skipped"))))
+    elif want("self"):
+        out.append(("self", gate_self(repo, r.copy, work, rules, r.excluded_anchors, reuse=not a.push)))
+    else:
+        out.append(kept_gate("self", DL.t("export.gate_self")))
+    since = None
+    if rules.remote:
+        out.append(("continuity", check_continuity(r.copy, rules.remote)) if want("continuity")
+                   else kept_gate("continuity", DL.t("export.gate_continuity")))
+        # 검토 범위는 앞선 공개본 «뒤» 다 — 정리가 결정적이라 그 끝이 새 사본에 같은 SHA 로 있다([DD-TM-08]<!--r461320478885-->)
+        if _git_ok(r.copy, "rev-parse", "--verify", f"refs/remotes/public/{REF}"):
+            since = _git("rev-parse", f"refs/remotes/public/{REF}", cwd=r.copy).strip()
+    origins = origin_map(r.commit_map)              # 자리 · 보내기 결과에 원본 커밋을 함께 적는다(SR-164)
+    out.append(("review", gate_review(r.copy, repo / REVIEW_DIR, since, origins=origins)) if want("review")
+               else kept_gate("review", DL.t("export.gate_review")))
+    return out
+
+
+def record_gates(work: Path, repo: Path, fp: str, gates: list[tuple[str, Gate]]) -> None:
+    """회차의 관문 기록 — `--retry` 가 읽는다. 원본 커밋과 규칙 지문을 함께 둔다."""
+    _write(work / GATES_RECORD, json.dumps({
+        "source": _git("rev-parse", REF, cwd=repo).strip(), "fingerprint": fp,
+        "gates": {k: g.ok for k, g in gates}}, ensure_ascii=False, indent=1) + "\n")
+
+
+def retry(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str) -> int:
+    """흔들린 관문만 다시 돈다 — 앞 회차 출력을 받아, 원본 커밋과 규칙 지문이 같을 때만(Q-539 (4) · [SDD_deploy §14.5]<!--r278285981390-->).
+
+    🔴 다르면 다시 돌지 않고 까닭을 알린다(판정하지 않는다 — SR-28). 보낼 때(`--push`)는 이 길을 쓰지 않는다 — main 이 막는다.
+    🔴 관문이 스스로 다시 돌지 않는다 — 사람이 고른다. 흔들림이 기록에 남는다.
+    """
+    work = out / WORK_DIR
+    rec_file = work / GATES_RECORD
+    if not rec_file.is_file() or not (out / COPY_DIR).is_dir():
+        print(DL.t("export.retry_no_record", out=out))
+        return 1
+    rec = json.loads(rec_file.read_text(encoding="utf-8"))
+    source = _git("rev-parse", REF, cwd=repo).strip()
+    if rec.get("source") != source or rec.get("fingerprint") != fp:
+        print(DL.t("export.retry_mismatch", was=str(rec.get("source", ""))[:8], now=source[:8],
+                   same_rules="yes" if rec.get("fingerprint") == fp else "no"))
+        return 1
+    r = Export(copy=out / COPY_DIR, commit_map=out / COMMIT_MAP, excluded_anchors=out / EXCLUDED_ANCHORS)
+    if not r.excluded_anchors.is_file():
+        r.excluded_anchors = None
+    failed = {k for k, ok in rec.get("gates", {}).items() if not ok}
+    gates = run_gates(a, repo, r, work, rules, only=failed, kept=rec.get("gates", {}))
+    record_gates(work, repo, fp, gates)
+    for _, g in gates:
+        print(gate_line(g))
+    ok = all(g.ok for _, g in gates)
+    print(DL.t("export.gates_passed" if ok else "export.gates_failed"))
+    return 0 if ok else 1
+
+
 def _export(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str) -> int:
     """[SDD_deploy §14.1]<!--r505962367531--> 의 1 ~ 7 — 8(걷기)은 main 이 붙인다."""
     r = export_copy(repo, out, rules)
@@ -1142,16 +1283,10 @@ def _export(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str)
     print(DL.t("export.copy_summary", copy=r.copy, commits=n, paths=len(r.excluded), anchors=n_anchors,
                commit_map=r.commit_map))
     work = out / WORK_DIR
-    gates = [gate_secrets(r.copy, rules, work), gate_personal(r.copy, rules), gate_anchors(repo, r.copy)]
-    gates.append(Gate(DL.t("export.gate_self"), False, DL.t("export.self_skipped")) if a.no_self else gate_self(repo, r.copy, work, rules, r.excluded_anchors))
-    since = None
-    if rules.remote:
-        gates.append(check_continuity(r.copy, rules.remote))
-        # 검토 범위는 앞선 공개본 «뒤» 다 — 정리가 결정적이라 그 끝이 새 사본에 같은 SHA 로 있다([DD-TM-08]<!--r461320478885-->)
-        if _git_ok(r.copy, "rev-parse", "--verify", f"refs/remotes/public/{REF}"):
-            since = _git("rev-parse", f"refs/remotes/public/{REF}", cwd=r.copy).strip()
-    origins = origin_map(r.commit_map)              # 자리 · 보내기 결과에 원본 커밋을 함께 적는다(SR-164)
-    gates.append(gate_review(r.copy, repo / REVIEW_DIR, since, origins=origins))
+    gates = run_gates(a, repo, r, work, rules)
+    record_gates(work, repo, fp, gates)
+    origins = origin_map(r.commit_map)
+    gates = [g for _, g in gates]
     for g in gates:
         print(gate_line(g))
     if not all(g.ok for g in gates):

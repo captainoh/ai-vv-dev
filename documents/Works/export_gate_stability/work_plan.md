@@ -19,7 +19,7 @@ tag: t567829341559
 | **변경 대상** | **체계** `documents/documentation_system/051_checks.md`(`D37` · `R3` · `D6` 행 — Q-373) · `documents/documentation_system/052_reference.md`(«어느 층에서도 못 풀면 «알린다»» 문단 — Q-373) |
 | **변경 대상** | **코드** `obsidian/tag-peek/tools/logic_check.js` · `obsidian/tag-peek/tools/timing_gate.js` · `obsidian/tag-peek/tools/synth_graph.js`(새 파일 — 고정 합성 입력) · `obsidian/tag-peek/main.js`(셈을 vm 감싸기로 못 얻을 때만 — 6 절) |
 | **변경 대상** | **코드** `scripts/export_public.py`((2) ~ (5)) · `scripts/check_all.py`(시험을 늘 도는 선택 · 조각마다 따로 쓰는 임시 폴더 — (3)) · `scripts/check_docs.py`(`D6` · `D37` · `R3` — Q-373) · `scripts/messages/ko.json` · `scripts/messages/en.json`(새 알림 낱말) |
-| **변경 대상** | **시험** `tests/test_tag_peek_plugin.py` · `tests/test_export_public.py` · `tests/test_check_all_parallel.py` · `tests/test_check_docs.py`(`D6` 밖 번호) · `tests/test_check_d15.py`(`D37` 보류 — 자리는 작업 단계에서 그 파일의 갈래를 보고 고른다) · `tests/test_worktree_workspace.py`(`D6` 의 worktree 갈래가 그대로인지) |
+| **변경 대상** | **시험** `tests/test_tag_peek_plugin.py` · `tests/test_export_public.py` · `tests/test_check_all_parallel.py` · `tests/test_check_docs.py`(`D6` 밖 번호) · `tests/test_check_d15.py`(`D37` 보류 — 자리는 작업 단계에서 그 파일의 갈래를 보고 고른다) · `tests/test_worktree_workspace.py`(`D6` 의 worktree 갈래가 그대로인지) · `tests/test_check_r3.py` · `tests/test_check_r3_test_dirs.py` · `tests/test_tag_directive.py` · `tests/test_tag_sibling_roots.py`(빈 밖 캐시 파일로 «캐시가 있을 때의 판정» 을 그대로 잼 — 조정자 허락 2026-12-01) |
 | **변경 대상** | **안내서 · Feature 계획** `documents/Guide/public_export.md`(관문 표 · 다시 돌기 선택) · `documents/Guide/support_and_limits.md`(깨끗한 clone 의 알려진 한계 행이 있으면) · `documents/Implementation/tag_tool/tag_peek/feature_plan.md` · `documents/Implementation/deploy/public_export/feature_plan.md` · `documents/Implementation/rule_monitoring/regression_tests/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` |
 | **변경 대상** | **Phase 넷(번호는 장부)** `documents/Implementation/tag_tool/tag_peek/feature_task/` · `documents/Implementation/deploy/public_export/feature_task/` · `documents/Implementation/rule_monitoring/regression_tests/feature_task/` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/` |
 | **변경 대상** | **대기열 · 이 폴더** `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 세 줄 지움 — 착수 몫) · `documents/Works/export_gate_stability/work_plan.md` · `documents/Works/export_gate_stability/work_task.md` · `documents/Works/export_gate_stability/walkthrough.md` |
@@ -277,6 +277,8 @@ tag: t567829341559
 (마감 때 채운다)
 
 ## 변경이력
+
+- **2026-12-01 (4차)** — «변경 대상» 시험 행에 계획 밖이던 시험 셋을 더했다(조정자 허락 — 조정 쪽 판단)(Claude Opus 5.5).
 
 - **2026-12-01 (3차)** — 7 절에 판 판정 «안 올림»(조정 쪽 판단) · 3 절 조율표에 장부가 준 Phase 번호와 되돌아 링크(Claude Opus 5.5).
 

@@ -103,8 +103,12 @@ def test_d37_resolves_through_a_sibling_root(tmp_path: Path) -> None:
 
 
 def test_d37_still_fires_when_the_module_runs_alone(tmp_path: Path) -> None:
-    """대조군 — module 만 루트로 돌리면 Top 이 형제가 아니다 · 캐시도 없으니 운다."""
+    """대조군 — module 만 루트로 돌리면 Top 이 형제가 아니다 · 캐시에도 없으니 운다.
+
+    밖 캐시 «파일» 은 비워 둔다 — 없으면 번호마다 판정하지 않고 «판정 보류» 로 간다(Q-373 · SDD_tag_tool §11.5).
+    """
     root = _tree(tmp_path, sub_body="[최상위]<!--r111111111111--> 를 따른다.")
+    (root / "sub" / "documents" / "Tag_external.md").write_bytes(b"")
     out = _chk(root / "sub")
     assert "D37" in out and "r111111111111" in out
 

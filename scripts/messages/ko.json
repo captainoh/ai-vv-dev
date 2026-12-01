@@ -1895,5 +1895,15 @@
   "sync.head_validate_skipped": "[3/4] 검증 (건너뜀)",
   "sync.head_warning": "[0/4] 사전 경고",
   "sync.no_install_script": "install.ps1 없음: {path}",
-  "sync.race_warning": "  실행 중인 CLI가 있으면 copy/junction 재배포·스캔이 충돌(race)할 수 있습니다."
+  "sync.race_warning": "  실행 중인 CLI가 있으면 copy/junction 재배포·스캔이 충돌(race)할 수 있습니다.",
+  "D37.pending_no_cache": "참조 `r{num}` — 밖 캐시가 없어 판정을 미룬다",
+  "R3.pending_no_cache": "숨은번호 {v1} — 밖 캐시가 없어 판정을 미룬다",
+  "check_docs.pending_no_cache": "[check_docs] 판정 보류 {count}건 — `검사 {code}` · 밖 캐시({cache})가 없어 밖 번호와 끊긴 번호를 가르지 못한다 · 세지 않는다 — 캐시를 지으면(gen_tags.py --external) 번호마다 판정한다",
+  "check_all.help.tests": "회귀 시험을 늘 돈다 — 미커밋 변경과 무관하게(기본은 코드가 바뀐 때만) · 공개본 자체 관문이 쓴다",
+  "export.help.retry": "앞 회차 출력의 사본을 그대로 쓰고 실패한 관문만 다시 돈다 — 원본 커밋과 규칙 지문이 같을 때만 · --push 와 함께 줄 수 없다",
+  "export.retry_push_refused": "--retry 는 --push · --verify 와 함께 줄 수 없다 — 보낼 때는 늘 전부 다시 돈다",
+  "export.retry_no_record": "앞 회차의 관문 기록이나 사본이 없다 — {out} · 다시 돌지 않는다",
+  "export.retry_mismatch": "앞 회차와 원본 커밋 · 규칙이 다르다 — 원본 {was} → {now} · 규칙 같음: {same_rules} · 다시 돌지 않는다(처음부터 내보낸다)",
+  "export.retry_kept": "앞 회차 결과를 옮겨 적었다",
+  "export.baseline_reused": "== {name} — 기준 결과를 다시 썼다: {where}"
 }

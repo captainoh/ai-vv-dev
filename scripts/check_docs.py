@@ -2031,12 +2031,40 @@ def _sibling_repo_names(root: Path) -> set[str]:
         return set()
 
 
-def _strip_cross_repo(line: str, names_of) -> str:
-    """밖 저장소의 번호 구간을 지운다. 이름을 모르면 남긴다 — 재료가 없을 때 «우는 쪽» 이다."""
+def _strip_sibling_repo(line: str, names_of) -> str:
+    """`D23` 의 밖 번호 — 곁 폴더에 있는 저장소 이름일 때만 뗀다(종전 동작 · v8.236 · Q-292).
+
+    🔴 `D6` 은 2026-12-01 부터 곁 폴더 없이도 뗀다(`_strip_cross_repo` · Q-373) — 승인된 설계가 `D6` 줄만 바꿨으므로
+       `D23` 은 옛 동작 그대로다 — 조정자 결정(2026-12-01 · 사람 위임): 관측된 차이가 `D6`(공개본 1겹 검증 +2)뿐이라 넓히지 않았다.
+       🔴 두 함수를 다시 합치지 않는다 — 합치면 `D23` 의 «모르는 이름은 센다» 가 조용히 바뀐다. 곁 저장소 없는 clone 에서 `D23` 이 울면 그때 `D6` 처럼 바꾼다.
+    """
     if not CROSS_QUEUE_REF.search(line):
         return line
     names = names_of()
     return CROSS_QUEUE_REF.sub(lambda m: "" if m.group(1) in names else m.group(0), line)
+
+
+def _own_repo_names(root: Path) -> set[str]:
+    """자기 이름 — 이 루트와 같은 저장소의 worktree 들(원래 폴더 포함)의 폴더 이름 (`D6` · Q-373).
+
+    🔴 «자기 이름을 무엇으로 알아보나» 는 설계 «미정»(2026-12-01 · [상태검사집합]<!--r132571989905-->) —
+       정할 때까지 지금 동작(폴더 이름)을 그대로 쓴다. 떼어 낸 작업 폴더는 원래 폴더 이름도 자기 이름이다.
+    """
+    return {Path(root).name} | {Path(p).name for p in same_repo_trees(root)}
+
+
+def _strip_cross_repo(line: str, own_of) -> str:
+    """밖 저장소의 번호 구간을 지운다 — «이름 + 의 + `Q-n`» 꼴이고 그 이름이 자기 이름이 아닐 때다.
+
+    🔴 곁 폴더에 그 저장소가 없어도 뗀다(2026-12-01 · Q-373 · [상태검사집합]<!--r132571989905-->) —
+       이름을 밝혀 적은 것 자체가 «이 저장소의 번호가 아니다» 라는 선언이다(번호는 저장소마다 따로 센다).
+       곁 폴더가 있을 때만 떼던 종전에는 곁 저장소가 없는 clone(공개본 · CI)에서 밖 번호를 «내 번호» 로 읽어 울었다.
+    🔴 자기 이름은 떼지 않는다 — 자기 이름을 밝혀도 자기 번호다.
+    """
+    if not CROSS_QUEUE_REF.search(line):
+        return line
+    own = own_of()
+    return CROSS_QUEUE_REF.sub(lambda m: m.group(0) if m.group(1) in own else "", line)
 
 
 def _live_queue_rows(lines: list[str]) -> dict[str, tuple[int, int]]:
@@ -2252,7 +2280,7 @@ def _task_entry(root: Path, docs_dir: Path, path: Path, th: "Thresholds") -> lis
     _names: list[set[str]] = []
     def names_of() -> set[str]:
         if not _names:
-            _names.append(_sibling_repo_names(root))
+            _names.append(_own_repo_names(root))
         return _names[0]
     # 🔴 진입점만 본다 (2026-08-08). 아카이브는 절 구조가 없는 «완료 목록» 이라
     #    `§1`·`§2` 규칙이 성립하지 않는다. 항목 길이·링크는 아래 completed_archive_findings 가 본다.
@@ -4530,6 +4558,32 @@ def mask_spans(line: str, spans: list[tuple[int, int]]) -> str:
 _DICT_NUM = re.compile(r"^\|\s*[^|]+?\s*\|\s*`(\d{12,})`\s*\|")
 
 
+EXTERNAL_CACHE_REL = ("documents", "Tag_external.md")   # 밖 이름 캐시 — `_external_index` 가 읽는 자리
+PENDING_D37 = "D37.pending_no_cache"
+PENDING_R3 = "R3.pending_no_cache"
+PENDING_NAMES = frozenset({PENDING_D37, PENDING_R3})
+
+
+def _has_external_cache(root: Path) -> bool:
+    """밖 캐시 «파일» 이 있나 — 비어 있어도 있으면 참이다(Q-373 · [SDD_tag_tool §11.5]<!--r877519856652-->)."""
+    return Path(root).joinpath(*EXTERNAL_CACHE_REL).is_file()
+
+
+def split_pending(findings: list[Finding]) -> tuple[list[Finding], list[Finding]]:
+    """(세는 지적, 판정 보류) — 보류는 실패에도 기준선에도 안 든다. 부르는 쪽이 `report_pending` 으로 한 줄씩 낸다."""
+    live = [f for f in findings if f.name not in PENDING_NAMES]
+    return live, [f for f in findings if f.name in PENDING_NAMES]
+
+
+def report_pending(pending: list[Finding]) -> None:
+    """검사 코드마다 «판정 보류 N 건» 한 줄 — 번호마다 짚지 않는다."""
+    by_code: dict[str, int] = {}
+    for f in pending:
+        by_code[f.code] = by_code.get(f.code, 0) + 1
+    for code, n in sorted(by_code.items()):
+        print(DL.t("check_docs.pending_no_cache", code=code, count=n, cache="/".join(EXTERNAL_CACHE_REL)))
+
+
 def _external_index(root: Path) -> set:
     """밖에서 풀리는 번호 — 1층 규격 사전 + 2층 캐시.
 
@@ -4830,10 +4884,15 @@ def check_tags(root: Path, docs_dir: Path,
         outside = _external_index(root)
         # 🔴 형제 루트가 «네째» 층이다 (v8.250 · [SR-131]<!--r504035265959-->) — `R3` 와 같은 층을 쓴다(`_resolvable_numbers`).
         sibling = _sibling_numbers(str(root))
+        # 🔴 밖 캐시 «파일» 이 없으면 못 푼 번호를 하나씩 세지 않는다 — 보류로 돌려 부르는 쪽이 한 줄로 낸다
+        #    (2026-12-01 · Q-373 · [SDD_tag_tool §11.5]<!--r877519856652-->). 캐시는 git 밖이라 깨끗한 clone 에는 없고,
+        #    그러면 밖 번호와 정말 끊긴 번호를 가를 재료가 없다. 캐시가 있으면(비어 있어도) 그대로 번호마다 낸다.
+        cache_ok = _has_external_cache(root)
         for num, rel, i in refs:
             if num in anchors or num in sibling or num in outside:
                 continue
-            out.append(finding("D37.unresolved_ref", rel, i, DL.t("D37.unresolved_ref_fix"), num=num))
+            out.append(finding("D37.unresolved_ref", rel, i, DL.t("D37.unresolved_ref_fix"), num=num) if cache_ok
+                       else finding("D37.pending_no_cache", rel, i, num=num))
     elif refs:
         out.append(finding("D15.no_anchor_root", docs_dir.name, 1, DL.t("D15.run_from_anchor_root"),
                            n_refs=len(refs)))
@@ -6964,7 +7023,7 @@ def _adr_not_closing(a: "Doc", names_of) -> set[str]:
         origin = ADR_ORIGIN_CELL.match(s)
         if not origin and not QUEUE_CELL.match(s):
             continue
-        cell = _strip_cross_repo(s.strip("|").split("|")[1], names_of)
+        cell = _strip_sibling_repo(s.strip("|").split("|")[1], names_of)
         if origin or PARTIAL.search(cell):
             out.update(QUEUE_REF.findall(cell))
     return out
@@ -7020,7 +7079,7 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
         text = chr(10).join(head)
         if not ADR_VERDICT.search(text):
             continue
-        for n in set(QUEUE_REF.findall(_strip_cross_repo(text, names_of))) - _adr_not_closing(a, names_of):
+        for n in set(QUEUE_REF.findall(_strip_sibling_repo(text, names_of))) - _adr_not_closing(a, names_of):
             if n not in live or n in seen:
                 continue
             seen.add(n)
@@ -7045,7 +7104,7 @@ def check_closed_queue_rows(root: Path, docs_dir: Path) -> list[Finding]:
             cell = line.strip().strip("|").split("|")[1]
             if PARTIAL.search(cell):
                 break                      # 한 항목의 «일부» 다 — 그 번호는 살아 있어야 한다
-            for n in QUEUE_REF.findall(_strip_cross_repo(cell, names_of)):
+            for n in QUEUE_REF.findall(_strip_sibling_repo(cell, names_of)):
                 if n not in live or n in seen:
                     continue
                 seen.add(n)
@@ -8702,9 +8761,12 @@ def source_file_refs(root: Path, f: Path, docs: str = "documents",
     for i, shown in sorted(stale.items()):
         out.append(finding("R3.stale_visible_number", rel, i, DL.t("R3.fix_visible_number"),
                            v1=' · '.join(shown[:4])))
+    # 🔴 밖 캐시 «파일» 이 없으면 보류다 — `D37` 과 같은 층이라 같다(2026-12-01 · Q-373 · [SDD_tag_tool §11.5]<!--r877519856652-->)
+    cache_ok = _has_external_cache(Path(rs))
     for i, nums in sorted(lost.items()):
-        out.append(finding("R3.unresolved_hidden_number", rel, i, DL.t("R3.resolve_options"),
-                           v1=' · '.join((f'`{n}`' for n in list(dict.fromkeys(nums))[:4]))))
+        shown = ' · '.join((f'`{n}`' for n in list(dict.fromkeys(nums))[:4]))
+        out.append(finding("R3.unresolved_hidden_number", rel, i, DL.t("R3.resolve_options"), v1=shown) if cache_ok
+                   else finding("R3.pending_no_cache", rel, i, v1=shown))
     return out
 
 
@@ -9837,9 +9899,12 @@ def main() -> int:
             #    (2026-11-13 `triangle_game` 사본 실측: 8단계 27초 중 하위 루트 몫 3.7초 · [SDD_RM §2.3]<!--r132571989905-->).
             roots = [b for b in roots if b.resolve() != root]
         subtrees = subtree_prefixes(root)
-        rows = [(base, *split_held(base, run_scattered(base, args.docs, Thresholds.load(base, {
-            k: getattr(args, k) for k in
-            ("bold_per10", "overflow_pct", "table_cols", "min_lines")})))) for base in roots]
+        rows, pend = [], []
+        for base in roots:
+            live, p_ = split_pending(run_scattered(base, args.docs, Thresholds.load(base, {
+                k: getattr(args, k) for k in ("bold_per10", "overflow_pct", "table_cols", "min_lines")})))
+            rows.append((base, *split_held(base, live)))
+            pend += p_
         findings = [f for _, fs, _ in rows for f in fs]
         if args.json:
             print(json.dumps({"roots": [
@@ -9850,6 +9915,7 @@ def main() -> int:
             for base, fs, hs in rows:
                 report(fs, base, args.docs, len(hs))
                 report_held(hs, base)
+            report_pending(pend)
         if args.update_baseline:
             _baseline_not_here("--all-roots")
         errors = [f for f in findings if f.is_error]
@@ -9862,12 +9928,15 @@ def main() -> int:
 
     # 🔴 이 아래는 «세는 지적» 만 본다 — 거른 코드는 실패에도 기준선에도 안 든다([SDD_RM §5.9]<!--r731524318750-->).
     #    낮은 판에서 기준선에 굳으면 그 판을 밟을 때 «늘었다» 가 안 나 할 일이 사라진다.
+    # 🔴 판정 보류(밖 캐시 없음)도 세지 않는다 — 한 줄로 알린다(Q-373 · [SDD_tag_tool §11.5]<!--r877519856652-->)
+    findings, pending = split_pending(findings)
     findings, held = split_held(held_root, findings)
     if args.json:
         print(json.dumps(_json_rows(findings, held), ensure_ascii=False, indent=2))
     else:
         report(findings, root, args.docs, len(held))
         report_held(held, held_root)
+        report_pending(pending)
     # 🔴 `검사 R1` 을 건너뛴 사실을 남긴다(DD-RM-60) — 기계용 출력은 꼴을 바꾸지 않으려고 stderr 로.
     if SW.bound() != SW.BASE_LANGUAGE:
         print(DL.t("R1.skipped_doc_language", lang=SW.bound()), file=sys.stderr if args.json else sys.stdout)

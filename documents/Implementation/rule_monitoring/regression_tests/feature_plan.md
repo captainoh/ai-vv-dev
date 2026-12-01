@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-12
+updated: 2026-12-01
 status: draft
 tag: t395295832341
 implements: [DD-RM-08]
@@ -41,6 +41,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-12-01** — [Phase 73](feature_task/phase_73.md)<!--r817390519835--> 을 열었다 — `check_all --tests`(부르는 쪽이 «늘 돌라» 고 고름 · 기본은 그대로) · 조각마다 따로 쓰는 임시 폴더(설계 [DD-RM-21]<!--r933993586605--> · 대기열 `Q-539` (3) · Claude Opus 5.5).
 
 - **2026-11-12 (`W4` 닫음)** — [Phase 72](feature_task/phase_72.md)<!--r352671906217--> 을 닫았다 — 판 v8.291 · 완료 693차.
 

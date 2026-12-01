@@ -104,6 +104,35 @@ class TestShardedPytest(unittest.TestCase):
         self.assertTrue(all(e.get(A.SHARDS_ENV) == "4" for e in seen), seen[:1])
         self.assertTrue(all("PATH" in e or "Path" in e for e in seen), "환경을 통째로 갈아 PATH 가 빠졌다")
 
+    def test_each_shard_gets_its_own_temp_dir(self):
+        """Q-539 (3) — 조각마다 따로 쓰는 임시 폴더([DD-RM-21]<!--r933993586605-->). 함께 쓰면 정리가 서로를 건드린다.
+        끝나면 그 폴더들을 걷는다."""
+        files = [f"tests/test_{i}.py" for i in range(4)]
+        temps = []
+
+        def fake(cmd, **kw):
+            temps.extend(a.split("=", 1)[1] for a in cmd if a.startswith("--basetemp="))
+            return mock.Mock(returncode=0, stdout="1 passed", stderr="")
+
+        with mock.patch.object(A, "test_files", return_value=files):
+            with mock.patch.object(A.subprocess, "run", side_effect=fake):
+                A.run_tests(".")
+        self.assertEqual(len(temps), 4, "조각마다 --basetemp 가 없다")
+        self.assertEqual(len(set(temps)), 4, "조각끼리 임시 폴더를 함께 쓴다")
+        self.assertFalse(any(Path(t).parent.exists() for t in temps), "끝난 뒤 임시 폴더를 걷지 않았다")
+
+    def test_single_file_also_gets_a_temp_dir(self):
+        with mock.patch.object(A, "test_files", return_value=["tests/test_a.py"]):
+            with mock.patch.object(A.subprocess, "run") as run:
+                run.return_value = mock.Mock(returncode=0, stdout="1 passed", stderr="")
+                A.run_tests(".")
+        self.assertTrue(any(a.startswith("--basetemp=") for a in run.call_args[0][0]))
+
+    def test_tests_switch_runs_regardless_of_changes(self):
+        """Q-539 (3) — 부르는 쪽이 «늘 돌라» 고 고를 수 있다 · 기본은 그대로(코드가 바뀐 때만)."""
+        self.assertIn('"--tests"', SRC)
+        self.assertIn("touched = args.tests or code_changed(", SRC)
+
     def test_failed_shard_shows_full_output(self):
         """🔴 깨진 조각은 «전문» 을 낸다 — 어느 조각인지 몰라 다시 돌리는 일이 없게."""
         files = [f"tests/test_{i}.py" for i in range(4)]

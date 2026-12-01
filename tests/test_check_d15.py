@@ -26,7 +26,14 @@ def _codes(tmp: Path, body: str) -> list[C.Finding]:
     docs = tmp / "documents"
     docs.mkdir(parents=True, exist_ok=True)
     (docs / "a.md").write_bytes((FM + body).encode("utf-8"))
+    # 밖 캐시 «파일» 을 둔다 — 없으면 못 푼 번호가 «판정 보류» 로 간다(Q-373 · SDD_tag_tool §11.5). 이 시험은 «판정» 을 잰다
+    _cache(tmp)
     return C.check_tags(tmp, docs)
+
+
+def _cache(tmp: Path) -> None:
+    (tmp / "documents").mkdir(parents=True, exist_ok=True)
+    (tmp / "documents" / "Tag_external.md").write_bytes(b"")
 
 
 def test_valid_tag_is_quiet(tmp_path: Path) -> None:
@@ -103,6 +110,7 @@ def test_orphan_reference_is_still_caught(tmp_path: Path) -> None:
     sk = tmp_path / "skills" / "x"
     sk.mkdir(parents=True, exist_ok=True)
     (sk / "SKILL.md").write_bytes((FM + "본다 (체계 §2[구성]<!--r999999999999-->)\n").encode("utf-8"))
+    _cache(tmp_path)
     out = C.check_tags(tmp_path, tmp_path / "skills")
     assert [f for f in out if f.name == "D37.unresolved_ref"] != []
 
@@ -133,10 +141,41 @@ def test_reference_without_any_anchor_still_reported(tmp_path: Path) -> None:
     (docs / "a.md").write_bytes(
         (FM + "없는 것을 가리킨다 WP-99[WP-99]<!--r910000000099-->." + chr(10)).encode("utf-8"))
     (tmp_path / "profiles").mkdir()
-
+    _cache(tmp_path)
     found = C.check_tags(tmp_path, docs)
-
     assert any(f.name == "D37.unresolved_ref" for f in found), [f.message for f in found]
+
+
+# ── 밖 캐시 «파일» 이 없으면 판정 보류 (Q-373 · [SDD_tag_tool §11.5]<!--r877519856652--> · 2026-12-01) ──
+def _no_cache(tmp: Path, body: str) -> list[C.Finding]:
+    docs = tmp / "documents"
+    docs.mkdir(parents=True, exist_ok=True)
+    (docs / "a.md").write_bytes((FM + body).encode("utf-8"))
+    return C.check_tags(tmp, docs)
+
+
+def test_no_outside_cache_defers_instead_of_counting(tmp_path: Path) -> None:
+    """깨끗한 clone — 캐시가 없으면 못 푼 번호를 세지 않고 보류로 돌린다."""
+    out = _no_cache(tmp_path, "참조만 [없음]<!--r111222333444-->\n")
+    assert [f.name for f in out] == ["D37.pending_no_cache"]
+    live, pending = C.split_pending(out)
+    assert live == [] and len(pending) == 1
+
+
+def test_empty_cache_file_still_judges(tmp_path: Path) -> None:
+    """대조군 — 캐시 «파일» 이 있으면(비어도) 번호마다 판정한다."""
+    _cache(tmp_path)
+    out = _no_cache(tmp_path, "참조만 [없음]<!--r111222333444-->\n")
+    assert [f.name for f in out] == ["D37.unresolved_ref"]
+
+
+def test_pending_is_one_line_per_check(capsys) -> None:
+    """보류는 번호마다가 아니라 검사마다 한 줄이다 — 수를 함께."""
+    f = C.finding(C.PENDING_D37, "documents/a.md", 1, "", num="111222333444")
+    C.report_pending([f, f, f])
+    out = capsys.readouterr().out.strip().splitlines()
+    assert out == [MA.rendered("check_docs.pending_no_cache", code="D37", count=3,
+                               cache="documents/Tag_external.md")]
 
 
 

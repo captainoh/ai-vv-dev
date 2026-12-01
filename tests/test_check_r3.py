@@ -104,6 +104,9 @@ def _setup_anchored(tmp: Path, src: str) -> list:
     sysdir.mkdir(parents=True, exist_ok=True)
     (sysdir / "04b_reference.md").write_bytes(SPEC_ANCH.encode("utf-8"))
     (sysdir / "README.md").write_bytes(ENTRY.encode("utf-8"))
+    cache = tmp / "documents" / "Tag_external.md"
+    if not cache.exists():
+        cache.write_bytes(b"")      # 캐시가 있을 때의 판정을 잰다(Q-373 — 없으면 보류)
     d = tmp / "scripts"
     d.mkdir(parents=True, exist_ok=True)
     (d / "tool.py").write_bytes(src.encode("utf-8"))
@@ -163,6 +166,18 @@ def test_new_line_only_mode_catches_it_too(tmp_path):
 def test_key_resolving_in_spec_dictionary_is_silent(tmp_path):
     """대조군 — 규격 저장소 사전에서 풀리면 살아 있다."""
     assert _setup_keyed(tmp_path, f"# [체계 §5.3.1]<!--r{SPEC_NUM}--> 를 따른다\n") == []
+
+
+def test_no_outside_cache_defers_r3(tmp_path):
+    """밖 캐시 «파일» 이 없으면 어디서도 안 풀린 숨은번호를 세지 않고 보류로 돌린다(Q-373 · SDD_tag_tool §11.5)."""
+    _setup_anchored(tmp_path, "# [체계 §9.9]<!--r999999999999--> 를 따른다\n")
+    (tmp_path / "documents" / "Tag_external.md").unlink()
+    for fn in vars(C).values():
+        if callable(getattr(fn, "cache_clear", None)):
+            fn.cache_clear()
+    f = C.check_source_refs(tmp_path)
+    assert [x.name for x in f] == ["R3.pending_no_cache"]
+    assert C.split_pending(f)[0] == []
 
 
 def test_key_resolving_in_external_cache_is_silent(tmp_path):

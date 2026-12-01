@@ -49,6 +49,8 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
+import tempfile
 import json
 import os
 import subprocess
@@ -550,8 +552,20 @@ def run_tests(root: str) -> tuple[str, int, str]:
         #    ([DD-RM-78]<!--r116480448600--> · SR-205 · 경보양 (2)).
         return TEST_STEP, None, why
     files = test_files(root)
+    # 🔴 조각마다 따로 쓰는 임시 폴더 — 시험 도구의 사용자 임시 폴더를 함께 쓰지 않는다([DD-RM-21]<!--r933993586605--> · Q-539 (3)).
+    #    함께 쓰면 먼저 끝난 쪽이 오래된 임시 폴더를 정리하며 다른 쪽이 쓰던 것을 건드려,
+    #    정리 경고가 한쪽에만 붙었다(2026-11-30 · 공개본 관문 — 두 회귀가 같은 장치에서 함께 돌았다).
+    base_tmp = Path(tempfile.mkdtemp(prefix="check_all_tests_"))
+    try:
+        return _run_test_shards(root, py, files, base_tmp)
+    finally:
+        shutil.rmtree(base_tmp, ignore_errors=True)
+
+
+def _run_test_shards(root: str, py: str, files: list[str], base_tmp: Path) -> tuple[str, int, str]:
+    """조각을 나눠 돌린다 — `run_tests` 의 몸통. 조각 `k` 는 `<base_tmp>/s<k>` 를 임시 폴더로 쓴다."""
     if len(files) < 2:                      # 조각을 나눌 것이 없다 — 종전대로
-        p = subprocess.run([py, "-m", "pytest", "tests", "-q"],
+        p = subprocess.run([py, "-m", "pytest", "tests", "-q", f"--basetemp={base_tmp / 's0'}"],
                            cwd=root, capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         return TEST_STEP, p.returncode, (p.stdout or "") + (p.stderr or "")
@@ -560,19 +574,19 @@ def run_tests(root: str) -> tuple[str, int, str]:
     # 🔴 라운드로빈으로 나눈다 — 파일 크기가 고르지 않아 앞뒤로 자르면 한 조각만 길어진다.
     shards = [files[i::n] for i in range(n)]
 
-    # 조각에 «나란히 돈다» 를 알린다 — 부하에 민감한 시간 판정이 그때만 건너뛴다(Q-529 · tag-peek timing_gate.js).
-    #    부하가 CPU 자체를 늦춰 재는 법으로는 못 거른다(2026-11-26 실측). 조각이 하나면 넘기지 않는다.
+    # 조각에 «나란히 돈다» 를 알린다 — 시간 «기록» 이 그때만 건너뛴다(tag-peek timing_gate.js).
+    #    2026-12-01 부터 시간은 판정하지 않는다(Q-539 (1) · [DD-TT-14]<!--r678006650716-->) — 나란히면 값이 뜻이 없어 남기지도 않는다.
     env = {**os.environ, SHARDS_ENV: str(n)}
 
-    def one(shard: list[str]) -> tuple[int, str]:
+    def one(k: int, shard: list[str]) -> tuple[int, str]:
         p = subprocess.run([py, "-m", "pytest", *shard, "-q",
-                            "-p", "no:cacheprovider"],
+                            "-p", "no:cacheprovider", f"--basetemp={base_tmp / f's{k}'}"],
                            cwd=root, env=env, capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         return p.returncode, (p.stdout or "") + (p.stderr or "")
 
     with ThreadPoolExecutor(max_workers=n) as ex:
-        got = list(ex.map(one, shards))
+        got = list(ex.map(one, range(n), shards))
 
     rc = max(r for r, _ in got)
     tally: dict[str, int] = {}
@@ -603,6 +617,9 @@ def main() -> int:
     ap.add_argument("--quiet", action="store_true", help=DL.t("check_all.help.quiet"))
     ap.add_argument("--serial", action="store_true",
                     help=DL.t("check_all.help.serial"))
+    # 🔴 부르는 쪽이 «늘 돌라» 고 고를 수 있다 — 기본은 그대로(코드가 바뀐 때만)다([DD-RM-21]<!--r933993586605--> · Q-539 (3)).
+    #    공개본 자체 관문이 변경 없는 clone 에서 회귀를 돌아야 해 조각 실행을 따로 지었다(2026-12-01 까지).
+    ap.add_argument("--tests", action="store_true", help=DL.t("check_all.help.tests"))
     args = ap.parse_args()
     DL.bind(Path(args.root).resolve())
 
@@ -662,7 +679,7 @@ def main() -> int:
     if not (Path(args.root) / "tests").is_dir():
         slots[test_idx] = (TEST_STEP, None, DL.t("check_all.no_tests"))
     else:
-        touched = code_changed(Path(args.root))
+        touched = args.tests or code_changed(Path(args.root))
         if not touched:
             slots[test_idx] = (TEST_STEP, None, DL.t("check_all.no_code_change"))
         else:

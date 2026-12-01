@@ -367,10 +367,11 @@ class TestCrossRepoQueueReference(unittest.TestCase):
     def test_backticks_are_optional(self):
         self.assertEqual(self._run("| 20 | triangle_game 의 Q-218 에서 옮겨 왔다 | 없음 |"), [])
 
-    def test_unknown_name_still_fires(self):
-        """🔴 재료가 없으면 «우는 쪽» 이다 — 그 저장소가 이 장치에 없을 때 조용해지지 않는다."""
-        self.assertEqual(len(self._run("| 20 | `nowhere` 의 `Q-218` 을 따른다 | 없음 |")), 1)
-        self.assertEqual(len(self._run("| 20 | `not_a_repo` 의 `Q-218` 을 따른다 | 없음 |")), 1)
+    def test_unknown_name_is_skipped_without_a_sibling_folder(self):
+        """🔴 곁 폴더에 그 저장소가 없어도 뗀다(2026-12-01 · Q-373 · [상태검사집합]<!--r132571989905-->) —
+        이름을 밝혀 적은 것이 «이 저장소의 번호가 아니다» 라는 선언이다. 곁 저장소가 없는 clone 에서 울던 자리다."""
+        self.assertEqual(self._run("| 20 | `nowhere` 의 `Q-218` 을 따른다 | 없음 |"), [])
+        self.assertEqual(self._run("| 20 | `not_a_repo` 의 `Q-218` 을 따른다 | 없음 |"), [])
 
     def test_own_name_still_fires(self):
         """자기 이름을 밝혀도 자기 번호다 — 닫혔으면 운다."""
@@ -2850,6 +2851,7 @@ class AnchorlessAxisTest(unittest.TestCase):
         """
         with TempRepo() as r:
             r.doc("documents/x.md", self.REF)
+            (r.root / "documents" / "Tag_external.md").write_bytes(b"")   # 캐시가 있을 때의 판정을 잰다(Q-373)
             out = C.check_tags(r.root, r.root / "documents")
         self.assertEqual([f.code for f in out], ["D37"])
         self.assertEqual(out[0].name, "D37.unresolved_ref")

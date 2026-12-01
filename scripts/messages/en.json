@@ -1895,5 +1895,15 @@
   "sync.head_validate_skipped": "[3/4] Validate (skipped)",
   "sync.head_warning": "[0/4] Before you start",
   "sync.no_install_script": "install.ps1 not found: {path}",
-  "sync.race_warning": "  If a CLI is running, copy/junction redeploys and its scans can collide (race)."
+  "sync.race_warning": "  If a CLI is running, copy/junction redeploys and its scans can collide (race).",
+  "D37.pending_no_cache": "Reference `r{num}` — judgement deferred: no outside cache",
+  "R3.pending_no_cache": "hidden number {v1} — judgement deferred: no outside cache",
+  "check_docs.pending_no_cache": "[check_docs] {count} pending — `check {code}` · no outside cache ({cache}), so outside numbers and broken ones cannot be told apart · not counted — build the cache (gen_tags.py --external) to judge each number",
+  "check_all.help.tests": "always run the regression tests — regardless of uncommitted changes (default: only when code changed) · used by the public-copy gate",
+  "export.help.retry": "reuse the copy of an earlier run output and rerun only its failed gates — only when the source commit and rules fingerprint match · cannot be combined with --push",
+  "export.retry_push_refused": "--retry cannot be combined with --push · --verify — pushing always reruns every gate",
+  "export.retry_no_record": "no gate record or copy in the earlier run — {out} · not rerunning",
+  "export.retry_mismatch": "source commit · rules differ from the earlier run — source {was} → {now} · same rules: {same_rules} · not rerunning (export from scratch)",
+  "export.retry_kept": "carried over from the earlier run",
+  "export.baseline_reused": "== {name} — reused the baseline result: {where}"
 }

@@ -130,6 +130,7 @@ def _codes(tmp: Path, body: str) -> list:
     docs.mkdir(parents=True, exist_ok=True)
     (docs / "a.md").write_bytes((FM + body).encode("utf-8"))
     (docs / "b.md").write_bytes(TARGET.encode("utf-8"))
+    (docs / "Tag_external.md").write_bytes(b"")   # 캐시가 있을 때의 판정을 잰다(Q-373 — 없으면 보류)
     return C.check_tags(tmp, docs)
 
 

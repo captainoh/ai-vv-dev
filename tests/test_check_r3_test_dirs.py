@@ -30,6 +30,7 @@ def _put(root: Path, rel: str, text: str) -> Path:
 def _repo(tmp: Path, config: dict | None = None) -> Path:
     _put(tmp, "documents/documentation_system/04b_reference.md", SPEC)
     _put(tmp, "documents/documentation_system/README.md", ENTRY)
+    _put(tmp, "documents/Tag_external.md", "")   # 캐시가 있을 때의 판정을 잰다(Q-373 — 없으면 보류)
     if config is not None:
         _put(tmp, ".doccheck.json", json.dumps(config))
     for fn in vars(C).values():

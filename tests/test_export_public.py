@@ -970,7 +970,10 @@ class TestCompareSelfChecks(unittest.TestCase):
         self.assertEqual(len(self.extra("", copy)), 1, "값을 지운 줄도 세어야 한다")
 
     def test_tally_lines_do_not_count(self):
+        # 1 분이 넘으면 pytest 가 `(0:23:24)` 꼴을 덧붙인다 — 2026-12-01 측정에서 그 꼬리로 집계 줄이 남아 거짓 «늘어남» 이 됐다
         for line in ("1 failed, 12 passed in 4.85s", "== 1 failed, 12 passed, 2 warnings in 4.85s ==",
+                     "3239 passed, 8 skipped, 1 xfailed in 1404.58s (0:23:24)",
+                     "== 3 failed, 9 passed in 64.10s (0:01:04) ==",
                      "=========================== short test summary info ===========================",
                      E.DL.message("check_all.shards", "ko", count=8, tally="1 failed · 12 passed"),
                      E.DL.message("check_all.shards", "en", count=8, tally="1 failed · 12 passed")):
@@ -993,8 +996,9 @@ class TestCompareSelfChecks(unittest.TestCase):
             for d in (work, copy, work.parent / E.BASELINE_DIR / "repo"):   # 기준 사본이 있으면 clone 을 건너뛴다
                 d.mkdir(parents=True)
             known.write_bytes(b"900000000101\n")
-            # 🔴 probe 줄에 경로를 싣지 않는다 — 관문은 «걸린 시간» 꼴(숫자 뒤 s)의 줄을 버리는데, 임시 폴더 이름이
-            #    그렇게 끝나면(`…6s`) 사본 쪽 줄이 사라져 이 시험이 흔들렸다(2026-12-01 · 이름 5만 개에 0.76%)
+            # 🔴 probe 줄에 경로를 싣지 않는다 — 관문이 «걸린 시간» 꼴(숫자 뒤 s)의 줄을 버리던 때, 임시 폴더 이름이
+            #    그렇게 끝나면(`…6s`) 사본 쪽 줄이 사라져 이 시험이 흔들렸다(2026-12-01 · 이름 5만 개에 0.76%).
+            #    같은 날 Q-539 (5) 가 «값만 지우게» 좁혔다 — 경로를 안 싣는 것은 그대로 둔다
             probe = [sys.executable, "-c",
                      f"import os, sys; print('KD=' + ('given' if os.environ.get('{E.KNOWN_DEAD_ENV}') == sys.argv[1] else 'other'))",
                      str(known)]
@@ -1181,6 +1185,111 @@ class TestVerify(unittest.TestCase):
         self.assertEqual(E.clone_name(rules, "C:/tmp/out/copy"), "ai-vv-dev")
         self.assertEqual(E.clone_name(E.Rules(noreply=NOREPLY, emails=[], replace=[]), "C:/tmp/x/my-repo.git"),
                          "my-repo")
+
+
+
+class TestBaselineReuseAndRetry(unittest.TestCase):
+    """공개본 자체 관문의 기준 결과 다시 쓰기 · 흔들린 관문만 다시 돌기(Q-539 (2) · (4) · [SDD_deploy §14.5]<!--r278285981390-->)."""
+
+    def setUp(self):
+        self._td = tempfile.TemporaryDirectory(prefix="gate_reuse_")
+        self.tmp = Path(self._td.name)
+        self.work, self.copy = self.tmp / "out" / "work", self.tmp / "out" / "copy"
+        for d in (self.work, self.copy, self.work.parent / E.BASELINE_DIR / "repo"):
+            d.mkdir(parents=True)
+        self.cache = self.tmp / "cache"
+        self.probe = [sys.executable, "-c", "print('같은 줄')"]
+
+    def tearDown(self):
+        self._td.cleanup()
+
+    def _gate(self, reuse: bool):
+        cwds = []
+        real = E.subprocess.run
+
+        def spy(cmd, **kw):
+            if cmd == self.probe:
+                cwds.append(Path(kw["cwd"]).name)
+            return real(cmd, **kw)
+
+        with unittest.mock.patch.object(E, "SELF_CHECKS", {"probe": self.probe}), \
+                unittest.mock.patch.object(E, "baseline_cache_dir", return_value=self.cache), \
+                unittest.mock.patch.object(E.subprocess, "run", side_effect=spy):
+            g = E.gate_self(self.tmp, self.copy, self.work, RULES, reuse=reuse)
+        return g, cwds
+
+    def test_no_out_root_means_no_reuse(self):
+        self.assertIsNone(E.baseline_cache_dir(self.tmp, RULES))
+
+    def test_first_run_writes_the_raw_baseline_then_reuses_it(self):
+        g, cwds = self._gate(reuse=True)
+        self.assertTrue(g.ok)
+        self.assertEqual(sorted(cwds), ["copy", "repo"], "처음에는 두 쪽 다 돈다")
+        self.assertTrue((self.cache / "probe.txt").is_file(), "기준 쪽 날 출력을 남기지 않았다")
+        g, cwds = self._gate(reuse=True)
+        self.assertTrue(g.ok)
+        self.assertEqual(cwds, ["copy"], "같은 열쇠인데 기준 쪽을 다시 돌았다")
+        self.assertIn("probe", (self.work / "self_check.txt").read_text(encoding="utf-8"))
+
+    def test_push_does_not_reuse(self):
+        self._gate(reuse=True)
+        _, cwds = self._gate(reuse=False)
+        self.assertEqual(sorted(cwds), ["copy", "repo"], "--push 인데 기준 결과를 다시 썼다")
+
+    def test_environment_fingerprint_leaves_rules_out(self):
+        """규칙은 열쇠 밖이다 — 날 출력을 두고 견줄 때 건다(계획 물음 3)."""
+        src = Path(E.__file__).read_text(encoding="utf-8")
+        body = src[src.index("def env_fingerprint"):src.index("def baseline_cache_dir")]
+        self.assertNotIn("rules", body.split('"""', 2)[2])
+
+    # ── --retry ──
+    def _record(self, source: str, fp: str, gates: dict) -> None:
+        import json
+        (self.work / E.GATES_RECORD).write_text(json.dumps({"source": source, "fingerprint": fp, "gates": gates}),
+                                                encoding="utf-8")
+
+    def _retry(self, source_now: str, fp_now: str):
+        import argparse
+        import io
+        from contextlib import redirect_stdout
+        called = []
+
+        def gate(key, ok=True):
+            def f(*a, **k):
+                called.append(key)
+                return E.Gate(key, ok)
+            return f
+
+        a = argparse.Namespace(no_self=False, push=False)
+        buf = io.StringIO()
+        with unittest.mock.patch.object(E, "_git", return_value=source_now + "\n"), \
+                unittest.mock.patch.object(E, "gate_secrets", gate("secrets")), \
+                unittest.mock.patch.object(E, "gate_personal", gate("personal")), \
+                unittest.mock.patch.object(E, "gate_anchors", gate("anchors")), \
+                unittest.mock.patch.object(E, "gate_self", gate("self")), \
+                unittest.mock.patch.object(E, "gate_review", gate("review")), \
+                unittest.mock.patch.object(E, "origin_map", return_value={}), redirect_stdout(buf):
+            rc = E.retry(a, self.tmp, self.tmp / "out", RULES, fp_now)
+        return rc, called, buf.getvalue()
+
+    def test_retry_reruns_only_the_failed_gate(self):
+        self._record("a" * 40, "fp", {"secrets": True, "personal": True, "anchors": True, "self": False, "review": True})
+        rc, called, out = self._retry("a" * 40, "fp")
+        self.assertEqual(rc, 0)
+        self.assertEqual(called, ["self"], "통과한 관문까지 다시 돌았다")
+        self.assertIn(MA.rendered("export.retry_kept"), out)
+
+    def test_retry_refuses_another_source_or_rules(self):
+        self._record("a" * 40, "fp", {"self": False})
+        for src, fp in (("b" * 40, "fp"), ("a" * 40, "other")):
+            rc, called, _ = self._retry(src, fp)
+            self.assertEqual((rc, called), (1, []), (src, fp))
+
+    def test_retry_cannot_be_combined_with_push(self):
+        argv = ["export_public.py", "--repo", str(self.tmp), "--retry", str(self.tmp / "out"), "--push"]
+        with unittest.mock.patch.object(sys, "argv", argv), self.assertRaises(SystemExit) as cm:
+            E.main()
+        self.assertEqual(str(cm.exception), MA.rendered("export.retry_push_refused"))
 
 
 if __name__ == "__main__":

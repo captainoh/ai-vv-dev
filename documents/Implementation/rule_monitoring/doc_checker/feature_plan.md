@@ -641,6 +641,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-12-01** — [Phase 312](feature_task/phase_312.md)<!--r301553169675--> 을 열었다 — `검사 D6` 의 «이름 + 의 + `Q-n`» 은 곁 폴더 없이도 자기 이름이 아니면 뗀다 · 밖 캐시 파일이 없으면 `D37` · `R3` 를 «판정 보류» 한 줄로(대기열 `Q-373` · Claude Opus 5.5).
+
 - **2026-11-27** — [Phase 309](feature_task/phase_309.md)<!--r958683181916--> 를 열었다 — 이번 변경에서 연 작업이 «진행 중» 에 없으면 알리는 `검사 W16`(설계 [DD-RM-14]<!--r566646774720--> 판정 절차 — `implements` 그대로). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)<!--r735948563192-->(Claude Opus 5.5).
 
 **이 계획서의 변경이력은 같은 폴더 [`CHANGELOG.md`](CHANGELOG.md)<!--r816159677606--> 가 갖는다** — 새 줄은 그 파일 맨 위에 쓴다.

@@ -58,6 +58,11 @@ class TestWorktreeWorkspace(unittest.TestCase):
         got = {p.parts[-3] for p in G.workspace_dicts(self.wt)}
         self.assertEqual(got, {"follower"})
 
+    def test_own_names_include_the_original_folder(self):
+        """`D6` 의 자기 이름 — 떼어 낸 폴더에서 원래 폴더 이름도 자기 이름이다(Q-373 · [상태검사집합]<!--r132571989905-->)."""
+        self.assertEqual(C._own_repo_names(self.wt), {"spec-wt", "spec"})
+        self.assertEqual(C._own_repo_names(self.main), {"spec", "spec-wt"})
+
     def test_original_folder_is_unchanged(self):
         """대조군 — 딸리지 않은 저장소의 답은 종전 그대로다."""
         self.assertEqual(C.workspace_of(self.main), self.ws)

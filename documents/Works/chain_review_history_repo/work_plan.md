@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-02
 status: draft
+tag: t649923582519
 ---
 
 # 검토 화면(Chain Review) 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게 — 계획
@@ -24,7 +25,7 @@ status: draft
 | **승인** | 사슬 층(`SDD`)은 조정자 AI 세션이 승인한다 — 사람의 위임 «사슬 승인 포함»(2026-12-02 · 조정자 전달) |
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 계획 · 경위는 이 폴더 · 설계와 화면 코드는 Feature `skills/doc_procedure` 의 Phase(선례 [`chain_review_ruler_left`](../chain_review_ruler_left/work_plan.md)<!--r797604434214--> → Phase 302) |
 | **자리 판정** | `doc-place` 를 밟았다(2026-12-02 · 1단계 «한 작업의 산물» → 1-b단계 · 작업 문서 자리가 둘 — 조율형 · 선례와 같은 갈래) — 제자리다 — 화면 코드와 설계는 계속 산다(`Implementation` Phase) · 이 요청의 계획과 경위는 끝난다(`Works/<issue>/`) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r474188435218--> · 결과는 [walkthrough](walkthrough.md)<!--r535819734127--> |
 | **작성** | 2026-12-02 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261202-2`) |
 
 ---

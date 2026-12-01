@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-02
 status: skeleton
+tag: t535819734127
 ---
 
 # 결과 보고 — 검토 화면(Chain Review) 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게

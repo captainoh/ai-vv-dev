@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| Chain Review 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게(`Q-542`) | 작업 단계 — SDD `DD-SK-14` 승인 앞 · Phase 306 · 판 안 올림 | [work_task](Works/chain_review_history_repo/work_task.md) |
+| Chain Review 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게(`Q-542`) | 작업 단계 — SDD `DD-SK-14` 승인 앞 · Phase 306 · 판 안 올림 | [work_task](Works/chain_review_history_repo/work_task.md)<!--r474188435218--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

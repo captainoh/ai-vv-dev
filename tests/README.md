@@ -47,7 +47,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_ref_marks.py` | [SR-77]<!--r782320190186--> — 표지 사전을 저장소가 넓힌다 · **공용 정밀도**(개수를 적지 않는다) | — |
 | `test_indented_anchors.py` | 들여쓴 제목·표를 읽는 앵커 — **결함을 심어** 잰다 · **짝 가드** | `SR-32` |
 | `test_anchor_ambiguity.py` | 닻이 **겹친 동안** 생성기가 «안 건드리나» — 승계 창의 손상 | — |
-| `test_check_d32.py` | `검사 D32` — 폴더 안 절 번호 유일성 · **범위 좁힘** | — |
+| `test_check_d32.py` | `검사 D32` — 문서 안 절 번호 유일성(겹친 짝 폴더까지) · **범위 좁힘** | — |
 | `test_tag_directive.py` | 기계 지시 `tag:` — 파싱 · `no_check`(검사) · `fixed`(갱신) | — |
 | `test_tag_path_form.py` | Tag 정규식이 «경로형» 을 읽나 — 검출 넷 · **동작** 하나 | — |
 | `test_prefix_retirement.py` | 접두형 → 별명 내포형 이행 · **기록 행·코드 span 대조군** | — |

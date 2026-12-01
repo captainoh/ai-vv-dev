@@ -1731,7 +1731,8 @@ tag: t185390181258
 | comment_sweep_2026-10_r3 | `146015087382` |  |  | 수동 | [comment_sweep_2026-10_r3.md](../Analysis/comment_sweep_2026-10_r3.md) | (파일) | 3 |
 | comment_sweep_2026-10_r4 | `389802261845` |  |  | 수동 | [comment_sweep_2026-10_r4.md](../Analysis/comment_sweep_2026-10_r4.md) | (파일) | 7 |
 | comment_sweep_2026-11_r5 | `350522525024` |  |  | 수동 | [comment_sweep_2026-11_r5.md](../Analysis/comment_sweep_2026-11_r5.md) | (파일) | 6 |
-| comment_sweep_2026-11_r6 | `989022976960` |  |  | 수동 | [comment_sweep_2026-11_r6.md](../Analysis/comment_sweep_2026-11_r6.md) | (파일) | 7 |
+| comment_sweep_2026-11_r6 | `989022976960` |  |  | 수동 | [comment_sweep_2026-11_r6.md](../Analysis/comment_sweep_2026-11_r6.md) | (파일) | 8 |
+| comment_sweep_2026-12_r7 | `194295576232` |  |  | 수동 | [comment_sweep_2026-12_r7.md](../Analysis/comment_sweep_2026-12_r7.md) | (파일) | 2 |
 | comparison_report | `641991262238` |  |  | 수동 | [comparison_report.md](../Works/coordinate_overlap_q475/comparison_report.md) | (파일) | 4 |
 | completed_000_early | `631815517565` |  |  | 수동 | [completed_000_early.md](../Project_Task/completed_000_early.md) | (파일) | 1 |
 | completed_001_030 | `411780853498` |  |  | 수동 | [completed_001_030.md](../Project_Task/completed_001_030.md) | (파일) | 1 |
@@ -3604,7 +3605,7 @@ tag: t185390181258
 | walkthrough | `496938274283` |  |  | 수동 | [walkthrough.md](../Works/tracking_id_anchors/walkthrough.md) | (파일) | 5 |
 | walkthrough | `497064714410` |  |  | 수동 | [walkthrough.md](../Works/chain_gap_check/walkthrough.md) | (파일) | 6 |
 | walkthrough | `498327510185` |  |  | 수동 | [walkthrough.md](../Works/tg_chain_entry_rename/walkthrough.md) | (파일) | 4 |
-| walkthrough | `500190873804` |  |  | 수동 | [walkthrough.md](../Works/comment_sweep_2026-12_r7/walkthrough.md) | (파일) | 2 |
+| walkthrough | `500190873804` |  |  | 수동 | [walkthrough.md](../Works/comment_sweep_2026-12_r7/walkthrough.md) | (파일) | 3 |
 | walkthrough | `503404852705` |  |  | 수동 | [walkthrough.md](../Works/sdd_readability_cells/walkthrough.md) | (파일) | 5 |
 | walkthrough | `505030756244` |  |  | 수동 | [walkthrough.md](../Works/multilingual_pre_public/walkthrough.md) | (파일) | 4 |
 | walkthrough | `506748511373` |  |  | 수동 | [walkthrough.md](../Works/stop_repo_regressions/walkthrough.md) | (파일) | 8 |
@@ -4204,7 +4205,7 @@ tag: t185390181258
 | work_plan | `653974913166` |  |  | 수동 | [work_plan.md](../Works/sdd_conformance_q439_020/work_plan.md) | (파일) | 6 |
 | work_plan | `655083397918` |  |  | 수동 | [work_plan.md](../Works/ref_marks_per_repo/work_plan.md) | (파일) | 2 |
 | work_plan | `655980368432` |  |  | 수동 | [work_plan.md](../Works/surface_reproducibility/work_plan.md) | (파일) | 0 |
-| work_plan | `655998989830` |  |  | 수동 | [work_plan.md](../Works/comment_sweep_2026-12_r7/work_plan.md) | (파일) | 1 |
+| work_plan | `655998989830` |  |  | 수동 | [work_plan.md](../Works/comment_sweep_2026-12_r7/work_plan.md) | (파일) | 3 |
 | work_plan | `656661624585` |  |  | 수동 | [work_plan.md](../Works/sdd_pilot_feedback_round2/work_plan.md) | (파일) | 8 |
 | work_plan | `658745035430` |  |  | 수동 | [work_plan.md](../Works/toolchain_portability/work_plan.md) | (파일) | 4 |
 | work_plan | `660677261092` |  |  | 수동 | [work_plan.md](../Works/guide_system_internals/work_plan.md) | (파일) | 1 |
@@ -5141,7 +5142,7 @@ tag: t185390181258
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 13 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [050_procedures.md](../SDD/030_SDD_skills/050_procedures.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 1 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](130_edition.md) | 13.6 누가 판정하나 | 0 |
-| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 339 |
+| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](130_edition.md) | 13.2 언제 올리나 | 340 |
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](../OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 4 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [043_task_layers.md](043_task_layers.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 9 |

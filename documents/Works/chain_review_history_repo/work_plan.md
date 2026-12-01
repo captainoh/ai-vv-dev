@@ -30,7 +30,7 @@ tag: t649923582519
 
 ---
 
-## 1. 무엇을 바라나
+## 1. 무엇을 바라나 [Q-542]<!--t992372044742-->
 
 **사람의 원문**(대기열 등록 · 조정자 전달):
 «aas 의 chain reviewer 에서 왼쪽 상단의 repository를 선택하면, 왼쪽 아래 git history가 그 선택된 repository의 git history를 표시하는 것으로 수정하고자 함. 현재는 왼쪽 하단에서 보고 싶은 git history 의 repository를 선택하게 되어 있음.»

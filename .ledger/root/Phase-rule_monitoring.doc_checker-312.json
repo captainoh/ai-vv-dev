@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-312",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261201-2",
+  "issued_at": "2026-12-01T18:11:42",
+  "by": "local_beb92883-4e65-4e4a-99cb-015574a8ca34",
+  "purpose": "Q-539 묶음 나 — rule_monitoring/doc_checker"
+}

@@ -1,0 +1,9 @@
+{
+  "alias": "DD-SK-20",
+  "kind": "DD",
+  "space": "root",
+  "branch": "aas-worker-20261201",
+  "issued_at": "2026-12-01T19:13:03",
+  "by": "local_beb92883-4e65-4e4a-99cb-015574a8ca34",
+  "purpose": "Q-538 — skill 자리표 <ai_agent_skills> 풀이(작업공간 먼저 · Base directory 두 단계 위 · 없으면 멈춰 알림) · SR-249 · ADR-0047 · 030_SDD_skills/010_scope.md §1.5"
+}

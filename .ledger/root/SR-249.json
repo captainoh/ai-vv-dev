@@ -1,0 +1,9 @@
+{
+  "alias": "SR-249",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261201",
+  "issued_at": "2026-12-01T18:53:06",
+  "by": "local_beb92883-4e65-4e4a-99cb-015574a8ca34",
+  "purpose": "Q-538 — Claude 에서 plugin 으로 깐 규격 사본은 작업공간 밖이어도 규격 저장소로 선다 · 018_spec_link.md"
+}

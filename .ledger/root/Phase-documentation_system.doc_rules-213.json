@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-documentation_system.doc_rules-213",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261201",
+  "issued_at": "2026-12-01T19:28:38",
+  "by": "local_beb92883-4e65-4e4a-99cb-015574a8ca34",
+  "purpose": "Q-538 — 대기열 등록 예외 · 판 v8.330(Q-540)"
+}

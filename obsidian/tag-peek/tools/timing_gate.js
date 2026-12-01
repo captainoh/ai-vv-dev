@@ -1,14 +1,14 @@
 "use strict";
 
 /*
- * Tag Peek — 시간 판정을 할지 가른다 (Q-529 · 2026-11-26)
+ * Tag Peek — 걸린 시간을 «기록» 할지 가른다 (Q-529 · 2026-11-26 → Q-539 (1) · 2026-12-01)
+ *
+ * 걸린 시간은 판정하지 않는다 — 설계 [DD-TT-14]<!--r678006650716--> «배치의 성능은 고정 합성 입력으로 잰다».
+ * 성능 판정은 synth_graph.js 의 연산 횟수 · 규모 비율이 맡고, 여기는 실제 문서로 잰 시간을 «남기기만» 한다.
+ * 2026-12-01 까지는 «한 회가 60ms 미만» 을 판정했는데, 혼자 돌려도 63.7ms · 공개본 관문에서 70ms 로 흔들렸다.
  *
  * `check_all` 은 회귀를 조각으로 나눠 동시에 돌릴 때 각 조각에 `CHECK_ALL_TEST_SHARDS=<조각 수>` 를 넘긴다.
- * 그 값이 2 이상이면 CPU 를 나눠 써 배치가 실제로 느려진다 — 재는 법으로는 걸러지지 않았다
- * (같은 부하에서 CPU 시간과 시계 시간이 함께 늘었다). 그래서 그때는 시간 판정만 건너뛴다.
- * 혼자 돌릴 때(신호 없음 · 1)는 기준 그대로 판정한다.
- *
- * logic_check.js 가 이것을 부르고, 회귀가 저장소 전체를 돌리지 않고 합성으로 맞댄다.
+ * 그 값이 2 이상이면 CPU 를 나눠 써 시간이 뜻이 없다 — 그때는 기록도 건너뛴다.
  */
 
 const SHARDS_ENV = "CHECK_ALL_TEST_SHARDS";
@@ -20,17 +20,16 @@ function parallelShards(env) {
 }
 
 /**
- * 시간 판정 — { judge: 판정했나, pass: 통과인가, note: 출력에 남길 말 }
- * judge 가 false 면 통과 · 실패를 세지 않는다.
+ * 시간 기록 — { record: 남기나, note: 출력에 남길 말 }
+ * 어느 쪽이든 통과 · 실패를 세지 않는다.
  */
-function timingVerdict(msPerRound, limitMs, env) {
+function timingRecord(msPerRound, env) {
   const shards = parallelShards(env);
   const measured = msPerRound.toFixed(1) + "ms";
   if (shards) {
-    return { judge: false, pass: true,
-      note: "나란히 실행(조각 " + shards + ") — 시간 판정 건너뜀(측정값 " + measured + ")" };
+    return { record: false, note: "나란히 실행(조각 " + shards + ") — 시간 기록 건너뜀" };
   }
-  return { judge: true, pass: msPerRound < limitMs, note: measured };
+  return { record: true, note: "한 회 " + measured + " — 기록만 한다(판정하지 않는다)" };
 }
 
-module.exports = { SHARDS_ENV, parallelShards, timingVerdict };
+module.exports = { SHARDS_ENV, parallelShards, timingRecord };

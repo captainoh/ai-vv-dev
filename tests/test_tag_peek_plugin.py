@@ -278,29 +278,70 @@ class TagPeekNodeTest(unittest.TestCase):
             self.assertEqual(got[where]["stays"], 1, f"{where}: 커서가 팝업 안에 있는데 닫혔다")
             self.assertEqual(got[where]["after"], 0, f"{where}: 커서가 팝업 밖으로 나갔는데 남았다")
 
-    def test_timing_is_judged_alone_and_skipped_when_shards_run_side_by_side(self):
-        # Q-529 — 회귀가 조각을 나란히 돌리면 부하가 CPU 자체를 늦춰 «한 회가 60ms 미만» 이 흔들렸다.
-        # 그때(CHECK_ALL_TEST_SHARDS ≥ 2)만 시간 판정을 건너뛰고 측정값을 남긴다 · 혼자면 60ms 그대로 판정한다.
+    def test_timing_is_recorded_alone_and_never_judged(self):
+        # Q-539 (1) · Q-535 — 걸린 시간은 판정하지 않는다(설계 [DD-TT-14]<!--r678006650716-->).
+        # 혼자 돌면(신호 없음 · 1 · 숫자 아님 · 빈 값) 기록하고, 조각이 나란히 돌면(≥ 2) 기록도 건너뛴다 — 값이 뜻이 없다.
         script = (
             "const g = require(process.argv[1]);"
             "const cases = [{}, {CHECK_ALL_TEST_SHARDS: '1'}, {CHECK_ALL_TEST_SHARDS: '8'},"
             " {CHECK_ALL_TEST_SHARDS: 'x'}, {CHECK_ALL_TEST_SHARDS: ''}];"
-            "const out = [];"
-            "for (const env of cases) for (const ms of [42.5, 88.8]) out.push(g.timingVerdict(ms, 60, env));"
-            "console.log(JSON.stringify(out));"
+            "console.log(JSON.stringify(cases.map((env) => g.timingRecord(88.8, env))));"
+            "console.log(JSON.stringify(Object.keys(g)));"
         )
         r = subprocess.run(["node", "-e", script, str(PLUGIN / "tools" / "timing_gate.js")],
                            capture_output=True, text=True, timeout=120, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr[-2000:])
-        got = json.loads(r.stdout.strip().splitlines()[-1])
-        alone = [got[i] for i in (0, 1, 2, 3, 6, 7, 8, 9)]           # 신호 없음 · 1 · 숫자 아님 · 빈 값
-        self.assertTrue(all(v["judge"] for v in alone), "혼자 돌 때 시간 판정이 빠졌다")
-        self.assertEqual([v["pass"] for v in alone], [True, False] * 4, "60ms 기준이 그대로가 아니다")
-        side = got[4:6]                                              # 조각 8
-        self.assertTrue(all(not v["judge"] for v in side), "나란히 돌 때 시간 판정을 했다")
-        self.assertIn("시간 판정 건너뜀(측정값 88.8ms)", side[1]["note"])
+        lines = r.stdout.strip().splitlines()
+        got, exported = json.loads(lines[-2]), json.loads(lines[-1])
+        self.assertNotIn("timingVerdict", exported, "시간 «판정» 이 아직 남아 있다")
+        self.assertEqual([v["record"] for v in got], [True, True, False, True, True])
+        self.assertIn("88.8ms", got[0]["note"])
+        self.assertIn("조각 8", got[2]["note"])
         src = LOGIC_CHECK.read_text(encoding="utf-8")
-        self.assertIn("timingVerdict(ms / 60, 60, process.env)", src, "logic_check 가 판정 모듈을 거치지 않는다")
+        self.assertNotIn("60ms 미만", src, "시간 판정 줄이 남아 있다")
+        self.assertIn("timingRecord(ms / 60, process.env)", src, "logic_check 가 기록 모듈을 거치지 않는다")
+
+    def _synth(self, body: str) -> list:
+        """synth_graph.js 를 불러 body 를 돌리고 마지막 줄의 JSON 을 받는다 — main.js 를 vm 에 싣는다."""
+        script = (
+            "const fs = require('fs'), vm = require('vm');"
+            "const S = require(process.argv[1]);"
+            "const box = {require: (n) => n === 'obsidian' ? new Proxy({}, {get: () => function () {}}) : require(n),"
+            " module: {exports: {}}, console, setTimeout, Date};"
+            "box.globalThis = box; vm.createContext(box);"
+            "vm.runInContext(fs.readFileSync(process.argv[2], 'utf8'), box);"
+            + body
+        )
+        r = subprocess.run(["node", "-e", script, str(PLUGIN / "tools" / "synth_graph.js"), str(MAIN_JS)],
+                           capture_output=True, text=True, timeout=300, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        return json.loads(r.stdout.strip().splitlines()[-1])
+
+    def test_synthetic_graph_is_fixed_by_seed_and_size(self):
+        same, other, size = self._synth(
+            "const a = JSON.stringify(S.makeGraph(7, 40)), b = JSON.stringify(S.makeGraph(7, 40));"
+            "console.log(JSON.stringify([a === b, a === JSON.stringify(S.makeGraph(8, 40)),"
+            " S.makeGraph(7, 40).nodes.length]));")
+        self.assertTrue(same, "같은 seed · 크기인데 그래프가 다르다")
+        self.assertFalse(other, "seed 가 달라도 같은 그래프다")
+        self.assertEqual(size, 40)
+
+    def test_layout_count_passes_now_and_fails_for_all_pairs(self):
+        # 지금 배치(먼 것을 묶는다)는 통과하고, 모든 쌍을 세는 가짜 배치는 노드당 횟수와 두 배 비율 둘 다로 걸린다
+        real, fake = self._synth(
+            "const real = S.perfVerdict(S.measure(box));"
+            "const api = {seedPositions: box.seedPositions, repulse: function () {},"
+            " layoutStep(nodes) { for (const a of nodes) for (const b of nodes) if (a !== b) api.repulse(); }};"
+            "const fake = S.perfVerdict(S.measure(api));"
+            "console.log(JSON.stringify([real, fake]));")
+        self.assertTrue(real["pass"], real["note"])
+        self.assertFalse(fake["okNode"], fake["note"])
+        self.assertFalse(fake["okRatio"], fake["note"])
+
+    def test_counting_restores_the_original_function(self):
+        restored = self._synth(
+            "const before = box.repulse; S.measure(box); console.log(JSON.stringify([box.repulse === before]));")
+        self.assertEqual(restored, [True], "센 뒤 원래 repulse 로 되돌리지 않았다")
 
     def test_main_js_parses(self):
         r = subprocess.run(["node", "--check", str(MAIN_JS)], capture_output=True, text=True, timeout=120)

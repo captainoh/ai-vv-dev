@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| **내보내기 관문 · 깨끗한 clone 묶음** — 관문 속도 · 흔들림과 clone 의 밖 참조 ([Q-539]<!--r418535474518--> · [Q-535]<!--r725168485804--> · [Q-373]<!--r339687450590-->) | 작업 단계 — 설계 층(사람의 승인 대기 예정) | [진척](Works/export_gate_stability/work_task.md) |
+| **내보내기 관문 · 깨끗한 clone 묶음** — 관문 속도 · 흔들림과 clone 의 밖 참조 ([Q-539]<!--r418535474518--> · [Q-535]<!--r725168485804--> · [Q-373]<!--r339687450590-->) | 작업 단계 — 코드 · 시험 | [진척](Works/export_gate_stability/work_task.md) · [Phase 03](Implementation/tag_tool/tag_peek/feature_task/phase_03.md) · [Phase 18](Implementation/deploy/public_export/feature_task/phase_18.md) · [Phase 73](Implementation/rule_monitoring/regression_tests/feature_task/phase_73.md) · [Phase 312](Implementation/rule_monitoring/doc_checker/feature_task/phase_312.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

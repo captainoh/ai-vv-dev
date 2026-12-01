@@ -954,6 +954,33 @@ class TestCompareSelfChecks(unittest.TestCase):
         # 걸러지는 것은 «값» 이다 — 통과/실패가 갈린 것은 세다(셋에 그친다)
         self.assertEqual(len(self.extra("", "E         FAIL  한 회가 60ms 미만   — 70.0ms\n")), 1)
 
+    # ── 걸린 시간은 «값만» 지운다 — 줄을 통째로 버리지 않는다(설계 [SDD_deploy §14.5]<!--r278285981390--> · 2026-12-01 · Q-539 (5)) ──
+    def test_failure_line_with_seconds_like_name_still_counts(self):
+        line = "FAILED tests/test_x.py::test_5s - AssertionError\n"
+        self.assertEqual(self.extra("", line), [line.strip()])
+
+    def test_failure_line_with_passed_in_message_still_counts(self):
+        line = "FAILED pt/test_s.py::test_a - AssertionError: 3 passed\n"
+        self.assertEqual(self.extra("", line), [line.strip()])
+
+    def test_time_value_inside_a_line_is_masked_not_dropped(self):
+        base = "  [check] 3개 문서 — 1.20s 걸림 · 지적 있음\n"
+        copy = "  [check] 3개 문서 — 2.75s 걸림 · 지적 있음\n"
+        self.assertEqual(self.extra(base, copy), [])
+        self.assertEqual(len(self.extra("", copy)), 1, "값을 지운 줄도 세어야 한다")
+
+    def test_tally_lines_do_not_count(self):
+        for line in ("1 failed, 12 passed in 4.85s", "== 1 failed, 12 passed, 2 warnings in 4.85s ==",
+                     "=========================== short test summary info ===========================",
+                     E.DL.message("check_all.shards", "ko", count=8, tally="1 failed · 12 passed"),
+                     E.DL.message("check_all.shards", "en", count=8, tally="1 failed · 12 passed")):
+            self.assertEqual(self.extra("", line + "\n"), [], line)
+
+    def test_line_sharing_only_the_tally_head_still_counts(self):
+        # 조각 집계 줄의 머리(«조각») 하나만 같은 줄은 집계 줄이 아니다
+        line = "조각 3 에서 FAILED tests/test_x.py::test_a\n"
+        self.assertEqual(self.extra("", line), [line.strip()])
+
     def test_other_new_findings_still_count(self):
         copy = "  (keep) 이 저장소가 기준 커밋을 모른다 — 세지 못해 적힌 수를 둔다: a.md\n  ⚠ STALE     documents/x.md\n"
         self.assertEqual(self.extra("", copy), ["  ⚠ STALE     documents/x.md"])

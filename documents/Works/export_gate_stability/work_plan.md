@@ -166,14 +166,14 @@ tag: t567829341559
 
 ## 3. 조율표
 
-**자리는 Phase 를 열 때 번호를 받는다** — 장부가 준다(번호 칸은 작업 단계에서 채운다).
+**번호는 장부가 줬다**(2026-12-01 · 조정자 발급).
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| (장부) | (1) tag-peek 배치 성능 — 합성 입력 · 셈 판정 · 시간 기록기 | `Implementation/tag_tool/tag_peek/feature_task/` |
-| (장부) | (3) `check_all --tests` · 조각마다 임시 폴더 | `Implementation/rule_monitoring/regression_tests/feature_task/` |
-| (장부) | (2) · (3) 의 관문 쪽 · (4) · (5) | `Implementation/deploy/public_export/feature_task/` |
-| (장부) | Q-373 `D6` · `D37` · `R3` | `Implementation/rule_monitoring/doc_checker/feature_task/` |
+| [03](../../Implementation/tag_tool/tag_peek/feature_task/phase_03.md)<!--r481152833638--> | (1) tag-peek 배치 성능 — 합성 입력 · 셈 판정 · 시간 기록기 | `Implementation/tag_tool/tag_peek/feature_task/` |
+| [73](../../Implementation/rule_monitoring/regression_tests/feature_task/phase_73.md)<!--r817390519835--> | (3) `check_all --tests` · 조각마다 임시 폴더 | `Implementation/rule_monitoring/regression_tests/feature_task/` |
+| [18](../../Implementation/deploy/public_export/feature_task/phase_18.md)<!--r492524333066--> | (2) · (3) 의 관문 쪽 · (4) · (5) | `Implementation/deploy/public_export/feature_task/` |
+| [312](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_312.md)<!--r301553169675--> | Q-373 `D6` · `D37` · `R3` | `Implementation/rule_monitoring/doc_checker/feature_task/` |
 
 **차례**: (5) → (1) → (3) 측정 → `check_all` 몫 → 관문 몫((3) · (2) · (4)) → Q-373.
 - (5) 가 앞인 까닭 — 작고 다른 것에 안 기대며, 뒤의 측정이 이 정규화로 줄을 센다.
@@ -232,6 +232,7 @@ tag: t567829341559
 - **예상**: 보류를 «알림(세지 않음)» 으로 내면 **안 올림** — 「안 올린다」 판단을 결과 보고에 남긴다([판올림기각]<!--r270071254259-->).
 - 다만 따르는 저장소의 깨끗한 clone(CI 포함)이 덜 울게 되는 것은 «알아야 하면 올린다» 에 걸릴 수 있다 — 체계 `v8.192` · `v8.193` 선례. 이 판단은 마감 때 조정자에게 올린다.
 - 판 번호는 묶음 «가» 와 나눠 쓰는 자리라 들이기 단계에서 정한다.
+- **판정 — 안 올림**(2026-12-01 · 조정 쪽 판단 · 위임 «둘 다 Q-375 처럼 (Recommended)» 안 · [판올림기각]<!--r270071254259-->) — 네 갈래가 다 «아니다»: 이 묶음의 검사 변경은 따르는 쪽에서 «덜» 울게 한다(`D6` 이 밖 번호를 더 뗀다 · `D37` · `R3` 를 보류 한 줄로 모은다) · 쓸 수 있는 것 · 규격 밖이 되는 것 · 읽는 자리 옮김이 없다 · `check_all` 의 «늘 돌라» 선택은 내보내기 도구가 쓰는 것이다. «알아야 하면 올린다» 는 적용하지 않는다 — 다음 판(묶음 «가» 의 판 올림)이 곧 따라온다. 마감 때 코드가 계획과 달라져 «새로 울 수 있는» 것이 생기면 다시 판정한다.
 
 ## 8. 차례 · 멈출 자리
 
@@ -276,6 +277,8 @@ tag: t567829341559
 (마감 때 채운다)
 
 ## 변경이력
+
+- **2026-12-01 (3차)** — 7 절에 판 판정 «안 올림»(조정 쪽 판단) · 3 절 조율표에 장부가 준 Phase 번호와 되돌아 링크(Claude Opus 5.5).
 
 - **2026-12-01 (2차)** — 사람의 결정 «전부 권고 · 겹침 허용» 을 머리글에 반영 — «판 올림 예측» 첫 마디 «안 올림» · `SyRS` 변경 대상 행을 걷음 · 이 걸음 · 사슬 층 행(Claude Opus 5.5).
 

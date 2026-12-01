@@ -19,7 +19,8 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const { timingVerdict } = require("./timing_gate.js");
+const { timingRecord } = require("./timing_gate.js");
+const synth = require("./synth_graph.js");
 const { loadKnownDead, countKnownDead } = require("./known_dead.js");
 // 공개본 내보내기가 넘긴 뺀 닻 번호 — 없으면 빈 목록이라 셈도 출력도 그대로다([SDD_tag_tool §16]<!--r678006650716--> · known_dead.js)
 const KNOWN_DEAD = loadKnownDead(process.env);
@@ -522,10 +523,12 @@ console.log("\n=== 13. Tag Graph — 조립 ===");
   const ms = Date.now() - t0;
   console.log("  전체 — node " + all.nodes.length + " · 60회 " + ms + "ms  (" + (ms / 60).toFixed(1) + "ms/회)");
   check("전체 배치가 유한하다", all.nodes.every((n) => isFinite(n.x) && isFinite(n.y)));
-  // 회귀가 조각을 나란히 돌릴 때는 이 한 줄만 건너뛴다 — 부하가 CPU 자체를 늦춘다(Q-529 · timing_gate.js)
-  const tv = timingVerdict(ms / 60, 60, process.env);
-  if (tv.judge) check("한 회가 60ms 미만", tv.pass, tv.note);
-  else console.log("  SKIP  한 회가 60ms 미만   — " + tv.note);
+  // 걸린 시간은 판정하지 않는다 — 기록만 한다(설계 [DD-TT-14]<!--r678006650716--> · Q-539 (1) · timing_gate.js)
+  console.log("  NOTE  걸린 시간   — " + timingRecord(ms / 60, process.env).note);
+
+  // 성능은 «고정 합성 입력» 의 힘 계산 횟수와 두 배 비율로 판정한다 — 문서 양 · 장치 · 부하와 무관하다(synth_graph.js)
+  const pv = synth.perfVerdict(synth.measure(sandbox));
+  check("배치 셈 — 고정 합성 입력(노드당 횟수 · 두 배 비율)", pv.pass, pv.note);
 
   // 같은 입력이 같은 그림을 준다 — 난수를 안 쓰기 때문이다
   const a1 = buildGraph(recs, index, { include: seriesInclude(cat, "OC") });

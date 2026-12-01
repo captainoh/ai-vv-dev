@@ -311,8 +311,14 @@ SELF_CHECKS = {
     # 🔴 `check_all` 은 미커밋 변경이 없으면 시험을 건너뛰므로 시험은 따로 돈다.
     "tests": [sys.executable, "-m", "pytest", "tests", "-q", "-rfE", "-p", "no:cacheprovider"],
 }
-# 견줄 때 버리는 줄 — 돌 때마다 달라지는 값(걸린 시간)이다
-VOLATILE = re.compile(r"\d+(?:\.\d+)?\s*(?:s|초|seconds)\b|passed|warnings? summary|^=+$")
+# 견줄 때 통째로 버리는 줄 — 시험 도구의 집계 줄과 `=` 로 둘러싼 구획 머리뿐이다(Q-539 (5) · 2026-12-01).
+#   🔴 «숫자 뒤 s» · «passed» 가 든 줄을 통째로 버리지 않는다 — 실패 줄의 이름(`test_5s`)이나
+#      메시지(«3 passed»)가 그 꼴을 품으면 사본에만 있는 실패를 놓친다. 걸린 시간은 아래 TIME_VALUE 로 «값만» 지운다.
+#   집계 줄은 실패 수가 실패 줄로 따로 나오므로 버려도 잃지 않는다 — 통과 · 건너뜀 수가 두 쪽에서 갈리는 것을 세지 않으려고 버린다.
+_TALLY_ITEM = r"\d+ (?:passed|failed|skipped|xfailed|xpassed|deselected|errors?|warnings?|rerun)"
+VOLATILE = re.compile(rf"^=+.*=+$|^=*\s*{_TALLY_ITEM}(?:,\s*{_TALLY_ITEM})*(?:\s+in\s+\S+)?\s*=*$")
+TIME_VALUE = re.compile(r"(?<![\w.])\d+(?:\.\d+)?\s*(?:s|초|seconds)\b")
+SHARD_TALLY = "check_all.shards"     # `check_all` 의 조각 집계 줄 — 집계 줄과 같다
 # 정리가 만드는 알려진 차이([SDD_deploy §14.5]<!--r278285981390--> · 2026-11-30) — 이 셋에 그친다. 넓히면 진짜로 늘린 지적이 묻힌다.
 #   (1) 다시 쓴 이력에서 기준 커밋을 몰라 적힌 수를 둔다는 코드 지도의 알림 — 설계가 정한 동작의 알림이지 지적이 아니다
 #   (2) 걸린 시간의 «값»(ms) — 값만 지운다. 통과/실패가 갈린 줄은 그대로 센다
@@ -323,13 +329,28 @@ KNOWN_DEAD_ENV = "TAG_PEEK_KNOWN_DEAD"   # obsidian/tag-peek/tools/known_dead.js
 MS_VALUE = re.compile(r"\d+(?:\.\d+)?\s*ms\b")
 
 
-def _keep_notice_heads() -> tuple[str, ...]:
-    """코드 지도 «적힌 수를 둔다» 알림의 머리 — 표시 언어마다 하나. 파일 이름 앞까지다."""
+def _message_heads(key: str, **fields: str) -> tuple[str, ...]:
+    """알림의 머리 — 표시 언어마다 하나. 첫 자리표 앞까지다."""
     heads = []
+    mark = "\x00"
     for lang in ("ko", "en"):
-        mark = "\x00"
-        heads.append(DL.message(KEEP_NOTICE, lang, file=mark).split(mark)[0].strip())
+        heads.append(DL.message(key, lang, **{k: mark for k in fields}).split(mark)[0].strip())
     return tuple(h for h in heads if h)
+
+
+def _keep_notice_heads() -> tuple[str, ...]:
+    """코드 지도 «적힌 수를 둔다» 알림의 머리 — 파일 이름 앞까지다."""
+    return _message_heads(KEEP_NOTICE, file="")
+
+
+def _message_shapes(key: str, **fields: str) -> tuple[re.Pattern, ...]:
+    """알림 «전체» 의 꼴 — 자리표는 아무 글자나. 머리만 보면 너무 넓을 때 쓴다(조각 집계 줄의 머리는 «조각» 한 낱말이다)."""
+    mark = "\x00"
+    shapes = []
+    for lang in ("ko", "en"):
+        parts = DL.message(key, lang, **{k: mark for k in fields}).strip().split(mark)
+        shapes.append(re.compile(".+?".join(re.escape(x) for x in parts)))
+    return tuple(shapes)
 
 
 def _normalize(text: str, root: Path, rules: Rules) -> list[str]:
@@ -346,9 +367,12 @@ def _normalize(text: str, root: Path, rules: Rules) -> list[str]:
     for pattern, repl in rules.replace:
         text = re.sub(pattern, repl, text, flags=re.I)
     text = MS_VALUE.sub("<ms>", text)                     # 알려진 차이 (2) — 값만
+    text = TIME_VALUE.sub("<t>", text)                    # 〃 — 초 단위도 값만(줄은 센다)
     heads = _keep_notice_heads()                          # 알려진 차이 (1)
+    tallies = _message_shapes(SHARD_TALLY, count="", tally="")   # `check_all` 의 조각 집계 줄
     return [ln.rstrip() for ln in text.splitlines()
-            if ln.strip() and not VOLATILE.search(ln) and not ln.strip().startswith(heads)]
+            if ln.strip() and not VOLATILE.search(ln.strip()) and not ln.strip().startswith(heads)
+            and not any(s.fullmatch(ln.strip()) for s in tallies)]
 
 
 def compare_self_checks(base: str, copy: str, base_root: Path, copy_root: Path, rules: Rules) -> list[str]:

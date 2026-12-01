@@ -26,8 +26,11 @@ status: draft
 | `md_to_video` | `m2v` |
 | `ai_agent_skills` | `aas` |
 | `docs_vault` | `vault` |
+| `energy_tower` | `et` |
 
 ## 변경이력
+
+- **2026-12-02** — 약자 하나 — `energy_tower` → `et`(사람 «새로 띄움 · 약자 et (Recommended)» · 조정자 전달)(Claude Opus 5.5). 경위: [계획서](../../../documents/Works/plugin_two_line_session_round/work_plan.md)<!--r993137474710--> 7 절.
 
 - **2026-11-26** — 약자 하나 — `docs_vault` → `vault`(사람 «vault» · 대기열 `Q-525`)(Claude Opus 5.5). 경위: [계획서](../../../documents/Works/tag_peek_single_source/work_plan.md)<!--r246522311060-->.
 

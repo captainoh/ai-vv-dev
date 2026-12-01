@@ -115,9 +115,10 @@ Claude 는 plugin 으로 원본을 바로 읽고, Codex 는 원본을 가리키�
 | skill · 작업 원칙 배포 | 🟢 | 🟢 | 🟢 |
 | hook · 문서 검사 환기 | 🟢 | 🟡 | 🟢 |
 | MCP 자동 등록 · 조정자/작업자 운용 | 🟢 | — | — |
+| clone 없이 plugin 두 줄로 채택(2026-12-01) | 🟡 | — | — |
 
 🟢 구현하고 실측 · 🟡 구현했으나 실측 전 · — 하지 않기로 했거나 그 CLI 에 자리가 없음.
-앞으로 진행할 부분: Codex hook 의 실제 세션 실측 · Antigravity 대화형 세션 실측 · Codex 하위 에이전트가 목록에 안 뜨는 문제 · Claude 두 줄 설치(GitHub marketplace).
+앞으로 진행할 부분: Codex hook 의 실제 세션 실측 · Antigravity 대화형 세션 실측 · Codex 하위 에이전트가 목록에 안 뜨는 문제 · Claude 두 줄 채택의 세션 실측(다음 공개본 뒤).
 근거와 갈래별 자세한 표 — [지원 범위와 한계](documents/Guide/support_and_limits.md) 1.1 절.
 
 ## Quick Start
@@ -129,6 +130,7 @@ pwsh install/install.ps1 -DryRun     # 계획만 본다 — 실제 배포는 -Dr
 ```
 
 사전 준비 · 프로필 적용 · Claude Code plugin 등록까지의 전체 절차는 [Guide/install.md](documents/Guide/install.md) 가 갖습니다.
+Claude Code 만 쓴다면 clone 없이 plugin 두 줄로도 시작할 수 있습니다 — 그 길이 놓지 않는 것과 함께 같은 문서 3.1 절이 갖습니다.
 
 ## 어디부터 읽나
 

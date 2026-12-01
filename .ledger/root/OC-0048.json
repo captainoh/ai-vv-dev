@@ -1,0 +1,9 @@
+{
+  "alias": "OC-0048",
+  "kind": "OC",
+  "space": "root",
+  "branch": "aas-worker-20261201",
+  "issued_at": "2026-12-01T18:19:08",
+  "by": "local_beb92883-4e65-4e4a-99cb-015574a8ca34",
+  "purpose": "Q-538 — Claude 사용자가 plugin 두 줄(GitHub marketplace 더하기 · 깔기)로 채택 · 030_cli_setup.md"
+}

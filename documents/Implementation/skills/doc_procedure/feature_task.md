@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-27
+updated: 2026-12-01
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -189,6 +189,7 @@ tag: t662879854391
 | 302 | [Phase 302 ✅ — 검토 화면 변경 표시 막대를 목차 왼쪽으로 (2026-11-27)](feature_task/phase_302.md)<!--r802379956718--> | 🟢 |
 | 303 | [Phase 303 ✅ — 검토 화면 머리 줄이 스크롤한 본문에 가려지지 않게 (2026-11-27)](feature_task/phase_303.md)<!--r986969162538--> | 🟢 |
 | 304 | [Phase 304 ✅ — 지시서 «범위» 칸에 `doc-work` 줄을 늘 넣는다(A) (2026-11-27)](feature_task/phase_304.md)<!--r705023422122--> | 🟢 |
+| 305 | [Phase 305 ✅ — skill 자리표의 둘째 풀이 · `doc-adopt` 의 두 줄 채택 게이트 (2026-12-01)](feature_task/phase_305.md)<!--r902078697625--> | 🟢 |
 
 ## 관찰 기록
 

@@ -15,7 +15,7 @@ tag: t678997257551
 | **이 걸음** | 계획 단계 — 이 작업 문서 셋과 «진행 중» 한 줄을 제 가지에 커밋하고 보고한다 · 원래 작업 폴더에는 넣지 않는다(착수 차례 뒤) · 사슬 문서 · 코드는 고치지 않는다 |
 | **변경 대상** | `skills/README.md`(32행 배포 문구 — Q-534 · 자리표 `<ai_agent_skills>` 의 뜻 한 줄 — Q-538) |
 | **변경 대상** | `documents/documentation_system/042_non_chain.md`([작은지시]<!--r330907604190--> — Q-540) · `documents/documentation_system/980_glossary.md`(«작은 지시» 행) · `documents/documentation_system/Changelog/change_log_2026-12-NN_v8.330_easy_install.md`(새 파일 · 날짜와 판 번호는 들이기 차례가 정한다) · `.doccheck.json`(`doc_system_version`) |
-| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills/030_cli_setup.md`(새 시나리오 — 물음 3) · `documents/OCD/CHANGELOG.md` |
+| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills/030_cli_setup.md`(새 시나리오 — 물음 3) · `documents/OCD/000_OCD_ai_agent_skills.md`(§3.3 행에 번호 하나 — 2026-12-01 조정자 판단으로 더함) · `documents/OCD/CHANGELOG.md` |
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/018_spec_link.md`(새 요구 — 물음 2) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(출처 행) · `documents/SyRS/CHANGELOG.md` |
 | **변경 대상** | `documents/Decisions/0047_plugin_install_spec_root.md`(새 ADR · 번호는 가칭 — 장부 밖이라 조정자 AI 세션이 확인) |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/150_spec_repo_link.md`(규격 자리 풀기) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/010_SDD_deploy/030_deployer.md`(211행 자산 표 · plugin 만의 채택 길) · `documents/SDD/010_SDD_deploy/CHANGELOG.md` · `documents/SDD/030_SDD_skills/010_scope.md`(자리표의 뜻) · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
@@ -232,6 +232,8 @@ tag: t678997257551
 - 되돌리기: Phase 마다 커밋이 하나 이상이라 그 커밋을 되돌린다. 자리표의 둘째 풀이는 `skills/README.md` 한 줄과 설계 한 문장을 걷으면 된다. 판 올림은 들이기 커밋에 묶인다.
 
 ## 변경이력
+
+- **2026-12-01 (5차)** — 머리글 «변경 대상» 에 `OCD` 진입 파일을 더함 — 새 시나리오의 번호를 §3.3 행이 나열한다(조정자 판단 · Claude Opus 5.5).
 
 - **2026-12-01 (4차)** — 물음 1 을 (다)로 — 사람 «(다)로 바꿈»(조정자 전달) · 8 절에 (다)와 확인 조건 · 머리글 «변경 대상» 에서 (가)에만 쓰이던 hook · 시험 · 메시지 두 벌과 Phase 하나를 걷고 «고칠 안만» 에 보조로 남김 · 5 · 6 · 9 · 10 절을 맞춤(Claude Opus 5.5).
 

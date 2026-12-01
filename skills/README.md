@@ -21,6 +21,10 @@ skills/<skill_name>/
 > **[`SDD_skills`](../documents/SDD/030_SDD_skills.md)<!--r455557823047--> 의 [스킬구성](../documents/SDD/030_SDD_skills/010_scope.md)<!--r375666842708-->~[분량상한](../documents/SDD/030_SDD_skills/010_scope.md)<!--r835528034599-->** 가 갖는다.
 > 여기 옮겨 적으면 두 벌이 되어 반드시 갈라진다(SSOT).
 
+> **skill 글의 자리표 `<ai_agent_skills>` 는 작업공간의 규격 저장소다 — 없으면 그 skill 폴더의 두 단계 위다.**
+> Claude 에서 GitHub marketplace 로만 깐 세션은 작업공간에 규격 저장소가 없다 — 그때 skill 본문 앞의 «Base directory for this skill» 두 단계 위가 깐 사본의 맨 위다. 둘 다 없으면 경로를 지어내지 않고 사람에게 알린다.
+> 규범은 [DD-SK-20]<!--r233496784526--> 가 갖는다.
+
 <!--tag:head_table-->
 | 알고 싶은 것 | 어디로 |
 |---|---|

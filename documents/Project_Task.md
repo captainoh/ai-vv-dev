@@ -30,7 +30,9 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 주석·문서 정합성 스윕 7회차(`Q-468`) | 작업 단계 — 계획 승인 · 병렬 묶음 셋 가운데 들이기 3번 | [진척](Works/comment_sweep_2026-12_r7/work_task.md) |
+| Chain Review 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게(`Q-542`) | 작업 단계 — SDD `DD-SK-14` 승인 앞 · Phase 306 · 판 안 올림 | [work_task](Works/chain_review_history_repo/work_task.md)<!--r809657800597--> |
+| 두 줄 채택의 세션 회차 — GitHub 사본 꼴로 마저 잰다(대기열 `Q-541` · 시험 `IT-53`) · 덧일 약자 `et` | 계획 단계 | [진척](Works/plugin_two_line_session_round/work_task.md)<!--r484394869942--> |
+| 주석·문서 정합성 스윕 7회차(`Q-468`) | 작업 단계 — 계획 승인 · 병렬 묶음 셋 가운데 들이기 3번 | [진척](Works/comment_sweep_2026-12_r7/work_task.md)<!--r879593710399--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

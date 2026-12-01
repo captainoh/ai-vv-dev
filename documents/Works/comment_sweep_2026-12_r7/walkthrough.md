@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-02
 status: skeleton
+tag: t500190873804
 ---
 
 # 결과 보고 — 주석·문서 정합성 스윕 7회차(`Q-468`)

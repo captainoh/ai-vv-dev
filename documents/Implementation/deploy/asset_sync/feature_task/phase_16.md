@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-12-01
-status: draft
+status: closed
 tag: t200525009351
 ---
 
-## Phase 16 — Claude 의 두 줄 채택 — 배포의 규칙과 안내 (2026-12-01 ~)
+## Phase 16 ✅ — Claude 의 두 줄 채택 — 배포의 규칙과 안내 (2026-12-01)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t200525009351
 | **대기열** | `Q-538 의 일부` · `Q-534` |
 | **이행** | 배포 설계 030 [배포규칙]<!--r662925089628--> «두 줄 채택» · [배포매트릭스]<!--r759838578601--> Claude 칸 · 요구 [SR-249]<!--r749307026202--> · 운용 [OC-0048]<!--r279413549044--> |
 | **변경 대상** | `skills/README.md`(배포 줄 — `Q-534`) · `documents/Guide/install.md`(3.1 · Quick Start) · `documents/Guide/adopt_in_new_workspace.md`(0 절) · `documents/Guide/support_and_limits.md`(알려진 한계 한 행 · 1 절은 시험 회차 뒤) · `documents/Guide/application_scope.md` · `documents/Guide/invocation_map.md` · `README.md` |
-| **상태** | 열림 — 안내를 고쳤다 · 시험 회차 뒤 1 절 지원 수준 · README «앞으로 진행할 부분» 을 고치고 닫는다 |
+| **상태** | **닫았다**(2026-12-01) — 안내 · 지원 수준 «🟡 구현 · 실측 일부» · 판 `v8.330` · 세션 회차의 남은 몫은 대기열 «IT-53 세션 회차» 가 받는다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261201` |
 
 ### 조정 기록
@@ -47,6 +47,8 @@ tag: t200525009351
 | 3 | [IT-53]<!--r577045571424--> 첫 회차(부분 — (1) 합격 · (2) 검사기 몫 합격 · (3) · (4) 미실시) 뒤 지원 수준을 «🟡 구현 · 실측 일부» 로 — `support_and_limits` 1.1 표 한 행 · 근거 표 한 행 · README 표 한 행 · «앞으로 진행할 부분» 을 «세션 실측(다음 공개본 뒤)» 로 |
 
 ## 변경이력
+
+- **2026-12-01 (닫음)** — 들이기에서 닫았다(Claude Opus 5.5).
 
 - **2026-12-01 (2차)** — 시험 회차 뒤 지원 수준(Claude Opus 5.5).
 

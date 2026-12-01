@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 832 | 2026-12-01 | [Claude 의 두 줄 채택(clone 없이 plugin 만) · 배포 문구 · 대기열 등록의 작은 지시(`Q-538` · `Q-534` · `Q-540` 닫음) · 판 `v8.330`](completed_811_840/entry_2026-12-01_q538_plugin_two_line_adoption.md) |  |
 | 831 | 2026-12-01 | [새 public 저장소 `ai-vv-dev` 를 공개했다 — 공개본 갱신 · 관문 고침 · Claude Code · Mac 회차(`Q-375` 닫음) · 판 그대로](completed_811_840/entry_2026-12-01_q375_public_release.md) |  |
 | 830 | 2026-11-27 | [대기열 셋 묶음 — `hook H7` 은 폴더로 센다 · 공용 생성기 파일은 경로로 불려도 혼자 선다 · 상한을 조이는 때를 정했다(`Q-530` · `Q-531` · `Q-532` 닫음) · 판 그대로](completed_811_840/entry_2026-11-27_h7_loader_ratchet_bundle.md) | — |
 | 829 | 2026-11-27 | [옛 열린 단위 정리 — 닫히지 않고 남은 Phase 20 · Works 4 를 근거로 가른다 · 판 그대로](completed_811_840/entry_2026-11-27_old_open_units_cleanup.md)<!--r366721002471--> | — |

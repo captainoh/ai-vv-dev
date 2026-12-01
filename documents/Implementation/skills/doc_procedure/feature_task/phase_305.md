@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-12-01
-status: draft
+status: closed
 tag: t902078697625
 ---
 
-## Phase 305 — skill 자리표의 둘째 풀이 · `doc-adopt` 의 두 줄 채택 게이트 (2026-12-01 ~)
+## Phase 305 ✅ — skill 자리표의 둘째 풀이 · `doc-adopt` 의 두 줄 채택 게이트 (2026-12-01)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t902078697625
 | **대기열** | `Q-538 의 일부` |
 | **이행** | 설계 [DD-SK-20]<!--r233496784526--> · 요구 [SR-249]<!--r749307026202--> · 결정 [ADR-0047](../../../../Decisions/0047_plugin_install_spec_root.md)<!--r585021706765--> |
 | **변경 대상** | `skills/README.md`(자리표 줄) · `skills/doc-adopt/SKILL.md`([doc-adopt §0]<!--r322428296055--> G0 · [doc-adopt §2]<!--r316137370207--> 표 한 행) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(`implements`) |
-| **상태** | 열림 — skill 을 고쳤다 · 시험 회차에서 marketplace 사본의 «Base directory» 줄을 확인하고 닫는다 |
+| **상태** | **닫았다**(2026-12-01) — skill 을 고쳤다 · 공개본 사본에서 «Base directory» 줄이 섰다(시험 회차 (1)) · 게이트 차례를 «작업공간 먼저» 로 고쳤다 · 사본 꼴의 (3) · (4) 는 대기열 «IT-53 세션 회차» 가 받는다 · 판 `v8.330` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261201` |
 
 ### 조정 기록
@@ -48,6 +48,8 @@ tag: t902078697625
 | [doc-adopt §0]<!--r322428296055--> 게이트 그림 맨 위에 «먼저 — 이 작업공간에 규격 저장소가 있나 → 있으면 그것이 `<ai_agent_skills>` · G0 를 묻지 않는다» · «두 줄 채택» 단락의 마지막 줄을 «작업공간을 «먼저» 잰다 — G2 명령으로 · «Base directory» 만 보고 사본으로 가지 않는다» 로 |
 
 ## 변경이력
+
+- **2026-12-01 (닫음)** — 들이기에서 닫았다(Claude Opus 5.5).
 
 - **2026-12-01 (2차)** — 시험 회차가 짚은 게이트 차례를 고쳤다(Claude Opus 5.5).
 

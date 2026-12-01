@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-30
+updated: 2026-12-01
 status: draft
 tag: t842516628623
 implements: [DD-TM-07, DD-TM-08, DD-TM-09, DD-TM-10]

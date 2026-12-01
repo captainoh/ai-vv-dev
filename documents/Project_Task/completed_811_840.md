@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-11-27
+updated: 2026-12-01
 status: reviewed
 tag: t633520442928
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 831 | 2026-12-01 | [새 public 저장소 `ai-vv-dev` 를 공개했다 — 공개본 갱신 · 관문 고침 · Claude Code · Mac 회차(`Q-375` 닫음) · 판 그대로](completed_811_840/entry_2026-12-01_q375_public_release.md) |  |
 | 830 | 2026-11-27 | [대기열 셋 묶음 — `hook H7` 은 폴더로 센다 · 공용 생성기 파일은 경로로 불려도 혼자 선다 · 상한을 조이는 때를 정했다(`Q-530` · `Q-531` · `Q-532` 닫음) · 판 그대로](completed_811_840/entry_2026-11-27_h7_loader_ratchet_bundle.md) | — |
 | 829 | 2026-11-27 | [옛 열린 단위 정리 — 닫히지 않고 남은 Phase 20 · Works 4 를 근거로 가른다 · 판 그대로](completed_811_840/entry_2026-11-27_old_open_units_cleanup.md)<!--r366721002471--> | — |
 | 828 | 2026-11-27 | [표면 검토 «검토 중» 표지 쌓임 — 검토자 안 hook 의 흩기 재귀를 끊고 끊긴 회차의 고아를 남기지 않는다 · 판 그대로](completed_811_840/entry_2026-11-27_surface_reviewing_marker_pileup.md)<!--r237245462083--> | — |

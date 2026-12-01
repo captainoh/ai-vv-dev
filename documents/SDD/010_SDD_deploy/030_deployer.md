@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-30
+updated: 2026-12-01
 status: reviewed
 tag: t872807045730
 source:
@@ -31,6 +31,7 @@ source:
 - **하나의 원본** — 자산의 실체는 이 저장소 하나에 둔다 — 실체가 둘 이상이면 어긋나므로 — 어기면 CLI 마다 다른 판이 돈다([ADR-0003](../../Decisions/0003_single_repo_typed_manifest.md)<!--r298886917933--> 결정 1).
 - **놓는 방식** — 같은 꼴의 자산은 링크로 놓는다 · 예외는 셋 — 단일 파일은 merge-block · 포맷이 다르면 transform · 링크를 못 따라가는 CLI 는 copy(ADR-0003 결정 2 · [ADR-0004](../../Decisions/0004_external_review_response.md)<!--r230222463273--> 2.7).
 - **Claude 플러그인** — Claude 는 저장소 루트를 플러그인 루트로 삼는다 · 그 자산에 전역 링크를 함께 두지 않는다 — 어기면 두 번 실린다(ADR-0003 결정 4 · ADR-0004 2.1).
+- **두 줄 채택** — Claude 는 GitHub marketplace 로 깐 사본만으로도 skill 과 hook 이 돌게 둔다 · 그 길은 설치기가 놓는 것(작업 원칙 merge-block · 출력 스타일 · 다른 CLI 배포)을 놓지 않고, 그 사실은 채택 안내가 드러낸다 · 사본은 고치지 않는다(원본은 이 저장소다) — 설치기를 반드시 거치게 하면 clone · 셸 없이 시작할 길이 없다 — 어기면 빠진 것이 다 받은 것처럼 보이거나, 사본을 고친 것이 다음 갱신에 덮인다(overwrite)([SR-249]<!--r749307026202--> · [ADR-0047](../../Decisions/0047_plugin_install_spec_root.md)<!--r585021706765-->).
 - **백업** — 링크 자리에 실폴더가 있으면 시각을 붙여 옮긴다 — 재실행이 앞선 백업을 덮지(overwrite) 않게 — 어기면 사용자 내용을 잃는다(ADR-0004 2.3).
 - **장치 값** — 장치마다 다른 값은 `local.config.yaml`(git 밖)에 둔다 — `manifest.yaml` 은 장치 중립이어야 커밋할 수 있다(ADR-0004 2.6).
 - **설치된 CLI 에만** — 켜진 CLI 라도 그 CLI 가 이 장치에 설치돼 있을 때만 배포한다 · 설치는 CLI 마다 선언한 감지 경로(그 CLI 가 스스로 만드는 폴더)가 있는지로 본다 — 배포 경로의 상위로 미루면 홈 바로 아래 놓이는 CLI 는 홈이 늘 있어 «설치됨» 이 된다 — 어기면 그 CLI 가 없는 장치의 홈에 그 CLI 의 폴더와 설정을 만든다(2026-11-30 Mac 회차 · `~/.codex`).
@@ -209,7 +210,7 @@ MCP 서버 등록의 범위도 요구 [SR-29]<!--r499982228672--> 가 갖는다 
 
 | 자산 | Claude | Antigravity | Codex |
 |---|---|---|---|
-| skills | 플러그인 | **per-item copy**(`plugins/local-skills` — Go 스캐너 symlink 미추적) | **per-item junction**(`~/.codex/skills` — 심링크 공식 지원) |
+| skills | 플러그인(이 저장소를 directory 원본으로 · 또는 GitHub marketplace 로 깐 사본 — [배포규칙]<!--r662925089628--> «두 줄 채택») | **per-item copy**(`plugins/local-skills` — Go 스캐너 symlink 미추적) | **per-item junction**(`~/.codex/skills` — 심링크 공식 지원) |
 | agents | 플러그인 | — **(동적)** | **transform → `~/.codex/agents/<name>.toml`** |
 | commands / prompts | 플러그인 | — | junction → `~/.codex/prompts` |
 | **directives** | merge-block `~/.claude/CLAUDE.md` | merge-block `~/.gemini/GEMINI.md` | merge-block `~/.codex/AGENTS.md` |

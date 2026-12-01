@@ -18,11 +18,12 @@ tag: t678997257551
 | **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills/030_cli_setup.md`(새 시나리오 — 물음 3) · `documents/OCD/000_OCD_ai_agent_skills.md`(§3.3 행에 번호 하나 — 2026-12-01 조정자 판단으로 더함) · `documents/OCD/CHANGELOG.md` |
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills.md`(frontmatter `implements:` 에 `OC-0048` — 2026-12-01 조정자 판단으로 더함) · `documents/SyRS/000_SyRS_ai_agent_skills/018_spec_link.md`(새 요구 — 물음 2) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(출처 행) · `documents/SyRS/CHANGELOG.md` |
 | **변경 대상** | `documents/Decisions/0047_plugin_install_spec_root.md`(새 ADR · 번호는 가칭 — 장부 밖이라 조정자 AI 세션이 확인) |
-| **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/150_spec_repo_link.md`(규격 자리 풀기) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/010_SDD_deploy/030_deployer.md`(211행 자산 표 · plugin 만의 채택 길) · `documents/SDD/010_SDD_deploy/CHANGELOG.md` · `documents/SDD/030_SDD_skills/010_scope.md`(자리표의 뜻) · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
+| **변경 대상** | `documents/SDD/030_SDD_skills.md`(frontmatter `implements:` 에 `SR-249` — 2026-12-01 조정자 판단으로 더함) · `documents/SDD/010_SDD_deploy/030_deployer.md`(211행 자산 표 · plugin 만의 채택 길) · `documents/SDD/010_SDD_deploy/CHANGELOG.md` · `documents/SDD/030_SDD_skills/010_scope.md`(자리표의 뜻) · `documents/SDD/030_SDD_skills/CHANGELOG.md` |
 | **변경 대상** | `skills/doc-adopt/SKILL.md`([doc-adopt §0]<!--r322428296055--> 게이트 G1 · G2 · [doc-adopt §2]<!--r316137370207--> 설치기 경고) |
 | **변경 대상** | `documents/Guide/install.md`(두 줄 채택 절) · `documents/Guide/support_and_limits.md`(55행 지원 수준) · `documents/Guide/application_scope.md`(SR-84 를 가리키는 자리) · `README.md`(120행 «앞으로 진행할 부분» · 설치 요약) · `documents/Guide/adopt_in_new_workspace.md`(0 절 갈래 표에 두 줄 갈래 · 짧은 절 하나 — 구현 단계에 · 2026-12-01 조정자 판단으로 더함) · `documents/Guide/invocation_map.md`(2 절 «시나리오 → 진입점» 표에 `OC-0048` 행 — 진입점이 서는 구현 단계에 · 2026-12-01 조정자 판단으로 더함) |
 | **변경 대상** | `documents/Integration_Test/Integration_Test.md`(새 시험 항목 — 두 줄 채택) |
-| **변경 대상** | `documents/Implementation/deploy/asset_sync/feature_task/` · `documents/Implementation/skills/doc_procedure/feature_task/` · `documents/Implementation/documentation_system/doc_rules/feature_task/`(Phase 셋 · 번호는 장부) · 이 폴더의 작업 문서 셋 |
+| **변경 대상** | `documents/Implementation/skills/doc_procedure/feature_plan.md`(frontmatter `implements:` 에 `DD-SK-20` — 구현 단계 · 2026-12-01 조정자 판단으로 더함) · `documents/Implementation/deploy/asset_sync/feature_task/` · `documents/Implementation/skills/doc_procedure/feature_task/` · `documents/Implementation/documentation_system/doc_rules/feature_task/`(Phase 셋 · 번호는 장부) · 이 폴더의 작업 문서 셋 |
+| **걷은 것** | `documents/SDD/020_SDD_rule_monitoring/150_spec_repo_link.md` · 그 단위 `CHANGELOG.md`(2026-12-01 조정자 판단) — 물음 1 이 (다)라 hook 이 자리를 알리지 않아 고칠 규범이 없다 · [SR-249]<!--r749307026202--> 의 «도구가 사본의 규칙과 사전으로 돈다» 는 도구가 제 자리에서 데이터를 찾는 기존 설계로 이미 선다(실측 M1 — 사본의 `gen_tags.py` 가 요구 SR-84 를 풀었다) |
 | **고칠 안만** | skill 열여섯(`doc-adopt` 밖)과 부속 여섯 파일의 `<ai_agent_skills>` 자리표 — 물음 1 이 (다)라 고치지 않는다 |
 | **고칠 안만** | (가) 보조 — 시험 회차에서 marketplace 사본의 «Base directory» 줄이 서지 않으면 `hooks/session_handoff_notice.py` · `tests/test_hook_handoff_units.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` 과 Phase 하나(`rule_monitoring/hooks`)가 «변경 대상» 으로 들어온다(물음 1) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 예정 셋 지우기 · 닫기) · 완료 이력 새 항목과 색인 · Phase 색인 네 벌 · `documents/Works/README.md` · Tag 사전 · 신선도 기준선(`documents/.doc_provenance.json`) · 체계 변경이력 색인(`documentation_system/CHANGELOG.md`) · 이행표(`migration_table.md`) · `documents/Traceability.md` · 사슬 집계 |
@@ -232,6 +233,8 @@ tag: t678997257551
 - 되돌리기: Phase 마다 커밋이 하나 이상이라 그 커밋을 되돌린다. 자리표의 둘째 풀이는 `skills/README.md` 한 줄과 설계 한 문장을 걷으면 된다. 판 올림은 들이기 커밋에 묶인다.
 
 ## 변경이력
+
+- **2026-12-01 (8차)** — 머리글 «변경 대상» 에서 `150_spec_repo_link.md` · 그 `CHANGELOG.md` 를 «걷은 것» 으로 · `documents/SDD/030_SDD_skills.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` 를 더함(조정자 판단 · Claude Opus 5.5).
 
 - **2026-12-01 (7차)** — 머리글 «변경 대상» 에 `documents/Guide/adopt_in_new_workspace.md` 를 더함 — 채택 안내가 시나리오별 절이라 두 줄 길이 빠진다(조정자 판단 · Claude Opus 5.5).
 

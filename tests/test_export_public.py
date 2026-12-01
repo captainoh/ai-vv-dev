@@ -960,20 +960,24 @@ class TestCompareSelfChecks(unittest.TestCase):
 
     def test_excluded_anchor_list_goes_only_to_the_copy_checks(self):
         # 알려진 차이 (3) — 뺀 닻은 줄로 못 가른다. 목록 파일을 사본 검사에만 환경 변수로 넘긴다([SDD_tag_tool §16]<!--r678006650716-->)
-        probe = [sys.executable, "-c", f"import os; print('KD=' + os.environ.get('{E.KNOWN_DEAD_ENV}', 'none'))"]
         with tempfile.TemporaryDirectory(prefix="gate_self_env_") as tmp:
             tmp = Path(tmp)
             work, copy, known = tmp / "out" / "work", tmp / "copy", tmp / "excluded_anchors.txt"
             for d in (work, copy, work.parent / E.BASELINE_DIR / "repo"):   # 기준 사본이 있으면 clone 을 건너뛴다
                 d.mkdir(parents=True)
             known.write_bytes(b"900000000101\n")
+            # 🔴 probe 줄에 경로를 싣지 않는다 — 관문은 «걸린 시간» 꼴(숫자 뒤 s)의 줄을 버리는데, 임시 폴더 이름이
+            #    그렇게 끝나면(`…6s`) 사본 쪽 줄이 사라져 이 시험이 흔들렸다(2026-12-01 · 이름 5만 개에 0.76%)
+            probe = [sys.executable, "-c",
+                     f"import os, sys; print('KD=' + ('given' if os.environ.get('{E.KNOWN_DEAD_ENV}') == sys.argv[1] else 'other'))",
+                     str(known)]
             with unittest.mock.patch.object(E, "SELF_CHECKS", {"probe": probe}):
                 given = E.gate_self(tmp, copy, work, RULES, known)
                 report = (work / "self_check.txt").read_text(encoding="utf-8")
                 without = E.gate_self(tmp, copy, work, RULES)
         self.assertFalse(given.ok, "사본만 목록을 받았다면 사본에만 있는 줄이 하나 생겨야 한다")
         self.assertEqual(report.count("KD="), 1, report)
-        self.assertIn(f"KD={known}", report, "사본 검사가 목록 경로를 받지 못했다")
+        self.assertIn("KD=given", report, "사본 검사가 목록 경로를 받지 못했다")
         self.assertTrue(without.ok, "목록을 주지 않았는데 두 쪽의 환경이 갈렸다")
 
 

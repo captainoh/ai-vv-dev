@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-30
+updated: 2026-12-01
 status: draft
 entrypoint: directory
 tag: t119602390939
@@ -31,7 +31,7 @@ tag: t119602390939
 | 12 | [Phase 12 ✅ — 미등록 자산 걷기가 점 이름 진짜 자산을 센다 (2026-11-20)](feature_task/phase_12.md)<!--r268294084044--> | 🟢 |
 | 13 | [설치 · 동기화 안내를 고른 언어로: `-Language` · 사전 읽기 함수 · `install.sh` 진입 몇 줄 `Q-509` 구현 묶음 2-2 (2026-11-20)](feature_task/phase_13.md)<!--r436478449455--> | 🟢 |
 | 14 | [설치 스크립트는 PowerShell 7 이상: 첫 줄 `#requires -Version 7.0` · 5.1 은 지원하지 않음 `Q-523` (2026-11-23)](feature_task/phase_14.md)<!--r232019503661--> | 🟢 |
-| 15 | [설치된 CLI 에만 배포한다 · POSIX 에서도 점 이름 자산을 센다 (2026-11-30)](feature_task/phase_15.md)<!--r819915079476--> | 🟡 |
+| 15 | [Phase 15 ✅ — 설치된 CLI 에만 배포한다 · POSIX 에서도 점 이름 자산을 센다 (2026-11-30 ~ 12-01)](feature_task/phase_15.md)<!--r819915079476--> | 🟢 |
 
 ## 변경이력
 

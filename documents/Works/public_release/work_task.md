@@ -357,6 +357,18 @@ git 밖 파일(장치 설정 · 밖 이름 캐시 · 시험 캐시)과 형제 �
 - 지원 범위 안내 1 절의 macOS 줄에 이 회차(통과 걸음 · 판)를 적었다.
 - 정해진 것(2026-11-30): 사람 «이번에 고침»(조정자 전달) — 계획서 9.14 · 조정 기록 표의 마지막 행.
 
+#### Mac 재측정 (2026-12-01 · 공개본 `a743262c` · `v8.329-3`)
+
+Mac 창의 사람 «새 clone 으로 준비 (권장)» · «둘 다 잰다 (권장)» · «M3 + 실경로 재실행 (권장)»(조정자 전달) — 로그는 Mac `~/mac_round_20261130/logs/r1201_*` · `out/20261201-104711_verify`.
+
+| 걸음 | 결과 |
+|---|---|
+| M1 | 빈 홈의 `-DryRun` 은 세 CLI 모두 `detected=False` 로 건너뜀 · `.claude` 만 둔 홈에서 설치 안내 2.1 의 네 줄 통과 · Codex 는 켜져 있어도 건너뛰어 `~/.codex` 가 생기지 않음 · 안내의 «1 절 먼저» · «한 번 연 뒤 돌린다» 문장 확인 |
+| M3 `--verify`(GitHub 출처) | 관문 8 중 6 · 검사는 D6 +2(`Q-373`)뿐 · 시험 5 실패(지난 13 에서 8 이 풀림 — `검사 W16` 6 · `-Validate` 점 이름 2 · node reporter 꼴도 풀림) · 실제 홈의 설치기 자리는 그대로 |
+
+- **남은 시험 5 — 판정 대기(사람이 공개 전에 고칠지 정한다)**: 모두 macOS 임시 폴더 `/var` → `/private/var` 계열이고 임시 폴더를 실경로로 주면 다 통과한다 — `test_chain_review_plugin` 의 엔진 시험(node 하위 시험 넷) · `test_device_config` 의 `TestFind` · `test_edition_filter` 의 `TestCodeHeld` · `test_number_ledger` 의 `HookW21` · `test_sweep_candidates` 의 `TestPlaces`. 시험 쪽인지 코드 쪽인지는 갈라 보지 않았다 — 대기열 등록도 답 뒤에.
+- 닫은 것: [asset_sync Phase 15](../../Implementation/deploy/asset_sync/feature_task/phase_15.md)<!--r819915079476--> · [doc_checker Phase 311](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_311.md)<!--r455465792467--> — 완료 이력은 `Q-375` 를 닫을 때.
+
 ### 2026-11-30 마감 — 내일 이어서
 
 사람 «지금 작업중인 일이 완료 되면, 오늘 작업은 여기서 마무리 하고 내일 다시 작업을 재개한다.»(조정자 전달) — 계획서 9.14 묶음의 첫 멈춤에서 닫았다.

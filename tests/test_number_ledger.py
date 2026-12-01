@@ -268,7 +268,7 @@ class LandWhere(Base):
         alias = run("--root", self.root(), "reserve", "SR", "--branch", "w1")[1].strip()
         rc, out = run("--root", self.root(), "land", "--branch", "w1")
         self.assertEqual(rc, L.EXIT_REFUSE)
-        self.assertIn(str(self.wt), out)                       # 그 가지의 작업 폴더를 찍는다
+        self.assertIn(str(self.wt.resolve()), out)             # 그 가지의 작업 폴더를 찍는다 — 실경로로(2026-12-01 · 임시 폴더가 링크일 때)
         self.assertFalse((self.repo.orig / L.LEDGER / "root" / f"{alias}.json").exists())   # 쓰지 않았다
 
     def test_list_points_cleanup_at_close_branch(self):

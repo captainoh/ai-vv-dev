@@ -368,7 +368,7 @@ Mac 창의 사람 «새 clone 으로 준비 (권장)» · «둘 다 잰다 (권�
 
 - **남은 시험 5 — 판정 대기(사람이 공개 전에 고칠지 정한다)**: 모두 macOS 임시 폴더 `/var` → `/private/var` 계열이고 임시 폴더를 실경로로 주면 다 통과한다 — `test_chain_review_plugin` 의 엔진 시험(node 하위 시험 넷) · `test_device_config` 의 `TestFind` · `test_edition_filter` 의 `TestCodeHeld` · `test_number_ledger` 의 `HookW21` · `test_sweep_candidates` 의 `TestPlaces`. 시험 쪽인지 코드 쪽인지는 갈라 보지 않았다 — 대기열 등록도 답 뒤에.
 - **고침(2026-12-01 · 사람 «고친 뒤 공개» · 계획서 9.15)**: 다섯 다 시험 쪽 — 코드는 실경로를 돌려주거나 받은 경로를 그대로 돌려주고, 시험만 풀지 않은 임시 경로와 견줬다. 시험의 임시 루트 · 기대값을 실경로로 고쳤다(`tests/test_device_config.py` · `tests/test_edition_filter.py` · `tests/test_number_ledger.py` · `tests/test_sweep_candidates.py` · `obsidian/chain-review/test/engine.test.ts`). 재현: Windows 에서 임시 폴더를 junction 뒤에 두면 다섯이 다 실패했고 고친 뒤 통과한다.
-- 다섯 밖(같은 꼴 찾기 — 전체 시험을 junction 뒤 임시 폴더로 돌렸다): `test_number_ledger` 의 `LandWhere` 하나가 같은 꼴(거부 문구가 실경로를 찍는다 · 표시만 다르다 · Mac 에서는 통과)이다 — 고치지 않고 조정자에게 묻는다. `test_hook_h3` 둘은 링크와 무관한 재현의 흠이다 — 그 junction 을 «scratchpad» 이름의 폴더 아래 두어 hook 이 일부러 거르는 자리에 걸렸다.
+- 다섯 밖(같은 꼴 찾기 — 전체 시험을 junction 뒤 임시 폴더로 돌렸다): `test_number_ledger` 의 `LandWhere` 하나가 같은 꼴(거부 문구가 실경로를 찍는다 · 표시만 다르다 · Mac 에서는 통과)이다 — 조정자 판단(«Phase 코드 확인» 승인과 함께)으로 시험 한 줄을 함께 고쳤다. `test_hook_h3` 둘은 링크와 무관한 재현의 흠이다 — 그 junction 을 «scratchpad» 이름의 폴더 아래 두어 hook 이 일부러 거르는 자리에 걸렸다.
 - 닫은 것: [asset_sync Phase 15](../../Implementation/deploy/asset_sync/feature_task/phase_15.md)<!--r819915079476--> · [doc_checker Phase 311](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_311.md)<!--r455465792467--> — 완료 이력은 `Q-375` 를 닫을 때.
 
 ### 2026-11-30 마감 — 내일 이어서

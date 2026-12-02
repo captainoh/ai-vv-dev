@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-02
 status: skeleton
+tag: t824736982285
 ---
 
 # 결과 보고 — 변경이력 항목은 날짜로 시작한다 `Q-548`

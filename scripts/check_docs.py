@@ -2621,7 +2621,7 @@ ANY_TYPE: frozenset = frozenset()
 UNIVERSAL_CODES = (
     "E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
     "W1", "W2", "W3", "W5", "W6", "W7", "W8", "W9",
-    "W10", "W11", "W12", "W13", "W14", "W15", "W16", "L1", "L3", "L4",
+    "W10", "W11", "W12", "W13", "W14", "W15", "W16", "W17", "L1", "L3", "L4",
     "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D35",
     "D6", "D8", "D9", "D11", "D14", "D15", "D16", "D17",
     "D18", "D19", "D22", "D23", "D24", "D28", "D29",
@@ -6967,6 +6967,69 @@ def check_doc_size(doc: Doc, th: "Thresholds") -> list[Finding]:
                     v3=f'{th.doc_read_bytes:,}')]
 
 
+# ── W17 변경이력 항목이 날짜로 시작하지 않는다 ([DD-RM-96]<!--r361789063150--> · SR-251 · 2026-12-02) ──
+#   🔴 `D69` 와 같은 자리다 — 문서 하나로 판정이 끝나 `run` 과 `run_one` 둘 다 부른다.
+#   🔴 구역은 `Doc.in_changelog` 를 그대로 쓴다 — 구역 판정을 여기서 따로 짓지 않는다(설계의 «바꾸지 않는다»).
+#      `type: changelog` 파일은 본문 전체가 변경이력이다 — 제목이 «`SyRS` 변경이력» 처럼 구역 낱말로 열리지 않는다.
+#   🔴 빼는 것 셋은 새 표지를 만들지 않는다 — 박제 · 생성물은 `D69` 와 같은 판정, 안내 줄은 «첫 날짜 항목 앞».
+CHANGELOG_DATED_ITEM = re.compile(r"^[-*]\s+(?:\*\*|__)?\s*\d{4}-\d{2}-\d{2}")
+CHANGELOG_TOP_ITEM = re.compile(r"^[-*]\s+\S")
+CHANGELOG_SUBHEAD = re.compile(r"^ {0,3}(#{2,6})\s+(.*)$")
+CHANGELOG_DATED_HEAD = re.compile(r"^(?:\*\*|__)?\s*\d{4}-\d{2}-\d{2}")
+
+
+def check_changelog_entry_date(doc: Doc) -> list[Finding]:
+    """W17 변경이력 항목(맨 바깥 목록 · `##` 이하 제목)이 날짜로 시작하지 않는다 — 문서마다 한 번 모아 알린다."""
+    if doc.lifecycle == FROZEN:
+        return []
+    t = doc.frontmatter.get("type", "")
+    if t in GENERATED_INDEX_TYPES or "generated_by" in doc.frontmatter:
+        return []
+    whole = t == "changelog"
+    bad: list[int] = []
+    seen_dated = under_dated = was_in = False
+    dated_level = 0
+    for i, line in enumerate(doc.lines):
+        if i <= doc.fm_end and doc.fm_end:
+            continue
+        in_log = whole or doc.in_changelog[i]
+        if not in_log:
+            was_in = False
+            continue
+        if doc.in_fence[i]:
+            continue
+        if whole and GLOSSARY_HEADING.match(line):        # 변경이력 파일도 말미에 용어 요약표를 둔다 — 거기서 끝난다
+            break
+        if not whole and (not was_in or CHANGELOG_HEADING.match(line)):
+            # 새 변경이력 구역이 열렸다 — «첫 날짜 항목 앞» 을 구역마다 다시 센다
+            was_in = True
+            seen_dated = under_dated = False
+            if CHANGELOG_HEADING.match(line):
+                continue
+        h = CHANGELOG_SUBHEAD.match(line)
+        if h:
+            level = len(h.group(1))
+            if under_dated and level > dated_level:      # 날짜 제목 아래의 작은 제목 — 그 날짜를 받는다
+                continue
+            under_dated = bool(CHANGELOG_DATED_HEAD.match(h.group(2)))
+            if under_dated:
+                seen_dated, dated_level = True, level
+            elif seen_dated:
+                bad.append(i + 1)
+            continue
+        if not CHANGELOG_TOP_ITEM.match(line):
+            continue
+        if CHANGELOG_DATED_ITEM.match(line):
+            seen_dated = True
+        elif seen_dated and not under_dated:
+            bad.append(i + 1)
+    if not bad:
+        return []
+    return [finding("W17.entry_without_date", doc.rel, bad[0], DL.t("W17.entry_without_date_fix"),
+                    v1=len(bad),
+                    v2=", ".join(str(n) for n in bad[:8]) + (" …" if len(bad) > 8 else ""))]
+
+
 def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
     """D31 Unit 이 생겼는데 그 Unit 을 받는 설계가 없다 (SR-32 · 2026-08-29).
 
@@ -9119,6 +9182,7 @@ def _run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_readability(doc, th)
     out += check_skill_size(doc, th)        # D64 — 편집 순간과 일괄 검사가 같은 답 (DD-RM-75)
     out += check_doc_size(doc, th)          # D69 — 같은 자리 · 같은 까닭 (DD-RM-86)
+    out += check_changelog_entry_date(doc)  # W17 — 같은 자리 · 같은 까닭 (DD-RM-96)
     out += check_references(doc, root)
     out += check_section_refs(doc, root)
     # 🔴 `D22` 도 이 묶음에서 돈다 (2026-09-13 · [SDD_RM §19.7]<!--r247489389278--> · DD-RM-50) — hook 이 «새로 쓴 줄» 만 되먹인다.
@@ -9250,6 +9314,7 @@ def _run_docs(root: Path, docs: str, th: Thresholds) -> list[Finding]:
         findings += check_readability(doc, th)
         findings += check_skill_size(doc, th)
         findings += check_doc_size(doc, th)          # D69 (DD-RM-86)
+        findings += check_changelog_entry_date(doc)  # W17 (DD-RM-96)
         findings += check_references(doc, root)
         findings += check_section_refs(doc, root, docs)
         findings += check_record_row_keys(doc, root, docs)
@@ -9428,7 +9493,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
-              "W13", "W14", "W15", "W16",
+              "W13", "W14", "W15", "W16", "W17",
               "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 class _CodeDesc(Mapping):
@@ -9595,6 +9660,7 @@ CODE_SINCE: dict[str, str] = {
     "D68": "v8.302",       # 설계 제목에만 있는 요구 ([DD-RM-84]<!--r573520322140-->)
     "D69": "v8.305",       # 고쳐 나가는 문서가 나눌 만큼 커졌다 ([DD-RM-86]<!--r252669589737-->)
     "W16": "v8.329",       # 이번 변경에서 연 작업이 진행 중에 없다 ([DD-RM-14]<!--r566646774720--> · SR-247)
+    "W17": "v8.331",       # 변경이력 항목이 날짜로 시작하지 않는다 ([DD-RM-96]<!--r361789063150--> · SR-251)
 }
 HELD_MARK = "[판 거름]"                   # 옛 첫 줄의 머리 — 표지를 달기 전 출력을 읽는 쪽이 쓴다
 # 🔴 거른 지적의 첫 줄은 `check_all.HELD_LINE` 이 다시 읽는다 — 문장이 아니라 언어와 무관한 표지로 찾는다

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-02
 status: draft
+tag: t227694146597
 ---
 
 # 변경이력 항목은 날짜로 시작한다 — 기계가 잰다 `Q-548` — 계획
@@ -26,7 +27,7 @@ status: draft
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 계획 · 경위는 이 폴더 · 검사기 몫은 Feature `rule_monitoring/doc_checker` 의 Phase 하나(선례 `doc_size_alarm_q329` → Phase 295) |
 | **자리 판정** | `doc-place` 를 밟았다(2026-12-02 · 1단계 «한 작업의 산물» → 1-b단계 · 작업 문서 자리가 둘 — 조율형) — 제자리다 — 이 요청의 계획과 경위는 끝난다(`Works/<issue>/`) · 검사기는 계속 산다(`Implementation` Phase) · 선례와 같은 갈래 |
 | **작업 폴더** | 원래 작업 폴더 `<workspace>\ai_agent_skills` · `main` — 사람 «원래 폴더에서 띄움»(2026-12-02 · 규격 저장소는 떼어 낸 폴더에서 쓴다는 2026-11-12 결정의 예외) · 바탕 `1006466e` |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r124277443514--> · 결과는 [walkthrough](walkthrough.md)<!--r824736982285--> |
 | **작성** | 2026-12-02 · Claude Opus 5.5(작업자 AI 세션 · 원래 작업 폴더) |
 
 ---

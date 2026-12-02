@@ -296,7 +296,7 @@ tag: t489237488650
 | `chain_surface_check` | [사슬 문서의 «문장 표면» 을 외부 검토자로 본다](chain_surface_check/walkthrough.md)<!--r696565473600--> | 2026-08-25 |
 | `chain_surface_sweep` | [접기의 축이 둘이었다](chain_surface_sweep/walkthrough.md)<!--r417912621300--> | 2026-08-30 |
 | `chain_timepoint_writing` | [사슬 문서의 시점 서술](chain_timepoint_writing/walkthrough.md)<!--r449968637329--> | 2026-08-25 |
-| `changelog_entry_date` | [변경이력 항목은 날짜로 시작한다 `Q-548`](changelog_entry_date/walkthrough.md) | 2026-12-02 |
+| `changelog_entry_date` | [변경이력 항목은 날짜로 시작한다 `Q-548`](changelog_entry_date/walkthrough.md)<!--r824736982285--> | 2026-12-02 |
 | `changelog_generator_generalize` | [변경이력 색인 생성기 일반화](changelog_generator_generalize/walkthrough.md)<!--r697885119610--> | 2026-08-08 |
 | `changelog_placement` | [변경이력을 문서 «끝» 으로 옮긴다](changelog_placement/walkthrough.md)<!--r286384347641--> | 2026-08-02 |
 | `check_all_skill_scripts_q462` | [skill 안 `.py` 회귀 `Q-462`](check_all_skill_scripts_q462/walkthrough.md)<!--r795971326013--> | 2026-11-17 |

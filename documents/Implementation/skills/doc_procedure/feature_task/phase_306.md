@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-02
-status: draft
+status: closed
 tag: t704047158299
 ---
 
@@ -13,7 +13,7 @@ tag: t704047158299
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [305](phase_305.md)<!--r902078697625--> · 설계 [DD-SK-14]<!--r884316655371--> — 이력 저장소 고르기 항목(이 Phase 에서 더함) · 경위: [계획서](../../../../Works/chain_review_history_repo/work_plan.md)<!--r649923582519--> |
 | **요구** | 새 요구 없음 — [SR-235]<!--r979282020761--> 그대로(그 창에서 저장소의 커밋 이력을 본다는 약속이고 고르는 손놀림을 말하지 않는다) |
 | **변경 대상** | `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/test/engine.test.ts` · `documents/SDD/030_SDD_skills/0512_chain_review.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/Guide/install.md` |
-| **상태** | 작업 중 — 설계 커밋 `6be4b7e7` · 코드 · 시험 통과 · 화면 확인 앞 |
+| **상태** | **닫았다**(2026-12-02) — 설계 커밋 `6be4b7e7` · 코드 `b0eac9be` · 화면 확인 6 항 통과 · 완료 834차 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261202-2` |
 
 ---

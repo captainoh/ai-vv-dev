@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-02
-status: draft
+status: closed
 tag: t649923582519
 ---
 
@@ -10,7 +10,7 @@ tag: t649923582519
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-542]<!--r992372044742--> — 사람의 등록 원문은 1 절 |
+| **대기열** | [Q-542](../../Project_Task/completed_811_840/entry_2026-12-02_q542_chain_review_history_repo.md)<!--r992372044742--> — 사람의 등록 원문은 1 절 |
 | **이 가지** | `aas-worker-20261202-2` — 바탕 `e47c3856`(= 원래 작업 폴더 `main` = `origin/main` · 판 `v8.330` · 조정자 AI 세션 확인 2026-12-02) · 들이기 순서 2번(앞 `Q-541` · 뒤 `Q-468`) |
 | **이 걸음** | 작업 단계 — 계획은 조정자 확인(2026-12-02 · 물음 다섯 모두 권고대로) · 착수 들이기 뒤 `SDD` 를 고치고 멈춘다 |
 | **변경 대상** | `documents/SDD/030_SDD_skills/0512_chain_review.md`(설계 [DD-SK-14]<!--r884316655371--> 에 규범 한 항목) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `obsidian/chain-review/src/engine/layout.ts`(새 함수 `nextHistoryRepo`) · `obsidian/chain-review/src/view.ts`(나무 고르기 세 자리 · history 칸 머리) · `obsidian/chain-review/test/engine.test.ts`(새 함수 시험) · `documents/Guide/install.md`(Chain Review 쓰임 한 줄) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/skills/doc_procedure/feature_task/phase_306.md`(새 Phase) · `documents/Works/chain_review_history_repo/work_plan.md` · `documents/Works/chain_review_history_repo/work_task.md` · `documents/Works/chain_review_history_repo/walkthrough.md` |
@@ -30,7 +30,7 @@ tag: t649923582519
 
 ---
 
-## 1. 무엇을 바라나 [Q-542]<!--t992372044742-->
+## 1. 무엇을 바라나 [Q-542](../../Project_Task/completed_811_840/entry_2026-12-02_q542_chain_review_history_repo.md)<!--r992372044742-->
 
 **사람의 원문**(대기열 등록 · 조정자 전달):
 «aas 의 chain reviewer 에서 왼쪽 상단의 repository를 선택하면, 왼쪽 아래 git history가 그 선택된 repository의 git history를 표시하는 것으로 수정하고자 함. 현재는 왼쪽 하단에서 보고 싶은 git history 의 repository를 선택하게 되어 있음.»
@@ -66,7 +66,7 @@ tag: t649923582519
 **새 항목**(안 · 굵은 규범):
 «이력의 저장소는 사람이 왼쪽 위 나무에서 마지막으로 누른 것이 정한다 — 저장소 줄의 이름 · 작업 폴더 줄의 이름 · 문서는 그것이 든 저장소다. 아직 아무것도 누르지 않았거나 그 저장소가 목록에서 빠졌으면 첫 저장소다. 커밋 이력에서 문서를 고르면 바뀌지 않는다. 이력 칸에는 저장소를 고르는 자리를 두지 않고, 지금 보이는 저장소의 이름만 글자로 둔다.»
 
-**왜**(안): 사람의 말(대기열 [Q-542]<!--r992372044742--> 등록 원문 — 1 절) · 위임 아래 조정자 승인. 왼쪽 위와 아래가 각자 저장소를 고르면 사람이 두 번 고르고, 위에서 고른 저장소와 아래 이력이 갈린다. 누르는 자리 셋은 대기열 탭의 고르기([DD-SK-19]<!--r437622590010-->)와 같아 한 번 누르면 두 칸이 함께 따른다.
+**왜**(안): 사람의 말(대기열 [Q-542](../../Project_Task/completed_811_840/entry_2026-12-02_q542_chain_review_history_repo.md)<!--r992372044742--> 등록 원문 — 1 절) · 위임 아래 조정자 승인. 왼쪽 위와 아래가 각자 저장소를 고르면 사람이 두 번 고르고, 위에서 고른 저장소와 아래 이력이 갈린다. 누르는 자리 셋은 대기열 탭의 고르기([DD-SK-19]<!--r437622590010-->)와 같아 한 번 누르면 두 칸이 함께 따른다.
 
 **어기면**(안): 왼쪽 위에서 다른 저장소의 문서를 보는 동안 아래 이력은 앞 저장소의 것이라 커밋을 엉뚱한 저장소에서 찾는다 · 고르는 자리가 둘이면 어느 쪽이 이겼는지 사람이 되짚어야 한다.
 
@@ -134,7 +134,14 @@ tag: t649923582519
 | 4 | 규칙을 엔진 함수로 빼서 시험하나 | 뺀다 — `nextQueueFolder` 와 같은 꼴 · 회귀 한 입구 |
 | 5 | Phase 번호 | `--next` 답 306 — 조정자가 정한다 |
 
+## 7. 결과
+
+계획대로 들어갔다 — 물음 다섯은 모두 권고대로 · 화면 확인 6 항 통과 · 판 안 올림.
+계획과 달랐던 것은 [결과 보고](walkthrough.md)<!--r535819734127--> 3 절이 갖는다 · 완료 [834차](../../Project_Task/completed_811_840/entry_2026-12-02_q542_chain_review_history_repo.md)<!--r992372044742-->.
+
 ## 변경이력
+
+- **2026-12-02** — 결과 절 · 닫음(Claude Opus 5.5).
 
 - **2026-12-02** — 착수 · 계획 단계(Claude Opus 5.5 · 작업자 AI 세션 `aas-worker-20261202-2`).
 

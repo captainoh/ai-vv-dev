@@ -1,0 +1,9 @@
+{
+  "alias": "Q-544",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261202-3",
+  "issued_at": "2026-12-02T08:27:12",
+  "by": "local_ac9d346f-9a60-46b2-82f3-48bd57c1e228",
+  "purpose": "주석·문서 정합성 스윕 8회차"
+}

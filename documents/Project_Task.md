@@ -31,7 +31,7 @@ tag: t589388193006
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | 주석·문서 정합성 스윕 7회차(`Q-468`) | 작업 단계 — 계획 승인 · 병렬 묶음 셋 가운데 들이기 3번 | [진척](Works/comment_sweep_2026-12_r7/work_task.md)<!--r879593710399--> |
-| 검토 화면 변경 탭에서 미커밋 문서를 고치고 저장(`Q-546`) | 착수 — 계획 승인 · 다음 멈춤 «운용»(`OCD`) | [진척](Works/chain_review_edit_uncommitted/work_task.md) |
+| 검토 화면 변경 탭에서 미커밋 문서를 고치고 저장(`Q-546`) | 작업 단계 — 사슬 세 층 승인 · 코드 · 화면 확인 앞 · 판 안 올림 | [진척](Works/chain_review_edit_uncommitted/work_task.md)<!--r290737940729--> · [Phase 307](Implementation/skills/doc_procedure/feature_task/phase_307.md)<!--r333617209519--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

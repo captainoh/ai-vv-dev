@@ -37,7 +37,7 @@ source:
 implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
              DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09, DD-SK-10, DD-SK-11, DD-SK-12,
              DD-SK-13, DD-SK-14, DD-SK-15, DD-SK-16, DD-SK-17, DD-SK-18, DD-SK-19,
-             DD-SK-20]
+             DD-SK-20, DD-SK-21]
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -170,6 +170,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-12-02 (2차)** — [Phase 307](feature_task/phase_307.md)<!--r333617209519--> 를 열었다 — 검토 화면 변경 탭에서 미커밋 마크다운 문서를 «고치기» 로 고쳐 저장한다(설계 [DD-SK-21]<!--r670836111717--> 를 `implements` 에 더함 · 요구 [SR-250]<!--r764920458037--> · 대기열 `Q-546` · 경위 [계획서](../../../Works/chain_review_edit_uncommitted/work_plan.md)<!--r471655742197--> · Claude Opus 5.5).
 
 - **2026-12-02** — [Phase 306](feature_task/phase_306.md)<!--r704047158299--> 를 열었다 — 검토 화면 커밋 이력이 왼쪽 위 나무에서 마지막으로 누른 저장소를 따른다 · 이력 칸의 저장소 고르기 상자를 걷고 이름만 · 엔진 함수 `nextHistoryRepo`(설계 [DD-SK-14]<!--r884316655371--> 에 항목 더함 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_history_repo/work_plan.md)<!--r649923582519-->(Claude Opus 5.5).
 

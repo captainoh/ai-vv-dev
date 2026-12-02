@@ -28,6 +28,7 @@ import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayou
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, parseInline, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
+import { fromBox, isEditable, openForEdit, saveUncommitted, toBox } from "../src/engine/edit.ts";
 import type { Books } from "../src/engine/i18n.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT, historyTips, layoutGraph, parseLog, readHistory } from "../src/engine/history.ts";
 import { Gatherer, OwnedInterval, isGitRecord, isIgnored, noticeCounts, startWatching, watchPlaces } from "../src/engine/watch.ts";
@@ -1616,4 +1617,65 @@ test("layout: a numbered table gives its number column LINE_NO_COLS screen colum
   assert.equal(tight.no, LINE_NO_COLS * colPx);
   assert.ok(tight.table > 20);
   assert.equal(tight.table, tight.no + tight.cols.reduce((a, x) => a + x, 0));
+});
+
+// ---------- editing an uncommitted document (design DD-SK-21 · requirement SR-250) ----------
+
+test("edit: what can be edited — uncommitted, not deleted, Markdown only (DD-SK-21)", () => {
+  assert.equal(isEditable("uncommitted", { path: "documents/a.md", status: "M" }), true);
+  assert.equal(isEditable("uncommitted", { path: "documents/new.MD", status: "U" }), true); // a new file git does not know
+  assert.equal(isEditable("uncommitted", { path: "documents/a.md", status: "D" }), false); // deleted
+  assert.equal(isEditable("committed", { path: "documents/a.md", status: "M" }), false); // branch commits
+  assert.equal(isEditable("uncommitted", { path: "scripts/x.py", status: "M" }), false); // not Markdown
+});
+
+test("edit: the box shows LF without BOM and the save keeps the file's line ends and BOM", () => {
+  const crlf = toBox("﻿# T\r\n\r\n본문\r\n");
+  assert.deepEqual([crlf.text, crlf.eol, crlf.bom], ["# T\n\n본문\n", "\r\n", true]);
+  assert.equal(fromBox("# T\n\n고침\n", crlf), "﻿# T\r\n\r\n고침\r\n");
+  const lf = toBox("# T\n본문\n");
+  assert.deepEqual([lf.text, lf.eol, lf.bom], ["# T\n본문\n", "\n", false]);
+  assert.equal(fromBox("# T\r\n고침\n", lf), "# T\n고침\n"); // a stray CRLF from the box is not kept
+});
+
+test("review: save an uncommitted document — that file only, .git untouched, a changed file refused, unlisted refused (DD-SK-21)", async () => {
+  const fx = plant();
+  try {
+    const gitDir = path.join(fx.repo, ".git");
+    const review = new Review([fx.repo]);
+    await review.refresh();
+    const before = snapshot(gitDir);
+    const ocd = "documents/OCD/000_OCD.md";
+    const fresh = "documents/SyRS/010_fragment.md"; // untracked new chain document
+
+    // Edit and save: only that file changes.
+    const src = await openForEdit(review, fx.repo, fx.repo, ocd);
+    assert.deepEqual(await saveUncommitted(review, fx.repo, fx.repo, ocd, src, src.text + "\n사람이 더한 줄.\n"), { kind: "ok" });
+    assert.ok(readFileSync(path.join(fx.repo, ocd), "utf8").endsWith("사람이 더한 줄.\n"));
+    const src2 = await openForEdit(review, fx.repo, fx.repo, fresh);
+    assert.deepEqual(await saveUncommitted(review, fx.repo, fx.repo, fresh, src2, "# 새 조각 고침\n"), { kind: "ok" });
+    assert.equal(readFileSync(path.join(fx.repo, fresh), "utf8"), "# 새 조각 고침\n");
+
+    // Changed since the box opened (a worker AI session wrote it): nothing written.
+    const src3 = await openForEdit(review, fx.repo, fx.repo, ocd);
+    put(fx.repo, ocd, "작업자가 쓴 글\n");
+    assert.deepEqual(await saveUncommitted(review, fx.repo, fx.repo, ocd, src3, "사람의 글\n"), { kind: "changed" });
+    assert.equal(readFileSync(path.join(fx.repo, ocd), "utf8"), "작업자가 쓴 글\n");
+
+    // Not editable: a committed-lane document, a deleted file, a file outside the list, a path leaving the folder.
+    const committed = "documents/SyRS/000_SyRS.md";
+    const branchText = readFileSync(path.join(fx.wtBranch, committed), "utf8");
+    const r1 = await saveUncommitted(review, fx.repo, fx.wtBranch, committed, toBox(branchText), "x\n");
+    assert.equal(r1.kind, "refused");
+    assert.equal(readFileSync(path.join(fx.wtBranch, committed), "utf8"), branchText);
+    assert.equal((await saveUncommitted(review, fx.repo, fx.repo, "documents/Traceability.md", toBox(""), "x\n")).kind, "refused");
+    assert.equal((await saveUncommitted(review, fx.repo, fx.repo, "notes.md", toBox("no frontmatter\n"), "x\n")).kind, "refused");
+    assert.equal((await saveUncommitted(review, fx.repo, fx.repo, "../outside.md", toBox(""), "x\n")).kind, "refused");
+    assert.equal(existsSync(path.join(fx.root, "outside.md")), false);
+    await assert.rejects(openForEdit(review, fx.repo, fx.repo, "documents/Traceability.md"), PathRefused);
+
+    assert.deepEqual([...snapshot(gitDir).entries()].sort(), [...before.entries()].sort()); // no git, no lock file
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
 });

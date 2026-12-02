@@ -17,6 +17,8 @@ import type { Hunk, Segment } from "./engine/worddiff.ts";
 import { RENDER_LINE_CAP, marksIn, parseInline, renderPlan, textLines, textPieces } from "./engine/mdtree.ts";
 import type { Block, Inline, RenderPlan } from "./engine/mdtree.ts";
 import { classifyLink } from "./engine/open.ts";
+import { isEditable, openForEdit, saveUncommitted } from "./engine/edit.ts";
+import type { EditSource } from "./engine/edit.ts";
 import type ChainReviewPlugin from "./main.ts";
 import type { RightTab } from "./main.ts";
 
@@ -39,6 +41,20 @@ const STATUS_NAME: Record<string, string> = {
   U: "chain_review.status_untracked",
 };
 const LANE_NAME: Record<Lane, string> = { uncommitted: "chain_review.lane_uncommitted", committed: "chain_review.lane_committed" };
+
+/** The document being edited (design DD-SK-21): what the box was opened from, the box and its notice line. */
+interface Editing {
+  key: string;
+  sel: Selected;
+  src: EditSource;
+  box: HTMLTextAreaElement;
+  noteEl: HTMLElement;
+}
+
+/** One key per uncommitted document — repository, work folder and path. */
+function editKey(s: Selected): string {
+  return `${s.repo}\0${s.worktree}\0${s.file.path}`;
+}
 
 export class ChainReviewView extends ItemView {
   plugin: ChainReviewPlugin;
@@ -305,6 +321,12 @@ export class ChainReviewView extends ItemView {
 
   async onClose(): Promise<void> {
     this.trace("onClose");
+    // Closing with unsaved edits asks (design DD-SK-21) — a closing view cannot stay, so the question is «save first?».
+    const ed = this.editing;
+    if (ed && ed.box.value !== ed.src.text && this.win.confirm(this.plugin.t("chain_review.edit_save_on_close"))) {
+      await this.saveEdit();
+    }
+    this.editing = null;
     this.stopWatching(); // a closed view keeps no watcher (design DD-SK-17)
     this.stopTicker();
     this.resizeObs?.disconnect();
@@ -662,6 +684,7 @@ export class ChainReviewView extends ItemView {
       const fileRow = this.fileRow(box, f);
       if (this.selected?.commit?.sha === c.sha && this.selected.file.path === f.path) fileRow.addClass("is-selected");
       fileRow.addEventListener("click", () => {
+        if (!this.leaveEdit()) return; // unsaved edits: ask first (DD-SK-21)
         this.selected = { repo, worktree: "", lane: "committed", file: f, commit: c };
         this.chooseQueueFolder({ kind: "commit", repo });
         this.renderTree();
@@ -724,6 +747,13 @@ export class ChainReviewView extends ItemView {
       keep = false;
     }
     if (keep) return;
+    // The document being edited left the list (committed, deleted): keep the box and its text, and say so —
+    // letting go would lose what the person typed (design DD-SK-21). Saving it is refused.
+    if (this.editing && this.editing.key === editKey(s)) {
+      this.editing.noteEl.setText(this.plugin.t("chain_review.edit_gone"));
+      this.editing.noteEl.removeClass("is-hidden");
+      return;
+    }
     this.selected = null;
     this.diffEl.empty();
     this.drawnRows = [];
@@ -755,6 +785,7 @@ export class ChainReviewView extends ItemView {
    * queue tab reads the chosen work folder's queue document (design DD-SK-19).
    */
   private async showTab(tab: RightTab): Promise<void> {
+    if (tab !== "changes" && !this.leaveEdit()) return; // unsaved edits: ask before leaving the change tab (DD-SK-21)
     if (this.plugin.settings.rightTab !== tab) {
       this.plugin.settings.rightTab = tab;
       await this.plugin.saveSettings();
@@ -1158,6 +1189,7 @@ export class ChainReviewView extends ItemView {
         const row = this.fileRow(laneEl, f);
         if (this.isSelected(rep.repo, wt.path, lane, f)) row.addClass("is-selected");
         row.addEventListener("click", () => {
+          if (!this.leaveEdit()) return; // unsaved edits: ask first (DD-SK-21)
           this.selected = { repo: rep.repo, worktree: wt.path, lane, file: f, commit: null };
           const pick: QueuePick = { kind: "document", repo: rep.repo, worktree: wt.path };
           this.chooseQueueFolder(pick);
@@ -1197,6 +1229,106 @@ export class ChainReviewView extends ItemView {
    * rendered form, and the word diff for the raw view (also when the rendered form is too large to draw). `hunks`
    * is null for a commit's document with no history book; `error` is the read failure's message.
    */
+  // ---------- editing an uncommitted document (design DD-SK-21 · requirement SR-250) ----------
+
+  private editing: Editing | null = null;
+
+  /**
+   * Before the change tab shows something else: with unsaved edits, ask whether to drop them. Returns whether the
+   * caller may go on; the edit state is cleared when it may.
+   */
+  private leaveEdit(): boolean {
+    const ed = this.editing;
+    if (!ed) return true;
+    if (ed.box.value !== ed.src.text && !this.win.confirm(this.plugin.t("chain_review.edit_discard_confirm"))) return false;
+    this.editing = null;
+    return true;
+  }
+
+  /** Open the edit box with the document's whole text as it is on disk now — a plain text box, no editor inside. */
+  private async startEdit(s: Selected): Promise<void> {
+    if (!this.review) return;
+    let src: EditSource;
+    try {
+      src = await openForEdit(this.review, s.repo, s.worktree, s.file.path);
+    } catch (e) {
+      new Notice(String((e as Error).message ?? e));
+      return;
+    }
+    if (this.selected !== s) return; // another document was chosen meanwhile
+    const el = this.diffEl;
+    el.empty();
+    this.drawnRows = [];
+    this.rulerEl.empty();
+    this.splitBorderEl = null;
+    this.tocEl.empty();
+    this.tocEl.addClass("is-hidden");
+    const head = el.createDiv({ cls: "cr-diff-head" });
+    head.createSpan({ cls: "cr-diff-title", text: s.file.path });
+    head.createSpan({ cls: "cr-diff-lane", text: ` · ${this.plugin.t("chain_review.edit_editing")} · ${path.basename(s.worktree)}` });
+    const save = head.createEl("button", { text: this.plugin.t("chain_review.edit_save"), cls: "mod-cta" });
+    const cancel = head.createEl("button", { text: this.plugin.t("chain_review.edit_cancel") });
+    const noteEl = el.createDiv({ cls: "cr-note cr-edit-note is-hidden" });
+    const box = el.createEl("textarea", { cls: "cr-edit-box" });
+    box.spellcheck = false;
+    box.value = src.text;
+    this.editing = { key: editKey(s), sel: s, src, box, noteEl };
+    save.addEventListener("click", () => void this.saveEdit());
+    cancel.addEventListener("click", () => {
+      if (!this.leaveEdit()) return;
+      void this.renderDiff();
+    });
+    box.focus();
+  }
+
+  /** The file changed on disk while editing (a re-read found it): one notice line above the box — the box stays. */
+  private async checkEditStale(): Promise<void> {
+    const ed = this.editing;
+    if (!ed || !this.review) return;
+    let now: string | null = null;
+    try {
+      now = (await openForEdit(this.review, ed.sel.repo, ed.sel.worktree, ed.sel.file.path)).raw;
+    } catch {
+      now = null; // no longer listed or editable — saving will be refused
+    }
+    if (this.editing !== ed) return;
+    if (now === ed.src.raw) return;
+    ed.noteEl.setText(this.plugin.t(now === null ? "chain_review.edit_gone" : "chain_review.edit_changed_on_disk"));
+    ed.noteEl.removeClass("is-hidden");
+  }
+
+  /** Save: the engine compares the file with what the box opened from and writes only if it is unchanged. */
+  private async saveEdit(): Promise<void> {
+    const ed = this.editing;
+    if (!ed || !this.review) return;
+    let r: Awaited<ReturnType<typeof saveUncommitted>>;
+    try {
+      r = await saveUncommitted(this.review, ed.sel.repo, ed.sel.worktree, ed.sel.file.path, ed.src, ed.box.value);
+    } catch (e) {
+      new Notice(String((e as Error).message ?? e));
+      return;
+    }
+    if (r.kind === "changed") {
+      ed.noteEl.setText(this.plugin.t("chain_review.edit_changed_refused"));
+      ed.noteEl.removeClass("is-hidden");
+      return;
+    }
+    if (r.kind === "refused") {
+      ed.noteEl.setText(this.plugin.t("chain_review.edit_refused", { reason: r.reason }));
+      ed.noteEl.removeClass("is-hidden");
+      return;
+    }
+    // Saved: close the box, draw the change again, and remind the person to tell the coordinator (OC-0041 flow 7).
+    this.editing = null;
+    const said = this.plugin.t("chain_review.edit_saved", { name: path.basename(ed.sel.file.path) });
+    this.statusEl.setText(said);
+    new Notice(said);
+    if (this.selected === ed.sel) {
+      // The lists still hold the counts read before the save — the watcher's re-read (DD-SK-17) brings them in.
+      await this.renderDiff();
+    }
+  }
+
   private async diffData(s: Selected): Promise<{ texts: { old: string; neu: string } | null; hunks: Hunk[] | null; error: string | null }> {
     const review = this.review!;
     let texts: { old: string; neu: string } | null = null;
@@ -1221,6 +1353,15 @@ export class ChainReviewView extends ItemView {
     const el = this.diffEl;
     const s = this.selected;
     if (!s || !this.review) return;
+    // While its document is being edited, a re-read or a switch does not redraw over the box — it only checks
+    // whether the file changed on disk (design DD-SK-21).
+    if (this.editing) {
+      if (this.editing.key === editKey(s) && !s.commit) {
+        await this.checkEditStale();
+        return;
+      }
+      this.editing = null;
+    }
     // Read first, then empty and draw in one go — the pane is never blank while git is read (design DD-SK-13).
     const data = await this.diffData(s);
     if (this.selected !== s) return; // another document was chosen while reading — its own draw follows
@@ -1268,6 +1409,12 @@ export class ChainReviewView extends ItemView {
           new Notice(String((e as Error).message ?? e));
         }
       });
+    }
+    // Edit: an uncommitted, not deleted Markdown document only — in the rendered form too (design DD-SK-21).
+    if (!s.commit && isEditable(s.lane, s.file)) {
+      const edit = head.createEl("button", { text: this.plugin.t("chain_review.edit"), cls: "cr-edit-btn" });
+      edit.title = this.plugin.t("chain_review.edit_title");
+      edit.addEventListener("click", () => void this.startEdit(s));
     }
     const countsEl = head.createSpan({ cls: "cr-counts" });
 

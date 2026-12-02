@@ -395,7 +395,7 @@
 /* Choosing and copying text (design DD-SK-13). Obsidian turns choosing off for the whole window (body) and turns it
    back on only in its own views — a plugin view has to open its own. The three right-hand tabs' bodies take a choice;
    what is shown but is not the document's text stays out of it, so a copy holds the text only. The browser copies —
-   this view writes nothing to the clipboard and takes no paste. */
+   this view writes nothing to the clipboard and takes no paste outside the edit box (design DD-SK-21). */
 .cr-diff, .cr-progress, .cr-queue { user-select: text; -webkit-user-select: text; }
 :is(.cr-diff, .cr-progress, .cr-queue) :is(.cr-no, .cr-anchor, .cr-hunk, .cr-r-mark, .cr-r-callout-kind, .cr-diff-head, .cr-note, .cr-empty, .cr-split-border) {
   user-select: none;
@@ -409,3 +409,22 @@
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* Editing an uncommitted document (design DD-SK-21): one plain text box holding the whole original — the one place
+   in this view that takes typing and paste. Theme variables only. */
+.cr-edit-box {
+  display: block;
+  width: calc(100% - 24px);
+  min-height: 60vh;
+  margin: 6px 12px 12px;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.cr-edit-note.is-hidden { display: none; }
+.cr-diff-head .cr-edit-btn { margin-left: 4px; }

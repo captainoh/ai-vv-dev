@@ -1,0 +1,9 @@
+{
+  "alias": "Q-546",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261202-2",
+  "issued_at": "2026-12-02T08:52:02",
+  "by": "local_ac9d346f-9a60-46b2-82f3-48bd57c1e228",
+  "purpose": "Chain Review 변경 탭에서 미커밋 문서를 고치고 저장 (사람 2026-12-02)"
+}

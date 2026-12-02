@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 변경이력 구역을 여는 제목을 바로잡는다(`Q-549`) | 착수 — 계획 승인 · 다음 멈춤 «설계»(SDD_RM) | [진척](Works/changelog_section_h1_q549/work_task.md) |
+| 변경이력 구역을 여는 제목을 바로잡는다(`Q-549`) | 코드 · 시험 — 설계 승인 · 다음 멈춤 «판 올림 커밋 전» | [진척](Works/changelog_section_h1_q549/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

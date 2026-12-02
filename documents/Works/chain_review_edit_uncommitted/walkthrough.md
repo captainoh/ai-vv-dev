@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-02
 status: skeleton
+tag: t290986315096
 ---
 
 # 결과 보고 — 검토 화면(Chain Review) 변경 탭에서 미커밋 문서를 고치고 저장

@@ -569,7 +569,7 @@ tag: t185390181258
 | OC-0038 | `602379296595` | OC-0038 |  | 수동 | [060_adopt_publish.md](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | OC-0038 · 다른 언어로 채택한다 — 본문도 구조 낱말… | 20 |
 | OC-0039 | `260389675752` | OC-0039 |  | 수동 | [060_adopt_publish.md](../OCD/000_OCD_ai_agent_skills/060_adopt_publish.md) | OC-0039 · 문서에 비밀 등급을 매긴다 — 공개 문서는… | 6 |
 | OC-0040 | `463676947236` | OC-0040 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0040 · 커진 문서를 여러 파일로 나눈다 — 가리키… | 13 |
-| OC-0041 | `300445387112` | OC-0041 |  | 수동 | [070_work_split.md](../OCD/000_OCD_ai_agent_skills/070_work_split.md) | OC-0041 · 여러 저장소의 일을 조정자 AI 세션이 나… | 175 |
+| OC-0041 | `300445387112` | OC-0041 |  | 수동 | [070_work_split.md](../OCD/000_OCD_ai_agent_skills/070_work_split.md) | OC-0041 · 여러 저장소의 일을 조정자 AI 세션이 나… | 176 |
 | OC-0042 | `290439713508` | OC-0042 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0042 · 그때의 코드 읽기를 지도로 남긴다 — 사람… | 12 |
 | OC-0043 | `734894415590` | OC-0043 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0043 · 코드에서 읽어 적은 규칙을 사람이 «정했다… | 31 |
 | OC-0044 | `242783410934` | OC-0044 |  | 수동 | [030_cli_setup.md](../OCD/000_OCD_ai_agent_skills/030_cli_setup.md) | OC-0044 · 저장소마다 plugin 을 골라 켠다 — … | 15 |
@@ -1308,7 +1308,7 @@ tag: t185390181258
 | WP-3.9 | `571252923330` | WP-3.9 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 코드 작업 | 0 |
 | WP-30 | `893727172931` | WP-30 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 47 |
 | WP-31 | `820985017936` | WP-31 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 139 |
-| WP-32 | `681156734430` | WP-32 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 40 |
+| WP-32 | `681156734430` | WP-32 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 41 |
 | WP-33 | `185317467834` | WP-33 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 20 |
 | WP-34 | `605497362601` | WP-34 |  | 수동 | [CLAUDE.template.md](../../profiles/workspace/CLAUDE.template.md) | 작업 환경 | 27 |
 | Works색인 | `837563644203` | Works색인 |  | 수동 | [042_non_chain.md](042_non_chain.md) | 4.8.9 `Works/` 색인 — 생성기가 쓴다 (이 문서… | 9 |
@@ -3488,6 +3488,7 @@ tag: t185390181258
 | walkthrough | `286384347641` |  |  | 수동 | [walkthrough.md](../Works/changelog_placement/walkthrough.md) | (파일) | 2 |
 | walkthrough | `287741090741` |  |  | 수동 | [walkthrough.md](../Works/queue_ref_volatility/walkthrough.md) | (파일) | 5 |
 | walkthrough | `289662971448` |  |  | 수동 | [walkthrough.md](../Works/check_code_layer_map/walkthrough.md) | (파일) | 8 |
+| walkthrough | `290986315096` |  |  | 수동 | [walkthrough.md](../Works/chain_review_edit_uncommitted/walkthrough.md) | (파일) | 2 |
 | walkthrough | `291816521478` |  |  | 수동 | [walkthrough.md](../Works/parallel_bundle_progress_row/walkthrough.md) | (파일) | 5 |
 | walkthrough | `292268971696` |  |  | 수동 | [walkthrough.md](../Works/doc_work_enforcement/walkthrough.md) | (파일) | 10 |
 | walkthrough | `293350604383` |  |  | 수동 | [walkthrough.md](../Works/ref_mark_directive/walkthrough.md) | (파일) | 5 |
@@ -4108,6 +4109,7 @@ tag: t185390181258
 | work_plan | `465516478408` |  |  | 수동 | [work_plan.md](../Works/tag_nest_prevention/work_plan.md) | (파일) | 4 |
 | work_plan | `466326868214` |  |  | 수동 | [work_plan.md](../Works/tag_alias_model/work_plan.md) | (파일) | 22 |
 | work_plan | `469383443415` |  |  | 수동 | [work_plan.md](../Works/merge_block_preservation/work_plan.md) | (파일) | 7 |
+| work_plan | `471655742197` |  |  | 수동 | [work_plan.md](../Works/chain_review_edit_uncommitted/work_plan.md) | (파일) | 1 |
 | work_plan | `472157251414` |  |  | 수동 | [work_plan.md](../Works/coordination_log_commit_message/work_plan.md) | (파일) | 10 |
 | work_plan | `472629281830` |  |  | 수동 | [work_plan.md](../Works/deploy_export_q481_q488/work_plan.md) | (파일) | 11 |
 | work_plan | `473572991257` |  |  | 수동 | [work_plan.md](../Works/type_attachment/work_plan.md) | (파일) | 5 |
@@ -4511,6 +4513,7 @@ tag: t185390181258
 | work_task | `284319585816` |  |  | 수동 | [work_task.md](../Works/frontmatter_file_anchor/work_task.md) | (파일) | 2 |
 | work_task | `288632977464` |  |  | 수동 | [work_task.md](../Works/completed_split_checks/work_task.md) | (파일) | 1 |
 | work_task | `289359624703` |  |  | 수동 | [work_task.md](../Works/mcp_integration/work_task.md) | (파일) | 1 |
+| work_task | `290737940729` |  |  | 수동 | [work_task.md](../Works/chain_review_edit_uncommitted/work_task.md) | (파일) | 1 |
 | work_task | `291025709976` |  |  | 수동 | [work_task.md](../Works/check_scatter_q434/work_task.md) | (파일) | 5 |
 | work_task | `291926886576` |  |  | 수동 | [work_task.md](../Works/traceability_sheet/work_task.md) | (파일) | 1 |
 | work_task | `295226416225` |  |  | 수동 | [work_task.md](../Works/doc_system_rationale_extract/work_task.md) | (파일) | 1 |

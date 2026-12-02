@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-12-01
+updated: 2026-12-03
 status: reviewed
 tag: t804344619145
 ---
@@ -970,13 +970,14 @@ tag: t123456789012
 세 저장소의 새 항목이 **200 넘게 건너뛴 번호**를 받았다. `검사 D55` 가 그 자리를 짚는다.
 
 **작업 단계를 함께 연 가지에서는 조정자 AI 세션의 번호 장부가 준다** (이 문서 v8.299).
-다섯 갈래를 `scripts/number_ledger.py reserve <갈래>` 로 받고(표는 이 문서 v8.300), 들이기 단계(landing) 때 `check_all` 20단계가 장부 밖 번호를 막는다.
+여섯 갈래를 `scripts/number_ledger.py reserve <갈래>` 로 받고(표는 이 문서 v8.300), 들이기 단계(landing) 때 `check_all` 20단계가 장부 밖 번호를 막는다.
 
 | 갈래 | 무엇의 번호 | 함께 주는 인자 |
 |---|---|---|
 | `Q` | 대기열 항목 | — |
 | `SR` | 요구 | — |
 | `OC` | 운용 시나리오 | — |
+| `IT` | 시험 항목 | — |
 | `DD` | 설계 항목 | `--abbr`(설계 약칭) |
 | `Phase` | Feature 의 Phase | `--feature`(Feature 폴더) |
 

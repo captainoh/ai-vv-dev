@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-12-02
+updated: 2026-12-03
 status: reviewed
 tag: t633520442928
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 839 | 2026-12-03 | [스윕 밖에 남은 옛 말을 지금의 규칙대로 맞췄다 — 장부 갈래 여섯 · 들이기 단계의 작업자(`Q-545` 닫음) · 판 그대로](completed_811_840/entry_2026-12-03_q545_sweep_leftover_words.md)<!--r854305563218--> | — |
 | 838 | 2026-12-02 | [변경이력 항목이 날짜로 시작하지 않으면 `검사 W17` 이 알린다(`Q-548` 닫음) · 판 v8.331](completed_811_840/entry_2026-12-02_q548_changelog_entry_date.md)<!--r357242726692--> |  |
 | 837 | 2026-12-02 | [검토 화면(Chain Review) 변경 탭에서 미커밋 문서를 고치고 저장(`Q-546` 닫음) · 판 그대로](completed_811_840/entry_2026-12-02_q546_chain_review_edit_uncommitted.md)<!--r348828691115--> | — |
 | 836 | 2026-12-02 | [«주석·문서 정합성 스윕» 7회차에서 낡은 말 4건을 찾아 모두 고쳤다(`Q-468` 닫음) · 판 그대로](completed_811_840/entry_2026-12-02_comment_sweep_r7.md)<!--r188470288791--> | — |

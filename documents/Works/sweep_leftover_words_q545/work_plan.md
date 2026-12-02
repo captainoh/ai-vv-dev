@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-03
-status: draft
+status: closed
 tag: t345660427525
 ---
 
@@ -11,7 +11,7 @@ tag: t345660427525
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-545` — 착수 때 예정 행을 지우고 닻은 1 절 제목으로 옮긴다 · 사람의 원문은 1 절 |
-| **이 걸음** | 착수 → 멈춤 «운용»(`OCD`) — 계획은 조정자 AI 세션이 승인했다(2026-12-03 · 물음 넷 모두 권고대로 · 6 절) |
+| **이 걸음** | 닫았다(2026-12-03) — 완료 839차 · 판 그대로 · 결과는 8 절 |
 | **변경 대상** | 계획 단계 — `documents/Works/sweep_leftover_words_q545/work_plan.md` · `documents/Works/sweep_leftover_words_q545/work_task.md` · `documents/Works/sweep_leftover_words_q545/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 예정 `Q-545` 행 지움 · 물음 4 의 새 예정 행 `Q-550`).<br>작업 단계 — `documents/documentation_system/052_reference.md`(번호 장부 문단 · 갈래 표에 `IT` 행) · `documents/SDD/020_SDD_rule_monitoring/980_glossary.md`(«커밋본» 행) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(한 항목).<br>물음 3 «넓힘» 으로 더함 — `documents/OCD/000_OCD_ai_agent_skills.md`(52행 한 구절) · `documents/OCD/CHANGELOG.md`(한 항목) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선(늘면) |
 | **손대지 않는 것** | 박제 — [ADR-0044](../../Decisions/0044_number_ledger_placement.md)<!--r563308224978--> 의 «들이는 작업자» 세 자리 · 변경이력 · 완료 이력 · `profiles/workspace/CLAUDE.template.md` 156행과 그것이 주입된 `AGENTS.md` 157행(물음 4) · 코드 · 다른 저장소 |
@@ -31,7 +31,7 @@ tag: t345660427525
 
 ---
 
-## 1. 무엇을 바라나 [Q-545]<!--t854305563218-->
+## 1. 무엇을 바라나 [Q-545](../../Project_Task/completed_811_840/entry_2026-12-03_q545_sweep_leftover_words.md)<!--r854305563218-->
 
 **사람의 원문**(2026-12-03 · 조정자 AI 세션 창 · 조정자 전달):
 «aas Q-547 · Q-549 · Q-545 열기» — 조정자 창의 물음 «오늘 열 일» 에 대한 답이고, 세 항목의 «사람이 열 때» 트리거를 사람이 연 것이다.
@@ -122,9 +122,14 @@ tag: t345660427525
 
 ## 8. 결과
 
-(닫을 때 채운다)
+닫았다(2026-12-03) — 규격 `052` 갈래 문단 · 표 · `OCD` §1 한 구절(커밋 `c685717e`) · SDD_RM 용어 «커밋본» 행(커밋 `67c7a6a9`).
+판은 올리지 않았다 — 5 절의 넷이 다 «아니다» 였다(조정자 답 2 · 기록은 [walkthrough](walkthrough.md)<!--r460796899757--> 2 절).
+계획과 달라진 것은 `OCD` 를 범위에 넣은 것 하나(물음 3)와, 설계 층 표면 검토가 건너뛴 것이다 — [walkthrough](walkthrough.md)<!--r460796899757--> 1 절.
+완료 [839차](../../Project_Task/completed_811_840/entry_2026-12-03_q545_sweep_leftover_words.md)<!--r854305563218--> · 뒤따를 일 [Q-550]<!--r406269812705-->(배포 원본의 같은 옛 말).
 
 ## 변경이력
+
+- **2026-12-03 (3차)** — 결과 절 · 닫음 · 1 절 제목의 닻을 완료 839차로 승계(Claude Opus 5.5).
 
 - **2026-12-03 (2차)** — 계획 승인 — 6 절 답 · `OCD` 를 범위에 넣음 · 새 예정 행 `Q-550`(Claude Opus 5.5).
 

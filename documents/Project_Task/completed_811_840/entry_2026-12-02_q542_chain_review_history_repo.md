@@ -29,4 +29,4 @@ tag: t992372044742
 |---|---|
 | Phase | [doc_procedure 306](../../Implementation/skills/doc_procedure/feature_task/phase_306.md)<!--r704047158299--> |
 | 판 | 그대로 — 판올림 네 갈래가 다 아니다(plugin 코드와 설계뿐) |
-| 남은 것 | 변경 탭에서 미커밋 문서를 고치고 저장하기 — 대기열 [Q-546]<!--r348828691115--> |
+| 남은 것 | 변경 탭에서 미커밋 문서를 고치고 저장하기 — 대기열 [Q-546](entry_2026-12-02_q546_chain_review_edit_uncommitted.md)<!--r348828691115--> |

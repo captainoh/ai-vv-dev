@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 837 | 2026-12-02 | [검토 화면(Chain Review) 변경 탭에서 미커밋 문서를 고치고 저장(`Q-546` 닫음) · 판 그대로](completed_811_840/entry_2026-12-02_q546_chain_review_edit_uncommitted.md)<!--r348828691115--> | — |
 | 836 | 2026-12-02 | [«주석·문서 정합성 스윕» 7회차에서 낡은 말 4건을 찾아 모두 고쳤다(`Q-468` 닫음) · 판 그대로](completed_811_840/entry_2026-12-02_comment_sweep_r7.md)<!--r188470288791--> | — |
 | 835 | 2026-12-02 | [두 줄 채택의 세션 회차를 GitHub 사본 꼴로 쟀다 · 약자 `et`(`Q-541` 닫음) · 판 그대로](completed_811_840/entry_2026-12-02_q541_plugin_two_line_session_round.md)<!--r511893978670--> | — |
 | 834 | 2026-12-02 | [검토 화면(Chain Review) 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게(`Q-542` 닫음) · 판 그대로](completed_811_840/entry_2026-12-02_q542_chain_review_history_repo.md)<!--r992372044742--> | — |

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-02
-status: draft
+status: closed
 tag: t471655742197
 ---
 
@@ -10,10 +10,10 @@ tag: t471655742197
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-546` — 예정 행은 `Q-542` 들이기 커밋 `ab64cfd3` 이 넣었다 · 착수 때 지우고 닻은 1 절 제목으로 · 사람의 원문은 1 절 |
+| **대기열** | [Q-546](../../Project_Task/completed_811_840/entry_2026-12-02_q546_chain_review_edit_uncommitted.md)<!--r348828691115--> — 예정 행은 `Q-542` 들이기 커밋 `ab64cfd3` 이 넣었다 · 착수 때 지우고 닻은 1 절 제목으로 · 사람의 원문은 1 절 |
 | **이 가지** | `aas-worker-20261202-4` — 바탕 `6a4b7ad9`(판 `v8.330` · 꾸러미 켜짐 · 조정자 AI 세션 확인 2026-12-02) → `ab64cfd3`(`Q-542` 들이기 · fast-forward 로 합침 · 2026-12-02 조정자 지시) · 착수는 «착수 차례» 에 |
-| **이 걸음** | 착수 들이기(2026-12-02 · 조정자 «착수 차례» · 바탕 `446f8263`) → 멈춤 «운용»(`OCD`) |
-| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`(운용 [OC-0041]<!--r300445387112--> 흐름 7 한 구절 · «어긋날 때» 한 줄) · `documents/OCD/CHANGELOG.md` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md`(새 요구 하나 · 요구 [SR-217]<!--r437315466820--> 가르는 줄 하나) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행) · `documents/SyRS/CHANGELOG.md` · `documents/SDD/030_SDD_skills/0512_chain_review.md`(설계 [DD-SK-13]<!--r437301324414--> 세 자리 · 새 설계 항목 하나) · `documents/SDD/030_SDD_skills.md`(머리 `implements` 에 `SR-250` 하나 — 조정자 허락 2026-12-02 · 계획 밖에서 더함) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `obsidian/chain-review/src/engine/edit.ts`(새 파일) · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `documents/Guide/install.md`(Chain Review 쓰임 한 줄) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/skills/doc_procedure/feature_task/phase_NNN.md`(새 Phase) · `documents/Works/chain_review_edit_uncommitted/work_plan.md` · `documents/Works/chain_review_edit_uncommitted/work_task.md` · `documents/Works/chain_review_edit_uncommitted/walkthrough.md` |
+| **이 걸음** | 닫았다(2026-12-02) — 완료 837차 · 결과는 8 절 |
+| **변경 대상** | `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`(운용 [OC-0041]<!--r300445387112--> 흐름 7 한 구절 · «어긋날 때» 한 줄) · `documents/OCD/CHANGELOG.md` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md`(새 요구 하나 · 요구 [SR-217]<!--r437315466820--> 가르는 줄 하나) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행) · `documents/SyRS/CHANGELOG.md` · `documents/SDD/030_SDD_skills/0512_chain_review.md`(설계 [DD-SK-13]<!--r437301324414--> 세 자리 · 새 설계 항목 하나) · `documents/SDD/030_SDD_skills.md`(머리 `implements` 에 `SR-250` 하나 — 조정자 허락 2026-12-02 · 계획 밖에서 더함) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `obsidian/chain-review/src/engine/edit.ts`(새 파일) · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `documents/Guide/install.md`(Chain Review 쓰임 한 줄) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력) · `documents/Implementation/skills/doc_procedure/feature_task/phase_307.md`(새 Phase) · `documents/Traceability.md`(§4 손 행 — `SR-250` · 들이기 때) · `documents/Works/chain_review_edit_uncommitted/work_plan.md` · `documents/Works/chain_review_edit_uncommitted/work_task.md` · `documents/Works/chain_review_edit_uncommitted/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · Phase 색인(`doc_procedure` 진입점 표 · 생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선(`documents/.doc_provenance.json`) · 사슬 집계 |
 | **손대지 않는 것** | 요구 [SR-235]<!--r979282020761--> · [SR-237]<!--r699826138028--> · [SR-239]<!--r582995374634--> · [SR-241]<!--r484713883674--> · [SR-243]<!--r780385520385-->(3.2 절 판정) · 설계 [DD-SK-14]<!--r884316655371--> · [DD-SK-16]<!--r346509778346--> · [DD-SK-17]<!--r453156745323--> · [DD-SK-18]<!--r633947974302--> · [DD-SK-19]<!--r437622590010--> · 엔진의 git 허용 목록(`engine/git.ts`) · 시험 계획(`Integration_Test/` — 검토 화면의 접점 시험이 없다) · 원래 작업 폴더 · 다른 저장소 · 배포(`install/deploy_obsidian_plugin.ps1` 은 사람이 돌린다) |
 | **제공 · 필요** | 제공 — `saveUncommitted`(엔진 함수 · 이름은 안) · 화면 글 열쇠 `chain_review.edit_*`(안) · 필요 — `ReviewSession.absPath` · `ReviewSession.texts`(`engine/collect.ts`) · 지켜보기(`engine/watch.ts` · [DD-SK-17]<!--r453156745323-->) · `Q-542` 의 `view.ts` 변경(나무 고르기 · history 머리) |
@@ -30,7 +30,7 @@ tag: t471655742197
 
 ---
 
-## 1. 무엇을 바라나 [Q-546]<!--t348828691115-->
+## 1. 무엇을 바라나 [Q-546](../../Project_Task/completed_811_840/entry_2026-12-02_q546_chain_review_edit_uncommitted.md)<!--r348828691115-->
 
 **사람의 원문**(2026-12-02 · 조정자 AI 세션 창 · 조정자 전달):
 «aas 의  chain review 의 변경탭 화면에서 현재는 write가 안됨. 새로 변경된 것들에 대해서 사용자가 수정하고 저장할 수 있게 하고자 함.»
@@ -169,7 +169,15 @@ tag: t471655742197
 - 사람의 답(조정자 AI 세션 창): 3 «.md 만 (Recommended)» · 4 «일반 글 상자 (Recommended)» · 5 «저장 거절만 (Recommended)» · 6 «보임 · 누르면 원문 상자 (Recommended)».
 - 조정 쪽 결정(사람의 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» 아래): 1 `OCD` 를 연다 · 2 `SR-217` 은 가르는 줄만 · 제목 그대로 · 7 사람이 말하고 조정자가 전함 + 저장 뒤 화면 알림 한 줄 · 8 장부 — `SR-250` · `DD-SK-21` · Phase 307.
 
+## 8. 결과
+
+계획대로 들어갔다 — 물음 여덟은 모두 권고대로 · 세 층 조정자 사슬 승인 · 화면 확인 5 항 통과 · 판 안 올림.
+계획과 달랐던 것은 [결과 보고](walkthrough.md)<!--r290986315096--> 2 절이 갖는다 — 계획 밖 파일 둘(설계 진입 파일 `implements` · `Traceability.md` §4 손 행) · `OCD` 의 같은 경계 문장 하나 · 타입 검사 못 함.
+완료 [837차](../../Project_Task/completed_811_840/entry_2026-12-02_q546_chain_review_edit_uncommitted.md)<!--r348828691115--> · 뒤따를 일 [Q-547]<!--r227733489045-->(단추 없이 바로 고치기).
+
 ## 변경이력
+
+- **2026-12-02** — 결과 절 · 닫음(Claude Opus 5.5).
 
 - **2026-12-02** — 계획 밖 파일 하나를 «변경 대상» 에 더했다 — `documents/SDD/030_SDD_skills.md` 머리 `implements` 에 `SR-250`(설계 제목에 병기한 요구를 진입 파일이 선언해야 `검사 D68` · `D25` 가 풀린다 · 조정자 허락 2026-12-02).
 

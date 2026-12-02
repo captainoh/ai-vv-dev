@@ -1157,7 +1157,7 @@ tag: t299259570106
 | SR-218 | `449119878828` | SR-218 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-218 · 꾸러미의 hook 은 그 장치의 python… | 15 |
 | SR-219 | `893163211999` | SR-219 |  | 수동 | [010_deploy.md](SyRS/000_SyRS_ai_agent_skills/010_deploy.md) | SR-219 · Antigravity 세션은 작업공간 지침을… | 19 |
 | SR-22 | `173552441202` | SR-22 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-22 · 자격증명 이식 | 7 |
-| SR-220 | `829492292534` | SR-220 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-220 · 고쳐 나가는 문서가 나눌 만큼 커지면 기계가… | 13 |
+| SR-220 | `829492292534` | SR-220 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-220 · 고쳐 나가는 문서가 나눌 만큼 커지면 기계가… | 14 |
 | SR-221 | `217810825784` | SR-221 |  | 수동 | [014_anchor_scope.md](SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md) | SR-221 · 병렬로 연 작업이 들이기 단계에서 넣는 새 … | 20 |
 | SR-222 | `381887520336` | SR-222 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-222 · 표시 언어는 project 설정이 정하고 장… | 28 |
 | SR-223 | `691588210526` | SR-223 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-223 · 알림은 표시 언어로 나오고, 언어가 달라도 … | 20 |
@@ -1191,13 +1191,14 @@ tag: t299259570106
 | SR-249 | `749307026202` | SR-249 |  | 수동 | [018_spec_link.md](SyRS/000_SyRS_ai_agent_skills/018_spec_link.md) | SR-249 · Claude 에서 plugin 으로 깐 규격… | 26 |
 | SR-25 | `850340688487` | SR-25 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-25 · 외부 배포 플러그인 관리 | 13 |
 | SR-250 | `764920458037` | SR-250 |  | 수동 | [040_review_screen.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md) | SR-250 · 사람은 그 창에서 작업 폴더의 미커밋 문서를… | 17 |
+| SR-251 | `467803936984` | SR-251 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-251 · 변경이력 항목이 날짜로 시작하지 않으면 기계… | 2 |
 | SR-26 | `363013313210` | SR-26 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-26 · 프로젝트 소스 코드 이식 | 20 |
 | SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 86 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 235 |
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 14 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 91 |
 | SR-31 | `987475076542` | SR-31 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-31 · 코드가 바뀌었으니 «관련 문서를 검토하라» 고… | 102 |
-| SR-32 | `561898453301` | SR-32 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 173 |
+| SR-32 | `561898453301` | SR-32 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 175 |
 | SR-33 | `875951831942` | SR-33 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-33 · 작업 «순서» 를 관찰한다 | 89 |
 | SR-34 | `548586679669` | SR-34 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-34 · 문서가 «근거로 삼은 것» 이 바뀌면 그 문서… | 139 |
 | SR-35 | `937137554419` | SR-35 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | ~~SR-35~~ · 문서와 코드 사이의 정합성을 검사한다 | 2 |
@@ -1208,7 +1209,7 @@ tag: t299259570106
 | SR-40 | `260158705239` | SR-40 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-40 · 문서가 «새로» 생기면 «배치와 양식을 검토하… | 57 |
 | SR-41 | `659844952337` | SR-41 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-41 · 환기를 받고 «절차를 밟았는지» 를 되짚는다 | 84 |
 | SR-42 | `398065835275` | SR-42 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-42 · 시험이 밝힌 요구와 사슬을 거꾸로 올라간 요구… | 55 |
-| SR-43 | `150995637068` | SR-43 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-43 · 표면 검토 대상의 «문장» 이 규칙을 어겼는지… | 32 |
+| SR-43 | `150995637068` | SR-43 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-43 · 표면 검토 대상의 «문장» 이 규칙을 어겼는지… | 34 |
 | SR-44 | `587004512699` | SR-44 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-44 · 그 검토는 문서를 고친 «그 작업 안에서» 돈다 | 52 |
 | SR-45 | `779814695026` | SR-45 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-45 · 검토가 돌지 못한 편집은 그 사실이 남는다 | 75 |
 | SR-46 | `278053714655` | SR-46 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-46 · 문서가 «살아 있는 것처럼» 설명하는 코드 심… | 14 |
@@ -1283,7 +1284,7 @@ tag: t299259570106
 | Traceability §4.1 | `439845527745` | Traceability |  | 자동 | [Traceability.md](Traceability.md) | 4.1 운용 → 요구 | 12 |
 | Traceability §4.2 | `770347958625` | Traceability |  | 자동 | [Traceability.md](Traceability.md) | 4.2 요구 → 설계 | 21 |
 | Unit 층 해체 §5 | `416568118634` | Unit 층 해체 |  | 자동 | [work_plan.md](Works/rule_monitoring_unit_dissolution/work_plan.md) | 5. 순서 — A 가 맨 앞인 이유 | 1 |
-| WP-12 | `778184272634` | WP-12 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 37 |
+| WP-12 | `778184272634` | WP-12 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 38 |
 | WP-13 | `152247525682` | WP-13 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 1 |
 | WP-14 | `523866899804` | WP-14 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 12 |
 | WP-15 | `137299127944` | WP-15 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 작업 효율 | 0 |

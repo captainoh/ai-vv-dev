@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-12-01
+updated: 2026-12-02
 status: reviewed
 tag: t633520442928
 entrypoint: directory
@@ -18,6 +18,8 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 835 | 2026-12-02 | [두 줄 채택의 세션 회차를 GitHub 사본 꼴로 쟀다 · 약자 `et`(`Q-541` 닫음) · 판 그대로](completed_811_840/entry_2026-12-02_q541_plugin_two_line_session_round.md)<!--r511893978670--> | — |
+| 834 | 2026-12-02 | [검토 화면(Chain Review) 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게(`Q-542` 닫음) · 판 그대로](completed_811_840/entry_2026-12-02_q542_chain_review_history_repo.md)<!--r992372044742--> | — |
 | 833 | 2026-12-01 | [내보내기 관문이 코드와 무관하게 흔들리지 않고 덜 기다리게 · 깨끗한 clone 에서 밖 번호로 울지 않게(`Q-539` · `Q-535` · `Q-373` 닫음) · 판 그대로](completed_811_840/entry_2026-12-01_q539_export_gate_stability.md)<!--r418535474518--> |  |
 | 832 | 2026-12-01 | [Claude 의 두 줄 채택(clone 없이 plugin 만) · 배포 문구 · 대기열 등록의 작은 지시(`Q-538` · `Q-534` · `Q-540` 닫음) · 판 `v8.330`](completed_811_840/entry_2026-12-01_q538_plugin_two_line_adoption.md) |  |
 | 831 | 2026-12-01 | [새 public 저장소 `ai-vv-dev` 를 공개했다 — 공개본 갱신 · 관문 고침 · Claude Code · Mac 회차(`Q-375` 닫음) · 판 그대로](completed_811_840/entry_2026-12-01_q375_public_release.md) |  |

@@ -24,7 +24,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextQueueFolder, rulerMarks, fitColumns, fitTable, LINE_NO_COLS, tableColumns, textWidth, TABLE_CELL_CAP, TABLE_CELL_PAD_PX, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextHistoryRepo, nextQueueFolder, rulerMarks, fitColumns, fitTable, LINE_NO_COLS, tableColumns, textWidth, TABLE_CELL_CAP, TABLE_CELL_PAD_PX, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, parseInline, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
@@ -1420,6 +1420,18 @@ test("queue tab: the last pressed in the lists picks the work folder (design DD-
   // An unknown original: a repository line keeps what was chosen, a commit with nothing to keep gives nothing.
   assert.deepEqual(nextQueueFolder(wtA2, { kind: "repo", repo: "/r/x" }, originalOf), wtA2);
   assert.equal(nextQueueFolder(null, { kind: "commit", repo: "/r/x" }, originalOf), null);
+});
+
+test("history pane: the last pressed in the tree picks the repository (design DD-SK-14)", () => {
+  // A repository line, a work folder line and a document each give their repository — over another one too.
+  assert.equal(nextHistoryRepo(null, { kind: "repo", repo: "/r/b" }), "/r/b");
+  assert.equal(nextHistoryRepo("/r/a", { kind: "worktree", repo: "/r/b", worktree: "/w/b-2" }), "/r/b");
+  assert.equal(nextHistoryRepo("/r/a", { kind: "document", repo: "/r/b", worktree: "/w/b-2" }), "/r/b");
+  // Another line of the same repository gives the same repository (the view then does not re-read).
+  assert.equal(nextHistoryRepo("/r/a", { kind: "worktree", repo: "/r/a", worktree: "/w/a-2" }), "/r/a");
+  // A document from commit history keeps the shown repository; with nothing shown yet it stays unset.
+  assert.equal(nextHistoryRepo("/r/a", { kind: "commit", repo: "/r/a" }), "/r/a");
+  assert.equal(nextHistoryRepo(null, { kind: "commit", repo: "/r/a" }), null);
 });
 
 test("progress tab: a head-table cell parses into the rendered form's pieces (design DD-SK-16 · SR-246)", () => {

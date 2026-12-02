@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-01
+updated: 2026-12-02
 status: draft
 tag: t682138365086
 source:
@@ -170,6 +170,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-12-02** — [Phase 306](feature_task/phase_306.md)<!--r704047158299--> 를 열었다 — 검토 화면 커밋 이력이 왼쪽 위 나무에서 마지막으로 누른 저장소를 따른다 · 이력 칸의 저장소 고르기 상자를 걷고 이름만 · 엔진 함수 `nextHistoryRepo`(설계 [DD-SK-14]<!--r884316655371--> 에 항목 더함 — `implements` 그대로). 경위: [계획서](../../../Works/chain_review_history_repo/work_plan.md)<!--r649923582519-->(Claude Opus 5.5).
 
 - **2026-11-27 (2차 · doc-work 강제)** — [Phase 304](feature_task/phase_304.md)<!--r705023422122--> 를 열었다 — 지시서 «범위» 칸에 `doc-work` 줄을 늘 넣는다(설계 [DD-SK-03]<!--r486446433449--> — `implements` 그대로). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)<!--r735948563192-->(Claude Opus 5.5).
 

@@ -1,0 +1,9 @@
+{
+  "alias": "Q-543",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261202",
+  "issued_at": "2026-12-02T08:27:10",
+  "by": "local_ac9d346f-9a60-46b2-82f3-48bd57c1e228",
+  "purpose": "doc-adopt §0 /add-dir 줄이 두 줄 채택 사본(허용 폴더 밖)을 들지 않음"
+}

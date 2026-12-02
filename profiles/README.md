@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-09-26
+updated: 2026-12-02
 status: reviewed
 ---
 
@@ -89,9 +89,11 @@ CLI 고유 사항은 템플릿이 아니라 각 파일의 **마커 밖 부록**�
 
 ## 변경이력
 
+- **2026-12-02** — 맨 끝 «그 앞» 줄을 «2026-09-02 앞» 으로 — 변경이력 항목은 날짜로 시작한다(`검사 W17` · 대기열 `Q-548`).
+
 - **2026-09-02** — frontmatter 를 넣었다(`검사 F1`). 이 폴더에 검사 축이 열리면서 규격 대상이 됐다 — 경위는 [profile_shape_exemption](../documents/Works/profile_shape_exemption/walkthrough.md)<!--r551316516259--> 가 갖는다.
 
-- **그 앞** — `git log -- profiles/README.md` 가 갖는다.
+- **2026-09-02 앞** — `git log -- profiles/README.md` 가 갖는다.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-02
-status: draft
+status: closed
 tag: t989408550459
 ---
 
@@ -14,7 +14,7 @@ tag: t989408550459
 | **대기열** | `Q-548` |
 | **이행** | 감시 설계 [DD-RM-96]<!--r361789063150-->(`검사 W17` — 변경이력 항목의 맨 앞이 날짜가 아니면 운다 · 날짜 제목 아래 항목은 그 날짜 · 빼는 것 셋 · 문서 단위 경고) |
 | **변경 대상** | `scripts/check_docs.py`(`check_changelog_entry_date` · 정규식 넷 · 코드 등재 넷 — 보편 목록 · `CODE_ORDER` · 코드가 선 판 · 두 진입점) · `scripts/messages/ko.json` · `scripts/messages/en.json` · 새 시험 `tests/test_check_changelog_entry_date.py` · skill `doc-verify` 의 [doc-verify §3]<!--r210846598718--> 코드 표 · `Guide/system_internals.md` 코드 표 · 규격 `050_format.md` §5.1 문단 · `051_checks.md` 코드 행 |
-| **상태** | 진행 중 — 판 올림 커밋 전 멈춤 |
+| **상태** | **닫았다**(2026-12-02) — [완료 838차](../../../../Project_Task/completed_811_840/entry_2026-12-02_q548_changelog_entry_date.md)<!--r357242726692--> · 판 `v8.331` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -43,6 +43,8 @@ tag: t989408550459
 **처음 잰 오탐 하나** — 이 저장소 실물에 돌리자 변경이력 파일 넷이 말미 `## 용어 요약표` 제목에서 울었다. 그 제목에서 멈추게 고친 뒤 0 건이다.
 
 ## 변경이력
+
+- **2026-12-02 (2차)** — 닫았다(완료 838차 · 판 `v8.331`). Claude (Opus 5.5).
 
 - **2026-12-02** — 열었다(코드 층). Claude (Opus 5.5).
 

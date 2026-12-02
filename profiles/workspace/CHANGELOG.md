@@ -1,6 +1,6 @@
 ---
 type: changelog
-updated: 2026-11-20
+updated: 2026-12-02
 status: reviewed
 ---
 
@@ -204,7 +204,7 @@ status: reviewed
 
 ---
 
-## 부록 — `GEMINI.md` 사본에만 있던 줄
+## 2026-09-16 — 부록 — `GEMINI.md` 사본에만 있던 줄
 
 두 배포본의 이 구역은 갈라져 있었다. 본문은 `CLAUDE.md` 사본이고, 아래는 `GEMINI.md` 쪽에만 있던 줄이다.
 **그때의 사실이라 고치지 않고 그대로 남긴다.**

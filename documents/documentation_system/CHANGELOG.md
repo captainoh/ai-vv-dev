@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-12-01
+updated: 2026-12-02
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-02 | `v8.331` | [변경이력 항목이 날짜로 시작하지 않으면 알리는 검사 W17](Changelog/change_log_2026-12-02_v8.331_changelog_entry_date.md)<!--r794417186636--> | `050_format.md` — [체계 §5.1]<!--r682374265893--> 에 «변경이력 항목은 날짜로 시작한다» 한 문단 · `051_checks.md` — [검사목록]<!--r111260224460--> 표에 `W17` 한 행 · `980_glossary.md` — «날짜 제목(변경이력)» 한 행 · 검사기(`check_docs.py` · `CODE_SINCE`) |
 | 2026-12-01 | `v8.330` | [대기열 등록은 «작은 지시» 의 명시 예외 · Claude 의 두 줄 채택(doc-adopt G0)](Changelog/change_log_2026-12-01_v8.330_easy_install.md)<!--r749530608475--> | `042_non_chain.md` — [작은지시]<!--r330907604190--> 에 «대기열 등록은 명시 예외다» 문단 · `980_glossary.md` «작은 지시» 행 · 함께 들어간 것: skill `doc-adopt` 의 게이트 «먼저 — 작업공간에 규격 저장소가 있나» 와 G0 «두 줄 채택» · 자리표 `<ai_agent_skills>` 의 둘째 풀이(설계 [DD-SK-20]<!--r233496784526-->) |
 | 2026-11-27 | `v8.329` | [이번 변경에서 연 작업이 «진행 중» 에 없으면 알리는 검사 W16 · 작업 단위를 열고 doc-work 를 안 부르면 되짚는 hook H13](Changelog/change_log_2026-11-27_v8.329_doc_work_enforcement.md)<!--r699629755125--> | `051_checks.md` — [검사목록]<!--r111260224460--> 표에 `W16` 한 행 · 검사기(`check_docs.py` · `CODE_SINCE`) · hook(`session_close_notice.py` 의 `H13`) |
 | 2026-11-26 | `v8.328` | [«작은 지시» 에 경계를 주고 작업 폴더 없이 되는 경우를 둘로 적었다](Changelog/change_log_2026-11-26_v8.328_small_instruction_boundary.md)<!--r946848714649--> | `042_non_chain.md` — [체계 §4.8.3]<!--r478213905566--> 의 «폴더를 만들지 않는 경우» 표 · 새 소절 [작은지시]<!--r330907604190--> · [다중세션운용]<!--r507203020869--> 의 «작업 문서가 없는 일» 행 · `980_glossary.md` «작은 지시» 행 |

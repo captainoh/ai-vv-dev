@@ -1,0 +1,9 @@
+{
+  "alias": "Q-547",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261202-4",
+  "issued_at": "2026-12-02T12:37:56",
+  "by": "local_ac9d346f-9a60-46b2-82f3-48bd57c1e228",
+  "purpose": "Chain Review 변경 탭에서 고치기 단추 없이 바로 편집 (사람 2026-12-02)"
+}

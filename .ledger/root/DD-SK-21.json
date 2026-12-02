@@ -1,0 +1,9 @@
+{
+  "alias": "DD-SK-21",
+  "kind": "DD",
+  "space": "root",
+  "branch": "aas-worker-20261202-4",
+  "issued_at": "2026-12-02T09:00:29",
+  "by": "local_ac9d346f-9a60-46b2-82f3-48bd57c1e228",
+  "purpose": "Q-546 Chain Review 미커밋 문서 고치기"
+}

@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 변경이력 항목은 날짜로 시작한다 — 기계가 잰다(`Q-548`) | 요구(`SR-251`) 승인 · 다음 멈춤 «설계»(`SDD_RM`) | [진척](Works/changelog_entry_date/work_task.md) |
+| 변경이력 항목은 날짜로 시작한다 — 기계가 잰다(`Q-548`) | 설계(`DD-RM-96`) 승인 · 코드 층 진행 — 다음 멈춤 «판 올림 커밋 전» | [진척](Works/changelog_entry_date/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

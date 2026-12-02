@@ -281,7 +281,7 @@ tag: t489237488650
 | `chain_ownership_rule` | [사슬 규칙을 «방향» 에서 «소유» 로](chain_ownership_rule/walkthrough.md)<!--r122590050458--> | 2026-08-23 |
 | `chain_review_app` | [사슬 문서 검토 앱(aas 묶음 마) `Q-461`](chain_review_app/walkthrough.md)<!--r918581391357--> | 2026-11-17 |
 | `chain_review_base_fix` | [검토 화면(Chain Review)의 기준 가지 · 느린 첫 읽기 고침 `Q-463`](chain_review_base_fix/walkthrough.md)<!--r929617313004--> | 2026-11-17 |
-| `chain_review_history_repo` | [검토 화면(Chain Review) 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게](chain_review_history_repo/walkthrough.md)<!--r849182232205--> | 2026-12-02 |
+| `chain_review_history_repo` | [검토 화면(Chain Review) 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게](chain_review_history_repo/walkthrough.md)<!--r535819734127--> | 2026-12-02 |
 | `chain_review_layout_i18n` | [Q-512 + 검토 화면 layout 개편](chain_review_layout_i18n/walkthrough.md)<!--r756853981374--> | 2026-11-25 |
 | `chain_review_line_numbers` | [검토 화면(Chain Review) diff 에 줄 번호 · 문서 열기 고르기 `Q-464`](chain_review_line_numbers/walkthrough.md)<!--r496360397372--> | 2026-11-17 |
 | `chain_review_newtab` | [검토 화면(Chain Review) 새 창에 빈 탭이 생기는 결함](chain_review_newtab/walkthrough.md)<!--r631999212961--> | 2026-11-17 |
@@ -318,6 +318,7 @@ tag: t489237488650
 | `comment_sweep_2026-09` | [주석·문서의 정합성 스윕 2026-09 회차](comment_sweep_2026-09/walkthrough.md)<!--r355356423816--> | 2026-09-17 |
 | `comment_sweep_2026-11_r5` | [주석·문서 정합성 스윕 5회차(`Q-351`)](comment_sweep_2026-11_r5/walkthrough.md)<!--r970508376494--> | 2026-11-14 |
 | `comment_sweep_2026-11_r6` | [주석·문서 정합성 스윕 6회차(`Q-432`)](comment_sweep_2026-11_r6/walkthrough.md)<!--r300216389170--> | 2026-11-18 |
+| `comment_sweep_2026-12_r7` | [주석·문서 정합성 스윕 7회차(`Q-468`)](comment_sweep_2026-12_r7/walkthrough.md)<!--r500190873804--> | 2026-12-02 |
 | `completed_entry_checks` | [항목 파일의 검사](completed_entry_checks/walkthrough.md)<!--r784065687805--> | 2026-08-28 |
 | `completed_per_entry` | [완료 항목을 «파일 하나»로](completed_per_entry/walkthrough.md)<!--r168336112724--> | 2026-08-16 |
 | `completed_section_rollover` | [구간 마감을 기계가 알린다](completed_section_rollover/walkthrough.md)<!--r934405676416--> | 2026-08-16 |

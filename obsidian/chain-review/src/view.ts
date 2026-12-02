@@ -6,7 +6,7 @@ import * as path from "node:path";
 import { QUEUE_DOC, Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, nextQueueFolder, rowKind, rulerMarks, SPLIT_RATIO_STEP, LINE_NO_COLS, fitTable, tableColumns } from "./engine/layout.ts";
+import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, nextHistoryRepo, nextQueueFolder, rowKind, rulerMarks, SPLIT_RATIO_STEP, LINE_NO_COLS, fitTable, tableColumns } from "./engine/layout.ts";
 import type { QueuePick, RowKind, RowPlace, TableColumn } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
@@ -454,7 +454,7 @@ export class ChainReviewView extends ItemView {
   // ---------- history pane (design DD-SK-14) ----------
 
   book: HistoryBook | null = null;
-  /** The repository whose history is shown — the first one until a person picks another. */
+  /** The repository whose history is shown — that of the last press in the tree, the first one until then (design DD-SK-14). */
   private historyRepo: string | null = null;
   private historyLimit = COMMIT_CAP;
   /** Commits whose file list is open. */
@@ -519,14 +519,17 @@ export class ChainReviewView extends ItemView {
     });
   }
 
-  /** Read the chosen repository's history (or the first one) and draw it. Failures show in the pane. */
-  private async loadHistory(): Promise<void> {
+  /**
+   * Read `want`'s history (default: the shown repository; the first one when it is gone) and draw it. Failures show
+   * in the pane. `want` is passed rather than set first, so «another repository» is told from a re-read below.
+   */
+  private async loadHistory(want: string | null = this.historyRepo): Promise<void> {
     const reports = this.review?.reports ?? [];
     if (!this.book || reports.length === 0) {
       this.historyEl.empty();
       return;
     }
-    const repo = reports.some((r) => r.repo === this.historyRepo) ? this.historyRepo! : reports[0].repo;
+    const repo = want !== null && reports.some((r) => r.repo === want) ? want : reports[0].repo;
     // Same repository (a re-read, «more»): keep the scroll; another repository starts at the top (design DD-SK-17).
     const same = repo === this.historyRepo;
     const top = same ? this.historyEl.scrollTop : 0;
@@ -570,20 +573,13 @@ export class ChainReviewView extends ItemView {
   private drawHistory(): void {
     const el = this.historyEl;
     el.empty();
-    const reports = this.review?.reports ?? [];
     const h = this.historyRepo ? this.book?.histories.get(this.historyRepo) : undefined;
     const head = el.createDiv({ cls: "cr-history-head" });
-    if (reports.length > 1) {
-      const pick = head.createEl("select");
-      for (const r of reports) pick.createEl("option", { text: path.basename(r.repo), value: r.repo });
-      pick.value = this.historyRepo ?? "";
-      pick.addEventListener("change", () => {
-        this.historyRepo = pick.value;
-        this.historyLimit = COMMIT_CAP;
-        this.expanded.clear();
-        void this.loadHistory();
-      });
-    } else if (this.historyRepo) head.createSpan({ cls: "cr-history-repo", text: path.basename(this.historyRepo) });
+    // No picker here — the tree's last press chooses the repository (design DD-SK-14); the head only names it.
+    if (this.historyRepo) {
+      const name = head.createSpan({ cls: "cr-history-repo", text: path.basename(this.historyRepo) });
+      name.title = this.historyRepo;
+    }
     if (!h) return;
     if (h.commits.length === 0) {
       el.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.history_empty") });
@@ -782,8 +778,23 @@ export class ChainReviewView extends ItemView {
   }
 
   /**
-   * A tree line's name as the place to choose a work folder for the queue tab (design DD-SK-19): pressing the name
-   * chooses and does not fold — the triangle before it folds. The tree redraws to show the chosen line.
+   * The history pane follows the tree's last press (design DD-SK-14 — the rule is the engine's `nextHistoryRepo`).
+   * Another repository is read from the top with the commit cap and no open commits; the same one is left as it is.
+   * Returns whether a read started (it draws the pane itself).
+   */
+  private chooseHistoryRepo(pick: QueuePick): boolean {
+    const next = nextHistoryRepo(this.historyRepo, pick);
+    if (next === null || next === this.historyRepo) return false;
+    this.historyLimit = COMMIT_CAP;
+    this.expanded.clear();
+    void this.loadHistory(next);
+    return true;
+  }
+
+  /**
+   * A tree line's name as the place to choose a work folder for the queue tab (design DD-SK-19) and the history's
+   * repository (design DD-SK-14): pressing the name chooses and does not fold — the triangle before it folds. The tree
+   * redraws to show the chosen line.
    */
   private pickableName(summary: HTMLElement, text: string, pick: QueuePick): void {
     const name = summary.createSpan({ cls: "cr-pick", text });
@@ -791,7 +802,9 @@ export class ChainReviewView extends ItemView {
     name.addEventListener("click", (ev) => {
       ev.preventDefault(); // a click inside <summary> would fold it — the name only chooses
       ev.stopPropagation();
-      if (this.chooseQueueFolder(pick)) this.renderTree();
+      const folderChanged = this.chooseQueueFolder(pick);
+      this.chooseHistoryRepo(pick);
+      if (folderChanged) this.renderTree();
     });
   }
 
@@ -1146,9 +1159,11 @@ export class ChainReviewView extends ItemView {
         if (this.isSelected(rep.repo, wt.path, lane, f)) row.addClass("is-selected");
         row.addEventListener("click", () => {
           this.selected = { repo: rep.repo, worktree: wt.path, lane, file: f, commit: null };
-          this.chooseQueueFolder({ kind: "document", repo: rep.repo, worktree: wt.path });
+          const pick: QueuePick = { kind: "document", repo: rep.repo, worktree: wt.path };
+          this.chooseQueueFolder(pick);
           this.renderTree();
-          this.renderHistory();
+          // Another repository's history is read and drawn by the pick; else redraw to move the chosen-commit mark.
+          if (!this.chooseHistoryRepo(pick)) this.renderHistory();
           void this.renderDiff();
         });
       }

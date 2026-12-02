@@ -387,3 +387,14 @@ export function nextQueueFolder(current: QueueFolder | null, pick: QueuePick, or
   if (original) return { repo: pick.repo, worktree: original };
   return pick.kind === "repo" ? current : null;
 }
+
+// ---------- the history pane's repository (design DD-SK-14) ----------
+
+/**
+ * The history pane's repository after a pick (design DD-SK-14): the same presses as the queue tab's — a repository
+ * line, a work folder line or a document gives its repository; a document from commit history keeps the shown one
+ * (it is that repository's already). Null stays null until something is pressed — the view then shows the first.
+ */
+export function nextHistoryRepo(current: string | null, pick: QueuePick): string | null {
+  return pick.kind === "commit" ? current : pick.repo;
+}

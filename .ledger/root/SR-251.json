@@ -1,0 +1,9 @@
+{
+  "alias": "SR-251",
+  "kind": "SR",
+  "space": "root",
+  "branch": "main",
+  "issued_at": "2026-12-02T15:55:47",
+  "by": "local_ac9d346f-9a60-46b2-82f3-48bd57c1e228",
+  "purpose": "Q-548 변경이력 항목은 날짜로 시작"
+}

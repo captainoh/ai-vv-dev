@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-313",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "main",
+  "issued_at": "2026-12-02T15:55:50",
+  "by": "local_ac9d346f-9a60-46b2-82f3-48bd57c1e228",
+  "purpose": "Q-548 변경이력 날짜 검사"
+}

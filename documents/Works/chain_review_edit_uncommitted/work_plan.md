@@ -23,7 +23,7 @@ tag: t471655742197
 | **판 올림 예측** | 안 올림 — 규격(`documentation_system/`)과 검사기를 고치지 않는다 · 따르는 저장소에서 달라지는 것이 없다 |
 | **검사 무게** | 중간 — 사슬 세 층의 표면 검토 · 엔진에 새 모듈 하나와 시험 · 화면 글 사전 두 벌 |
 | **승인** | 사슬 층(`OCD` · `SyRS` · `SDD`)은 조정자 AI 세션이 승인한다 — 사람의 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)»(2026-12-02 · 조정자 전달) |
-| **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 계획 · 경위는 이 폴더 · 설계와 화면 코드는 Feature `skills/doc_procedure` 의 Phase(선례 [`chain_review_history_repo`](../chain_review_history_repo/work_plan.md)<!--r649923582519--> → Phase 306) |
+| **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 계획 · 경위는 이 폴더 · 설계와 화면 코드는 Feature `skills/doc_procedure` 의 [Phase 307](../../Implementation/skills/doc_procedure/feature_task/phase_307.md)<!--r333617209519-->(선례 [`chain_review_history_repo`](../chain_review_history_repo/work_plan.md)<!--r649923582519--> → Phase 306) |
 | **자리 판정** | `doc-place` 를 밟았다(2026-12-02 · 1단계 «한 작업의 산물» → 1-b단계 · 작업 문서 자리가 둘 — 조율형 · 병렬 묶음의 계획 단계는 `Works/<issue>/`([묶음병렬]<!--r397045887537-->) · 선례와 같은 갈래) — 제자리다 — 화면 코드와 설계는 계속 산다(`Implementation` Phase) · 이 요청의 계획과 경위는 끝난다(`Works/<issue>/`) |
 | **진척** | [work_task.md](work_task.md)<!--r290737940729--> · 결과는 [walkthrough](walkthrough.md)<!--r290986315096--> |
 | **작성** | 2026-12-02 · Claude Opus 5.5(작업자 AI 세션 `aas-worker-20261202-4`) |

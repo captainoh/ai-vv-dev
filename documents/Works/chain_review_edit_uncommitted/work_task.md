@@ -24,7 +24,7 @@ tag: t290737940729
 | 멈춤 «운용» | 끝 — 조정자 승인 2026-12-02 | `OCD` [OC-0041]<!--r300445387112--> 흐름 7 · «어긋날 때» · 변경이력 |
 | 멈춤 «요구» | 끝 — 조정자 승인 2026-12-02 | `SyRS` 새 요구 · `SR-217` 가르는 줄 · 원천 표 · 변경이력 |
 | 멈춤 «설계» | 끝 — 조정자 승인 2026-12-02 | `SDD` 0512 `DD-SK-13` 세 자리 · 새 설계 항목 · 변경이력 |
-| 코드 · Phase | 썼다 — 빌드 · 시험 통과 · 미커밋 | `engine/edit.ts` · `view.ts` · `styles.css` · 화면 글 사전 · 엔진 시험 · 안내서 · Phase · feature_plan 변경이력 |
+| 코드 · Phase | 커밋 `21277776` — 빌드 · 시험 통과 · [Phase 307](../../Implementation/skills/doc_procedure/feature_task/phase_307.md)<!--r333617209519--> | `engine/edit.ts` · `view.ts` · `styles.css` · 화면 글 사전 · 엔진 시험 · 안내서 · Phase · feature_plan 변경이력 |
 | 화면 확인 | 기다림 | 사람이 배포 · 계획서 5 절 목록 |
 | 들이기 | 기다림 | 완료 이력 · fast-forward · 생성기 · 신선도 · push |
 

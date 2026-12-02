@@ -299,6 +299,7 @@ tag: t489237488650
 | `changelog_entry_date` | [변경이력 항목은 날짜로 시작한다 `Q-548`](changelog_entry_date/walkthrough.md)<!--r824736982285--> | 2026-12-02 |
 | `changelog_generator_generalize` | [변경이력 색인 생성기 일반화](changelog_generator_generalize/walkthrough.md)<!--r697885119610--> | 2026-08-08 |
 | `changelog_placement` | [변경이력을 문서 «끝» 으로 옮긴다](changelog_placement/walkthrough.md)<!--r286384347641--> | 2026-08-02 |
+| `changelog_section_h1_q549` | [변경이력 구역을 여는 제목을 바로잡는다 `Q-549`](changelog_section_h1_q549/walkthrough.md)<!--r877546060618--> | 2026-12-03 |
 | `check_all_skill_scripts_q462` | [skill 안 `.py` 회귀 `Q-462`](check_all_skill_scripts_q462/walkthrough.md)<!--r795971326013--> | 2026-11-17 |
 | `check_code_layer_map` | [검사 코드의 계열 지도](check_code_layer_map/walkthrough.md)<!--r289662971448--> | 2026-08-26 |
 | `check_code_registry_source` | [`검사 D3` 의 정본을 소스로](check_code_registry_source/walkthrough.md)<!--r796292089324--> | 2026-08-27 |

@@ -72,7 +72,7 @@ def test_번호가_다르면_조용하다(tmp_path: Path) -> None:
 
 
 def test_폴더가_다르면_겹친_것이_아니다(tmp_path: Path) -> None:
-    """절 번호 공간의 «단위» 가 폴더다 — 다른 설계가 같은 §3.11 을 갖는 것은 정상이다."""
+    """절 번호 공간의 «단위» 가 문서다(맨 바깥 짝 폴더) — 다른 설계가 같은 §3.11 을 갖는 것은 정상이다."""
     _mk(tmp_path, "x/01_a.md", "rule_file", "### 3.11 이쪽\n")
     _mk(tmp_path, "y/01_a.md", "rule_file", "### 3.11 저쪽\n")
     assert _codes(tmp_path) == []

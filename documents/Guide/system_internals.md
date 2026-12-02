@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-27
+updated: 2026-12-02
 status: reviewed
 tag: t471284716543
 entrypoint: directory
@@ -59,8 +59,11 @@ ai_agent_skills/
 │   │   ├─ 030_map.md            §3  문서 지도
 │   │   ├─ 040_documents.md      §4          문서별 상세 : 입구 표 — 네 문서가 답하는 질문
 │   │   ├─ 041_chain.md          §4.1~4.7.x  문서별 상세 : 사슬 문서 — MRS 부터 시험까지
-│   │   ├─ 042_non_chain.md      §4.8~4.14   문서별 상세 : 사슬 밖 — 작업 · 상시 · task 3층
-│   │   ├─ 050_format.md         §5  서식 · frontmatter · 링크
+│   │   ├─ 042_non_chain.md      §4.8~4.12   문서별 상세 : 사슬 밖 — 작업 · 상시
+│   │   ├─ 043_task_layers.md    §4.13~4.14  문서별 상세 : Project_Task · task 3층
+│   │   ├─ 044_folder_form.md    §4.15       문서별 상세 : 폴더가 된 문서
+│   │   ├─ 050_format.md         §5  서식 · 링크
+│   │   ├─ 053_frontmatter.md    §5.2 frontmatter 규격
 │   │   ├─ 051_checks.md         §5.6 서식 검사 — 검사 코드 전수 목록
 │   │   ├─ 052_reference.md      §5.3 참조 · Tag — 표기와 지시
 │   │   ├─ 060_lifecycle.md      §6  수명주기(갱신·누적·박제)
@@ -639,6 +642,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-12-02** — 1 절 전체 지도의 규칙 파일 줄 — `042_non_chain.md` 를 §4.8~4.12 로 좁히고 `043_task_layers.md`(§4.13~4.14) · `044_folder_form.md`(§4.15) 줄을 더했다(판 `v8.326`) · `050_format.md` 에서 frontmatter 를 빼고 `053_frontmatter.md`(§5.2) 줄을 더했다(판 `v8.312`) — 주석·문서 정합성 스윕 7회차(`Q-468`)(Claude Opus 5.5).
 
 - **2026-11-27 (2차)** — hook 표의 `H7` 행 — 세는 것이 «환기 개수» 가 아니라 «폴더 수» 다 · 깊이 보기 `041_hook_deep_dive` 의 H7 흐름도 한 줄 — 대기에 넣는 것이 «경로» 가 아니라 «그 경로가 놓인 폴더» 다(이미 든 폴더의 하위 폴더는 그 몫 · 대기열 `Q-530` · hook [H7이행되짚기]<!--r499634772542-->)(Claude Opus 5.5).
 

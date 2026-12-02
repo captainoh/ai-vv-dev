@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-02
-status: draft
+status: closed
 tag: t993137474710
 ---
 
@@ -22,7 +22,7 @@ tag: t993137474710
 | **판 올림 예측** | 안 올림 — 규격(`documentation_system/`) · 검사기 · hook 을 고치지 않는다 · 6 절 갈래로 `doc-adopt` 만 고쳐도 skill 이라 판 밖이다(미확정 · 마감 때 판정) |
 | **진척** | [work_task.md](work_task.md)<!--r484394869942--> · 결과는 [walkthrough](walkthrough.md)<!--r172701555669--> |
 
-## 1. 배경·목적 — 대기열 Q-541 [Q-541]<!--t511893978670-->
+## 1. 배경·목적 — 대기열 Q-541 [Q-541](../../Project_Task/completed_811_840/entry_2026-12-02_q541_plugin_two_line_session_round.md)<!--r511893978670-->
 
 시험 [IT-53]<!--r577045571424--> 첫 회차(2026-12-01)는 **부분**이었다.
 공개본 사본에서 «Base directory» 와 사본의 검사기만 섰고, 남은 것은 셋이다.
@@ -136,6 +136,8 @@ marketplace 더하기는 git 자격 증명(이 장치의 git credential manager)
 결과 문서 · 작업 문서는 새 파일이라 지우면 된다 · 약자 표는 한 행 지우기 · `doc-adopt` 고침은 그 커밋을 되돌린다(revert).
 
 ## 변경이력
+
+- **2026-12-02** — 닫음 — 기준 넷 다 합격 · `doc-adopt` 고침 들지 않음 · 판 안 올림 · 완료 835차가 닻을 이었다(Claude Opus 5.5).
 
 - **2026-12-02** — 최초 작성 — 계획 단계(Claude Opus 5.5 · 작업자 AI 세션 `aas-worker-20261202`).
 

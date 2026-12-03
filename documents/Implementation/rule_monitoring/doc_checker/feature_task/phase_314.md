@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-03
-status: draft
+status: closed
 tag: t566307058248
 ---
 
@@ -14,7 +14,7 @@ tag: t566307058248
 | **대기열** | `Q-549` |
 | **이행** | 감시 설계 [DD-RM-14]<!--r566646774720--> `검사 W14` 표 «변경이력» 행(구역을 여는 제목은 그 이름으로 시작하는 `##` 이하 제목 줄 · 문서 제목은 열지 않는다) · [DD-RM-96]<!--r361789063150--> 가 그 행을 가리킨다 |
 | **변경 대상** | `scripts/check_docs.py`(`CHANGELOG_HEADING` 두 자리 — 상수와 `_build_struct_patterns` · `D19` 의 `CHANGELOG_HEAD`) · `scripts/surface_candidates.py`(`live_lines` 의 여는 판정) · 새 시험 `tests/test_changelog_section_h1.py` |
-| **상태** | 진행 — 코드 · 시험 끝 · 판 `v8.332` 커밋 전 멈춤 |
+| **상태** | **닫았다**(2026-12-03) — [완료 840차](../../../../Project_Task/completed_811_840/entry_2026-12-03_q549_changelog_section_h1.md)<!--r595204844920--> · 판 `v8.332` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -40,6 +40,8 @@ tag: t566307058248
 | 표면 검토 | `#` 제목 아래 본문은 묻는다 · `##` 구역은 뺀다 |
 
 ## 변경이력
+
+- **2026-12-03 (2차)** — 닫았다(완료 840차 · 판 `v8.332`). Claude (Opus 5.5).
 
 - **2026-12-03** — 열었다(코드 층). Claude (Opus 5.5).
 

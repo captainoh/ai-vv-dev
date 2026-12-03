@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-03
 status: draft
+tag: t662513111836
 ---
 
 # 검토 화면(Chain Review) — 꾸민 꼴에서 연 편집기가 «파일 전체» 와 상관없이 바뀐 곳만 보이는 결함 `Q-552` — 계획
@@ -22,9 +23,9 @@ status: draft
 | **계획 점검 물음 둘** | 바꾸는 진입점 · 명령을 설명하는 안내서가 있나 — 없다, [install §5]<!--r397175342639--> 의 Chain Review 쓰임은 «파일 전체» 와 꾸민 꼴의 관계를 말하지 않는다 / 바꾸는 함수를 바꿔 끼우는(mock) 시험이 있나 — 없다, 화면(`view.ts`)은 엔진 시험이 닿지 않아 판정을 엔진 함수로 떼어 시험한다 |
 | **승인** | 사슬 층은 조정자 AI 세션이 승인한다 — 사람의 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)»(2026-12-03 · 조정자 전달) |
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 계획 · 경위는 이 폴더 · 설계와 화면 코드는 Feature `skills/doc_procedure` 의 Phase 하나(선례 [`Q-547`](../chain_review_edit_inline_q547/work_plan.md)<!--r621634649414--> → Phase 308) |
-| **자리 판정** | 선례 `Q-547` 과 같은 갈래 — 이 결함의 계획과 경위는 끝나고(`Works/<issue>/`) 화면 코드와 설계는 계속 산다(`Implementation` Phase) · 작업 문서 자리가 둘이라 조율형 |
+| **자리 판정** | `doc-place` 를 밟았다(2026-12-03) — 1단계 «한 작업의 산물» → 1-b단계 · 선례 `Q-547` 과 같은 갈래 — 이 결함의 계획과 경위는 끝나고(`Works/<issue>/`) 화면 코드와 설계는 계속 산다(`Implementation` Phase) · 작업 문서 자리가 둘이라 조율형 |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261203-2` · 가지 `aas-worker-20261203-2` · 바탕 `ae0faee8`(`main` = `origin/main` 과 같은 커밋) · 병렬 가지가 아니다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r142461605357--> · 결과는 [walkthrough](walkthrough.md)<!--r250083448469--> |
 | **작성** | 2026-12-03 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---

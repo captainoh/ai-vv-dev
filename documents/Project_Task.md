@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-552]<!--r961470109709--> 검토 화면 — 꾸민 꼴에서 연 편집기가 «파일 전체» 와 상관없이 바뀐 곳만 보이는 결함 | 착수 · 멈춤 «설계» 준비 | [work_task](Works/chain_review_edit_render_whole_q552/work_task.md) |
+| [Q-552]<!--r961470109709--> 검토 화면 — 꾸민 꼴에서 연 편집기가 «파일 전체» 와 상관없이 바뀐 곳만 보이는 결함 | 코드 · 시험 | [work_task](Works/chain_review_edit_render_whole_q552/work_task.md)<!--r142461605357--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-03
 status: skeleton
+tag: t250083448469
 ---
 
 # 결과 보고 — 검토 화면 꾸민 꼴에서 연 편집기가 바뀐 곳만 보이는 결함 `Q-552`

@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 67건 · 가장 오래된 것 173일** (기준일 2026-12-03)
+**미정 68건 · 가장 오래된 것 173일** (기준일 2026-12-03)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -97,6 +97,7 @@ source:
 | [180_harness_port.md](SDD/020_SDD_rule_monitoring/180_harness_port.md)<!--r522656490288--> · DD-RM-85 | 2026-11-17 | 16 |
 | [060_helper.md](SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> · 여기 없는 것 — 두 Unit 에 걸치는 것 | 2026-11-19 | 14 |
 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드마다 — 왜 그 층인가 | 2026-12-01 | 2 |
+| [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md)<!--r989712865470--> · 5.5.12.7 미커밋 문서 고치기 ( · DD-SK-21) | 2026-12-03 | 0 |
 
 ## 용어 요약표
 

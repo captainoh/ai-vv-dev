@@ -147,7 +147,7 @@ tag: t299259570106
 | 050_procedures | `511096604967` |  |  | 수동 | [050_procedures.md](SDD/030_SDD_skills/050_procedures.md) | (파일) | 1 |
 | 050_spec_edition | `553803363752` |  |  | 수동 | [050_spec_edition.md](OCD/000_OCD_ai_agent_skills/050_spec_edition.md) | (파일) | 1 |
 | 050_thresholds | `214130400267` |  |  | 수동 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md) | (파일) | 10 |
-| 0512_chain_review | `989712865470` |  |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | (파일) | 2 |
+| 0512_chain_review | `989712865470` |  |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | (파일) | 3 |
 | 051_checks | `480613817871` |  |  | 수동 | [051_checks.md](documentation_system/051_checks.md) | (파일) | 5 |
 | 052_reference | `804344619145` |  |  | 수동 | [052_reference.md](documentation_system/052_reference.md) | (파일) | 4 |
 | 053_frontmatter | `902054625665` |  |  | 수동 | [053_frontmatter.md](documentation_system/053_frontmatter.md) | (파일) | 3 |
@@ -429,15 +429,15 @@ tag: t299259570106
 | DD-SK-10 | `247360954822` | DD-SK-10 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.9 막힌 작업자 AI 세션 알아보기 ( · DD-SK… | 17 |
 | DD-SK-11 | `341076145645` | DD-SK-11 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.10 표면 검토를 누가 맡나 — 그 저장소에 꾸러미가… | 29 |
 | DD-SK-12 | `510474408079` | DD-SK-12 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.11 규격 저장소 작업자 AI 세션의 작업 폴더 ( … | 58 |
-| DD-SK-13 | `437301324414` | DD-SK-13 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12 검토 화면 — 사람이 사슬 문서의 변경을 직접 … | 284 |
+| DD-SK-13 | `437301324414` | DD-SK-13 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12 검토 화면 — 사람이 사슬 문서의 변경을 직접 … | 288 |
 | DD-SK-14 | `884316655371` | DD-SK-14 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.1 커밋 이력 보기 ( · DD-SK-14) | 24 |
 | DD-SK-15 | `396503242110` | DD-SK-15 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.2 화면 글의 언어 ( · · DD-SK-15) | 10 |
 | DD-SK-16 | `346509778346` | DD-SK-16 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.3 진행 상태 보기 ( · DD-SK-16) | 41 |
 | DD-SK-17 | `453156745323` | DD-SK-17 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.4 저절로 다시 읽기 ( · DD-SK-17) | 40 |
-| DD-SK-18 | `633947974302` | DD-SK-18 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.5 꾸민 꼴 보기와 제목 목록 ( · · · ·… | 70 |
+| DD-SK-18 | `633947974302` | DD-SK-18 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.5 꾸민 꼴 보기와 제목 목록 ( · · · ·… | 74 |
 | DD-SK-19 | `437622590010` | DD-SK-19 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.6 대기열 문서 보기 ( · DD-SK-19) | 42 |
 | DD-SK-20 | `233496784526` | DD-SK-20 |  | 수동 | [010_scope.md](SDD/030_SDD_skills/010_scope.md) | 1.5 자리표 `<ai_agent_skills>` 의 풀이 … | 25 |
-| DD-SK-21 | `670836111717` | DD-SK-21 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.7 미커밋 문서 고치기 ( · DD-SK-21) | 35 |
+| DD-SK-21 | `670836111717` | DD-SK-21 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.7 미커밋 문서 고치기 ( · DD-SK-21) | 43 |
 | DD-TM-01 | `504749541962` | DD-TM-01 |  | 수동 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 31 |
 | DD-TM-02 | `924630875732` | DD-TM-02 |  | 수동 | [130_applicator.md](SDD/010_SDD_deploy/130_applicator.md) | 13. 프로필 «적용기» 아키텍처 — 적용기 실행 경로 (D… | 22 |
 | DD-TM-03 | `471504244070` | DD-TM-03 |  | 수동 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 13 |
@@ -2366,7 +2366,7 @@ tag: t299259570106
 | install §2 | `823653478601` | install |  | 자동 | [install.md](Guide/install.md) | 2. 스킬·에이전트·명령 배포 | 2 |
 | install §3 | `927160511843` | install |  | 자동 | [install.md](Guide/install.md) | 3. Claude — 플러그인 등록 (최초 1회) | 23 |
 | install §4.2 | `434246425512` | install |  | 자동 | [install.md](Guide/install.md) | 4.2 MCP 서버 — **Claude 만 자동, 나머지는 … | 4 |
-| install §5 | `397175342639` | install |  | 자동 | [install.md](Guide/install.md) | 5. 검토 화면 · Tag Peek — Obsidian 플러… | 34 |
+| install §5 | `397175342639` | install |  | 자동 | [install.md](Guide/install.md) | 5. 검토 화면 · Tag Peek — Obsidian 플러… | 35 |
 | interfaces_2026-11-06 | `178715765211` |  |  | 수동 | [interfaces_2026-11-06.md](Analysis/code_map/040_documentation_system/interfaces_2026-11-06.md) | (파일) | 1 |
 | interfaces_2026-11-06 | `304801288591` |  |  | 수동 | [interfaces_2026-11-06.md](Analysis/code_map/050_tag_tool/interfaces_2026-11-06.md) | (파일) | 1 |
 | invocation_map | `888072314972` |  |  | 수동 | [invocation_map.md](Guide/invocation_map.md) | (파일) | 8 |
@@ -3138,7 +3138,7 @@ tag: t299259570106
 | phase_307 | `284685492776` |  |  | 수동 | [phase_307.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_307.md) | (파일) | 3 |
 | phase_307 | `333617209519` |  |  | 수동 | [phase_307.md](Implementation/skills/doc_procedure/feature_task/phase_307.md) | (파일) | 7 |
 | phase_308 | `124703896795` |  |  | 수동 | [phase_308.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_308.md) | (파일) | 5 |
-| phase_308 | `817293078625` |  |  | 수동 | [phase_308.md](Implementation/skills/doc_procedure/feature_task/phase_308.md) | (파일) | 4 |
+| phase_308 | `817293078625` |  |  | 수동 | [phase_308.md](Implementation/skills/doc_procedure/feature_task/phase_308.md) | (파일) | 5 |
 | phase_309 | `958683181916` |  |  | 수동 | [phase_309.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_309.md) | (파일) | 4 |
 | phase_31 | `136205359221` |  |  | 수동 | [phase_31.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_31.md) | (파일) | 2 |
 | phase_31 | `254146367357` |  |  | 수동 | [phase_31.md](Implementation/tag_tool/gen_tags/feature_task/phase_31.md) | (파일) | 2 |
@@ -4220,7 +4220,7 @@ tag: t299259570106
 | work_plan | `618981102177` |  |  | 수동 | [work_plan.md](Works/s1_removal/work_plan.md) | (파일) | 2 |
 | work_plan | `619097435613` |  |  | 수동 | [work_plan.md](Works/alias_section_number_loss/work_plan.md) | (파일) | 2 |
 | work_plan | `620186946781` |  |  | 수동 | [work_plan.md](Works/config_key_enumeration/work_plan.md) | (파일) | 3 |
-| work_plan | `621634649414` |  |  | 수동 | [work_plan.md](Works/chain_review_edit_inline_q547/work_plan.md) | (파일) | 4 |
+| work_plan | `621634649414` |  |  | 수동 | [work_plan.md](Works/chain_review_edit_inline_q547/work_plan.md) | (파일) | 5 |
 | work_plan | `622447885965` |  |  | 수동 | [work_plan.md](Works/sdd_head_sentence_q478/work_plan.md) | (파일) | 8 |
 | work_plan | `626689921371` |  |  | 수동 | [work_plan.md](Works/cross_repo_queue_ref/work_plan.md) | (파일) | 7 |
 | work_plan | `631281473393` |  |  | 수동 | [work_plan.md](Works/comment_sweep_2026-11_r6/work_plan.md) | (파일) | 4 |

@@ -226,19 +226,19 @@
     "skills/doc-coordinate/references/worker_names.md": "50810a68efda1c1275d98d79be9b94efb4a01ee8187fcda314e9ff2fefd1a4f5",
     "obsidian/chain-review/src/": "c0c6dd34e4dec41e25b56f1f3a45abd77cb5dc6fca622f2d6fa7be494f402b7a",
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21",
-    "documents/SDD/030_SDD_skills/": "6f5e6b19a6ce39b0166ff196d5f3e82c0c9623551c9c7b3836e3ef8f2bc14a62"
+    "documents/SDD/030_SDD_skills/": "51bae4837cdd7fd2e6f53c79ee52947eed94c027a0a8d8effee4592daef927f1"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "d21eb9442bfe7034f59afb480aa3f4dc171700a0b5a93dc3f7f3cdde124bfbcb",
     "skills/pandoc-slide-optimizer/SKILL.md": "9a46604790f5bfaaeede7eaba2393cf7e72f718976dc523adb28a05a54fdff63",
-    "documents/SDD/030_SDD_skills/": "6f5e6b19a6ce39b0166ff196d5f3e82c0c9623551c9c7b3836e3ef8f2bc14a62"
+    "documents/SDD/030_SDD_skills/": "51bae4837cdd7fd2e6f53c79ee52947eed94c027a0a8d8effee4592daef927f1"
   },
   "documents/Implementation/skills/repo_ops/feature_plan.md": {
     "documents/SDD/030_SDD_skills.md": "d21eb9442bfe7034f59afb480aa3f4dc171700a0b5a93dc3f7f3cdde124bfbcb",
     "skills/subtree-absorb/SKILL.md": "ab8573f73ce0b9802feb58559f952d807350c0f5ed4667069cfda43fe9d0b43d",
     "skills/wiki-compile/SKILL.md": "c2af3a15a0d8e222e4e8df655d0e9d4d2c36c83c6b8e1b7acb7636a4dfd34be1",
     "skills/wiki-consult/SKILL.md": "03cdb2b38b056bef361576b6e24937c7b570e6fa89cfe01674bcac1e680d430b",
-    "documents/SDD/030_SDD_skills/": "6f5e6b19a6ce39b0166ff196d5f3e82c0c9623551c9c7b3836e3ef8f2bc14a62"
+    "documents/SDD/030_SDD_skills/": "51bae4837cdd7fd2e6f53c79ee52947eed94c027a0a8d8effee4592daef927f1"
   },
   "documents/Implementation/tag_tool/gen_tags/feature_plan.md": {
     "documents/SDD/050_SDD_tag_tool/010_core.md": "de083a5be566d83ba4d8bdac7af90c1b6fb6b02744c07cbf554d3c8022677682",
@@ -576,7 +576,7 @@
     "documents/documentation_system/044_folder_form.md": "d5f5ea5c35bb5f117f825c792c2a5b955a1dc3cc7e27830225161c505e9759cb"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "26cae3ee14ab41b1d82bdd8ace10a743e0e375b78b6334cdbfd5410867111eac"
+    "documents/SDD/": "e08a5b83a2ebe6f18e41a5e33afb63658dd07f09585dbae157d2959b48b04815"
   },
   "documents/SDD/050_SDD_tag_tool/160_tag_peek.md": {
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21",

@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-553]<!--r599183515440--> 사슬 ID 번호를 «큰 분류 2자리 + 세부 2자리» 로 매기는 규칙 | `SyRS` 층 승인 · `SDD` 층 | [work_task](Works/chain_id_category_q553/work_task.md) |
+| [Q-553]<!--r599183515440--> 사슬 ID 번호를 «큰 분류 2자리 + 세부 2자리» 로 매기는 규칙 | `SDD` 층 승인 · 작업 단계 | [work_task](Works/chain_id_category_q553/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

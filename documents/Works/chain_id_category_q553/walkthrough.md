@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-03
 status: skeleton
+tag: t423574293312
 ---
 
 # 결과 보고 — 사슬 ID 번호를 «큰 분류 2자리 + 세부 2자리» 로 매기는 규칙 `Q-553`

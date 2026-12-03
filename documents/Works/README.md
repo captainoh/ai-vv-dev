@@ -276,7 +276,7 @@ tag: t489237488650
 | `chain_entry_rename` | [사슬 진입점 개명과 `sub/` 제거](chain_entry_rename/walkthrough.md)<!--r456119973983--> | 2026-09-06 |
 | `chain_gap_check` | [요구가 사슬에서 «멎는» 자리를 잰다](chain_gap_check/walkthrough.md)<!--r497064714410--> | 2026-08-26 |
 | `chain_header_checks` | [사슬 문서의 머리글·존재 검사](chain_header_checks/walkthrough.md)<!--r235324246224--> | 2026-08-25 |
-| `chain_id_category_q553` | [사슬 ID 번호를 «큰 분류 2자리 + 세부 2자리» 로 매기는 규칙 `Q-553`](chain_id_category_q553/walkthrough.md) | 2026-12-03 |
+| `chain_id_category_q553` | [사슬 ID 번호를 «큰 분류 2자리 + 세부 2자리» 로 매기는 규칙 `Q-553`](chain_id_category_q553/walkthrough.md)<!--r423574293312--> | 2026-12-03 |
 | `chain_move_residue` | [넘긴 쪽은 끝났고 받은 쪽이 알렸는지가 비어 있었다](chain_move_residue/walkthrough.md)<!--r382254092251--> | 2026-08-31 |
 | `chain_one_step_up` | [사슬을 «한 칸씩» 잇는다](chain_one_step_up/walkthrough.md)<!--r400362294122--> | 2026-08-17 |
 | `chain_ownership_rule` | [사슬 규칙을 «방향» 에서 «소유» 로](chain_ownership_rule/walkthrough.md)<!--r122590050458--> | 2026-08-23 |

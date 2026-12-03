@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-12-02
+updated: 2026-12-03
 status: reviewed
 entrypoint: directory
 tag: t141733652089
@@ -16,7 +16,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
              SR-190, SR-191, SR-194, SR-195, SR-196, SR-198,
              SR-200, SR-201, SR-202, SR-203, SR-204, SR-205, SR-209, SR-210, SR-211, SR-212, SR-213, SR-216, SR-218, SR-220, SR-221,
              SR-222, SR-223, SR-224, SR-225, SR-227, SR-229, SR-230, SR-231, SR-233,
-             SR-247, SR-248, SR-251]
+             SR-247, SR-248, SR-251, SR-252, SR-254, SR-255, SR-256, SR-257]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)
@@ -81,6 +81,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 | §24 | 박제 지도를 가리키는 살아 있는 참조 — **닻으로 가리킨 지도 절만** 짚는다(`검사 D60` · 경고) · 형제 루트까지 · 박제 · 누적 문서와 «변경이력» 줄은 거른다 · **바퀴 전 설계는 «서술 지도» 행으로 거른다**([DD-RM-67]<!--r315570368058-->) | [240_code_map_refs](020_SDD_rule_monitoring/240_code_map_refs.md)<!--r209549846521--> |
 | §25 | 번호 장부와 병렬 후보 — **사슬 안 번호는 조정자 AI 세션이 스크립트로 장부에 발급**하고 들이기 단계(landing)의 검사가 병렬 가지의 장부 밖 번호를 막는다 · 커밋 전 발급은 무시되는 자리 · 호출자 확인은 실수 방지 · 병렬 후보는 세 겹의 확신도로 알리고 겹치는 가지는 사유 없이 열지 않는다 | [250_number_ledger](020_SDD_rule_monitoring/250_number_ledger.md)<!--r935181856821--> |
 | §26 | 표시 언어와 알림 사전 — **언어를 고르는 함수 하나**(개인 → project → 본문 언어 → 한국어) · **언어별 사전 한 벌**에서 이름으로 꺼낸다 · 시험은 **알림 이름**을 단언한다 | [260_display_language](020_SDD_rule_monitoring/260_display_language.md)<!--r909297148740--> |
+| §27 | 사슬 ID 분류 번호 — **설정 열쇠 하나**(`chain_id_scheme` · 없으면 끔) · **사슬 문서마다 분류표 하나**(선언 표지) · **켠 project 에서만 `검사 D70`**(경고 · 꼴 넷 · 순번 문턱) · 편집 직후 hook 이 되먹인다 | [270_chain_id_scheme](020_SDD_rule_monitoring/270_chain_id_scheme.md)<!--r386677712710--> |
 | 용어 | 전 절의 용어 요약표 (정본) | [980_glossary](020_SDD_rule_monitoring/980_glossary.md)<!--r161695956710--> |
 | 변경이력 | 전 절의 이력 (누적) — 이 설계의 이력은 여기 하나에 | [CHANGELOG](020_SDD_rule_monitoring/CHANGELOG.md)<!--r720285140289--> |
 

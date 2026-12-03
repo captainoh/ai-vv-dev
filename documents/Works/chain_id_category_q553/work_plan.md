@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-03
 status: draft
+tag: t491671465137
 ---
 
 # 사슬 ID 번호를 «큰 분류 2자리 + 세부 2자리» 로 매기는 규칙 `Q-553` — 계획
@@ -23,7 +24,7 @@ status: draft
 | **승인** | «정할 것 여섯» 과 6.7 은 사람이 정했다 — «Q-553 권고대로»(2026-12-03 · 조정자 전달 · 6 절) · 계획은 조정자가 승인했다 · 그 뒤 사슬 층은 조정자 AI 세션이 승인한다 — 사람의 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)»(2026-12-03 · 조정자 전달) |
 | **성격 · 자리 판정** | 계획과 경위는 끝나므로 `Works/<issue>/` · 검사기와 skill 은 계속 산다 — 작업 단계에서 Feature Phase 가 붙으면 조율형([체계 §4.8.8]<!--r135776853986-->)이 된다(후보 `rule_monitoring/doc_checker` · `skills/doc_procedure` · `documentation_system/doc_rules`) · `doc-place` 를 밟았다(2026-12-03) — 1-b «종료되나» 에서 몫이 갈린다(계획 · 경위는 끝나고 규격 · 검사기 · skill 은 계속 산다) · 작업 문서 자리가 Feature 여럿에 걸칠 것이라 조율형 `Works` 로 연다 · **Phase 자리 확정(2026-12-03)** — `rule_monitoring/doc_checker`(규격 문단 · 검사 · hook · 시험 · 판 올림 — 선례 `Q-548` → Phase 313) · `skills/doc_procedure`(`doc-seed` · `doc-adopt` · `doc-syrs` · `doc-ocd`) 둘 · 조율표는 7.1 |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261203-3` · 가지 `aas-worker-20261203-3` · 바탕 `f8dbd6dd`(`main` = `origin/main`) · 병렬 가지가 아니다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r356492420316--> · 결과는 [walkthrough](walkthrough.md)<!--r423574293312--> |
 | **작성** | 2026-12-03 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---
@@ -204,7 +205,7 @@ status: draft
 | 체계(판) | `CHANGELOG.md` · `Changelog/` · `migration_table.md` · 이 저장소 `.doccheck.json` 의 `doc_system_version` | 판 올림(`doc-edition` §A) |
 | `OCD` | `documents/OCD/000_OCD_ai_agent_skills/060_adopt_publish.md`(운용 [OC-0013]<!--r569795094030--> 한 걸음 · 새 시나리오 한 편 — 자리는 그 층에서 확정) · `documents/OCD/CHANGELOG.md` | 5 절 |
 | `SyRS` | `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md`(그 층에서 확정 — 이웃 [SR-77]<!--r782320190186--> · [SR-142]<!--r886899020309--> 과 겹침을 같은 파일에서 본다) · 진입 파일 `documents/SyRS/000_SyRS_ai_agent_skills.md`(`implements` 에 `OC-0049`) · 원천 표 `000_SyRS_ai_agent_skills/070_sources.md` · `documents/Traceability.md` §4.1(이행 선언 행) · `documents/SyRS/CHANGELOG.md` | 새 요구 여섯 — 진입 파일 · 원천 표 · 이행 선언은 `SyRS` 층에서 처음 이름을 적었다(2026-12-03) |
-| `SDD` | `documents/SDD/020_SDD_rule_monitoring/`(검사 · 열쇠 · hook 되먹임) · `documents/SDD/030_SDD_skills/050_procedures.md`(`doc-seed` · `doc-adopt`) · 두 `CHANGELOG.md` | 새 설계 항목 |
+| `SDD` | `documents/SDD/020_SDD_rule_monitoring/`(새 조각 `270_chain_id_scheme.md` · `031_hook_doc.md` 등급 축 한 줄 · `980_glossary.md`) · `documents/SDD/030_SDD_skills/050_procedures.md`(`doc-seed` · `doc-adopt`) · 두 `CHANGELOG.md` · 진입 파일 `documents/SDD/020_SDD_rule_monitoring.md` · `documents/SDD/030_SDD_skills.md`(`implements` · 파일 지도) · `documents/Traceability.md` §4.2 | 새 설계 항목 — 진입 파일 둘과 이행 선언은 `SDD` 층에서 처음 이름을 적었다(2026-12-03) |
 | 검사기 | `scripts/check_docs.py`(새 검사 · `CONFIG_EXTRA_KEYS`) · `hooks/doc_check_notice.py`(그 코드만 되먹임) | |
 | 시험 | `tests/`(새 검사 · 열쇠 전수 · hook 되먹임) · 시험 계획(`Integration_Test/`)은 `SDD` 뒤 판정 | |
 | skill | `skills/doc-seed/SKILL.md`(열쇠 표) · `skills/doc-adopt/SKILL.md`(물을 값 여섯째) · `skills/doc-syrs/SKILL.md`(«대역» 문단) · `skills/doc-ocd/SKILL.md`(번호 문단) | |

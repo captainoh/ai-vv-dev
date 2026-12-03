@@ -585,5 +585,9 @@
   "documents/Implementation/tag_tool/tag_peek/feature_plan.md": {
     "documents/SDD/050_SDD_tag_tool/160_tag_peek.md": "70e0ffceb65d866c92c619d49a42dbeb474e6556520ecfbedf900717ad8c9a0b",
     "obsidian/tag-peek/": "f766e66ecb7aac3072a10e51e7eae46cde351d51bfa70242c5b76bf4bffe5254"
+  },
+  "documents/SDD/020_SDD_rule_monitoring/270_chain_id_scheme.md": {
+    "scripts/check_docs.py": "374f73425b1b4f9919842c704259dfcbc1ddb037decc83f77857bff943ba329c",
+    "hooks/doc_check_notice.py": "d0039a14c51ff120219c243e446cd756801b284651247ea4a1f29c98c394d6e4"
   }
 }

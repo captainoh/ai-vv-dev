@@ -4466,7 +4466,7 @@ tag: t185390181258
 | work_task | `136178743921` |  |  | 수동 | [work_task.md](../Works/feature_plan_phase_lines_q513/work_task.md) | (파일) | 5 |
 | work_task | `137345564367` |  |  | 수동 | [work_task.md](../Works/invocation_map_resync/work_task.md) | (파일) | 1 |
 | work_task | `141685104172` |  |  | 수동 | [work_task.md](../Works/check_speed_w8/work_task.md) | (파일) | 3 |
-| work_task | `142461605357` |  |  | 수동 | [work_task.md](../Works/chain_review_edit_render_whole_q552/work_task.md) | (파일) | 3 |
+| work_task | `142461605357` |  |  | 수동 | [work_task.md](../Works/chain_review_edit_render_whole_q552/work_task.md) | (파일) | 5 |
 | work_task | `147296332669` |  |  | 수동 | [work_task.md](../Works/rules_first_and_ref_sync/work_task.md) | (파일) | 2 |
 | work_task | `149096786223` |  |  | 수동 | [work_task.md](../Works/mapping_table_parse/work_task.md) | (파일) | 1 |
 | work_task | `153986796935` |  |  | 수동 | [work_task.md](../Works/ledger_new_feature_q518/work_task.md) | (파일) | 4 |

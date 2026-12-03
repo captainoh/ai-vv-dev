@@ -14,7 +14,7 @@ tag: t918045642108
 | **대기열** | `Q-552` |
 | **요구** | [SR-250]<!--r764920458037-->(그대로) — 사람은 그 창에서 미커밋 문서를 고쳐 저장한다 |
 | **변경 대상** | `obsidian/chain-review/src/engine/editdiff.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/test/engine.test.ts` · `documents/Implementation/skills/doc_procedure/feature_plan.md` |
-| **상태** | 진행 — 코드 · 시험 · 빌드 끝 · 배포와 화면 확인 기다림(사람) |
+| **상태** | 진행 — 코드 · 시험 · 빌드 · 배포 · 화면 확인 끝 · 들이기 기다림 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203-2` |
 
 ---
@@ -46,6 +46,7 @@ tag: t918045642108
 - 전체 회귀(`python -m pytest tests`) 통과(2026-12-03) — 첫 회차는 `phase_309.md` 가 아직 추적되지 않아 Tag Peek 시험 하나가 «닻 없는 참조» 로 걸렸고, 스테이지한 뒤 다시 돌려 통과했다.
 - **타입 검사 못 함** — 잠금 파일에 `typescript` 가 없다(Phase 307 과 같다).
 - DOM(블록 누르기 · 꾸민 꼴 켜고 끄기)은 엔진 시험이 닿지 않는 자리라 화면 확인이 잰다 — 목록은 계획서 8 절.
+- 화면 확인 셋 통과(2026-12-03 · 사람 지시로 작업자 AI 세션이 docs_vault 에 놓고 돌림) — 꾸민 꼴에서 연 편집기는 접지 않았고, 꾸민 꼴을 끄자 접히며 친 글이 남았다. 본 것은 [진척](../../../../Works/chain_review_edit_render_whole_q552/work_task.md)<!--r142461605357--> 조정 기록.
 
 ## 용어 요약표
 

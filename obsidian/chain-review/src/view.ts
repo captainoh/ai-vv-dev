@@ -1299,11 +1299,24 @@ export class ChainReviewView extends ItemView {
   private async leaveEdit(): Promise<boolean> {
     const ed = this.editing;
     if (!ed || !this.isDirty()) return true;
-    if (!(await this.askDiscard())) return false;
+    if (!(await this.askDiscard())) {
+      this.focusAfterAsk(ed); // stayed — back to typing
+      return false;
+    }
     if (this.editing !== ed) return true;
     ed.editor.setText(ed.src.text); // dropped — the editor holds what it last took from disk
     ed.noteEl.addClass("is-hidden");
     return true;
+  }
+
+  /**
+   * After the dialog closed: the focus goes back to the editor (2026-12-03 check — after «머물기» the keys went
+   * nowhere). On the next frame, after the dialog has given focus back to where it was opened from (a button).
+   */
+  private focusAfterAsk(ed: Editing): void {
+    this.win.requestAnimationFrame(() => {
+      if (this.editing === ed && ed.editor.host.isConnected) ed.editor.focus();
+    });
   }
 
   /** «Drop the unsaved edits?» in Obsidian's dialog — yes drops, no stays. */
@@ -1518,7 +1531,11 @@ export class ChainReviewView extends ItemView {
   private async revertEdit(): Promise<void> {
     const ed = this.editing;
     if (!ed) return;
-    if (this.isDirty() && !(await this.askDiscard())) return;
+    if (this.isDirty()) {
+      const drop = await this.askDiscard();
+      this.focusAfterAsk(ed); // either answer — the person goes on in the editor
+      if (!drop) return;
+    }
     if (this.editing !== ed) return;
     ed.editor.setText(ed.src.text);
     ed.editor.colour();
@@ -1612,6 +1629,9 @@ export class ChainReviewView extends ItemView {
     const data = await this.diffData(s);
     if (this.selected !== s) return; // another document was chosen while reading — its own draw follows
     if (!data.edit && this.editing && !(this.editing.key === editKey(s) && this.isDirty())) this.closeEditor();
+    // Emptying the pane takes the editor out of the page and its focus with it: a redraw while the person types (a save,
+    // a re-read) gives the focus and cursor back below, or the next keys and Mod+S go elsewhere (2026-12-03 check).
+    const typing = this.editing?.editor.hasFocus() ? this.editing : null;
     el.empty();
     this.drawnRows = [];
     this.rulerEl.empty();
@@ -1671,6 +1691,7 @@ export class ChainReviewView extends ItemView {
     }
     if (data.edit && data.texts) {
       this.drawEditor(el, head, s, data.texts.old, data.src, countsEl, keep);
+      if (typing && this.editing === typing) typing.editor.focus();
       return;
     }
     if (data.texts) {

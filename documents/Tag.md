@@ -3138,7 +3138,7 @@ tag: t299259570106
 | phase_307 | `284685492776` |  |  | 수동 | [phase_307.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_307.md) | (파일) | 3 |
 | phase_307 | `333617209519` |  |  | 수동 | [phase_307.md](Implementation/skills/doc_procedure/feature_task/phase_307.md) | (파일) | 7 |
 | phase_308 | `124703896795` |  |  | 수동 | [phase_308.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_308.md) | (파일) | 5 |
-| phase_308 | `817293078625` |  |  | 수동 | [phase_308.md](Implementation/skills/doc_procedure/feature_task/phase_308.md) | (파일) | 6 |
+| phase_308 | `817293078625` |  |  | 수동 | [phase_308.md](Implementation/skills/doc_procedure/feature_task/phase_308.md) | (파일) | 8 |
 | phase_309 | `958683181916` |  |  | 수동 | [phase_309.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_309.md) | (파일) | 4 |
 | phase_31 | `136205359221` |  |  | 수동 | [phase_31.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_31.md) | (파일) | 2 |
 | phase_31 | `254146367357` |  |  | 수동 | [phase_31.md](Implementation/tag_tool/gen_tags/feature_task/phase_31.md) | (파일) | 2 |

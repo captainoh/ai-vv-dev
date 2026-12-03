@@ -393,7 +393,21 @@ export class DiffEditor {
     for (const f of this.plan?.folds ?? []) if (no >= f.from && no <= f.to) this.opened.add(f.from);
     this.colour();
     this.view.dispatch({ selection: { anchor: pos }, effects: EditorView.scrollIntoView(pos, { y: "center" }) });
+    this.focus();
+  }
+
+  /** Whether the person's keys go to the editor now. */
+  hasFocus(): boolean {
+    return this.view.hasFocus;
+  }
+
+  /**
+   * Take focus with the cursor where it was (after a redraw put the editor back, or a dialog closed). The view is told
+   * at once as well — its keys (Mod+S) must not wait for the editor's own focus report.
+   */
+  focus(): void {
     this.view.focus();
+    if (this.view.hasFocus) this.hooks.onFocus();
   }
 
   destroy(): void {

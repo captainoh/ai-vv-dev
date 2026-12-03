@@ -14,7 +14,7 @@ tag: t817293078625
 | **대기열** | `Q-547` |
 | **요구** | [SR-250]<!--r764920458037-->(그대로) — 사람은 그 창에서 미커밋 문서를 고쳐 저장한다 |
 | **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/editor.ts` · `obsidian/chain-review/src/engine/editdiff.ts` · `obsidian/chain-review/esbuild.config.mjs` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/engine/edit.ts` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `documents/Guide/install.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` |
-| **상태** | 진행 — 설계 4차 승인 · 코드 층(4차): 원문 상자를 걷고 변경 보기 자체를 CodeMirror 6 편집기로 · 배포(사람) · 화면 확인(조정자) 기다림 |
+| **상태** | 진행 — 설계 4차 승인 · 코드 층(4차): 원문 상자를 걷고 변경 보기 자체를 CodeMirror 6 편집기로 · 두 번째 화면 확인 뒤 포커스 보완 · 배포(사람) · 화면 확인(조정자) 기다림 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203` |
 
 ---
@@ -82,6 +82,24 @@ tag: t817293078625
   `edit_save_title` · `edit_changed_on_disk` ·
   `edit_changed_refused` 의 «상자» 를 «편집기» 로(한국어 · 영어).
 
+#### 4차 — 화면 확인 뒤 보완(2026-12-03 · 조정자 결정)
+
+두 번째 화면 확인(조정자 · 본 창과 새 창)에서 다섯 항은 통과하고 포커스 흠 셋이 나왔다.
+
+- **흠 1 — `Ctrl+S` 저장 뒤 이어 친 글자가 사라진다.**
+  원인: 저장은 변경 보기를 git 으로 다시 그린다 — 칸을 비우는 순간 포커스를 가진 편집기가 문서에서 빠진다.
+  같은 편집기를 다시 붙여도 포커스는 돌아오지 않아 키가 갈 곳이 없었다.
+  고침(`view.ts` `drawDiff`): 비우기 전에 편집기가 포커스를 가졌는지 보고, 다시 붙인 뒤 포커스와 커서 자리를 돌려준다.
+  저장만이 아니라 다시 읽기의 다시 그리기도 같은 길로 지킨다.
+- **흠 2 — 묻기 창에서 «머물기» 뒤 포커스가 안 돌아온다.**
+  원인: Obsidian `Modal` 은 닫힐 때 연 자리(«되돌리기» 단추)로 포커스를 돌린다.
+  고침(`view.ts` `focusAfterAsk`): 창이 닫힌 다음 프레임에 편집기로 포커스를 준다 — «되돌리기» 는 두 답 모두 · 문서를 떠날 때의 묻기는 «머물기» 일 때만.
+- **흠 3 — 꾸민 꼴에서 편집기로 바뀐 직후 첫 `Ctrl+S` 가 저장하지 않았다**(본 창 한 번 · 새 창에서 재현 안 됨).
+  원인 후보 둘 — 바뀐 직후 다시 읽기가 다시 그려 흠 1 과 같이 포커스를 잃었다 ·
+  `Mod+S` 를 가진 `Scope` 가 편집기의 포커스 알림(`focusChanged`)을 기다리는 사이 올라가 있지 않았다.
+  고침(`editor.ts` `focus`): 포커스를 줄 때 보기에 바로 알린다(올리기는 두 번 불려도 한 번만 올린다) · 첫 후보는 흠 1 의 고침이 막는다.
+  확신도: 낮다 — 코드로 짚은 후보이고 재현은 못 했다. 다시 화면 확인에서 보이지 않으면 «재현 안 됨» 으로 닫는다.
+
 #### 4차 — 잰 값(2026-12-03 · 스냅샷)
 
 다시 칠하기의 엔진 몫(`editPlan`)을 Node 로 일곱 번씩 재어 가운데 값과 가장 큰 값을 적는다(이 기계 ·
@@ -114,6 +132,8 @@ tag: t817293078625
   `contenteditable` 낱말이 없다(붙여 넣기는 CodeMirror 가 편집기 안에서만 받는다).
   편집기의 DOM(칠 · 덩어리 · 접힘 · 좌우 줄 맞춤 · 막대 · 단축키)은 화면 확인이 잰다 —
   계획서 9.1 절 다섯 항.
+- **4차 보완** — 포커스는 DOM 과 Obsidian 창의 자리라 엔진 시험이 닿지 않는다 · 엔진 시험 그대로 통과 ·
+  다시 화면 확인이 흠 1 · 2 · 3 을 잰다.
 
 ## 용어 요약표
 

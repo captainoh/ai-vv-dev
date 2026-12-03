@@ -14,7 +14,7 @@ tag: t817293078625
 | **대기열** | `Q-547` |
 | **요구** | [SR-250]<!--r764920458037-->(그대로) — 사람은 그 창에서 미커밋 문서를 고쳐 저장한다 |
 | **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/engine/edit.ts` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `documents/Guide/install.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` |
-| **상태** | 진행 — 화면 확인 다섯 항 통과 · 새 창 문제 A · B 고침 · 새 창 화면 확인 기다림 |
+| **상태** | 진행 — 계획 4차: 편집하는 자리를 (라) diff 화면 자체 편집으로 다시 설계(계획서 7.3 절) · 오른쪽 원문 상자는 걷는다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203` |
 
 ---
@@ -32,6 +32,7 @@ tag: t817293078625
 - **판을 올리지 않는다** — [판올림판정]<!--r822839541044--> 네 갈래가 «아니오» 다. plugin 코드와 사슬 문서뿐이다.
 
 - **화면 확인 뒤 고침(2026-12-03 · 조정자 결정 · 계획서 7.2 절)**: A — 상자에 포커스가 있는 동안만 `Mod+S` 를 가진 `Scope` 를 올린다(Obsidian 단축키 처리기가 창의 붙잡기 단계에서 먼저 돈다). B — `window.confirm` 세 자리를 Obsidian `Modal` 로 묻는 함수 하나로(떼어 낸 창에서 네이티브 대화상자 뒤 입력이 끊겼다). 설계 문장은 그대로다.
+- **계획 4차(2026-12-03 · 계획서 7.3 절)**: 사람이 오른쪽 원문 상자를 받아들이지 않았다 — «목차 list의 왼쪽 git diff 화면 자체에서 편집» · 변경 보기를 CodeMirror 6 편집기로 · 치다가 멈추면 엔진 비교로 다시 칠 · 저장 뒤 git diff · 상자 칸 · 경계 · `editWidth` 를 걷는다. 아래 «무엇을 바꿨나» 는 (가) 때의 것이다.
 
 ### 무엇을 바꿨나
 

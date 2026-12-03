@@ -11,14 +11,14 @@ tag: t621634649414
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-547` — 착수 때 예정 행을 지우고 닻은 1 절 제목으로 옮겼다 · 사람의 원문은 1 절 |
-| **이 걸음** | 작업 단계 — 계획 승인(물음 다섯 · 7.1 절 · 2026-12-03) · 다음 멈춤 «설계»(`SDD` 0512) |
-| **변경 대상** | 계획 단계 — `documents/Works/chain_review_edit_inline_q547/work_plan.md` · `documents/Works/chain_review_edit_inline_q547/work_task.md` · `documents/Works/chain_review_edit_inline_q547/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 예정 `Q-547` 행 지움).<br>작업 단계 — `documents/SDD/030_SDD_skills/0512_chain_review.md`(설계 [DD-SK-21]<!--r670836111717--> 네 줄 · [DD-SK-13]<!--r437301324414--> 의 «고치기 상자» 두 자리) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `obsidian/chain-review/src/view.ts`(`renderDiff` · `startEdit` · `leaveEdit` · `saveEdit` · `checkEditStale`) · `obsidian/chain-review/styles.css`(`.cr-edit-box` 와 그 둘레) · `obsidian/chain-review/src/main.ts`(물음 4 가 «끌어 너비» 면 설정 한 칸) · `obsidian/chain-review/src/engine/layout.ts`(같은 경우 너비 묶기 함수 하나) · `obsidian/chain-review/src/engine/edit.ts`(저장 뒤 기준 글을 돌려준다 — 멈춤 «설계» 승인의 보완 지시로 더함 · 2026-12-03) · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json`(`chain_review.edit*` 열쇠 — 단추 글을 빼고 새 글을 더한다) · `documents/Guide/install.md`(Chain Review 쓰임 한 줄) · `documents/Implementation/skills/doc_procedure/feature_task/phase_308.md`(새 Phase) · `documents/Implementation/skills/doc_procedure/feature_task.md`(생성물 색인) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(`updated` · 변경이력 한 줄) |
+| **이 걸음** | 계획 4차 — (라) diff 화면 자체 편집으로 다시 설계(7.3 절 · 2026-12-03) · 멈춤 «계획 4차» · 앞 차례: 계획 승인(7.1 절) · 설계 · 코드 · 화면 확인 · 새 창 고침(7.2 절) |
+| **변경 대상** | **4차 작업 단계는 7.3.3 절이 갖는다**(아래 목록은 3차까지) · 계획 단계 — `documents/Works/chain_review_edit_inline_q547/work_plan.md` · `documents/Works/chain_review_edit_inline_q547/work_task.md` · `documents/Works/chain_review_edit_inline_q547/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 예정 `Q-547` 행 지움).<br>작업 단계 — `documents/SDD/030_SDD_skills/0512_chain_review.md`(설계 [DD-SK-21]<!--r670836111717--> 네 줄 · [DD-SK-13]<!--r437301324414--> 의 «고치기 상자» 두 자리) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `obsidian/chain-review/src/view.ts`(`renderDiff` · `startEdit` · `leaveEdit` · `saveEdit` · `checkEditStale`) · `obsidian/chain-review/styles.css`(`.cr-edit-box` 와 그 둘레) · `obsidian/chain-review/src/main.ts`(물음 4 가 «끌어 너비» 면 설정 한 칸) · `obsidian/chain-review/src/engine/layout.ts`(같은 경우 너비 묶기 함수 하나) · `obsidian/chain-review/src/engine/edit.ts`(저장 뒤 기준 글을 돌려준다 — 멈춤 «설계» 승인의 보완 지시로 더함 · 2026-12-03) · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json`(`chain_review.edit*` 열쇠 — 단추 글을 빼고 새 글을 더한다) · `documents/Guide/install.md`(Chain Review 쓰임 한 줄) · `documents/Implementation/skills/doc_procedure/feature_task/phase_308.md`(새 Phase) · `documents/Implementation/skills/doc_procedure/feature_task.md`(생성물 색인) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(`updated` · 변경이력 한 줄) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · Phase 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 |
 | **손대지 않는 것** | 운용 [OC-0041]<!--r300445387112--> 흐름 7 · 요구 [SR-250]<!--r764920458037-->(둘 다 단추를 말하지 않는다 · 5 절) · 엔진의 쓰기 규범 `engine/edit.ts`(경로 묶기 · 다시 읽어 견주기 · 줄 바꿈과 BOM — 그대로 쓴다) · git 허용 목록(`engine/git.ts`) · 지켜보기(`engine/watch.ts`) · 시험 계획(`Integration_Test/`) · 배포(`install/deploy_obsidian_plugin.ps1` 은 사람이 돌린다) · 다른 저장소 |
 | **제공 · 필요** | 제공 — 화면 글 열쇠 `chain_review.edit_*`(새 이름은 작업 단계) · 필요 — `isEditable` · `openForEdit` · `saveUncommitted`(`engine/edit.ts`) · `Review.texts` · `Review.diff`(`engine/collect.ts`) · 다시 읽기(`engine/watch.ts` · [DD-SK-17]<!--r453156745323-->) |
 | **필요한 번호** | Phase 1 — `skills/doc_procedure` 308(`gen_work_task_index --next` · 병렬 가지가 아니라 장부를 쓰지 않는다) · 요구 0 · 시나리오 0 · 설계 항목 0(`DD-SK-21` 을 고친다) · 시험 항목 0 · 대기열 0 |
 | **사슬 항목** | 고치는 것 — 설계 [DD-SK-21]<!--r670836111717--> · [DD-SK-13]<!--r437301324414--> 한 줄 · 신설 없음 |
-| **사슬 층 · 멈출 자리** | 멈춤 «Q-547 계획»(여기) → 멈춤 «설계»(`SDD` 0512) → 코드 · 시험 · Phase → 배포 · 화면 확인(사람) → 멈춤 «Q-547 닫기» |
+| **사슬 층 · 멈출 자리** | 멈춤 «Q-547 계획» → 멈춤 «설계»(`SDD` 0512) → 코드 · 시험 · Phase → 화면 확인 → 새 창 고침(7.2 절) → **멈춤 «계획 4차»**(여기 · 7.3 절) → 멈춤 «설계»(0512 다시) → 코드 · 시험 → 배포(사람) · 화면 확인(9.1 절) → 멈춤 «Q-547 닫기» |
 | **판 올림 예측** | 안 올림 — 규격(`documentation_system/`)과 검사기를 고치지 않는다 · plugin 코드와 사슬 문서뿐이다(선례 `Q-546`) |
 | **검사 무게** | 중간 — 사슬 문서 하나(`SDD`)의 표면 검토 · 화면 코드 · 엔진 시험 · 화면 글 사전 두 벌 |
 | **계획 점검 물음 둘** | 바꾸는 진입점 · 명령을 설명하는 안내서가 있나 — 있다, [install §5]<!--r397175342639--> 의 Chain Review 쓰임 한 줄(«고치기» 로 연다)이 «변경 대상» 에 들었다 / 바꾸는 함수를 바꿔 끼우는(mock) 시험이 있나 — 없다, 화면(`view.ts`)은 엔진 시험이 닿지 않고 화면 확인이 잰다 · `tests/test_chain_review_plugin.py` 는 화면 글 이름이 사전에 있는지를 잰다 |
@@ -136,6 +136,76 @@ tag: t621634649414
 - **조건**: 진척의 최종 평가 목록에 «상자 자리 (가) — 사람 원문과 맞나» 를 한 행으로 올려 사람이 화면 확인 때 판정한다 — 9 절 끝 줄.
 - **Phase 번호**: 308(`gen_work_task_index --next` · 2026-12-03).
 
+### 7.3 다시 설계 — (라) diff 화면 자체 편집 (2026-12-03 · 계획 4차)
+
+**사람의 원문**(조정자 창 · 2026-12-03 · 조정자 전달): «내가 원하는 것은 변경 탭 화면의 목차 list의 왼쪽 git diff 화면 자체에서 편집을 하고자 함. 지금 원문 화면이 추가 되어 화면의 공간이 효율적이지 않음.»
+물음 «Q-547 «편집하는 자리»를 어떤 꼴로 다시 설계할까요? (지금의 오른쪽 원문 상자는 없앱니다)» 에 답 «(라) diff 화면 자체 편집 (Recommended)».
+(라)의 뜻(물음에 적힌 그대로): 목차 왼쪽의 변경 보기가 곧 편집기 — 새 글 위에서 바로 타자하고, 더한 글 · 지운 글 색은 치는 대로 다시 칠한다. 꾸민 꼴을 켠 채 편집을 시작하면 그 문서만 날 글로 바뀐다.
+
+**조정 쪽 결정**(사람 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)»):
+오른쪽 원문 상자 · 그 경계 · `editWidth` 설정을 없앤다 · 7.2 절의 A(`Mod+S` 를 `Scope` 로) · B(`window.confirm` → `Modal`)는 그대로 쓴다 · 물음 2 는 (b) «치다가 멈추면 메모리 비교로 다시 칠한다» 로 바뀐다 — 저장 뒤에는 git diff 로 다시 그려 출처를 맞춘다 · 편집기 부품은 Obsidian 이 싣는 CodeMirror 6 을 먼저 본다.
+
+**물음 1 의 새 행**
+
+| # | 물음 | 갈래 | 답 |
+|:-:|---|---|---|
+| 1 | 편집하는 자리 | (가) 옆 상자(7.1 절 · 화면 확인 뒤 사람이 받아들이지 않음) · **(라) 변경 보기 자체** | **(라)** — 사람의 답 |
+| 2 | 다시 그리는 때 | (a) 저장할 때 · **(b) 치다가 멈추면 메모리 비교 + 저장 뒤 git diff** | **(b)** — 조정 쪽 결정 |
+
+#### 7.3.1 정한 것 — (라)의 꼴
+
+| 무엇 | 꼴 |
+|---|---|
+| 편집기 부품 | **CodeMirror 6** — Obsidian 이 플러그인에 내주는 `@codemirror/view` · `@codemirror/state` 를 가져온다(새 꾸러미를 싣지 않는다 · 빌드는 둘을 바깥(`external`)으로 둔다). 잠금 파일에 이미 `obsidian` 의 짝 꾸러미로 들어 있다(형만 쓴다). 줄 비교 · 낱말 비교는 엔진의 `diffTexts` 가 하고, 편집기에는 그 결과를 칠(decoration)로 얹는다 — Obsidian 이 내주지 않는 `@codemirror/merge` 는 쓰지 않는다 |
+| 고칠 수 있는 문서 | 그대로 — 미커밋 갈래의 지우지 않은 `.md`([DD-SK-21]<!--r670836111717--> 첫 줄 · `isEditable`). 그 밖의 문서는 지금처럼 읽기만 하는 보기 |
+| 편집기에 든 글 | 문서의 **새 글 전체**(디스크의 글 — 지금의 «원문 상자» 와 같은 글) · 줄 번호는 새 글의 번호 |
+| 더한 · 바뀐 줄 | 줄 칠(초록 바탕) · 바뀐 낱말은 낱말 칠 — 지금 날 보기의 색과 같다 |
+| 지운 줄 | 지운 자리 위에 **고칠 수 없는 덩어리**(빨강 바탕 · 옛 줄 번호)로 보인다 — 글의 일부가 아니라서 커서가 들어가지 않고 복사에 섞이지 않는다 |
+| 바뀌지 않은 긴 구간 | «파일 전체» 가 꺼져 있으면 앞뒤 3 줄만 두고 접는다(«… N 줄 같음» · 누르면 편다) · 켜져 있으면 다 보인다 — 지금의 맥락 3 줄과 같은 뜻 |
+| 다시 칠하기 | 치다가 멈추면(권고 300 ms) 엔진이 옛 글과 편집기의 글을 메모리에서 견주어 칠 · 변경 막대(오른쪽 표시) · 덩어리 수를 다시 낸다 · 저장 뒤와 다시 읽기 때는 git diff 로 다시 그린다 |
+| 저장 · 되돌리기 | 변경 보기 머리에 «저장» · «되돌리기» · `Ctrl+S`(`Cmd+S`)는 편집기에 포커스가 있을 때만(7.2 절 A) · 견줄 기준 글은 세 때(고른 때 · 다시 읽기로 새 글을 받은 때 · 저장한 뒤) — [DD-SK-21]<!--r670836111717--> 그대로 |
+| 묻기 | Obsidian `Modal`(7.2 절 B) — 저장하지 않은 고침을 두고 다른 문서 · 다른 탭 · 되돌리기 · 보기 닫기 |
+| 다시 읽기 | 고침이 없으면 편집기 글을 디스크의 새 글로 바꾼다(커서 줄을 지킨다) · 있으면 지키고 알림 한 줄 — [DD-SK-21]<!--r670836111717--> 그대로 |
+| 꾸민 꼴 | 꾸민 꼴을 켠 채 편집을 시작하면 **그 문서만** 날 글 편집기로 바뀐다 · 다른 문서를 고르면 다시 꾸민 꼴 · 설정(`rendered`)은 바꾸지 않는다 |
+| 붙여 넣기 · 복사 | 편집기 안에서만 붙여 넣기를 받는다 · 편집기 밖(읽기 보기)은 지금처럼 받지 않는다 — [DD-SK-13]<!--r437301324414--> 의 «원문 상자 안에서만» 을 «편집기 안에서만» 으로 |
+| 없애는 것 | 오른쪽 원문 상자 칸 · 그 경계 · 설정 `editWidth` · `clampEditWidth` 와 상수 셋 · 그 시험 · 화면 글 `edit_box_label` · `edit_border_label` · `edit_border_title` |
+
+#### 7.3.2 바뀌는 설계 · 사슬
+
+- **`SDD` 0512 [DD-SK-21]<!--r670836111717--> 다시 고침** — 「고치는 자리는 원문 상자 하나」 줄을 (라)의 꼴로 · 「다시 그리는 때」 줄을 (b)로 · 「확인할 자리」 를 편집기 모듈로. 저장 규범(쓰기 직전 다시 읽어 견줌 · 세 때 · 줄 바꿈과 BOM · git 없음)은 그대로.
+- **[DD-SK-13]<!--r437301324414--> 100 ~ 102 행** — «원문 상자» 두 자리를 «편집기» 로 · 붙여 넣기 경계 문장.
+- **[DD-SK-18]<!--r633947974302-->(꾸민 꼴) 한 줄 더할지** — «편집을 시작한 문서는 날 글로» 가 꾸민 꼴 규범의 예외라, 그 항목에 한 줄 더하거나 [DD-SK-21]<!--r670836111717--> 안에만 적는다 — 설계 층에서 정하고 멈춤 «설계» 때 보인다.
+- **운용 [OC-0041]<!--r300445387112--> · 요구 [SR-250]<!--r764920458037--> 는 그대로** — 둘 다 편집하는 자리의 꼴을 말하지 않는다(5 절). 판도 올리지 않는다(6 절).
+
+#### 7.3.3 변경 대상 — 작업 단계(4차)
+
+- 설계: `documents/SDD/030_SDD_skills/0512_chain_review.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md`
+- 코드: `obsidian/chain-review/src/view.ts` · 새 `obsidian/chain-review/src/editor.ts`(편집기와 칠 — `obsidian` · CodeMirror 를 가져오는 화면 쪽) · `obsidian/chain-review/src/engine/mdtree.ts` 또는 새 `obsidian/chain-review/src/engine/editdiff.ts`(편집기 칠의 자리 — 줄 · 낱말 · 접기 구간을 엔진이 낸다 · 시험으로 잰다) · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/main.ts`(`editWidth` 걷기) · `obsidian/chain-review/styles.css` · `obsidian/chain-review/esbuild.config.mjs`(`@codemirror/*` 바깥) · `obsidian/chain-review/package.json`(형을 쓰는 `@codemirror/state` · `@codemirror/view` 를 개발 의존으로 밝힐지 — 잠금 파일에 이미 있다)
+- 시험: `obsidian/chain-review/test/engine.test.ts` · `tests/test_chain_review_plugin.py`(붙여 넣기 · `contenteditable` 낱말 검사 — 편집기는 CodeMirror 안에서 받으므로 `src` 낱말 검사는 그대로일 수 있다 · 설계 문장이 바뀌면 시험의 이름과 설명을 맞춘다)
+- 화면 글: `scripts/messages/ko.json` · `scripts/messages/en.json`
+- 문서: `documents/Guide/install.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_308.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md`
+- 새로 든 것(3차 대비): `editor.ts` · 엔진 칠 함수 · `esbuild.config.mjs` · `package.json` · `tests/test_chain_review_plugin.py`
+
+#### 7.3.4 위험
+
+| 위험 | 대응 |
+|---|---|
+| **큰 문서의 다시 칠하기 비용** — 가장 큰 사슬 문서 2,911 줄 · 줄 비교는 Myers O(ND) 에 `LINE_DIFF_LIMIT` 2000 의 상한이 있다 | 치다가 멈춘 뒤에만 칠한다 · 코드 층에서 가장 큰 문서로 한 번 재어 Phase 에 적는다 · 느리면 멈춤 시간을 늘리거나 바뀐 줄 둘레만 다시 비교 |
+| **저장 기준 글 세 때** — 편집기의 글이 바뀌는 때가 늘어(다시 읽기 · 되돌리기 · 저장 뒤 다시 그리기) 기준 글을 놓칠 수 있다 | 기준 글은 엔진 `saveUncommitted` 가 돌려준 것과 `openForEdit` 가 준 것만 쓴다 · «저장 두 번 잇달아» 시험을 그대로 둔다 |
+| 다시 그리기가 커서 · 스크롤을 잃는다 | 편집기 상태를 갈아 끼울 때 커서 줄과 스크롤 자리를 지킨다 — 화면 확인 항목 |
+| 지운 줄 덩어리 · 접기 위젯이 줄 번호 · 변경 막대 · 읽던 자리 지키기와 어긋난다 | 변경 막대와 읽던 자리는 편집기의 줄 좌표로 다시 잰다 — 화면 확인 항목 |
+| CodeMirror 의 Obsidian 판이 바뀐다 | 형만 가져오고 Obsidian 이 주는 실물을 쓴다 — 판에 묶이지 않게 쓰는 API 를 `EditorView` · `Decoration` · `StateField` · `ViewPlugin` 로 좁힌다 |
+
+#### 7.3.5 열어 둔 물음 — 조정자나 사람이 정한다
+
+| # | 물음 | 갈래 | 권고 |
+|:-:|---|---|---|
+| 1 | 좌우 나란히에서 어디를 고치나 | (i) **편집 중인 문서는 한 줄 꼴로**(지운 줄은 덩어리) · (ii) 오른쪽(새 글) 칸이 편집기 · 왼쪽 옛 글은 읽기만 하고 칠마다 빈 줄로 맞춘다 | (i) — 공간을 아끼라는 사람의 말과 맞고 줄 맞추기가 없다 · (ii)는 줄 높이를 칠마다 다시 맞춰야 해 위험이 크다 |
+| 2 | 꾸민 꼴에서 «편집을 시작» 은 무엇인가 | **그 문서의 블록을 누르면 그 줄에서 날 글 편집기로** · 머리의 단추 하나 · 키 하나 | 누르기 — 단추를 두지 않는다는 Q-547 의 시작과 맞다 · 블록의 시작 줄은 이미 안다(꾸민 꼴의 줄 번호) |
+| 3 | 한 줄 꼴에서 편집기가 늘 켜져 있나 | **늘 켜져 있다**(고칠 수 있는 문서면 보기가 곧 편집기) · 누르면 켜진다 | 늘 — 사람의 말 «새 글 위에서 바로 타자» |
+| 4 | 접은 구간을 편 상태를 지키나 | 다시 칠할 때 지킨다 · 저장 뒤에는 다시 접는다 | 다시 칠할 때만 지킨다 |
+| 5 | 다시 칠하는 멈춤 시간 | 300 ms · 500 ms · 설정 한 칸 | 300 ms 로 시작해 큰 문서로 잰 뒤 정한다 — 설정은 두지 않는다 |
+
 ### 7.2 화면 확인 뒤 고침 — 조정자 AI 세션(2026-12-03 · 새 창 문제 A · B)
 
 조정 쪽 결정 · 사람 위임 «aas 위임 다시 줌» · 범위 «사슬 승인 포함 (Recommended)» — 둘 다 이 작업 안에서 고친다 · 설계 문장 그대로.
@@ -159,6 +229,13 @@ tag: t621634649414
 5. 배포와 화면 확인은 사람 — 확인 목록은 9 절.
 6. **멈춤 «Q-547 닫기»** → «들이기 단계 시작» 뒤 원래 작업 폴더로 들이기.
 
+**4차 차례(7.3 절 · 2026-12-03)** — 위 4 · 5 를 지나 화면 확인에서 사람이 (가)를 받아들이지 않아 다시 연다.
+
+7. **멈춤 «계획 4차»** — 7.3 절 · 열어 둔 물음 다섯(여기).
+8. `SDD` 0512 [DD-SK-21]<!--r670836111717--> · [DD-SK-13]<!--r437301324414--> (· [DD-SK-18]<!--r633947974302-->) · 변경이력 → 표면 검토 → **멈춤 «설계»**.
+9. 코드 — 상자 칸 걷기 · 편집기 · 엔진 칠 함수와 시험 · 큰 문서 재기 · 안내서 · Phase 308 · 빌드 · 회귀 → 커밋 → 멈춤.
+10. 배포(사람) · 화면 확인(조정자 · 9.1 절) → **멈춤 «Q-547 닫기»**.
+
 ## 9. 화면 확인 목록 (사람 · 배포 뒤)
 
 | # | 무엇 |
@@ -169,9 +246,23 @@ tag: t621634649414
 | 4 | 저장하지 않고 다른 문서를 고르면 묻고, «되돌리기» 는 상자를 디스크의 글로 되돌린다 |
 | 5 | 상자 안에서 붙여 넣기가 되고, 상자 밖 변경 보기는 붙여 넣기를 받지 않는다 · 한 줄 · 좌우 · 꾸민 꼴 셋에서 다 보인다 |
 
+위 목록은 (가) 의 것이다 — 2026-12-03 조정자가 돌려 다섯 항 통과 · 사람이 (가)를 받아들이지 않았다(7.3 절 · 결과는 진척).
+
+### 9.1 화면 확인 목록 — (라) (배포 뒤)
+
+| # | 무엇 |
+|:-:|---|
+| 1 | 미커밋 사슬 문서를 고르면 변경 보기가 곧 편집기다 — 새 글 위에 바로 타자 · 오른쪽 원문 상자가 없다 · 커밋 갈래 · 커밋 이력 · 지운 문서는 읽기만 |
+| 2 | 치다가 멈추면 더한 · 지운 · 바뀐 낱말 색과 변경 막대가 다시 칠해진다 · 지운 줄 덩어리에는 커서가 들어가지 않고 복사에 섞이지 않는다 · 가장 큰 사슬 문서에서도 칠이 늦지 않다 |
+| 3 | «저장» · 편집기 안 `Ctrl+S` 로 저장하면 git diff 로 다시 그려지고 커서 줄이 지켜진다 · 편집기 밖 `Ctrl+S` 는 Obsidian 의 저장 그대로 · 본 창 · 새 창 둘 다 |
+| 4 | 고치는 동안 밖에서 파일을 바꾸면 알림 · 저장 거절 · 다른 문서 · 되돌리기는 `Modal` 로 묻고 그 뒤에도 타자가 된다(새 창 포함) |
+| 5 | 꾸민 꼴에서 블록을 누르면 그 문서만 날 글 편집기로 · 다른 문서를 고르면 다시 꾸민 꼴 · 좌우 나란히에서 편집하는 꼴은 7.3.5 절 물음 1 의 답대로 |
+
 **상자 자리는 사람이 이 확인 때 판정한다** — (가)가 사람의 원문 «변경탭 화면에서 바로 편집» 과 맞지 않으면 (나) · (다)로 바꿀 수 있다(진척의 최종 평가 목록 한 행 · 7.1 절 조건).
 
 ## 변경이력
+
+- **2026-12-03 (5차 · 계획 4차)** — 7.3 절 (라) diff 화면 자체 편집으로 다시 설계(사람의 원문 · 조정 쪽 결정 · 정한 꼴 · 바뀌는 설계 · 변경 대상 · 위험 · 열어 둔 물음 다섯) · 머리글 «이 걸음» · «사슬 층» · «변경 대상» · 8 절 4차 차례 · 9.1 절(Claude Opus 5.5).
 
 - **2026-12-03 (4차)** — 7.2 절 화면 확인 뒤 고침(새 창 문제 A · B · 조정자 결정)(Claude Opus 5.5).
 

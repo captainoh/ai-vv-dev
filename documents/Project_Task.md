@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 검토 화면 변경 탭에서 «고치기» 단추 없이 바로 고친다(`Q-547`) | 화면 확인 다섯 항 통과 · 새 창 문제 A · B 고침 — 다음: 배포(사람) · 새 창 화면 확인(조정자) | [진척](Works/chain_review_edit_inline_q547/work_task.md)<!--r187933379622--> · [Phase 308](Implementation/skills/doc_procedure/feature_task/phase_308.md)<!--r817293078625--> |
+| 검토 화면 변경 탭에서 «고치기» 단추 없이 바로 고친다(`Q-547`) | 계획 4차 — (라) diff 화면 자체 편집으로 다시 설계 · 멈춤 «계획 4차» | [진척](Works/chain_review_edit_inline_q547/work_task.md)<!--r187933379622--> · [Phase 308](Implementation/skills/doc_procedure/feature_task/phase_308.md)<!--r817293078625--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-555]<!--r685290994592--> 검토 화면 — 꾸민 꼴이 취소선(`~~…~~`)을 그리지 않아 철회한 요구 · 설계 항목이 철회로 보이지 않는 결함 | 코드 · 시험 끝 · 멈춤 «화면 확인» 앞 | [work_task](Works/chain_review_strikethrough_q555/work_task.md)<!--r471473464365--> · [Phase 311](Implementation/skills/doc_procedure/feature_task/phase_311.md)<!--r676865144739--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -72,7 +71,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **841~870차** | 2026-12-03 ~ | 3 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
+| **841~870차** | 2026-12-03 ~ | 4 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |
 | 751~780차 | 2026-11-17 ~ 11-19 | 30 — 찼다 | [completed_751_780](Project_Task/completed_751_780.md)<!--r794636593997--> |

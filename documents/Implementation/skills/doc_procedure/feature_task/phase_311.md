@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-03
-status: draft
+status: closed
 tag: t676865144739
 ---
 
@@ -14,7 +14,7 @@ tag: t676865144739
 | **대기열** | `Q-555` |
 | **요구** | [SR-241]<!--r484713883674-->(그대로) — 사람은 바뀐 문서를 꾸민 꼴로도 본다 |
 | **변경 대상** | `obsidian/chain-review/src/engine/mdtree.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/test/engine.test.ts` · `tests/test_chain_review_plugin.py` · `documents/Implementation/skills/doc_procedure/feature_plan.md` |
-| **상태** | 진행 중 — 코드 · 시험 끝 · 설계 보완 [DD-SK-16]<!--r346509778346-->(조정자 (나)) · 멈춤 «화면 확인» 앞 |
+| **상태** | **닫았다**(2026-12-03) — [완료 844차](../../../../Project_Task/completed_841_870/entry_2026-12-03_q555_chain_review_strikethrough.md)<!--r685290994592--> · 판 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203-3` |
 
 ---
@@ -46,6 +46,7 @@ tag: t676865144739
 - 고친 뒤 엔진 시험 82 통과(2026-12-03 스냅샷).
 - 정적 시험(`tests/test_chain_review_plugin.py`)에 하나 — `strong` · `em` · `del` 마디가 각각 정해진 요소로 그려지는가. 요소 이름을 바꾸면 실패하는 것을 봤다.
 - 전체 회귀(`python -m pytest tests`) 통과(2026-12-03) — Phase 파일을 먼저 스테이지해 두고 돌렸다(Phase 309 때 첫 회차가 걸린 자리).
+- 화면 확인 셋 통과(2026-12-03 · 사람 «화면 확인 통과» · 조정자 전달) — `docs_vault` 에 놓은 `main.js` 는 빌드와 같은 지문.
 - **타입 검사 못 함** — 잠금 파일에 `typescript` 가 없다(Phase 307 과 같다).
 - `<del>` 이 실제로 그어지는지는 엔진 시험이 닿지 않는 자리라 화면 확인이 잰다 — 목록은 계획서 9 절.
 

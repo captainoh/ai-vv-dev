@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-11-27
+updated: 2026-12-03
 status: reviewed
 tag: t728719028696
 source:
@@ -174,7 +174,7 @@ main()                                            PostToolUse 마다
 #### 되먹이는 것은 «일부» 다
 
 ```python
-FEEDBACK_PREFIX = ("E", "F", "L", "W9")  # 오류·frontmatter·배치 + 색 원(2026-08-14)
+FEEDBACK_PREFIX = ("E", "F", "L", "W9", "D70")  # 오류·frontmatter·배치 + 색 원(2026-08-14) + 분류 번호(2026-12-03)
 NEW_DOC_EXTRA   = ("W2", "W9")           # 신설 문서면 W2 를 더 본다
 ```
 

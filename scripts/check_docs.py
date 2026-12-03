@@ -2649,6 +2649,7 @@ def _code_types() -> dict:
         "D10": frozenset(CHAIN_SERIES) | frozenset(IMPL_TABLE_TYPES),
         "D12": frozenset(HEADER_ROWS),
         "D13": frozenset({"test"}),
+        "D70": frozenset(TRACE_DEF_HEAD),   # 사슬 항목을 «정의» 하는 계열 넷(DD-RM-99)
         "D61": frozenset({"test"}),     # 한 시험 문서 안 두 선언 — `D13` 과 같은 대상(DD-RM-71)
         "D20": frozenset(PLAN_TYPES),
         "D21": frozenset(UPSTREAM_CHAIN_TYPES),
@@ -5564,7 +5565,7 @@ def _seclist(root: Path) -> list:
 ABBR_KEY = "names.abbr"
 CONFIG_EXTRA_KEYS = ("anchor_home", "anchor_extra",
                      "src_dirs", "test_dirs", "ref_marks", "section_marks",
-                     ABBR_KEY, EDITION_KEY, "test_python")
+                     ABBR_KEY, EDITION_KEY, "test_python", "chain_id_scheme")
 
 
 def config_keys() -> tuple:
@@ -5607,6 +5608,7 @@ def print_config(root: Path, cli: dict) -> int:
     origin.update(abbr_origins(root))
     origin.update(edition_origin(root))
     origin["test_python"] = ORIGIN_FILE if "test_python" in _config_data(root) else ORIGIN_DEFAULT
+    origin["chain_id_scheme"] = ORIGIN_FILE if "chain_id_scheme" in _config_data(root) else ORIGIN_DEFAULT   # 없으면 끈 것 — «모름» 이 아니다(DD-RM-97)
     cfg = root / CONFIG_NAME
     found = cfg.is_file()
 
@@ -5634,6 +5636,8 @@ def print_config(root: Path, cli: dict) -> int:
         # 🔴 «저장소 상태» 축 — 기본값이 아예 없다 (2026-09-07 · SR-91 · Phase 204).
         EDITION_KEY: str(data.get(EDITION_KEY, "")).strip() or none,
         # 🔴 회귀 시험의 실행 환경 — 없으면 `check_all` 을 띄운 python 이다([DD-RM-78]<!--r116480448600--> · 2026-11-14).
+        # 🔴 사슬 ID 분류 번호 — 없으면 끈 것이다([DD-RM-97]<!--r908782207240--> · 2026-12-03).
+        "chain_id_scheme": str(data.get("chain_id_scheme", "")).strip() or none,
         "test_python": (" ".join(str(x) for x in data["test_python"])
                         if isinstance(data.get("test_python"), list) and data.get("test_python")
                         else DL.t("check_docs.config_test_python_none")),
@@ -6209,14 +6213,22 @@ HEAD_TABLE_MARK = "head_table"          # `<!--tag:head_table-->` — 머리글 
 
 
 def _declares_head_table(line: str) -> bool:
-    """그 줄이 머리글 표를 «선언» 하나 — 백틱 «안» 은 인용이지 선언이 아니다.
+    """그 줄이 머리글 표를 «선언» 하나 — 판정은 `_declares_mark` 가 갖는다."""
+    return _declares_mark(line, HEAD_TABLE_MARK)
+
+
+def _declares_mark(line: str, mark: str) -> bool:
+    """그 줄이 표지 `mark` 를 «선언» 하나 — 백틱 «안» 은 인용이지 선언이 아니다.
+
+    🔴 머리글 표(`head_table`)와 분류표(`category_table` · [DD-RM-98]<!--r315226277865-->)가 같은 규율을 쓴다 —
+       두 벌로 두면 «홀로 선 줄» 판정이 한쪽만 고쳐진다(작업 원칙 WP-3.7).
 
     🔴 실물에서 바로 물렸다 — `Project_Task` 의 `Q-229` 칸이 이 표기를 «설명» 하고 있어
        거르지 않으면 그 줄이 선언으로 잡힌다(2026-09-09 착수 당일 · 3건).
        `directive_spans` 가 같은 이유로 `INLINE_SPAN` 을 본다.
     """
     for m in TAG_DIRECTIVE.finditer(line):
-        if HEAD_TABLE_MARK not in m.group(1).split(","):
+        if mark not in m.group(1).split(","):
             continue
         if any(s.start() <= m.start() < s.end() for s in INLINE_SPAN.finditer(line)):
             continue                       # 인용이다
@@ -7032,6 +7044,116 @@ def check_changelog_entry_date(doc: Doc) -> list[Finding]:
     return [finding("W17.entry_without_date", doc.rel, bad[0], DL.t("W17.entry_without_date_fix"),
                     v1=len(bad),
                     v2=", ".join(str(n) for n in bad[:8]) + (" …" if len(bad) > 8 else ""))]
+
+
+# ── D70 사슬 ID 분류 번호를 켠 project 의 번호 꼴 ([DD-RM-97]<!--r908782207240--> ~ [DD-RM-99]<!--r502980351306--> · SR-254 · 2026-12-03) ──
+#   🔴 열쇠가 없으면 아무것도 읽지 않는다 — 기존 project 는 그대로다(사람 결정 «새 Project에서부터»).
+#   🔴 정의처(닻이 있는 제목)만 잰다 — 정의 판정은 `_trace_definition`(D53) 을 그대로 쓴다.
+#      인용까지 보면 한 어김이 인용 수만큼 운다.
+#   🔴 분류표는 그 계열 진입 파일의 표지 `<!--tag:category_table-->` 아래 표다 — 열 이름(언어)에 기대지 않고 첫 열 두 자리만 읽는다.
+#   🔴 순번 문턱의 알림은 자릿수를 늘리라고 권하지 않는다 — 새 분류를 연다(사람 결정 2026-12-03).
+CHAIN_ID_SCHEME_KEY = "chain_id_scheme"
+CHAIN_ID_SCHEMES = ("category2_serial2",)
+CATEGORY_TABLE_MARK = "category_table"
+CATEGORY_SERIAL_THRESHOLD = 90          # 한 분류의 순번 최대가 이 값 «이상» 이면 운다(DD-RM-99)
+CATEGORY_CELL = re.compile(r"^\|\s*`?(\d{2})`?\s*\|")
+
+
+def chain_id_scheme(root: Path) -> str | None:
+    """켜진 번호 꼴 — 열쇠가 없거나 모르는 값이면 None(끈 것)."""
+    v = _config_data(root).get(CHAIN_ID_SCHEME_KEY)
+    return v if v in CHAIN_ID_SCHEMES else None
+
+
+def check_chain_id_scheme_config(root: Path) -> list[Finding]:
+    """D70 열쇠에 모르는 값이 있다 — 켜지 않고 한 줄 알린다(DD-RM-97 «모르는 값»)."""
+    data = _config_data(root)
+    if CHAIN_ID_SCHEME_KEY not in data or data[CHAIN_ID_SCHEME_KEY] in CHAIN_ID_SCHEMES:
+        return []
+    return [finding("D70.unknown_value", CONFIG_NAME, 1, DL.t("D70.unknown_value_fix",
+                                                              known=" · ".join(CHAIN_ID_SCHEMES)),
+                    value=data[CHAIN_ID_SCHEME_KEY])]
+
+
+def _chain_entry_file(doc: Doc, root: Path) -> Path:
+    """그 문서가 속한 사슬 문서의 진입 파일 — 폴더가 된 문서면 가장 가까운 `<폴더>.md`, 아니면 그 문서."""
+    stop = resolved(root)
+    for d in resolved(doc.path).parents:
+        if d == stop or d.parent == d:
+            break
+        entry = d.parent / (d.name + ".md")
+        if entry.is_file():
+            return entry
+    return doc.path
+
+
+def _category_table(path: Path) -> frozenset | None:
+    """진입 파일의 분류표 첫 열 두 자리들 — 선언 표지가 없으면 None."""
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return None
+    fence = False
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if fence or not _declares_mark(line, CATEGORY_TABLE_MARK):
+            continue
+        cats = set()
+        for row in lines[i + 1:]:
+            if not row.lstrip().startswith("|"):
+                break
+            m = CATEGORY_CELL.match(row.strip())
+            if m:
+                cats.add(m.group(1))
+        return frozenset(cats)
+    return None
+
+
+def check_chain_id_scheme(doc: Doc, root: Path) -> list[Finding]:
+    """D70 켠 project 의 사슬 항목 정의처가 번호 꼴 넷 중 하나를 어긴다 — 경고 (DD-RM-99)."""
+    kind = (doc.frontmatter.get("type") or "").strip()
+    if kind not in TRACE_DEF_HEAD or chain_id_scheme(root) is None:
+        return []
+    prefix = TRACE_DEF_HEAD[kind]
+    table = None
+    defs: list[tuple[int, str, str]] = []           # (줄, ID, 번호)
+    for i, line in enumerate(doc.lines):
+        if i < doc.fm_end or doc.in_fence[i]:
+            continue
+        hm = TRACE_HEADING.match(line)
+        if not hm:
+            continue
+        text = hm.group(1)
+        if text.lstrip().startswith("~~"):          # 철회 — 번호를 바꿀 수 없는 항목이다
+            continue
+        d = _trace_definition(kind, text)
+        if d and d[0].startswith(prefix):
+            defs.append((i + 1, d[0], d[0][len(prefix):]))
+    if not defs:
+        return []
+    table = _category_table(_chain_entry_file(doc, root))
+    out: list[Finding] = []
+    if table is None:
+        out.append(finding("D70.no_category_table", doc.rel, defs[0][0], DL.t("D70.no_category_table_fix"),
+                           family=prefix.rstrip("-")))
+    top: dict[str, tuple[int, int, str]] = {}       # 분류 → (순번 최대, 줄, ID)
+    for ln, tid, num in defs:
+        if len(num) != 4 or num[:2] == "00" or num[2:] == "00":
+            out.append(finding("D70.not_four_digits", doc.rel, ln, DL.t("D70.not_four_digits_fix"), tid=tid))
+            continue
+        cat, serial = num[:2], int(num[2:])
+        if table is not None and cat not in table:
+            out.append(finding("D70.category_not_in_table", doc.rel, ln,
+                               DL.t("D70.category_not_in_table_fix"), tid=tid, cat=cat))
+        if serial > top.get(cat, (0, 0, ""))[0]:
+            top[cat] = (serial, ln, tid)
+    for cat, (serial, ln, tid) in sorted(top.items()):
+        if serial >= CATEGORY_SERIAL_THRESHOLD:
+            out.append(finding("D70.serial_threshold", doc.rel, ln, DL.t("D70.serial_threshold_fix"),
+                               cat=cat, tid=tid, limit=CATEGORY_SERIAL_THRESHOLD))
+    return out
 
 
 def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
@@ -9187,6 +9309,7 @@ def _run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_skill_size(doc, th)        # D64 — 편집 순간과 일괄 검사가 같은 답 (DD-RM-75)
     out += check_doc_size(doc, th)          # D69 — 같은 자리 · 같은 까닭 (DD-RM-86)
     out += check_changelog_entry_date(doc)  # W17 — 같은 자리 · 같은 까닭 (DD-RM-96)
+    out += check_chain_id_scheme(doc, root)  # D70 — 편집 순간에 hook H2 가 되먹인다 (DD-RM-100)
     out += check_references(doc, root)
     out += check_section_refs(doc, root)
     # 🔴 `D22` 도 이 묶음에서 돈다 (2026-09-13 · [SDD_RM §19.7]<!--r247489389278--> · DD-RM-50) — hook 이 «새로 쓴 줄» 만 되먹인다.
@@ -9319,6 +9442,7 @@ def _run_docs(root: Path, docs: str, th: Thresholds) -> list[Finding]:
         findings += check_skill_size(doc, th)
         findings += check_doc_size(doc, th)          # D69 (DD-RM-86)
         findings += check_changelog_entry_date(doc)  # W17 (DD-RM-96)
+        findings += check_chain_id_scheme(doc, root)  # D70 (DD-RM-99)
         findings += check_references(doc, root)
         findings += check_section_refs(doc, root, docs)
         findings += check_record_row_keys(doc, root, docs)
@@ -9352,6 +9476,7 @@ def _run_repo_front(root: Path, docs: str, th: Thresholds,
     map_targets = _code_map_targets(str(resolved(root)))   # D60 — (A) 와 같은 값(그쪽 실행 캐시는 따로다)
     findings += check_map_section_refs_src(root, docs, map_targets)
     findings += check_closed_issues(root, docs_dir)
+    findings += check_chain_id_scheme_config(root)   # D70 모르는 값 — 저장소에 한 줄 (DD-RM-97)
     findings += check_entry_index(root, docs_dir)
     findings += check_empty_dirs(root, docs_dir)
     findings += check_ascii_names(root, docs_dir)
@@ -9498,7 +9623,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15", "W16", "W17",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69", "D70"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 class _CodeDesc(Mapping):
     """검사 코드 → 한 줄 설명 — 문장은 표시 언어 사전의 `<코드>.desc` 다([DD-RM-89]<!--r100471352443-->).
@@ -9665,6 +9790,7 @@ CODE_SINCE: dict[str, str] = {
     "D69": "v8.305",       # 고쳐 나가는 문서가 나눌 만큼 커졌다 ([DD-RM-86]<!--r252669589737-->)
     "W16": "v8.329",       # 이번 변경에서 연 작업이 진행 중에 없다 ([DD-RM-14]<!--r566646774720--> · SR-247)
     "W17": "v8.331",       # 변경이력 항목이 날짜로 시작하지 않는다 ([DD-RM-96]<!--r361789063150--> · SR-251)
+    "D70": "v8.333",       # 사슬 ID 분류 번호를 켠 project 의 번호 꼴 ([DD-RM-99]<!--r502980351306--> · SR-254)
 }
 HELD_MARK = "[판 거름]"                   # 옛 첫 줄의 머리 — 표지를 달기 전 출력을 읽는 쪽이 쓴다
 # 🔴 거른 지적의 첫 줄은 `check_all.HELD_LINE` 이 다시 읽는다 — 문장이 아니라 언어와 무관한 표지로 찾는다

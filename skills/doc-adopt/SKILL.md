@@ -1,6 +1,6 @@
 ---
 name: doc-adopt
-description: "Decide how to bring this documentation system into a project (seed, migrate, or follow an edition) and ask the five values only a human can answer. Use when starting on a new device or project and unsure whether to seed, migrate, or follow an edition. project 에 이 문서 체계를 «들이는 길» 을 가른다 — 장치 · 작업공간 · project 상태 세 축을 물어 doc-seed·doc-migrate·doc-edition 중 어디로 갈지 정하고, 그 앞에 서야 할 것을 먼저 세운다. 🔴 절차 전문은 담지 않는다 — 게이트와 «명령 줄» 과 «사람에게 물을 값 다섯» 만 갖는다. 주인이 없는 갈래 넷은 여기서 끝내고(이미 적용된 project 를 새 장치에서 연다 · 규격 저장소가 이 장치에 없다 · 문서가 반쯤 있다 · 작업공간 자신의 설정) 주인이 있는 갈래는 한 줄로 넘긴다. 사용 시점 — 새 장치에서 일을 시작할 때, 새 project 를 작업공간에 clone 한 직후, 이미 규격을 따르는 project 를 다른 장치에서 열 때, 규격 저장소가 이 작업공간에 없을 때, 'seed 인가 migrate 인가' 싶을 때, 'Case 몇 번인가' 싶을 때, check_all 이 «seed 를 심으면 이 단계가 살아난다» 고 알렸을 때. 🔴 어느 갈래인지 이미 안다면 그 skill 을 바로 부른다 — 이 skill 은 «모를 때» 의 자리다."
+description: "Decide how to bring this documentation system into a project (seed, migrate, or follow an edition) and ask the six values only a human can answer. Use when starting on a new device or project and unsure whether to seed, migrate, or follow an edition. project 에 이 문서 체계를 «들이는 길» 을 가른다 — 장치 · 작업공간 · project 상태 세 축을 물어 doc-seed·doc-migrate·doc-edition 중 어디로 갈지 정하고, 그 앞에 서야 할 것을 먼저 세운다. 🔴 절차 전문은 담지 않는다 — 게이트와 «명령 줄» 과 «사람에게 물을 값 여섯» 만 갖는다. 주인이 없는 갈래 넷은 여기서 끝내고(이미 적용된 project 를 새 장치에서 연다 · 규격 저장소가 이 장치에 없다 · 문서가 반쯤 있다 · 작업공간 자신의 설정) 주인이 있는 갈래는 한 줄로 넘긴다. 사용 시점 — 새 장치에서 일을 시작할 때, 새 project 를 작업공간에 clone 한 직후, 이미 규격을 따르는 project 를 다른 장치에서 열 때, 규격 저장소가 이 작업공간에 없을 때, 'seed 인가 migrate 인가' 싶을 때, 'Case 몇 번인가' 싶을 때, check_all 이 «seed 를 심으면 이 단계가 살아난다» 고 알렸을 때. 🔴 어느 갈래인지 이미 안다면 그 skill 을 바로 부른다 — 이 skill 은 «모를 때» 의 자리다."
 ---
 
 # doc-adopt — 채택의 «어느 길인가» 를 가른다
@@ -32,7 +32,7 @@ description: "Decide how to bring this documentation system into a project (seed
 | project 에 이 문서 체계를 **처음 들일** 때 · 들일 길을 모를 때 | [doc-adopt §0]<!--r322428296055--> 의 게이트로 길을 가른다 |
 | **새 장치 · 새 작업공간** 에서 규격 저장소나 skill 이 안 잡힐 때 | 게이트 `G1` · `G2` 가 먼저다 |
 | 문서는 있는데 판이 없을 때 · 판이 밀렸는지 모를 때 | 게이트 `G3` 가 `doc-migrate` · `doc-edition` 으로 보낸다 |
-| 사람에게 **물을 값** 을 모을 때 | [doc-adopt §4]<!--r307686968480--> 다섯 |
+| 사람에게 **물을 값** 을 모을 때 | [doc-adopt §4]<!--r307686968480--> 여섯 |
 
 **부르지 않는다** — 길이 이미 정해졌으면 그 skill 을 바로 부른다. 일상 문서 작업은 `doc-work` 다.
 
@@ -85,7 +85,7 @@ Test-Path C:\<작업공간>\<저장소 폴더>\documents\documentation_system
 - **사본은 고치지 않는다** — 원본은 공개본 저장소다. 다음 갱신(`/plugin marketplace update`)에 덮인다(overwrite).
 - **작업공간을 «먼저» 잰다** — G0 를 묻기 전에 아래 G2 명령으로 작업공간에 규격 저장소가 있나를 본다. 있으면 그것이 `<ai_agent_skills>` 이고 G0 는 묻지 않는다 — 깐 사본보다 그쪽이 먼저다([DD-SK-20]<!--r233496784526-->). «Base directory» 만 보고 사본으로 가지 않는다(2026-12-01 시험 회차에서 그렇게 갔다).
 
-**그래서 사람에게 물을 것이 다섯으로 준다**([doc-adopt §4]<!--r307686968480-->).
+**그래서 사람에게 물을 것이 여섯으로 준다**([doc-adopt §4]<!--r307686968480-->).
 
 **이미 어느 갈래인지 안다면 이 skill 을 건너뛴다** — 그 skill 을 바로 부르면 된다.
 
@@ -242,9 +242,9 @@ python <ai_agent_skills>\scripts\check_all.py --root <project> --quiet
 
 ---
 
-## 4. 사람에게 «물을 값» 다섯 [doc-adopt §4]<!--t307686968480-->
+## 4. 사람에게 «물을 값» 여섯 [doc-adopt §4]<!--t307686968480-->
 
-**기계가 못 답하는 것은 이 다섯뿐이다.** 게이트 셋이 나머지를 다 받는다.
+**기계가 못 답하는 것은 이 여섯뿐이다.** 게이트 셋이 나머지를 다 받는다.
 
 **자리표시자를 «채워 넣지» 않는다** — `<검토기 실행 명령>` 은
 사람에게는 「물어보라」로 읽히지만 **AI 에게는 「채워 넣어라」로 읽힌다.** 지어내면 그 장치에서 안 돈다.
@@ -256,6 +256,7 @@ python <ai_agent_skills>\scripts\check_all.py --root <project> --quiet
 | 3 | **따를 규격버전** | 채택 직후 첫 값 | 규격 저장소의 **최신 판**을 보이고 그 값으로 할지 묻는다 |
 | 4 | **project 이름** | 폴더 이름이 규격 밖일 때만 | 도구가 **멈추고 안내한다** — `--project-name` |
 | 5 | **문서 본문 언어** | seed «앞» | *「문서 본문을 어느 언어로 쓰나」* 를 묻는다 — 한국어가 아니면 값을 먼저 적고 심은 뒤 본문은 [`doc-language`](../doc-language/SKILL.md) 로 넘긴다 |
+| 6 | **분류 번호를 켤지** | seed 때만(옮기기 · 판 따라가기에서는 묻지 않는다) | *「사슬 번호의 앞 두 자리를 큰 분류, 뒤 두 자리를 그 분류 안의 순번으로 쓸까요 — 끄면 자릿수를 project 가 고릅니다」* 를 묻는다 |
 
 ```powershell
 # 1) 유형 — 인자 없이 부르면 심지 않고 셋과 «각각이 만들 것» 을 보여 준다
@@ -272,6 +273,8 @@ Get-ChildItem <ai_agent_skills>\documents\documentation_system\Changelog | Selec
 - **4 는 신설 직후가 고치기 가장 싼 시점이다** — `My-App 2026` 같은 폴더 이름은 **파일명에 공백이 든다**
 - **5 를 AI 가 짐작하지 않는다** — 사용자와 나눈 말이 영어여도 문서 언어는 따로 묻는다. 값은 `.doccheck.json` 의 `doc_language` 에 적힌다
 - **5 는 seed «앞» 에 적는다** — seed 가 그 값을 읽어 구조 낱말(구역 제목 · 머리글 표 열쇠)을 그 언어 표의 낱말로 심는다([DD-DS-30](../../documents/SDD/040_SDD_documentation_system/031_seed.md)<!--r821061272031-->). 심은 뒤에 적으면 구조 낱말이 한국어로 남는다
+- **6 은 켤 때만 적는다** — 켜면 `.doccheck.json` 에 `"chain_id_scheme": "category2_serial2"` 를 적고 `doc-seed` 가 심는 사슬 진입 파일마다 빈 분류표 절을 둔다 · 끄면 아무것도 적지 않는다([DD-SK-22]<!--r342843345185--> · 꼴은 체계 [분류번호]<!--r212515911799-->)
+- **6 의 뜻을 AI 가 채우지 않는다** — 분류표의 행(큰 분류와 그 뜻)은 사람이 정한다. 이미 번호를 매긴 project 에는 묻지 않는다(사람 결정 «새 Project에서부터»)
 
 ---
 

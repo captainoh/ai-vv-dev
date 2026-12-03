@@ -15,7 +15,7 @@ tag: t423574293312
 |------|------|
 | 무엇을 했나 | (마감 때 채운다) |
 | 결과 | (마감 때 채운다) |
-| 계획 · 진척 | [work_plan.md](work_plan.md) · [work_task.md](work_task.md) |
+| 계획 · 진척 | [work_plan.md](work_plan.md)<!--r491671465137--> · [work_task.md](work_task.md)<!--r356492420316--> |
 
 ## 변경이력
 

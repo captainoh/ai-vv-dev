@@ -173,7 +173,7 @@ tag: t471655742197
 
 계획대로 들어갔다 — 물음 여덟은 모두 권고대로 · 세 층 조정자 사슬 승인 · 화면 확인 5 항 통과 · 판 안 올림.
 계획과 달랐던 것은 [결과 보고](walkthrough.md)<!--r290986315096--> 2 절이 갖는다 — 계획 밖 파일 둘(설계 진입 파일 `implements` · `Traceability.md` §4 손 행) · `OCD` 의 같은 경계 문장 하나 · 타입 검사 못 함.
-완료 [837차](../../Project_Task/completed_811_840/entry_2026-12-02_q546_chain_review_edit_uncommitted.md)<!--r348828691115--> · 뒤따를 일 [Q-547]<!--r227733489045-->(단추 없이 바로 고치기).
+완료 [837차](../../Project_Task/completed_811_840/entry_2026-12-02_q546_chain_review_edit_uncommitted.md)<!--r348828691115--> · 뒤따를 일 [Q-547](../../Project_Task/completed_841_870/entry_2026-12-03_q547_chain_review_edit_inline.md)<!--r227733489045-->(단추 없이 바로 고치기).
 
 ## 변경이력
 

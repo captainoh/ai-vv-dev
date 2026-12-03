@@ -29,4 +29,4 @@ tag: t348828691115
 |---|---|
 | Phase | [doc_procedure 307](../../Implementation/skills/doc_procedure/feature_task/phase_307.md)<!--r333617209519--> |
 | 판 | 그대로 — 판올림 네 갈래가 다 아니다(plugin 코드와 사슬 문서뿐) |
-| 남은 것 | 단추 없이 변경 탭에서 바로 고치기 — 대기열 [Q-547]<!--r227733489045--> · 타입 검사 못 함(잠금 파일에 `typescript` 없음 — [결과 보고](../../Works/chain_review_edit_uncommitted/walkthrough.md)<!--r290986315096--> 2 절) |
+| 남은 것 | 단추 없이 변경 탭에서 바로 고치기 — 대기열 [Q-547](../completed_841_870/entry_2026-12-03_q547_chain_review_edit_inline.md)<!--r227733489045--> · 타입 검사 못 함(잠금 파일에 `typescript` 없음 — [결과 보고](../../Works/chain_review_edit_uncommitted/walkthrough.md)<!--r290986315096--> 2 절) |

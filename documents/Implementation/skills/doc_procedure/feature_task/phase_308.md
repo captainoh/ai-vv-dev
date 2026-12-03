@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-03
-status: draft
+status: closed
 tag: t817293078625
 ---
 
@@ -14,7 +14,7 @@ tag: t817293078625
 | **대기열** | `Q-547` |
 | **요구** | [SR-250]<!--r764920458037-->(그대로) — 사람은 그 창에서 미커밋 문서를 고쳐 저장한다 |
 | **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/src/editor.ts` · `obsidian/chain-review/src/engine/editdiff.ts` · `obsidian/chain-review/esbuild.config.mjs` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/engine/edit.ts` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `documents/Guide/install.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` |
-| **상태** | 진행 — 설계 4차 승인 · 코드 층(4차): 원문 상자를 걷고 변경 보기 자체를 CodeMirror 6 편집기로 · 두 번째 화면 확인 뒤 포커스 보완 · 배포(사람) · 화면 확인(조정자) 기다림 |
+| **상태** | **닫았다**(2026-12-03) — [완료 841차](../../../../Project_Task/completed_841_870/entry_2026-12-03_q547_chain_review_edit_inline.md)<!--r227733489045--> · 판 그대로 · 설계 «미정»(300 ms)은 남겼다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203` |
 
 ---
@@ -107,6 +107,7 @@ tag: t817293078625
   선택 검사도 변경 보기 안의 선택만 센다(문서 자신의 `getSelection` · 다른 칸에 남은 선택은 누르기를 막지 않는다).
   확신도: 중간 — 같은 창의 좌우 나란히에서는 됐다는 관찰을 코드만으로는 다 풀지 못했다.
   다시 화면 확인에서도 안 되면 «재현 조건 미확인» 으로 닫는다.
+  네 번째 화면 확인(앱 새로고침 뒤 새 창 · 한 줄로)에서 블록을 한 번 누르자 편집기로 바뀌었다 — 통과.
 
 #### 4차 — 잰 값(2026-12-03 · 스냅샷)
 
@@ -125,6 +126,7 @@ tag: t817293078625
   «늦지 않으면» 갈래로 읽는다.
   생성물을 통째로 바꾸는 꼴만 200 ms 가까이 걸린다.
   화면 그리기 몫은 화면 확인이 잰다 — 설계의 «미정» 을 닫는 것은 닫기 때다.
+  닫기(2026-12-03): 화면 확인에서 칠이 따라왔으나 «미정» 을 닫으려면 설계 문장을 고쳐야 해 그대로 두고 조정자에게 물었다.
 
 ### 시험
 

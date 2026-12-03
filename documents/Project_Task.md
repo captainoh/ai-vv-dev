@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 검토 화면 변경 탭에서 «고치기» 단추 없이 바로 고친다(`Q-547`) | 설계 4차 승인 · 코드 층(변경 보기 자체가 편집기) · 화면 확인 뒤 보완 둘(포커스 · 새 창 블록 누르기) — 배포 · 화면 확인 기다림 | [진척](Works/chain_review_edit_inline_q547/work_task.md)<!--r187933379622--> · [Phase 308](Implementation/skills/doc_procedure/feature_task/phase_308.md)<!--r817293078625--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -70,7 +69,8 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **811~840차** | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
+| **841~870차** | 2026-12-03 ~ | 1 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
+| 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |
 | 751~780차 | 2026-11-17 ~ 11-19 | 30 — 찼다 | [completed_751_780](Project_Task/completed_751_780.md)<!--r794636593997--> |
 | 721~750차 | 2026-11-14 ~ 11-17 | 30 — 찼다 | [completed_721_750](Project_Task/completed_721_750.md)<!--r543676638923--> |

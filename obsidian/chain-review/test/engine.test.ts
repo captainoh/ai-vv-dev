@@ -25,7 +25,7 @@ import {
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
 import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextHistoryRepo, nextQueueFolder, rulerMarks, fitColumns, fitTable, LINE_NO_COLS, tableColumns, textWidth, TABLE_CELL_CAP, TABLE_CELL_PAD_PX, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
-import { EDIT_CONTEXT, editPlan } from "../src/engine/editdiff.ts";
+import { EDIT_CONTEXT, editPlan, editWhole } from "../src/engine/editdiff.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, parseInline, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
@@ -1399,6 +1399,19 @@ test("editor colouring: unchanged runs fold to three lines each side unless «wh
   assert.deepEqual(editPlan(before, before).folds, []); // nothing changed — nothing folds, the whole text stays open
   const short = editPlan("가\n나\n다\n라\n", "가\n나\n다\n마\n");
   assert.deepEqual(short.folds, []); // three lines above the change — nothing left to fold
+});
+
+test("editor opened from the rendered form does not fold, whatever «whole file» says (design DD-SK-21 · Q-552)", () => {
+  assert.equal(editWhole(false, false), false); // raw view, «whole file» off — fold
+  assert.equal(editWhole(true, false), true); // raw view, «whole file» on
+  assert.equal(editWhole(false, true), true); // rendered form — always the whole file, «whole file» is locked
+  assert.equal(editWhole(true, true), true);
+  const rows = (n: number, w: string) => Array.from({ length: n }, (_, i) => `${w}${i + 1}`);
+  const before = [...rows(10, "위"), "옛", ...rows(10, "아래")].join("\n") + "\n";
+  const after = [...rows(10, "위"), "새", ...rows(10, "아래")].join("\n") + "\n";
+  const plan = (wholeFile: boolean, rendered: boolean) => editPlan(before, after, editWhole(wholeFile, rendered) ? null : EDIT_CONTEXT);
+  assert.deepEqual(plan(false, true).folds, []); // the reported fault: folds appeared here
+  assert.equal(plan(false, false).folds.length, 2); // turning the rendered form off follows «whole file» again
 });
 
 test("rendered form: a changed table row gets its whole table's column widths (design DD-SK-18)", () => {

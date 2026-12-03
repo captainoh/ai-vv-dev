@@ -282,6 +282,7 @@ tag: t489237488650
 | `chain_review_app` | [사슬 문서 검토 앱(aas 묶음 마) `Q-461`](chain_review_app/walkthrough.md)<!--r918581391357--> | 2026-11-17 |
 | `chain_review_base_fix` | [검토 화면(Chain Review)의 기준 가지 · 느린 첫 읽기 고침 `Q-463`](chain_review_base_fix/walkthrough.md)<!--r929617313004--> | 2026-11-17 |
 | `chain_review_edit_inline_q547` | [검토 화면 변경 탭에서 «고치기» 단추 없이 바로 고친다 `Q-547`](chain_review_edit_inline_q547/walkthrough.md)<!--r572472747365--> | 2026-12-03 |
+| `chain_review_edit_render_whole_q552` | [검토 화면 꾸민 꼴에서 연 편집기가 바뀐 곳만 보이는 결함 `Q-552`](chain_review_edit_render_whole_q552/walkthrough.md)<!--r250083448469--> | 2026-12-03 |
 | `chain_review_edit_uncommitted` | [검토 화면(Chain Review) 변경 탭에서 미커밋 문서를 고치고 저장](chain_review_edit_uncommitted/walkthrough.md)<!--r290986315096--> | 2026-12-02 |
 | `chain_review_history_repo` | [검토 화면(Chain Review) 커밋 이력이 왼쪽 위에서 고른 저장소를 따르게](chain_review_history_repo/walkthrough.md)<!--r535819734127--> | 2026-12-02 |
 | `chain_review_layout_i18n` | [Q-512 + 검토 화면 layout 개편](chain_review_layout_i18n/walkthrough.md)<!--r756853981374--> | 2026-11-25 |

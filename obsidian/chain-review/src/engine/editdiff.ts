@@ -10,6 +10,15 @@ import type { Range } from "./mdtree.ts";
 /** Lines kept on each side of a folded unchanged run — the raw view's three context lines (design DD-SK-13). */
 export const EDIT_CONTEXT = 3;
 
+/**
+ * Whether the editor shows the whole text unfolded (design DD-SK-21): «whole file» on, or opened from the rendered
+ * form — that form is always the whole file and locks «whole file» while it is on (DD-SK-18), so its editor must not
+ * fold either (Q-552). With the rendered form off the editor follows «whole file» again.
+ */
+export function editWhole(wholeFile: boolean, rendered: boolean): boolean {
+  return wholeFile || rendered;
+}
+
 /** The pause after typing before the view is coloured again — «미정» in design DD-SK-21; measured in Phase 308. */
 export const RECOLOUR_PAUSE_MS = 300;
 

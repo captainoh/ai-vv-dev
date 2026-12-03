@@ -22,6 +22,7 @@ import { isEditable, openForEdit, saveUncommitted } from "./engine/edit.ts";
 import type { EditSource } from "./engine/edit.ts";
 import { DiffEditor } from "./editor.ts";
 import type { EditPlan } from "./engine/editdiff.ts";
+import { editWhole } from "./engine/editdiff.ts";
 import type ChainReviewPlugin from "./main.ts";
 import type { RightTab } from "./main.ts";
 
@@ -1407,7 +1408,7 @@ export class ChainReviewView extends ItemView {
   private drawEditor(el: HTMLElement, head: HTMLElement, s: Selected, oldText: string, src: EditSource | null | undefined, countsEl: HTMLElement, keep: ReadingPlace | null): void {
     const key = editKey(s);
     const split = this.plugin.settings.layout === "split";
-    const whole = this.plugin.settings.wholeFile;
+    const whole = editWhole(this.plugin.settings.wholeFile, this.plugin.settings.rendered); // rendered form: no folds (Q-552)
     const t = (k: string) => this.plugin.t(k);
     const save = head.createEl("button", { text: t("chain_review.edit_save"), cls: "mod-cta" });
     save.title = t("chain_review.edit_save_title");

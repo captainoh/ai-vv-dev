@@ -1496,10 +1496,12 @@ export class ChainReviewView extends ItemView {
     if (!body) return;
     body.addClass("cr-r-editable");
     body.addEventListener("click", async (e: MouseEvent) => {
-      const at = e.target instanceof Element ? e.target : null;
+      const at = elementOf(e.target);
       if (!at || at.closest("a, button, .cr-r-link, .cr-anchor, .cr-r-mark, summary")) return;
-      const choice = this.win.getSelection();
-      if (choice && !choice.isCollapsed) return; // choosing text to copy, not starting to edit
+      const choice = body.ownerDocument.getSelection();
+      // Choosing text to copy in this view, not starting to edit. A choice left elsewhere (the lists, the head) is
+      // not this press's — it does not hold the press back.
+      if (choice && !choice.isCollapsed && choice.anchorNode && body.contains(choice.anchorNode)) return;
       const line = pressedLine(at) ?? 1;
       const key = editKey(s);
       this.rawFor = key;
@@ -2272,7 +2274,7 @@ export class ChainReviewView extends ItemView {
    */
   private pickColumn(e: MouseEvent): void {
     if (e.button !== 0) return;
-    const at = e.target instanceof Element ? e.target : null;
+    const at = elementOf(e.target);
     let side: "old" | "new" | null = null;
     const cell = at?.closest(".cr-split > .cr-cell");
     if (cell?.parentElement) side = Array.prototype.indexOf.call(cell.parentElement.children, cell) % 2 === 0 ? "old" : "new";
@@ -2336,6 +2338,15 @@ interface DiffData {
  * The new line a press in the rendered form points at (design DD-SK-21 «블록을 누르면 그 줄에서»): a block's own
  * line number on the new side or in an unchanged group; on the old side, the first new line of that group.
  */
+/**
+ * The element an event came from. Not `instanceof Element`: a leaf in a pop-out window holds elements of that
+ * window's own `Element`, and the main window's class does not match them (Obsidian's pop-out guidance — 2026-12-03
+ * third screen check: pressing a block in the rendered one-line form did nothing in a pop-out after the app reload).
+ */
+function elementOf(t: EventTarget | null): Element | null {
+  return t !== null && (t as Node).nodeType === 1 ? (t as Element) : null;
+}
+
 function pressedLine(t: Element): number | null {
   const num = (el: Element | null | undefined) => {
     const n = parseInt(el?.textContent ?? "", 10);

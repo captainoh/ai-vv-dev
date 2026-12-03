@@ -439,7 +439,7 @@ tag: t299259570106
 | DD-SK-15 | `396503242110` | DD-SK-15 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.2 화면 글의 언어 ( · · DD-SK-15) | 10 |
 | DD-SK-16 | `346509778346` | DD-SK-16 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.3 진행 상태 보기 ( · DD-SK-16) | 41 |
 | DD-SK-17 | `453156745323` | DD-SK-17 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.4 저절로 다시 읽기 ( · DD-SK-17) | 40 |
-| DD-SK-18 | `633947974302` | DD-SK-18 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.5 꾸민 꼴 보기와 제목 목록 ( · · · ·… | 89 |
+| DD-SK-18 | `633947974302` | DD-SK-18 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.5 꾸민 꼴 보기와 제목 목록 ( · · · ·… | 91 |
 | DD-SK-19 | `437622590010` | DD-SK-19 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.6 대기열 문서 보기 ( · DD-SK-19) | 42 |
 | DD-SK-20 | `233496784526` | DD-SK-20 |  | 수동 | [010_scope.md](SDD/030_SDD_skills/010_scope.md) | 1.5 자리표 `<ai_agent_skills>` 의 풀이 … | 25 |
 | DD-SK-21 | `670836111717` | DD-SK-21 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.7 미커밋 문서 고치기 ( · DD-SK-21) | 63 |
@@ -929,7 +929,7 @@ tag: t299259570106
 | Q-552 | `961470109709` | Q-552 |  | 수동 | [entry_2026-12-03_q552_chain_review_edit_render_whole.md](Project_Task/completed_841_870/entry_2026-12-03_q552_chain_review_edit_render_whole.md) | (파일) | 7 |
 | Q-553 | `599183515440` | Q-553 |  | 수동 | [entry_2026-12-03_q553_chain_id_category.md](Project_Task/completed_841_870/entry_2026-12-03_q553_chain_id_category.md) | (파일) | 14 |
 | Q-554 | `473521292594` | Q-554 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
-| Q-555 | `685290994592` | Q-555 |  | 수동 | [work_plan.md](Works/chain_review_strikethrough_q555/work_plan.md) | 1. 무엇을 바라나 | 1 |
+| Q-555 | `685290994592` | Q-555 |  | 수동 | [work_plan.md](Works/chain_review_strikethrough_q555/work_plan.md) | 1. 무엇을 바라나 | 2 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |

@@ -1,7 +1,8 @@
 // Chain Review — the view: a tree on the left, a word-level diff on the right.
 // Every piece of document text goes in as text (createEl/createSpan with `text`) — never as HTML.
 
-import { ItemView, Notice, WorkspaceLeaf } from "obsidian";
+import { ItemView, Modal, Notice, Scope, WorkspaceLeaf } from "obsidian";
+import type { App } from "obsidian";
 import * as path from "node:path";
 import { QUEUE_DOC, Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
@@ -49,6 +50,40 @@ interface Editing {
   src: EditSource;
   box: HTMLTextAreaElement;
   noteEl: HTMLElement;
+}
+
+/**
+ * A yes / no question in Obsidian's own dialog (design DD-SK-21 «묻는다»). Not the browser's `confirm`: in a
+ * pop-out window the native dialog left the text box taking no keys afterwards (2026-12-03 screen check). Closing it
+ * any other way (Esc, the cross) answers «no».
+ */
+class AskModal extends Modal {
+  private answer = false;
+  constructor(app: App, private text: string, private yes: string, private no: string, private done: (yes: boolean) => void) {
+    super(app);
+  }
+
+  onOpen(): void {
+    this.contentEl.createEl("p", { text: this.text });
+    const row = this.contentEl.createDiv({ cls: "modal-button-container" });
+    const yes = row.createEl("button", { text: this.yes, cls: "mod-cta" });
+    const no = row.createEl("button", { text: this.no });
+    yes.addEventListener("click", () => {
+      this.answer = true;
+      this.close();
+    });
+    no.addEventListener("click", () => this.close());
+    yes.focus();
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+    this.done(this.answer);
+  }
+}
+
+function ask(app: App, text: string, yes: string, no: string): Promise<boolean> {
+  return new Promise((resolve) => new AskModal(app, text, yes, no, resolve).open());
 }
 
 /** One key per uncommitted document — repository, work folder and path. */
@@ -328,9 +363,8 @@ export class ChainReviewView extends ItemView {
     this.trace("onClose");
     // Closing with unsaved edits asks (design DD-SK-21) — a closing view cannot stay, so the question is «save first?».
     const ed = this.editing;
-    if (ed && ed.box.value !== ed.src.text && this.win.confirm(this.plugin.t("chain_review.edit_save_on_close"))) {
-      await this.saveEdit();
-    }
+    const review = this.review;
+    this.dropEditKeys();
     this.editing = null;
     this.stopWatching(); // a closed view keeps no watcher (design DD-SK-17)
     this.stopTicker();
@@ -339,6 +373,20 @@ export class ChainReviewView extends ItemView {
     this.tableObs?.disconnect();
     this.tableObs = null;
     this.contentEl.empty();
+    // Asked after the view is let go — the question never holds the clean-up. Saving goes straight to the engine.
+    if (ed && review && ed.box.value !== ed.src.text) {
+      const t = (k: string) => this.plugin.t(k);
+      if (await ask(this.app, t("chain_review.edit_save_on_close"), t("chain_review.edit_save"), t("chain_review.ask_discard"))) {
+        try {
+          const r = await saveUncommitted(review, ed.sel.repo, ed.sel.worktree, ed.sel.file.path, ed.src, ed.box.value);
+          if (r.kind === "ok") new Notice(this.plugin.t("chain_review.edit_saved", { name: path.basename(ed.sel.file.path) }));
+          else if (r.kind === "changed") new Notice(t("chain_review.edit_changed_refused"));
+          else new Notice(this.plugin.t("chain_review.edit_refused", { reason: r.reason }));
+        } catch (e) {
+          new Notice(String((e as Error).message ?? e));
+        }
+      }
+    }
   }
 
   private bodyEl: HTMLElement | null = null;
@@ -688,8 +736,8 @@ export class ChainReviewView extends ItemView {
     for (const f of shown) {
       const fileRow = this.fileRow(box, f);
       if (this.selected?.commit?.sha === c.sha && this.selected.file.path === f.path) fileRow.addClass("is-selected");
-      fileRow.addEventListener("click", () => {
-        if (!this.leaveEdit()) return; // unsaved edits: ask first (DD-SK-21)
+      fileRow.addEventListener("click", async () => {
+        if (!(await this.leaveEdit())) return; // unsaved edits: ask first (DD-SK-21)
         this.selected = { repo, worktree: "", lane: "committed", file: f, commit: c };
         this.chooseQueueFolder({ kind: "commit", repo });
         this.renderTree();
@@ -791,7 +839,7 @@ export class ChainReviewView extends ItemView {
    * queue tab reads the chosen work folder's queue document (design DD-SK-19).
    */
   private async showTab(tab: RightTab): Promise<void> {
-    if (tab !== "changes" && !this.leaveEdit()) return; // unsaved edits: ask before leaving the change tab (DD-SK-21)
+    if (tab !== "changes" && !(await this.leaveEdit())) return; // unsaved edits: ask before leaving the change tab (DD-SK-21)
     if (this.plugin.settings.rightTab !== tab) {
       this.plugin.settings.rightTab = tab;
       await this.plugin.saveSettings();
@@ -1194,8 +1242,8 @@ export class ChainReviewView extends ItemView {
       for (const f of files) {
         const row = this.fileRow(laneEl, f);
         if (this.isSelected(rep.repo, wt.path, lane, f)) row.addClass("is-selected");
-        row.addEventListener("click", () => {
-          if (!this.leaveEdit()) return; // unsaved edits: ask first (DD-SK-21)
+        row.addEventListener("click", async () => {
+          if (!(await this.leaveEdit())) return; // unsaved edits: ask first (DD-SK-21)
           this.selected = { repo: rep.repo, worktree: wt.path, lane, file: f, commit: null };
           const pick: QueuePick = { kind: "document", repo: rep.repo, worktree: wt.path };
           this.chooseQueueFolder(pick);
@@ -1243,13 +1291,47 @@ export class ChainReviewView extends ItemView {
    * Before the change tab shows something else: with unsaved edits, ask whether to drop them. Returns whether the
    * caller may go on; the edit state is cleared when it may.
    */
-  private leaveEdit(): boolean {
+  private async leaveEdit(): Promise<boolean> {
     const ed = this.editing;
     if (!ed || !this.isDirty()) return true;
-    if (!this.win.confirm(this.plugin.t("chain_review.edit_discard_confirm"))) return false;
+    if (!(await this.askDiscard())) return false;
+    if (this.editing !== ed) return true;
     ed.box.value = ed.src.text; // dropped — the box shows what it last took from disk
     ed.noteEl.addClass("is-hidden");
     return true;
+  }
+
+  /** «Drop the unsaved edits?» in Obsidian's dialog — yes drops, no stays. */
+  private askDiscard(): Promise<boolean> {
+    const t = (k: string) => this.plugin.t(k);
+    return ask(this.app, t("chain_review.edit_discard_confirm"), t("chain_review.ask_discard"), t("chain_review.ask_stay"));
+  }
+
+  /**
+   * Ctrl+S / Cmd+S for the box (design DD-SK-21 — inside the box only). Obsidian's key handler runs in the window's
+   * capture phase and takes Mod+S for the editor's save before the box hears it, and a scope does not hand a matched
+   * key on to its parent — so this scope holding the one key is put up only while the box has focus.
+   */
+  private editKeys: Scope | null = null;
+  private editKeysUp = false;
+
+  private raiseEditKeys(): void {
+    if (this.editKeysUp) return;
+    if (!this.editKeys) {
+      this.editKeys = new Scope(this.app.scope);
+      this.editKeys.register(["Mod"], "s", () => {
+        void this.saveEdit();
+        return false;
+      });
+    }
+    this.app.keymap.pushScope(this.editKeys);
+    this.editKeysUp = true;
+  }
+
+  private dropEditKeys(): void {
+    if (!this.editKeysUp || !this.editKeys) return;
+    this.app.keymap.popScope(this.editKeys);
+    this.editKeysUp = false;
   }
 
   /** The box holds text the disk does not have. */
@@ -1263,6 +1345,7 @@ export class ChainReviewView extends ItemView {
 
   /** No editable document chosen: the box and its border go away. */
   private closeEditPane(): void {
+    this.dropEditKeys();
     this.editing = null;
     this.editPaneEl.empty();
     this.editPaneEl.addClass("is-hidden");
@@ -1301,6 +1384,7 @@ export class ChainReviewView extends ItemView {
   /** Build the box for a document — a plain text box holding the whole file as on disk, no editor inside. */
   private openEditPane(s: Selected, src: EditSource): void {
     const pane = this.editPaneEl;
+    this.dropEditKeys(); // the old box goes without a blur
     pane.empty();
     const head = pane.createDiv({ cls: "cr-edit-head" });
     head.createSpan({ cls: "cr-edit-label", text: this.plugin.t("chain_review.edit_box_label") });
@@ -1317,12 +1401,8 @@ export class ChainReviewView extends ItemView {
     save.addEventListener("click", () => void this.saveEdit());
     revert.addEventListener("click", () => void this.revertEdit());
     // Ctrl+S / Cmd+S inside the box only — elsewhere the key keeps its own meaning (design DD-SK-21).
-    box.addEventListener("keydown", (e: KeyboardEvent) => {
-      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== "s") return;
-      e.preventDefault();
-      e.stopPropagation();
-      void this.saveEdit();
-    });
+    box.addEventListener("focus", () => this.raiseEditKeys());
+    box.addEventListener("blur", () => this.dropEditKeys());
     pane.removeClass("is-hidden");
     this.editHandleEl.removeClass("is-hidden");
     this.applyEditWidth(this.plugin.settings.editWidth);
@@ -1350,7 +1430,8 @@ export class ChainReviewView extends ItemView {
   private async revertEdit(): Promise<void> {
     const ed = this.editing;
     if (!ed) return;
-    if (this.isDirty() && !this.win.confirm(this.plugin.t("chain_review.edit_discard_confirm"))) return;
+    if (this.isDirty() && !(await this.askDiscard())) return;
+    if (this.editing !== ed) return;
     ed.box.value = ed.src.text;
     await this.reloadEdit(ed);
   }

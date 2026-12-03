@@ -351,7 +351,7 @@ function longestWord(xs: Inline[]): number {
           run += textWidth(p);
           best = Math.max(best, run);
         });
-      } else if (x.k === "strong" || x.k === "em" || x.k === "link") walk(x.children);
+      } else if (x.k === "strong" || x.k === "em" || x.k === "del" || x.k === "link") walk(x.children);
       else run = 0; // code, anchor, line break end a word
     }
   };

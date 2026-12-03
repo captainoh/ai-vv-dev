@@ -1996,6 +1996,7 @@ export class ChainReviewView extends ItemView {
         if (labelled !== i) this.labelForTagPeek(a, refNum(x.text));
       } else if (x.k === "strong") this.drawInline(parent.createEl("strong"), x.children, side, kind);
       else if (x.k === "em") this.drawInline(parent.createEl("em"), x.children, side, kind);
+      else if (x.k === "del") this.drawInline(parent.createEl("del"), x.children, side, kind);
       else if (x.k === "link") {
         // Coloured as the theme colours links in reading view — an outside address gets the outside-link colour.
         const l = parent.createSpan({ cls: /^https?:\/\//i.test(x.href) ? "cr-r-link cr-r-link-ext" : "cr-r-link" });

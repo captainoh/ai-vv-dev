@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-555]<!--r685290994592--> 검토 화면 — 꾸민 꼴이 취소선(`~~…~~`)을 그리지 않아 철회한 요구 · 설계 항목이 철회로 보이지 않는 결함 | 계획 승인 · 설계 층 | [work_task](Works/chain_review_strikethrough_q555/work_task.md)<!--r471473464365--> |
+| [Q-555]<!--r685290994592--> 검토 화면 — 꾸민 꼴이 취소선(`~~…~~`)을 그리지 않아 철회한 요구 · 설계 항목이 철회로 보이지 않는 결함 | 코드 · 시험 끝 · 멈춤 «화면 확인» 앞 | [work_task](Works/chain_review_strikethrough_q555/work_task.md)<!--r471473464365--> · [Phase 311](Implementation/skills/doc_procedure/feature_task/phase_311.md)<!--r676865144739--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

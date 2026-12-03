@@ -11,6 +11,7 @@ export type Inline =
   | { k: "anchor"; text: string; line: number; col: number; len: number }
   | { k: "strong"; children: Inline[] }
   | { k: "em"; children: Inline[] }
+  | { k: "del"; children: Inline[] }
   | { k: "link"; href: string; children: Inline[] }
   | { k: "br" };
 
@@ -257,6 +258,18 @@ export function parseInline(s: string, line: number, col: number, br: boolean): 
       if (close > 2) {
         flush();
         out.push({ k: "strong", children: parseInline(rest.slice(2, close), line, here + 2, br) });
+        i += close + 2;
+        bufCol = col + i;
+        continue;
+      }
+    }
+    if (rest.startsWith("~~") && rest.charAt(2) !== "~" && rest.charAt(2) !== " ") {
+      // Strikethrough, read like bold within one source line (design DD-SK-18 · Q-555): no space just inside either
+      // mark; an unclosed `~~` or a single `~` (a range mark) stays text; across lines it stays text — the known limit.
+      const close = rest.indexOf("~~", 2);
+      if (close > 2 && rest.charAt(close - 1) !== " ") {
+        flush();
+        out.push({ k: "del", children: parseInline(rest.slice(2, close), line, here + 2, br) });
         i += close + 2;
         bufCol = col + i;
         continue;
@@ -606,7 +619,7 @@ export function textPieces(b: Block): Array<Extract<Inline, { line: number }>> {
   const walk = (xs: Inline[]) => {
     for (const x of xs) {
       if (x.k === "text" || x.k === "code" || x.k === "anchor") out.push(x);
-      else if (x.k === "strong" || x.k === "em" || x.k === "link") walk(x.children);
+      else if (x.k === "strong" || x.k === "em" || x.k === "del" || x.k === "link") walk(x.children);
     }
   };
   if (b.inline) walk(b.inline);

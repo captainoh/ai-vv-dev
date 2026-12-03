@@ -152,7 +152,23 @@ class BordersAndTimers(unittest.TestCase):
         self.assertNotIn("this.win.clearInterval", text)
 
 
-DEPLOY = REPO / "install" / "deploy_obsidian_plugin.ps1"
+class InlineKindsDrawn(unittest.TestCase):
+    """꾸민 꼴의 인라인 마디는 정해진 요소로만 그린다(설계 DD-SK-18) — 취소선 마디는 <del> 로(2026-12-03 Q-555).
+
+    엔진 시험은 마디를 만드는 데까지만 본다 — 그리는 쪽은 Obsidian 이 시험에 없어 소스를 읽어 단언한다.
+    """
+
+    def test_every_wrapping_kind_is_drawn_as_its_fixed_element(self):
+        text = VIEW_TS.read_text(encoding="utf-8")
+        for kind, element in (("strong", "strong"), ("em", "em"), ("del", "del")):
+            self.assertRegex(
+                text,
+                rf'x\.k === "{kind}"\) this\.drawInline\(parent\.createEl\("{element}"\), x\.children',
+                f"«{kind}» 마디는 <{element}> 로 그리고 안쪽을 다시 그린다",
+            )
+
+
+DEPLOY =REPO / "install" / "deploy_obsidian_plugin.ps1"
 PWSH = shutil.which("pwsh")
 
 

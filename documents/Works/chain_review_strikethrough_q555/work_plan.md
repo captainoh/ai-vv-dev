@@ -119,7 +119,7 @@ tag: t668786868647
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | 착수 · 경위 · 닫기 | 계획 · 진척 · 결과 보고 | 이 폴더(`Works/chain_review_strikethrough_q555/`) |
-| Phase 311(작업 단계에 연다) | 설계 [DD-SK-18]<!--r633947974302--> 한 줄 · 엔진 마디 · 화면 · 시험 | `Implementation/skills/doc_procedure/feature_task/phase_311.md` — 열 때 이 계획서로 되돌아오는 링크를 단다 |
+| Phase 311(작업 단계에 연다) | 설계 [DD-SK-18]<!--r633947974302--> 한 줄 · 엔진 마디 · 화면 · 시험 | [`Implementation/skills/doc_procedure/feature_task/phase_311.md`](../../Implementation/skills/doc_procedure/feature_task/phase_311.md)<!--r676865144739--> — 되돌아오는 링크는 그 머리글 «상위» 행이 갖는다 |
 
 ## 9. 화면 확인 목록 (사람 · 배포 뒤)
 
@@ -133,6 +133,8 @@ tag: t668786868647
 - 작업 단계 — 마디 하나와 그 갈래를 걷고 설계 한 줄을 되돌리면 원상이다(판을 올리지 않으므로 이행할 것이 없다).
 
 ## 변경이력
+
+- **2026-12-03 (3차)** — 8.1 조율표에 Phase 311 링크(Claude Opus 5.5).
 
 - **2026-12-03 (2차)** — 계획 승인 · 정할 것 셋 권고대로 · 6.3 한계 지시 · 8.1 조율표(Claude Opus 5.5).
 

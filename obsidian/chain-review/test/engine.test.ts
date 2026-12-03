@@ -1253,6 +1253,59 @@ test("mdtree: changes laid on the rendered form — a table cell word, a removed
   assert.equal(plan.oldSide.text, oldText.replace(/\n$/, ""));
 });
 
+test("mdtree: strikethrough is a fixed kind — heading, paragraph, table cell, inside bold (design DD-SK-18 · 2026-12-03 Q-555)", () => {
+  const text = [
+    "### ~~SR-0124~~ · 옛 요구 (2026-11-30 철회) [SR-0124]<!--t123456789012-->", "",
+    "**요구**: ~~옛 문장~~ — 철회 사유.", "",
+    "| a | b |", "|---|---|", "| ~~x~~ | y |", "",
+    "**~~굵은 취소~~** 와 ~~**취소 굵게**~~", "",
+  ].join("\n") + "\n";
+  const b = parseBlocks(text);
+  // The heading: the ID is struck through, the anchor stays an anchor after it.
+  const h = b.find((x) => x.kind === "heading")!.inline!;
+  assert.equal(h[0].k, "del");
+  assert.deepEqual(textPieces({ kind: "para", inline: [h[0]] } as never).map((p) => p.text), ["SR-0124"]);
+  assert.ok(h.some((x) => x.k === "anchor"));
+  // The paragraph: strong label, then the struck sentence.
+  const p = b.filter((x) => x.kind === "para")[0].inline!;
+  assert.deepEqual(p.map((x) => x.k), ["strong", "text", "del", "text"]);
+  // A table cell.
+  const row = b.filter((x) => x.kind === "row")[1];
+  assert.equal(row.cells![0][0].k, "del");
+  // Bold and strikethrough nest either way.
+  const mix = b.filter((x) => x.kind === "para")[1].inline!;
+  assert.equal(mix[0].k, "strong");
+  assert.equal((mix[0] as { children: Array<{ k: string }> }).children[0].k, "del");
+  const last = mix[mix.length - 1] as { k: string; children: Array<{ k: string }> };
+  assert.equal(last.k, "del");
+  assert.equal(last.children[0].k, "strong");
+});
+
+test("mdtree: what is not strikethrough stays text — single tilde, unclosed, spaced marks, code, crossing lines (design DD-SK-18 · Q-555)", () => {
+  const kinds = (s: string) => parseInline(s, 0, 0, false).map((x) => x.k);
+  // A single tilde is a range mark (`SR-10`~`SR-12`), never strikethrough.
+  assert.deepEqual(kinds("SR-10~SR-12 그리고 ~약~"), ["text"]);
+  // Unclosed, or a space just inside a mark: stays text.
+  assert.deepEqual(kinds("~~열림만 있다"), ["text"]);
+  assert.deepEqual(kinds("~~ 띄움 ~~"), ["text"]);
+  assert.deepEqual(kinds("~~~~"), ["text"]);
+  // Inside code it is code.
+  assert.deepEqual(parseInline("`~~a~~`", 0, 0, false).map((x) => x.k), ["code"]);
+  // Across two source lines it stays text on both — the known limit.
+  const b = parseBlocks("~~첫 줄\n둘째 줄~~\n");
+  assert.ok(b.every((x) => (x.inline ?? []).every((y) => y.k !== "del")));
+});
+
+test("mdtree: a change inside strikethrough is coloured like any other word (design DD-SK-18 · Q-555)", () => {
+  const oldText = ["**요구**: ~~옛 문장~~ 그대로.", ""].join("\n");
+  const newText = ["**요구**: ~~새 문장~~ 그대로.", ""].join("\n");
+  const plan = renderPlan(oldText, newText);
+  const neu = plan.groups.flatMap((g) => (g.kind === "changed" ? g.neu : []));
+  const piece = neu.flatMap((blk) => textPieces(blk)).find((p) => p.text.includes("새"))!;
+  assert.ok(piece, "the struck text is walked by textPieces");
+  assert.deepEqual(marksIn(piece, plan.newSide.marks).map((r) => piece.text.slice(r.from, r.to)), ["새"]);
+});
+
 test("mdtree: the engine's own comparison — lines by Myers, words inside a changed pair", () => {
   // A removed empty line and two added ones in one run (the case git's word diff cannot number — Phase 293 · 294).
   const { order } = diffTexts(["p", "", "q", ""].join("\n"), ["p", "q", "", "", "r", ""].join("\n"));

@@ -12,7 +12,7 @@ tag: t984990989939
 |------|------|
 | **대기열** | `Q-549` — 착수 때 예정 행을 지우고 닻은 1 절 제목으로 옮긴다 · 사람의 원문은 1 절 |
 | **이 걸음** | 작업 단계 — 계획 승인(물음 다섯 권고대로 · 2026-12-03) · 다음 멈춤 «설계»(SDD_RM) |
-| **변경 대상** | 계획 단계 — `documents/Works/changelog_section_h1_q549/work_plan.md` · `documents/Works/changelog_section_h1_q549/work_task.md` · `documents/Works/changelog_section_h1_q549/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 예정 `Q-549` 행 지움).<br>작업 단계 — `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(`검사 W14` 표의 «변경이력» 행 · [DD-RM-96]<!--r361789063150--> 의 «바꾸지 않는다» 줄) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `scripts/check_docs.py`(`CHANGELOG_HEADING` 두 자리 — 413행 상수와 `_build_struct_patterns`) · `scripts/surface_candidates.py`(`live_lines` 의 여는 판정 `#{1,3}` → `#{2,3}` · 닫는 판정은 그대로 · 7.1 절) · `tests/test_changelog_section_h1.py`(새 시험 파일 — H1 은 구역을 열지 않는다 · `##` 은 연다 · `check_docs` 와 `surface_candidates` 둘 다) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_314.md`(새 Phase) · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(생성물 색인). |
+| **변경 대상** | 계획 단계 — `documents/Works/changelog_section_h1_q549/work_plan.md` · `documents/Works/changelog_section_h1_q549/work_task.md` · `documents/Works/changelog_section_h1_q549/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 예정 `Q-549` 행 지움).<br>작업 단계 — `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(`검사 W14` 표의 «변경이력» 행 · [DD-RM-96]<!--r361789063150--> 의 «바꾸지 않는다» 줄) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `scripts/check_docs.py`(`CHANGELOG_HEADING` 두 자리 — 413행 상수와 `_build_struct_patterns` · 코드 단계에서 찾은 셋째 자리 `D19` 의 `CHANGELOG_HEAD` — 같은 파일 · 같은 결함) · `scripts/surface_candidates.py`(`live_lines` 의 여는 판정 `#{1,3}` → `#{2,3}` · 닫는 판정은 그대로 · 7.1 절) · `tests/test_changelog_section_h1.py`(새 시험 파일 — H1 은 구역을 열지 않는다 · `##` 은 연다 · `check_docs` 와 `surface_candidates` 둘 다) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_314.md`(새 Phase) · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(생성물 색인) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(`updated` · 변경이력 한 줄 — 판 올림 전 멈춤의 답 A) · `documents/Project_Task.md` 예정 `Q-551` 한 행(답 B). |
 | **판 올림 때 더할 파일** | 물음 4 가 «올림» 이면 — `documents/documentation_system/Changelog/` 새 항목 · `documents/documentation_system/CHANGELOG.md`(색인 · 생성물) · `documents/documentation_system/migration_table.md` · 판 열쇠 자리(`doc-edition` §A 여덟 걸음이 정한다) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · Phase 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선(늘면) |
 | **손대지 않는 것** | 변경이력 구역의 «이름» 판정(`STRICT_CHANGELOG` · `검사 W14` 의 이름 갈래) · 구역을 «닫는» 판정(같거나 높은 제목) · 변경이력 «파일»(`type: changelog`)의 본문 판정 · 다른 저장소 · 공개본 |
@@ -176,6 +176,10 @@ H1 이 구역을 여는 문서는 이 저장소 다섯 · 따르는 쪽 셋 — 
 (닫을 때 채운다)
 
 ## 변경이력
+
+- **2026-12-03 (4차)** — 판 올림 전 멈춤의 답 — A `doc_checker` 계획서 한 줄 · B 이행표 크기(`D69`)는 기준선 · 대기열 `Q-551` · C 두 커밋 · 조건 `D19` 전후 차이 실측(따르는 넷 · 이 저장소 0)(Claude Opus 5.5).
+
+- **2026-12-03 (3차)** — 코드 단계에서 같은 파일의 셋째 자리(`D19` 의 `CHANGELOG_HEAD` `#{1,3}`)를 찾아 «변경 대상» 에 더했다(Claude Opus 5.5).
 
 - **2026-12-03 (2차)** — 계획 승인 · 7.1 절 답 · 머리글 «변경 대상» 에 `surface_candidates.py` 와 새 시험 파일 · Phase `314`(Claude Opus 5.5).
 

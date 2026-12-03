@@ -410,7 +410,10 @@ CORRECTION_BANNER = re.compile(r"^\s*>.*정정")
 #    앞만 넓히면 들여쓴 변경이력이 문서 «끝까지» 열린 채 남아 뒤 본문이 통째로
 #    검사에서 빠진다. 실측: 그 상태에서 `R1` 지적 한 건이 «사라졌다» —
 #    🔴 지적이 줄어 고쳐진 것처럼 보이는 가장 위험한 형태다.
-CHANGELOG_HEADING = re.compile(r"^ {0,3}(#{1,6})\s*(변경\s*이력|변경이력|개정\s*이력|Change\s*log|Changelog)", re.I)
+# 🔴 여는 쪽은 «##» 이하만 — 문서 제목(`#`)은 구역을 열지 않는다 (2026-12-03 · Q-549 · SDD_RM `검사 W14` 표).
+#    H1 도 열던 때는 제목이 «변경이력…» 으로 시작하는 문서의 본문 전체가 구역이 되어 구역을 빼는 검사들이 침묵했다.
+#    닫는 쪽(`ANY_HEADING`)은 «#{1,6}» 그대로다 — 구역 안에서 H1 을 만나면 닫힌다.
+CHANGELOG_HEADING = re.compile(r"^ {0,3}(#{2,6})\s*(변경\s*이력|변경이력|개정\s*이력|Change\s*log|Changelog)", re.I)
 ANY_HEADING = re.compile(r"^ {0,3}(#{1,6})\s")
 
 SEVERITY_ERROR = "E"
@@ -2921,7 +2924,8 @@ FROZEN_TYPES_FOR_RANGE = frozenset({
     "work_task", "work_plan",
 })
 
-CHANGELOG_HEAD = re.compile(r"^#{1,3}\s*(변경\s?이력|📝)")
+# 여는 쪽은 «##» 이하 — 문서 제목은 구역을 열지 않는다(2026-12-03 · Q-549 · `CHANGELOG_HEADING` 주석)
+CHANGELOG_HEAD = re.compile(r"^#{2,3}\s*(변경\s?이력|📝)")
 
 
 def check_design_ranges(root: Path, docs_dir: Path) -> list[Finding]:
@@ -9861,8 +9865,8 @@ def _build_struct_patterns() -> None:
     """그 루트의 문서 언어로 구조 낱말 정규식을 다시 짓는다 — `SW.bind_root` «뒤» 에 부른다."""
     global CHANGELOG_HEADING, GLOSSARY_HEADING, STRICT_CHANGELOG, COMPLETED_SECTION, COMPLETED_HEAD
     global TRACE_ROW, DOWN_ROW, RECORD_ROW, RECORD_HEAD, UPSTREAM_LABEL, FORM_ROW, QUEUE_CELL, ADR_ORIGIN_CELL
-    CHANGELOG_HEADING = re.compile(
-        rf"^ {{0,3}}(#{{1,6}})\s*({SW.alt_any('section.changelog')}|{_WRONG_CHANGELOG_NAMES})", re.I)
+    CHANGELOG_HEADING = re.compile(   # 여는 쪽은 «##» 이하 — 위 상수의 주석(Q-549)
+        rf"^ {{0,3}}(#{{2,6}})\s*({SW.alt_any('section.changelog')}|{_WRONG_CHANGELOG_NAMES})", re.I)
     GLOSSARY_HEADING = re.compile(rf"^ {{0,3}}#{{1,6}}\s*(?:📖\s*)?{SW.alt('section.glossary')}", re.I)
     STRICT_CHANGELOG = re.compile(rf"^ {{0,3}}#{{1,6}}\s*{SW.alt('section.changelog')}{GLOSS}\s*$", re.I)
     COMPLETED_SECTION = re.compile(rf"^#{{2,3}}\s*\d*\.?\s*{SW.alt('section.done')}", re.I)

@@ -170,7 +170,8 @@ def live_lines(text: str) -> list[tuple[int, str]]:
             continue
         if fence:
             continue
-        if re.match(r"^#{1,3}\s*(변경\s?이력|📝)", line):
+        # 여는 쪽은 «##» 이하 — 문서 제목은 구역을 열지 않는다(2026-12-03 · Q-549) · 닫는 쪽은 H1 에서도 닫힌다
+        if re.match(r"^#{2,3}\s*(변경\s?이력|📝)", line):
             inch = True
         elif re.match(r"^#{1,3}\s", line):
             inch = False

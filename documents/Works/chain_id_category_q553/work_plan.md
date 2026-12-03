@@ -208,6 +208,7 @@ status: draft
 | 검사기 | `scripts/check_docs.py`(새 검사 · `CONFIG_EXTRA_KEYS`) · `hooks/doc_check_notice.py`(그 코드만 되먹임) | |
 | 시험 | `tests/`(새 검사 · 열쇠 전수 · hook 되먹임) · 시험 계획(`Integration_Test/`)은 `SDD` 뒤 판정 | |
 | skill | `skills/doc-seed/SKILL.md`(열쇠 표) · `skills/doc-adopt/SKILL.md`(물을 값 여섯째) · `skills/doc-syrs/SKILL.md`(«대역» 문단) · `skills/doc-ocd/SKILL.md`(번호 문단) | |
+| 안내서 | `documents/Guide/invocation_map.md`(«시나리오 → 진입점» 표에 `OC-0049` 행 — 진입점인 검사 · skill 이 생긴 뒤) | `OCD` 를 근거로 걸어 `OCD` 층에서 신선도가 운다(2026-12-03) — 진입점이 아직 없어 그 층에서는 고치지 않았다 |
 | 구현 진척 | `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_NN.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_NN.md` · 두 `feature_task.md`(생성물 색인) · 두 `feature_plan.md`(변경이력 한 줄) | 7.1 |
 
 ### 7.1 조율표

@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 검토 화면 변경 탭에서 «고치기» 단추 없이 바로 고친다(`Q-547`) | 코드 — 멈춤 «설계» 승인 · 다음 멈춤 «화면 확인»(배포 · 확인은 사람) | [진척](Works/chain_review_edit_inline_q547/work_task.md)<!--r187933379622--> |
+| 검토 화면 변경 탭에서 «고치기» 단추 없이 바로 고친다(`Q-547`) | 설계(SDD 0512) 승인 · 코드 층 끝 — 다음 멈춤 «화면 확인»(배포 · 확인은 사람) | [진척](Works/chain_review_edit_inline_q547/work_task.md)<!--r187933379622--> · [Phase 308](Implementation/skills/doc_procedure/feature_task/phase_308.md)<!--r817293078625--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

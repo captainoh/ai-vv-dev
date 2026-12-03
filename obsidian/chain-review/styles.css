@@ -410,21 +410,28 @@
   -webkit-user-select: none;
 }
 
-/* Editing an uncommitted document (design DD-SK-21): one plain text box holding the whole original — the one place
-   in this view that takes typing and paste. Theme variables only. */
+/* The source box of an uncommitted document (design DD-SK-21): beside the change view, one plain text box holding the
+   whole original — the one place in this view that takes typing and paste. Its border sets its width like the heading
+   list's (design DD-SK-13 border norm). Theme variables only. */
+.cr-edit-handle { flex: 0 0 5px; cursor: col-resize; touch-action: none; }
+.cr-edit-handle:hover,
+.cr-edit-handle.is-dragging,
+.cr-edit-handle:focus-visible { background: var(--interactive-accent); outline: none; }
+.cr-edit-pane { flex: 0 0 var(--cr-edit-w, 440px); min-width: 0; display: flex; flex-direction: column; border-left: 1px solid var(--background-modifier-border); }
+.cr-edit-handle.is-hidden, .cr-edit-pane.is-hidden { display: none; }
+.cr-edit-head { display: flex; align-items: center; gap: 4px; padding: 4px 8px; }
+.cr-edit-label { flex: 1 1 auto; font-weight: var(--font-semibold); }
 .cr-edit-box {
-  display: block;
-  width: calc(100% - 24px);
-  min-height: 60vh;
-  margin: 6px 12px 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 8px 8px;
   font-family: var(--font-monospace);
   font-size: var(--font-ui-small);
   line-height: 1.5;
   white-space: pre;
   overflow: auto;
-  resize: vertical;
+  resize: none;
   user-select: text;
   -webkit-user-select: text;
 }
 .cr-edit-note.is-hidden { display: none; }
-.cr-diff-head .cr-edit-btn { margin-left: 4px; }

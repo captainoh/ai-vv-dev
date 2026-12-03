@@ -24,7 +24,7 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextHistoryRepo, nextQueueFolder, rulerMarks, fitColumns, fitTable, LINE_NO_COLS, tableColumns, textWidth, TABLE_CELL_CAP, TABLE_CELL_PAD_PX, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextHistoryRepo, nextQueueFolder, rulerMarks, fitColumns, fitTable, LINE_NO_COLS, tableColumns, textWidth, TABLE_CELL_CAP, TABLE_CELL_PAD_PX, viewChoices, MIN_SPLIT_COLUMN, MIN_EDIT_WIDTH, clampEditWidth } from "../src/engine/layout.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, parseInline, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
@@ -1359,6 +1359,15 @@ test("layout: the heading list's width keeps its minimum and the body's (design 
   assert.equal(clampTocWidth(200, 300), MIN_TOC_WIDTH); // too narrow for both — the list keeps its minimum
 });
 
+test("layout: the source box's width keeps its minimum and the change view's (design DD-SK-21 · DD-SK-13 border norm)", () => {
+  assert.equal(clampEditWidth(null, 1200), null); // never moved / Home → the default width
+  assert.equal(clampEditWidth(Number.NaN, 1200), null);
+  assert.equal(clampEditWidth(50, 1200), MIN_EDIT_WIDTH);
+  assert.equal(clampEditWidth(500, 1200), 500);
+  assert.equal(clampEditWidth(1100, 1200), 1200 - MIN_DIFF_WIDTH); // the change view keeps its minimum
+  assert.equal(clampEditWidth(300, 300), MIN_EDIT_WIDTH); // too narrow for both — the box keeps its minimum
+});
+
 test("rendered form: a changed table row gets its whole table's column widths (design DD-SK-18)", () => {
   const head = "| 날짜 | 누가 | 무엇 |\n|---|---|---|\n";
   const oldText = `# 표\n\n${head}| 1 | 가 | 짧은 글 |\n| 2 | 나 | 옛 줄 |\n| 3 | 다 | 그대로 |\n`;
@@ -1650,10 +1659,10 @@ test("review: save an uncommitted document — that file only, .git untouched, a
 
     // Edit and save: only that file changes.
     const src = await openForEdit(review, fx.repo, fx.repo, ocd);
-    assert.deepEqual(await saveUncommitted(review, fx.repo, fx.repo, ocd, src, src.text + "\n사람이 더한 줄.\n"), { kind: "ok" });
+    assert.equal((await saveUncommitted(review, fx.repo, fx.repo, ocd, src, src.text + "\n사람이 더한 줄.\n")).kind, "ok");
     assert.ok(readFileSync(path.join(fx.repo, ocd), "utf8").endsWith("사람이 더한 줄.\n"));
     const src2 = await openForEdit(review, fx.repo, fx.repo, fresh);
-    assert.deepEqual(await saveUncommitted(review, fx.repo, fx.repo, fresh, src2, "# 새 조각 고침\n"), { kind: "ok" });
+    assert.equal((await saveUncommitted(review, fx.repo, fx.repo, fresh, src2, "# 새 조각 고침\n")).kind, "ok");
     assert.equal(readFileSync(path.join(fx.repo, fresh), "utf8"), "# 새 조각 고침\n");
 
     // Changed since the box opened (a worker AI session wrote it): nothing written.
@@ -1675,6 +1684,30 @@ test("review: save an uncommitted document — that file only, .git untouched, a
     await assert.rejects(openForEdit(review, fx.repo, fx.repo, "documents/Traceability.md"), PathRefused);
 
     assert.deepEqual([...snapshot(gitDir).entries()].sort(), [...before.entries()].sort()); // no git, no lock file
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test("review: two saves in a row — the box takes the saved text as its base, so the second save writes too (DD-SK-21)", async () => {
+  const fx = plant();
+  try {
+    const review = new Review([fx.repo]);
+    await review.refresh();
+    const ocd = "documents/OCD/000_OCD.md";
+    put(fx.repo, ocd, "﻿# 운용\r\n첫 줄\r\n"); // BOM and CRLF — the base must keep the written form
+    const src = await openForEdit(review, fx.repo, fx.repo, ocd);
+    const first = await saveUncommitted(review, fx.repo, fx.repo, ocd, src, "# 운용\n첫 고침\n");
+    assert.equal(first.kind, "ok");
+    if (first.kind !== "ok") return;
+    assert.equal(first.src.raw, readFileSync(path.join(fx.repo, ocd), "utf8")); // the new base is the file as written
+    assert.deepEqual([first.src.text, first.src.eol, first.src.bom], ["# 운용\n첫 고침\n", "\r\n", true]);
+    // The second save compares with the text the box last took (after the first save) — not with the first opening.
+    const second = await saveUncommitted(review, fx.repo, fx.repo, ocd, first.src, "# 운용\n둘째 고침\n");
+    assert.equal(second.kind, "ok");
+    assert.equal(readFileSync(path.join(fx.repo, ocd), "utf8"), "﻿# 운용\r\n둘째 고침\r\n");
+    // Comparing with the first opening instead would refuse it — the false refusal the base rule prevents.
+    assert.deepEqual(await saveUncommitted(review, fx.repo, fx.repo, ocd, src, "# 운용\n셋째\n"), { kind: "changed" });
   } finally {
     rmSync(fx.root, { recursive: true, force: true });
   }

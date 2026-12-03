@@ -7,9 +7,12 @@ import { readFile, writeFile } from "node:fs/promises";
 
 import { PathRefused, type FileChange, type Lane, type Review } from "./collect.ts";
 
-/** What the edit box was opened from: the raw file as read, and the line-end and BOM form to write back. */
+/**
+ * What the source box last took from disk: the raw file as read, and the line-end and BOM form to write back.
+ * The box takes it when its document is chosen, when a re-read brings a new text, and after a save (DD-SK-21).
+ */
 export interface EditSource {
-  /** The file exactly as read when the box opened — compared again right before writing. */
+  /** The file exactly as the box last took it — compared again right before writing. */
   raw: string;
   /** The text the box shows: BOM taken off, CRLF turned into LF (a text box gives LF back). */
   text: string;
@@ -18,7 +21,7 @@ export interface EditSource {
 }
 
 export type SaveResult =
-  | { kind: "ok" }
+  | { kind: "ok"; src: EditSource } // written — `src` is what the box now holds as on disk, the next save's base
   | { kind: "changed" } // the file is not what the box was opened from — nothing written
   | { kind: "refused"; reason: string }; // not an editable file — nothing written
 
@@ -53,14 +56,14 @@ function editablePath(review: Review, repo: string, worktree: string, rel: strin
   return abs;
 }
 
-/** Open the box: read the listed uncommitted Markdown file as it is on disk now. */
+/** Fill the box: read the listed uncommitted Markdown file as it is on disk now. */
 export async function openForEdit(review: Review, repo: string, worktree: string, rel: string): Promise<EditSource> {
   return toBox(await readFile(editablePath(review, repo, worktree, rel), "utf8"));
 }
 
 /**
- * Save the box. Right before writing, read the file again and compare it with what the box was opened from:
- * if anything changed in between (a worker AI session wrote it), write nothing and say so — no merging.
+ * Save the box. Right before writing, read the file again and compare it with what the box last took from disk
+ * (`src`): if anything changed in between (a worker AI session wrote it), write nothing and say so — no merging.
  * Otherwise write that one file, keeping its line ends and BOM. No temp file and rename: a temp file would
  * show in the work folder's `git status` and wake the watchers for a moment.
  */
@@ -82,6 +85,7 @@ export async function saveUncommitted(
     throw e;
   }
   if (now !== src.raw) return { kind: "changed" };
-  await writeFile(abs, fromBox(text, src), "utf8");
-  return { kind: "ok" };
+  const written = fromBox(text, src);
+  await writeFile(abs, written, "utf8");
+  return { kind: "ok", src: toBox(written) };
 }

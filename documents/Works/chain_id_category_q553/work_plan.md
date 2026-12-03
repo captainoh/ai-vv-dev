@@ -203,7 +203,7 @@ status: draft
 | 체계 | `documents/documentation_system/980_glossary.md` · `templates.md` | 낱말(분류 번호 · 분류표) · 작성예시 |
 | 체계(판) | `CHANGELOG.md` · `Changelog/` · `migration_table.md` · 이 저장소 `.doccheck.json` 의 `doc_system_version` | 판 올림(`doc-edition` §A) |
 | `OCD` | `documents/OCD/000_OCD_ai_agent_skills/060_adopt_publish.md`(운용 [OC-0013]<!--r569795094030--> 한 걸음 · 새 시나리오 한 편 — 자리는 그 층에서 확정) · `documents/OCD/CHANGELOG.md` | 5 절 |
-| `SyRS` | `documents/SyRS/000_SyRS_ai_agent_skills/`(감시 쪽 파일 — 그 층에서 확정) · `documents/SyRS/CHANGELOG.md` | 새 요구 하나 이상 |
+| `SyRS` | `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md`(그 층에서 확정 — 이웃 [SR-77]<!--r782320190186--> · [SR-142]<!--r886899020309--> 과 겹침을 같은 파일에서 본다) · 진입 파일 `documents/SyRS/000_SyRS_ai_agent_skills.md`(`implements` 에 `OC-0049`) · 원천 표 `000_SyRS_ai_agent_skills/070_sources.md` · `documents/Traceability.md` §4.1(이행 선언 행) · `documents/SyRS/CHANGELOG.md` | 새 요구 여섯 — 진입 파일 · 원천 표 · 이행 선언은 `SyRS` 층에서 처음 이름을 적었다(2026-12-03) |
 | `SDD` | `documents/SDD/020_SDD_rule_monitoring/`(검사 · 열쇠 · hook 되먹임) · `documents/SDD/030_SDD_skills/050_procedures.md`(`doc-seed` · `doc-adopt`) · 두 `CHANGELOG.md` | 새 설계 항목 |
 | 검사기 | `scripts/check_docs.py`(새 검사 · `CONFIG_EXTRA_KEYS`) · `hooks/doc_check_notice.py`(그 코드만 되먹임) | |
 | 시험 | `tests/`(새 검사 · 열쇠 전수 · hook 되먹임) · 시험 계획(`Integration_Test/`)은 `SDD` 뒤 판정 | |

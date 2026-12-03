@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-03
-status: draft
+status: closed
 tag: t770294322083
 ---
 
@@ -14,7 +14,7 @@ tag: t770294322083
 | **대기열** | `Q-553` |
 | **이행** | 스킬 층 설계 [DD-SK-22]<!--r342843345185-->(`doc-adopt` 가 물을 값 여섯째로 묻고 `doc-seed` 가 켜면 열쇠와 빈 분류표를 심는다) |
 | **변경 대상** | `skills/doc-seed/SKILL.md`(열쇠 표) · `skills/doc-adopt/SKILL.md`(물을 값 여섯째) · `skills/doc-syrs/SKILL.md`(«대역» 문단) · `skills/doc-ocd/SKILL.md`(번호 문단) |
-| **상태** | 열었다(2026-12-03) |
+| **상태** | **닫았다**(2026-12-03) — [완료 843차](../../../../Project_Task/completed_841_870/entry_2026-12-03_q553_chain_id_category.md)<!--r599183515440--> · 판 `v8.333` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203-3` |
 
 ### 조정 기록
@@ -34,6 +34,8 @@ tag: t770294322083
 - **`doc-syrs` · `doc-ocd`** — ID 표의 «자릿수» 행 아래에 «분류 번호를 켠 project» 한 행 — 꼴은 체계 분류번호 소절이 갖는다(옮겨 적지 않는다).
 
 ## 변경이력
+
+- **2026-12-03 (2차)** — 닫았다 — 완료 843차 · 사람 «Q-553 통과»(조정자 전달 2026-12-03). Claude (Opus 5.5).
 
 - **2026-12-03** — 열었다(skill 층). Claude (Opus 5.5).
 

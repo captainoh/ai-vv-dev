@@ -641,6 +641,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-12-03 (3차)** — [Phase 315](feature_task/phase_315.md)<!--r409799896155--> 를 닫았다 — 완료 843차 · 대기열 `Q-553` 닫음(Claude Opus 5.5).
+
 - **2026-12-03 (2차)** — [Phase 315](feature_task/phase_315.md)<!--r409799896155--> 를 열었다 — `검사 D70`(사슬 ID 분류 번호 · 켠 project 에서만) · `hook H2` 되먹임 · `implements` 에 [DD-RM-97]<!--r908782207240--> ~ [DD-RM-100]<!--r209476241043-->(대기열 `Q-553` · Claude Opus 5.5).
 
 - **2026-12-03** — [Phase 314](feature_task/phase_314.md)<!--r566307058248--> 를 열었다 — 문서 제목(`#`)은 변경이력 구역을 열지 않는다(`CHANGELOG_HEADING` · `D19` 의 `CHANGELOG_HEAD` · `surface_candidates.live_lines` 의 여는 판정) · `implements` 그대로(설계 [DD-RM-14]<!--r566646774720--> `검사 W14` 행 · [DD-RM-96]<!--r361789063150-->)(대기열 `Q-549` · Claude Opus 5.5).

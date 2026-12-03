@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-03
-status: draft
+status: closed
 tag: t409799896155
 ---
 
@@ -14,7 +14,7 @@ tag: t409799896155
 | **대기열** | `Q-553` |
 | **이행** | 감시 설계 [DD-RM-97]<!--r908782207240-->(설정 열쇠 `chain_id_scheme`) · [DD-RM-98]<!--r315226277865-->(분류표와 선언 표지) · [DD-RM-99]<!--r502980351306-->(`검사 D70`) · [DD-RM-100]<!--r209476241043-->(`hook H2` 가 `D70` 을 되먹인다) |
 | **변경 대상** | `scripts/check_docs.py`(새 검사 · `CONFIG_EXTRA_KEYS` · 코드 등재) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `hooks/doc_check_notice.py`(`FEEDBACK_PREFIX`) · 새 시험 `tests/test_check_chain_id_scheme.py` · 규격 `041_chain.md` · `051_checks.md` · `980_glossary.md` · `templates.md` · 판 올림(`CHANGELOG.md` · `Changelog/` · `migration_table.md` · `.doccheck.json`) · `Guide/invocation_map.md`(`OC-0049` 행) · 계획 밖 둘 — `skills/doc-verify/SKILL.md`(doc-verify 의 검사 코드 표) · `Guide/system_internals.md`(Guide 코드 표) · 신선도 맞춤 셋 — `Guide/system_internals.md` · `Guide/system_internals/041_hook_deep_dive.md`(둘 다 `FEEDBACK_PREFIX` 인용) · `SDD/020_SDD_rule_monitoring/050_thresholds.md`(열쇠 표 한 행) — 조정자 허락 2026-12-03 · 등재처 둘은 검사 D3 가 «등재처 전부» 를 요구한다 · 선례 `Q-548` Phase 313 · 조정자 허락 2026-12-03(조정 쪽 판단 · 위임 «aas 위임 다시 줌» 안) |
-| **상태** | 열었다(2026-12-03) |
+| **상태** | **닫았다**(2026-12-03) — [완료 843차](../../../../Project_Task/completed_841_870/entry_2026-12-03_q553_chain_id_category.md)<!--r599183515440--> · 판 `v8.333` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203-3` |
 
 ### 조정 기록
@@ -51,6 +51,8 @@ tag: t409799896155
 | 두 진입점 · 등재 · 되먹임 | `run_one` 과 `run` 이 같은 답 · 코드 등재 · 열쇠 전수 · `FEEDBACK_PREFIX` 가 `D70` 만 더 받는다 |
 
 ## 변경이력
+
+- **2026-12-03 (2차)** — 닫았다 — 완료 843차 · 사람 «Q-553 통과»(조정자 전달 2026-12-03). Claude (Opus 5.5).
 
 - **2026-12-03** — 열었다(코드 층) · 신선도 STALE 16 중 13 을 읽고 찍었다 — 새 설계 조각 · `031_hook_doc` 한 줄과 어긋나는 문장이 없다 · `invocation_map` 셋은 `OC-0049` 행을 쓴 뒤 찍는다. Claude (Opus 5.5).
 

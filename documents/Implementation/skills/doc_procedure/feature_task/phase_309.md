@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-03
-status: draft
+status: closed
 tag: t918045642108
 ---
 
@@ -14,7 +14,7 @@ tag: t918045642108
 | **대기열** | `Q-552` |
 | **요구** | [SR-250]<!--r764920458037-->(그대로) — 사람은 그 창에서 미커밋 문서를 고쳐 저장한다 |
 | **변경 대상** | `obsidian/chain-review/src/engine/editdiff.ts` · `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/test/engine.test.ts` · `documents/Implementation/skills/doc_procedure/feature_plan.md` |
-| **상태** | 진행 — 코드 · 시험 · 빌드 · 배포 · 화면 확인 끝 · 들이기 기다림 |
+| **상태** | **닫았다**(2026-12-03) — [완료 842차](../../../../Project_Task/completed_841_870/entry_2026-12-03_q552_chain_review_edit_render_whole.md)<!--r961470109709--> · 판 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203-2` |
 
 ---

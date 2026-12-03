@@ -94,7 +94,7 @@ tag: t491671465137
   - `OC-0014`(문서를 가진 project 를 옮긴다)는 건드리지 않는다 — 이미 매긴 번호가 있는 project 라 켜지 않는다(사람의 전제).
 - **`SyRS` 확정** — 요구는 감시 쪽 하나(켜진 저장소에서 꼴 어김을 환기 · 쓰는 순간과 `check_all`)를 신설하고, 들이기 때 켤지 묻는 것이 «보장» 인지는 `doc-syrs` 로 판정한다(skill 절차면 요구 아님).
 - `SDD` — 검사 설계 항목(`020_SDD_rule_monitoring`)과 skill 쪽(`030_SDD_skills` 의 `doc-seed` · `doc-adopt`) 자리를 판정한다.
-- 시험 계획(`Integration_Test/`) — 되풀이 접점 시험이 생기는지는 `SDD` 뒤에 본다.
+- 시험 계획(`Integration_Test/`) — **열지 않는다**(`SDD` 뒤 판정 · 2026-12-03). 새 접점은 검사 `D70` 과 편집 직후 hook 의 되먹임 하나인데, 같은 저장소 안의 두 모듈이 맞물리는 자리라 단위 시험(`tests/`)이 hook 에 문서를 먹여 받는다 — 배포 · 새 CLI 때마다 되풀이되는 접점 시험이 아니다([체계 §4.7.1]<!--r735190863423-->). 들일 때 묻는 차례는 skill 절차라 기계 시험의 대상이 아니다. 앞선 같은 꼴의 판정: 대기열 `Q-548`(`검사 W17`).
 
 ## 6. 정할 것 여섯 — 권고 · 다른 안 · 근거 · 확신도
 
@@ -207,7 +207,7 @@ tag: t491671465137
 | `SyRS` | `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md`(그 층에서 확정 — 이웃 [SR-77]<!--r782320190186--> · [SR-142]<!--r886899020309--> 과 겹침을 같은 파일에서 본다) · 진입 파일 `documents/SyRS/000_SyRS_ai_agent_skills.md`(`implements` 에 `OC-0049`) · 원천 표 `000_SyRS_ai_agent_skills/070_sources.md` · `documents/Traceability.md` §4.1(이행 선언 행) · `documents/SyRS/CHANGELOG.md` | 새 요구 여섯 — 진입 파일 · 원천 표 · 이행 선언은 `SyRS` 층에서 처음 이름을 적었다(2026-12-03) |
 | `SDD` | `documents/SDD/020_SDD_rule_monitoring/`(새 조각 `270_chain_id_scheme.md` · `031_hook_doc.md` 등급 축 한 줄 · `980_glossary.md`) · `documents/SDD/030_SDD_skills/050_procedures.md`(`doc-seed` · `doc-adopt`) · 두 `CHANGELOG.md` · 진입 파일 `documents/SDD/020_SDD_rule_monitoring.md` · `documents/SDD/030_SDD_skills.md`(`implements` · 파일 지도) · `documents/Traceability.md` §4.2 | 새 설계 항목 — 진입 파일 둘과 이행 선언은 `SDD` 층에서 처음 이름을 적었다(2026-12-03) |
 | 검사기 | `scripts/check_docs.py`(새 검사 · `CONFIG_EXTRA_KEYS`) · `hooks/doc_check_notice.py`(그 코드만 되먹임) | |
-| 시험 | `tests/`(새 검사 · 열쇠 전수 · hook 되먹임) · 시험 계획(`Integration_Test/`)은 `SDD` 뒤 판정 | |
+| 시험 | `tests/`(새 검사 · 열쇠 전수 · hook 되먹임) · 시험 계획(`Integration_Test/`)은 열지 않는다(5 절 · 2026-12-03) | |
 | skill | `skills/doc-seed/SKILL.md`(열쇠 표) · `skills/doc-adopt/SKILL.md`(물을 값 여섯째) · `skills/doc-syrs/SKILL.md`(«대역» 문단) · `skills/doc-ocd/SKILL.md`(번호 문단) | |
 | 안내서 | `documents/Guide/invocation_map.md`(«시나리오 → 진입점» 표에 `OC-0049` 행 — 진입점인 검사 · skill 이 생긴 뒤) | `OCD` 를 근거로 걸어 `OCD` 층에서 신선도가 운다(2026-12-03) — 진입점이 아직 없어 그 층에서는 고치지 않았다 |
 | 구현 진척 | `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_NN.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_NN.md` · 두 `feature_task.md`(생성물 색인) · 두 `feature_plan.md`(변경이력 한 줄) | 7.1 |
@@ -217,8 +217,8 @@ tag: t491671465137
 | Phase | 무엇 | 자리 |
 |---|---|---|
 | 계획 · 경위 | 이 계획서 · 진척 · `walkthrough` | `Works/chain_id_category_q553/` |
-| 검사 Phase(번호는 작업 단계에서 `--next`) | 규격 문단 · 검사 · hook 되먹임 · 시험 · 판 올림 | `Implementation/rule_monitoring/doc_checker/` |
-| skill Phase(번호는 작업 단계에서 `--next`) | `doc-seed` · `doc-adopt` · `doc-syrs` · `doc-ocd` | `Implementation/skills/doc_procedure/` |
+| 검사 [Phase 315](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_315.md)<!--r409799896155--> | 규격 문단 · 검사 · hook 되먹임 · 시험 · 판 올림 | `Implementation/rule_monitoring/doc_checker/` |
+| skill [Phase 310](../../Implementation/skills/doc_procedure/feature_task/phase_310.md)<!--r770294322083--> | `doc-seed` · `doc-adopt` · `doc-syrs` · `doc-ocd` | `Implementation/skills/doc_procedure/` |
 
 - Phase 파일은 그 Phase 를 여는 커밋에서 만들고 이 표에 링크를 단다 — Phase 쪽은 머리글에서 이 계획서를 되가리킨다.
 

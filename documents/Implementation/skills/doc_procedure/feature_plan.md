@@ -37,7 +37,7 @@ source:
 implements: [DD-DS-30, DD-SK-01, DD-SK-02, DD-SK-03, DD-SK-04, DD-SK-05,
              DD-SK-06, DD-SK-07, DD-SK-08, DD-SK-09, DD-SK-10, DD-SK-11, DD-SK-12,
              DD-SK-13, DD-SK-14, DD-SK-15, DD-SK-16, DD-SK-17, DD-SK-18, DD-SK-19,
-             DD-SK-20, DD-SK-21]
+             DD-SK-20, DD-SK-21, DD-SK-22]
 ---
 
 # 문서 절차 스킬 묶음 — 계획
@@ -170,6 +170,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-12-03 (9차)** — [Phase 310](feature_task/phase_310.md)<!--r770294322083--> 를 열었다 — 설계 [DD-SK-22]<!--r342843345185-->(들일 때 분류 번호를 켤지 묻는다)를 이룬다 · 대기열 `Q-553`(Claude Opus 5.5).
 
 - **2026-12-03 (8차)** — [Phase 309](feature_task/phase_309.md)<!--r918045642108--> 를 닫았다 — 완료 842차 · 대기열 `Q-552` 닫음(Claude Opus 5.5).
 

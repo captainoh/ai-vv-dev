@@ -174,29 +174,29 @@
     "documents/SDD/020_SDD_rule_monitoring/060_helper.md": "b0d344434f4588e3310877e6fdcf6a4135eb509ac34102fba0ec81067df35420"
   },
   "documents/Implementation/rule_monitoring/hooks/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": "0b887646240412b480bf07e33b58822267a969a868cdef2c545aa385f63d8d5e",
+    "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": "054a5bd0696c35c88ca01e525a091fd7c92bae0e7bd31fe53af5bf78b6767f3f",
     "documents/SDD/020_SDD_rule_monitoring/033_hook_code.md": "41ec9f78742d5761307c3948b8f4ba1a0d851be69a8fb6f676bf30c1c20b52fc",
     "documents/SDD/020_SDD_rule_monitoring/034_hook_session.md": "3bdc4bb8f85abc5d233e3210a0d3570ef3bb25dfd5227d4eda8c70ec6ab60873",
     "documents/SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md": "7664f47bde1dedd0c265d55e8b36edc84baab855b6cea5a9d637d71b594b45f9"
   },
   "documents/Implementation/rule_monitoring/regression_tests/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring.md": "d564562526c9ebe29133e93160800f6d7c2bcb9515543d8cdcf0298087cf9f2d",
-    "documents/SDD/020_SDD_rule_monitoring/": "3d945b0669d41396328413e72339f437463592c1f12ab1db4346143bd69d5499"
+    "documents/SDD/020_SDD_rule_monitoring.md": "58fb57385bc7c12b12657fc7e1aeaab445bf109b7e0dd163e3289fd4d5c76488",
+    "documents/SDD/020_SDD_rule_monitoring/": "279564dd7a0112e0d489b9a53cd54b4c64295ab4c0d3b9c8416f80ba914c08c5"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/040_relation.md": "89c9c4f9897f405b508fb06a6e96cf1629647e5c09964ecad36e684e05fd1e6c",
     "documents/change_contract.common.yaml": "66c8e31ee56435fa420cce7d0a808187282df832992db7eaea923ef0ca5da476"
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
-    "documents/SDD/020_SDD_rule_monitoring.md": "d564562526c9ebe29133e93160800f6d7c2bcb9515543d8cdcf0298087cf9f2d",
-    "documents/SDD/020_SDD_rule_monitoring/": "3d945b0669d41396328413e72339f437463592c1f12ab1db4346143bd69d5499"
+    "documents/SDD/020_SDD_rule_monitoring.md": "58fb57385bc7c12b12657fc7e1aeaab445bf109b7e0dd163e3289fd4d5c76488",
+    "documents/SDD/020_SDD_rule_monitoring/": "279564dd7a0112e0d489b9a53cd54b4c64295ab4c0d3b9c8416f80ba914c08c5"
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/010_categories.md": "419324fd821da923c8ff8a9c1cb86b487ea014537c1e6a41aac5dc515d324ef3",
-    "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": "0b887646240412b480bf07e33b58822267a969a868cdef2c545aa385f63d8d5e"
+    "documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md": "054a5bd0696c35c88ca01e525a091fd7c92bae0e7bd31fe53af5bf78b6767f3f"
   },
   "documents/Implementation/skills/doc_procedure/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "d21eb9442bfe7034f59afb480aa3f4dc171700a0b5a93dc3f7f3cdde124bfbcb",
+    "documents/SDD/030_SDD_skills.md": "8330aa31c4d5a0c83da3ab308dc9964d92d1d425353b5f549a864b8b29a00156",
     "skills/doc-work/SKILL.md": "5c5b08ca47bf06288dab055cd83c957d6894ec68422022cba71af0d18dbd852f",
     "skills/doc-work/references/skeleton.md": "15e7b28897826fe7668d600e705de839500e425549f9776a3f3088cfb2915ae6",
     "skills/doc-work/references/tag_generators.md": "b8aad72c4878aeb51e86d6fa0ffb117169c45c8785db7f4217a2eff1d587d045",
@@ -226,19 +226,19 @@
     "skills/doc-coordinate/references/worker_names.md": "50810a68efda1c1275d98d79be9b94efb4a01ee8187fcda314e9ff2fefd1a4f5",
     "obsidian/chain-review/src/": "67caa7ea21625d4c326b804a7d76baa35f0f908c58675c6ea228e2893cad4aa0",
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21",
-    "documents/SDD/030_SDD_skills/": "950743e665c142f02f8f943c5868501fae5231ff5d0afb8a85a41af46468da77"
+    "documents/SDD/030_SDD_skills/": "a0e4e9489585fe0378586cae493e92291af7351b60677db7bc35318e33914706"
   },
   "documents/Implementation/skills/pandoc_slide/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "d21eb9442bfe7034f59afb480aa3f4dc171700a0b5a93dc3f7f3cdde124bfbcb",
+    "documents/SDD/030_SDD_skills.md": "8330aa31c4d5a0c83da3ab308dc9964d92d1d425353b5f549a864b8b29a00156",
     "skills/pandoc-slide-optimizer/SKILL.md": "9a46604790f5bfaaeede7eaba2393cf7e72f718976dc523adb28a05a54fdff63",
-    "documents/SDD/030_SDD_skills/": "950743e665c142f02f8f943c5868501fae5231ff5d0afb8a85a41af46468da77"
+    "documents/SDD/030_SDD_skills/": "a0e4e9489585fe0378586cae493e92291af7351b60677db7bc35318e33914706"
   },
   "documents/Implementation/skills/repo_ops/feature_plan.md": {
-    "documents/SDD/030_SDD_skills.md": "d21eb9442bfe7034f59afb480aa3f4dc171700a0b5a93dc3f7f3cdde124bfbcb",
+    "documents/SDD/030_SDD_skills.md": "8330aa31c4d5a0c83da3ab308dc9964d92d1d425353b5f549a864b8b29a00156",
     "skills/subtree-absorb/SKILL.md": "ab8573f73ce0b9802feb58559f952d807350c0f5ed4667069cfda43fe9d0b43d",
     "skills/wiki-compile/SKILL.md": "c2af3a15a0d8e222e4e8df655d0e9d4d2c36c83c6b8e1b7acb7636a4dfd34be1",
     "skills/wiki-consult/SKILL.md": "03cdb2b38b056bef361576b6e24937c7b570e6fa89cfe01674bcac1e680d430b",
-    "documents/SDD/030_SDD_skills/": "950743e665c142f02f8f943c5868501fae5231ff5d0afb8a85a41af46468da77"
+    "documents/SDD/030_SDD_skills/": "a0e4e9489585fe0378586cae493e92291af7351b60677db7bc35318e33914706"
   },
   "documents/Implementation/tag_tool/gen_tags/feature_plan.md": {
     "documents/SDD/050_SDD_tag_tool/010_core.md": "de083a5be566d83ba4d8bdac7af90c1b6fb6b02744c07cbf554d3c8022677682",
@@ -576,7 +576,7 @@
     "documents/documentation_system/044_folder_form.md": "d5f5ea5c35bb5f117f825c792c2a5b955a1dc3cc7e27830225161c505e9759cb"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "083c8e7b2ef64c912813ad545e4812e6168fc5bbc897a50b42eaf01830cbb2d6"
+    "documents/SDD/": "14517ccebd825455cd79cbcfda16f0b788717829d973ead9e3172481d5619170"
   },
   "documents/SDD/050_SDD_tag_tool/160_tag_peek.md": {
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21",

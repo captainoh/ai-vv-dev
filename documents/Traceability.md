@@ -28,7 +28,7 @@ tag: t180225282494
 |---|---:|---:|---:|
 | OCD | 49 | 49 | 0 |
 | SyRS | 247 | 247 | 0 |
-| SDD | 182 | 177 | 5 |
+| SDD | 182 | 182 | 0 |
 | Impl | 21 | 13 | 8 |
 | Test | 53 | — | — |
 
@@ -36,11 +36,6 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `DD-RM-100` | SDD — 아래가 받지 않았다 |
-| `DD-RM-97` | SDD — 아래가 받지 않았다 |
-| `DD-RM-98` | SDD — 아래가 받지 않았다 |
-| `DD-RM-99` | SDD — 아래가 받지 않았다 |
-| `DD-SK-22` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |

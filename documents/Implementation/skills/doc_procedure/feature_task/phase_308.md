@@ -14,7 +14,7 @@ tag: t817293078625
 | **대기열** | `Q-547` |
 | **요구** | [SR-250]<!--r764920458037-->(그대로) — 사람은 그 창에서 미커밋 문서를 고쳐 저장한다 |
 | **변경 대상** | `obsidian/chain-review/src/view.ts` · `obsidian/chain-review/styles.css` · `obsidian/chain-review/src/main.ts` · `obsidian/chain-review/src/engine/layout.ts` · `obsidian/chain-review/src/engine/edit.ts` · `obsidian/chain-review/test/engine.test.ts` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `documents/Guide/install.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` |
-| **상태** | 진행 — 계획 4차: 편집하는 자리를 (라) diff 화면 자체 편집으로 다시 설계(계획서 7.3 절) · 오른쪽 원문 상자는 걷는다 |
+| **상태** | 진행 — 계획 4차 승인 · 설계 층: 편집하는 자리를 (라) diff 화면 자체 편집으로 다시 설계(계획서 7.3 절) · 오른쪽 원문 상자는 걷는다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203` |
 
 ---

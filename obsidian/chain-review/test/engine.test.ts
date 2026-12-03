@@ -24,7 +24,8 @@ import {
 } from "../src/engine/collect.ts";
 import { allAdded, allRemoved, countChars, hunkRange, nearestHeading, parsePorcelain, splitAnchors, toSide, wordDiffArgs, renumber } from "../src/engine/worddiff.ts";
 import { buildVaultMap, vaultPathFor, vscodeUrl } from "../src/engine/vault.ts";
-import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextHistoryRepo, nextQueueFolder, rulerMarks, fitColumns, fitTable, LINE_NO_COLS, tableColumns, textWidth, TABLE_CELL_CAP, TABLE_CELL_PAD_PX, viewChoices, MIN_SPLIT_COLUMN, MIN_EDIT_WIDTH, clampEditWidth } from "../src/engine/layout.ts";
+import { MIN_DIFF_WIDTH, MIN_PANE_HEIGHT, MIN_TOC_WIDTH, MIN_TREE_WIDTH, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, rowKind, nextHistoryRepo, nextQueueFolder, rulerMarks, fitColumns, fitTable, LINE_NO_COLS, tableColumns, textWidth, TABLE_CELL_CAP, TABLE_CELL_PAD_PX, viewChoices, MIN_SPLIT_COLUMN } from "../src/engine/layout.ts";
+import { EDIT_CONTEXT, editPlan } from "../src/engine/editdiff.ts";
 import { afterVSCodeFailure, classifyLink, isOpenable } from "../src/engine/open.ts";
 import { diffLines, diffTexts, diffWords, headingList, marksIn, parseBlocks, parseInline, renderPlan, textPieces } from "../src/engine/mdtree.ts";
 import { DEFAULT_LANGUAGE, NAME_PREFIX, fill, ownNames, pickLanguage, say, sayMsg } from "../src/engine/i18n.ts";
@@ -1359,13 +1360,45 @@ test("layout: the heading list's width keeps its minimum and the body's (design 
   assert.equal(clampTocWidth(200, 300), MIN_TOC_WIDTH); // too narrow for both — the list keeps its minimum
 });
 
-test("layout: the source box's width keeps its minimum and the change view's (design DD-SK-21 · DD-SK-13 border norm)", () => {
-  assert.equal(clampEditWidth(null, 1200), null); // never moved / Home → the default width
-  assert.equal(clampEditWidth(Number.NaN, 1200), null);
-  assert.equal(clampEditWidth(50, 1200), MIN_EDIT_WIDTH);
-  assert.equal(clampEditWidth(500, 1200), 500);
-  assert.equal(clampEditWidth(1100, 1200), 1200 - MIN_DIFF_WIDTH); // the change view keeps its minimum
-  assert.equal(clampEditWidth(300, 300), MIN_EDIT_WIDTH); // too narrow for both — the box keeps its minimum
+test("editor colouring: added and changed lines, words, deleted blocks above the new run (design DD-SK-21)", () => {
+  const oldText = "# 제목\n하나\n둘 옛 글\n셋\n넷\n";
+  const newText = "# 제목\n하나\n둘 새 글\n더한 줄\n넷\n";
+  const p = editPlan(oldText, newText, null);
+  assert.deepEqual([...p.changed], [3, 4]); // «둘» and «셋» → «둘 새 글» and «더한 줄» — paired in order
+  assert.deepEqual([...p.added], []);
+  assert.deepEqual(p.newMarks.get(3), [{ from: 2, to: 3 }]); // only «새» is coloured on the changed line
+  assert.deepEqual(p.deleted, [{ before: 3, lines: [
+    { no: 3, text: "둘 옛 글", marks: [{ from: 2, to: 3 }] },
+    { no: 4, text: "셋", marks: [{ from: 0, to: 1 }] },
+  ] }]);
+  assert.deepEqual(p.folds, []); // «whole file» — nothing folds
+  assert.deepEqual([p.oldGaps, p.newGaps], [[], []]); // two for two — level without gaps
+  assert.deepEqual([p.added_chars, p.removed_chars], [1 + 4, 1 + 1]);
+});
+
+test("editor colouring: side-by-side gaps keep the same line level in both columns (design DD-SK-21 · answer (ii))", () => {
+  const p = editPlan("가\n나\n다\n", "가\n새1\n새2\n새3\n다\n", null);
+  assert.deepEqual([...p.changed, ...p.added], [2, 3, 4]); // «나» pairs with «새1»; «새2» · «새3» are added
+  assert.deepEqual(p.oldGaps, [{ before: 3, count: 2 }]); // two empty lines in the old column before «다»
+  assert.deepEqual(p.newGaps, []);
+  const q = editPlan("가\n나\n다\n라\n", "가\n라\n", null);
+  assert.deepEqual(q.deleted, [{ before: 2, lines: [{ no: 2, text: "나", marks: [{ from: 0, to: 1 }] }, { no: 3, text: "다", marks: [{ from: 0, to: 1 }] }] }]);
+  assert.deepEqual(q.newGaps, [{ before: 2, count: 2 }]); // the editor gets two empty lines where the old ones were
+  const end = editPlan("가\n나\n", "가\n", null);
+  assert.deepEqual(end.deleted, [{ before: 2, lines: [{ no: 2, text: "나", marks: [{ from: 0, to: 1 }] }] }]); // at the end
+});
+
+test("editor colouring: unchanged runs fold to three lines each side unless «whole file» (design DD-SK-21)", () => {
+  const rows = (n: number, w: string) => Array.from({ length: n }, (_, i) => `${w}${i + 1}`);
+  const before = [...rows(10, "위"), "옛", ...rows(10, "아래")].join("\n") + "\n";
+  const after = [...rows(10, "위"), "새", ...rows(10, "아래")].join("\n") + "\n";
+  const p = editPlan(before, after);
+  // Top run 1–10 keeps lines 8–10; bottom run 12–21 keeps 12–14. No lines kept beyond the file's ends.
+  assert.deepEqual(p.folds, [{ from: 1, to: 10 - EDIT_CONTEXT, oldFrom: 1 }, { from: 12 + EDIT_CONTEXT, to: 21, oldFrom: 12 + EDIT_CONTEXT }]);
+  assert.deepEqual(editPlan(before, after, null).folds, []); // «whole file» on
+  assert.deepEqual(editPlan(before, before).folds, []); // nothing changed — nothing folds, the whole text stays open
+  const short = editPlan("가\n나\n다\n라\n", "가\n나\n다\n마\n");
+  assert.deepEqual(short.folds, []); // three lines above the change — nothing left to fold
 });
 
 test("rendered form: a changed table row gets its whole table's column widths (design DD-SK-18)", () => {

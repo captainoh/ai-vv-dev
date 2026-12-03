@@ -57,7 +57,8 @@ await esbuild.build({
   platform: "node",
   target: "es2022",
   outfile: "main.js",
-  external: ["obsidian", "electron", ...builtinModules, ...builtinModules.map((m) => `node:${m}`)],
+  // CodeMirror is Obsidian's: the editor of the change view (design DD-SK-21) takes the one Obsidian gives plugins.
+  external: ["obsidian", "electron", "@codemirror/*", ...builtinModules, ...builtinModules.map((m) => `node:${m}`)],
   plugins: [messages],
   logLevel: "info",
   sourcemap: false,

@@ -193,27 +193,6 @@ export function clampTocWidth(want: number | null, rowWidth: number): number | n
   return Math.min(Math.max(want, MIN_TOC_WIDTH), max);
 }
 
-// ---------- the border of the source box (design DD-SK-13 border norm · DD-SK-21) ----------
-
-/** Narrowest the source box beside the change view may get — narrower and a line of the text could not be read. */
-export const MIN_EDIT_WIDTH = 200;
-
-/** The source box's width before anyone moved its border (Home goes back to it). */
-export const DEFAULT_EDIT_WIDTH = 440;
-
-/** One keyboard step on the source box's border. */
-export const EDIT_WIDTH_STEP = 16;
-
-/**
- * The source box's width: `want` held between its minimum and «row width minus the change view's minimum»
- * (MIN_DIFF_WIDTH — the change view stays readable beside it). Null (never moved, or Home) stays null.
- */
-export function clampEditWidth(want: number | null, rowWidth: number): number | null {
-  if (want === null || !Number.isFinite(want)) return null;
-  const max = Math.max(MIN_EDIT_WIDTH, rowWidth - MIN_DIFF_WIDTH);
-  return Math.min(Math.max(want, MIN_EDIT_WIDTH), max);
-}
-
 // ---------- one table in pieces (design DD-SK-18 — changed rows sit in their table) ----------
 
 /** A cell's share of the width counts its text up to this many columns — a long cell does not starve the rest. */

@@ -171,6 +171,8 @@ skills/
 
 ## 변경이력
 
+- **2026-12-03 (2차)** — [Phase 308](feature_task/phase_308.md)<!--r817293078625--> 계획 4차 — 원문 상자를 걷고 변경 보기 자체를 편집기로(CodeMirror 6 · 엔진 `engine/editdiff.ts` 의 칠 · 설계 [DD-SK-21]<!--r670836111717--> 다시 · 대기열 `Q-547` · Claude Opus 5.5).
+
 - **2026-12-03** — [Phase 308](feature_task/phase_308.md)<!--r817293078625--> 를 열었다 — 검토 화면 변경 탭에서 «고치기» 단추 없이 변경 보기 옆의 원문 상자로 바로 고친다(설계 [DD-SK-21]<!--r670836111717--> 고침 — `implements` 그대로 · 요구 [SR-250]<!--r764920458037--> · 대기열 `Q-547` · 경위 [계획서](../../../Works/chain_review_edit_inline_q547/work_plan.md)<!--r621634649414--> · Claude Opus 5.5).
 
 - **2026-12-02 (2차)** — [Phase 307](feature_task/phase_307.md)<!--r333617209519--> 를 열었다 — 검토 화면 변경 탭에서 미커밋 마크다운 문서를 «고치기» 로 고쳐 저장한다(설계 [DD-SK-21]<!--r670836111717--> 를 `implements` 에 더함 · 요구 [SR-250]<!--r764920458037--> · 대기열 `Q-546` · 경위 [계획서](../../../Works/chain_review_edit_uncommitted/work_plan.md)<!--r471655742197--> · Claude Opus 5.5).

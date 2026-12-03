@@ -7,7 +7,7 @@ import * as path from "node:path";
 import { QUEUE_DOC, Review } from "./engine/collect.ts";
 import type { FileChange, Lane, RepoReport, WorktreeReport } from "./engine/collect.ts";
 import { countChars, hunkRange, splitAnchors, toSide } from "./engine/worddiff.ts";
-import { DEFAULT_EDIT_WIDTH, DEFAULT_TOC_WIDTH, EDIT_WIDTH_STEP, clampEditWidth, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, nextHistoryRepo, nextQueueFolder, rowKind, rulerMarks, SPLIT_RATIO_STEP, LINE_NO_COLS, fitTable, tableColumns } from "./engine/layout.ts";
+import { DEFAULT_TOC_WIDTH, GRAPH_COLUMN, GRAPH_ROW, HISTORY_HEIGHT_STEP, TOC_WIDTH_STEP, TREE_WIDTH_STEP, asLayout, clampHistoryHeight, clampSplitRatio, clampTocWidth, clampTreeWidth, findReadingRow, nextHistoryRepo, nextQueueFolder, rowKind, rulerMarks, SPLIT_RATIO_STEP, LINE_NO_COLS, fitTable, tableColumns } from "./engine/layout.ts";
 import type { QueuePick, RowKind, RowPlace, TableColumn } from "./engine/layout.ts";
 import { COMMIT_CAP, HistoryBook, WHOLE_FILE_CONTEXT } from "./engine/history.ts";
 import type { Commit, GraphRow, History } from "./engine/history.ts";
@@ -20,6 +20,8 @@ import type { Block, Inline, RenderPlan } from "./engine/mdtree.ts";
 import { classifyLink } from "./engine/open.ts";
 import { isEditable, openForEdit, saveUncommitted } from "./engine/edit.ts";
 import type { EditSource } from "./engine/edit.ts";
+import { DiffEditor } from "./editor.ts";
+import type { EditPlan } from "./engine/editdiff.ts";
 import type ChainReviewPlugin from "./main.ts";
 import type { RightTab } from "./main.ts";
 
@@ -43,13 +45,19 @@ const STATUS_NAME: Record<string, string> = {
 };
 const LANE_NAME: Record<Lane, string> = { uncommitted: "chain_review.lane_uncommitted", committed: "chain_review.lane_committed" };
 
-/** The document in the source box (design DD-SK-21): what the box last took from disk, the box and its notice line. */
+/**
+ * The document in the editor — the change view itself (design DD-SK-21): what the editor last took from disk (the
+ * save base), the old text it is compared with, the editor, its notice line and the form it was built in.
+ */
 interface Editing {
   key: string;
   sel: Selected;
   src: EditSource;
-  box: HTMLTextAreaElement;
+  oldText: string;
+  editor: DiffEditor;
   noteEl: HTMLElement;
+  split: boolean;
+  whole: boolean;
 }
 
 /**
@@ -294,11 +302,6 @@ export class ChainReviewView extends ItemView {
     this.buildTocBorder(this.diffRowEl.createDiv({ cls: "cr-toc-handle" }));
     this.rulerEl = this.diffRowEl.createDiv({ cls: "cr-ruler" });
     this.tocEl = this.diffRowEl.createDiv({ cls: "cr-toc is-hidden" });
-    // The source box of an editable document, beside the change view and its heading list (design DD-SK-21). Its
-    // border sets the box's width — dragged or with the arrow keys, kept in the settings.
-    this.editHandleEl = this.diffRowEl.createDiv({ cls: "cr-edit-handle is-hidden" });
-    this.buildEditBorder(this.editHandleEl);
-    this.editPaneEl = this.diffRowEl.createDiv({ cls: "cr-edit-pane is-hidden" });
     this.diffEl.createDiv({ cls: "cr-empty", text: this.plugin.t("chain_review.pick_document") });
     this.progressEl = right.createDiv({ cls: "cr-progress" });
     // The queue tab: its document drawn the rendered way, with the same heading list (design DD-SK-19).
@@ -364,7 +367,9 @@ export class ChainReviewView extends ItemView {
     // Closing with unsaved edits asks (design DD-SK-21) — a closing view cannot stay, so the question is «save first?».
     const ed = this.editing;
     const review = this.review;
+    const typed = ed ? ed.editor.text() : "";
     this.dropEditKeys();
+    ed?.editor.destroy();
     this.editing = null;
     this.stopWatching(); // a closed view keeps no watcher (design DD-SK-17)
     this.stopTicker();
@@ -374,11 +379,11 @@ export class ChainReviewView extends ItemView {
     this.tableObs = null;
     this.contentEl.empty();
     // Asked after the view is let go — the question never holds the clean-up. Saving goes straight to the engine.
-    if (ed && review && ed.box.value !== ed.src.text) {
+    if (ed && review && typed !== ed.src.text) {
       const t = (k: string) => this.plugin.t(k);
       if (await ask(this.app, t("chain_review.edit_save_on_close"), t("chain_review.edit_save"), t("chain_review.ask_discard"))) {
         try {
-          const r = await saveUncommitted(review, ed.sel.repo, ed.sel.worktree, ed.sel.file.path, ed.src, ed.box.value);
+          const r = await saveUncommitted(review, ed.sel.repo, ed.sel.worktree, ed.sel.file.path, ed.src, typed);
           if (r.kind === "ok") new Notice(this.plugin.t("chain_review.edit_saved", { name: path.basename(ed.sel.file.path) }));
           else if (r.kind === "changed") new Notice(t("chain_review.edit_changed_refused"));
           else new Notice(this.plugin.t("chain_review.edit_refused", { reason: r.reason }));
@@ -800,14 +805,14 @@ export class ChainReviewView extends ItemView {
       keep = false;
     }
     if (keep) return;
-    // The document in the box left the list (committed, deleted) with unsaved edits: keep the box and its text, and
-    // say so — letting go would lose what the person typed (design DD-SK-21). Saving it is refused.
+    // The document in the editor left the list (committed, deleted) with unsaved edits: keep the editor and its text,
+    // and say so — letting go would lose what the person typed (design DD-SK-21). Saving it is refused.
     if (this.editing && this.editing.key === editKey(s) && this.isDirty()) {
       this.editing.noteEl.setText(this.plugin.t("chain_review.edit_gone"));
       this.editing.noteEl.removeClass("is-hidden");
       return;
     }
-    this.closeEditPane();
+    this.closeEditor();
     this.selected = null;
     this.diffEl.empty();
     this.drawnRows = [];
@@ -1296,7 +1301,7 @@ export class ChainReviewView extends ItemView {
     if (!ed || !this.isDirty()) return true;
     if (!(await this.askDiscard())) return false;
     if (this.editing !== ed) return true;
-    ed.box.value = ed.src.text; // dropped — the box shows what it last took from disk
+    ed.editor.setText(ed.src.text); // dropped — the editor holds what it last took from disk
     ed.noteEl.addClass("is-hidden");
     return true;
   }
@@ -1308,9 +1313,9 @@ export class ChainReviewView extends ItemView {
   }
 
   /**
-   * Ctrl+S / Cmd+S for the box (design DD-SK-21 — inside the box only). Obsidian's key handler runs in the window's
-   * capture phase and takes Mod+S for the editor's save before the box hears it, and a scope does not hand a matched
-   * key on to its parent — so this scope holding the one key is put up only while the box has focus.
+   * Ctrl+S / Cmd+S for the editor (design DD-SK-21 — inside the editor only). Obsidian's key handler runs in the
+   * window's capture phase and takes Mod+S for its own save before the editor hears it, and a scope does not hand a
+   * matched key on to its parent — so this scope holding the one key is put up only while the editor has focus.
    */
   private editKeys: Scope | null = null;
   private editKeysUp = false;
@@ -1334,81 +1339,163 @@ export class ChainReviewView extends ItemView {
     this.editKeysUp = false;
   }
 
-  /** The box holds text the disk does not have. */
+  /** The editor holds text the disk does not have. */
   private isDirty(): boolean {
     const ed = this.editing;
-    return !!ed && ed.box.value !== ed.src.text;
+    return !!ed && ed.editor.text() !== ed.src.text;
   }
 
-  private editHandleEl!: HTMLElement;
-  private editPaneEl!: HTMLElement;
 
-  /** No editable document chosen: the box and its border go away. */
-  private closeEditPane(): void {
+  /** No editable document in the change view: the editor goes. */
+  private closeEditor(): void {
     this.dropEditKeys();
+    this.editing?.editor.destroy();
     this.editing = null;
-    this.editPaneEl.empty();
-    this.editPaneEl.addClass("is-hidden");
-    this.editHandleEl.addClass("is-hidden");
+  }
+
+  /** The rendered form of an editable document turned into the editor for this document only (design DD-SK-21). */
+  private rawFor: string | null = null;
+
+  /**
+   * Whether the chosen document is drawn as the editor (design DD-SK-21): an uncommitted, not deleted Markdown file,
+   * unless the rendered form is on — then only after a block was pressed, or while it holds unsaved edits.
+   */
+  private editorFor(s: Selected): boolean {
+    if (s.commit || !isEditable(s.lane, s.file)) return false;
+    const key = editKey(s);
+    if (this.rawFor !== null && this.rawFor !== key) this.rawFor = null; // another document — the rendered form again
+    if (!this.plugin.settings.rendered || this.rawFor === key) return true;
+    return this.editing?.key === key && this.isDirty();
   }
 
   /**
-   * Bring the box in step with the chosen document after the change view was drawn (design DD-SK-21): not editable →
-   * no box; another document → open it from disk; the same document untouched → follow the disk; the same document
-   * with unsaved edits → keep them and say when the file changed on disk.
+   * Read what the editor needs: the old text (git) and — unless the editor holds unsaved edits — the file on disk,
+   * the save base at «the document is chosen» and «a re-read brings a new text» (design DD-SK-21 three moments).
    */
-  private async syncEditBox(s: Selected): Promise<void> {
-    if (!this.review || s.commit || !isEditable(s.lane, s.file)) {
-      this.closeEditPane();
-      return;
-    }
-    const ed = this.editing;
-    if (ed && ed.key === editKey(s)) {
-      ed.sel = s;
-      if (this.isDirty()) await this.checkEditStale();
-      else await this.reloadEdit(ed);
-      return;
-    }
-    let src: EditSource;
+  private async editData(s: Selected): Promise<DiffData> {
+    const review = this.review!;
+    const ed = this.editing && this.editing.key === editKey(s) ? this.editing : null;
+    const dirty = !!ed && this.isDirty();
     try {
-      src = await openForEdit(this.review, s.repo, s.worktree, s.file.path);
+      const texts = await review.texts(s.repo, s.worktree, s.lane, s.file.path);
+      const src = dirty ? null : await openForEdit(review, s.repo, s.worktree, s.file.path);
+      return { texts, hunks: null, error: null, edit: true, src };
     } catch (e) {
-      if (this.selected === s) this.closeEditPane();
-      new Notice(String((e as Error).message ?? e));
-      return;
+      // Gone from the list with unsaved edits: keep drawing the editor on the last comparison so nothing is lost.
+      if (ed && dirty) return { texts: { old: ed.oldText, neu: ed.src.text }, hunks: null, error: null, edit: true, src: null };
+      return { texts: null, hunks: null, error: String((e as Error).message ?? e) };
     }
-    if (this.selected !== s) return; // another document was chosen meanwhile — its own draw follows
-    this.openEditPane(s, src);
   }
 
-  /** Build the box for a document — a plain text box holding the whole file as on disk, no editor inside. */
-  private openEditPane(s: Selected, src: EditSource): void {
-    const pane = this.editPaneEl;
-    this.dropEditKeys(); // the old box goes without a blur
-    pane.empty();
-    const head = pane.createDiv({ cls: "cr-edit-head" });
-    head.createSpan({ cls: "cr-edit-label", text: this.plugin.t("chain_review.edit_box_label") });
-    const save = head.createEl("button", { text: this.plugin.t("chain_review.edit_save"), cls: "mod-cta" });
-    save.title = this.plugin.t("chain_review.edit_save_title");
-    const revert = head.createEl("button", { text: this.plugin.t("chain_review.edit_revert") });
-    revert.title = this.plugin.t("chain_review.edit_revert_title");
-    const noteEl = pane.createDiv({ cls: "cr-note cr-edit-note is-hidden" });
-    const box = pane.createEl("textarea", { cls: "cr-edit-box" });
-    box.spellcheck = false;
-    box.value = src.text;
-    box.setAttr("aria-label", this.plugin.t("chain_review.edit_box_label"));
-    this.editing = { key: editKey(s), sel: s, src, box, noteEl };
+  /**
+   * The change view as the editor (design DD-SK-21): «저장» and «되돌리기» in the head, a notice line, then the
+   * editor — the same one again for the same document (its text, cursor and undo stay), coloured on the new old text.
+   */
+  private drawEditor(el: HTMLElement, head: HTMLElement, s: Selected, oldText: string, src: EditSource | null | undefined, countsEl: HTMLElement, keep: ReadingPlace | null): void {
+    const key = editKey(s);
+    const split = this.plugin.settings.layout === "split";
+    const whole = this.plugin.settings.wholeFile;
+    const t = (k: string) => this.plugin.t(k);
+    const save = head.createEl("button", { text: t("chain_review.edit_save"), cls: "mod-cta" });
+    save.title = t("chain_review.edit_save_title");
+    const revert = head.createEl("button", { text: t("chain_review.edit_revert") });
+    revert.title = t("chain_review.edit_revert_title");
     save.addEventListener("click", () => void this.saveEdit());
     revert.addEventListener("click", () => void this.revertEdit());
-    // Ctrl+S / Cmd+S inside the box only — elsewhere the key keeps its own meaning (design DD-SK-21).
-    box.addEventListener("focus", () => this.raiseEditKeys());
-    box.addEventListener("blur", () => this.dropEditKeys());
-    pane.removeClass("is-hidden");
-    this.editHandleEl.removeClass("is-hidden");
-    this.applyEditWidth(this.plugin.settings.editWidth);
+    const noteEl = el.createDiv({ cls: "cr-note cr-edit-note is-hidden" });
+    let ed = this.editing && this.editing.key === key ? this.editing : null;
+    if (!ed && this.editing) this.closeEditor();
+    const make = (text: string) =>
+      new DiffEditor(el, {
+        text,
+        oldText,
+        split,
+        whole,
+        hooks: {
+          label: t("chain_review.edit_editor_label"),
+          foldLabel: (n) => this.plugin.t("chain_review.edit_fold", { n }),
+          onChange: () => {},
+          onFocus: () => this.raiseEditKeys(),
+          onBlur: () => this.dropEditKeys(),
+          onColoured: (plan) => this.editColoured(plan, countsEl),
+        },
+      });
+    if (!ed) {
+      if (!src) return; // nothing read from disk — a read error was drawn instead
+      ed = { key, sel: s, src, oldText, editor: make(src.text), noteEl, split, whole };
+      this.editing = ed;
+    } else {
+      ed.sel = s;
+      ed.noteEl = noteEl;
+      ed.oldText = oldText;
+      const dirty = this.isDirty();
+      if (!dirty && src && src.raw !== ed.src.raw) {
+        ed.src = src; // «a re-read brings a new text» — the next save's base
+        ed.editor.setText(src.text);
+      }
+      if (ed.split !== split || ed.whole !== whole) {
+        // Another layout: a new editor on the same text (the person's typing stays).
+        const text = ed.editor.text();
+        this.dropEditKeys();
+        ed.editor.destroy();
+        ed.editor = make(text);
+        ed.split = split;
+        ed.whole = whole;
+      } else {
+        el.appendChild(ed.editor.host);
+        ed.editor.setOld(oldText);
+      }
+      if (dirty) void this.checkEditStale();
+    }
+    ed.editor.colour();
+    if (split) {
+      this.buildSplitBorder(el.createDiv({ cls: "cr-split-border" }));
+      this.applySplitRatio(this.plugin.settings.splitRatio);
+    } else {
+      this.placeMarks();
+    }
+    this.putReadingBack(keep);
+    // The editor measures its lines after layout — place the marks and the reading line again on the next frame.
+    this.win.requestAnimationFrame(() => {
+      if (this.editing !== ed) return;
+      if (this.splitBorderEl) this.applySplitRatio(this.plugin.settings.splitRatio);
+      else this.placeMarks();
+      this.putReadingBack(keep);
+    });
   }
 
-  /** Take the file from disk again into an untouched box — the new text becomes the next save's base. */
+  /** After each colouring: the head's character counts and the bar's marks follow the editor's text. */
+  private editColoured(plan: EditPlan, countsEl: HTMLElement): void {
+    countsEl.empty();
+    countsEl.createSpan({ cls: "cr-n-add", text: " " + this.plugin.t("chain_review.chars_added", { n: plan.added_chars }) });
+    countsEl.createSpan({ cls: "cr-n-del", text: " " + this.plugin.t("chain_review.chars_removed", { n: plan.removed_chars }) });
+    countsEl.title = this.plugin.t("chain_review.chars_title");
+    if (this.editing?.editor.host.isConnected) this.placeMarks();
+  }
+
+  /**
+   * An editable document in the rendered form: pressing a block turns this document alone into the editor at that
+   * block's line (design DD-SK-21 · DD-SK-18). Links, anchors and a text choice keep their own meaning.
+   */
+  private offerRawEdit(el: HTMLElement, s: Selected): void {
+    if (s.commit || !isEditable(s.lane, s.file)) return;
+    const body = el.querySelector<HTMLElement>(":scope > .cr-r");
+    if (!body) return;
+    body.addClass("cr-r-editable");
+    body.addEventListener("click", async (e: MouseEvent) => {
+      const at = e.target instanceof Element ? e.target : null;
+      if (!at || at.closest("a, button, .cr-r-link, .cr-anchor, .cr-r-mark, summary")) return;
+      const choice = this.win.getSelection();
+      if (choice && !choice.isCollapsed) return; // choosing text to copy, not starting to edit
+      const line = pressedLine(at) ?? 1;
+      const key = editKey(s);
+      this.rawFor = key;
+      await this.renderDiff();
+      if (this.editing?.key === key) this.editing.editor.focusLine(line);
+    });
+  }
+
+  /** Take the file from disk again into an untouched editor — the new text becomes the next save's base. */
   private async reloadEdit(ed: Editing): Promise<void> {
     if (!this.review) return;
     let src: EditSource;
@@ -1423,83 +1510,22 @@ export class ChainReviewView extends ItemView {
     ed.noteEl.addClass("is-hidden");
     if (src.raw === ed.src.raw) return;
     ed.src = src;
-    ed.box.value = src.text;
+    ed.editor.setText(src.text);
+    ed.editor.colour();
   }
 
-  /** «되돌리기»: drop the box's edits (asking first) and take the file from disk again. */
+  /** «되돌리기»: drop the editor's edits (asking first) and take the file from disk again. */
   private async revertEdit(): Promise<void> {
     const ed = this.editing;
     if (!ed) return;
     if (this.isDirty() && !(await this.askDiscard())) return;
     if (this.editing !== ed) return;
-    ed.box.value = ed.src.text;
+    ed.editor.setText(ed.src.text);
+    ed.editor.colour();
     await this.reloadEdit(ed);
   }
 
-  // ---------- the source box's border (design DD-SK-13 border norm · DD-SK-21) ----------
-
-  /** Set the box's width, held so the change view keeps its minimum. Null → the default width. */
-  private applyEditWidth(want: number | null): number | null {
-    const rowWidth = this.diffRowEl?.getBoundingClientRect().width ?? 0;
-    const w = rowWidth > 0 ? clampEditWidth(want, rowWidth) : want;
-    this.contentEl.style.setProperty("--cr-edit-w", `${w ?? DEFAULT_EDIT_WIDTH}px`);
-    this.relayoutDiff(); // the change view's width changed — its border and marks follow
-    return w;
-  }
-
-  private async keepEditWidth(w: number | null): Promise<void> {
-    if (this.plugin.settings.editWidth === w) return;
-    this.plugin.settings.editWidth = w;
-    await this.plugin.saveSettings();
-  }
-
-  /** The box's border: drag it, or focus it and use the arrow keys (Home → the default) — like the others. */
-  private buildEditBorder(handle: HTMLElement): void {
-    handle.setAttr("role", "separator");
-    handle.setAttr("aria-orientation", "vertical");
-    handle.setAttr("aria-label", this.plugin.t("chain_review.edit_border_label"));
-    handle.tabIndex = 0;
-    handle.title = this.plugin.t("chain_review.edit_border_title");
-    const width = () => this.editPaneEl?.getBoundingClientRect().width ?? DEFAULT_EDIT_WIDTH;
-    let startX = 0;
-    let startW = 0;
-    let dragging = false;
-    handle.addEventListener("pointerdown", (e: PointerEvent) => {
-      if (e.button !== 0) return;
-      dragging = true;
-      startX = e.clientX;
-      startW = width();
-      handle.setPointerCapture(e.pointerId);
-      handle.addClass("is-dragging");
-      handle.focus();
-      e.preventDefault();
-    });
-    // The box is to the right of its border — moving the border left widens it.
-    handle.addEventListener("pointermove", (e: PointerEvent) => {
-      if (dragging) this.applyEditWidth(startW - (e.clientX - startX));
-    });
-    const end = (e: PointerEvent) => {
-      if (!dragging) return;
-      dragging = false;
-      if (handle.hasPointerCapture(e.pointerId)) handle.releasePointerCapture(e.pointerId);
-      handle.removeClass("is-dragging");
-      void this.keepEditWidth(this.applyEditWidth(startW - (e.clientX - startX)));
-    };
-    handle.addEventListener("pointerup", end);
-    handle.addEventListener("pointercancel", end);
-    handle.addEventListener("keydown", (e: KeyboardEvent) => {
-      const now = width();
-      let next: number | null;
-      if (e.key === "ArrowLeft") next = now + EDIT_WIDTH_STEP;
-      else if (e.key === "ArrowRight") next = now - EDIT_WIDTH_STEP;
-      else if (e.key === "Home") next = null;
-      else return;
-      e.preventDefault();
-      void this.keepEditWidth(this.applyEditWidth(next));
-    });
-  }
-
-  /** The file changed on disk under unsaved edits (a re-read found it): one notice line above the box — the box stays. */
+  /** The file changed on disk under unsaved edits (a re-read found it): one notice line above the editor — it stays. */
   private async checkEditStale(): Promise<void> {
     const ed = this.editing;
     if (!ed || !this.review) return;
@@ -1515,13 +1541,13 @@ export class ChainReviewView extends ItemView {
     ed.noteEl.removeClass("is-hidden");
   }
 
-  /** Save: the engine compares the file with what the box last took from disk and writes only if it is unchanged. */
+  /** Save: the engine compares the file with what the editor last took from disk and writes only if it is unchanged. */
   private async saveEdit(): Promise<void> {
     const ed = this.editing;
     if (!ed || !this.review) return;
     let r: Awaited<ReturnType<typeof saveUncommitted>>;
     try {
-      r = await saveUncommitted(this.review, ed.sel.repo, ed.sel.worktree, ed.sel.file.path, ed.src, ed.box.value);
+      r = await saveUncommitted(this.review, ed.sel.repo, ed.sel.worktree, ed.sel.file.path, ed.src, ed.editor.text());
     } catch (e) {
       new Notice(String((e as Error).message ?? e));
       return;
@@ -1536,8 +1562,8 @@ export class ChainReviewView extends ItemView {
       ed.noteEl.removeClass("is-hidden");
       return;
     }
-    // Saved: the box stays and takes the written file as its new base; the change view is drawn again from git, and
-    // the person is reminded to tell the coordinator (OC-0041 flow 7).
+    // Saved: the editor stays and takes the written file as its new base; the change view is drawn again from git at
+    // the same reading place, and the person is reminded to tell the coordinator (OC-0041 flow 7).
     ed.src = r.src;
     if (this.editing === ed && !this.isDirty()) ed.noteEl.addClass("is-hidden");
     const said = this.plugin.t("chain_review.edit_saved", { name: path.basename(ed.sel.file.path) });
@@ -1545,13 +1571,14 @@ export class ChainReviewView extends ItemView {
     new Notice(said);
     if (this.selected === ed.sel) {
       // The lists still hold the counts read before the save — the watcher's re-read (DD-SK-17) brings them in.
-      await this.renderDiff();
+      await this.renderDiff(this.readingPlace());
     }
   }
 
-  private async diffData(s: Selected): Promise<{ texts: { old: string; neu: string } | null; hunks: Hunk[] | null; error: string | null }> {
+  private async diffData(s: Selected): Promise<DiffData> {
     const review = this.review!;
     let texts: { old: string; neu: string } | null = null;
+    if (this.editorFor(s)) return this.editData(s);
     try {
       if (this.plugin.settings.rendered) {
         texts = s.commit && this.book ? await this.book.texts(s.repo, s.commit.sha, s.file.path) : await review.texts(s.repo, s.worktree, s.lane, s.file.path);
@@ -1569,23 +1596,22 @@ export class ChainReviewView extends ItemView {
     }
   }
 
-  /** Draw the change view, then bring the source box beside it in step with the chosen document (design DD-SK-21). */
+  /** Draw the change view — for an editable document the view is the editor (design DD-SK-21). */
   async renderDiff(keep: ReadingPlace | null = null): Promise<void> {
     await this.drawDiff(keep);
-    const s = this.selected;
-    if (s && this.review) await this.syncEditBox(s);
   }
 
   private async drawDiff(keep: ReadingPlace | null): Promise<void> {
     const el = this.diffEl;
     const s = this.selected;
     if (!s || !this.review) {
-      this.closeEditPane();
+      this.closeEditor();
       return;
     }
     // Read first, then empty and draw in one go — the pane is never blank while git is read (design DD-SK-13).
     const data = await this.diffData(s);
     if (this.selected !== s) return; // another document was chosen while reading — its own draw follows
+    if (!data.edit && this.editing && !(this.editing.key === editKey(s) && this.isDirty())) this.closeEditor();
     el.empty();
     this.drawnRows = [];
     this.rulerEl.empty();
@@ -1643,11 +1669,16 @@ export class ChainReviewView extends ItemView {
       el.createDiv({ cls: "cr-error", text: data.error });
       return;
     }
+    if (data.edit && data.texts) {
+      this.drawEditor(el, head, s, data.texts.old, data.src, countsEl, keep);
+      return;
+    }
     if (data.texts) {
       const texts = data.texts;
       const lines = Math.max(textLines(texts.old).length, textLines(texts.neu).length);
       if (lines <= RENDER_LINE_CAP) {
         this.drawRendered(el, renderPlan(texts.old, texts.neu), countsEl);
+        this.offerRawEdit(el, s);
         if (this.plugin.settings.layout === "split") {
           // The same column border as the raw view — drag, arrow keys, Home, one ratio for all (design DD-SK-18).
           this.buildSplitBorder(el.createDiv({ cls: "cr-split-border" }));
@@ -2071,6 +2102,11 @@ export class ChainReviewView extends ItemView {
 
   /** The row at the top of the diff pane now and its height there — taken before a re-read (design DD-SK-17). */
   private readingPlace(): ReadingPlace | null {
+    const ed = this.editing;
+    if (ed && ed.editor.host.isConnected) {
+      const at = ed.editor.topLine(this.diffEl);
+      return { place: { text: "", oldNo: null, newNo: at.line }, offset: at.offset, line: at.line };
+    }
     const top = this.diffEl.getBoundingClientRect().top;
     for (const r of this.drawnRows) {
       if (!r.el.isConnected) continue;
@@ -2083,6 +2119,11 @@ export class ChainReviewView extends ItemView {
   /** Scroll so the redrawn row matching the reading place sits at the same height (design DD-SK-17). */
   private putReadingBack(keep: ReadingPlace | null): void {
     if (!keep) return;
+    const ed = this.editing;
+    if (ed && ed.editor.host.isConnected) {
+      if (keep.line !== undefined || keep.place.newNo !== null) ed.editor.putLine(this.diffEl, keep.line ?? keep.place.newNo!, keep.offset);
+      return;
+    }
     const rows = this.drawnRows.filter((r) => r.el.isConnected);
     const i = findReadingRow(rows.map((r) => r.place), keep.place);
     if (i < 0) return;
@@ -2096,7 +2137,7 @@ export class ChainReviewView extends ItemView {
 
   /** The first side-by-side grid — its width is what the ratio divides. */
   private firstSplit(): HTMLElement | null {
-    return this.diffEl.querySelector<HTMLElement>(".cr-split, .cr-r-split"); // raw or rendered side by side
+    return this.diffEl.querySelector<HTMLElement>(".cr-split, .cr-r-split, .cr-ed-split"); // raw, rendered or editor side by side
   }
 
   /**
@@ -2186,6 +2227,9 @@ export class ChainReviewView extends ItemView {
     const rows = this.drawnRows
       .filter((r) => r.el.isConnected)
       .map((r) => ({ top: r.el.offsetTop, height: r.el.offsetHeight, kind: r.kind }));
+    // The editor draws only the lines in sight — its rows come from its own line coordinates (design DD-SK-21).
+    const ed = this.editing;
+    if (ed && ed.editor.host.isConnected) rows.push(...ed.editor.markRows(this.diffEl));
     for (const m of rulerMarks(rows, total)) {
       const mark = bar.createDiv({ cls: ["cr-mark", `cr-mark-${m.kind}`] });
       mark.style.top = `${(m.top * 100).toFixed(3)}%`;
@@ -2254,6 +2298,37 @@ function rowPlace(oldNo: number | null, newNo: number | null, segs: Segment[]): 
 interface ReadingPlace {
   place: RowPlace;
   offset: number;
+  /** The editor's new line at the top — set when the change view was the editor (design DD-SK-21). */
+  line?: number;
+}
+
+/** What the change pane needs before drawing — `edit`: drawn as the editor, `src` the file read from disk for it. */
+interface DiffData {
+  texts: { old: string; neu: string } | null;
+  hunks: Hunk[] | null;
+  error: string | null;
+  edit?: boolean;
+  src?: EditSource | null;
+}
+
+/**
+ * The new line a press in the rendered form points at (design DD-SK-21 «블록을 누르면 그 줄에서»): a block's own
+ * line number on the new side or in an unchanged group; on the old side, the first new line of that group.
+ */
+function pressedLine(t: Element): number | null {
+  const num = (el: Element | null | undefined) => {
+    const n = parseInt(el?.textContent ?? "", 10);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+  const same = t.closest(".cr-r-same");
+  const oldCol = !!t.closest(".cr-r-old") || (!!same && same.classList.contains("cr-r-split") && t.closest(".cr-r-col") === same.firstElementChild);
+  if (!oldCol) {
+    const line = t.closest(".cr-r-line");
+    const n = num(line?.querySelector(":scope > .cr-r-no"));
+    if (n !== null) return n;
+  }
+  const group = t.closest(".cr-r-changed, .cr-r-same");
+  return num(group?.querySelector(".cr-r-new .cr-r-no, .cr-r-same.cr-r-split > .cr-r-col:last-child .cr-r-no, .cr-r-same:not(.cr-r-split) .cr-r-no"));
 }
 
 /** The drawn text of a block — its text pieces, or its lines for a code block — to find it again after a re-read. */

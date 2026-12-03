@@ -437,9 +437,9 @@ tag: t299259570106
 | DD-SK-13 | `437301324414` | DD-SK-13 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12 검토 화면 — 사람이 사슬 문서의 변경을 직접 … | 290 |
 | DD-SK-14 | `884316655371` | DD-SK-14 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.1 커밋 이력 보기 ( · DD-SK-14) | 24 |
 | DD-SK-15 | `396503242110` | DD-SK-15 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.2 화면 글의 언어 ( · · DD-SK-15) | 10 |
-| DD-SK-16 | `346509778346` | DD-SK-16 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.3 진행 상태 보기 ( · DD-SK-16) | 45 |
+| DD-SK-16 | `346509778346` | DD-SK-16 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.3 진행 상태 보기 ( · DD-SK-16) | 46 |
 | DD-SK-17 | `453156745323` | DD-SK-17 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.4 저절로 다시 읽기 ( · DD-SK-17) | 40 |
-| DD-SK-18 | `633947974302` | DD-SK-18 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.5 꾸민 꼴 보기와 제목 목록 ( · · · ·… | 95 |
+| DD-SK-18 | `633947974302` | DD-SK-18 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.5 꾸민 꼴 보기와 제목 목록 ( · · · ·… | 96 |
 | DD-SK-19 | `437622590010` | DD-SK-19 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.6 대기열 문서 보기 ( · DD-SK-19) | 42 |
 | DD-SK-20 | `233496784526` | DD-SK-20 |  | 수동 | [010_scope.md](SDD/030_SDD_skills/010_scope.md) | 1.5 자리표 `<ai_agent_skills>` 의 풀이 … | 25 |
 | DD-SK-21 | `670836111717` | DD-SK-21 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.7 미커밋 문서 고치기 ( · DD-SK-21) | 63 |
@@ -930,6 +930,7 @@ tag: t299259570106
 | Q-553 | `599183515440` | Q-553 |  | 수동 | [entry_2026-12-03_q553_chain_id_category.md](Project_Task/completed_841_870/entry_2026-12-03_q553_chain_id_category.md) | (파일) | 14 |
 | Q-554 | `473521292594` | Q-554 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-555 | `685290994592` | Q-555 |  | 수동 | [work_plan.md](Works/chain_review_strikethrough_q555/work_plan.md) | 1. 무엇을 바라나 | 2 |
+| Q-556 | `485030041928` | Q-556 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |
@@ -1315,7 +1316,7 @@ tag: t299259570106
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 41 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1031 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1032 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1865,7 +1866,7 @@ tag: t299259570106
 | doc-syrs §1 | `533116839053` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 1. 쓰기 전에 — 네 갈래 판정 | 11 |
 | doc-syrs §3.2 | `841888320866` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 3.2 머리글 표 | 0 |
 | doc-syrs §4.2 | `463789620949` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 4.2 요구 한 건은 «소제목 절» 이다 | 3 |
-| doc-syrs §4.3 | `329175635634` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 4.3 구체적으로 · 서로 겹치지 않게 🔴 | 13 |
+| doc-syrs §4.3 | `329175635634` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 4.3 구체적으로 · 서로 겹치지 않게 🔴 | 14 |
 | doc-syrs §4.4 | `547809374974` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 4.4 넓히지 않고 «신설» 한다 🔴 | 31 |
 | doc-syrs §4.5 | `215625472095` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 4.5 철회 — 지우지 않는다 | 7 |
 | doc-syrs §5 | `789544607320` | doc-syrs |  | 자동 | [SKILL.md](../skills/doc-syrs/SKILL.md) | 5. `boundary` — 이 문서의 핵심 | 1 |
@@ -4272,7 +4273,7 @@ tag: t299259570106
 | work_plan | `664177523638` |  |  | 수동 | [work_plan.md](Works/candidate_volume_ruler/work_plan.md) | (파일) | 2 |
 | work_plan | `665799724490` |  |  | 수동 | [work_plan.md](Works/syrs_split/work_plan.md) | (파일) | 8 |
 | work_plan | `666186691532` |  |  | 수동 | [work_plan.md](Works/split_verify_sibling_q508/work_plan.md) | (파일) | 4 |
-| work_plan | `668786868647` |  |  | 수동 | [work_plan.md](Works/chain_review_strikethrough_q555/work_plan.md) | (파일) | 4 |
+| work_plan | `668786868647` |  |  | 수동 | [work_plan.md](Works/chain_review_strikethrough_q555/work_plan.md) | (파일) | 5 |
 | work_plan | `671613080108` |  |  | 수동 | [work_plan.md](Works/ocd_scenario_item_rollout/work_plan.md) | (파일) | 4 |
 | work_plan | `673047730277` |  |  | 수동 | [work_plan.md](Works/surface_log_judged_doc/work_plan.md) | (파일) | 1 |
 | work_plan | `674622795492` |  |  | 수동 | [work_plan.md](Works/source_ref_keys_migration/work_plan.md) | (파일) | 2 |
@@ -5185,7 +5186,7 @@ tag: t299259570106
 | 체계 §6.2 | `311804512308` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.2 문서가 아니라 **구역** 단위로 본다 (전수 규격 … | 113 |
 | 체계 §6.2.1 | `827212297369` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.2.1 박제 문서의 **링크 보수** — 정정이 아니다 … | 44 |
 | 체계 §6.3 | `667619027834` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.3 박제 문서의 **정정** — 덮어쓰지 않고 덧붙인다 … | 107 |
-| 체계 §6.4 | `612884306329` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 216 |
+| 체계 §6.4 | `612884306329` | 체계 |  | 자동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | 6.4 규정이 바뀌면 «그때» 전면 개편한다 (이 문서 v8… | 217 |
 | 체계 §7 | `276227597986` | 체계 |  | 자동 | [070_traceability.md](documentation_system/070_traceability.md) | 7. 추적성 | 67 |
 | 체계 §8 | `498434978342` | 체계 |  | 자동 | [070_traceability.md](documentation_system/070_traceability.md) | 8. 이미 있던 규칙과 어떻게 공존하나 | 1 |
 | 체계 §8.1 | `510853750960` | 체계 |  | 자동 | [070_traceability.md](documentation_system/070_traceability.md) | 8.1 축이 다르면 병존, 축이 같으면 하나만 남긴다 | 2 |

@@ -35,6 +35,7 @@ tag: t918045642108
 ### 무엇을 바꿨나
 
 - `engine/editdiff.ts` — `editWhole(wholeFile, rendered)` 를 더했다 — 둘 중 하나가 켜져 있으면 접지 않는다.
+- `engine/editdiff.ts` 주석 — `RECOLOUR_PAUSE_MS` 의 «미정» 을 설계 확정(300 ms · 설정 없음)을 가리키는 꼴로(조정자 지시 · 따로 한 커밋 · 빌드 산출물 md5 그대로).
 - `view.ts` — `drawEditor` 가 그 값을 편집기에 넘긴다 · 다시 세우기 비교(`ed.whole`)가 같은 값이라 꾸민 꼴을 켜고 끌 때 편집기가 친 글을 옮겨 다시 선다(배치 바꿈과 같은 길).
 
 ### 시험

@@ -19,7 +19,7 @@ export function editWhole(wholeFile: boolean, rendered: boolean): boolean {
   return wholeFile || rendered;
 }
 
-/** The pause after typing before the view is coloured again — «미정» in design DD-SK-21; measured in Phase 308. */
+/** The pause after typing before the view is coloured again — 300 ms with no setting, design DD-SK-21 (measured in Phase 308). */
 export const RECOLOUR_PAUSE_MS = 300;
 
 /** A deleted line drawn as a block in the one-line view: its old number, text and coloured word ranges. */

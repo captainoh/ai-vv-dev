@@ -181,7 +181,7 @@
   },
   "documents/Implementation/rule_monitoring/regression_tests/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring.md": "00a5eb9600b2b47ff9f4fb955c1291b58ebd3c07f28fce141a2f70bfa0169915",
-    "documents/SDD/020_SDD_rule_monitoring/": "d4530691cc190c531f9718638107f198201f10bd428f8da89533ceaf89a05531"
+    "documents/SDD/020_SDD_rule_monitoring/": "8b0d9689fb8ae0b2e66a2dce00c67ac0dd575a8bd04960c0cd56e6d7118a6d55"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/040_relation.md": "89c9c4f9897f405b508fb06a6e96cf1629647e5c09964ecad36e684e05fd1e6c",
@@ -189,7 +189,7 @@
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring.md": "00a5eb9600b2b47ff9f4fb955c1291b58ebd3c07f28fce141a2f70bfa0169915",
-    "documents/SDD/020_SDD_rule_monitoring/": "d4530691cc190c531f9718638107f198201f10bd428f8da89533ceaf89a05531"
+    "documents/SDD/020_SDD_rule_monitoring/": "8b0d9689fb8ae0b2e66a2dce00c67ac0dd575a8bd04960c0cd56e6d7118a6d55"
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/010_categories.md": "419324fd821da923c8ff8a9c1cb86b487ea014537c1e6a41aac5dc515d324ef3",
@@ -568,7 +568,7 @@
   },
   "documents/documentation_system/templates.md": {
     "documents/documentation_system/040_documents.md": "181285be92cc160409178e282980e4f331e7ec30b845776a322653fc46df0f23",
-    "documents/documentation_system/041_chain.md": "e425d3b46d6856285e44d91bd6a4e9b11c0d76848bd89cc49bdc20ae5fff400d",
+    "documents/documentation_system/041_chain.md": "ac5189e3ebf43d5bf1e52f67272da6934a91fce89e5d1c20f86e1127983e0cab",
     "documents/documentation_system/042_non_chain.md": "7bf04e9b94e871275f0ef6617f9836b576e0645911b75b2c1d5fc27e66459639",
     "documents/documentation_system/050_format.md": "f6b683a83648020fcaccf85d6f69ee29e2f9d13869300d89e71072b952630f87",
     "documents/documentation_system/053_frontmatter.md": "21e342c620bfcad01899d85d2893994b36fc889a0fe0c8076f3feef47b7c230b",
@@ -576,7 +576,7 @@
     "documents/documentation_system/044_folder_form.md": "d5f5ea5c35bb5f117f825c792c2a5b955a1dc3cc7e27830225161c505e9759cb"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "077808303cb88e4aa80195dedcb8af8ab8e876359d906e0a6ab4ccc02f175200"
+    "documents/SDD/": "21e1dc82f149237e35b0f48d055eab22c95ef2013dcf94092c3a80775254930c"
   },
   "documents/SDD/050_SDD_tag_tool/160_tag_peek.md": {
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21",

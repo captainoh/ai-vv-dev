@@ -537,7 +537,7 @@ tag: t185390181258
 | Integration_Test §3 | `491586941811` | Integration_Test |  | 자동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 3. 최근 결과 | 1 |
 | Integration_Test §4 | `246218639586` | Integration_Test |  | 자동 | [Integration_Test.md](../Integration_Test/Integration_Test.md) | 4. 아직 자동화되지 않은 것 | 4 |
 | MRS집계누락 | `588111326592` | MRS집계누락 |  | 수동 | [seed_path_defects_2026-10-21.md](../Analysis/seed_path_defects_2026-10-21.md) | 3.3 결함 7 · 사슬 집계가 MRS 를 0 으로 센다 —… | 1 |
-| OC-0001 | `530278252764` | OC-0001 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0001 · 요구에서 산출물까지 | 8 |
+| OC-0001 | `530278252764` | OC-0001 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0001 · 요구에서 산출물까지 | 11 |
 | OC-0002 | `797636100554` | OC-0002 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0002 · 지금 어디까지 왔나 | 17 |
 | OC-0003 | `502446059195` | OC-0003 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0003 · 그때 왜 그렇게 했나 | 2 |
 | OC-0004 | `301032638977` | OC-0004 |  | 수동 | [010_chain_reading.md](../OCD/000_OCD_ai_agent_skills/010_chain_reading.md) | OC-0004 · 내 요구가 어디까지 갔나 | 14 |
@@ -1208,20 +1208,21 @@ tag: t185390181258
 | SR-249 | `749307026202` | SR-249 |  | 수동 | [018_spec_link.md](../SyRS/000_SyRS_ai_agent_skills/018_spec_link.md) | SR-249 · Claude 에서 plugin 으로 깐 규격… | 26 |
 | SR-25 | `850340688487` | SR-25 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-25 · 외부 배포 플러그인 관리 | 13 |
 | SR-250 | `764920458037` | SR-250 |  | 수동 | [040_review_screen.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md) | SR-250 · 사람은 그 창에서 작업 폴더의 미커밋 문서를… | 25 |
-| SR-251 | `467803936984` | SR-251 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-251 · 변경이력 항목이 날짜로 시작하지 않으면 기계… | 13 |
+| SR-251 | `467803936984` | SR-251 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-251 · 변경이력 항목이 날짜로 시작하지 않으면 기계… | 14 |
 | SR-252 | `985736847875` | SR-252 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-252 · project 는 사슬 항목 번호를 «큰 분… | 15 |
 | SR-253 | `660177429192` | SR-253 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-253 · 문서 체계를 들일 때 분류 번호를 켤지 사람… | 8 |
 | SR-254 | `448108787062` | SR-254 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-254 · 분류 번호를 켠 project 에서 네 자리… | 13 |
 | SR-255 | `366466092219` | SR-255 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-255 · 분류 번호를 켠 project 에서 앞 두 … | 6 |
 | SR-256 | `207278502743` | SR-256 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-256 · 분류 번호를 켠 project 에서 한 분류… | 6 |
 | SR-257 | `859795268584` | SR-257 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-257 · 분류 번호의 꼴 알림은 항목을 쓴 그 자리에… | 15 |
+| SR-258 | `775041836280` | SR-258 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-258 · 설계 줄이 가리킨 요구의 문장을 거의 그대로… | 9 |
 | SR-26 | `363013313210` | SR-26 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-26 · 프로젝트 소스 코드 이식 | 20 |
 | SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 87 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 238 |
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 14 |
-| SR-30 | `880583194675` | SR-30 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 91 |
+| SR-30 | `880583194675` | SR-30 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 94 |
 | SR-31 | `987475076542` | SR-31 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-31 · 코드가 바뀌었으니 «관련 문서를 검토하라» 고… | 102 |
-| SR-32 | `561898453301` | SR-32 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 180 |
+| SR-32 | `561898453301` | SR-32 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-32 · 문서 규격 이탈을 기계가 검출한다 | 183 |
 | SR-33 | `875951831942` | SR-33 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-33 · 작업 «순서» 를 관찰한다 | 89 |
 | SR-34 | `548586679669` | SR-34 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-34 · 문서가 «근거로 삼은 것» 이 바뀌면 그 문서… | 139 |
 | SR-35 | `937137554419` | SR-35 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | ~~SR-35~~ · 문서와 코드 사이의 정합성을 검사한다 | 2 |
@@ -1232,7 +1233,7 @@ tag: t185390181258
 | SR-40 | `260158705239` | SR-40 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-40 · 문서가 «새로» 생기면 «배치와 양식을 검토하… | 57 |
 | SR-41 | `659844952337` | SR-41 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-41 · 환기를 받고 «절차를 밟았는지» 를 되짚는다 | 84 |
 | SR-42 | `398065835275` | SR-42 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-42 · 시험이 밝힌 요구와 사슬을 거꾸로 올라간 요구… | 55 |
-| SR-43 | `150995637068` | SR-43 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-43 · 표면 검토 대상의 «문장» 이 규칙을 어겼는지… | 35 |
+| SR-43 | `150995637068` | SR-43 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-43 · 표면 검토 대상의 «문장» 이 규칙을 어겼는지… | 38 |
 | SR-44 | `587004512699` | SR-44 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-44 · 그 검토는 문서를 고친 «그 작업 안에서» 돈다 | 52 |
 | SR-45 | `779814695026` | SR-45 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-45 · 검토가 돌지 못한 편집은 그 사실이 남는다 | 75 |
 | SR-46 | `278053714655` | SR-46 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-46 · 문서가 «살아 있는 것처럼» 설명하는 코드 심… | 14 |
@@ -4305,7 +4306,7 @@ tag: t185390181258
 | work_plan | `724553390691` |  |  | 수동 | [work_plan.md](../Works/staleness_backlog_sweep/work_plan.md) | (파일) | 0 |
 | work_plan | `728214094819` |  |  | 수동 | [work_plan.md](../Works/output_style_tool_recall/work_plan.md) | (파일) | 2 |
 | work_plan | `731681303802` |  |  | 수동 | [work_plan.md](../Works/subtree_split_fallback/work_plan.md) | (파일) | 4 |
-| work_plan | `734577614390` |  |  | 수동 | [work_plan.md](../Works/sdd_requirement_restatement_q556/work_plan.md) | (파일) | 3 |
+| work_plan | `734577614390` |  |  | 수동 | [work_plan.md](../Works/sdd_requirement_restatement_q556/work_plan.md) | (파일) | 5 |
 | work_plan | `735948563192` |  |  | 수동 | [work_plan.md](../Works/doc_work_enforcement/work_plan.md) | (파일) | 18 |
 | work_plan | `737214798539` |  |  | 수동 | [work_plan.md](../Works/skills_axis_cleanup/work_plan.md) | (파일) | 1 |
 | work_plan | `738344412240` |  |  | 수동 | [work_plan.md](../Works/multilingual_seed_language/work_plan.md) | (파일) | 11 |

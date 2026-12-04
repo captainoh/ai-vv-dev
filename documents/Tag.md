@@ -4085,7 +4085,7 @@ tag: t299259570106
 | work_plan | `320772121896` |  |  | 수동 | [work_plan.md](Works/doc_consistency_audit/work_plan.md) | (파일) | 8 |
 | work_plan | `320809675545` |  |  | 수동 | [work_plan.md](Works/deploy_anchor_demotion/work_plan.md) | (파일) | 10 |
 | work_plan | `324274611038` |  |  | 수동 | [work_plan.md](Works/mcp_integration/work_plan.md) | (파일) | 8 |
-| work_plan | `325653871089` |  |  | 수동 | [work_plan.md](Works/wording_bundle_q557/work_plan.md) | (파일) | 4 |
+| work_plan | `325653871089` |  |  | 수동 | [work_plan.md](Works/wording_bundle_q557/work_plan.md) | (파일) | 5 |
 | work_plan | `328669258554` |  |  | 수동 | [work_plan.md](Works/chain_ownership_rule/work_plan.md) | (파일) | 1 |
 | work_plan | `330688086529` |  |  | 수동 | [work_plan.md](Works/surface_evidence_gap/work_plan.md) | (파일) | 1 |
 | work_plan | `335287222982` |  |  | 수동 | [work_plan.md](Works/ocd_and_id_scheme/work_plan.md) | (파일) | 2 |

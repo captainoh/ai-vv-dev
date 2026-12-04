@@ -934,6 +934,7 @@ tag: t185390181258
 | Q-555 | `685290994592` | Q-555 |  | 수동 | [entry_2026-12-03_q555_chain_review_strikethrough.md](../Project_Task/completed_841_870/entry_2026-12-03_q555_chain_review_strikethrough.md) | (파일) | 7 |
 | Q-556 | `485030041928` | Q-556 |  | 수동 | [entry_2026-12-04_q556_sdd_requirement_restatement.md](../Project_Task/completed_841_870/entry_2026-12-04_q556_sdd_requirement_restatement.md) | (파일) | 6 |
 | Q-557 | `421174048999` | Q-557 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-558 | `112963596015` | Q-558 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |
@@ -3180,7 +3181,7 @@ tag: t185390181258
 | phase_314 | `566307058248` |  |  | 수동 | [phase_314.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_314.md) | (파일) | 4 |
 | phase_315 | `409799896155` |  |  | 수동 | [phase_315.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_315.md) | (파일) | 6 |
 | phase_316 | `878028123981` |  |  | 수동 | [phase_316.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_316.md) | (파일) | 5 |
-| phase_317 | `547758045497` |  |  | 수동 | [phase_317.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_317.md) | (파일) | 3 |
+| phase_317 | `547758045497` |  |  | 수동 | [phase_317.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_317.md) | (파일) | 4 |
 | phase_32 | `253140816394` |  |  | 수동 | [phase_32.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_32.md) | (파일) | 2 |
 | phase_32 | `768455421514` |  |  | 수동 | [phase_32.md](../Implementation/tag_tool/gen_tags/feature_task/phase_32.md) | (파일) | 2 |
 | phase_33 | `712180796729` |  |  | 수동 | [phase_33.md](../Implementation/rule_monitoring/hooks/feature_task/phase_33.md) | (파일) | 2 |

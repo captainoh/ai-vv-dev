@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-04
+updated: 2026-12-05
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -461,6 +461,7 @@ tag: t489237488650
 | `memory_rename` | [`memory` → `directives` 개명 이행 — 계획과 결과](memory_rename/walkthrough.md)<!--r150137953638--> | 2026-08-02 |
 | `merge_block_preservation` | [merge-block 이 마커 밖을 바이트 그대로 두게 하고 그것을 시험이 지키게 한다 — 결과](merge_block_preservation/walkthrough.md)<!--r358531957687--> | 2026-09-15 |
 | `merge_order_q446` | [묶음 여럿의 들이기 차례(대기열 `Q-446`)](merge_order_q446/walkthrough.md)<!--r442710504023--> | 2026-11-16 |
+| `migration_table_size_q551` | [이행표를 나눌지 판정한다 `Q-551`](migration_table_size_q551/walkthrough.md)<!--r846997157918--> | 2026-12-05 |
 | `mint_in_procedure` | [새 «절 닻» 을 뽑는 길을 절차에 적는다](mint_in_procedure/walkthrough.md)<!--r443198703741--> | 2026-08-26 |
 | `module_chain_gaps` | [품은 module 사슬의 두 결손 — 경위](module_chain_gaps/walkthrough.md)<!--r447517062898--> | 2026-09-05 |
 | `module_field_spec` | [`modules:` frontmatter 규격 등재](module_field_spec/walkthrough.md)<!--r621662618731--> | 2026-09-02 |

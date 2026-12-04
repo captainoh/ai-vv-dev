@@ -1,0 +1,9 @@
+{
+  "alias": "Q-561",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261204-4",
+  "issued_at": "2026-12-04T16:27:55",
+  "by": "local_430016c4-9029-4cfd-b6d8-9b2ac44c0c63",
+  "purpose": "convert-links scope beyond plan files"
+}

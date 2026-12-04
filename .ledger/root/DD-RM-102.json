@@ -1,0 +1,9 @@
+{
+  "alias": "DD-RM-102",
+  "kind": "DD",
+  "space": "root",
+  "branch": "aas-worker-20261204-4",
+  "issued_at": "2026-12-04T15:41:47",
+  "by": "local_430016c4-9029-4cfd-b6d8-9b2ac44c0c63",
+  "purpose": "D72 body trace ID check"
+}

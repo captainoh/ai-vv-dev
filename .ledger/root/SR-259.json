@@ -1,0 +1,9 @@
+{
+  "alias": "SR-259",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261204-4",
+  "issued_at": "2026-12-04T15:41:41",
+  "by": "local_430016c4-9029-4cfd-b6d8-9b2ac44c0c63",
+  "purpose": "body trace ID tag form requirement"
+}

@@ -171,7 +171,9 @@ skills/
 
 ## 변경이력
 
-- **2026-12-04 (7차)** — [Phase 315](feature_task/phase_315.md)<!--r558713042521--> 를 열었다 — 줄임꼴 추적 ID 의 뒤쪽 번호 처방을 `doc-verify` `D72` 행 · `tag_generators.md` 에 · 판 `v8.338` · 대기열 [Q-563]<!--r714202368572-->(Claude Opus 5.5).
+- **2026-12-04 (8차)** — [Phase 315](feature_task/phase_315.md)<!--r558713042521--> 를 닫았다 — 완료 850차 · 판 `v8.338` · 대기열 [Q-563](../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> 닫음(Claude Opus 5.5).
+
+- **2026-12-04 (7차)** — [Phase 315](feature_task/phase_315.md)<!--r558713042521--> 를 열었다 — 줄임꼴 추적 ID 의 뒤쪽 번호 처방을 `doc-verify` `D72` 행 · `tag_generators.md` 에 · 판 `v8.338` · 대기열 [Q-563](../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572-->(Claude Opus 5.5).
 
 - **2026-12-04 (6차)** — [Phase 314](feature_task/phase_314.md)<!--r152359808308--> 을 닫았다 — 완료 849차 · 판 `v8.337`(Claude Opus 5.5).
 

@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t696341163246
 ---
 
@@ -13,8 +13,8 @@ tag: t696341163246
 | **상위** | [계획서](../feature_plan.md)<!--r532428285252--> · 앞 Phase [59](phase_59.md)<!--r672124437481--> |
 | **이행** | 감시 설계 [DD-RM-102]<!--r498806328453-->(`SDD_RM §13.14` — 도구는 펼친 꼴을 후보로 내되 바꿀 글자는 구분자부터) · 문서 체계 설계 [DD-DS-11]<!--r549198146629--> 는 그대로 |
 | **변경 대상** | `scripts/gen_tags.py`(`trace_candidates` · `apply_refs` 의 앞 경계) · `tests/test_check_body_trace_id.py`(`gen_tags` 갈래 셋) |
-| **상태** | 구현 — 시험 통과 · 멈춤 «이 저장소 사슬 문서 펼침» 앞 |
-| **작업** | 조율형 [작업 폴더](../../../../Works/short_form_trace_id_q563/work_plan.md)<!--r503919180717--> — 대기열 [Q-563]<!--r714202368572--> · 검사기 몫은 `doc_checker` Phase 320 |
+| **상태** | **닫았다**(2026-12-04) — [완료 850차](../../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> |
+| **작업** | 조율형 [작업 폴더](../../../../Works/short_form_trace_id_q563/work_plan.md)<!--r503919180717--> — 대기열 [Q-563](../../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> · 검사기 몫은 `doc_checker` Phase 320 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-6` |
 
 ### 무엇을 하나 — 코드를 쓰기 전에 적는다(2026-12-04)
@@ -34,6 +34,8 @@ tag: t696341163246
 `tests/test_check_body_trace_id.py` — 후보의 지금 글자와 붙일 표기(`·` · 백틱 번호) · 맨 머리 뒤 줄임꼴 적용 뒤 `D72` 0 · 같은 줄의 같은 숫자(`15쪽의 … ·15 는 15쪽에`)는 구분자 붙은 쪽만 바뀐다. <!--tag:no_check-->
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 닫았다 — 완료 850차 · 조정자 «Q-563 규격 · 판 마감 승인»(사람 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» 안). Claude (Opus 5.5).
 
 - **2026-12-04** — 열었다(작업 단계 · 조정자 «Q-563 설계 승인»). Claude (Opus 5.5).
 

@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t506037655428
 ---
 
@@ -13,8 +13,8 @@ tag: t506037655428
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [319](phase_319.md)<!--r744454320798--> |
 | **이행** | 감시 설계 [DD-RM-102]<!--r498806328453-->(`SDD §13.14` · 13.14.2 — 2026-12-04 고침) · 요구 [SR-259]<!--r407809822659--> 는 그대로 |
 | **변경 대상** | `scripts/check_docs.py`(`trace_body_hits` · `check_trace_id_body` · 줄임꼴 판독 `_trace_short_forms`) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_body_trace_id.py` |
-| **상태** | 구현 — 시험 통과 · 멈춤 «이 저장소 사슬 문서 펼침» 앞 |
-| **작업** | 조율형 [작업 폴더](../../../../Works/short_form_trace_id_q563/work_plan.md)<!--r503919180717--> — 대기열 [Q-563]<!--r714202368572--> · 후보 도구 몫은 `gen_tags` Phase 60 |
+| **상태** | **닫았다**(2026-12-04) — [완료 850차](../../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> |
+| **작업** | 조율형 [작업 폴더](../../../../Works/short_form_trace_id_q563/work_plan.md)<!--r503919180717--> — 대기열 [Q-563](../../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> · 후보 도구 몫은 `gen_tags` Phase 60 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-6` |
 
 ### 무엇을 하나 — 코드를 쓰기 전에 적는다(2026-12-04)
@@ -41,6 +41,8 @@ tag: t506037655428
 `md_to_video` 만 4 → 3 이다 — 그 실례 줄(284행)은 `SR-15` 의 절 안이라 정의 ID 규칙으로 조용하다(설계 13.14.1 그대로).
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 닫았다 — 완료 850차 · 조정자 «Q-563 규격 · 판 마감 승인»(사람 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» 안). Claude (Opus 5.5).
 
 - **2026-12-04** — 열었다(작업 단계 · 조정자 «Q-563 설계 승인»). Claude (Opus 5.5).
 

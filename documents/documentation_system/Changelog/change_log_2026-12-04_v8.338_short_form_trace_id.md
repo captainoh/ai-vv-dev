@@ -13,7 +13,7 @@ tag: t306900482704
 | **대상** | `052_reference.md` — [본문인용]<!--r964247790710--> 표의 «줄임꼴의 뒤쪽 번호» 행 · `051_checks.md` — `D72` 행(줄임꼴 판독 · 처방 · 후보) · `980_glossary.md` — «줄임꼴» 한 행 · 검사기 `check_docs.py`(`D72` 의 줄임꼴 판독 · 처방 갈래 · 판 거름 값 `v8.338`) · 도구 `gen_tags.py`(`--suggest-refs` 는 구분자부터 바꾸는 후보 · `--apply-refs` 는 구분자로 시작하는 글자에서 앞 경계를 보지 않음) |
 | **색인** | [CHANGELOG](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다 |
-| **경위** | [short_form_trace_id_q563](../../Works/short_form_trace_id_q563/work_plan.md)<!--r503919180717--> · 대기열 [Q-563]<!--r714202368572--> |
+| **경위** | [short_form_trace_id_q563](../../Works/short_form_trace_id_q563/work_plan.md)<!--r503919180717--> · 대기열 [Q-563](../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> |
 
 ## 왜 올리나
 

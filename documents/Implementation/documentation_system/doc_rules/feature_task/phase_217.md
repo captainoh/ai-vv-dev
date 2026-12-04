@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t511949942791
 ---
 
@@ -13,8 +13,8 @@ tag: t511949942791
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> · 앞 Phase [216](phase_216.md)<!--r641444037473--> |
 | **이행** | 체계 [본문인용]<!--r964247790710--> — 감시 설계 [DD-RM-102]<!--r498806328453-->(2026-12-04 고침 · 13.14.2 줄임꼴 판독) · 요구 [SR-259]<!--r407809822659--> 는 그대로 |
 | **변경 대상** | `documents/documentation_system/051_checks.md`(`D72` 행) · `documents/documentation_system/052_reference.md`([본문인용]<!--r964247790710--> 표 한 행) · 판 — 변경로그 새 파일 · `.doccheck.json` · 이행표 · 코드 표 `CODE_SINCE` 의 `D72` 값 |
-| **상태** | 규격 · 판 마감 — 멈춤 «규격 · 판 마감» 앞 |
-| **작업** | 조율형 [작업 폴더](../../../../Works/short_form_trace_id_q563/work_plan.md)<!--r503919180717--> — 대기열 [Q-563]<!--r714202368572--> · 검사기 몫은 `doc_checker` Phase 320 · 도구 몫은 `gen_tags` Phase 60 · skill 몫은 `doc_procedure` Phase 315 |
+| **상태** | **닫았다**(2026-12-04) — [완료 850차](../../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> · 판 `v8.338` |
+| **작업** | 조율형 [작업 폴더](../../../../Works/short_form_trace_id_q563/work_plan.md)<!--r503919180717--> — 대기열 [Q-563](../../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> · 검사기 몫은 `doc_checker` Phase 320 · 도구 몫은 `gen_tags` Phase 60 · skill 몫은 `doc_procedure` Phase 315 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-6` |
 
 ### 무엇을 하나 — 고치기 전에 적는다(2026-12-04)
@@ -29,6 +29,8 @@ tag: t511949942791
 - 판 거름 — `check_docs.py` 의 `CODE_SINCE` 에서 `D72` 를 `v8.338` 로 올렸다. 값은 판 하나라 새 갈래와 옛 갈래를 한 값으로 받는다([DD-RM-65]<!--r731524318750-->) — 이 판을 밟기 전의 따르는 저장소에서는 `D72` 전체가 판 거름으로 빠진다. <!--tag:no_check-->
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 닫았다 — 완료 850차 · 판 `v8.338` · 조정자 «Q-563 규격 · 판 마감 승인»(사람 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» 안). Claude (Opus 5.5).
 
 - **2026-12-04** — 열었다(규격 · 판 마감 · 조정자 «Q-563 SDD 층 승인»). Claude (Opus 5.5).
 

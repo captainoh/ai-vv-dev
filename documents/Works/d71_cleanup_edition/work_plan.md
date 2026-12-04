@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t778613807056
 ---
 
@@ -11,7 +11,7 @@ tag: t778613807056
 | 항목 | 내용 |
 |------|------|
 | **대기열** | 없다 — 사람의 원문에서 바로 연 일이다(1 절) · 착수 때 지울 예정 행도 없다 |
-| **이 걸음** | 작업 — 계획 승인 받음(2026-12-04 · 물음 1~5 권고대로 · 보완 둘 반영) · 다음 멈춤 «들이기 앞» |
+| **이 걸음** | 닫았다(2026-12-04) — 완료 847차 · 판 `v8.335` · 멈춤 «들이기 앞» · 결과는 [walkthrough](walkthrough.md)<!--r951004998810--> |
 | **변경 대상** | 계획 단계 — `documents/Works/d71_cleanup_edition/work_plan.md` · `documents/Works/d71_cleanup_edition/work_task.md` · `documents/Works/d71_cleanup_edition/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄).<br>작업 단계 — `documents/documentation_system/041_chain.md`(«설계 줄은 위층 요구를 ID 로 가리킨다» 문단 끝에 한 줄) · `documents/documentation_system/Changelog/change_log_2026-12-04_v8.335_<slug>.md`(새 파일) · `.doccheck.json`(`doc_system_version`) · `documents/documentation_system/migration_table.md`(v8.335 줄의 칸 · v8.334 칸 끝 문장) · `skills/doc-edition/SKILL.md`(걸음 7 에 한 문단 — 물음 3 이 «더함» 이면) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · `documents/documentation_system/CHANGELOG.md`(생성물) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선(늘면) |
 | **손대지 않는 것** | 박제 — v8.334 변경로그(`Changelog/change_log_2026-12-04_v8.334_requirement_restatement.md`) · 변경이력 · 완료 이력 · `Decisions/` · `Analysis/` · 검사기 `scripts/check_docs.py`(물음 2 가 «그대로» 이면) · 사슬 문서(`SyRS` · `SDD`) · 다른 저장소 · 원래 작업 폴더 |
@@ -171,6 +171,8 @@ tag: t778613807056
 판을 내린 뒤 이미 `v8.335` 를 밟은 저장소가 있으면 되돌리지 않고 다음 판으로 고친다.
 
 ## 변경이력
+
+- **2026-12-04 (3차)** — 닫았다 — 완료 847차 · 판 `v8.335`(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-04 (2차)** — 계획 승인 반영 — 3.1 에 기준선 없는 저장소의 갈래 · 덮인 줄이 출력에 보이는지 실측(조정자 보완 둘)(Claude Opus 5.5 · 작업자 AI 세션).
 

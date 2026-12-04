@@ -61,6 +61,8 @@ source:
 
 ## 변경이력
 
+- **2026-12-04 (5차)** — [Phase 60](feature_task/phase_60.md) 를 열었다 — `--suggest-refs` 가 줄임꼴의 뒤쪽 번호를 펼친 꼴로 후보에 내고 바꿀 글자는 구분자부터 · `--apply-refs` 의 앞 경계는 구분자로 시작하는 글자에서 보지 않는다 · 대기열 [Q-563]<!--r714202368572--> · `implements` 그대로([DD-RM-102]<!--r498806328453-->). Claude (Opus 5.5). <!--tag:no_check-->
+
 - **2026-12-04 (4차)** — [Phase 59](feature_task/phase_59.md)<!--r672124437481--> 을 닫았다 — 완료 849차 · 판 `v8.337`(Claude Opus 5.5).
 
 - **2026-12-04 (3차)** — [Phase 59](feature_task/phase_59.md)<!--r672124437481--> 를 열었다 — `--suggest-refs` 가 링크 표시 글자 안의 추적 ID 를 후보로 내지 않고 까닭만 알린다(감시 설계 [DD-RM-102]<!--r498806328453--> · 대기열 [Q-562](../../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049-->) · `implements` 그대로. Claude (Opus 5.5).

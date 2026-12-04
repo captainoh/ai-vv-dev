@@ -50,13 +50,17 @@ status: draft
 
 ## 구현
 
-- [ ] 검사기 · 알림 낱말 · 시험 — Phase `doc_checker`
-- [ ] 도구 후보 · 시험 — Phase `gen_tags`
+- [x] 검사기 · 알림 낱말 · 시험 — [Phase `doc_checker` 320](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_320.md) — 판독 표의 행마다 읽음 · 안 읽음 시험 · 별명 머리의 구간 끝(`~ [SR-12]<!--r…-->`)도 구간으로 가른다 <!--tag:no_check-->
+- [x] 도구 후보 · 시험 — [Phase `gen_tags` 60](../../Implementation/tag_tool/gen_tags/feature_task/phase_60.md) — 바꿀 글자는 구분자부터 · `--apply-refs` 의 앞 경계는 구분자로 시작하는 글자에서 보지 않는다(계획 6.4 의 «적용 쪽 안 고침» 예측과 다름 — 맨 머리 `SR-14·15` 에서 후보가 늘 건너뛰어졌다) <!--tag:no_check-->
+- [x] 고친 코드에서 볼 문서(doc-trace) — 역인덱스 · 변경 계약 · 이름 검색 셋 — 설계 13.14 는 설계 층에서 이미 고침 · `SDD_TT` 와 `DD-DS-11` 은 적용 경계를 적지 않아 고칠 것 없음 · `052` · 이행표는 규격 · 판 마감에서 · SyRS 의 «요구 신설» 계약은 Tag 를 붙인 것이라 해당 없음
+- [x] 다섯 저장소 재대조(읽기만) — 계획 3 절 어림과 같다 · `md_to_video` 만 4 → 3(실례 284행은 `SR-15` 의 절 안 — 정의 ID 규칙으로 조용)
 
 ## 이 저장소 사슬 문서 펼침
 
-- [ ] SyRS 둘 · SDD 둘의 걸린 6줄 — `--suggest-refs` → 판별 → `--apply-refs`
-- [ ] 층마다 멈춤 보고
+- [x] 후보 11행(사슬 문서 · 구분자로 시작하는 행만) 판별 — 전부 가리킴 · 남김
+- [x] SyRS 층 — `030_boundary.md` 271 · 278 · `070_sources.md` 35 · 39 에 `--apply-refs`(적용 8 · 건너뜀 0)
+- [x] SyRS 층 표면 직접 회차 — `030_boundary.md` 지적 2(Y1 §3 · C1 §3 — 둘 다 «후보 밖» 28 · 40 · 46 · 78 · 90행) · `[표면] documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md (SyRS §7) — 물음 7 · 지적 1`(C1 §7 «후보 밖» 47행) — 고친 줄 밖의 기존 줄이다
+- [ ] SyRS 층 멈춤 보고 → 승인 → SDD 층(`030_deployer.md` 174 · `130_applicator.md` 32 — 3행)
 
 ## 규격 · 판 마감
 

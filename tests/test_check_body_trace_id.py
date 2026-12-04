@@ -282,3 +282,155 @@ def test_apply_refs_never_puts_a_tag_inside_link_text(tmp_path):
     _gen(tmp_path, "--apply-refs", str(tsv))
     line = (tmp_path / "documents" / rel).read_text(encoding="utf-8").splitlines()[-1]
     assert "`SR-17`" in line and not _tag_in_link_text(line)
+
+
+# ── 줄임꼴의 뒤쪽 번호 — 펼친 꼴로 짚고 후보로 낸다 (SDD §13.14 · 13.14.2 · Q-563) ─────────
+
+SHORT = {"SR-14": "410000000014", "SR-15": "410000000015", "SR-16": "410000000016",
+         "SR-0135": "410000000135", "SR-0136": "410000000136", "IT-03": "410000000003", "IT-04": "410000000004"}
+
+
+def _short(root: Path, body: str, kind: str = "sdd") -> str:
+    """정의처를 더 심고 본문 한 줄을 쓴다 — 펼친 ID 마다 번호가 하나로 정해진다."""
+    rel = _body(root, kind, body)
+    _write(root, "SyRS/001_SyRS_short.md", _fm("syrs") + "# 요구\n\n" + "".join(
+        f"#### {k} · 요구 {k} [{k}]<!--t{v}-->\n\n본문.\n\n" for k, v in SHORT.items() if k.startswith("SR")))
+    _write(root, "Integration_Test/Integration_Test.md", _fm("test") + "# 시험\n\n" + "".join(
+        f"#### {k} · 시험 {k} [{k}]<!--t{v}-->\n\n본문.\n\n" for k, v in SHORT.items() if k.startswith("IT")))
+    return rel
+
+
+def _r(tid: str) -> str:
+    return f"[{tid}]<!--r{SHORT[tid]}-->"
+
+
+def _short_ids(root: Path, rel: str) -> list[str]:
+    _clear()
+    doc = C.load(root / "documents" / rel, root)
+    return [h[3] for h in C.trace_body_hits(doc) if h[5]]
+
+
+def test_short_form_after_a_middle_dot_is_d72_with_the_expanded_tag(tmp_path):
+    rel = _short(tmp_path, f"요구 {_r('SR-14')}·15 를 받는다.\n")
+    f = _d72(tmp_path, rel)
+    assert len(f) == 1 and _r("SR-15") in f[0].message and "SR-14" not in f[0].message
+    assert C.DL.t("D72.fix_short_form", v1="SR-15") in f[0].note
+
+
+def test_short_form_after_a_comma_and_a_bare_head_is_read(tmp_path):
+    rel = _short(tmp_path, "요구 SR-14, 15 를 받는다.\n")
+    f = _d72(tmp_path, rel)
+    assert len(f) == 1 and _r("SR-14") in f[0].message and _r("SR-15") in f[0].message
+
+
+def test_a_chain_of_short_forms_is_read_to_the_end(tmp_path):
+    rel = _short(tmp_path, f"요구 {_r('SR-14')}·15·16 을 받는다.\n")
+    assert _short_ids(tmp_path, rel) == ["SR-15", "SR-16"]
+
+
+def test_backticked_short_form_is_read(tmp_path):
+    rel = _short(tmp_path, f"항목 — {_r('IT-03')} · `04` 를 돌린다.\n", kind="test")
+    assert _short_ids(tmp_path, rel) == ["IT-04"]
+
+
+def test_other_joiners_are_not_read(tmp_path):
+    for sep in (" / ", "/", " 와 ", " 과 ", " 및 "):
+        rel = _short(tmp_path, f"요구 {_r('SR-14')}{sep}15 를 받는다.\n")
+        assert _short_ids(tmp_path, rel) == [], sep
+
+
+def test_a_number_shorter_than_the_head_is_not_read(tmp_path):
+    # 0 을 채운 계열 — `SR-0135 · 136` 은 놓침으로 받는다(13.14.2) · `· 2차` 는 본문 수치다
+    for tail in (" · 136", " · 2차", " · 1 MB"):
+        rel = _short(tmp_path, f"요구 {_r('SR-0135')}{tail} 를 받는다.\n")
+        assert _short_ids(tmp_path, rel) == [], tail
+    rel = _short(tmp_path, f"요구 {_r('SR-0135')} · 0136 를 받는다.\n")
+    assert _short_ids(tmp_path, rel) == ["SR-0136"]
+
+
+def test_a_unit_dot_dash_or_letter_after_the_number_is_not_read(tmp_path):
+    # `.` 는 문장 끝이어도 읽지 않는다 — 판 번호 · 소수와 가르지 않는다(13.14.2 · 놓침으로 받는다)
+    for tail in ("·15쪽", "·15건", " · 15.3", ", 2026-12-04", "·15a", " · 15 MB", "·15%", "·15."):
+        rel = _short(tmp_path, f"요구 {_r('SR-14')}{tail} 를 본다.\n")
+        assert _short_ids(tmp_path, rel) == [], tail
+
+
+def test_a_particle_after_the_number_is_read(tmp_path):
+    for tail in ("·15 가", "·15가", "·15)", "·15 |"):
+        rel = _short(tmp_path, f"요구({_r('SR-14')}{tail} 본다.\n")
+        assert _short_ids(tmp_path, rel) == ["SR-15"], tail
+
+
+def test_range_ends_are_not_read(tmp_path):
+    # 구간의 앞 끝 · 구간 끝 뒤의 나열(놓침으로 받는다)
+    rel = _short(tmp_path, f"항목 {_r('IT-03')} · `04` ~ `09` 를 돌린다.\n", kind="test")
+    assert _short_ids(tmp_path, rel) == []
+    rel = _short(tmp_path, f"요구 {_r('SR-14')} ~ {_r('SR-15')} · 16 을 받는다.\n")
+    assert _short_ids(tmp_path, rel) == []
+
+
+def test_quiet_places_are_judged_per_number(tmp_path):
+    rel = _short(tmp_path, f"원문 «요구 {_r('SR-14')}·15» 를 옮겼다.\n")
+    assert _short_ids(tmp_path, rel) == []
+    # 앞 ID 가 조용한 자리(그 절의 정의 ID)여도 뒤 번호가 밖이면 짚는다
+    _short(tmp_path, "본문.\n")
+    rel = "SyRS/002_SyRS_own14.md"
+    _write(tmp_path, rel, _fm("syrs") + f"# 요구\n\n#### SR-14 · 무엇 [SR-14]<!--t{SHORT['SR-14']}-->\n\n"
+           "요구 SR-14·15 와 같다.\n")
+    assert _short_ids(tmp_path, rel) == ["SR-15"]
+    assert [h[3] for h in C.trace_body_hits(C.load(tmp_path / "documents" / rel, tmp_path))] == ["SR-15"]
+
+
+def test_same_id_tag_right_after_the_short_number_is_quiet(tmp_path):
+    rel = _short(tmp_path, f"요구 {_r('SR-14')}·15{_r('SR-15')} 를 받는다.\n")
+    assert _d72(tmp_path, rel) == []
+
+
+def test_short_form_inside_link_text_takes_the_after_link_prescription(tmp_path):
+    rel = _short(tmp_path, "- [결과 SR-14·15 회차](r.md) 를 본다.\n", kind="test")
+    f = _d72(tmp_path, rel)
+    assert len(f) == 1 and C.DL.t("D72.fix_link_text", v1="SR-14 · SR-15") in f[0].note
+
+
+def test_short_form_in_a_heading_is_left_out(tmp_path):
+    rel = _short(tmp_path, "### 2. SR-14·15 기준\n\n본문.\n")
+    assert _d72(tmp_path, rel) == []
+
+
+def test_own_definition_id_as_a_short_number_is_quiet(tmp_path):
+    # md_to_video 의 실례 꼴 — SR-15 의 절 안에서 `[SR-14]·15` 의 15 는 자기 가리킴이다
+    _short(tmp_path, "본문.\n")
+    rel = "SyRS/002_SyRS_own.md"
+    _write(tmp_path, rel, _fm("syrs") + f"# 요구\n\n#### SR-15 · 품질 [SR-15]<!--t{SHORT['SR-15']}-->\n\n"
+           f"> **{_r('SR-14')}·15 가 품질 요구인 이유** — 바꾼다.\n")
+    assert _d72(tmp_path, rel) == []
+
+
+def test_suggest_refs_offers_the_short_form_from_the_separator(tmp_path):
+    rel = _short(tmp_path, f"항목 — {_r('IT-03')} · `04` · 요구 SR-14·15 를 본다.\n", kind="test")
+    rows = _rows(_gen(tmp_path, "--suggest-refs"))
+    cells = [tuple(r.split("\t")[2:]) for r in rows]
+    assert (" · `04`", f" · {_r('IT-04')}") in cells
+    assert ("·15", f"·{_r('SR-15')}") in cells and ("SR-14", _r("SR-14")) in cells
+
+
+def test_apply_refs_expands_a_short_form_after_a_bare_head(tmp_path):
+    rel = _short(tmp_path, "요구 SR-14·15 를 받는다.\n")
+    r = _gen(tmp_path, "--suggest-refs")
+    tsv = tmp_path / "all.tsv"
+    tsv.write_text(r.stdout, encoding="utf-8")
+    assert _gen(tmp_path, "--apply-refs", str(tsv)).returncode == 0
+    line = (tmp_path / "documents" / rel).read_text(encoding="utf-8").splitlines()[-1]
+    assert line == f"요구 {_r('SR-14')}·{_r('SR-15')} 를 받는다."
+    assert _d72(tmp_path, rel) == []
+
+
+def test_apply_refs_leaves_the_same_number_elsewhere_in_the_line(tmp_path):
+    # 조정자 덧붙임 — `SR-14·15 … 15쪽` 의 15쪽은 그대로 · 같은 숫자가 앞에 있어도 구분자 붙은 쪽만 바뀐다
+    rel = _short(tmp_path, f"15쪽의 {_r('SR-14')}·15 는 15쪽에 있다.\n")
+    r = _gen(tmp_path, "--suggest-refs")
+    tsv = tmp_path / "all.tsv"
+    tsv.write_text(r.stdout, encoding="utf-8")
+    assert _gen(tmp_path, "--apply-refs", str(tsv)).returncode == 0
+    line = (tmp_path / "documents" / rel).read_text(encoding="utf-8").splitlines()[-1]
+    assert line == f"15쪽의 {_r('SR-14')}·{_r('SR-15')} 는 15쪽에 있다."

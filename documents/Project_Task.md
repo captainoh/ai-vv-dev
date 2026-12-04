@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 줄임꼴 추적 ID 의 뒤쪽 번호가 평문으로 남는다([Q-563]<!--r714202368572-->) | 설계 — 계획 승인 받음((가)+(다) · `v8.338`) · 다음 멈춤 «설계 승인» | [work_task](Works/short_form_trace_id_q563/work_task.md) |
+| 줄임꼴 추적 ID 의 뒤쪽 번호가 평문으로 남는다([Q-563]<!--r714202368572-->) | 구현 — 설계 승인 받음 · 다음 멈춤 «이 저장소 사슬 문서 펼침» | [work_task](Works/short_form_trace_id_q563/work_task.md) · [Phase 320](Implementation/rule_monitoring/doc_checker/feature_task/phase_320.md) · [Phase 60](Implementation/tag_tool/gen_tags/feature_task/phase_60.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

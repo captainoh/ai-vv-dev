@@ -350,6 +350,7 @@
   "D72.desc": "사슬 문서 본문의 추적 ID 에 참조 Tag 가 없다",
   "D72.fix": "보인 표기로 그 ID 를 바꾼다 — 백틱으로 감쌌으면 백틱을 걷는다 · 여럿이면 `gen_tags.py --suggest-refs` 로 후보를 받아 고른 행만 `--apply-refs`",
   "D72.fix_link_text": " — 링크 표시 글자 안의 {v1} 는 글자를 그대로 두고 그 링크 «뒤» 에 보인 표기를 붙인다(`[글자](경로)<!--r번호--> [ID]<!--r번호-->`) — 표시 글자 안에 Tag 를 넣으면 `검사 D15` 가 운다 · `--suggest-refs` 는 이 자리를 후보로 내지 않는다",
+  "D72.fix_short_form": " — 줄임꼴의 뒤쪽 번호 {v1} 는 계열 이름을 붙여 펼쳐 쓴다(`SR-14·15` → `[SR-14]<!--r번호-->·[SR-15]<!--r번호-->`) — `--suggest-refs` 는 구분자부터 바꾸는 후보를 낸다",
   "D8.completion_report_in_implementation": "Implementation 에 완료 보고가 있다 — Feature 는 종료되지 않는다",
   "D8.desc": "Implementation 에 완료 보고가 있다",
   "D8.move_to_phase_file": "feature_task/phase_NN_<주제>.md 로 옮긴다 (체계 §4.8.3 · §4.13.3)",

@@ -8317,10 +8317,45 @@ TRACE_SELF_TAG = re.compile(r"[`*~]*\[([^\[\]\n]+)\](?:\([^)\n]*\))?<!--[rt]\d{1
 #   링크 표시 글자가 끝난 자리부터 «그 링크 바로 뒤» 까지 — 경로 괄호 · 그 링크의 열쇠 · 빈칸만 건넌다(13.14.1).
 #   🔴 낱말 · 줄표가 끼면 «바로 뒤» 가 아니다 — 그 Tag 가 링크 안의 ID 를 받는다고 기계가 가를 수 없다.
 TRACE_LINK_TAIL = re.compile(r"\]\([^)\n]*\)(?:<!--[rt]\d{12,}-->)?[ \t]*")
+# 줄임꼴 `SR-14·15` — 머리 ID(맨 글자이거나 별명) 뒤에 `·` · `,` 로 이은 맨 숫자([SDD_RM §13.14]<!--r498806328453--> 13.14.2).
+#   🔴 계열은 `TRACE_ID` 와 같아야 한다 — 하나를 더하면 둘 다 고친다(13.14 «판독은 하나»).
+#   머리는 별명 안(`[` 뒤)도 읽는다 — `[SR-14]<!--r…-->·15` 의 앞 번호는 이미 Tag 라도 뒤 번호는 맨 글자다.
+TRACE_SHORT_HEAD = re.compile(r"(?<![A-Za-z0-9_\-])((MRS|OC|SR|IT|DD-[A-Za-z][A-Za-z0-9]*)-(\d+))(?![A-Za-z0-9_\-])")
+#   머리와 구분자 사이에 올 수 있는 것 — 별명의 닫는 괄호 · 경로 괄호 · Tag 주석 · 백틱 · 굵게.
+TRACE_SHORT_DECOR = re.compile(r"(?:\]|\([^)\n]*\)|<!--[rt]\d{12,}-->|[`*])*")
+#   🔴 구분자는 `·` · `,` 뿐이다 — `/` · `와` · `과` · `및` 은 비율 · 낱말과 섞인다(13.14.2 실측 `3/3`).
+TRACE_SHORT_SEP = re.compile(r"[ \t]*[·,][ \t]*")
+TRACE_SHORT_NUM = re.compile(r"(`?)(\d+)\1")
+#   숫자 바로 뒤가 이것이면 ID 가 아니다 — 영숫자 · `-`(날짜 · 다른 ID) · `.`(판 번호 · 소수) · 단위.
+TRACE_SHORT_STOP = re.compile(r"[A-Za-z0-9_\-.]|쪽|건|개|회|차|%|줄|행|번째|년|월|일|초|분|자|칸|판|단계|명|배|[ \t]?(?:MB|KB|GB)\b")
 
 
-def trace_body_hits(doc: Doc) -> list[tuple[int, int, int, str, bool]]:
-    """사슬 문서 본문의 맨 추적 ID — (줄 0-based, 시작, 끝, ID, 링크 표시 글자 안인가) · DD-RM-102.
+def _trace_short_forms(line: str):
+    """줄임꼴의 뒤쪽 번호 — (구분자 시작, 번호 시작(백틱 뺌), 끝(백틱 포함), 펼친 ID) · 13.14.2.
+
+    🔴 오탐보다 놓침을 받는다 — 자릿수가 머리보다 짧으면 · 번호 구간이면 읽지 않는다(13.14.2).
+    """
+    for m in TRACE_SHORT_HEAD.finditer(line):
+        head_before = line[:m.start(1)].rstrip("`[ ")   # 별명 머리 `~ [SR-12]<!--r…-->` 도 구간 끝이다
+        if _trace_in_band(line, m) or (head_before.endswith(("~", "〜")) and not head_before.endswith("~~")):
+            continue                                   # `SR-10 ~ SR-12 · 15` — 구간 끝 뒤의 나열
+        family, width = m.group(2), len(m.group(3))
+        pos = TRACE_SHORT_DECOR.match(line, m.end(1)).end()
+        while True:
+            sep = TRACE_SHORT_SEP.match(line, pos)
+            if not sep:
+                break
+            num = TRACE_SHORT_NUM.match(line, sep.end())
+            if not num or len(num.group(2)) < width or TRACE_SHORT_STOP.match(line, num.end()):
+                break
+            if line[num.end():].lstrip(" `").startswith(("~", "〜")):
+                break                                  # 구간의 앞 끝 — `` · `09` ~ `12` ``
+            yield sep.start(), num.start(2), num.end(), f"{family}-{num.group(2)}"
+            pos = TRACE_SHORT_DECOR.match(line, num.end()).end()
+
+
+def trace_body_hits(doc: Doc) -> list[tuple[int, int, int, str, bool, str]]:
+    """사슬 문서 본문의 맨 추적 ID — (줄 0-based, 시작, 끝, ID, 링크 표시 글자 안인가, 남길 앞 글자) · DD-RM-102.
 
     `검사 D72` 와 `gen_tags.py --suggest-refs` 가 «같은 자리» 를 읽는다 — 두 벌이면 알림과 후보가 갈린다.
     시작 · 끝은 «바꿀 글자» 의 범위다 — ID 를 백틱이 바로 감쌌으면 백틱까지 든다(바꿀 때 걷는다 · SR-234).
@@ -8329,6 +8364,9 @@ def trace_body_hits(doc: Doc) -> list[tuple[int, int, int, str, bool]]:
        그 절의 정의 ID · 생성물.
     🔴 링크 표시 글자 안의 ID 는 짚되 표시로 가른다 — 처방은 «링크 뒤에 Tag» 이고 후보로는 내지 않는다(13.14).
        표시 글자 판정은 `검사 D15` 와 같은 `link_text_spans` 다 — 두 벌이면 한쪽만 고쳐져 둘이 다시 갈린다.
+    🔴 줄임꼴의 뒤쪽 번호(`SR-14·15` 의 `15`)도 펼친 ID 로 낸다(13.14.2) — 시작은 «구분자» 부터이고
+       «남길 앞 글자» 가 그 구분자다. 바꿀 글자가 숫자만이면 같은 줄 앞쪽의 같은 숫자를 바꾼다(13.14).
+       맨 ID 는 «남길 앞 글자» 가 빈 글자다.
     """
     kind = (doc.frontmatter.get("type") or "").strip()
     if kind not in CHAIN_TYPES or kind in GENERATED_INDEX_TYPES:
@@ -8351,22 +8389,30 @@ def trace_body_hits(doc: Doc) -> list[tuple[int, int, int, str, bool]]:
             continue
         quiet = spans + [(q.start(), q.end()) for q in TRACE_QUOTE.finditer(line)]
         links = link_text_spans(line)
+        found: list[tuple[int, int, int, str, str]] = []   # (자리, 바꿀 시작, 끝, ID, 남길 앞 글자)
         for m in TRACE_ID.finditer(line):
-            s, e, tid = m.start(1), m.end(1), m.group(1)
-            if tid == own or any(a <= s < b for a, b in quiet) or _trace_in_band(line, m):
+            if _trace_in_band(line, m):
                 continue
-            link_end = next((b for a, b in links if a <= s < b), None)
+            s, e = m.start(1), m.end(1)
+            if s > 0 and line[s - 1] == "`" and line[e:e + 1] == "`":
+                found.append((s, s - 1, e + 1, m.group(1), ""))
+            else:
+                found.append((s, s, e, m.group(1), ""))
+        for sep_s, num_s, e, tid in _trace_short_forms(line):
+            found.append((num_s, sep_s, e, tid, line[sep_s:num_s].rstrip("`")))
+        for pos, s, e, tid, keep in sorted(found):
+            if tid == own or any(a <= pos < b for a, b in quiet):
+                continue
+            link_end = next((b for a, b in links if a <= pos < b), None)
             if link_end is None:
-                after = e
+                after = e                              # 백틱은 바꿀 글자에 들었다 — 끝이 곧 «바로 뒤» 다
             else:
                 tail = TRACE_LINK_TAIL.match(line, link_end)
                 after = tail.end() if tail else None
             t = TRACE_SELF_TAG.match(line, after) if after is not None else None
             if t and t.group(1).strip().strip("`~* ") == tid:
                 continue
-            if s > 0 and line[s - 1] == "`" and line[e:e + 1] == "`":
-                s, e = s - 1, e + 1
-            out.append((i, s, e, tid, link_end is not None))
+            out.append((i, s, e, tid, link_end is not None, keep))
     return out
 
 
@@ -8383,12 +8429,15 @@ def check_trace_id_body(doc: Doc, root: Path) -> list[Finding]:
     numbers = _id_anchor_numbers(str(root))
     by_line: dict[int, list[str]] = {}
     in_link: dict[int, list[str]] = {}
-    for i, _s, _e, tid, linked in hits:
+    short: dict[int, list[str]] = {}
+    for i, _s, _e, tid, linked, keep in hits:
         ids = by_line.setdefault(i, [])
         if tid not in ids:
             ids.append(tid)
         if linked and tid not in in_link.setdefault(i, []):
             in_link[i].append(tid)
+        if keep and tid not in short.setdefault(i, []):
+            short[i].append(tid)
     out: list[Finding] = []
     for i, ids in by_line.items():
         shown, missing, ambiguous = [], False, False
@@ -8404,6 +8453,9 @@ def check_trace_id_body(doc: Doc, root: Path) -> list[Finding]:
         if in_link.get(i):
             # 처방이 갈린다 — 표시 글자 안을 바꾸면 `검사 D15` 가 운다(13.14)
             note += DL.t("D72.fix_link_text", v1=' · '.join(in_link[i]))
+        if short.get(i):
+            # 줄임꼴의 뒤쪽 번호 — 펼쳐 쓴다(13.14.2)
+            note += DL.t("D72.fix_short_form", v1=' · '.join(short[i]))
         if ambiguous:
             note += DL.t("D54.fix_ambiguous")
         if missing:

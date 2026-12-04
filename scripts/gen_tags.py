@@ -1834,6 +1834,7 @@ def _doc_roots(root: Path) -> list[Path]:
 #   🔴 읽는 자리는 `check_docs.trace_body_hits` 하나다 — `검사 D72` 와 후보가 같은 자리를 본다.
 _APPLY_EDGE_BEFORE = re.compile(r"[A-Za-z0-9_\-\[]")
 _APPLY_EDGE_AFTER = re.compile(r"[A-Za-z0-9_\-]")
+_APPLY_SEP_LEAD = " \t·,"   # 줄임꼴 후보의 바꿀 글자가 시작하는 구분자 — 앞 경계를 보지 않는다(13.14.2)
 
 
 def trace_candidates(root: Path) -> list[tuple[str, int, str, str]]:
@@ -1854,7 +1855,7 @@ def trace_candidates(root: Path) -> list[tuple[str, int, str, str]]:
         except (OSError, UnicodeDecodeError):
             continue
         rel = path.relative_to(root).as_posix()
-        for i, s, e, tid, in_link in cd_trace_body_hits(doc):
+        for i, s, e, tid, in_link, keep in cd_trace_body_hits(doc):
             if in_link:
                 # 🔴 그 자리를 바꾸면 링크 표시 글자 안에 Tag 가 생긴다 — `검사 D15` 의 지적을 도구가 만든다(13.14)
                 print(DL.t("gen_tags.trace_in_link_text", rel=rel, line=i + 1, tid=tid), file=sys.stderr)
@@ -1864,7 +1865,8 @@ def trace_candidates(root: Path) -> list[tuple[str, int, str, str]]:
                 print(DL.t("gen_tags.trace_unresolved", rel=rel, line=i + 1, tid=tid, count=len(nums)),
                       file=sys.stderr)
                 continue
-            out.append((rel, i + 1, doc.lines[i][s:e], f"[{tid}]<!--r{nums[0]}-->"))
+            # 줄임꼴은 바꿀 글자가 구분자부터다 — 구분자는 남기고 번호만 Tag 로(13.14 · 13.14.2)
+            out.append((rel, i + 1, doc.lines[i][s:e], f"{keep}[{tid}]<!--r{nums[0]}-->"))
     return out
 
 
@@ -1902,7 +1904,8 @@ def apply_refs(root: Path, tsv: Path) -> int:
                     pos = k + 1
                     if any(a <= k < b for a, b in done):
                         continue
-                    if k and _APPLY_EDGE_BEFORE.match(line[k - 1]):
+                    # 앞 경계는 바꿀 글자가 구분자로 시작하면 보지 않는다 — 줄임꼴의 `·15` 는 앞이 `4` 다(13.14.2)
+                    if k and before[0] not in _APPLY_SEP_LEAD and _APPLY_EDGE_BEFORE.match(line[k - 1]):
                         continue
                     nxt = line[k + len(before):k + len(before) + 1]
                     if nxt and _APPLY_EDGE_AFTER.match(nxt):

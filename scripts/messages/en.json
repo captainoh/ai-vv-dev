@@ -350,6 +350,7 @@
   "D72.desc": "trace ID in a chain-document body has no reference Tag",
   "D72.fix": "replace the ID with the shown form — drop the backticks if it was wrapped in them · for many, take candidates with `gen_tags.py --suggest-refs` and apply only the kept rows with `--apply-refs`",
   "D72.fix_link_text": " — for {v1} inside link text, keep the text and add the shown form «after» the link (`[text](path)<!--r<number>--> [ID]<!--r<number>-->`) — a Tag inside link text makes `check D15` fire · `--suggest-refs` does not offer this place as a candidate",
+  "D72.fix_short_form": " — the trailing number {v1} of a short form is written out with its series name (`SR-14·15` → `[SR-14]<!--r<number>-->·[SR-15]<!--r<number>-->`) — `--suggest-refs` offers a candidate that replaces from the separator",
   "D8.completion_report_in_implementation": "Implementation holds a completion report — a Feature does not close",
   "D8.desc": "completion report in Implementation",
   "D8.move_to_phase_file": "Move it to feature_task/phase_NN_<topic>.md (system §4.8.3 · §4.13.3)",

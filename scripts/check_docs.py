@@ -2652,6 +2652,7 @@ def _code_types() -> dict:
         "D13": frozenset({"test"}),
         "D70": frozenset(TRACE_DEF_HEAD),   # 사슬 항목을 «정의» 하는 계열 넷(DD-RM-99)
         "D71": frozenset({"sdd"}),          # 설계 줄만 — 과녁은 같은 루트의 `SyRS` 다(DD-RM-101)
+        "D72": frozenset(CHAIN_TYPES),      # 사슬 문서의 본문만 — 제목은 D54 가 모든 문서에서 본다(DD-RM-102)
         "D61": frozenset({"test"}),     # 한 시험 문서 안 두 선언 — `D13` 과 같은 대상(DD-RM-71)
         "D20": frozenset(PLAN_TYPES),
         "D21": frozenset(UPSTREAM_CHAIN_TYPES),
@@ -8307,6 +8308,92 @@ def check_trace_id_headings(doc: Doc, root: Path,
     return out
 
 
+# ── D72 사슬 문서 본문의 추적 ID ([DD-RM-102]<!--r498806328453--> · SR-259 · 2026-12-04) ──
+#   🔴 판독은 `TRACE_ID` · `_trace_in_band` 하나다 — 제목(D53 · D54)과 두 벌로 두지 않는다(13.14).
+#   🔴 «» 안은 원문 인용과 강조를 가르지 않고 함께 뺀다 — 원문을 고치는 사고가 빠짐보다 무겁다(13.14.1).
+TRACE_QUOTE = re.compile(r"«[^«»\n]*»")
+#   ID 바로 뒤에 같은 ID 의 Tag — `SR-02[SR-02]<!--r…-->` · `**IT-01**[IT-01]<!--t…-->`. 이미 보인다.
+TRACE_SELF_TAG = re.compile(r"[`*~]*\[([^\[\]\n]+)\](?:\([^)\n]*\))?<!--[rt]\d{12,}-->")
+
+
+def trace_body_hits(doc: Doc) -> list[tuple[int, int, int, str]]:
+    """사슬 문서 본문의 맨 추적 ID — (줄 0-based, 시작, 끝, ID) · DD-RM-102.
+
+    `검사 D72` 와 `gen_tags.py --suggest-refs` 가 «같은 자리» 를 읽는다 — 두 벌이면 알림과 후보가 갈린다.
+    시작 · 끝은 «바꿀 글자» 의 범위다 — ID 를 백틱이 바로 감쌌으면 백틱까지 든다(바꿀 때 걷는다 · SR-234).
+    🔴 조용한 자리 아홉([SDD_RM §13.14]<!--r498806328453--> 13.14.1) — 코드 펜스 · frontmatter · 제목 · 번호 구간 ·
+       `tag:no_check` · 변경이력 구역 · «» 안 · 바로 뒤에 같은 ID 의 Tag · 그 절의 정의 ID · 생성물.
+    """
+    kind = (doc.frontmatter.get("type") or "").strip()
+    if kind not in CHAIN_TYPES or kind in GENERATED_INDEX_TYPES:
+        return []
+    own: str | None = None
+    out: list[tuple[int, int, int, str]] = []
+    for i, line in enumerate(doc.lines):
+        if i < doc.fm_end or doc.in_fence[i]:
+            continue
+        hm = TRACE_HEADING.match(line)
+        if hm:
+            # 절의 정의 ID 는 다음 제목까지 산다 — 자기 가리킴은 짚지 않는다
+            d = _trace_definition(kind, hm.group(1))
+            own = d[0] if d else None
+            continue
+        if doc.in_changelog[i]:
+            continue
+        spans = directive_spans(line, "no_check")
+        if spans is None:
+            continue
+        quiet = spans + [(q.start(), q.end()) for q in TRACE_QUOTE.finditer(line)]
+        for m in TRACE_ID.finditer(line):
+            s, e, tid = m.start(1), m.end(1), m.group(1)
+            if tid == own or any(a <= s < b for a, b in quiet) or _trace_in_band(line, m):
+                continue
+            t = TRACE_SELF_TAG.match(line, e)
+            if t and t.group(1).strip().strip("`~* ") == tid:
+                continue
+            if s > 0 and line[s - 1] == "`" and line[e:e + 1] == "`":
+                s, e = s - 1, e + 1
+            out.append((i, s, e, tid))
+    return out
+
+
+def check_trace_id_body(doc: Doc, root: Path) -> list[Finding]:
+    """D72 사슬 문서 본문의 추적 ID 에 참조 Tag 가 없다 — 경고 ([SR-259]<!--r407809822659--> · DD-RM-102).
+
+    🔴 `D54` 를 넓히지 않는다 — 처방은 같지만 대상(사슬 문서의 본문)과 기준선이 다르다(13.14).
+    🔴 쓰지 않는다 — 붙일 표기를 알림에 보이는 데서 멈춘다([SR-59]<!--r646308525683-->).
+       고치는 길은 `gen_tags.py --suggest-refs` → 판별 → `--apply-refs` 다(DD-DS-11).
+    """
+    hits = trace_body_hits(doc)
+    if not hits:
+        return []
+    numbers = _id_anchor_numbers(str(root))
+    by_line: dict[int, list[str]] = {}
+    for i, _s, _e, tid in hits:
+        ids = by_line.setdefault(i, [])
+        if tid not in ids:
+            ids.append(tid)
+    out: list[Finding] = []
+    for i, ids in by_line.items():
+        shown, missing, ambiguous = [], False, False
+        for tid in ids[:MISMATCH_SHOW]:
+            nums = numbers.get(tid, ())
+            if len(nums) == 1:
+                shown.append(f"[{tid}]<!--r{nums[0]}-->")
+                continue
+            shown.append(tid)
+            missing |= not nums
+            ambiguous |= len(nums) > 1
+        note = DL.t("D72.fix")
+        if ambiguous:
+            note += DL.t("D54.fix_ambiguous")
+        if missing:
+            note += DL.t("D54.fix_missing")   # 까닭 셋은 제목과 같다(13.13.6)
+        out.append(finding("D72.body_trace_id_no_ref_tag", doc.rel, i + 1, note + ' (SDD_RM §13.14)',
+                           v1=' · '.join(shown)))
+    return out
+
+
 def check_markers(doc: Doc, anchors: set[str] | None = None) -> list[Finding]:
     """D17·D18 마커 — 번호가 사전에 있나 · 그 블록에 정의 줄이 있나 ([체계 §5.3.1]<!--r813540782699--> · v8.120).
 
@@ -9425,6 +9512,7 @@ def _run_one(root: Path, target: Path, th: Thresholds | None = None,
     #    종전에는 저장소 전체 검사에서만 돌아 쓴 그 순간에 알 길이 없었다.
     out += check_body_section_keys(doc, root)
     out += check_trace_id_headings(doc, root)
+    out += check_trace_id_body(doc, root)      # D72 — 일괄 검사와 같은 답 (DD-RM-102)
     out += check_circle_emphasis(doc)
     f = name_finding(root, target)          # W10 — 이름은 파일 하나로 판정된다
     if f:
@@ -9558,6 +9646,7 @@ def _run_docs(root: Path, docs: str, th: Thresholds) -> list[Finding]:
         findings += check_record_row_keys(doc, root, docs)
         findings += check_body_section_keys(doc, root, docs)
         findings += check_trace_id_headings(doc, root, docs)
+        findings += check_trace_id_body(doc, root)   # D72 (DD-RM-102)
         findings += check_asset_doc_paths(doc, root, docs)
         findings += check_circle_emphasis(doc)
         findings += check_markers(doc, anchors)
@@ -9733,7 +9822,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15", "W16", "W17",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69", "D70", "D71"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69", "D70", "D71", "D72"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 class _CodeDesc(Mapping):
     """검사 코드 → 한 줄 설명 — 문장은 표시 언어 사전의 `<코드>.desc` 다([DD-RM-89]<!--r100471352443-->).
@@ -9902,6 +9991,7 @@ CODE_SINCE: dict[str, str] = {
     "W17": "v8.331",       # 변경이력 항목이 날짜로 시작하지 않는다 ([DD-RM-96]<!--r361789063150--> · SR-251)
     "D70": "v8.333",       # 사슬 ID 분류 번호를 켠 project 의 번호 꼴 ([DD-RM-99]<!--r502980351306--> · SR-254)
     "D71": "v8.334",       # 설계 줄이 가리킨 요구의 문장을 거의 그대로 다시 적었다 ([DD-RM-101]<!--r237092263954--> · SR-258)
+    "D72": "v8.336",       # 사슬 문서 본문의 추적 ID 에 참조 Tag 가 없다 ([DD-RM-102]<!--r498806328453--> · SR-259)
 }
 HELD_MARK = "[판 거름]"                   # 옛 첫 줄의 머리 — 표지를 달기 전 출력을 읽는 쪽이 쓴다
 # 🔴 거른 지적의 첫 줄은 `check_all.HELD_LINE` 이 다시 읽는다 — 문장이 아니라 언어와 무관한 표지로 찾는다

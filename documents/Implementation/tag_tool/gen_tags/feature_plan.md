@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-16
+updated: 2026-12-04
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28, DD-TT-13]
@@ -60,6 +60,8 @@ source:
 **접두 제거는 끝났다** — [Phase 19](feature_task/phase_19.md)<!--r811432933846-->(2026-08-22).
 
 ## 변경이력
+
+- **2026-12-04** — [Phase 58](feature_task/phase_58.md) 를 열었다 — `--suggest-refs` 가 사슬 문서 본문의 추적 ID 후보도 낸다 · 고른 행만 적용하는 `--apply-refs` — [DD-DS-11]<!--r549198146629--> 의 «미정» 이 풀린 자리다. Claude (Opus 5.5).
 
 - **2026-11-16 (`Q-453`)** — [Phase 57](feature_task/phase_57.md)<!--r563654152579--> 을 열고 닫았다 — `--sync-refs --check` 가 참조마다 «파일:줄 — 지금 → 맞출» 을 찍는다 · `--refs-only`(참조만 · 사전은 안 씀) · 병렬 가지 알림 · 판 안 올림(Claude Opus 5.5).
 - **2026-11-12 (W1)** — [Phase 56](feature_task/phase_56.md)<!--r864253463762--> 을 닫았다 — 떼어 낸 작업 폴더의 작업공간 — 사전 발견이 `check_docs.workspace_of()` 를 쓴다([SDD_tag_tool §11.13]<!--r311048614776-->) · 판 `v8.290` · 완료 689차.

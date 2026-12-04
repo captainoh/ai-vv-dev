@@ -37,7 +37,9 @@ from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs, anchor_spo
                         load as cd_load, _number_space as cd_number_space,
                         section_marks as cd_section_marks,
                         workspace_of, same_repo_trees,
-                        SECTION_NUM_PAT as cd_section_num_pat)
+                        SECTION_NUM_PAT as cd_section_num_pat,
+                        trace_body_hits as cd_trace_body_hits,
+                        _id_anchor_numbers as cd_id_anchor_numbers)
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 # 비밀 등급 폴더는 훑지 않고, 그리로 가는 참조는 맞추지 않는다(DD-TT-13)
 from doc_scope import iter_docs, secret_link_spans  # noqa: E402
@@ -1828,6 +1830,98 @@ def _doc_roots(root: Path) -> list[Path]:
         return [root]
 
 
+# ── 본문 추적 ID 의 후보와 고른 행만 적용 ([DD-DS-11]<!--r549198146629--> · [DD-RM-102]<!--r498806328453--> · 2026-12-04) ──
+#   🔴 읽는 자리는 `check_docs.trace_body_hits` 하나다 — `검사 D72` 와 후보가 같은 자리를 본다.
+_APPLY_EDGE_BEFORE = re.compile(r"[A-Za-z0-9_\-\[]")
+_APPLY_EDGE_AFTER = re.compile(r"[A-Za-z0-9_\-]")
+
+
+def trace_candidates(root: Path) -> list[tuple[str, int, str, str]]:
+    """사슬 문서 본문의 맨 추적 ID → (파일, 줄, 지금 글자, 붙일 표기) · `--suggest-refs` 의 후보 행.
+
+    🔴 번호가 하나로 정해질 때만 후보다 — 고른 행은 그대로 적용되므로 틀린 번호는 틀린 Tag 가 된다.
+       못 찾거나 둘이면 후보로 내지 않고 까닭을 알린다(까닭 셋은 [SDD_RM §13.13]<!--r104840435013--> 13.13.6).
+    """
+    docs = root / "documents"
+    if not docs.is_dir():
+        return []
+    numbers = cd_id_anchor_numbers(str(root))
+    out: list[tuple[str, int, str, str]] = []
+    for path in iter_docs(docs):
+        try:
+            doc = cd_load(path, root)
+        except (OSError, UnicodeDecodeError):
+            continue
+        rel = path.relative_to(root).as_posix()
+        for i, s, e, tid in cd_trace_body_hits(doc):
+            nums = numbers.get(tid, ())
+            if len(nums) != 1:
+                print(DL.t("gen_tags.trace_unresolved", rel=rel, line=i + 1, tid=tid, count=len(nums)),
+                      file=sys.stderr)
+                continue
+            out.append((rel, i + 1, doc.lines[i][s:e], f"[{tid}]<!--r{nums[0]}-->"))
+    return out
+
+
+def apply_refs(root: Path, tsv: Path) -> int:
+    """판별한 후보 파일의 «남은 행만» 적용한다 — 줄에 «지금 글자» 가 그대로일 때만 바꾼다(DD-DS-11).
+
+    🔴 줄 번호만 믿지 않는다 — 후보를 낸 뒤 문서가 고쳐졌으면 그 행을 건너뛰고 알린다.
+    🔴 한 줄에 같은 글자가 둘이면 행마다 앞에서부터 하나씩 — 방금 넣은 표기 안은 다시 찾지 않는다.
+    """
+    rows: dict[str, dict[int, list[tuple[str, str]]]] = {}
+    for raw in tsv.read_text(encoding="utf-8").splitlines():
+        parts = raw.split("\t")
+        if len(parts) != 4 or not parts[1].isdigit():
+            continue
+        rows.setdefault(parts[0], {}).setdefault(int(parts[1]), []).append((parts[2], parts[3]))
+    applied, skipped = 0, []
+    for rel, by_line in rows.items():
+        path = root / rel
+        if not path.is_file():
+            skipped += [(rel, ln, b) for ln, pairs in by_line.items() for b, _ in pairs]
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        touched = False
+        for ln, pairs in by_line.items():
+            if not 1 <= ln <= len(lines):
+                skipped += [(rel, ln, b) for b, _ in pairs]
+                continue
+            line, done = lines[ln - 1], []          # done = 넣은 표기의 범위
+            for before, after in pairs:
+                pos, hit = 0, -1
+                while True:
+                    k = line.find(before, pos)
+                    if k < 0:
+                        break
+                    pos = k + 1
+                    if any(a <= k < b for a, b in done):
+                        continue
+                    if k and _APPLY_EDGE_BEFORE.match(line[k - 1]):
+                        continue
+                    nxt = line[k + len(before):k + len(before) + 1]
+                    if nxt and _APPLY_EDGE_AFTER.match(nxt):
+                        continue
+                    hit = k
+                    break
+                if hit < 0:
+                    skipped.append((rel, ln, before))
+                    continue
+                line = line[:hit] + after + line[hit + len(before):]
+                shift = len(after) - len(before)
+                done = [(a + shift, b + shift) if a > hit else (a, b) for a, b in done]
+                done.append((hit, hit + len(after)))
+                applied += 1
+            if line != lines[ln - 1]:
+                lines[ln - 1], touched = line, True
+        if touched:
+            path.write_bytes("".join(lines).encode("utf-8"))
+    for rel, ln, before in skipped:
+        print(DL.t("gen_tags.apply_skipped", rel=rel, line=ln, before=before), file=sys.stderr)
+    print(DL.t("gen_tags.apply_done", applied=applied, skipped=len(skipped)), file=sys.stderr)
+    return 1 if skipped else 0
+
+
 def main() -> int:
     DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser()
@@ -1846,6 +1940,9 @@ def main() -> int:
                     help=DL.t("gen_tags.help.auto_key"))
     ap.add_argument("--suggest-refs", action="store_true", dest="suggest",
                     help=DL.t("gen_tags.help.suggest_refs"))
+    # 🔴 고른 행만 적용한다(`DD-DS-11`) — 후보를 낸 뒤 판별한 파일을 받아, 남은 행만 · 글자가 그대로일 때만 바꾼다.
+    ap.add_argument("--apply-refs", metavar="TSV", dest="apply_refs",
+                    help=DL.t("gen_tags.help.apply_refs"))
     ap.add_argument("--convert-links", action="store_true", dest="convert",
                     help=DL.t("gen_tags.help.convert_links"))
     ap.add_argument("--fuse-anchors", action="store_true", dest="fuse",
@@ -1879,6 +1976,8 @@ def main() -> int:
     if a.rename:
         print(DL.t("gen_tags.rename_absorbed"), file=sys.stderr)
         a.sync_refs = True
+    if a.apply_refs:                                 # 🔴 쓰는 모드는 이것 하나만 한다 — 사전 · 참조 동기화를 함께 돌리지 않는다
+        return apply_refs(root, Path(a.apply_refs))
     if a.refs_only:                                  # 🔴 참조만 맞추는 것이라 `--sync-refs` 를 함께 뜻한다
         a.sync_refs = True
     # 🔴 루트가 여럿일 수 있다 ([SR-53] · 2026-08-26) — subtree 로 흡수한 module 이
@@ -2110,6 +2209,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
                                 diffs=diffs)
         if a.suggest:
             # 🔴 기계가 읽을 수 있는 형식이다 — AI 가 골라 되돌릴 수 있어야 한다(`DD-DS-11`).
+            cands += trace_candidates(root)
             for rel, ln, before, after in cands:
                 print(f"{rel}\t{ln}\t{before}\t{after}")
             print(DL.t("gen_tags.suggest_count", count=len(cands)), file=sys.stderr)

@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-16
+updated: 2026-12-04
 status: draft
 entrypoint: directory
 tag: t767435030204
@@ -83,6 +83,7 @@ tag: t767435030204
 | 55 | [닻 접기를 표시 글자로 막고 · 작은 정리 넷을 닫는다 ✅ (2026-11-07)](feature_task/phase_55.md)<!--r565053883636--> | 🟢 |
 | 56 | [떼어 낸 작업 폴더의 작업공간 (2026-11-12)](feature_task/phase_56.md)<!--r864253463762--> | 🟢 |
 | 57 | [Phase 57 ✅ — `--sync-refs` 의 물음 출력과 참조만 맞추기(`Q-453`) (2026-11-16)](feature_task/phase_57.md)<!--r563654152579--> | 🟢 |
+| 58 | [`--suggest-refs` 의 추적 ID 후보와 고른 행만 적용하는 `--apply-refs` (2026-12-04)](feature_task/phase_58.md) | 🟡 |
 
 ## Phase 목록
 

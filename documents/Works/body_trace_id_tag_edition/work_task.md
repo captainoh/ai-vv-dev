@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-12-04
 status: draft
+tag: t658668323460
 ---
 
 # 진척 — 문서 본문의 추적 ID 도 Tag 꼴로 쓰게 한다(새 판)
@@ -9,10 +10,10 @@ status: draft
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 구현 — 설계 승인 받음 |
-| **다음 작업** | 구현(실패 시험 → `검사 D72` · `--suggest-refs` 추적 ID 후보 · `--apply-refs`) |
+| **현재 단계** | 규격 · Guide · skill — 끝남(커밋 전) · 다음은 이 저장소 정리(층마다 멈춤) |
+| **다음 작업** | 이 저장소 정리 — `--suggest-refs` 후보 판별 → `--apply-refs` · 층마다(`OCD` · `SyRS` · `SDD` · 시험 계획) 멈춤 |
 | **차단 요소** | 없음 |
-| **계획** | [work_plan.md](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r882608932318--> · 결과는 [walkthrough](walkthrough.md)<!--r548954100305--> |
 
 ---
 
@@ -56,8 +57,14 @@ status: draft
 
 - [x] 요구 층 — [SR-259]<!--r407809822659--> 신설 · [SR-123]<!--r886363611705--> «본문은 밖» 문단 · 원천 표 한 행 · `SyRS` 변경이력 · [Traceability §4.1]<!--r439845527745--> [OC-0006]<!--r604118372509--> 행 · 신선도 두 쌍(읽고 갱신 — `Guide/application_scope.md` 는 [SR-61]<!--r805214130710--> 만 다룬다 · `Guide/invocation_map.md` 의 [OC-0006]<!--r604118372509--> 진입점 줄은 구현 뒤 고친다) → 멈춤 «요구 승인» → 승인 · 커밋
 - [x] 설계 층 — [DD-RM-102]<!--r498806328453--> 신설(`SDD §13.14` · `검사 D72` · 조용한 자리 아홉) · [DD-RM-54]<!--r104840435013--> 13.13.1 «본문의 인용» 줄 · 진입 파일 `implements` · 대응표 행 · [DD-DS-11]<!--r549198146629--> «미정» 풀기 · `SDD` 변경이력 둘 · [Traceability §4.2]<!--r770347958625--> 행 · 신선도 일곱 쌍(읽고 갱신 — 세 Feature 계획서는 `DD-DS-11` · `DD-RM-54` 를 다루지 않는다 · `invocation_map` 의 [OC-0006]<!--r604118372509--> 줄은 구현 뒤 고친다) → 멈춤 «설계 승인» → 승인 · 커밋
-- [ ] 구현 — 실패 시험(20 실패 → 21 통과) · `검사 D72` · `--suggest-refs` 추적 ID 후보 · `--apply-refs` · Phase 318 · 58 · `feature_plan.md` 둘 · 회귀
-- [ ] 시험 계획 판정 · 규격 · Guide · skill
+- [x] 구현 — 실패 시험(20 실패 → 21 통과) · `검사 D72` · `--suggest-refs` 추적 ID 후보 · `--apply-refs` · Phase 318 · 58 · `feature_plan.md` 둘 · 회귀
+- [x] 시험 계획 판정 · 규격 · Guide · skill
+  - 시험 계획 — **고치지 않는다**(예측대로): `Integration_Test` 에 제목 Tag 검사(`D53` · `D54`) · `--suggest-refs` 를 재는 항목이 없다 · 새 검사는 단위 시험이 받는다.
+  - 규격 — Phase `doc_rules` 215: `052` «본문의 인용» 소절 · `041` 문단 · `051` `D72` 행 · 용어표 «인용(추적 ID)» 행.
+  - Guide · skill — Phase `doc_procedure` 313: 안내서 둘 · `doc-verify` · `tag_generators.md` · 층 skill 셋.
+    `doc-sdd/SKILL.md` 는 한 번 읽기 상한(`검사 D64`)까지 7 바이트라 `D72` 를 `D54` 행에 합쳤다 · 쓰지 않는 것 2 행은 그대로.
+  - 신선도 — 이번에 직접 고친 문서의 쌍 열넷만 하나씩 찍었다 · `check_docs.py` · `gen_tags.py` 를 근거로 둔 나머지 쌍(50 남짓)은 조정자에게 묻는다(한꺼번에 찍지 않는다).
+  - `templates.md` 의 사슬 문서 작성예시에 맨 글자 ID 가 남는다 — 계획 밖 파일이라 고치지 않고 조정자에게 묻는다 · 그 쌍(`041_chain.md`)은 찍지 않았다.
 - [ ] 이 저장소 정리 — 층마다 멈춤
 - [ ] 판 여덟 걸음 · `check_all` · 신선도 쌍마다
 - [ ] 멈춤 «들이기 앞»

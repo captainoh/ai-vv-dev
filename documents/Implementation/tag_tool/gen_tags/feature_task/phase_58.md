@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-12-04
 status: draft
+tag: t868091105669
 ---
 
 ## Phase 58 — `--suggest-refs` 의 추적 ID 후보와 고른 행만 적용하는 `--apply-refs` (2026-12-04)
@@ -13,7 +14,7 @@ status: draft
 | **이행** | 문서 체계 설계 [DD-DS-11]<!--r549198146629-->(`SDD_DS §3.8` — «미정» 을 풀었다) · 읽는 자리는 감시 설계 [DD-RM-102]<!--r498806328453--> |
 | **변경 대상** | `scripts/gen_tags.py`(`trace_candidates` · `apply_refs` · 인자 하나) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_body_trace_id.py`(`gen_tags` 갈래 넷) |
 | **상태** | **열었다**(2026-12-04) — 구현 · 시험 통과 · 안내서는 같은 작업의 규격 걸음이 고친다 |
-| **작업** | 조율형 [작업 폴더](../../../../Works/body_trace_id_tag_edition/work_plan.md) — 검사기 몫은 `doc_checker` Phase 318 |
+| **작업** | 조율형 [작업 폴더](../../../../Works/body_trace_id_tag_edition/work_plan.md)<!--r882608932318--> — 검사기 몫은 `doc_checker` Phase 318 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-4` |
 
 ### 무엇을 하나 — 코드를 쓰기 전에 적는다(2026-12-04)

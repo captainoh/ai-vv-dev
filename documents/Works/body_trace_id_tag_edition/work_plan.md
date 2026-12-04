@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-04
 status: draft
+tag: t882608932318
 ---
 
 # 문서 본문의 추적 ID 도 Tag 꼴로 쓰게 한다 — 규칙 · 검사 · 고치기 도구 · 이행(새 판) — 계획
@@ -26,7 +27,7 @@ status: draft
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 규격 · 검사기 · Tag 도구는 끝난 뒤에도 고쳐 나가는 Feature 가 키운다 · 이 폴더는 한 번 끝나는 묶음과 조율표를 갖는다 |
 | **자리 판정** | `doc-place` 의 차례대로 — 자리가 넷(`doc_rules` · `doc_checker` · `gen_tags` · 이 폴더)이라 조율형 · 규격 · 검사기 · 판을 고쳐 작은 지시([작은지시]<!--r330907604190-->)가 아니다 |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261204-4` · 가지 `aas-worker-20261204-4` · 바탕 `f23a36fd`(`v8.335`) · 병렬 가지가 아니다(세션 시작 hook) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r658668323460--> · 결과는 [walkthrough](walkthrough.md)<!--r548954100305--> |
 | **작성** | 2026-12-04 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---

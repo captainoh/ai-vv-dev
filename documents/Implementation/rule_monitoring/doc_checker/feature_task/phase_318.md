@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-12-04
 status: draft
+tag: t272421929935
 ---
 
 ## Phase 318 — `검사 D72` 사슬 문서 본문의 추적 ID 에 참조 Tag 가 없다 (2026-12-04)
@@ -13,7 +14,7 @@ status: draft
 | **이행** | 감시 설계 [DD-RM-102]<!--r498806328453-->(`SDD §13.14`) — 요구 [SR-259]<!--r407809822659--> |
 | **변경 대상** | `scripts/check_docs.py`(`trace_body_hits` · `check_trace_id_body` · 등재 넷) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_body_trace_id.py` |
 | **상태** | **열었다**(2026-12-04) — 구현 · 시험 통과 · 규격 걸음과 판 `v8.336` 은 같은 작업이 잇는다 |
-| **작업** | 조율형 [작업 폴더](../../../../Works/body_trace_id_tag_edition/work_plan.md) — 고치기 도구 몫은 `gen_tags` Phase 58 |
+| **작업** | 조율형 [작업 폴더](../../../../Works/body_trace_id_tag_edition/work_plan.md)<!--r882608932318--> — 고치기 도구 몫은 `gen_tags` Phase 58 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-4` |
 
 ### 무엇을 하나 — 코드를 쓰기 전에 적는다(2026-12-04)

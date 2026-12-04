@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 문서 본문의 추적 ID 도 Tag 꼴로 쓰게 한다 — 규칙 · 검사 · 고치기 도구 · 이행(새 판) | 구현 — 설계 승인 받음 · 다음 멈춤 «자기 정리» 층마다 | [work_task](Works/body_trace_id_tag_edition/work_task.md) · 열린 Phase [318](Implementation/rule_monitoring/doc_checker/feature_task/phase_318.md) · [58](Implementation/tag_tool/gen_tags/feature_task/phase_58.md) |
+| 문서 본문의 추적 ID 도 Tag 꼴로 쓰게 한다 — 규칙 · 검사 · 고치기 도구 · 이행(새 판) | 구현 — 설계 승인 받음 · 다음 멈춤 «자기 정리» 층마다 | [work_task](Works/body_trace_id_tag_edition/work_task.md)<!--r658668323460--> · 열린 Phase [318](Implementation/rule_monitoring/doc_checker/feature_task/phase_318.md)<!--r272421929935--> · [58](Implementation/tag_tool/gen_tags/feature_task/phase_58.md)<!--r868091105669--> · [215](Implementation/documentation_system/doc_rules/feature_task/phase_215.md)<!--r464412428477--> · [313](Implementation/skills/doc_procedure/feature_task/phase_313.md)<!--r249604224768--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

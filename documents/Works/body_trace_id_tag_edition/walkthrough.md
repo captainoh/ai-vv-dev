@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-04
 status: skeleton
+tag: t548954100305
 ---
 
 # 결과 보고 — 문서 본문의 추적 ID 도 Tag 꼴로 쓰게 한다(새 판)

@@ -203,7 +203,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |OC|무엇|진입점|
 |---|---|---|
 |`OC-0005`|다중 `Tag.md`|`gen_tags`(사전)|
-|`OC-0006`|참조를 새로 붙인다|`gen_tags --convert-links` · `검사 D54`|
+|`OC-0006`|참조를 새로 붙인다|`gen_tags --convert-links` · `--suggest-refs` · `--apply-refs` · `검사 D54` · `D72`|
 |`OC-0007`|닻을 심고 별명을 정한다|`gen_tags --plant-anchors` · `--sync-refs` · `검사 D53`|
 |`OC-0009`|별명 없는 표기를 만난다|`gen_tags --resolve` · `검사 D15`|
 |`OC-0031`|별명에 절 이름이 아닌 말(꼬리)을 붙인다|`Tag.md` 의 `Tail_Nickname` 칸 → `gen_tags --sync-refs`|
@@ -490,6 +490,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 | 캐시 | `--external` | 밖 저장소 참조가 안 풀릴 때 |
 | 선언 심기 | `--plant-head-table` | 머리글 표 위에 `<!--tag:head_table-->` 를 심는다(멱등 · 대조용) |
 | 추론 | `--auto-key` · `--suggest-refs` | 열쇠 없는 절 참조에 열쇠를 붙이거나 후보만 낸다 — 기본에서는 안 한다 |
+| 고른 행 적용 | `--apply-refs <TSV>` | `--suggest-refs` 가 낸 후보 중 남긴 행만 바꾼다 — 줄에 «지금 글자» 가 그대로일 때만 · 아니면 건너뛰고 알린다 |
 | 날짜 | `--date <날짜>` | 사전 머리의 `updated` 를 그 날짜로 — 날짜를 박은 재현에 쓴다 |
 | 사전 | (인자 없음) | 사전(`Tag.md`)을 다시 만든다 — 차례의 마지막 |
 
@@ -545,6 +546,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — `OC-0006` 행에 `--suggest-refs` · `--apply-refs` · `검사 D72` 를 더하고 `gen_tags` 모드 표에 «고른 행 적용» 한 줄 — 사슬 문서 본문의 추적 ID 를 참조 Tag 로(Phase 313 · Claude Opus 5.5).
 
 - **2026-12-04** — 시나리오 → 진입점 표의 `OC-0001` 행에 `검사 D71`(설계 줄이 가리킨 요구의 문장을 거의 그대로 다시 적었다)(대기열 `Q-556` · Claude Opus 5.5).
 

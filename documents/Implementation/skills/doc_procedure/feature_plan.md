@@ -171,6 +171,8 @@ skills/
 
 ## 변경이력
 
+- **2026-12-04 (3차)** — [Phase 313](feature_task/phase_313.md)<!--r249604224768--> 을 열었다 — 사슬 문서 본문의 추적 ID 는 참조 Tag 로 · 안내서와 skill 다섯 · 판 `v8.336`(Claude Opus 5.5).
+
 - **2026-12-04 (2차)** — [Phase 312](feature_task/phase_312.md)<!--r851376251347--> 를 닫았다 — 완료 845차 · 대기열 `Q-556` 닫음(Claude Opus 5.5).
 
 - **2026-12-04** — [Phase 312](feature_task/phase_312.md)<!--r851376251347--> 를 열었다 — `doc-sdd` · `doc-verify` 에 요구 되풀이(`검사 D71`) · 대기열 `Q-556`(Claude Opus 5.5).

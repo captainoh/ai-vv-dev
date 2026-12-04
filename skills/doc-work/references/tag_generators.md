@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-11-07
+updated: 2026-12-04
 status: draft
 ---
 
@@ -73,6 +73,10 @@ python scripts/gen_tags.py --root <루트>                  # 사전
 pwsh install/sync_all.ps1                                # 배포 — copy 사본을 맞춘다
 ```
 
+**사슬 문서 본문의 맨 추적 ID 는 생성기 차례 «앞» 에 고친다**(`검사 D72` · 체계 [본문인용]<!--r964247790710-->).
+`--suggest-refs > 후보.tsv` 로 후보를 내고, 본보기 · 예시 행을 지운 뒤 `--apply-refs 후보.tsv` 로 남긴 행만 바꾼다.
+본보기 줄은 지운 행 대신 그 줄에 `tag:no_check` 를 단다 — 안 달면 다음 후보에 또 나온다.
+
 **사람 칸은 심기 «뒤» · `--sync-refs` «앞» 이다**(2026-09-14 · `Q-250`).
 심어야 사전에 그 행이 생기고, `--sync-refs` 는 **한 실행 안에서 사람 칸을 먼저 읽어** 별명을 만들고 참조에 민다.
 **그래서 사전을 따로 한 번 더 만들 필요는 없다**(빈 project 실험) — 끝의 «사전» 은 참조 수가 바뀐 실행을 맞추는 몫이다.
@@ -116,6 +120,8 @@ pwsh install/sync_all.ps1                                # 배포 — copy 사�
 **번호를 «고치는» 쪽이 아니라 «맞추는» 쪽을 고른다** — 참조가 여럿이면 닻을 되돌린다.
 
 ## 변경이력
+
+- **2026-12-04** — 사슬 문서 본문의 맨 추적 ID 를 `--suggest-refs` · `--apply-refs` 로 고치는 차례 한 문단(Phase 313 · Claude Opus 5.5).
 
 - **2026-11-07** — `SKILL.md` 에서 옮겼다 — 분량 상한 때문이다 · 문장은 그대로이고 표기만 맞췄다(Claude Opus 5.5). 경위: [doc_procedure Phase 244](../../../documents/Implementation/skills/doc_procedure/feature_task/phase_244.md)<!--r266770940690-->.
 

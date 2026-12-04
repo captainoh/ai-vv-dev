@@ -415,7 +415,7 @@
     "scripts/check_docs.py": "8cc8060a8abd201f8610c55ad9fde9691b2659bc9b10dfbc097ae2a55586cf40",
     "scripts/gen_tags.py": "c8dd894e715eb8d8f0fe22e0446d76ca1c3c1d432b8a196cd567f7a3c98c3c0d",
     "install/install.ps1": "32df29ed154dc5f7f08c30494b7cddca1fdb3b581dfcb52f42f17f4af100c88b",
-    ".doccheck.json": "34b67b09a5450cec50ba15443720eae0a40fb6948bb1955782510342bf599254"
+    ".doccheck.json": "a1e2930d9e229c2a41be6bf0cc9b34270da059ae00b0a6941648511e4da36cba"
   },
   "documents/SDD/020_SDD_rule_monitoring/170_spec_example.md": {
     "scripts/check_docs.py": "8cc8060a8abd201f8610c55ad9fde9691b2659bc9b10dfbc097ae2a55586cf40",

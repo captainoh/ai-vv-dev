@@ -16,7 +16,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
              SR-190, SR-191, SR-194, SR-195, SR-196, SR-198,
              SR-200, SR-201, SR-202, SR-203, SR-204, SR-205, SR-209, SR-210, SR-211, SR-212, SR-213, SR-216, SR-218, SR-220, SR-221,
              SR-222, SR-223, SR-224, SR-225, SR-227, SR-229, SR-230, SR-231, SR-233,
-             SR-247, SR-248, SR-251, SR-252, SR-254, SR-255, SR-256, SR-257, SR-258]
+             SR-247, SR-248, SR-251, SR-252, SR-254, SR-255, SR-256, SR-257, SR-258, SR-259]
 ---
 
 # 규칙 준수 감시 — 설계 (진입점 · 문서맵)
@@ -67,7 +67,7 @@ implements: [SR-17, SR-18, SR-19, SR-66, SR-27, SR-28, SR-30, SR-31, SR-32, SR-3
 | §9 | 회귀 시험 — 무엇을 시험하나 · 뮤테이션 · 통합 시험과의 경계 | [090_tests](020_SDD_rule_monitoring/090_tests.md)<!--r590367564796--> |
 | §10 | 사슬 대조 — 되짚는 경로 · 침묵할 자리 셋 · **판정 절차**([D13판정절차]<!--r850776771356-->) | [100_chain](020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> |
 | §11 | 줄끝 — 원인을 재는 선택 | [110_eol](020_SDD_rule_monitoring/110_eol.md)<!--r684830691607--> |
-| §13 | Tag 표기·참조 무결성 — `검사 D15` 전부(목적 · 판정 · 범위) · 추적 ID 정의처와 인용(`검사 D53` · `D54`) | [130_tag_integrity](020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> |
+| §13 | Tag 표기·참조 무결성 — `검사 D15` 전부(목적 · 판정 · 범위) · 추적 ID 정의처와 인용(`검사 D53` · `D54`) · 사슬 문서 본문의 추적 ID(`검사 D72`) | [130_tag_integrity](020_SDD_rule_monitoring/130_tag_integrity.md)<!--r354559569485--> |
 | §14 | 경로 무결성 — script 가 참조한 문서 이름 · 수단 셋 · 「없음」 세 갈래 | [140_path_integrity](020_SDD_rule_monitoring/140_path_integrity.md)<!--r236557190545--> |
 | §15 | 규격 저장소 링크 — 실물처럼 지나기 · 끊어짐은 **hook 만** 잰다 · 만드는 수단 | [150_spec_repo_link](020_SDD_rule_monitoring/150_spec_repo_link.md)<!--r171282400865--> |
 | §16 | skill 의 Tag 층 — 닻 자리 · 사본 변환 · 검사 `D47` | [160_skill_tag_layer](020_SDD_rule_monitoring/160_skill_tag_layer.md)<!--r561040502515--> |

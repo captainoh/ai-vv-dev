@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 68건 · 가장 오래된 것 174일** (기준일 2026-12-04)
+**미정 67건 · 가장 오래된 것 174일** (기준일 2026-12-04)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -47,7 +47,6 @@ source:
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 착수 동기는 이었고 이행 요구는 다 | 2026-08-14 | 112 |
 | [034_hook_session.md](SDD/020_SDD_rule_monitoring/034_hook_session.md)<!--r116360415916--> · 판정하지 않는다 — 조건을 제시한다 | 2026-08-14 | 112 |
 | [032_hook_answer.md](SDD/020_SDD_rule_monitoring/032_hook_answer.md)<!--r686620836061--> · 그러면 누가 보는가 — 기록으로 남긴다 (`--log`) | 2026-08-15 | 111 |
-| [030_traceability.md](SDD/040_SDD_documentation_system/030_traceability.md)<!--r722927361787--> · DD-DS-11 | 2026-08-20 | 106 |
 | [090_tests.md](SDD/020_SDD_rule_monitoring/090_tests.md)<!--r590367564796--> · 9.5 「조건이 성립하는가」 — fixture 를 쓰지 않는 축 | 2026-08-21 | 105 |
 | [100_chain.md](SDD/020_SDD_rule_monitoring/100_chain.md)<!--r733520554416--> · (1) 대상 — 시험 문서만 돈다 | 2026-08-21 | 105 |
 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 공통 전처리 — 코드 펜스 마스크는 «한 벌» 이다 | 2026-08-22 | 104 |

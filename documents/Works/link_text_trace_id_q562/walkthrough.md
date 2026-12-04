@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-04
 status: skeleton
+tag: t221383422326
 ---
 
 # 결과 보고 — 링크 표시 글자 안의 추적 ID(Q-562)

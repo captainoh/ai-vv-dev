@@ -171,6 +171,8 @@ skills/
 
 ## 변경이력
 
+- **2026-12-04 (5차)** — [Phase 314](feature_task/phase_314.md)<!--r152359808308--> 를 열었다 — 링크 표시 글자 안의 추적 ID 처방을 `doc-verify` `D72` 행 · `tag_generators.md` 에 · 판 `v8.337` · 대기열 [Q-562]<!--r534670422049-->(Claude Opus 5.5).
+
 - **2026-12-04 (4차)** — [Phase 313](feature_task/phase_313.md)<!--r249604224768--> 을 닫았다 — 완료 848차 · 판 `v8.336`(Claude Opus 5.5).
 
 - **2026-12-04 (3차)** — [Phase 313](feature_task/phase_313.md)<!--r249604224768--> 을 열었다 — 사슬 문서 본문의 추적 ID 는 참조 Tag 로 · 안내서와 skill 다섯 · 판 `v8.336`(Claude Opus 5.5).

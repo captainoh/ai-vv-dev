@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-04
 status: draft
+tag: t623557227189
 ---
 
 # 링크 표시 글자 안의 추적 ID — `검사 D15` 와 `D72` 의 충돌을 푼다(Q-562) — 계획
@@ -26,7 +27,7 @@ status: draft
 | **성격** | 조율형 `Works`([체계 §4.8.8]<!--r135776853986-->) — 검사기 · Tag 도구 · 규격은 끝난 뒤에도 고쳐 나가는 Feature 가 키운다 · 이 폴더는 한 번 끝나는 묶음과 조율표를 갖는다 |
 | **자리 판정** | `doc-place` 의 차례대로 — 자리가 넷(`doc_checker` · `gen_tags` · `doc_rules` · 이 폴더)이라 조율형 · 검사기와 규격을 고쳐 작은 지시([작은지시]<!--r330907604190-->)가 아니다 |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261204-5` · 가지 `aas-worker-20261204-5` · 바탕 `8182e321`(`v8.336`) · 병렬 가지가 아니다(세션 시작 hook) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r958977885426--> · 결과는 [walkthrough](walkthrough.md)<!--r221383422326--> |
 | **작성** | 2026-12-04 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---

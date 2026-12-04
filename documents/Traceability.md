@@ -27,8 +27,8 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 49 | 49 | 0 |
-| SyRS | 248 | 247 | 1 |
-| SDD | 182 | 182 | 0 |
+| SyRS | 248 | 248 | 0 |
+| SDD | 183 | 182 | 1 |
 | Impl | 21 | 13 | 8 |
 | Test | 53 | — | — |
 
@@ -36,7 +36,7 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
-| `SR-258` | SyRS — 아래가 받지 않았다 |
+| `DD-RM-101` | SDD — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |
@@ -222,6 +222,7 @@ tag: t180225282494
 | [SR-255]<!--r366466092219--> 분류표에 없는 큰 분류 | `020_SDD_rule_monitoring` | **[§27.2](SDD/020_SDD_rule_monitoring/270_chain_id_scheme.md)<!--r315226277865-->** · **[§27.3](SDD/020_SDD_rule_monitoring/270_chain_id_scheme.md)<!--r502980351306-->** | 분류표와 선언 표지 · `검사 D70` — 분류표에 없음 · 분류표 없음 |
 | [SR-256]<!--r207278502743--> 순번이 바닥나기 전 | `020_SDD_rule_monitoring` | **[§27.3](SDD/020_SDD_rule_monitoring/270_chain_id_scheme.md)<!--r502980351306-->** | `검사 D70` — 순번 문턱 `90` |
 | [SR-257]<!--r859795268584--> 쓴 그 자리에서도 알린다 | `020_SDD_rule_monitoring` | **[§27.4](SDD/020_SDD_rule_monitoring/270_chain_id_scheme.md)<!--r209476241043-->** | `hook H2` 의 `D70` 되먹임 |
+| [SR-258]<!--r775041836280--> 설계 줄의 요구 되풀이 | `020_SDD_rule_monitoring` | **[DD-RM-101]<!--r237092263954-->** | `검사 D71` — 가리킨 요구만 · 글자 조각 포함률 · 경고 (2026-12-04 신설) |
 | [SR-203]<!--r263556561443--> 세션이 저절로 읽는 파일 | `020_SDD_rule_monitoring` | **[§2.4](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r718028165068-->** | `검사 D65` — 저장소 단위 · 루트 `CLAUDE.md` 의 존재와 길 (2026-11-13 신설) |
 | [SR-204]<!--r909450208459--> module 루트의 장치 설정 물려받기 | `020_SDD_rule_monitoring` | **[§5.5](SDD/020_SDD_rule_monitoring/050_thresholds.md)<!--r170893669089-->** | 장치 설정을 찾는 함수 · `검사 D66` — 두 벌이 다르면 알린다 (2026-11-14 신설) |
 | [SR-206]<!--r840698201847--> 다른 CLI 의 저장소 길 | `010_SDD_deploy` | **[§3.1](SDD/010_SDD_deploy/030_deployer.md)<!--r820958177023-->** | 전역 지침 조각(`directives`)의 한 줄 (2026-11-14 신설) |
@@ -457,6 +458,8 @@ tag: t180225282494
 열을 못 늘려 「검증 대상」 칸에 **병기**하고, `검사 D13` 이 `implements` 와 맞댄다.
 
 ## 변경이력
+
+- **2026-12-04 (2차 · Q-556 · 설계 층)** — **§4.2 에 [SR-258]<!--r775041836280--> → `020_SDD_rule_monitoring` §28(`검사 D71`) 한 행** — 설계 항목 번호를 받기 전이라 절 칸은 그 조각의 파일 닻으로 걸었다(Claude Opus 5.5).
 
 - **2026-12-04 (Q-556 · 설계가 요구 문장을 다시 적지 않는다)** — **§4.1 [OC-0001]<!--r530278252764--> 행에 [SR-258]<!--r775041836280--> 를 더했다** — 산출물로 낸 설계 문서를 기계가 되짚는 흐름 4 · 5 다. §4.2 는 설계 층에서 잇는다. 경위: [계획서](Works/sdd_requirement_restatement_q556/work_plan.md)<!--r734577614390-->(Claude Opus 5.5).
 

@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 문서 본문의 추적 ID 도 Tag 꼴로 쓰게 한다 — 규칙 · 검사 · 고치기 도구 · 이행(새 판) | 작업 — 계획 승인 받음 · 다음 멈춤 «요구 승인» | [work_task](Works/body_trace_id_tag_edition/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

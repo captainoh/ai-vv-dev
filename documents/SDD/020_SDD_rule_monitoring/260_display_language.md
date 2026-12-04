@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-23
+updated: 2026-12-04
 status: draft
 tag: t909297148740
 source: [scripts/device_config.py, scripts/check_docs.py, hooks/harness.py, scripts/check_all.py, scripts/display_language.py]
@@ -55,7 +55,7 @@ source: [scripts/device_config.py, scripts/check_docs.py, hooks/harness.py, scri
 ### 26.2 알림 사전과 알림 이름 — [SR-223]<!--r691588210526--> · [SR-225]<!--r303428930019--> 이행 (DD-RM-89) [DD-RM-89]<!--t100471352443-->
 
 **알림 문장은 언어마다 사전 한 벌에 «이름 → 문장» 으로 두고, 출력하는 자리는 이름과 값만 건네 문장을 꺼낸다.**
-왜: 언어를 더할 때 사전 한 벌만 더하면 끝나야 한다([SR-225]<!--r303428930019-->) · 같은 알림을 언어와 상관없이 같은 이름으로 가리켜야 시험과 사람이 같은 것을 본다([SR-223]<!--r691588210526-->).
+왜: 요구 [SR-225]<!--r303428930019--> · [SR-223]<!--r691588210526--> — 이름이 같아야 시험과 사람이 같은 알림을 본다.
 어기면: 언어를 더할 때마다 출력하는 코드를 고치게 되고, 언어마다 알림의 뜻이 갈려도 아무도 모른다.
 
 | 무엇 | 규범 |

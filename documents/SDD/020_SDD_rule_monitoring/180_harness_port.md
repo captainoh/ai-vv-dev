@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-19
+updated: 2026-12-04
 status: reviewed
 tag: t522656490288
 source:
@@ -222,7 +222,7 @@ hooks/hooks.json  (SoT · Claude 가 그대로 읽는다)
   - 왜: Claude 선언(`hooks/hooks.json`)은 모든 장치가 저장소째 함께 읽어 장치마다 다른 이름을 박을 수 없다 — 실행할 때 골라야 한다. 규범이 hook 줄마다 · 변환기마다 흩어지면 한 곳만 고쳐진다.
   - 어기면: `python` 이 없는 장치에서 hook 이 전부 «command not found»(exit 127)로 끝난다 — 2026-10-28 macOS 회차 · 2026-11-17 Mac mini 에서 conda 를 뺀 `PATH` 의 `sh -c` 로 재현했다.
 - **고르는 차례는 `python` 먼저, 그다음 `python3` 다**
-  - 왜: 이미 돌던 장치는 그때와 같은 python 으로 돌아야 한다([SR-218]<!--r449119878828--> 둘째 문장). 2026-11-17 이 PC 에서 `python3` 를 먼저 고르면 해석기가 anaconda 3.13(PyYAML 있음)에서 Python Install Manager 3.14(없음)로 바뀐다. `python` 이 없는 장치(conda 를 뺀 Mac — `/usr/bin/python3` 3.9.6)에서는 어느 차례든 `python3` 가 골린다.
+  - 왜: [SR-218]<!--r449119878828--> 둘째 문장. 2026-11-17 이 PC 에서 `python3` 를 먼저 고르면 해석기가 anaconda 3.13(PyYAML 있음)에서 Python Install Manager 3.14(없음)로 바뀐다. `python` 이 없는 장치(conda 를 뺀 Mac — `/usr/bin/python3` 3.9.6)에서는 어느 차례든 `python3` 가 골린다.
   - 어기면: 지금 도는 장치의 해석기와 꾸러미가 소리 없이 바뀐다.
 - **이름이 «있다» 가 아니라 «돈다» 로 고른다 — 후보마다 판 하한(3.9) 확인을 표준 입력 없이 한 번 돌려 통과한 첫 후보를 쓴다**
   - 왜: 이름은 있는데 실행하면 안내만 내고 실패하는 껍데기가 있다(Python 없는 Windows 의 스토어 바로가기 · 명령줄 도구 없는 macOS 의 `/usr/bin/python3` — 둘 다 알려진 동작이고 이 묶음에서 재지 않았다). 하한 3.9 는 설치 안내의 하한이자 macOS 기본 `python3` 의 판이다. 확인에 표준 입력을 쓰면 hook 의 payload 를 먹는다.

@@ -635,6 +635,7 @@ def _reset_run_caches(on: bool) -> None:
     _SECTION_NODE_CACHE.clear()
     _RESOLVE_CACHE.clear()
     _WALK_CACHE.clear()
+    _D71_REQ_CACHE.clear()
     # 🔴 이 모듈의 `lru_cache` 도 함께 비운다 — 그 기억도 문서 내용에서 나온다(`_node_folders` 는
     #    `section_node_dirs` 의 결과를 다시 기억한다). 셋만 비우면 다음 실행이 여전히 낡은 판정을 받는다.
     for v in list(globals().values()):
@@ -2650,6 +2651,7 @@ def _code_types() -> dict:
         "D12": frozenset(HEADER_ROWS),
         "D13": frozenset({"test"}),
         "D70": frozenset(TRACE_DEF_HEAD),   # 사슬 항목을 «정의» 하는 계열 넷(DD-RM-99)
+        "D71": frozenset({"sdd"}),          # 설계 줄만 — 과녁은 같은 루트의 `SyRS` 다(DD-RM-101)
         "D61": frozenset({"test"}),     # 한 시험 문서 안 두 선언 — `D13` 과 같은 대상(DD-RM-71)
         "D20": frozenset(PLAN_TYPES),
         "D21": frozenset(UPSTREAM_CHAIN_TYPES),
@@ -7156,6 +7158,112 @@ def check_chain_id_scheme(doc: Doc, root: Path) -> list[Finding]:
     return out
 
 
+# ── D71 설계 줄이 가리킨 요구의 문장을 거의 그대로 다시 적었다 ([DD-RM-101]<!--r237092263954--> · SR-258 · 2026-12-04) ──
+#   🔴 맞대는 것은 그 줄이 «ID 로 가리킨» 요구뿐이다 — 모든 요구와 맞대면 같은 낱말을 쓰는 다른 요구에 걸린다.
+#   🔴 과녁은 요구의 «요구» 단락(그 줄에서 빈 줄 앞까지)이다 — «왜» · «검증» 은 아니다.
+#   🔴 포함률은 «요구 쪽 조각 가운데 설계 줄에 든 몫» 이다 — 합집합 몫(Jaccard)은 설계 몫을 덧붙일수록 작아진다.
+#   🔴 요구 단락은 줄마다 맞대어 가장 큰 값을 잡는다 · 씻은 뒤 조각이 하한보다 적은 줄은 재지 않는다.
+#   값 둘(문턱 · 하한)은 사람이 고른 값이다(2026-12-04 «Q-556 실측 — B 하한 12 (Recommended)» · 계획 6.4 (가)).
+D71_GRAM = 4
+D71_THRESHOLD = 0.5
+D71_MIN_GRAMS = 12
+_D71_HIDDEN = re.compile(r"<!--.*?-->")
+_D71_LINK = re.compile(r"\]\([^)]*\)")
+_D71_NONWORD = re.compile(r"[\W_]+")
+_D71_REQ_CACHE: dict = {}
+
+
+def _d71_clean(text: str) -> str:
+    """두 쪽을 같은 꼴로 씻는다 — 숨은 표지 · 링크 주소 · 요구 ID · 공백 · 문장 부호 · 강조 표지를 뗀다."""
+    text = _D71_HIDDEN.sub("", text)
+    text = _D71_LINK.sub("]", text)
+    text = REQ_ID.sub("", text)
+    return _D71_NONWORD.sub("", text)
+
+
+def _d71_grams(text: str) -> frozenset:
+    return frozenset(text[i:i + D71_GRAM] for i in range(len(text) - D71_GRAM + 1))
+
+
+def _d71_containment(req: str, line: str) -> float:
+    """요구 쪽 조각 가운데 설계 줄에 든 몫 — 씻은 글자를 받는다."""
+    g = _d71_grams(req)
+    return len(g & _d71_grams(line)) / len(g) if g else 0.0
+
+
+def _d71_docs_dir(doc: Doc) -> Path | None:
+    """그 설계가 속한 문서 루트 — 가장 가까운 `SDD` 폴더의 부모. 없으면 None(침묵)."""
+    for d in resolved(doc.path).parents:
+        if d.name == "SDD":
+            return d.parent
+    return None
+
+
+def _d71_requirements(root: Path, docs_dir: Path) -> dict:
+    """같은 문서 루트 `SyRS` 의 살아 있는 요구 — ID → «요구» 단락 줄마다의 조각(하한 이상만)."""
+    key = (str(root), str(docs_dir))
+    if _CACHE_ON and key in _D71_REQ_CACHE:
+        return _D71_REQ_CACHE[key]
+    label = _bold(*SYRS_MUST)
+    out: dict = {}
+    for d in syrs_docs(root, docs_dir):
+        lines = d.lines
+        for i, line in enumerate(lines):
+            if d.in_fence[i]:
+                continue
+            got = _syrs_head(line)
+            if not got or got[1]:                     # 철회 — 지금 규칙이 아니다
+                continue
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith("#"):
+                head = next((b for b in label if lines[j].startswith(b)), None)
+                if head:
+                    para = [lines[j][len(head):]]
+                    k = j + 1
+                    while k < len(lines) and lines[k].strip() and not lines[k].startswith("#"):
+                        para.append(lines[k])
+                        k += 1
+                    grams = [g for g in (_d71_grams(_d71_clean(p)) for p in para) if len(g) >= D71_MIN_GRAMS]
+                    if grams:
+                        out[got[0]] = grams
+                    break
+                j += 1
+    if _CACHE_ON:
+        _D71_REQ_CACHE[key] = out
+    return out
+
+
+def check_requirement_restatement(doc: Doc, root: Path) -> list[Finding]:
+    """D71 설계 줄이 ID 로 가리킨 요구의 «요구» 문장을 거의 그대로 옮겼다 — 경고 (DD-RM-101)."""
+    if (doc.frontmatter.get("type") or "").strip() != "sdd" or doc.lifecycle == FROZEN \
+            or "generated_by" in doc.frontmatter:
+        return []
+    docs_dir = _d71_docs_dir(doc)
+    if docs_dir is None:
+        return []
+    reqs = None
+    out: list[Finding] = []
+    for i, line in enumerate(doc.lines):
+        if (doc.fm_end and i <= doc.fm_end) or doc.in_fence[i] or doc.in_changelog[i]:
+            continue
+        ids = sorted(set(REQ_ID.findall(line)))
+        if not ids:
+            continue
+        if reqs is None:
+            reqs = _d71_requirements(root, docs_dir)
+        mine = _d71_grams(_d71_clean(line))
+        for rid in ids:
+            parts = reqs.get(rid)
+            if not parts:                             # 못 푼 ID 는 검사 D27 의 몫이다
+                continue
+            best = max(len(g & mine) / len(g) for g in parts)
+            if best >= D71_THRESHOLD:
+                out.append(finding("D71.restated_requirement", doc.rel, i + 1,
+                                   DL.t("D71.restated_requirement_fix"),
+                                   tid=rid, ratio=f"{best:.2f}"))
+    return out
+
+
 def check_unit_design(root: Path, docs_dir: Path) -> list[Finding]:
     """D31 Unit 이 생겼는데 그 Unit 을 받는 설계가 없다 (SR-32 · 2026-08-29).
 
@@ -9310,6 +9418,7 @@ def _run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_doc_size(doc, th)          # D69 — 같은 자리 · 같은 까닭 (DD-RM-86)
     out += check_changelog_entry_date(doc)  # W17 — 같은 자리 · 같은 까닭 (DD-RM-96)
     out += check_chain_id_scheme(doc, root)  # D70 — 편집 순간에 hook H2 가 되먹인다 (DD-RM-100)
+    out += check_requirement_restatement(doc, root)  # D71 — 일괄 검사와 같은 답 (DD-RM-101)
     out += check_references(doc, root)
     out += check_section_refs(doc, root)
     # 🔴 `D22` 도 이 묶음에서 돈다 (2026-09-13 · [SDD_RM §19.7]<!--r247489389278--> · DD-RM-50) — hook 이 «새로 쓴 줄» 만 되먹인다.
@@ -9443,6 +9552,7 @@ def _run_docs(root: Path, docs: str, th: Thresholds) -> list[Finding]:
         findings += check_doc_size(doc, th)          # D69 (DD-RM-86)
         findings += check_changelog_entry_date(doc)  # W17 (DD-RM-96)
         findings += check_chain_id_scheme(doc, root)  # D70 (DD-RM-99)
+        findings += check_requirement_restatement(doc, root)  # D71 (DD-RM-101)
         findings += check_references(doc, root)
         findings += check_section_refs(doc, root, docs)
         findings += check_record_row_keys(doc, root, docs)
@@ -9623,7 +9733,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15", "W16", "W17",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69", "D70"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69", "D70", "D71"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 class _CodeDesc(Mapping):
     """검사 코드 → 한 줄 설명 — 문장은 표시 언어 사전의 `<코드>.desc` 다([DD-RM-89]<!--r100471352443-->).
@@ -9791,6 +9901,7 @@ CODE_SINCE: dict[str, str] = {
     "W16": "v8.329",       # 이번 변경에서 연 작업이 진행 중에 없다 ([DD-RM-14]<!--r566646774720--> · SR-247)
     "W17": "v8.331",       # 변경이력 항목이 날짜로 시작하지 않는다 ([DD-RM-96]<!--r361789063150--> · SR-251)
     "D70": "v8.333",       # 사슬 ID 분류 번호를 켠 project 의 번호 꼴 ([DD-RM-99]<!--r502980351306--> · SR-254)
+    "D71": "v8.334",       # 설계 줄이 가리킨 요구의 문장을 거의 그대로 다시 적었다 ([DD-RM-101]<!--r237092263954--> · SR-258)
 }
 HELD_MARK = "[판 거름]"                   # 옛 첫 줄의 머리 — 표지를 달기 전 출력을 읽는 쪽이 쓴다
 # 🔴 거른 지적의 첫 줄은 `check_all.HELD_LINE` 이 다시 읽는다 — 문장이 아니라 언어와 무관한 표지로 찾는다

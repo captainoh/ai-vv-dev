@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-03
+updated: 2026-12-04
 status: draft
 tag: t682138365086
 source:
@@ -170,6 +170,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-12-04** — [Phase 312](feature_task/phase_312.md)<!--r851376251347--> 를 열었다 — `doc-sdd` · `doc-verify` 에 요구 되풀이(`검사 D71`) · 대기열 `Q-556`(Claude Opus 5.5).
 
 - **2026-12-03 (12차)** — [Phase 311](feature_task/phase_311.md)<!--r676865144739--> 를 닫았다 — 완료 844차 · 대기열 `Q-555` 닫음(Claude Opus 5.5).
 

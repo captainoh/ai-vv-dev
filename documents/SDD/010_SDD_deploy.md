@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-20
+updated: 2026-12-04
 status: reviewed
 entrypoint: directory
 tag: t993724034032
@@ -132,4 +132,4 @@ Claude 하네스가 스스로 쌓는 자동 메모리(`~/.claude/projects/<path>
 | merge-block | 남의 설정 파일에 우리 블록만 안전하게 끼워 넣는 마커 구간 |
 | transform | 원본 자산을 CLI 형식으로 바꿔 내보내는 단방향·온디맨드 변환 |
 | 멱등(idempotent) | 여러 번 돌려도 결과가 같은 성질 — [SR-04]<!--r203713749482--> 가 요구한다 |
-| stale 정리 | 원본에서 사라진 배포물을 지우는 일(`-Prune`) — [SR-06]<!--r522389881670--> |
+| stale 정리 | `-Prune` 이 맡는 일 — [SR-06]<!--r522389881670--> 이 요구한다 |

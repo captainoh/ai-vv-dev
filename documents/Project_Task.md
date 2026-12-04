@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-556]<!--r485030041928--> `SDD` 가 요구 문장을 다시 적지 않고 요구 ID 로 가리킨다 — 층 사이 되풀이 규칙 | 계획 · 멈춤 «계획 승인» | [work_task](Works/sdd_requirement_restatement_q556/work_task.md)<!--r429398846817--> |
+| [Q-556]<!--r485030041928--> `SDD` 가 요구 문장을 다시 적지 않고 요구 ID 로 가리킨다 — 층 사이 되풀이 규칙 | 시험 계획 열지 않음 · 작업 단계 — [Phase 316](Implementation/rule_monitoring/doc_checker/feature_task/phase_316.md)<!--r878028123981--> · [Phase 214](Implementation/documentation_system/doc_rules/feature_task/phase_214.md)<!--r424674878101--> · [Phase 312](Implementation/skills/doc_procedure/feature_task/phase_312.md)<!--r851376251347--> | [work_task](Works/sdd_requirement_restatement_q556/work_task.md)<!--r429398846817--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

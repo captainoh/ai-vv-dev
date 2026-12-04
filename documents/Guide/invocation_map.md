@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-03
+updated: 2026-12-04
 status: reviewed
 tag: t888072314972
 source:
@@ -193,7 +193,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 |OC|무엇을 묻나|진입점|
 |---|---|---|
-|`OC-0001`|요구에서 산출물까지|`gen_traceability` · 층별 skill 넷|
+|`OC-0001`|요구에서 산출물까지|`gen_traceability` · 층별 skill 넷 · `검사 D71`(설계 줄의 요구 되풀이)|
 |`OC-0002`|지금 어디까지 왔나|`hook H1`(시작) · `hook H4`(종료)|
 |`OC-0003`|그때 왜 그렇게 했나|`check_doc_staleness`|
 |`OC-0004`|내 요구가 어디까지 갔나|`gen_traceability` · `검사 D13` · `검사 L2`|
@@ -545,6 +545,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-04** — 시나리오 → 진입점 표의 `OC-0001` 행에 `검사 D71`(설계 줄이 가리킨 요구의 문장을 거의 그대로 다시 적었다)(대기열 `Q-556` · Claude Opus 5.5).
 
 - **2026-12-03** — 시나리오 → 진입점 표에 `OC-0049` 행 — 분류 번호를 켠 project 의 진입점(`doc-adopt` 물을 값 6 · `doc-seed` · `검사 D70` · `hook H2` 되먹임)(대기열 `Q-553` · Claude Opus 5.5).
 

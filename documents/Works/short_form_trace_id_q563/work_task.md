@@ -31,6 +31,10 @@ status: draft
 - **2026-12-04** — 조정자 AI 세션 승인: «Q-563 SyRS 층 승인» — SyRS 층을 커밋하고 SDD 층(3행)으로. 다음 멈춤은 «SDD 층».
   위임 원문 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» · «Q-563 지금 열어줘».
   지시 요지: 표면 지적 셋(`030_boundary` Y1 · C1 / `070_sources` C1)은 고친 줄 밖의 기존 줄이라 이 일에서 고치지 않고 대기열에도 올리지 않는다 · 판정 기록은 walkthrough 에 · 문장 끝 `·15.` 놓침과 `--apply-refs` 한 줄 변경은 walkthrough «계획대로 되지 않은 것» 에. <!--tag:no_check-->
+  결과: SyRS 층 커밋 `1e15af24` · SDD 층 2줄 3곳 펼침 · 표면 지적 1(C2 §12 · 기존 절) → 멈춤 «SDD 층» 보고 — SDD 층 미커밋.
+- **2026-12-04** — 조정자 AI 세션 승인: «Q-563 SDD 층 승인» — SDD 층을 커밋하고 규격 · 판 마감(`v8.338`)으로. 다음 멈춤은 «규격 · 판 마감».
+  위임 원문 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» · «Q-563 지금 열어줘».
+  지시 요지: 이행표 `v8.338` 칸에 따르는 넷 실측(줄 · 번호)과 «`13~16` 같은 구간은 건드리지 않는다» · «문장 끝 `·15.` 은 놓침» 을 적는다 · 권한 판정에 막히면(신선도 일괄 찍기 등) 돌아가지 말고 보고. <!--tag:no_check-->
 
 ## 최종 평가 목록
 
@@ -40,6 +44,7 @@ status: draft
 | 2 | `documents/SDD/020_SDD_rule_monitoring/130_tag_integrity.md` §13.14 | 설계 승인 · [DD-RM-102]<!--r498806328453-->(13.14 규칙 둘 · 13.14.2 줄임꼴 판독 표 · 놓침 감수 셋 · 옛 13.14.2 → 13.14.3) · 표면 물음 2 · 지적 0 · SyRS 안 고침 | «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» |
 | 3 | 커밋 `55b7892f` | 구현(`검사 D72` 줄임꼴 판독 · `--apply-refs` 앞 경계 한 줄 — 계획 6.4 예측과 다름 · 시험 46 · 전체 3373 passed) | «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» |
 | 4 | `documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md` · `070_sources.md` | SyRS 층 승인 · 4줄 8곳 펼침 · 표면 지적 3(전부 기존 줄 · 범위 밖) | «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» |
+| 5 | `documents/SDD/010_SDD_deploy/030_deployer.md` · `130_applicator.md` | SDD 층 승인 · 2줄 3곳 펼침(030_deployer 174 · 130_applicator 32 — `13~16` 은 구간이라 규칙상 제외) · 표면 지적 1(C2 §12 · 기존 절 · 범위 밖) | «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» |
 
 ## 계획 ✅ (2026-12-04)
 
@@ -67,7 +72,9 @@ status: draft
 - [x] SyRS 층 — `030_boundary.md` 271 · 278 · `070_sources.md` 35 · 39 에 `--apply-refs`(적용 8 · 건너뜀 0)
 - [x] SyRS 층 표면 직접 회차 — `030_boundary.md` 지적 2(Y1 §3 · C1 §3 — 둘 다 «후보 밖» 28 · 40 · 46 · 78 · 90행) · `[표면] documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md (SyRS §7) — 물음 7 · 지적 1`(C1 §7 «후보 밖» 47행) — 고친 줄 밖의 기존 줄이다
 - [x] SyRS 층 멈춤 보고 → 승인(2026-12-04 · 조정자)
-- [ ] SDD 층(`030_deployer.md` 174 · `130_applicator.md` 32 — 3행)
+- [x] SDD 층 — `030_deployer.md` 174(·22 · ·25) · `130_applicator.md` 32(·09)에 `--apply-refs`(적용 3 · 건너뜀 0) · 같은 줄의 `·13~16` 은 구간 앞이라 읽지 않는다(설계 13.14.2 그대로) · `검사 D72` 0 으로 돌아옴
+- [x] SDD 층 표면 직접 회차 — `[표면] documents/SDD/010_SDD_deploy/030_deployer.md (SDD_deploy §3 ~ §12) — 물음 2 · 지적 1`(C2 §12 — 고친 174행은 §9 · 기존 절) · `[표면] documents/SDD/010_SDD_deploy/130_applicator.md (SDD_deploy §13) — 물음 2 · 지적 0`
+- [x] SDD 층 멈춤 보고 → 승인(2026-12-04 · 조정자)(`030_deployer.md` 174 · `130_applicator.md` 32 — 3행)
 
 ## 규격 · 판 마감
 

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-04
 status: skeleton
+tag: t495419968975
 ---
 
 # 결과 보고 — 줄임꼴 추적 ID 의 뒤쪽 번호(Q-563)

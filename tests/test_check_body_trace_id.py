@@ -147,9 +147,10 @@ def test_own_definition_rule_ends_at_the_next_heading(tmp_path):
 
 # ── 등재 ─────────────────────────────────────────────────────────────────
 
-def test_d72_is_registered_for_chain_types_and_gated_at_v8_336():
+def test_d72_is_registered_for_chain_types_and_gated_at_v8_338():
+    # 신설 v8.336 · 줄임꼴 뒤쪽 번호로 넓힌 v8.338 — 판 거름 값은 판 하나(DD-RM-65)
     assert C._code_types()["D72"] == frozenset(C.CHAIN_TYPES)
-    assert C.CODE_SINCE["D72"] == "v8.336"
+    assert C.CODE_SINCE["D72"] == "v8.338"
 
 
 # ── gen_tags — 후보와 고른 행만 적용 (DD-DS-11) ──────────────────────────

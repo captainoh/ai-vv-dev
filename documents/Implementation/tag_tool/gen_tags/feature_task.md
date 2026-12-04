@@ -85,7 +85,7 @@ tag: t767435030204
 | 57 | [Phase 57 ✅ — `--sync-refs` 의 물음 출력과 참조만 맞추기(`Q-453`) (2026-11-16)](feature_task/phase_57.md)<!--r563654152579--> | 🟢 |
 | 58 | [`--suggest-refs` 의 추적 ID 후보와 고른 행만 적용하는 `--apply-refs` (2026-12-04)](feature_task/phase_58.md)<!--r868091105669--> | 🟢 |
 | 59 | [`--suggest-refs` 가 링크 표시 글자 안의 추적 ID 를 후보로 내지 않는다 (2026-12-04)](feature_task/phase_59.md)<!--r672124437481--> | 🟢 |
-| 60 | [`--suggest-refs` 가 줄임꼴의 뒤쪽 번호를 펼친 꼴로 후보에 낸다 (2026-12-04)](feature_task/phase_60.md) | 🟡 |
+| 60 | [`--suggest-refs` 가 줄임꼴의 뒤쪽 번호를 펼친 꼴로 후보에 낸다 (2026-12-04)](feature_task/phase_60.md)<!--r696341163246--> | 🟡 |
 
 ## Phase 목록
 

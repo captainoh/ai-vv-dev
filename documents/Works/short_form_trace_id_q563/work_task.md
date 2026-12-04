@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-12-04
 status: draft
+tag: t558383188606
 ---
 
 # 진척 — 줄임꼴 추적 ID 의 뒤쪽 번호(Q-563)
@@ -35,6 +36,11 @@ status: draft
 - **2026-12-04** — 조정자 AI 세션 승인: «Q-563 SDD 층 승인» — SDD 층을 커밋하고 규격 · 판 마감(`v8.338`)으로. 다음 멈춤은 «규격 · 판 마감».
   위임 원문 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» · «Q-563 지금 열어줘».
   지시 요지: 이행표 `v8.338` 칸에 따르는 넷 실측(줄 · 번호)과 «`13~16` 같은 구간은 건드리지 않는다» · «문장 끝 `·15.` 은 놓침» 을 적는다 · 권한 판정에 막히면(신선도 일괄 찍기 등) 돌아가지 말고 보고. <!--tag:no_check-->
+  결과: SDD 층 커밋 `f4c6576d` · 규격 · 판 `v8.338`(Phase 217 · 315) · 신선도 69쌍 분류 → 멈춤 «규격 · 판 마감» 보고 — 미커밋.
+- **2026-12-04** — 조정자 AI 세션 승인: «Q-563 규격 · 판 마감 승인» — (가) 규격 · 판만 승인한다. (나) 신선도 69쌍은 사람이 이 창에서 직접 답한다 — 이 메시지는 그 승인이 아니다. 사람의 답이 오면 쌍마다 찍고 층 커밋 → 마감 → «들이기 앞» 멈춤.
+  위임 원문 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» · «Q-563 지금 열어줘».
+  지시 요지: `CODE_SINCE` 올림은 맞다(올리지 않으면 체계 v8.336 에 머문 따르는 넷에서 줄임꼴 경고가 기준선 밖에서 새로 울어 `check_all` 이 깨진다) · 55쌍은 «낱말이 없다» 로 가른 것이라 읽은 판정이 아니다 — walkthrough 판정 기록에 «grep 으로 가름 · 읽지 않음» 을 그대로 적는다.
+- **2026-12-04** — 사람(이 창): «신선도 69쌍 찍기 승인».
 
 ## 최종 평가 목록
 
@@ -45,6 +51,7 @@ status: draft
 | 3 | 커밋 `55b7892f` | 구현(`검사 D72` 줄임꼴 판독 · `--apply-refs` 앞 경계 한 줄 — 계획 6.4 예측과 다름 · 시험 46 · 전체 3373 passed) | «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» |
 | 4 | `documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md` · `070_sources.md` | SyRS 층 승인 · 4줄 8곳 펼침 · 표면 지적 3(전부 기존 줄 · 범위 밖) | «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» |
 | 5 | `documents/SDD/010_SDD_deploy/030_deployer.md` · `130_applicator.md` | SDD 층 승인 · 2줄 3곳 펼침(030_deployer 174 · 130_applicator 32 — `13~16` 은 구간이라 규칙상 제외) · 표면 지적 1(C2 §12 · 기존 절 · 범위 밖) | «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» |
+| 6 | `documents/documentation_system/` 051 · 052 · 980 · 변경로그 · 이행표 · `scripts/check_docs.py` `CODE_SINCE` | 규격 · 판 마감 승인 · `v8.338` 이행 있음 · `CODE_SINCE` `D72` 체계 v8.336 → v8.338(DD-RM-65 «값은 판 하나» · `050_thresholds` 641행) · 따르는 넷 실측 tg 6줄 · cf 4 · m2v 2 · et 12 | «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» |
 
 ## 계획 ✅ (2026-12-04)
 
@@ -61,8 +68,8 @@ status: draft
 
 ## 구현
 
-- [x] 검사기 · 알림 낱말 · 시험 — [Phase `doc_checker` 320](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_320.md) — 판독 표의 행마다 읽음 · 안 읽음 시험 · 별명 머리의 구간 끝(`~ [SR-12]<!--r…-->`)도 구간으로 가른다 <!--tag:no_check-->
-- [x] 도구 후보 · 시험 — [Phase `gen_tags` 60](../../Implementation/tag_tool/gen_tags/feature_task/phase_60.md) — 바꿀 글자는 구분자부터 · `--apply-refs` 의 앞 경계는 구분자로 시작하는 글자에서 보지 않는다(계획 6.4 의 «적용 쪽 안 고침» 예측과 다름 — 맨 머리 `SR-14·15` 에서 후보가 늘 건너뛰어졌다) <!--tag:no_check-->
+- [x] 검사기 · 알림 낱말 · 시험 — [Phase `doc_checker` 320](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_320.md)<!--r506037655428--> — 판독 표의 행마다 읽음 · 안 읽음 시험 · 별명 머리의 구간 끝(`~ [SR-12]<!--r…-->`)도 구간으로 가른다 <!--tag:no_check-->
+- [x] 도구 후보 · 시험 — [Phase `gen_tags` 60](../../Implementation/tag_tool/gen_tags/feature_task/phase_60.md)<!--r696341163246--> — 바꿀 글자는 구분자부터 · `--apply-refs` 의 앞 경계는 구분자로 시작하는 글자에서 보지 않는다(계획 6.4 의 «적용 쪽 안 고침» 예측과 다름 — 맨 머리 `SR-14·15` 에서 후보가 늘 건너뛰어졌다) <!--tag:no_check-->
 - [x] 고친 코드에서 볼 문서(doc-trace) — 역인덱스 · 변경 계약 · 이름 검색 셋 — 설계 13.14 는 설계 층에서 이미 고침 · `SDD_TT` 와 `DD-DS-11` 은 적용 경계를 적지 않아 고칠 것 없음 · `052` · 이행표는 규격 · 판 마감에서 · SyRS 의 «요구 신설» 계약은 Tag 를 붙인 것이라 해당 없음
 - [x] 다섯 저장소 재대조(읽기만) — 계획 3 절 어림과 같다 · `md_to_video` 만 4 → 3(실례 284행은 `SR-15` 의 절 안 — 정의 ID 규칙으로 조용)
 
@@ -78,9 +85,13 @@ status: draft
 
 ## 규격 · 판 마감
 
-- [ ] 규격 `051` · `052` · skill 둘 — Phase `doc_rules` · `doc_procedure`
-- [ ] 판 `v8.338` — `doc-edition` 여덟 걸음
-- [ ] 따르는 저장소 어림 다시 재기(V6)
+- [x] 규격 `051` · `052` · skill 둘 — [Phase `doc_rules` 217](../../Implementation/documentation_system/doc_rules/feature_task/phase_217.md)<!--r511949942791--> · [Phase `doc_procedure` 315](../../Implementation/skills/doc_procedure/feature_task/phase_315.md)<!--r558713042521-->
+- [x] 판 `v8.338` — `doc-edition` 여덟 걸음 · 코드 표 `D72` 값 `v8.336` → `v8.338`(판 거름 값은 판 하나 — [DD-RM-65]<!--r731524318750-->) · 그 값을 얼린 시험 한 건 맞춤(doc-trace — 그 값을 적은 문서는 박제 변경이력과 `051` `D72` 행뿐 · `051` 은 이 판에 넓힘을 적어 더 고칠 것 없음) · 새 파일 링크 열쇠는 손으로(`--convert-links` 안 돌림)
+- [x] 따르는 저장소 어림 다시 재기(V6 · 읽기만) — `triangle_game` 6줄 · 23 · `cloudflare_proj` 4줄 · 5 · `md_to_video` 2줄 · 3 · `energy_tower` 12줄 · 26(줄 · 번호) — 이행표 체계 v8.338 칸에 자리까지 적었다
+- [x] `check_all` — 서식 증가(`D15` · `W16`)를 고쳤다(계획서 짝 링크 열쇠 · «진행 중» 행에 Phase 217 · 315) · 변경 계약 `rule-file-to-glossary` 에 «줄임꼴» 한 행 · Tag 사전 · Works 색인 재생성 · `tag_peek` 실패는 새 파일이 git 밖이라서였다(올린 뒤 통과) · 배포 사본 대조 실패는 떼어 낸 폴더라서다(들이기 때 원래 폴더에서 `sync_all`) · 표면 회차는 규격 파일이 사슬 밖이라 건너뜀
+- [ ] 신선도 69쌍 — 쌍마다 갈랐다(이번 diff 의 낱말이 든 14쌍은 읽어 고칠 것 없음 · 55쌍은 그 낱말이 없다) · 찍기는 승인 뒤 쌍마다
+- [x] 멈춤 «규격 · 판 마감» 보고 → 승인(2026-12-04 · 조정자 · (가) 규격 · 판만 — 신선도 69쌍은 사람이 직접 답한다)
+- [x] 신선도 69쌍 — 사람 «신선도 69쌍 찍기 승인»(2026-12-04) → `--file <문서> --source <근거> --update` 로 쌍마다 68 · 생성물 `metrics.md` 는 `gen_undecided.py` 로 «이미 최신» 확인 뒤 `--file` 하나 → 신선도 0 · 판정 기록(14쌍 읽음 · 55쌍 grep 으로 가름 · 읽지 않음)은 walkthrough 에
 
 ## 닫기
 

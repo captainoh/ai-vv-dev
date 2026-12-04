@@ -641,7 +641,7 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-12-04 (9차)** — [Phase 320](feature_task/phase_320.md) 를 열었다 — `검사 D72` 가 줄임꼴 추적 ID(`SR-14·15`)의 뒤쪽 번호를 펼친 ID 로 짚고 «펼쳐 쓴다» 를 처방 · 대기열 [Q-563]<!--r714202368572--> · `implements` 그대로([DD-RM-102]<!--r498806328453-->). Claude (Opus 5.5). <!--tag:no_check-->
+- **2026-12-04 (9차)** — [Phase 320](feature_task/phase_320.md)<!--r506037655428--> 를 열었다 — `검사 D72` 가 줄임꼴 추적 ID(`SR-14·15`)의 뒤쪽 번호를 펼친 ID 로 짚고 «펼쳐 쓴다» 를 처방 · 대기열 [Q-563]<!--r714202368572--> · `implements` 그대로([DD-RM-102]<!--r498806328453-->). Claude (Opus 5.5). <!--tag:no_check-->
 
 - **2026-12-04 (8차)** — [Phase 319](feature_task/phase_319.md)<!--r744454320798--> 을 닫았다 — 완료 849차 · 판 `v8.337`(Claude Opus 5.5).
 

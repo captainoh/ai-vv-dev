@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-12-04
 status: draft
+tag: t506037655428
 ---
 
 ## Phase 320 — `검사 D72` 가 줄임꼴 추적 ID 의 뒤쪽 번호를 펼친 ID 로 짚는다 (2026-12-04)
@@ -13,7 +14,7 @@ status: draft
 | **이행** | 감시 설계 [DD-RM-102]<!--r498806328453-->(`SDD §13.14` · 13.14.2 — 2026-12-04 고침) · 요구 [SR-259]<!--r407809822659--> 는 그대로 |
 | **변경 대상** | `scripts/check_docs.py`(`trace_body_hits` · `check_trace_id_body` · 줄임꼴 판독 `_trace_short_forms`) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_body_trace_id.py` |
 | **상태** | 구현 — 시험 통과 · 멈춤 «이 저장소 사슬 문서 펼침» 앞 |
-| **작업** | 조율형 [작업 폴더](../../../../Works/short_form_trace_id_q563/work_plan.md) — 대기열 [Q-563]<!--r714202368572--> · 후보 도구 몫은 `gen_tags` Phase 60 |
+| **작업** | 조율형 [작업 폴더](../../../../Works/short_form_trace_id_q563/work_plan.md)<!--r503919180717--> — 대기열 [Q-563]<!--r714202368572--> · 후보 도구 몫은 `gen_tags` Phase 60 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-6` |
 
 ### 무엇을 하나 — 코드를 쓰기 전에 적는다(2026-12-04)

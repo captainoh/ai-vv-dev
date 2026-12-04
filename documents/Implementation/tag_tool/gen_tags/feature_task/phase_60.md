@@ -2,6 +2,7 @@
 type: phase
 updated: 2026-12-04
 status: draft
+tag: t696341163246
 ---
 
 ## Phase 60 — `--suggest-refs` 가 줄임꼴의 뒤쪽 번호를 펼친 꼴로 후보에 낸다 (2026-12-04)
@@ -13,7 +14,7 @@ status: draft
 | **이행** | 감시 설계 [DD-RM-102]<!--r498806328453-->(`SDD_RM §13.14` — 도구는 펼친 꼴을 후보로 내되 바꿀 글자는 구분자부터) · 문서 체계 설계 [DD-DS-11]<!--r549198146629--> 는 그대로 |
 | **변경 대상** | `scripts/gen_tags.py`(`trace_candidates` · `apply_refs` 의 앞 경계) · `tests/test_check_body_trace_id.py`(`gen_tags` 갈래 셋) |
 | **상태** | 구현 — 시험 통과 · 멈춤 «이 저장소 사슬 문서 펼침» 앞 |
-| **작업** | 조율형 [작업 폴더](../../../../Works/short_form_trace_id_q563/work_plan.md) — 대기열 [Q-563]<!--r714202368572--> · 검사기 몫은 `doc_checker` Phase 320 |
+| **작업** | 조율형 [작업 폴더](../../../../Works/short_form_trace_id_q563/work_plan.md)<!--r503919180717--> — 대기열 [Q-563]<!--r714202368572--> · 검사기 몫은 `doc_checker` Phase 320 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-6` |
 
 ### 무엇을 하나 — 코드를 쓰기 전에 적는다(2026-12-04)

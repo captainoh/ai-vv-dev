@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-04
+updated: 2026-12-05
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76, DD-RM-77, DD-RM-78, DD-RM-79, DD-RM-80, DD-RM-81, DD-RM-82, DD-RM-83, DD-RM-84, DD-RM-86, DD-RM-87, DD-RM-91, DD-RM-96, DD-RM-97, DD-RM-98, DD-RM-99, DD-RM-100, DD-RM-101, DD-RM-102]
@@ -640,6 +640,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-12-05** — [Phase 321](feature_task/phase_321.md)<!--r345628510784--> 을 열었다 — `검사 D69` 가 규격버전 이행표를 «기계가 만드는 문서» 로 알아보고 침묵한다(생성기의 경로 상수) · 대기열 [Q-551]<!--r515553603473-->(Claude Opus 5.5).
 
 - **2026-12-04 (10차)** — [Phase 320](feature_task/phase_320.md)<!--r506037655428--> 를 닫았다 — 완료 850차 · 대기열 [Q-563](../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> 닫음(Claude Opus 5.5).
 

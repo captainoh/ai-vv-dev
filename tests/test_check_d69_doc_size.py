@@ -87,6 +87,35 @@ def test_D69_계획서가_없는_작업_폴더_안은_뜬다(tmp_path: Path):
     assert len(_d69(tmp_path, p)) == 1
 
 
+def test_D69_이행표는_사람_칸이_있어도_침묵한다(tmp_path: Path):
+    # 줄은 생성기가 세우고 칸은 사람이 채운다 — `generated_by` 도 생성물 `type` 도 없다(Q-551)
+    p = _doc(tmp_path, C.MIGRATION_TABLE_REL, "reference", 5000, status="reviewed")
+    assert _d69(tmp_path, p) == []
+
+
+def test_D69_이행표_옆의_같은_크기_문서는_뜬다(tmp_path: Path):
+    # 빼는 것은 그 경로 «하나» 다 — 같은 폴더 · 같은 `type` 이어도 다른 문서는 운다
+    rel = str(Path(C.MIGRATION_TABLE_REL).with_name("migration_notes.md")).replace("\\", "/")
+    p = _doc(tmp_path, rel, "reference", 5000, status="reviewed")
+    assert len(_d69(tmp_path, p)) == 1
+
+
+def test_D69_이행표_경로는_생성기의_상수다():
+    # 경로를 검사기에 따로 적지 않는다 — 생성기가 바꾸면 함께 바뀐다(DD-RM-86 «어기면»)
+    import gen_migration_table as G
+    assert C.MIGRATION_TABLE_REL is G.TABLE_REL
+
+
+def test_D69_생성기를_들여와도_순환이_없다():
+    # 어느 차례로 먼저 들여와도 깨끗한 프로세스에서 선다 — 단독 실행(`--file`) · hook 경로와 같은 조건
+    import subprocess
+    scripts = Path(__file__).resolve().parent.parent / "scripts"
+    for first, second in (("check_docs", "gen_migration_table"), ("gen_migration_table", "check_docs")):
+        code = f"import sys; sys.path.insert(0, r'{scripts}'); import {first}; import {second}"
+        r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+
+
 def test_D69_문서_루트_밖은_침묵한다(tmp_path: Path):
     p = _doc(tmp_path, "skills/s/references/long.md", "reference", 5000)
     assert _d69(tmp_path, p) == []
@@ -116,6 +145,13 @@ def test_D69_편집_순간과_일괄_검사가_같다(tmp_path: Path):
     one = [(x.code, x.message) for x in C.run_one(tmp_path, p, th) if x.code == "D69"]
     allr = [(x.code, x.message) for x in C.run(tmp_path, "documents", th) if x.code == "D69"]
     assert one and one == allr
+
+
+def test_D69_이행표는_편집_순간과_일괄_검사가_함께_침묵한다(tmp_path: Path):
+    p = _doc(tmp_path, C.MIGRATION_TABLE_REL, "reference", 2001, status="reviewed")
+    th = C.Thresholds(doc_read_bytes=2000)
+    assert [x for x in C.run_one(tmp_path, p, th) if x.code == "D69"] == []
+    assert [x for x in C.run(tmp_path, "documents", th) if x.code == "D69"] == []
 
 
 def test_D69_코드가_등재됐다():

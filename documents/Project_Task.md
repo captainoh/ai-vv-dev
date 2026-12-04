@@ -1,6 +1,6 @@
 ---
 type: project_task
-updated: 2026-12-04
+updated: 2026-12-05
 status: reviewed
 entrypoint: directory
 tag: t589388193006
@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 이행표를 크기 문턱에서 뺀다(`Q-551`) | 착수 — 계획 승인(안 B) · 다음 멈춤 «설계»(SDD_RM) | [진척](Works/migration_table_size_q551/work_task.md) |
+| 이행표를 크기 문턱에서 뺀다(`Q-551`) | 코드 · 시험 · Phase 321 끝 · 판 안 올림 · 다음 멈춤 «Q-551 닫기» | [진척](Works/migration_table_size_q551/work_task.md)<!--r178943271608--> · [Phase 321](Implementation/rule_monitoring/doc_checker/feature_task/phase_321.md)<!--r345628510784--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

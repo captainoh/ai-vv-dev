@@ -2,6 +2,7 @@
 type: work_task
 updated: 2026-12-04
 status: draft
+tag: t557114432764
 ---
 
 # 진척 — 판을 밟을 때 설계의 요구 되풀이(`검사 D71`)를 «그때» 정리하게 이행을 바꾼다
@@ -12,7 +13,7 @@ status: draft
 | **현재 단계** | 작업 — 계획 승인 받음 |
 | **다음 작업** | 작업 단계(판 여덟 걸음 · 규격 한 줄 · 이행 칸) → 멈춤 «들이기 앞» |
 | **차단 요소** | 없음 |
-| **계획** | [work_plan.md](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r778613807056--> · 결과는 [walkthrough](walkthrough.md)<!--r951004998810--> |
 
 ---
 
@@ -36,12 +37,15 @@ status: draft
 
 ## 작업 단계
 
-- [ ] `041_chain.md` 한 줄
-- [ ] (물음 3) `skills/doc-edition/SKILL.md` 걸음 7 한 문단
-- [ ] 판 여덟 걸음 — 변경로그 · 설정 열쇠 · 생성기 차례 · v8.334 칸 끝 문장 · v8.335 칸(마지막)
+- [x] 계획 문서 커밋 `a50324b8`(검사 결과를 읽은 다음 호출에서)
+- [x] `041_chain.md` 한 문단 — «이 문단이 들어오기 전에 쓴 줄도 «그때» 정리한다»(이 문서 v8.335)
+- [x] (물음 3) `skills/doc-edition/SKILL.md` 걸음 7 한 문단
+- [x] 판 여덟 걸음 — 변경로그 `change_log_2026-12-04_v8.335_restatement_cleanup.md` · `.doccheck.json` 열쇠 · 생성기 차례(닻 심기 → 색인 → 이행표 줄 → 링크 바꾸기) · v8.334 칸 끝 문장 · v8.335 칸(마지막)
 - [ ] `check_all` · 신선도 쌍마다 읽고 갱신
 - [ ] 멈춤 «들이기 앞»
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 계획 승인 · 작업 단계 진행(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-04** — 최초 작성(Claude Opus 5.5 · 작업자 AI 세션).

@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-04
 status: skeleton
+tag: t951004998810
 ---
 
 # 결과 보고 — 판을 밟을 때 설계의 요구 되풀이(`검사 D71`)를 «그때» 정리하게 이행을 바꾼다

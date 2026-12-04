@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-11-20
+updated: 2026-12-04
 status: reviewed
 tag: t935181856821
 source: [scripts/number_ledger.py, scripts/gen_tags.py, scripts/check_all.py, scripts/check_docs.py, hooks/session_handoff_notice.py, scripts/device_config.py, scripts/gen_work_task_index.py]
@@ -60,7 +60,7 @@ source: [scripts/number_ledger.py, scripts/gen_tags.py, scripts/check_all.py, sc
 - **발급 하나는 파일 하나여야 하고, 배타 생성(이미 있으면 실패)으로 만들어야 한다 — 실패하면 다음 번호로 다시 한다**
   - 왜: 파일 하나에 덧붙이면 두 가지가 같은 끝줄을 고쳐 들이기에서 부딪힌다. 만들기 자체가 잠금이라 따로 잠금 파일이 필요 없다.
   - 어기면: 같은 조정자 AI 세션의 동시 호출 둘이 같은 번호를 받는다.
-- **파일 이름은 그 저장소가 쓰는 별명 그대로여야 한다** — `Q-437.json` · `SR-212.json` · `OC-0042.json` · `DD-SK-13.json` · `IT-46.json`. Phase 는 Feature 마다 번호를 따로 세므로 `Phase-<Unit>.<Feature>-<번호>.json`. 번호 공간은 문서 루트이고 주 문서 루트는 `root`
+- **파일 이름은 그 저장소가 쓰는 별명 그대로여야 한다** — `Q-437.json` · `SR-212.json` · `OC-0042.json` · `DD-SK-13.json` · `IT-46.json`. Phase 는 Feature 마다 번호를 따로 세므로 `Phase-<Unit>.<Feature>-<번호>.json`. 번호 공간은 문서 루트이고 주 문서 루트는 `root` <!--tag:no_check-->
   - 왜: 사전 별명과 글자가 같아야 들이기 검사가 맞댄다.
   - 어기면: 받은 번호인데 «장부에 없다» 로 막힌다.
 - **커밋하지 않는 것(주인 · 병렬 가지 · 커밋 전 발급)은 모두 `pending/` 안에 두어야 한다**
@@ -238,7 +238,7 @@ source: [scripts/number_ledger.py, scripts/gen_tags.py, scripts/check_all.py, sc
   - 행 이름: «제공 · 필요» 는 «제공» 과 «필요» 가 함께 든 행 · «판 올림 예측» 은 «판 올림» 이 든 행이다.
   - 첫 마디는 칸의 첫 « — » 앞이다 — 칸 안의 다른 말(인용한 남의 예측 · 괄호)은 판정에 쓰지 않는다.
   - 첫 마디가 올림 · 안 올림 어느 쪽도 아니면 «판정 못 함» 으로 알린다.
-  - «사슬 항목» 칸의 번호는 앞뒤가 영문자 · 숫자가 아닌 자리에서 끊는다 — `SR-12의` 처럼 한글 조사가 붙어도 `SR-12` 로 읽는다.
+  - «사슬 항목» 칸의 번호는 앞뒤가 영문자 · 숫자가 아닌 자리에서 끊는다 — `SR-12의` 처럼 한글 조사가 붙어도 `SR-12` 로 읽는다. <!--tag:no_check-->
     왜: 낱말 경계로 끊으면 한글을 낱말 글자로 보아 조사가 붙은 번호가 오류 없이 빠진다(2026-11-20 실측 · 대기열 `Q-506`).
   - `--plan` 은 여러 번 주어도 모두 받는다.
   - 왜: 낱말 하나가 든 첫 행 · 칸 어디든의 낱말로 읽으면 «필요한 번호» 행이나 인용한 남의 예측을 읽는다.

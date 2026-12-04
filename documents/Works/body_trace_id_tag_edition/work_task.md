@@ -10,7 +10,7 @@ tag: t658668323460
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 이 저장소 정리 — `SyRS` 승인 · 다음 `SDD` 층 |
+| **현재 단계** | 이 저장소 정리 — `SDD` 승인 · 다음 시험 계획 층 |
 | **다음 작업** | 이 저장소 정리 — `--suggest-refs` 후보 판별 → `--apply-refs` · 층마다(`OCD` · `SyRS` · `SDD` · 시험 계획) 멈춤 |
 | **차단 요소** | 없음 |
 | **계획** | [work_plan.md](work_plan.md)<!--r882608932318--> · 결과는 [walkthrough](walkthrough.md)<!--r548954100305--> |
@@ -62,6 +62,12 @@ tag: t658668323460
   표면 지적 일곱 — 줄 번호가 고친 줄과 다르고 `030` 의 Y1 은 파일 전체 판정이다 · 고치지 않고 대기열에도 올리지 않는다.
   결과: `SyRS` 층 커밋 → `SDD` 층.
 
+- **2026-12-04** — 조정자 AI 세션 확인 «SDD 정리 승인»(위임 안 · 조정자가 diff 를 직접 열고 SDD 전체의 참조 Tag 2,051 곳을 정의 닻과 대조 — 틀린 번호 0).
+  위임 원문 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)».
+  `tag:no_check` 13 줄(`130` 본보기 · `250` 장부 출력 예시 · `280` 다른 저장소 ID) — 가리킴이 아니라 표기 본보기 · 남의 저장소 이야기라 규칙([DD-RM-102]<!--r498806328453--> 13.14.1)대로 · 진짜 가리킴을 끄는 데 쓰지 않았다.
+  표면 지적 다섯 — 고친 줄 밖(줄 번호 대조) · 고치지 않고 대기열에도 올리지 않는다.
+  결과: `SDD` 층 커밋 → 시험 계획 층.
+
 ## 계획 단계
 
 - [x] 지시서 읽음 · 시작 상태 확인(HEAD `f23a36fd` · 미커밋 없음 · 병렬 가지 아님)
@@ -88,6 +94,7 @@ tag: t658668323460
 - [ ] 이 저장소 정리 — 층마다 멈춤
   - `OCD` — 후보 50 전부 남김(대응표 49 · 머리말 1) · `--apply-refs` 적용 50 · 건너뜀 0 · `검사 D72` 55 → 47 · 변경이력 한 줄 · 표면 검토 물음 5 · 지적 3(전부 고치지 않은 줄) — 멈춤 «`OCD` 정리» → 승인(2026-12-04) · 표면 지적 셋은 쓰지 않은 줄이라 고치지 않고 대기열에도 올리지 않음(조정자 판정)
   - `SyRS` — 후보 11 전부 남김(묶음 머리말 3 · «왜» 줄 1 · 원천 표 7) · `--apply-refs` 적용 11 · 건너뜀 0 · `검사 D72` 47 → 40 · `SyRS` 변경이력 한 줄 · 새 신선도 쌍 1(`application_scope` ← `014_anchor_scope` — 바뀐 ID grep 0) 찍음 — 멈춤 «`SyRS` 정리» → 승인(2026-12-04) · 표면 지적 일곱은 고친 줄 밖이라 고치지 않고 대기열에도 올리지 않음(조정자 판정)
+  - `SDD` — 후보 47(28 줄) · 남김 34(21 줄) · `--apply-refs` 적용 34 · 건너뜀 0 · 본보기 · 다른 저장소 ID 13 줄은 `tag:no_check`(`130_tag_integrity` 아홉 · `250_number_ledger` 둘 · `280_requirement_restatement` 둘) · `검사 D72` 40 → 6(남은 것은 시험 계획 몫) · 변경이력 네 계열 한 줄씩 · 새 신선도 쌍 16 + `metrics.md` — 바뀐 ID grep: 걸린 쌍 9(`doc_rules` 셋 · `helpers` · `surface_checker` · `gen_tags` 넷 — 읽고 고칠 것 없음: 이력 줄 · `implements` 값뿐) · 걸리지 않은 쌍 7 · 찍은 쌍 16(한 쌍에 한 호출) · `metrics.md` 는 재생성(이미 최신) 뒤 찍음 · 남은 STALE 0 · 표면 검토 물음 30(15 파일 × 2) · 지적 5(전부 고친 줄 밖) — 멈춤 «`SDD` 정리» → 승인(2026-12-04) · 표면 지적 다섯은 고친 줄 밖이라 고치지 않고 대기열에도 올리지 않음(조정자 판정)
 - [ ] 판 여덟 걸음 · `check_all` · 신선도 쌍마다
 - [ ] 멈춤 «들이기 앞»
 
@@ -100,7 +107,8 @@ tag: t658668323460
 | 1 | `documents/SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md` [SR-259]<!--r407809822659--> · [SR-123]<!--r886363611705--> «본문은 밖» 문단 · 커밋 `ca7e6071` | 사슬 문서 본문의 추적 ID 다섯 계열은 참조 Tag — 아니면 기계가 알린다 · 박제 · 누적 문서의 본문은 밖 · 백틱 안도 가리킴 | «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» · 계열은 사람 «v8.336 에서 본문 Tag 꼴을 요구할 ID 계열은 다섯 으로 한다.» |
 | 2 | `documents/SDD/020_SDD_rule_monitoring/130_tag_integrity.md` [DD-RM-102]<!--r498806328453--> · `documents/SDD/040_SDD_documentation_system/030_traceability.md` [DD-DS-11]<!--r549198146629--> · 커밋 `ed5ad718` | 본문 판정은 새 코드 `검사 D72`(경고 · `D54` 를 넓히지 않음) · 대상은 사슬 문서 다섯 종류 · 조용한 자리 아홉 · 백틱은 걷는다 · 고른 행만 적용 · 글자가 그대로일 때만 | «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» · 계획 6.2 ~ 6.5 «권고대로» |
 | 3 | `documents/OCD/000_OCD_ai_agent_skills.md` — 절 → 파일 대응표 일곱 행 · §3 머리말 한 줄 · 커밋 `7aee553f` | 시나리오 ID 50 곳을 참조 Tag 로 — 뜻은 그대로 · 판별 결과 예시 · 본보기 없음(전부 남김) | 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» · 조정자 «OCD 정리 승인» (2026-12-04) |
-| 4 | `documents/SyRS/000_SyRS_ai_agent_skills/` — `011_compliance_watch/010_watch_alarms.md` · `011_compliance_watch/030_session_coord.md` 묶음 머리말 · `014_anchor_scope.md` «왜» 줄 · `070_sources.md` 원천 표 네 행 · 커밋 (승인 뒤 채움) | 요구 ID 11 곳을 참조 Tag 로 — 뜻은 그대로 · 사람 말 인용 안과 번호 대역은 그대로 · 판별 결과 전부 남김 | 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» · 조정자 승인(받으면 원문) |
+| 4 | `documents/SyRS/000_SyRS_ai_agent_skills/` — `011_compliance_watch/010_watch_alarms.md` · `011_compliance_watch/030_session_coord.md` 묶음 머리말 · `014_anchor_scope.md` «왜» 줄 · `070_sources.md` 원천 표 네 행 · 커밋 `8224d8bf` | 요구 ID 11 곳을 참조 Tag 로 — 뜻은 그대로 · 사람 말 인용 안과 번호 대역은 그대로 · 판별 결과 전부 남김 | 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» · 조정자 «SyRS 정리 승인» (2026-12-04) |
+| 5 | `documents/SDD/` — `010_SDD_deploy/030_deployer.md` · `020_SDD_rule_monitoring/` 일곱 파일 · `040_SDD_documentation_system/030_traceability.md` · `032_edition.md` · `050_SDD_tag_tool.md` 와 조각 넷 · 커밋 (승인 뒤) | 추적 ID 34 곳을 참조 Tag 로 — 뜻은 그대로 · 표기를 가르치는 본보기 줄과 다른 저장소 ID 13 줄은 `tag:no_check` | 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» · 조정자 «SDD 정리 승인» (2026-12-04) |
 
 ## 변경이력
 

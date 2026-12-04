@@ -445,7 +445,7 @@ tag: t299259570106
 | DD-SK-19 | `437622590010` | DD-SK-19 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.6 대기열 문서 보기 ( · DD-SK-19) | 42 |
 | DD-SK-20 | `233496784526` | DD-SK-20 |  | 수동 | [010_scope.md](SDD/030_SDD_skills/010_scope.md) | 1.5 자리표 `<ai_agent_skills>` 의 풀이 … | 25 |
 | DD-SK-21 | `670836111717` | DD-SK-21 |  | 수동 | [0512_chain_review.md](SDD/030_SDD_skills/0512_chain_review.md) | 5.5.12.7 미커밋 문서 고치기 ( · DD-SK-21) | 63 |
-| DD-SK-22 | `342843345185` | DD-SK-22 |  | 수동 | [050_procedures.md](SDD/030_SDD_skills/050_procedures.md) | 5.2.1 들일 때 분류 번호를 켤지 묻는다 ( · DD-S… | 17 |
+| DD-SK-22 | `342843345185` | DD-SK-22 |  | 수동 | [050_procedures.md](SDD/030_SDD_skills/050_procedures.md) | 5.2.1 들일 때 분류 번호를 켤지 묻는다 ( · DD-S… | 18 |
 | DD-TM-01 | `504749541962` | DD-TM-01 |  | 수동 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md) | 5. Workflow — 절차는 `Guide/` 가 정본이다… | 31 |
 | DD-TM-02 | `924630875732` | DD-TM-02 |  | 수동 | [130_applicator.md](SDD/010_SDD_deploy/130_applicator.md) | 13. 프로필 «적용기» 아키텍처 — 적용기 실행 경로 (D… | 22 |
 | DD-TM-03 | `471504244070` | DD-TM-03 |  | 수동 | [030_deployer.md](SDD/010_SDD_deploy/030_deployer.md) | 4. 타입형 manifest 스키마 (DD-TM-03) | 13 |
@@ -936,6 +936,7 @@ tag: t299259570106
 | Q-557 | `421174048999` | Q-557 |  | 수동 | [entry_2026-12-04_q557_wording_bundle.md](Project_Task/completed_841_870/entry_2026-12-04_q557_wording_bundle.md) | (파일) | 2 |
 | Q-558 | `112963596015` | Q-558 |  | 수동 | [entry_2026-12-04_q557_wording_bundle.md](Project_Task/completed_841_870/entry_2026-12-04_q557_wording_bundle.md) | 846차 · 2026-12-04 — 낱말 · 문장 바로잡기 … | 1 |
 | Q-559 | `950421259902` | Q-559 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 1 |
+| Q-560 | `958996228800` | Q-560 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |

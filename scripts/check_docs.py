@@ -8314,21 +8314,27 @@ def check_trace_id_headings(doc: Doc, root: Path,
 TRACE_QUOTE = re.compile(r"«[^«»\n]*»")
 #   ID 바로 뒤에 같은 ID 의 Tag — `SR-02[SR-02]<!--r…-->` · `**IT-01**[IT-01]<!--t…-->`. 이미 보인다.
 TRACE_SELF_TAG = re.compile(r"[`*~]*\[([^\[\]\n]+)\](?:\([^)\n]*\))?<!--[rt]\d{12,}-->")
+#   링크 표시 글자가 끝난 자리부터 «그 링크 바로 뒤» 까지 — 경로 괄호 · 그 링크의 열쇠 · 빈칸만 건넌다(13.14.1).
+#   🔴 낱말 · 줄표가 끼면 «바로 뒤» 가 아니다 — 그 Tag 가 링크 안의 ID 를 받는다고 기계가 가를 수 없다.
+TRACE_LINK_TAIL = re.compile(r"\]\([^)\n]*\)(?:<!--[rt]\d{12,}-->)?[ \t]*")
 
 
-def trace_body_hits(doc: Doc) -> list[tuple[int, int, int, str]]:
-    """사슬 문서 본문의 맨 추적 ID — (줄 0-based, 시작, 끝, ID) · DD-RM-102.
+def trace_body_hits(doc: Doc) -> list[tuple[int, int, int, str, bool]]:
+    """사슬 문서 본문의 맨 추적 ID — (줄 0-based, 시작, 끝, ID, 링크 표시 글자 안인가) · DD-RM-102.
 
     `검사 D72` 와 `gen_tags.py --suggest-refs` 가 «같은 자리» 를 읽는다 — 두 벌이면 알림과 후보가 갈린다.
     시작 · 끝은 «바꿀 글자» 의 범위다 — ID 를 백틱이 바로 감쌌으면 백틱까지 든다(바꿀 때 걷는다 · SR-234).
     🔴 조용한 자리 아홉([SDD_RM §13.14]<!--r498806328453--> 13.14.1) — 코드 펜스 · frontmatter · 제목 · 번호 구간 ·
-       `tag:no_check` · 변경이력 구역 · «» 안 · 바로 뒤에 같은 ID 의 Tag · 그 절의 정의 ID · 생성물.
+       `tag:no_check` · 변경이력 구역 · «» 안 · 바로 뒤에 같은 ID 의 Tag(링크 표시 글자 안이면 그 링크 바로 뒤) ·
+       그 절의 정의 ID · 생성물.
+    🔴 링크 표시 글자 안의 ID 는 짚되 표시로 가른다 — 처방은 «링크 뒤에 Tag» 이고 후보로는 내지 않는다(13.14).
+       표시 글자 판정은 `검사 D15` 와 같은 `link_text_spans` 다 — 두 벌이면 한쪽만 고쳐져 둘이 다시 갈린다.
     """
     kind = (doc.frontmatter.get("type") or "").strip()
     if kind not in CHAIN_TYPES or kind in GENERATED_INDEX_TYPES:
         return []
     own: str | None = None
-    out: list[tuple[int, int, int, str]] = []
+    out: list[tuple[int, int, int, str, bool]] = []
     for i, line in enumerate(doc.lines):
         if i < doc.fm_end or doc.in_fence[i]:
             continue
@@ -8344,16 +8350,23 @@ def trace_body_hits(doc: Doc) -> list[tuple[int, int, int, str]]:
         if spans is None:
             continue
         quiet = spans + [(q.start(), q.end()) for q in TRACE_QUOTE.finditer(line)]
+        links = link_text_spans(line)
         for m in TRACE_ID.finditer(line):
             s, e, tid = m.start(1), m.end(1), m.group(1)
             if tid == own or any(a <= s < b for a, b in quiet) or _trace_in_band(line, m):
                 continue
-            t = TRACE_SELF_TAG.match(line, e)
+            link_end = next((b for a, b in links if a <= s < b), None)
+            if link_end is None:
+                after = e
+            else:
+                tail = TRACE_LINK_TAIL.match(line, link_end)
+                after = tail.end() if tail else None
+            t = TRACE_SELF_TAG.match(line, after) if after is not None else None
             if t and t.group(1).strip().strip("`~* ") == tid:
                 continue
             if s > 0 and line[s - 1] == "`" and line[e:e + 1] == "`":
                 s, e = s - 1, e + 1
-            out.append((i, s, e, tid))
+            out.append((i, s, e, tid, link_end is not None))
     return out
 
 
@@ -8369,10 +8382,13 @@ def check_trace_id_body(doc: Doc, root: Path) -> list[Finding]:
         return []
     numbers = _id_anchor_numbers(str(root))
     by_line: dict[int, list[str]] = {}
-    for i, _s, _e, tid in hits:
+    in_link: dict[int, list[str]] = {}
+    for i, _s, _e, tid, linked in hits:
         ids = by_line.setdefault(i, [])
         if tid not in ids:
             ids.append(tid)
+        if linked and tid not in in_link.setdefault(i, []):
+            in_link[i].append(tid)
     out: list[Finding] = []
     for i, ids in by_line.items():
         shown, missing, ambiguous = [], False, False
@@ -8385,6 +8401,9 @@ def check_trace_id_body(doc: Doc, root: Path) -> list[Finding]:
             missing |= not nums
             ambiguous |= len(nums) > 1
         note = DL.t("D72.fix")
+        if in_link.get(i):
+            # 처방이 갈린다 — 표시 글자 안을 바꾸면 `검사 D15` 가 운다(13.14)
+            note += DL.t("D72.fix_link_text", v1=' · '.join(in_link[i]))
         if ambiguous:
             note += DL.t("D54.fix_ambiguous")
         if missing:

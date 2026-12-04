@@ -210,3 +210,75 @@ def test_apply_refs_handles_the_same_id_twice_in_a_line(tmp_path):
     assert _gen(tmp_path, "--apply-refs", str(tsv)).returncode == 0
     text = (tmp_path / "documents" / rel).read_text(encoding="utf-8")
     assert text.count(f"[SR-17]<!--r{SR17}-->") == 2 and "[[" not in text
+
+
+# ── 링크 표시 글자 안의 ID — 처방은 링크 «뒤» · 후보 밖 (SDD §13.14 · Q-562) ──────
+
+def _tag_in_link_text(line: str) -> bool:
+    """`검사 D15` 의 «링크 표시 글자 안 Tag» 와 같은 판정 — 같은 함수를 쓴다."""
+    bare = C.strip_code_spans(line)
+    return any(C.TAG_OK.search(bare[a:b]) for a, b in C.link_text_spans(line))
+
+
+def test_id_inside_link_text_is_d72_with_the_after_link_prescription(tmp_path):
+    rel = _body(tmp_path, "test", "- [회귀 20회차 · `SR-17` 실제 기기](r.md) 결과.\n")
+    f = _d72(tmp_path, rel)
+    assert len(f) == 1 and f[0].line == 10
+    assert f"[SR-17]<!--r{SR17}-->" in f[0].message
+    assert C.DL.t("D72.fix_link_text", v1="SR-17") in f[0].note
+
+
+def test_id_outside_link_text_keeps_the_plain_prescription(tmp_path):
+    rel = _body(tmp_path, "sdd", "요구 SR-17 · [결과](r.md).\n")
+    f = _d72(tmp_path, rel)
+    assert len(f) == 1 and C.DL.t("D72.fix_link_text", v1="SR-17") not in f[0].note
+
+
+def test_same_id_tag_right_after_the_link_is_quiet(tmp_path):
+    # 경로 괄호 · 그 링크의 열쇠 · 빈칸만 건넌다 — 두 검사가 함께 조용한 꼴
+    for tail in (f" [SR-17]<!--r{SR17}-->", f"<!--r{SR17}--> [SR-17]<!--r{SR17}-->",
+                 f"[SR-17]<!--r{SR17}-->"):
+        line = f"- [회귀 · `SR-17` 실제 기기](r.md){tail} 결과.\n"
+        rel = _body(tmp_path, "test", line)
+        assert _d72(tmp_path, rel) == [], tail
+        assert not _tag_in_link_text(line)
+
+
+def test_other_id_tag_after_the_link_does_not_quiet_it(tmp_path):
+    rel = _body(tmp_path, "test", f"- [회귀 · `SR-17` 실제 기기](r.md) [DD-RM-04]<!--r{DD04}-->.\n")
+    f = _d72(tmp_path, rel)
+    assert len(f) == 1 and "SR-17" in f[0].message
+
+
+def test_a_word_between_the_link_and_the_tag_is_not_right_after(tmp_path):
+    # «바로 뒤» 는 빈칸까지다 — 줄표 · 낱말이 끼면 그 Tag 가 링크 안의 ID 를 받는다고 기계가 가르지 않는다
+    for sep in (" — ", " 및 "):
+        rel = _body(tmp_path, "test", f"- [회귀 · `SR-17`](r.md){sep}[SR-17]<!--r{SR17}-->.\n")
+        assert len(_d72(tmp_path, rel)) == 1, sep
+
+
+def test_link_text_without_an_id_is_quiet_like_the_test_plan_index(tmp_path):
+    # 이 저장소 시험 계획 §3 결과 색인의 꼴 — 표시 글자에 ID 가 없고 ID 는 링크 뒤 Tag 다
+    rel = _body(tmp_path, "test", f"| 2026-12-02 | 통과 | [결과](r.md)<!--r{SR17}--> — [SR-17]<!--r{SR17}-->(회차) |\n")
+    assert _d72(tmp_path, rel) == []
+
+
+def test_suggest_refs_does_not_offer_an_id_inside_link_text(tmp_path):
+    rel = _body(tmp_path, "test", "- [회귀 · `SR-17` 실제 기기](r.md) · 요구 SR-17.\n",
+                rel="Integration_Test/Integration_Test.md")
+    r = _gen(tmp_path, "--suggest-refs")
+    rows = [ln for ln in r.stdout.splitlines() if "\t" in ln and "Integration_Test.md" in ln]
+    assert [row.split("\t")[2] for row in rows] == ["SR-17"], "링크 밖의 ID 만 후보다"
+    assert "Integration_Test.md:10 SR-17" in r.stderr, "링크 안의 자리는 까닭만 알린다"
+
+
+def test_apply_refs_never_puts_a_tag_inside_link_text(tmp_path):
+    # 회귀 — 2026-12-04 재현: 후보를 다 적용하면 링크 표시 글자 안에 Tag 가 생겼다(`검사 D15`)
+    rel = _body(tmp_path, "test", "- [회귀 20회차 · `SR-17` 실제 기기](r.md) 결과.\n",
+                rel="Integration_Test/Integration_Test.md")
+    r = _gen(tmp_path, "--suggest-refs")
+    tsv = tmp_path / "all.tsv"
+    tsv.write_text(r.stdout, encoding="utf-8")
+    _gen(tmp_path, "--apply-refs", str(tsv))
+    line = (tmp_path / "documents" / rel).read_text(encoding="utf-8").splitlines()[-1]
+    assert "`SR-17`" in line and not _tag_in_link_text(line)

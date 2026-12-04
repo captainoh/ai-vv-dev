@@ -1839,6 +1839,7 @@ _APPLY_EDGE_AFTER = re.compile(r"[A-Za-z0-9_\-]")
 def trace_candidates(root: Path) -> list[tuple[str, int, str, str]]:
     """사슬 문서 본문의 맨 추적 ID → (파일, 줄, 지금 글자, 붙일 표기) · `--suggest-refs` 의 후보 행.
 
+    🔴 링크 표시 글자 안의 ID 는 후보가 아니다 — 까닭만 알린다([SDD_RM §13.14]<!--r498806328453-->).
     🔴 번호가 하나로 정해질 때만 후보다 — 고른 행은 그대로 적용되므로 틀린 번호는 틀린 Tag 가 된다.
        못 찾거나 둘이면 후보로 내지 않고 까닭을 알린다(까닭 셋은 [SDD_RM §13.13]<!--r104840435013--> 13.13.6).
     """
@@ -1853,7 +1854,11 @@ def trace_candidates(root: Path) -> list[tuple[str, int, str, str]]:
         except (OSError, UnicodeDecodeError):
             continue
         rel = path.relative_to(root).as_posix()
-        for i, s, e, tid in cd_trace_body_hits(doc):
+        for i, s, e, tid, in_link in cd_trace_body_hits(doc):
+            if in_link:
+                # 🔴 그 자리를 바꾸면 링크 표시 글자 안에 Tag 가 생긴다 — `검사 D15` 의 지적을 도구가 만든다(13.14)
+                print(DL.t("gen_tags.trace_in_link_text", rel=rel, line=i + 1, tid=tid), file=sys.stderr)
+                continue
             nums = numbers.get(tid, ())
             if len(nums) != 1:
                 print(DL.t("gen_tags.trace_unresolved", rel=rel, line=i + 1, tid=tid, count=len(nums)),

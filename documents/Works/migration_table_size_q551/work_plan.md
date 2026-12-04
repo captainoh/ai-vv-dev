@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-05
-status: draft
+status: closed
 tag: t942208044836
 ---
 
@@ -10,13 +10,14 @@ tag: t942208044836
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-551` — 착수 때 예정 행을 지우고 닻은 1 절 제목으로 옮겼다 · [Q-561]<!--r775808010567--> 은 **조건부**였다 — 물음 1 의 답이 «뺀다» 라 이 묶음에 들지 않고 예정 행에 남는다(조정자 판정 · 7.1 절) |
-| **이 걸음** | 작업 단계 — 계획 승인(물음 다섯 권고대로 · 안 B · 길 «가» · 2026-12-05 · 7.1 절) · 다음 멈춤 «설계»(SDD_RM) |
-| **변경 대상** | 계획 단계 — `documents/Works/migration_table_size_q551/work_plan.md` · `documents/Works/migration_table_size_q551/work_task.md` · `documents/Works/migration_table_size_q551/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 `Q-551` 행 지움).<br>작업 단계 — 물음 1 의 답에 따라 갈린다. 권고(안 B)면 `scripts/check_docs.py`(`check_doc_size`) · `tests/test_check_d69_doc_size.py` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(`DD-RM-86` «빼는 것» 한 줄) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/.doc_warnings.json`(`D69` 하나 줄어듦) · Phase 파일 하나(`documents/Implementation/rule_monitoring/doc_checker/feature_task/`) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(Phase 한 줄) · `documents/documentation_system/051_checks.md`(`D69` 행 침묵 조건 괄호에 이행표 한 항목 — 2026-12-05 조정자 «051 D69 행 — 넣는다»). 안 A 면 4.1 절의 표 |
+| **대기열** | [Q-551](../../Project_Task/completed_841_870/entry_2026-12-05_q551_migration_table_size.md)<!--r515553603473--> — 닫았다(2026-12-05 · 완료 851차 · 닻은 1 절 제목에서 완료 항목으로 옮겼다) |
+| **닫지 않은 칸** | [Q-561]<!--r775808010567--> 은 **조건부**였다 — 물음 1 의 답이 «뺀다» 라 이 묶음에 들지 않고 예정 행에 남는다(조정자 판정 · 7.1 절) |
+| **이 걸음** | **닫았다**(2026-12-05) — [완료 851차](../../Project_Task/completed_841_870/entry_2026-12-05_q551_migration_table_size.md)<!--r515553603473--> · 판 그대로 · 경로 상수는 `scripts/migration_table_path.py`(조정자 «두 줄 처리 — (나)» · «Q-551 설계 2 승인») · 결과는 [walkthrough](walkthrough.md)<!--r846997157918--> |
+| **변경 대상** | 계획 단계 — `documents/Works/migration_table_size_q551/work_plan.md` · `documents/Works/migration_table_size_q551/work_task.md` · `documents/Works/migration_table_size_q551/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 `Q-551` 행 지움).<br>작업 단계 — 물음 1 의 답에 따라 갈린다. 권고(안 B)면 `scripts/check_docs.py`(`check_doc_size` · 들여오기를 새 모듈로) · `scripts/migration_table_path.py`(새 모듈 — 이행표 경로 상수 `TABLE_REL` 하나 · 표준 라이브러리만) · `scripts/gen_migration_table.py`(`TABLE_REL` 을 새 모듈에서 들여와 이름을 지킨다 — 2026-12-05 조정자 «두 줄 처리 — (나)») · `tests/test_check_d69_doc_size.py` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(`DD-RM-86` «빼는 것» 한 줄 · «확인할 자리» 를 새 모듈로) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/.doc_warnings.json`(`D69` 하나 줄어듦) · Phase 파일 하나(`documents/Implementation/rule_monitoring/doc_checker/feature_task/`) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(Phase 한 줄) · `documents/documentation_system/051_checks.md`(`D69` 행 침묵 조건 괄호에 이행표 한 항목 — 2026-12-05 조정자 «051 D69 행 — 넣는다»). 안 A 면 4.1 절의 표 |
 | **판 올림 때 더할 파일** | 안 B — 없다(판을 안 올린다 · 5 절) · 안 A — `documents/documentation_system/Changelog/` 새 항목 · `documents/documentation_system/CHANGELOG.md`(색인 · 생성물) · 이행표 자신 · 판 열쇠 자리(`doc-edition` §A 여덟 걸음이 정한다) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · Phase 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선 |
 | **손대지 않는 것** | 이행표의 칸 글(그때의 사실) · `gen_migration_table.py` 의 출력 꼴(안 B) · `gen_tags.GENERATED`(이행표를 넣지 않는다 — 2.3 절) · `검사 D69` 의 문턱 값 · 다른 저장소 · 공개본 |
-| **제공 · 필요** | 안 B — 제공: 없다(새 함수 · 명령 · 낱말 없음) · 필요: `gen_migration_table.TABLE_REL`(물음 2 의 «가» 일 때) · `Doc.rel` · `check_doc_size`(`check_docs.py`) |
+| **제공 · 필요** | 안 B — 제공: `migration_table_path.TABLE_REL`(새 모듈 · 2026-12-05 «두 줄 처리 — (나)») · 필요: 그 상수(검사기 · 생성기가 함께 들여온다) · `Doc.rel` · `check_doc_size`(`check_docs.py`) |
 | **필요한 번호** | 안 B — Phase 하나(`doc_checker` · `gen_work_task_index --next` · 병렬 가지가 아니라 장부를 쓰지 않는다) · 요구 0 · 시나리오 0 · 설계 항목 0(`DD-RM-86` 한 줄을 고친다) · 시험 항목 0 · 대기열 0 |
 | **사슬 항목** | 안 B — 고치는 것: 설계 [DD-RM-86]<!--r252669589737--> «빼는 것 넷» 의 첫 줄 · 요구 [SR-220]<!--r829492292534--> 은 그대로(이미 «기계가 만드는 문서에는 알리지 않는다») · 신설 없음 |
 | **사슬 층 · 멈출 자리** | 멈춤 «Q-551 계획»(여기) → 착수 커밋 → 멈춤 «설계»(SDD_RM) → 코드 · 시험 · Phase → 판 판정 → 멈춤 «Q-551 닫기» |
@@ -32,7 +33,7 @@ tag: t942208044836
 
 ---
 
-## 1. 무엇을 바라나 [Q-551]<!--t515553603473-->
+## 1. 무엇을 바라나
 
 **사람의 원문**(2026-12-05 · 조정자 AI 세션 창 · 조정자 전달):
 묶음 «Q-551+Q-561 묶음» · 위임 «aas 위임 — 사슬 승인 포함 (Recommended)» ·
@@ -202,9 +203,18 @@ tag: t942208044836
   착수 때 읽어 보니 `051_checks.md` 의 `D69` 행이 «생성물(생성물 색인 계열 · `generated_by`)» 로 적혀 있다 — «변경 대상» 밖이라 조정자 AI 세션에게 물었다.
   답(2026-12-05 · 조정자 «051 D69 행 — 넣는다»): 그 괄호의 꼴을 지켜 이행표를 한 항목으로 더하고 «변경 대상» 에 넣는다 · 그 행에 판 표기를 새로 붙이지 않는다 · 판 안 올림은 그대로 — `walkthrough` 의 판 판정 한 줄에 «051 문장도 맞췄으나 동작 변화 없음» 을 함께 적는다.
   skill `doc-split` 의 «나눌 문서인가» 는 «기계가 만든다» 로 적혀 있어 맞출 것이 없다.
+- **두 줄 처리**(2026-12-05 · 닫기 중 신선도 판정에서 나옴): 길 «가» 로 `check_docs.py` 가 `gen_migration_table` → `gen_common` 을 간접으로 싣게 되어, SDD_RM `220_structural_words.md` · `230_secret_grades.md` 43행(«`check_docs.py` 는 생성기 전용 `gen_common` 을 가져오지 않는다») 이 거짓이 되었다 — 조정자 AI 세션에게 물었다.
+  답(2026-12-05 · 조정자 «두 줄 처리 — (나)»): 설계 문장을 코드에 맞추지 않고 코드를 기존 경계에 맞춘다 — 경로 상수를 표준 라이브러리만 쓰는 작은 모듈(`scripts/migration_table_path.py`)로 옮기고 `gen_migration_table` · `check_docs` 가 둘 다 그것을 들여온다 · 두 줄은 다시 참이 되어 고치지 않는다 · 설계 층에서 다시 멈춘다(«Q-551 설계 2»).
+  길 «가» 의 뜻(경로는 한 곳 · 검사기가 따로 적지 않는다)은 그대로다 — 정본 자리만 생성기에서 작은 모듈로 옮긴다.
 - 경고 기준선의 `D69` 1 → 0 은 «경고가 사라져 줄을 지운다» 이다 — 문서를 안 고치고 기준선만 다시 찍는 «거짓 신선» 이 아님을 `walkthrough` 에 한 줄 남긴다.
 
 ## 변경이력
+
+- **2026-12-05 (5차)** — 다시 닫았다 — 설계 2 승인 · 코드 · 신선도 재판정(Claude Opus 5.5).
+
+- **2026-12-05 (4차)** — 다시 열었다 — 조정자 «두 줄 처리 — (나)» · «변경 대상» 에 새 모듈 `scripts/migration_table_path.py` 와 `scripts/gen_migration_table.py` · 7.1 절에 답(Claude Opus 5.5).
+
+- **2026-12-05 (3차)** — 닫았다 — 완료 851차 · 닻을 1 절 제목에서 완료 항목으로 옮겼다 · 조정자 «Q-551 닫기 승인»(사람 위임 «aas 위임 — 사슬 승인 포함 (Recommended)» 안)(Claude Opus 5.5).
 
 - **2026-12-05 (2차)** — 계획 승인을 7.1 절에 적고 착수했다 — 대기열 닻을 1 절 제목으로 옮겼다 · `Q-561` 은 들지 않는다(Claude Opus 5.5).
 

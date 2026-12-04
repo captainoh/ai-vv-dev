@@ -173,7 +173,7 @@ H1 이 구역을 여는 문서는 이 저장소 다섯 · 따르는 쪽 셋 — 
 
 ## 9. 결과
 
-닫았다(2026-12-03) — 완료 [840차](../../Project_Task/completed_811_840/entry_2026-12-03_q549_changelog_section_h1.md)<!--r595204844920--> · 판 `v8.332` · 뒤따를 일 [Q-551]<!--r515553603473-->.
+닫았다(2026-12-03) — 완료 [840차](../../Project_Task/completed_811_840/entry_2026-12-03_q549_changelog_section_h1.md)<!--r595204844920--> · 판 `v8.332` · 뒤따를 일 [Q-551](../../Project_Task/completed_841_870/entry_2026-12-05_q551_migration_table_size.md)<!--r515553603473-->.
 계획대로 되지 않은 것(셋째 자리 `D19` · 이행표 크기 · 회귀 첫 회 · Phase 문서의 «H1») 은 [walkthrough](walkthrough.md)<!--r877546060618--> 1 절이 갖는다.
 
 ## 변경이력

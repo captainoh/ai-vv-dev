@@ -641,7 +641,9 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-12-05** — [Phase 321](feature_task/phase_321.md)<!--r345628510784--> 을 열었다 — `검사 D69` 가 규격버전 이행표를 «기계가 만드는 문서» 로 알아보고 침묵한다(생성기의 경로 상수) · 대기열 [Q-551]<!--r515553603473-->(Claude Opus 5.5).
+- **2026-12-05 (2차)** — [Phase 321](feature_task/phase_321.md)<!--r345628510784--> 을 닫았다 — 완료 851차 · 대기열 [Q-551](../../../Project_Task/completed_841_870/entry_2026-12-05_q551_migration_table_size.md)<!--r515553603473--> 닫음(Claude Opus 5.5).
+
+- **2026-12-05** — [Phase 321](feature_task/phase_321.md)<!--r345628510784--> 을 열었다 — `검사 D69` 가 규격버전 이행표를 «기계가 만드는 문서» 로 알아보고 침묵한다(생성기의 경로 상수) · 대기열 [Q-551](../../../Project_Task/completed_841_870/entry_2026-12-05_q551_migration_table_size.md)<!--r515553603473-->(Claude Opus 5.5).
 
 - **2026-12-04 (10차)** — [Phase 320](feature_task/phase_320.md)<!--r506037655428--> 를 닫았다 — 완료 850차 · 대기열 [Q-563](../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> 닫음(Claude Opus 5.5).
 

@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| `검사 D71` 고칠 길 문장에 가리킨 요구 ID 가 찍히지 않던 결함(`{tid}` 그대로) | 작업 단계 — 들이기 기다림 | [Phase 317](Implementation/rule_monitoring/doc_checker/feature_task/phase_317.md)<!--r547758045497--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -641,6 +641,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-12-04 (3차)** — [Phase 317](feature_task/phase_317.md)<!--r547758045497--> 를 열었다 — `검사 D71` 고칠 길 문장의 `{tid}` 가 채워지지 않던 결함 · 판 안 올림(Claude Opus 5.5).
+
 - **2026-12-04 (2차)** — [Phase 316](feature_task/phase_316.md)<!--r878028123981--> 를 닫았다 — 완료 845차 · 대기열 `Q-556` 닫음(Claude Opus 5.5).
 
 - **2026-12-04** — [Phase 316](feature_task/phase_316.md)<!--r878028123981--> 를 열었다 — `검사 D71`([DD-RM-101]<!--r237092263954-->) · `implements` 에 `DD-RM-101` · 대기열 `Q-556`(Claude Opus 5.5).

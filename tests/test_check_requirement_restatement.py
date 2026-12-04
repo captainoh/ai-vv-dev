@@ -201,3 +201,21 @@ def test_D71_등재처(tmp_path: Path):
     assert "D71" in C.CODE_ORDER
     assert C.CODE_SINCE["D71"] == "v8.334"
     assert C._code_types()["D71"] == frozenset({"sdd"})
+
+
+# ── 알림 문장 ─────────────────────────────────────────────────────────────
+
+import pytest  # noqa: E402
+
+
+@pytest.mark.parametrize("lang", ["ko", "en"])
+def test_D71_고칠_길_문장에_가리킨_요구_ID_가_찍힌다(tmp_path: Path, monkeypatch, lang: str):
+    """2026-12-04 — 고칠 길 문장이 `{tid}` 를 채우지 않아 자리표시가 그대로 찍혔다(cloudflare_proj 판 따라가기에서 발견)."""
+    monkeypatch.setattr(C.DL, "_bound", lang)
+    _syrs(tmp_path, [("SR-39", SR39)])
+    p = _sdd(tmp_path, ["- 자원은 Energy Tower 나 Home Tower 와 cable 로 이어졌을 때만 캐진다 — 캔 에너지는 이어진 그 노드로 들어간다(요구 `SR-39`)."])
+    got = _d71(tmp_path, p)
+    assert len(got) == 1
+    for text in (got[0].message, got[0].note):
+        assert "SR-39" in text
+        assert "{" not in text and "}" not in text

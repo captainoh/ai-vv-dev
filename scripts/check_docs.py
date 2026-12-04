@@ -7259,7 +7259,7 @@ def check_requirement_restatement(doc: Doc, root: Path) -> list[Finding]:
             best = max(len(g & mine) / len(g) for g in parts)
             if best >= D71_THRESHOLD:
                 out.append(finding("D71.restated_requirement", doc.rel, i + 1,
-                                   DL.t("D71.restated_requirement_fix"),
+                                   DL.t("D71.restated_requirement_fix", tid=rid),
                                    tid=rid, ratio=f"{best:.2f}"))
     return out
 

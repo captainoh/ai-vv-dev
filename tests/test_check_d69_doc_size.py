@@ -100,20 +100,47 @@ def test_D69_이행표_옆의_같은_크기_문서는_뜬다(tmp_path: Path):
     assert len(_d69(tmp_path, p)) == 1
 
 
-def test_D69_이행표_경로는_생성기의_상수다():
-    # 경로를 검사기에 따로 적지 않는다 — 생성기가 바꾸면 함께 바뀐다(DD-RM-86 «어기면»)
+def test_D69_이행표_경로는_한_곳의_상수다():
+    # 경로를 검사기에 따로 적지 않는다 — 검사기 · 생성기가 같은 상수를 본다(DD-RM-86 «어기면»)
     import gen_migration_table as G
-    assert C.MIGRATION_TABLE_REL is G.TABLE_REL
+    import migration_table_path as P
+    assert C.MIGRATION_TABLE_REL is P.TABLE_REL
+    assert G.TABLE_REL is P.TABLE_REL       # 생성기의 이름은 그대로 — check_all 15단계 · edition_step 이 쓴다
+
+
+_SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
+
+
+def _loaded_after(imports: str) -> set[str]:
+    # 깨끗한 프로세스에서 들여온 뒤 실린 모듈 이름 — 단독 실행(`--file`) · hook 경로와 같은 조건
+    import json
+    import subprocess
+    code = (f"import sys, json; sys.path.insert(0, r'{_SCRIPTS}'); {imports}; "
+            "print(json.dumps(sorted(sys.modules)))")
+    r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return set(json.loads(r.stdout.strip().splitlines()[-1]))
 
 
 def test_D69_생성기를_들여와도_순환이_없다():
-    # 어느 차례로 먼저 들여와도 깨끗한 프로세스에서 선다 — 단독 실행(`--file`) · hook 경로와 같은 조건
-    import subprocess
-    scripts = Path(__file__).resolve().parent.parent / "scripts"
+    # 어느 차례로 먼저 들여와도 선다
     for first, second in (("check_docs", "gen_migration_table"), ("gen_migration_table", "check_docs")):
-        code = f"import sys; sys.path.insert(0, r'{scripts}'); import {first}; import {second}"
-        r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True)
-        assert r.returncode == 0, r.stderr
+        _loaded_after(f"import {first}; import {second}")
+
+
+def test_D69_검사기는_생성기_전용_모듈을_싣지_않는다():
+    # SDD_RM §22.1 · §23.1 의 경계 — 이행표 경로 때문에 그 경계가 무너지지 않는다(DD-RM-86 «왜»)
+    got = _loaded_after("import check_docs")
+    assert "gen_common" not in got
+    assert "gen_migration_table" not in got
+
+
+def test_D69_경로_모듈은_표준_라이브러리만_쓴다():
+    import ast
+    tree = ast.parse((_SCRIPTS / "migration_table_path.py").read_text(encoding="utf-8"))
+    names = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+    names |= {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
+    assert names <= {"__future__"}
 
 
 def test_D69_문서_루트_밖은_침묵한다(tmp_path: Path):

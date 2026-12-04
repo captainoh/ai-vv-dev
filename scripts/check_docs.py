@@ -79,7 +79,7 @@ from doc_scope import is_secret, read_policy, secret_link_target  # noqa: E402
 from doc_scope import iter_docs as _walk_docs  # noqa: E402 — 이 모듈은 아래 `iter_docs` 로 감싸 쓴다(한 실행 캐시)
 import device_config  # noqa: E402 — 장치 설정을 찾는 함수 «하나»(DD-RM-77)
 import display_language as DL  # noqa: E402 — 지적 · 화면 문장은 사전에서 꺼낸다(DD-RM-89)
-from gen_migration_table import TABLE_REL as MIGRATION_TABLE_REL  # noqa: E402 — 이행표 경로는 생성기가 정본이다(DD-RM-86)
+from migration_table_path import TABLE_REL as MIGRATION_TABLE_REL  # noqa: E402 — 이행표 경로(DD-RM-86) · 생성기에서 들여오지 않는다(gen_common 경계)
 
 # ── [체계 §5.2.1]<!--r497268568364--> status 전체 목록 ───────────────────────────────
 VALID_STATUS = {
@@ -6978,7 +6978,7 @@ def check_doc_size(doc: Doc, th: "Thresholds") -> list[Finding]:
         return []
     # 🔴 이행표도 «기계가 만드는 문서» 다 — 줄은 생성기가 세우고 칸은 사람이 채운다(Q-551).
     #    `generated_by` 는 «사람이 고치면 안 된다» 라 못 쓰고, 생성물 `type` 은 칸의 가독성 검사까지 끈다.
-    #    그래서 생성기와 `check_all` 15단계가 쓰는 그 경로로 알아본다 — 경로를 여기 따로 적지 않는다.
+    #    그래서 생성기와 `check_all` 15단계가 쓰는 그 경로로 알아본다 — 경로는 `migration_table_path` 한 곳이다.
     if doc.rel == MIGRATION_TABLE_REL:
         return []
     n = doc.path.stat().st_size

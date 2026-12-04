@@ -35,6 +35,7 @@ from pathlib import Path
 import display_language as DL  # noqa: E402
 from gen_common import (inherited_frontmatter, same_ignoring_updated,  # noqa: E402
                         write_generated)
+from migration_table_path import TABLE_REL  # noqa: E402,F401 — 경로는 그 모듈이 정본이다 · 이 이름을 지킨다(check_all 15단계 · edition_step)
 
 # 로그 파일 이름에서 버전을 뽑는다 — `change_log_<날짜>_v<판>_<슬러그>.md`
 FILE_VER = re.compile(r"_v(\d+)\.(\d+)_")
@@ -44,7 +45,6 @@ ROW = re.compile(r"^\|\s*(v\d+\.\d+)\s*\|(.*)\|\s*$")
 START = re.compile(r"^\|\s*\*\*시작\*\*\s*\|\s*`?(v\d+\.\d+)`?")
 
 NONE_MARK = "이행 없음"          # 판단했고 할 일이 없다 — 빈 칸과 다르다
-TABLE_REL = "documents/documentation_system/migration_table.md"
 LOG_REL = "documents/documentation_system/Changelog"
 
 HEADER = """---

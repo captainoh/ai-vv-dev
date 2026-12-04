@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t623557227189
 ---
 
@@ -10,11 +10,11 @@ tag: t623557227189
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-562]<!--r534670422049--> — 닫을 때 «예정» 칸을 지우고 완료로 옮긴다 |
-| **이 걸음** | 설계 — 다음 멈춤 «설계 승인»([DD-RM-102]<!--r498806328453--> 고침) · 계획은 승인됐다(아래 «승인») |
+| **대기열** | [Q-562](../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> — 닫을 때 «예정» 칸을 지우고 완료로 옮긴다 |
+| **이 걸음** | 닫았다(2026-12-04) — 완료 849차 · 판 `v8.337` · 멈춤 «들이기 앞» · 결과는 [walkthrough](walkthrough.md)<!--r221383422326--> |
 | **상위** | 없다 — 착수 판정은 «변경 대상»(설계를 고친다 · [doc-work §1.5]<!--r402430726297--> 차례 1) · 고칠 설계는 4 절 |
 | **변경 대상** | 계획 단계 — `documents/Works/link_text_trace_id_q562/work_plan.md` · `documents/Works/link_text_trace_id_q562/work_task.md` · `documents/Works/link_text_trace_id_q562/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄).<br>작업 단계(안 B · 2026-12-04 승인 뒤 경로로 풀어 적음) — 설계 `documents/SDD/020_SDD_rule_monitoring/130_tag_integrity.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 검사기 `scripts/check_docs.py` · 알림 낱말 `scripts/messages/ko.json` · `scripts/messages/en.json` · 도구 `scripts/gen_tags.py` · 시험 `tests/test_check_body_trace_id.py` · 규격 `documents/documentation_system/051_checks.md` · `documents/documentation_system/052_reference.md` · 판 `documents/documentation_system/Changelog/` 새 파일 · `.doccheck.json` · `documents/documentation_system/migration_table.md` · skill `skills/doc-verify/SKILL.md` · `skills/doc-work/references/tag_generators.md` · Phase 파일 넷(`documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_319.md` · `documents/Implementation/tag_tool/gen_tags/feature_task/phase_59.md` · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_216.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_314.md`)과 그 Feature 의 `feature_task.md` 색인(생성물) |
-| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · [Q-562]<!--r534670422049--> 닫기) · 완료 이력 새 항목과 색인 · `documents/documentation_system/CHANGELOG.md`(생성물) · `documents/Works/README.md`(생성물) · `documents/Traceability.md`(생성물) · Tag 사전(생성물) |
+| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · [Q-562](../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> 닫기) · 완료 이력 새 항목과 색인 · `documents/documentation_system/CHANGELOG.md`(생성물) · `documents/Works/README.md`(생성물) · `documents/Traceability.md`(생성물) · Tag 사전(생성물) |
 | **손대지 않는 것** | 박제 — 변경로그 · 변경이력 · 완료 이력 · `Decisions/` · `Analysis/` · 시험 결과 · 이행표의 지난 판 칸 · 다른 저장소(`triangle_game` 의 그 줄 포함) · 원래 작업 폴더 |
 | **제공 · 필요** | 제공 — `check_docs.trace_body_hits` 의 «링크 표시 글자 안» 판정(6.1 의 답에 따라 조용히 하거나 처방을 가른다) · `gen_tags.py --suggest-refs` 가 그 자리를 후보에서 뺀다 / 필요 — `check_docs.link_text_spans`(이미 있다 · `검사 D15` 가 쓴다) |
 | **필요한 번호** | 받음(2026-12-04 · 장부 · 조정자 발급) — Phase `rule_monitoring/doc_checker` 319 · `tag_tool/gen_tags` 59 · `documentation_system/doc_rules` 216 · `skills/doc_procedure` 314 · 요구 · 설계 항목 · 시험 항목 · 대기열 새 번호 0 — 필요해지면 멈추고 묻는다 |
@@ -99,7 +99,7 @@ tag: t623557227189
 | 4 | 검사기 · 알림 낱말 · 도구 · 시험 — Phase `doc_checker` · `gen_tags` | 회귀 시험 통과 |
 | 5 | 규격 `051` · `052` · (안 B) skill 두 자리 — Phase `doc_rules` (· `doc_procedure`) | — |
 | 6 | 판 마감 `v8.337` — `doc-edition` 여덟 걸음 · 이행표 칸은 마지막 | — |
-| 7 | 닫기 — walkthrough · 진척 · [Q-562]<!--r534670422049--> 완료로 · `check_all` | 멈춤 «들이기 앞» |
+| 7 | 닫기 — walkthrough · 진척 · [Q-562](../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> 완료로 · `check_all` | 멈춤 «들이기 앞» |
 
 ## 6. 정할 것
 
@@ -167,6 +167,8 @@ tag: t623557227189
 판 `v8.337` 을 낸 뒤 되돌리면 판을 하나 더 내 걷는다(판 번호는 다시 쓰지 않는다).
 
 ## 변경이력
+
+- **2026-12-04 (3차)** — 닫았다 — 완료 849차 · 판 `v8.337`(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-04 (2차)** — 계획 승인(안 B · `v8.337`) — 머리글의 이 걸음 · 변경 대상(경로) · 번호 · 사슬 항목 · 멈출 자리 · 승인 행을 맞췄다(Claude Opus 5.5).
 

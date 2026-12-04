@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t744454320798
 ---
 
@@ -13,8 +13,8 @@ tag: t744454320798
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [318](phase_318.md)<!--r272421929935--> |
 | **이행** | 감시 설계 [DD-RM-102]<!--r498806328453-->(`SDD §13.14` — 2026-12-04 고침) · 요구 [SR-259]<!--r407809822659--> 는 그대로 |
 | **변경 대상** | `scripts/check_docs.py`(`trace_body_hits` · `check_trace_id_body` · `TRACE_LINK_TAIL`) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_body_trace_id.py` |
-| **상태** | 열림 — 구현 · 회귀 시험 |
-| **작업** | 조율형 [작업 폴더](../../../../Works/link_text_trace_id_q562/work_plan.md)<!--r623557227189--> — 대기열 [Q-562]<!--r534670422049--> · 후보 도구 몫은 `gen_tags` Phase 59 |
+| **상태** | **닫았다**(2026-12-04) — [완료 849차](../../../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> · 판 `v8.337` |
+| **작업** | 조율형 [작업 폴더](../../../../Works/link_text_trace_id_q562/work_plan.md)<!--r623557227189--> — 대기열 [Q-562](../../../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> · 후보 도구 몫은 `gen_tags` Phase 59 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-5` |
 
 ### 무엇을 하나 — 코드를 쓰기 전에 적는다(2026-12-04)
@@ -36,6 +36,8 @@ tag: t744454320798
 `tests/test_check_body_trace_id.py` 의 «링크 표시 글자 안의 ID» 갈래 — 처방이 «링크 뒤» · 링크 밖 ID 는 종전 처방 · 링크 바로 뒤 같은 ID Tag 면 조용(빈칸 · 열쇠 · 붙여 쓰기 셋) · 다른 ID 의 Tag 는 조용하지 않음 · 줄표 · 낱말이 끼면 조용하지 않음 · 표시 글자에 ID 가 없는 시험 계획 결과 색인 꼴은 조용.
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 닫았다 — 완료 849차 · 판 `v8.337` · 조정자 «규격 · 판 마감 승인»(사람 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» 안). Claude (Opus 5.5).
 
 - **2026-12-04** — 열었다(작업 단계 · 조정자 «Q-562 설계 승인»). Claude (Opus 5.5).
 

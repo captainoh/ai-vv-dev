@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t641444037473
 ---
 
@@ -13,8 +13,8 @@ tag: t641444037473
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> · 앞 Phase [215](phase_215.md)<!--r464412428477--> |
 | **이행** | 체계 [본문인용]<!--r964247790710--> — 감시 설계 [DD-RM-102]<!--r498806328453-->(2026-12-04 고침) · 요구 [SR-259]<!--r407809822659--> 는 그대로 |
 | **변경 대상** | `documents/documentation_system/051_checks.md`(`D72` 행) · `documents/documentation_system/052_reference.md`([본문인용]<!--r964247790710--> 표 한 행) · 판 — 변경로그 새 파일 · `.doccheck.json` · 이행표 |
-| **상태** | 열림 — 규격 고침 · 판 마감 |
-| **작업** | 조율형 [작업 폴더](../../../../Works/link_text_trace_id_q562/work_plan.md)<!--r623557227189--> — 대기열 [Q-562]<!--r534670422049--> · 검사기 몫은 `doc_checker` Phase 319 · 도구 몫은 `gen_tags` Phase 59 |
+| **상태** | **닫았다**(2026-12-04) — [완료 849차](../../../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> · 판 `v8.337` |
+| **작업** | 조율형 [작업 폴더](../../../../Works/link_text_trace_id_q562/work_plan.md)<!--r623557227189--> — 대기열 [Q-562](../../../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> · 검사기 몫은 `doc_checker` Phase 319 · 도구 몫은 `gen_tags` Phase 59 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-5` |
 
 ### 무엇을 하나 — 고치기 전에 적는다(2026-12-04)
@@ -28,6 +28,8 @@ tag: t641444037473
 - `052_reference.md` [본문인용]<!--r964247790710--> 표 — «링크 표시 글자 안» 행.
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 닫았다 — 완료 849차 · 판 `v8.337` · 조정자 «규격 · 판 마감 승인»(사람 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» 안). Claude (Opus 5.5).
 
 - **2026-12-04** — 열었다(작업 단계 · 조정자 «Q-562 설계 승인»). Claude (Opus 5.5).
 

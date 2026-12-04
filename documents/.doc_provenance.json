@@ -181,7 +181,7 @@
   },
   "documents/Implementation/rule_monitoring/regression_tests/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring.md": "6c51f8f7000fd749955e6e2baba609bbcc1c0abd4cc31890b1c5d78b0f3d17dd",
-    "documents/SDD/020_SDD_rule_monitoring/": "de21926b8ffa8df213ede4973ccd9582f848b4a15f1c6d4aa7c424d6968bd2c2"
+    "documents/SDD/020_SDD_rule_monitoring/": "649271b59101252db19877f34c7021ebadfec104c5bb37103233d64f4d88b1e3"
   },
   "documents/Implementation/rule_monitoring/relation_checkers/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/040_relation.md": "89c9c4f9897f405b508fb06a6e96cf1629647e5c09964ecad36e684e05fd1e6c",
@@ -189,7 +189,7 @@
   },
   "documents/Implementation/rule_monitoring/spec_layer/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring.md": "6c51f8f7000fd749955e6e2baba609bbcc1c0abd4cc31890b1c5d78b0f3d17dd",
-    "documents/SDD/020_SDD_rule_monitoring/": "de21926b8ffa8df213ede4973ccd9582f848b4a15f1c6d4aa7c424d6968bd2c2"
+    "documents/SDD/020_SDD_rule_monitoring/": "649271b59101252db19877f34c7021ebadfec104c5bb37103233d64f4d88b1e3"
   },
   "documents/Implementation/rule_monitoring/surface_checker/feature_plan.md": {
     "documents/SDD/020_SDD_rule_monitoring/010_categories.md": "bc87eaccac514dcba003807f2bc5d201c39c9747824095c231b38c484889bd29",
@@ -576,7 +576,7 @@
     "documents/documentation_system/044_folder_form.md": "d5f5ea5c35bb5f117f825c792c2a5b955a1dc3cc7e27830225161c505e9759cb"
   },
   "documents/metrics.md": {
-    "documents/SDD/": "7541444791b7f849beda079523dc9f1d84a96add75fb0b0f0d7c0dbe5c5801de"
+    "documents/SDD/": "c78c2c507ace29c1a44018af19bc3a13d7bf7dcd3e7fadf9329e40890e3e03e2"
   },
   "documents/SDD/050_SDD_tag_tool/160_tag_peek.md": {
     "install/deploy_obsidian_plugin.ps1": "0b51b0dfa89977df7adc9b2d4b8ef24e98fa0ddfd9880c516295ead1ae63cb21",

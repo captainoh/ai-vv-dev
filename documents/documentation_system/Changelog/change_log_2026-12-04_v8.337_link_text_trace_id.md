@@ -13,7 +13,7 @@ tag: t637631971540
 | **대상** | `052_reference.md` — [본문인용]<!--r964247790710--> 표의 «링크 표시 글자 안» 행 · `051_checks.md` — `D72` 행(조용한 자리 «바로 뒤에 같은 ID 의 Tag» 의 넓힘 · 처방 · 후보 밖) · 검사기 `check_docs.py`(`D72` 의 처방 갈래 · 조용함) · 도구 `gen_tags.py --suggest-refs`(그 자리를 후보로 내지 않음) |
 | **색인** | [CHANGELOG](../CHANGELOG.md)<!--r562333878984--> |
 | **성격** | **박제** — 그때의 사실이다 |
-| **경위** | [link_text_trace_id_q562](../../Works/link_text_trace_id_q562/work_plan.md)<!--r623557227189--> · 대기열 [Q-562]<!--r534670422049--> |
+| **경위** | [link_text_trace_id_q562](../../Works/link_text_trace_id_q562/work_plan.md)<!--r623557227189--> · 대기열 [Q-562](../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> |
 
 ## 왜 올리나
 

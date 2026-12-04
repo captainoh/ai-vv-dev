@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t152359808308
 ---
 
@@ -13,8 +13,8 @@ tag: t152359808308
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [313](phase_313.md)<!--r249604224768--> |
 | **이행** | 스킬 층 — 체계 [본문인용]<!--r964247790710--> 의 «링크 표시 글자 안» 처방(판 `v8.337`)을 skill 자리에 잇는다 |
 | **변경 대상** | `skills/doc-verify/SKILL.md`(`D72` 행) · `skills/doc-work/references/tag_generators.md`(고치는 차례 한 줄) |
-| **상태** | 열림 |
-| **작업** | 조율형 [작업 폴더](../../../../Works/link_text_trace_id_q562/work_plan.md)<!--r623557227189--> — 대기열 [Q-562]<!--r534670422049--> · 규격 몫은 `doc_rules` Phase 216 |
+| **상태** | **닫았다**(2026-12-04) — [완료 849차](../../../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> · 판 `v8.337` |
+| **작업** | 조율형 [작업 폴더](../../../../Works/link_text_trace_id_q562/work_plan.md)<!--r623557227189--> — 대기열 [Q-562](../../../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> · 규격 몫은 `doc_rules` Phase 216 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-5` |
 
 ### 무엇을 하나 — 고치기 전에 적는다(2026-12-04)
@@ -27,6 +27,8 @@ tag: t152359808308
 - `tag_generators.md` — 같은 처방 한 줄 · 변경이력 한 항목.
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 닫았다 — 완료 849차 · 판 `v8.337` · 조정자 «규격 · 판 마감 승인»(사람 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» 안). Claude (Opus 5.5).
 
 - **2026-12-04** — 열었다(작업 단계 · 조정자 «Q-562 설계 승인»). Claude (Opus 5.5).
 

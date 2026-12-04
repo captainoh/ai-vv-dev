@@ -61,7 +61,9 @@ source:
 
 ## 변경이력
 
-- **2026-12-04 (3차)** — [Phase 59](feature_task/phase_59.md)<!--r672124437481--> 를 열었다 — `--suggest-refs` 가 링크 표시 글자 안의 추적 ID 를 후보로 내지 않고 까닭만 알린다(감시 설계 [DD-RM-102]<!--r498806328453--> · 대기열 [Q-562]<!--r534670422049-->) · `implements` 그대로. Claude (Opus 5.5).
+- **2026-12-04 (4차)** — [Phase 59](feature_task/phase_59.md)<!--r672124437481--> 을 닫았다 — 완료 849차 · 판 `v8.337`(Claude Opus 5.5).
+
+- **2026-12-04 (3차)** — [Phase 59](feature_task/phase_59.md)<!--r672124437481--> 를 열었다 — `--suggest-refs` 가 링크 표시 글자 안의 추적 ID 를 후보로 내지 않고 까닭만 알린다(감시 설계 [DD-RM-102]<!--r498806328453--> · 대기열 [Q-562](../../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049-->) · `implements` 그대로. Claude (Opus 5.5).
 
 - **2026-12-04 (2차)** — [Phase 58](feature_task/phase_58.md)<!--r868091105669--> 을 닫았다 — 완료 848차 · 판 `v8.336`(Claude Opus 5.5).
 

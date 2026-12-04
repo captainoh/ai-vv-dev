@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t882608932318
 ---
 
@@ -11,7 +11,7 @@ tag: t882608932318
 | 항목 | 내용 |
 |------|------|
 | **대기열** | 없다 — 사람의 원문에서 바로 연 일이다(1 절) · 착수 때 지울 예정 행도 없다 |
-| **이 걸음** | 작업 — 계획 승인 받음(2026-12-04) · 다음 멈춤 «요구 승인» |
+| **이 걸음** | 닫았다(2026-12-04) — 완료 848차 · 판 `v8.336` · 멈춤 «들이기 앞» · 결과는 [walkthrough](walkthrough.md)<!--r548954100305--> |
 | **상위** | 없다 — 착수 판정은 «변경 대상»(요구 · 설계를 고친다 · [doc-work §1.5]<!--r402430726297--> 차례 1) · 고칠 요구 · 설계는 4 절 |
 | **변경 대상** | 계획 단계 — `documents/Works/body_trace_id_tag_edition/work_plan.md` · `documents/Works/body_trace_id_tag_edition/work_task.md` · `documents/Works/body_trace_id_tag_edition/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄).<br>작업 단계(5 절 표 · 2026-12-04 승인 뒤 경로로 풀어 적음) — 요구 `documents/SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md` / 설계 `documents/SDD/020_SDD_rule_monitoring/130_tag_integrity.md` · `documents/SDD/020_SDD_rule_monitoring.md` · `documents/SDD/040_SDD_documentation_system/030_traceability.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/040_SDD_documentation_system/CHANGELOG.md` / 구현 `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `scripts/gen_tags.py` · `tests/test_check_body_trace_id.py` · `tests/` 의 `gen_tags` 시험 · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_318.md` · `documents/Implementation/tag_tool/gen_tags/feature_task/phase_58.md` · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_215.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/tag_tool/gen_tags/feature_plan.md` · `documents/Implementation/documentation_system/doc_rules/feature_plan.md`(셋 — `implements` · 변경이력 한 줄 · 2026-12-04 조정자 승인) · `documents/Implementation/skills/doc_procedure/feature_task/phase_313.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄) · `skills/doc-ocd/SKILL.md` · `skills/doc-syrs/SKILL.md`(자기검사 표에 `D72` 한 줄 — 2026-12-04 조정자 승인) · 세 Feature 의 `feature_task.md`(Phase 색인 생성물) / 규격 · 판 `documents/documentation_system/052_reference.md` · `documents/documentation_system/041_chain.md` · `documents/documentation_system/051_checks.md` · `documents/documentation_system/980_glossary.md` · `documents/documentation_system/templates.md`(작성예시의 맨 추적 ID — 2026-12-04 조정자 답) · `documents/documentation_system/migration_table.md` · `documents/documentation_system/Changelog/change_log_2026-12-04_v8.336_body_trace_id_tag.md` · `.doccheck.json` / 안내 · skill `documents/Guide/system_internals.md` · `documents/Guide/invocation_map.md` · `skills/doc-verify/SKILL.md` · `skills/doc-work/references/tag_generators.md` · `skills/doc-sdd/SKILL.md` · `skills/doc-sdd/references/normative_cases.md` / 정리(6.7) `documents/OCD/` · `documents/SyRS/` · `documents/SDD/` · `documents/Integration_Test/Integration_Test.md` 아래 사슬 문서 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · `documents/documentation_system/CHANGELOG.md`(생성물) · `documents/Works/README.md`(생성물) · `documents/Traceability.md`(생성물) · `documents/metrics.md`(생성물 · «미정» 목록 — 설계 층 커밋에서 다시 지음) · Tag 사전 두 벌 · Phase 색인 · 신선도 기준선 · 경고 기준선(늘면) |
@@ -246,6 +246,8 @@ tag: t882608932318
 - 정리 커밋은 따로라 그 커밋만 되돌릴 수 있다 — 표기만 바꿔 뜻은 그대로다.
 
 ## 변경이력
+
+- **2026-12-04 (5차)** — 닫았다 — 완료 848차 · 판 `v8.336`(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-04 (4차)** — «변경 대상» 에 `documents/documentation_system/templates.md` 를 더함 — 조정자 답(2026-12-04): 작성예시의 맨 추적 ID 를 이번 판에서 고치고 Phase `doc_rules` 215 가 받는다(Claude Opus 5.5).
 

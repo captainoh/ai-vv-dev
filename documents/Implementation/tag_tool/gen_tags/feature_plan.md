@@ -61,6 +61,8 @@ source:
 
 ## 변경이력
 
+- **2026-12-04 (2차)** — [Phase 58](feature_task/phase_58.md)<!--r868091105669--> 을 닫았다 — 완료 848차 · 판 `v8.336`(Claude Opus 5.5).
+
 - **2026-12-04** — [Phase 58](feature_task/phase_58.md)<!--r868091105669--> 를 열었다 — `--suggest-refs` 가 사슬 문서 본문의 추적 ID 후보도 낸다 · 고른 행만 적용하는 `--apply-refs` — [DD-DS-11]<!--r549198146629--> 의 «미정» 이 풀린 자리다. Claude (Opus 5.5).
 
 - **2026-11-16 (`Q-453`)** — [Phase 57](feature_task/phase_57.md)<!--r563654152579--> 을 열고 닫았다 — `--sync-refs --check` 가 참조마다 «파일:줄 — 지금 → 맞출» 을 찍는다 · `--refs-only`(참조만 · 사전은 안 씀) · 병렬 가지 알림 · 판 안 올림(Claude Opus 5.5).

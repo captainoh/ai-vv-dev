@@ -641,6 +641,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-12-04 (6차)** — [Phase 318](feature_task/phase_318.md)<!--r272421929935--> 을 닫았다 — 완료 848차 · 판 `v8.336`(Claude Opus 5.5).
+
 - **2026-12-04 (5차)** — [Phase 318](feature_task/phase_318.md)<!--r272421929935--> 를 열었다 — `검사 D72` 사슬 문서 본문의 추적 ID 에 참조 Tag 가 없다 · `implements` 에 [DD-RM-102]<!--r498806328453-->. Claude (Opus 5.5).
 
 - **2026-12-04 (4차)** — [Phase 317](feature_task/phase_317.md)<!--r547758045497--> 를 닫았다 — `main` 에 들였다 · 대기열 `Q-558`(사전 문장 자리표시와 부르는 쪽 인자 대조)(Claude Opus 5.5).

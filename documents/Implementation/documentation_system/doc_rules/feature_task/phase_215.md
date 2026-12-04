@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t464412428477
 ---
 
@@ -13,7 +13,7 @@ tag: t464412428477
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> · 앞 Phase [214](phase_214.md)<!--r424674878101--> |
 | **이행** | 체계 [본문인용]<!--r964247790710--> — 요구 [SR-259]<!--r407809822659--> · 감시 설계 [DD-RM-102]<!--r498806328453--> |
 | **변경 대상** | `documents/documentation_system/052_reference.md` · `documents/documentation_system/041_chain.md` · `documents/documentation_system/051_checks.md` · `documents/documentation_system/980_glossary.md` · `documents/documentation_system/templates.md`(작성예시 — 2026-12-04 조정자 답) · 판 — 변경로그 새 파일 · `.doccheck.json` · 이행표 |
-| **상태** | **열었다**(2026-12-04) — 규격 걸음 · 판 `v8.336` 은 같은 작업의 마지막 걸음이 올린다 |
+| **상태** | **닫았다**(2026-12-04) — [완료 848차](../../../../Project_Task/completed_841_870/entry_2026-12-04_body_trace_id_tag_edition.md)<!--r526315463439--> · 판 `v8.336` |
 | **작업** | 조율형 [작업 폴더](../../../../Works/body_trace_id_tag_edition/work_plan.md)<!--r882608932318--> — 검사기 몫은 `doc_checker` Phase 318 · 고치기 도구 몫은 `gen_tags` Phase 58 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-4` |
 
@@ -33,6 +33,8 @@ tag: t464412428477
   회차 결과 예시(`test_result` — 박제)와 사슬 밖 예시(`Traceability` · ADR · `Analysis` · `Project_Task`)는 그대로 둔다 — 그 문서들은 이 규칙의 대상이 아니다.
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 닫았다 — 완료 848차 · 판 `v8.336` · 조정자 «판 마감 승인» · «들이기 단계 시작»(사람 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» 안). Claude (Opus 5.5).
 
 - **2026-12-04** — 열었다(작업 단계). Claude (Opus 5.5).
 

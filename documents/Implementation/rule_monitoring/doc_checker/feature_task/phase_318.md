@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t272421929935
 ---
 
@@ -13,7 +13,7 @@ tag: t272421929935
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [317](phase_317.md)<!--r547758045497--> |
 | **이행** | 감시 설계 [DD-RM-102]<!--r498806328453-->(`SDD §13.14`) — 요구 [SR-259]<!--r407809822659--> |
 | **변경 대상** | `scripts/check_docs.py`(`trace_body_hits` · `check_trace_id_body` · 등재 넷) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_body_trace_id.py` |
-| **상태** | **열었다**(2026-12-04) — 구현 · 시험 통과 · 규격 걸음과 판 `v8.336` 은 같은 작업이 잇는다 |
+| **상태** | **닫았다**(2026-12-04) — [완료 848차](../../../../Project_Task/completed_841_870/entry_2026-12-04_body_trace_id_tag_edition.md)<!--r526315463439--> · 판 `v8.336` |
 | **작업** | 조율형 [작업 폴더](../../../../Works/body_trace_id_tag_edition/work_plan.md)<!--r882608932318--> — 고치기 도구 몫은 `gen_tags` Phase 58 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261204-4` |
 
@@ -36,6 +36,8 @@ tag: t272421929935
 고치기 전 20 실패 → 고친 뒤 통과.
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 닫았다 — 완료 848차 · 판 `v8.336` · 조정자 «판 마감 승인» · «들이기 단계 시작»(사람 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» 안). Claude (Opus 5.5).
 
 - **2026-12-04** — 열었다(작업 단계). Claude (Opus 5.5).
 

@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 링크 표시 글자 안의 추적 ID — `검사 D15` 와 `D72` 의 충돌을 푼다([Q-562]<!--r534670422049-->) | 설계 — 계획 승인 받음(안 B · `v8.337`) · 다음 멈춤 «설계 승인» | [work_task](Works/link_text_trace_id_q562/work_task.md) |
+| 링크 표시 글자 안의 추적 ID — `검사 D15` 와 `D72` 의 충돌을 푼다([Q-562]<!--r534670422049-->) | 구현 — 설계 승인 받음 · 다음 멈춤 «규격 · 판 마감» 보고 | [work_task](Works/link_text_trace_id_q562/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

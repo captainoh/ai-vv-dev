@@ -12,7 +12,7 @@ tag: t942208044836
 |------|------|
 | **대기열** | `Q-551` — 착수 때 예정 행을 지우고 닻은 1 절 제목으로 옮겼다 · [Q-561]<!--r775808010567--> 은 **조건부**였다 — 물음 1 의 답이 «뺀다» 라 이 묶음에 들지 않고 예정 행에 남는다(조정자 판정 · 7.1 절) |
 | **이 걸음** | 작업 단계 — 계획 승인(물음 다섯 권고대로 · 안 B · 길 «가» · 2026-12-05 · 7.1 절) · 다음 멈춤 «설계»(SDD_RM) |
-| **변경 대상** | 계획 단계 — `documents/Works/migration_table_size_q551/work_plan.md` · `documents/Works/migration_table_size_q551/work_task.md` · `documents/Works/migration_table_size_q551/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 `Q-551` 행 지움).<br>작업 단계 — 물음 1 의 답에 따라 갈린다. 권고(안 B)면 `scripts/check_docs.py`(`check_doc_size`) · `tests/test_check_d69_doc_size.py` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(`DD-RM-86` «빼는 것» 한 줄) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/.doc_warnings.json`(`D69` 하나 줄어듦) · Phase 파일 하나(`documents/Implementation/rule_monitoring/doc_checker/feature_task/`) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(Phase 한 줄). 안 A 면 4.1 절의 표 |
+| **변경 대상** | 계획 단계 — `documents/Works/migration_table_size_q551/work_plan.md` · `documents/Works/migration_table_size_q551/work_task.md` · `documents/Works/migration_table_size_q551/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 `Q-551` 행 지움).<br>작업 단계 — 물음 1 의 답에 따라 갈린다. 권고(안 B)면 `scripts/check_docs.py`(`check_doc_size`) · `tests/test_check_d69_doc_size.py` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(`DD-RM-86` «빼는 것» 한 줄) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/.doc_warnings.json`(`D69` 하나 줄어듦) · Phase 파일 하나(`documents/Implementation/rule_monitoring/doc_checker/feature_task/`) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(Phase 한 줄) · `documents/documentation_system/051_checks.md`(`D69` 행 침묵 조건 괄호에 이행표 한 항목 — 2026-12-05 조정자 «051 D69 행 — 넣는다»). 안 A 면 4.1 절의 표 |
 | **판 올림 때 더할 파일** | 안 B — 없다(판을 안 올린다 · 5 절) · 안 A — `documents/documentation_system/Changelog/` 새 항목 · `documents/documentation_system/CHANGELOG.md`(색인 · 생성물) · 이행표 자신 · 판 열쇠 자리(`doc-edition` §A 여덟 걸음이 정한다) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · Phase 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선 |
 | **손대지 않는 것** | 이행표의 칸 글(그때의 사실) · `gen_migration_table.py` 의 출력 꼴(안 B) · `gen_tags.GENERATED`(이행표를 넣지 않는다 — 2.3 절) · `검사 D69` 의 문턱 값 · 다른 저장소 · 공개본 |
@@ -200,6 +200,7 @@ tag: t942208044836
 - 길 «가» 로 생기는 들여오기 사슬(`gen_migration_table` → `gen_common` · `display_language`)에 순환이 없는지, `check_docs.py --file` 단독 실행과 hook 경로에서도 깨지지 않는지 시험으로 보인다. 순환이 생기면 멈추고 보고한다.
 - `검사 D69` 를 설명하는 문장이 «기계가 만드는 문서» 를 frontmatter 표시로만 읽히게 적혀 있으면 그 문장도 맞춘다 — «변경 대상» 밖 파일이면 먼저 멈춘다.
   착수 때 읽어 보니 `051_checks.md` 의 `D69` 행이 «생성물(생성물 색인 계열 · `generated_by`)» 로 적혀 있다 — «변경 대상» 밖이라 조정자 AI 세션에게 물었다.
+  답(2026-12-05 · 조정자 «051 D69 행 — 넣는다»): 그 괄호의 꼴을 지켜 이행표를 한 항목으로 더하고 «변경 대상» 에 넣는다 · 그 행에 판 표기를 새로 붙이지 않는다 · 판 안 올림은 그대로 — `walkthrough` 의 판 판정 한 줄에 «051 문장도 맞췄으나 동작 변화 없음» 을 함께 적는다.
   skill `doc-split` 의 «나눌 문서인가» 는 «기계가 만든다» 로 적혀 있어 맞출 것이 없다.
 - 경고 기준선의 `D69` 1 → 0 은 «경고가 사라져 줄을 지운다» 이다 — 문서를 안 고치고 기준선만 다시 찍는 «거짓 신선» 이 아님을 `walkthrough` 에 한 줄 남긴다.
 

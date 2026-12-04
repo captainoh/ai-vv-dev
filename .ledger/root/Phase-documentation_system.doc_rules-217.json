@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-documentation_system.doc_rules-217",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261204-6",
+  "issued_at": "2026-12-04T20:09:33",
+  "by": "local_430016c4-9029-4cfd-b6d8-9b2ac44c0c63",
+  "purpose": "Q-563 short-form trace ID"
+}

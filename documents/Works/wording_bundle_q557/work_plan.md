@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t325653871089
 ---
 
@@ -10,8 +10,8 @@ tag: t325653871089
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-557` · `Q-543` · `Q-550` · `Q-558` — 착수 때 예정 행 넷을 지우고 닻은 3 절의 소제목으로 옮긴다 · v8.334 이행표 문장은 대기열 번호가 없다(사람이 고른 답 «이행표 — 지금 고침») · 사람의 원문은 1 절 |
-| **이 걸음** | 계획 승인됨(2026-12-04 · 조정자 AI 세션 · 물음 여섯 모두 권고대로) — 작업 단계 |
+| **대기열** | `Q-557` · `Q-543` · `Q-550` · `Q-558` — 착수 때 예정 행 넷을 지우고 닻은 3 절의 소제목으로 옮겼다 · 닫을 때 완료 846차 항목이 이었다 · v8.334 이행표 문장은 대기열 번호가 없다(사람이 고른 답 «이행표 — 지금 고침») · 사람의 원문은 1 절 |
+| **이 걸음** | 닫았다(2026-12-04) — 완료 846차 · 판 그대로 · 결과는 8 절 · 들이기와 `Q-550` 배포는 그 뒤 |
 | **변경 대상** | 계획 단계 — `documents/Works/wording_bundle_q557/work_plan.md` · `documents/Works/wording_bundle_q557/work_task.md` · `documents/Works/wording_bundle_q557/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 예정 행 넷 지움).<br>작업 단계 — `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(24행) · `documents/SyRS/CHANGELOG.md`(한 항목) · `documents/documentation_system/migration_table.md`(v8.334 행의 칸) · `skills/doc-adopt/SKILL.md`(§0 «두 줄 채택» 의 «규격 저장소 자리» 줄) · `profiles/workspace/CLAUDE.template.md`(156행) · `profiles/workspace/CHANGELOG.md`(한 항목) · `tests/test_message_catalog.py`(대조 하나 · 돌연변이 하나).<br>물음 3 이 «더함» 이면 더한다 — `documents/Integration_Test/Integration_Test.md`(`IT-47` 행의 방법 · 판정 칸 한 구절씩) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선(늘면) |
 | **손대지 않는 것** | 박제 — v8.334 변경로그(`Changelog/change_log_2026-12-04_v8.334_requirement_restatement.md`) · 변경이력 · 완료 이력 · `Decisions/` · `Analysis/` 의 «들이는 작업자» 자리 · 작업공간 `CLAUDE.md` · `GEMINI.md` 와 각 저장소 `AGENTS.md`(배포가 쓴다 — 멈춤 (3) 뒤) · 코드(`scripts/`) · 다른 저장소 |
@@ -81,7 +81,7 @@ tag: t325653871089
 
 ## 3. 안
 
-### 3.1 `Q-557` — `SyRS` 원천 머리 문장 [Q-557]<!--t421174048999-->
+### 3.1 `Q-557` — `SyRS` 원천 머리 문장 [Q-557](../../Project_Task/completed_841_870/entry_2026-12-04_q557_wording_bundle.md)<!--r421174048999-->
 
 **고칠 자리**: `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` 24행 한 줄.
 
@@ -109,7 +109,7 @@ tag: t325653871089
 - 곁에서 본 것: 이행표는 이미 `검사 D69`(나눌 만큼 커졌다 · 103,747 바이트 · 문턱 103,000 · 2026-12-04 `check_all`)로 경고가 울고 있다 — 이 고침이 몇십 바이트를 더한다 · 나눌지는 이 묶음의 범위가 아니다(기준선에 이미 든 경고다).
 - 변경이력: 이행표는 변경이력 구역을 갖지 않는다(생성물 · «체계 변경이력이 갖는다») · 판을 올리지 않으므로 체계 변경이력에 행을 만들지 않는다 — 기록은 이 작업 문서와 완료 이력이 갖는다(물음 5).
 
-### 3.3 `Q-543` — 두 줄 채택의 사본 폴더 [Q-543]<!--t999964277203-->
+### 3.3 `Q-543` — 두 줄 채택의 사본 폴더 [Q-543](../../Project_Task/completed_841_870/entry_2026-12-04_q557_wording_bundle.md)<!--r999964277203-->
 
 **고칠 자리**: `skills/doc-adopt/SKILL.md` §0 «두 줄 채택» 의 «규격 저장소 자리» 줄(83행) 끝에 한 구절.
 
@@ -118,7 +118,7 @@ tag: t325653871089
 - 근거: [결과 2026-12-02](../../Integration_Test/results/2026-12-02.md)<!--r507122372582--> 2 절 — 첫 세션이 사본 폴더 읽기를 거부당해 검사기를 부르기 전에 멈췄다.
 - `doc-adopt` 는 변경이력 구역이 없다 — 기록은 이 작업 문서가 갖는다.
 
-### 3.4 `Q-550` — 배포 원본의 «들이는 작업자 AI 세션» [Q-550]<!--t406269812705-->
+### 3.4 `Q-550` — 배포 원본의 «들이는 작업자 AI 세션» [Q-550](../../Project_Task/completed_841_870/entry_2026-12-04_q557_wording_bundle.md)<!--r406269812705-->
 
 **고칠 자리**: `profiles/workspace/CLAUDE.template.md` 156행의 «· 커밋은 들이는 작업자 AI 세션.» · `profiles/workspace/CHANGELOG.md` 에 한 항목.
 
@@ -126,7 +126,7 @@ tag: t325653871089
 
 **배포**: `install/bootstrap_profile.ps1` 이 작업공간 `CLAUDE.md` · `GEMINI.md` 와 각 저장소 `AGENTS.md`(이 저장소 것 포함)에 주입한다 — **다른 저장소에 쓰므로 그 앞에서 멈춘다**(멈춤 (3)).
 
-### 3.5 `Q-558` — 알림 사전 자리표시와 호출 인자를 맞대는 시험 [Q-558]<!--t112963596015-->
+### 3.5 `Q-558` — 알림 사전 자리표시와 호출 인자를 맞대는 시험 [Q-558](../../Project_Task/completed_841_870/entry_2026-12-04_q557_wording_bundle.md)<!--r112963596015-->
 
 **고칠 자리**: `tests/test_message_catalog.py` 에 대조 하나와 돌연변이 하나.
 
@@ -183,9 +183,21 @@ tag: t325653871089
 
 ## 8. 결과
 
-(닫을 때 채운다.)
+**계획대로 닫았다 — 물음 여섯은 모두 권고대로 정해졌다**(조정자 AI 세션 · 사람 위임 안).
+
+| 항목 | 결과 | 커밋 |
+|---|---|---|
+| `Q-557` | 3.1 의 안 그대로 · 사슬 층 «요구» 승인 | `c231497a` |
+| v8.334 이행표 | 3.2 의 안 그대로 · 변경 계약의 판 판정 규칙은 이행표가 짝이라 통과 | `94f93976` |
+| `Q-543` | 3.3 의 안 그대로(`doc-adopt` §0 에만) | `94f93976` |
+| `Q-550` | 물음 1 의 «들이기 단계의 작업자»(바이트 그대로) · 배포는 들이기 뒤 원래 작업 폴더에서 `sync_all` 과 함께(조정자 승인) | `94f93976` |
+| `Q-558` | `scripts/` 전체 대조 + 돌연변이 · 시험 계획 `IT-47` 한 구절(사슬 층 «시험 계획» 승인) | `c231497a` · `94f93976` |
+
+**계획대로 되지 않은 것과 남은 것은 [결과 보고](walkthrough.md)<!--r956430138871--> 가 갖는다.**
 
 ## 변경이력
+
+- **2026-12-04** — 닫았다 — 8 절 결과 · 대기열 닻 넷을 완료 846차 항목으로 넘김(Claude Opus 5.5).
 
 - **2026-12-04** — 최초 작성 — 다섯 자리 확인 · 안 · 사슬 · 판 판정 · 물음 여섯(Claude Opus 5.5).
 

@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t851376251347
 ---
 
@@ -14,7 +14,7 @@ tag: t851376251347
 | **대기열** | `Q-556` |
 | **이행** | 스킬 층 — 체계 [SDD칸갈래]<!--r215725026362--> 의 문단을 `doc-sdd` 판정 자리와 `doc-verify` 코드 표에 잇는다 |
 | **변경 대상** | `skills/doc-sdd/SKILL.md`(쓰지 않는 것 2 행 · 기계 표 · 사람만 잡는 자리) · `skills/doc-sdd/references/normative_cases.md`(1.8 절) · `skills/doc-verify/SKILL.md`(`D71` 행) |
-| **상태** | **열었다**(2026-12-04) — 작업 단계 커밋 · 들이기와 닫기는 조정자 승인 뒤 · 판 `v8.334` |
+| **상태** | **닫았다**(2026-12-04) — [완료 845차](../../../../Project_Task/completed_841_870/entry_2026-12-04_q556_sdd_requirement_restatement.md)<!--r485030041928--> · 판 `v8.334` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203-3` |
 
 ### 조정 기록
@@ -33,6 +33,8 @@ tag: t851376251347
 - **`D64`** — 더한 줄이 `doc-sdd` 의 한 번 읽기 상한을 넘겨 세 줄을 줄였다(뜻 유지).
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 닫았다 — 완료 845차 · 사람 «최종 평가 — Q-556 통과 (Recommended)»(조정자 전달 2026-12-04). Claude (Opus 5.5).
 
 - **2026-12-04** — 열었다(작업 단계). Claude (Opus 5.5).
 

@@ -641,6 +641,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-12-04 (2차)** — [Phase 316](feature_task/phase_316.md)<!--r878028123981--> 를 닫았다 — 완료 845차 · 대기열 `Q-556` 닫음(Claude Opus 5.5).
+
 - **2026-12-04** — [Phase 316](feature_task/phase_316.md)<!--r878028123981--> 를 열었다 — `검사 D71`([DD-RM-101]<!--r237092263954-->) · `implements` 에 `DD-RM-101` · 대기열 `Q-556`(Claude Opus 5.5).
 
 - **2026-12-03 (3차)** — [Phase 315](feature_task/phase_315.md)<!--r409799896155--> 를 닫았다 — 완료 843차 · 대기열 `Q-553` 닫음(Claude Opus 5.5).

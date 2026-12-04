@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-04
-status: draft
+status: closed
 tag: t878028123981
 ---
 
@@ -14,7 +14,7 @@ tag: t878028123981
 | **대기열** | `Q-556` |
 | **이행** | 감시 설계 [DD-RM-101]<!--r237092263954-->(`검사 D71`) — 요구 [SR-258]<!--r775041836280--> |
 | **변경 대상** | `scripts/check_docs.py`(새 검사 · 코드 등재) · `scripts/messages/ko.json` · `scripts/messages/en.json` · 새 시험 `tests/test_check_requirement_restatement.py` · `documents/Guide/system_internals.md`(코드 표) · 이 저장소 `SDD` 의 걸린 줄(계획 6.5 · 사람 «Q-556 실측 — C 이 일에서 (Recommended)») |
-| **상태** | **열었다**(2026-12-04) — 작업 단계 커밋 · 들이기와 닫기는 조정자 승인 뒤 · 판 `v8.334` |
+| **상태** | **닫았다**(2026-12-04) — [완료 845차](../../../../Project_Task/completed_841_870/entry_2026-12-04_q556_sdd_requirement_restatement.md)<!--r485030041928--> · 판 `v8.334` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261203-3` |
 
 ### 조정 기록
@@ -47,6 +47,8 @@ tag: t878028123981
 | 셈 · 등재 | 포함률은 요구 쪽 몫 · 씻기 · `run_one` 과 `run` 이 같은 답 · 코드 등재 |
 
 ## 변경이력
+
+- **2026-12-04 (2차)** — 닫았다 — 완료 845차 · 사람 «최종 평가 — Q-556 통과 (Recommended)»(조정자 전달 2026-12-04). Claude (Opus 5.5).
 
 - **2026-12-04** — 열었다(작업 단계). Claude (Opus 5.5).
 

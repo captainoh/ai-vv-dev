@@ -1,6 +1,6 @@
 ---
 type: project_task
-updated: 2026-12-03
+updated: 2026-12-04
 status: reviewed
 entrypoint: directory
 tag: t589388193006
@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| [Q-556]<!--r485030041928--> `SDD` 가 요구 문장을 다시 적지 않고 요구 ID 로 가리킨다 — 층 사이 되풀이 규칙 | 시험 계획 열지 않음 · 작업 단계 — [Phase 316](Implementation/rule_monitoring/doc_checker/feature_task/phase_316.md)<!--r878028123981--> · [Phase 214](Implementation/documentation_system/doc_rules/feature_task/phase_214.md)<!--r424674878101--> · [Phase 312](Implementation/skills/doc_procedure/feature_task/phase_312.md)<!--r851376251347--> | [work_task](Works/sdd_requirement_restatement_q556/work_task.md)<!--r429398846817--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -60,6 +59,7 @@ tag: t589388193006
 | [Q-550]<!--t406269812705--> | **배포 원본의 «들이는 작업자 AI 세션» 을 지금 낱말로 맞춘다** — `profiles/workspace/CLAUDE.template.md` 156행(작업 원칙 [WP-33]<!--r185317467834--> 의 «예외 — 번호 장부» 줄)과 그것이 주입된 `AGENTS.md` 157행이 «커밋은 들이는 작업자 AI 세션» 이라 적는다 · 들이기 뜻의 맨 동사는 «들이기 단계의 …» · «넣는다» 로 바꿨다(완료 788 · 791) | **트리거: 다음에 부트스트랩 템플릿을 손댈 때 · 또는 사람이 열 때.**<br>**방안 후보**: 그 구절을 «커밋은 들이기 단계(landing)의 작업자 AI 세션» 으로 · 고친 뒤 `install/bootstrap_profile.ps1` 이 작업공간 `CLAUDE.md` · `GEMINI.md` 와 각 저장소 `AGENTS.md` 에 주입한다 — 다른 저장소에 쓰므로 배포는 사람이 정한다.<br>**출처**: [완료 839차](Project_Task/completed_811_840/entry_2026-12-03_q545_sweep_leftover_words.md)<!--r854305563218--> · [계획서](Works/sweep_leftover_words_q545/work_plan.md)<!--r345660427525--> 2.1 절 · 물음 4 · 조정자 AI 세션 결정(사람 위임 «aas 위임 다시 줌» · «사슬 승인 포함 (Recommended)» 2026-12-03) · 번호는 `gen_tags --next-queue`(병렬 가지가 아니다) |
 | [Q-551]<!--t515553603473--> | **이행표를 나눌지 판정한다** — `documents/documentation_system/migration_table.md` 가 `v8.332` 한 줄로 103,236 바이트가 되어 «고쳐 나가는 문서가 나눌 만큼 커졌다»(`D69` · 문턱 103,000)가 처음 울었다(2026-12-03) · 그 표는 생성물이라 나누면 이행표 생성기와 `check_all` 15단계가 함께 걸린다 · 이번엔 경고 기준선에 두었다 | **트리거: 사람이 열 때.**<br>**출처**: [완료 840차](Project_Task/completed_811_840/entry_2026-12-03_q549_changelog_section_h1.md)<!--r595204844920--> 의 [계획서](Works/changelog_section_h1_q549/work_plan.md)<!--r984990989939--> · 사람 위임 «aas 위임 다시 줌» 아래 조정자 결정(2026-12-03 · 기준선에 두고 대기열 한 행) · 번호는 `gen_tags --next-queue`.<br>**방안 후보**: skill `doc-split` 의 «나눌 문서인가» 로 먼저 가른다 — 생성물이라 나누지 않는 쪽이면 문턱의 대상에서 빼는 길도 본다. |
 | [Q-554]<!--t473521292594--> | **사슬 ID 분류 번호를 켠 project 에서 번호 장부가 «분류 안 다음 번호» 를 내게 한다** — `number_ledger.py` 는 병렬 가지에 번호를 «계열 최댓값 + 1» 로 낸다(`issued_max`). [완료 843차](Project_Task/completed_841_870/entry_2026-12-03_q553_chain_id_category.md)<!--r599183515440--> 이 `.doccheck.json` 열쇠 `chain_id_scheme: "category2_serial2"` 로 `MRS` · `OC` · `SR` · `IT` 번호를 «큰 분류 2자리 + 세부 2자리» 로 매기게 하면, 켜진 project 의 병렬 가지는 분류(AB)를 주고 그 분류 안 다음 CD 를 받아야 한다. [완료 843차](Project_Task/completed_841_870/entry_2026-12-03_q553_chain_id_category.md)<!--r599183515440--> 계획 승인 때 이번 범위 밖으로 뗐다(조정 쪽 판단 · 사람이 권고대로 정한 결정 일곱에 든 권고) — 경위는 [그 일의 계획서 7.2 절](Works/chain_id_category_q553/work_plan.md)<!--r491671465137--> | **트리거: 분류 번호를 켠 project 가 병렬 가지(번호 장부)를 처음 쓰기 전** — 지금 켜진 project 가 없다. 이 저장소는 켜지 않는다. |
+| [Q-557]<!--t421174048999--> | **`SyRS` 원천 표 머리의 «새로 지어낸 요구는 없다» 를 지금 사실로 바로잡는다** — `SyRS` 7 절(원천) 머리 문장은 처음에 흩어진 요구를 모았을 때의 말인데, 그 뒤 사람 결정에서 새 요구가 생겼다(보기: [SR-258]<!--r775041836280-->) — «처음엔 모았고, 이후 사람 결정에서 새 요구가 생겼다» 꼴로 고친다 | **트리거: 사람이 정할 때** — 사람 결정 «070:24 — 대기열 등록 (Recommended)»(2026-12-04 · 조정자 전달 · [완료 845차](Project_Task/completed_841_870/entry_2026-12-04_q556_sdd_requirement_restatement.md)<!--r485030041928--> 의 최종 평가에서 나왔다) |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 
@@ -71,7 +71,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **841~870차** | 2026-12-03 ~ | 4 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
+| **841~870차** | 2026-12-03 ~ | 5 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |
 | 751~780차 | 2026-11-17 ~ 11-19 | 30 — 찼다 | [completed_751_780](Project_Task/completed_751_780.md)<!--r794636593997--> |

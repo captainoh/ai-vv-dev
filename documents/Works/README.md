@@ -318,6 +318,7 @@ tag: t489237488650
 | `checker_design_q498_q504` | [검사기 · 설계 잔여 한 묶음(`Q-498` · `Q-501` · `Q-503` · `Q-504`)](checker_design_q498_q504/walkthrough.md)<!--r921571712286--> | 2026-11-19 |
 | `circled_numeral_cleanup` | [원문자 표기 정정](circled_numeral_cleanup/walkthrough.md)<!--r631229681187--> | 2026-08-14 |
 | `closed_queue_row_widened` | [`검사 D23` 을 이행 완료 축까지 넓혔다](closed_queue_row_widened/walkthrough.md)<!--r249458649260--> | 2026-08-25 |
+| `closing_anchor_plan_targets_q569` | [닫기의 닻 옮김이 건드릴 파일을 계획 «변경 대상» 에 미리 넣는다 `Q-569`](closing_anchor_plan_targets_q569/walkthrough.md)<!--r703494338244--> | 2026-12-05 |
 | `closing_enforcement` | [마감 이행 감시](closing_enforcement/walkthrough.md)<!--r562391860545--> | 2026-08-14 |
 | `code_map_checks` | [박제 지도의 새 검사 후보 셋](code_map_checks/walkthrough.md)<!--r129256786973--> | 2026-11-08 |
 | `codex_hook_port` | [감시 hook 을 Codex 로 넓힌다](codex_hook_port/walkthrough.md)<!--r299567057134--> | 2026-09-11 |

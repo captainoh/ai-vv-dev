@@ -805,6 +805,17 @@ class PlanParser(W21Base):
         self.assertIsNone(L.plan_bumps({"판 올림 예측": " 모름 — 판정은 들이기에서 "}))
         self.assertIsNone(L.plan_bumps({"판단": " 올린다 "}))
 
+    def test_edition_row_found_by_exact_name(self):
+        """«판 올림 예측» 행은 이름이 «같은» 행이다 — 그 낱말을 품은 다른 행은 읽지 않는다([DD-RM-81] · Q-567).
+
+        행 차례만으로 판정이 바뀌면 안 된다 — «판 올림 때 더할 파일» 이 앞에 와 «판정 못 함» 이 났다(2026-12-05 실측).
+        """
+        self.assertIs(L.plan_bumps({"판 올림 때 더할 파일": " 없다 — 판을 안 올린다 ",
+                                    "판 올림 예측": " 올린다 — 한 판 "}), True)
+        self.assertIsNone(L.plan_bumps({"판 올림 실제 횟수": " 올린다 — 한 번 "}))
+        self.assertIs(L.plan_bumps({"판 올림": " 안 올림 — 옛 꼴 행 이름 "}), False)
+        self.assertIs(L.plan_bumps({"판 올림 예측 (edition forecast)": " 올림 — 끝 병기 "}), True)
+
     def test_tag_path_normalized(self):
         self.assertEqual(L.num_paths(self.repo.orig)[self.NUM], "skills/x/SKILL.md")
 

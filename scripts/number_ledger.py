@@ -370,6 +370,16 @@ def _first(cell: str, name: str) -> int:
     return min(hits) if hits else -1
 
 
+def _named_cells(rows: dict[str, str], name: str) -> list[str]:
+    """이름이 그 낱말과 «같은» 머리글 행의 칸들 — 끝 괄호 병기는 뗀다(DD-RM-91).
+
+    🔴 «포함» 으로 찾지 않는다([SDD_RM §25.7]<!--r429800395921--> · Q-567) — 이름이 정해진 행(«변경 대상» · «판 올림 예측»)은
+       그 낱말을 품은 다른 행(«판 올림 때 더할 파일»)을 읽으면 안 된다. 2026-12-05 실측: 그 행이 앞에 와 «판정 못 함» 이 났다.
+    """
+    names = SW.words(name)
+    return [v for k, v in rows.items() if SW.strip_gloss(k).strip() in names]
+
+
 def plan_deps(rows: dict[str, str]) -> tuple[set[str], set[str]]:
     """«제공 · 필요» 행 — 백틱 낱말. «제공» 뒤 · «필요» 뒤로 가른다.
 
@@ -395,9 +405,10 @@ def plan_bumps(rows: dict[str, str]) -> bool | None:
        «안 올림» 예측이 이 묶음의 판 올림을 뒤집었다(2026-11-16 재현 · 같은 날 다른 묶음의 계획 단계).
     """
     # 🔴 행 이름만 표로 찾는다 — 칸의 값(«올림» · «안 올림»)은 구조 낱말이 아니라 값이라 한국어로 읽는다
-    cell = next((v for k, v in rows.items() if SW.has(k, "label.edition_forecast")), None)
-    if cell is None:
+    cells = _named_cells(rows, "label.edition_forecast")
+    if not cells:
         return None
+    cell = cells[0]
     head = cell.split("—", 1)[0].strip()
     if head.startswith("안 올"):
         return False
@@ -482,8 +493,7 @@ def plan_targets(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], s
         return set(), {str(plan)}
     rows = plan_rows(plan)
     # 🔴 «변경 대상» 행은 표의 이름으로 찾는다 — 문서 언어 낱말 · 한국어 낱말 · 병기를 받는다(DD-RM-91)
-    names = SW.words("label.change_target")
-    cell = " · ".join(v for k, v in rows.items() if SW.strip_gloss(k).strip() in names) or None
+    cell = " · ".join(_named_cells(rows, "label.change_target")) or None
     if cell is None:
         return set(), {DL.t("ledger.no_target_row")}
     return _resolve(repo, plan.parent, cell, num_to_path)

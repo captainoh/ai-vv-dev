@@ -641,6 +641,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
+- **2026-12-05 (5차)** — [Phase 323](feature_task/phase_323.md)<!--r730827641532--> 을 열었다 — `검사 W4` 가 «진행 중» 표가 가리키는 묶음을 종료로 읽지 않는다 · 대기열 [Q-566]<!--r165177664207-->(Claude Opus 5.5).
+
 - **2026-12-05 (4차)** — [Phase 322](feature_task/phase_322.md)<!--r167235312485--> 를 닫았다 — 완료 852차 · 대기열 `Q-564` 닫음(Claude Opus 5.5).
 
 - **2026-12-05 (3차)** — [Phase 322](feature_task/phase_322.md)<!--r167235312485--> 을 열었다 — `check_all` 15단계가 건너뛰기에 쓰는 이행표 경로를 `migration_table_path.TABLE_REL` 에서 읽는다 · 대기열 [Q-564]<!--r137138137787-->(Claude Opus 5.5).

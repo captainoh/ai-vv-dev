@@ -487,6 +487,65 @@ class TestProjectTaskFolder(unittest.TestCase):
 #       먼저 지웠으면 그 사이 아무도 안 보는 창이 열린다.
 
 
+class TestW4OpenBundle(unittest.TestCase):
+    """`W4` 는 «진행 중» 표가 가리키는 묶음을 종료로 읽지 않는다 (Q-566 · [DD-RM-14]<!--r566646774720--> · Phase 323).
+
+    🔴 완료 구역의 링크가 열린 묶음의 폴더를 가리킬 수 있다 — 앞 항목이 넘긴 번호를 경로 꼴로 적고
+       착수 때 닻이 새 계획서로 옮기면 경로가 따라 바뀐다(2026-12-05 · 완료 852차 착수).
+    🔴 빼는 데 쓰는 것은 `Project_Task.md` 의 «진행 중» 표 하나다 — `module_task.md` 는
+       완료 행만 담는 발췌본이라(체계 §4.14.2) 그 완료 행은 종전대로 거둔다.
+    """
+
+    ARCHIVE = "documents/Project_Task/completed_001_030.md"
+    OPEN_ROW = ("## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|------|------|------|\n"
+                "| 열린 묶음 | 하는 중 | [진척](Works/{issue}/work_task.md) |\n\n")
+    DONE = "## 3. 완료\n\n- **2026-12-05** 앞 묶음 — 남은 것 [Q-1](Works/x/work_plan.md)\n"
+
+    def _w4(self, r) -> list[str]:
+        return codes(C.check_closed_issues(r.root, r.root / "documents"))
+
+    def _plan(self, r, issue: str = "x") -> None:
+        r.doc(f"documents/Works/{issue}/work_plan.md", "본문\n", type_="work_plan", status="draft")
+
+    def test_open_bundle_is_not_read_as_closed(self):
+        with TempRepo() as r:
+            self._plan(r)
+            r.doc("documents/Project_Task.md", self.OPEN_ROW.format(issue="x") + self.DONE)
+            self.assertNotIn("W4", self._w4(r))
+
+    def test_without_in_progress_row_it_still_fires(self):
+        """돌연변이 — 같은 완료 링크에서 진행 행만 빼면 종전대로 운다."""
+        with TempRepo() as r:
+            self._plan(r)
+            r.doc("documents/Project_Task.md", self.DONE)
+            self.assertIn("W4", self._w4(r))
+
+    def test_other_folder_in_progress_does_not_hide(self):
+        """진행 행이 «다른» 폴더를 가리키면 이 폴더는 빼지 않는다."""
+        with TempRepo() as r:
+            self._plan(r)
+            self._plan(r, "y")
+            r.doc("documents/Project_Task.md", self.OPEN_ROW.format(issue="y") + self.DONE)
+            self.assertIn("W4", self._w4(r))
+
+    def test_archive_link_to_open_bundle(self):
+        """완료 링크가 아카이브에 있어도 진입점의 진행 행이 뺀다."""
+        with TempRepo() as r:
+            self._plan(r)
+            r.doc("documents/Project_Task.md", self.OPEN_ROW.format(issue="x") + "## 3. 완료\n")
+            r.doc(self.ARCHIVE, "- **2026-12-05** 남은 것 → [Q-1](../Works/x/work_plan.md)\n", type_="log")
+            self.assertNotIn("W4", self._w4(r))
+
+    def test_module_task_completed_row_still_fires(self):
+        """`module_task.md` 는 빼는 데 쓰지 않는다 — 그 완료 행이 가리키는 열린 폴더는 종전대로 운다."""
+        with TempRepo() as r:
+            self._plan(r)
+            r.doc("documents/Project_Task.md", "## 3. 완료\n")
+            r.doc("documents/module_task.md", "## 완료\n\n- **2026-12-05** 끝 → [계획](Works/x/work_plan.md)\n",
+                  type_="project_task")
+            self.assertIn("W4", self._w4(r))
+
+
 class TestUnitTaskAxis(unittest.TestCase):
     """`module_task` 는 `Project_Task` 와 «같은 규격» 을 받는다 (체계 §4.13.2 · v8.51).
 

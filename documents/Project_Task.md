@@ -31,7 +31,7 @@ tag: t589388193006
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | 참조 맞추기의 범위(`Q-565`) | 착수 — 다음 멈춤 «SyRS» | [진척](Works/sync_refs_scope_q565/work_task.md)<!--r903520910924--> |
-| 열린 묶음의 `검사 W4` 오탐 · 알림 호출 인자 대조 시험(`Q-566` · `Q-559`) | SDD 층 승인 — `Q-566` 코드 · 시험 | [진척](Works/w4_scope_message_args_q566_q559/work_task.md) |
+| 열린 묶음의 `검사 W4` 오탐 · 알림 호출 인자 대조 시험(`Q-566` · `Q-559`) | `Q-566` 코드 층 — 다음 멈춤 «시험 계획» | [진척](Works/w4_scope_message_args_q566_q559/work_task.md) · [Phase 323](Implementation/rule_monitoring/doc_checker/feature_task/phase_323.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

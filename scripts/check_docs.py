@@ -1480,6 +1480,8 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
     폴더 구조로는 종료를 알 수 없다 — 그것이 v7.11 오탐의 원인이었다.
 
     🔴 완료 구역은 «여러 파일에» 있을 수 있다 (2026-08-08) — project_task_files() 를 본다.
+    🔴 «진행 중» 표가 가리키는 묶음은 뺀다 (Q-566 · 2026-12-05) — 완료 링크가 열린 묶음의
+       폴더를 가리킬 수 있다(착수 때 닻이 옮겨 경로가 따라 바뀐다). 그 침묵은 W11 · W15 가 받는다.
     """
     files = project_task_files(docs_dir)
     if not files:
@@ -1502,6 +1504,7 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
                 m = re.search(r"Works/([^/)]+)/", target)
                 if m:
                     issues.add(m.group(1))
+    issues -= _open_issues(docs_dir)
 
     out: list[Finding] = []
     for issue in sorted(issues):
@@ -1515,6 +1518,19 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
                 out.append(finding("W4.not_closed", str(path.relative_to(root)).replace('\\', '/'), 1,
                                    DL.t("W4.set_closed"),
                                    v1=fm.get('status')))
+    return out
+
+
+def _open_issues(docs_dir: Path) -> set[str]:
+    """`Project_Task.md` «진행 중» 표가 가리키는 `Works/<issue>/` 이름 — W4 가 종료로 읽지 않는다([DD-RM-14]<!--r566646774720-->).
+
+    🔴 `module_task.md` 는 보지 않는다 — 완료 행만 담는 발췌본이다(체계 §4.14.2 · W16 과 같은 자리).
+    """
+    works = Path(os.path.normpath(docs_dir / "Works"))
+    out: set[str] = set()
+    for target in _in_progress_targets(docs_dir / TASK_FILE, docs_dir):
+        if target.parent.parent == works:
+            out.add(target.parent.name)
     return out
 
 

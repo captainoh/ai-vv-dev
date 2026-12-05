@@ -758,6 +758,7 @@ tag: t489237488650
 | `validate_exit_code_q479` | [`-Validate` 가 실패를 종료 코드로 낸다](validate_exit_code_q479/walkthrough.md)<!--r875830795591--> | 2026-11-19 |
 | `verification_cell_mapping` | [이사하고 두고 온 것](verification_cell_mapping/walkthrough.md)<!--r161496848594--> | 2026-08-30 |
 | `version_entry_check` | [판 번호와 변경로그를 맞댄다](version_entry_check/walkthrough.md)<!--r752262232259--> | 2026-08-17 |
+| `w4_scope_message_args_q566_q559` | [열린 묶음의 `검사 W4` 오탐 · 알림 호출 인자 대조 시험 `Q-566` · `Q-559`](w4_scope_message_args_q566_q559/walkthrough.md)<!--r787809195429--> | 2026-12-05 |
 | `walkthrough_status_unify` | [walkthrough `status` 통일](walkthrough_status_unify/walkthrough.md)<!--r748247549116--> | 2026-08-14 |
 | `walkthrough_type_integrity` | [walkthrough 의 `type` 정합성](walkthrough_type_integrity/walkthrough.md)<!--r794248830586--> | 2026-08-14 |
 | `warning_stock_cleanup` | [남은 경고 재고 81건을 갈라 걷었다](warning_stock_cleanup/walkthrough.md)<!--r330808783074--> | 2026-09-12 |

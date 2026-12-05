@@ -105,7 +105,7 @@ def test_D69_이행표_경로는_한_곳의_상수다():
     import gen_migration_table as G
     import migration_table_path as P
     assert C.MIGRATION_TABLE_REL is P.TABLE_REL
-    assert G.TABLE_REL is P.TABLE_REL       # 생성기의 이름은 그대로 — check_all 15단계 · edition_step 이 쓴다
+    assert G.TABLE_REL is P.TABLE_REL       # 생성기의 이름은 그대로 — edition_step 이 쓴다(check_all 은 모듈 쪽을 들여온다 · Q-564)
 
 
 _SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"

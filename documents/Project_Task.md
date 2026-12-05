@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 링크 전환의 범위 · `check_all` 이행표 경로(`Q-561` · `Q-564`) | 착수 — 계획 승인 · `Q-564` 부터 | [진척](Works/convert_links_scope_q561_q564/work_task.md) |
+| 링크 전환의 범위 · `check_all` 이행표 경로(`Q-561` · `Q-564`) | 작업 — `Q-564` 코드 층 · 다음 `Q-561` SyRS | [진척](Works/convert_links_scope_q561_q564/work_task.md)<!--r328778657138--> · [Phase 322](Implementation/rule_monitoring/doc_checker/feature_task/phase_322.md)<!--r167235312485--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

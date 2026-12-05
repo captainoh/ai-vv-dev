@@ -35,7 +35,7 @@ from pathlib import Path
 import display_language as DL  # noqa: E402
 from gen_common import (inherited_frontmatter, same_ignoring_updated,  # noqa: E402
                         write_generated)
-from migration_table_path import TABLE_REL  # noqa: E402,F401 — 경로는 그 모듈이 정본이다 · 이 이름을 지킨다(check_all 15단계 · edition_step)
+from migration_table_path import TABLE_REL  # noqa: E402,F401 — 경로는 그 모듈이 정본이다 · 이 이름을 지킨다(edition_step)
 
 # 로그 파일 이름에서 버전을 뽑는다 — `change_log_<날짜>_v<판>_<슬러그>.md`
 FILE_VER = re.compile(r"_v(\d+)\.(\d+)_")

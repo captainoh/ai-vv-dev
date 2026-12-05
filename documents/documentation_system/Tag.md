@@ -411,7 +411,7 @@ tag: t185390181258
 | DD-RM-83 | `888416594577` | DD-RM-83 |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.12 이행 선언 행의 «이행물» 칸이 비면 그 자리에서… | 7 |
 | DD-RM-84 | `573520322140` | DD-RM-84 |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.13 설계 항목 제목에 병기한 요구가 `implemen… | 7 |
 | DD-RM-85 | `679743071955` | DD-RM-85 |  | 수동 | [180_harness_port.md](../SDD/020_SDD_rule_monitoring/180_harness_port.md) | 18.5.5 hook 이 부르는 python 은 «장치에서»… | 25 |
-| DD-RM-86 | `252669589737` | DD-RM-86 |  | 수동 | [020_overview.md](../SDD/020_SDD_rule_monitoring/020_overview.md) | `검사 D69` — 고쳐 나가는 문서가 나눌 만큼 커졌다 (… | 31 |
+| DD-RM-86 | `252669589737` | DD-RM-86 |  | 수동 | [020_overview.md](../SDD/020_SDD_rule_monitoring/020_overview.md) | `검사 D69` — 고쳐 나가는 문서가 나눌 만큼 커졌다 (… | 32 |
 | DD-RM-87 | `448901216770` | DD-RM-87 |  | 수동 | [100_chain.md](../SDD/020_SDD_rule_monitoring/100_chain.md) | 10.14 `OCD` 도 «진입 파일 + 조각» 으로 읽는다… | 12 |
 | DD-RM-88 | `640568254027` | DD-RM-88 |  | 수동 | [260_display_language.md](../SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.1 표시 언어를 고르는 차례 — 이행 (DD-RM-88) | 44 |
 | DD-RM-89 | `100471352443` | DD-RM-89 |  | 수동 | [260_display_language.md](../SDD/020_SDD_rule_monitoring/260_display_language.md) | 26.2 알림 사전과 알림 이름 — · 이행 (DD-RM-8… | 47 |
@@ -941,7 +941,7 @@ tag: t185390181258
 | Q-561 | `775808010567` | Q-561 |  | 수동 | [work_plan.md](../Works/convert_links_scope_q561_q564/work_plan.md) | 4. `Q-561` — 방안 비교와 권고 | 4 |
 | Q-562 | `534670422049` | Q-562 |  | 수동 | [entry_2026-12-04_q562_link_text_trace_id.md](../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md) | (파일) | 19 |
 | Q-563 | `714202368572` | Q-563 |  | 수동 | [entry_2026-12-04_q563_short_form_trace_id.md](../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md) | (파일) | 27 |
-| Q-564 | `137138137787` | Q-564 |  | 수동 | [work_plan.md](../Works/convert_links_scope_q561_q564/work_plan.md) | 3. `Q-564` — 방안 비교와 권고 | 5 |
+| Q-564 | `137138137787` | Q-564 |  | 수동 | [work_plan.md](../Works/convert_links_scope_q561_q564/work_plan.md) | 3. `Q-564` — 방안 비교와 권고 | 7 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |
@@ -2372,7 +2372,7 @@ tag: t185390181258
 | feature_plan | `836007015662` |  |  | 수동 | [feature_plan.md](../Implementation/documentation_system/doc_rules/feature_plan.md) | (파일) | 59 |
 | feature_plan | `842516628623` |  |  | 수동 | [feature_plan.md](../Implementation/deploy/public_export/feature_plan.md) | (파일) | 23 |
 | feature_plan | `914266666500` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/surface_checker/feature_plan.md) | (파일) | 28 |
-| feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 131 |
+| feature_plan | `923254708673` |  |  | 수동 | [feature_plan.md](../Implementation/rule_monitoring/doc_checker/feature_plan.md) | (파일) | 132 |
 | feature_plan_coverage | `200769091492` |  |  | 수동 | [feature_plan_coverage.md](../Analysis/feature_plan_coverage.md) | (파일) | 7 |
 | feature_plan_coverage_survey | `219261787412` |  |  | 수동 | [feature_plan_coverage_survey.md](../Analysis/feature_plan_coverage_survey.md) | (파일) | 2 |
 | feature_task | `119602390939` |  |  | 수동 | [feature_task.md](../Implementation/deploy/asset_sync/feature_task.md) | (파일) | 1 |
@@ -3207,7 +3207,8 @@ tag: t185390181258
 | phase_32 | `253140816394` |  |  | 수동 | [phase_32.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_32.md) | (파일) | 2 |
 | phase_32 | `768455421514` |  |  | 수동 | [phase_32.md](../Implementation/tag_tool/gen_tags/feature_task/phase_32.md) | (파일) | 2 |
 | phase_320 | `506037655428` |  |  | 수동 | [phase_320.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_320.md) | (파일) | 5 |
-| phase_321 | `345628510784` |  |  | 수동 | [phase_321.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_321.md) | (파일) | 5 |
+| phase_321 | `345628510784` |  |  | 수동 | [phase_321.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_321.md) | (파일) | 6 |
+| phase_322 | `167235312485` |  |  | 수동 | [phase_322.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_322.md) | (파일) | 3 |
 | phase_33 | `712180796729` |  |  | 수동 | [phase_33.md](../Implementation/rule_monitoring/hooks/feature_task/phase_33.md) | (파일) | 2 |
 | phase_33 | `880030560855` |  |  | 수동 | [phase_33.md](../Implementation/tag_tool/gen_tags/feature_task/phase_33.md) | (파일) | 2 |
 | phase_34 | `547221986898` |  |  | 수동 | [phase_34.md](../Implementation/rule_monitoring/spec_layer/feature_task/phase_34.md) | (파일) | 2 |
@@ -4254,7 +4255,7 @@ tag: t185390181258
 | work_plan | `555464291927` |  |  | 수동 | [work_plan.md](../Works/sdd_form_checks/work_plan.md) | (파일) | 8 |
 | work_plan | `555984471499` |  |  | 수동 | [work_plan.md](../Works/pilot_agent_verification/work_plan.md) | (파일) | 3 |
 | work_plan | `557056860371` |  |  | 수동 | [work_plan.md](../Works/sync_refs_edit_order/work_plan.md) | (파일) | 8 |
-| work_plan | `557306179740` |  |  | 수동 | [work_plan.md](../Works/convert_links_scope_q561_q564/work_plan.md) | (파일) | 3 |
+| work_plan | `557306179740` |  |  | 수동 | [work_plan.md](../Works/convert_links_scope_q561_q564/work_plan.md) | (파일) | 4 |
 | work_plan | `561733460529` |  |  | 수동 | [work_plan.md](../Works/head_table_marker/work_plan.md) | (파일) | 4 |
 | work_plan | `563552129705` |  |  | 수동 | [work_plan.md](../Works/tag_identifiers/work_plan.md) | (파일) | 11 |
 | work_plan | `563738811718` |  |  | 수동 | [work_plan.md](../Works/doc_code_consistency_fixes/work_plan.md) | (파일) | 5 |
@@ -4649,7 +4650,7 @@ tag: t185390181258
 | work_task | `322175611696` |  |  | 수동 | [work_task.md](../Works/hook_interpreter_q325/work_task.md) | (파일) | 6 |
 | work_task | `326025102912` |  |  | 수동 | [work_task.md](../Works/out_of_definition_words/work_task.md) | (파일) | 8 |
 | work_task | `328521807721` |  |  | 수동 | [work_task.md](../Works/doc_adopt_skill/work_task.md) | (파일) | 2 |
-| work_task | `328778657138` |  |  | 수동 | [work_task.md](../Works/convert_links_scope_q561_q564/work_task.md) | (파일) | 2 |
+| work_task | `328778657138` |  |  | 수동 | [work_task.md](../Works/convert_links_scope_q561_q564/work_task.md) | (파일) | 4 |
 | work_task | `328914863827` |  |  | 수동 | [work_task.md](../Works/running_section_scope/work_task.md) | (파일) | 0 |
 | work_task | `330044044420` |  |  | 수동 | [work_task.md](../Works/entrypoint_declaration/work_task.md) | (파일) | 2 |
 | work_task | `330417848873` |  |  | 수동 | [work_task.md](../Works/oc0016_requirements/work_task.md) | (파일) | 2 |

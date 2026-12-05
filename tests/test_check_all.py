@@ -64,6 +64,38 @@ class TestSkipKeys(unittest.TestCase):
         self.assertNotIn("3) 서식·규격", A.SKIP_IF_MISSING)
 
 
+class TestMigrationTablePath(unittest.TestCase):
+    """15단계가 건너뛰기에 쓰는 이행표 경로는 «한 곳의 상수» 다 (2026-12-05 · `Q-564` · DD-RM-86 «어기면»).
+
+    🔴 경로를 여기 문자열로 따로 두면 생성기가 경로를 바꿀 때 이쪽만 남아,
+       규격 저장소에서는 «개명» 으로 울고 따르는 저장소에서는 조용히 건너뛴다 — 한쪽만 바뀐다.
+    """
+
+    LABEL = "15) 이행표 대조"
+
+    def test_the_row_is_the_shared_constant(self):
+        import migration_table_path as P
+        self.assertIs(A.SKIP_IF_MISSING[self.LABEL], P.TABLE_REL)
+
+    def test_importing_the_bundle_loads_no_generator(self):
+        """들여오는 모듈은 표준 라이브러리만 쓴다 — 묶음이 시작할 때 생성기 · `gen_common` 을 싣지 않는다."""
+        code = ("import sys; sys.path.insert(0, r'%s'); import check_all; "
+                "print(sorted(m for m in sys.modules if m.startswith('gen_')))") % (REPO / "scripts")
+        p = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(p.stdout.strip(), "[]")
+
+    def test_follower_root_still_skips_step_15(self):
+        """따르는 저장소(규격 폴더 없음)에서는 이행표가 없어도 «건너뜀» 이다 — 바뀐 것은 경로의 자리뿐이다."""
+        with TempRepo() as r:
+            r.doc("documents/x.md", "# 제목\n\n본문이다.\n")
+            p = subprocess.run([sys.executable, str(REPO / "scripts" / "check_all.py"),
+                                "--root", str(r.root), "--quiet"],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace")
+            self.assertRegex(p.stdout + p.stderr, _skipped_row("check_all.step_migration"))
+
+
 class TestChangelogStepShape(unittest.TestCase):
     """4단계(색인 대조)는 «경로» 가 아니라 «모양» 으로 가른다 (`Q-250` · `SDD` §3.11).
 

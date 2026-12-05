@@ -61,6 +61,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import display_language as DL  # noqa: E402 — 화면 문장은 사전에서 꺼낸다
+from migration_table_path import TABLE_REL as MIGRATION_TABLE_REL  # noqa: E402 — 이행표 경로(DD-RM-86) · 표준 라이브러리만 — 생성기를 싣지 않는다
 
 CHECKS = (                                  # 🔴 차례를 바꾸지 말 것 — [doc-work §2.7]<!--r633340905776-->
     ("1) 변경 계약", "check_change_contract.py", ["--root"]),
@@ -250,6 +251,11 @@ TEST_DIRS = {
 #    🔴 4 는 여기 없다 — `documentation_system/` 은 «체계를 호스팅하는 저장소» 의 것이라
 #       배포받는 project 에는 없는 것이 정상이다. seed 가 심지 않는다.
 
+# 🔴 값의 꼴은 «정본이 어디인가» 로 가른다 (2026-12-05 · Q-564).
+#    온전한 경로가 «표준 라이브러리만 쓰는 공유 상수 모듈» 에 있으면 그 상수를 쓴다 — 지금은 15 하나다.
+#    나머지는 정본이 이 파일(6 · 14 의 축)이거나 생성기 안의 조각(4 · 11 · 12 · 16)이라 문자열로 둔다 —
+#    생성기를 들여오면 이 묶음이 시작할 때 `gen_common` 까지 싣는다(지금은 하위 프로세스로만 부른다).
+#    다른 경로가 공유 상수 모듈을 얻으면 그 행도 이 규칙으로 바꾼다.
 SKIP_IF_MISSING = {
     "4) 생성물 대조": "documents/documentation_system/CHANGELOG.md",
     "6) skills 축": "skills",
@@ -260,7 +266,7 @@ SKIP_IF_MISSING = {
     "12) 사슬 집계": "documents/Traceability.md",
     # 🔴 이행표는 «규격 저장소» 에만 있다 (2026-09-07) — 따르는 쪽은 «읽기만» 한다.
     #    없는 자리에서 울리면 그 저장소는 만들 수 없는 것을 요구받는다.
-    "15) 이행표 대조": "documents/documentation_system/migration_table.md",
+    "15) 이행표 대조": MIGRATION_TABLE_REL,
     # `Project_Task.md` 가 없는 저장소는 그 색인을 안 쓴다 — 생성기도 조용히 0 이다.
     "16) 완료 색인": "documents/Project_Task.md",
 }

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-05
-status: draft
+status: closed
 tag: t614706341532
 ---
 
@@ -10,10 +10,10 @@ tag: t614706341532
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-566]<!--r165177664207--> · [Q-559]<!--r950421259902--> — 예정 행을 지우고 두 닻을 이 문서 3 절 · 4 절 제목으로 옮겼다(미커밋 · 착수 들이기에서 커밋한다) |
-| **이 걸음** | SDD 층 승인(조정자 «Q-566 SDD 승인») — `Q-566` 코드 · 시험 · Phase 323 |
+| **대기열** | [Q-566](../../Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md)<!--r165177664207--> · [Q-559](../../Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md)<!--r950421259902--> — 착수 때 예정 행을 지우고 두 닻을 이 문서 3 절 · 4 절 제목으로 옮겼다 · 닫기에서 완료 854차로 넘겼다 |
+| **이 걸음** | **닫았다**(2026-12-05) — [완료 854차](../../Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md)<!--r165177664207--> · 조정자 «Q-566 묶음 닫기 시작» · SDD 층 `ef7659fb` · `3f4b9d20` · 코드 층 `9f9926c3` · 시험 계획 층 `3a199e02` · 시험 층 `e807e134` · 다음은 들이기(조정자 지시 뒤) |
 | **차례** | `Q-566` → `Q-559` — 고치는 파일이 겹치지 않는다(2 절에서 확인했다) · `Q-559` 는 묶음 가(`Q-565`)가 더한 알림까지 맞대야 하므로 들이기 앞에 기준 가지를 합친 뒤 한 번 더 돈다 |
-| **변경 대상** | 계획 단계 — `documents/Works/w4_scope_message_args_q566_q559/work_plan.md` · `documents/Works/w4_scope_message_args_q566_q559/work_task.md` · `documents/Works/w4_scope_message_args_q566_q559/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 예정 `Q-566` · `Q-559` 행 지움) · 닻이 옮겨 가 링크 경로만 바뀌는 `documents/Works/wording_bundle_q557/walkthrough.md`(38행 `[Q-559](../../Project_Task.md)` → `../w4_scope_message_args_q566_q559/work_plan.md` · `--sync-refs` 를 전체에 돌리지 않고 그 한 줄만 손으로 · 승인 전에는 고치지 않았다 · 9 절)<br>`Q-566` — `scripts/check_docs.py` · `tests/test_check_docs.py` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(생성물 색인) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_323.md`(새로)<br>`Q-559` — `tests/test_message_catalog.py` · `documents/Integration_Test/Integration_Test.md` · `documents/Implementation/rule_monitoring/display_language/feature_plan.md` · `documents/Implementation/rule_monitoring/display_language/feature_task.md`(생성물 색인) · `documents/Implementation/rule_monitoring/display_language/feature_task/phase_10.md`(새로) |
+| **변경 대상** | 계획 단계 — `documents/Works/w4_scope_message_args_q566_q559/work_plan.md` · `documents/Works/w4_scope_message_args_q566_q559/work_task.md` · `documents/Works/w4_scope_message_args_q566_q559/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 예정 `Q-566` · `Q-559` 행 지움) · 닻이 옮겨 가 링크 경로만 바뀌는 `documents/Works/wording_bundle_q557/walkthrough.md`(38행 `[Q-559](../../Project_Task.md)` → `../w4_scope_message_args_q566_q559/work_plan.md` · `--sync-refs` 를 전체에 돌리지 않고 그 한 줄만 손으로 · 승인 전에는 고치지 않았다 · 9 절) · 닫기에서 닻이 완료 854차로 옮기며 경로를 얻는 852차 문서 둘 `documents/Project_Task/completed_841_870/entry_2026-12-05_q561_q564_convert_links_scope.md` · `documents/Works/convert_links_scope_q561_q564/walkthrough.md`(각 한 줄 · `--sync-refs --file` 로 그 둘만 · 조정자 «Q-566 닫기 계획 밖 — (가)»)<br>`Q-566` — `scripts/check_docs.py` · `tests/test_check_docs.py` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(생성물 색인) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_323.md`(새로)<br>`Q-559` — `tests/test_message_catalog.py` · `documents/Integration_Test/Integration_Test.md` · `documents/Implementation/rule_monitoring/display_language/feature_plan.md` · `documents/Implementation/rule_monitoring/display_language/feature_task.md`(생성물 색인) · `documents/Implementation/rule_monitoring/display_language/feature_task/phase_10.md`(새로) |
 | **판 올림 때 더할 파일** | 권고대로면 없다 — 판을 올리지 않는다(6 절) · 올리게 되면 `doc-edition` §A 여덟 걸음이 정하는 파일 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인(`documents/Project_Task/completed_841_870.md` · 그 폴더의 새 항목 파일) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌(`documents/Tag.md` · `documents/documentation_system/Tag.md`) · 신선도 기준선(`documents/.doc_provenance.json`) · 번호 장부 파일(`land`) |
 | **손대지 않는 것** | 다른 저장소 · `scripts/gen_tags.py`(묶음 가의 파일) · `scripts/messages/ko.json` · `en.json`(두 항목 모두 알림을 더하거나 고치지 않는다) · 규격 본문(`documentation_system/051_checks.md` 의 `W4` 행 · 3.3 절 물음 2) · `SyRS` · `OCD` · `검사 W11` · `W15` · `W16` |
@@ -62,7 +62,7 @@ tag: t614706341532
   - 그 폴더의 계획서(`CLOSURE_TYPES`)가 `closed` 가 아니면 `W4.not_closed` 를 낸다.
 - **오탐이 나는 길**(완료 852차 착수에서 실제로 났다): 앞 항목의 «남은 것» 칸이 대기열 번호를 **경로 꼴 링크**(`[Q-564](../../Project_Task.md)<!--r…-->`)로 가리킴 → 착수 때 닻이 새 계획서로 옮김 → `--sync-refs` 가 그 경로를 `Works/<새 폴더>/work_plan.md` 로 바꿈 → 열린 묶음이 «종료» 로 읽힘.
   근거: 커밋 `b9e0445d` 의 `entry_2026-12-05_q551_migration_table_size.md` 한 줄 diff.
-- **이 묶음의 착수는 오탐을 내지 않는다**(확신도: 높다): `Q-566` · `Q-559` 를 가리키는 완료 구역의 참조는 완료 852차 41행의 `[Q-566]<!--r165177664207-->` 하나이고, 경로 없는 Tag 꼴이라 `LINK` 정규식(854행)에 걸리지 않는다 · `Q-559` 참조는 완료 구역에 없다(grep).
+- **이 묶음의 착수는 오탐을 내지 않는다**(확신도: 높다): `Q-566` · `Q-559` 를 가리키는 완료 구역의 참조는 완료 852차 41행의 `[Q-566](../../Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md)<!--r165177664207-->` 하나이고, 경로 없는 Tag 꼴이라 `LINK` 정규식(854행)에 걸리지 않는다 · `Q-559` 참조는 완료 구역에 없다(grep).
 - **다시 쓸 재료**: `_in_progress_targets(task, docs_dir)`(2191~2210행) — «진행 중» 표의 행이 가리키는 파일 집합 · `W11` · `W16` 과 같은 링크 풀이.
 - **설계**: `SDD §2.4` `검사 W4` 표(`020_overview.md` 488~495행) — «거두는 것: 그 구역의 링크에서 issue 폴더 이름».
 - **규격**: `051_checks.md` 128행 `W4` 행 — «종료 판정의 정본은 `Project_Task` 완료 등재다 · 판정 절차는 [DD-RM-14]<!--r566646774720-->».
@@ -74,7 +74,7 @@ tag: t614706341532
 - **채우는 쪽**: `scripts/display_language.py` 89~103행 `message` — 빠진 값은 `_Keep` 이 `{이름}` 그대로 남긴다(결함이 «조용히» 찍힌다) · 남는 값은 `format_map` 이 버린다(무해).
 - **부르는 꼴 다섯**(읽기 실행에서 셌다 · 4.1 절 표): 상수 이름 직접 · 조건식(`'a' if c else 'b'`) · 감싸개 함수(`check_docs.finding` · 훅의 `_m`) · 변수 이름 · `**dict`.
 
-## 3. `Q-566` — 열린 묶음을 종료로 읽지 않는다 [Q-566]<!--t165177664207-->
+## 3. `Q-566` — 열린 묶음을 종료로 읽지 않는다
 
 ### 3.1 방안 비교
 
@@ -101,7 +101,7 @@ tag: t614706341532
    근거: 그 행은 «종료 판정의 정본은 완료 등재» 와 «판정 절차는 [DD-RM-14]<!--r566646774720-->» 만 적고, 빼는 규칙은 판정 절차라 설계 몫이다.
    확신도: 중간 — 고치면 규격 본문 변경이라 판 판정(6 절)이 다시 열린다.
 
-## 4. `Q-559` — 값을 넘기는 호출도 맞댄다 [Q-559]<!--t950421259902-->
+## 4. `Q-559` — 값을 넘기는 호출도 맞댄다
 
 ### 4.1 읽기 실행 결과 (2026-12-05 스냅샷 · 바탕 `b3387447`)
 
@@ -195,9 +195,15 @@ tag: t614706341532
 
 ## 결과
 
-(닫을 때 채운다)
+- `Q-566` — 안 (나) · `check_docs._open_issues` 가 `Project_Task.md` «진행 중» 표가 가리키는 `Works/<issue>/` 를 `W4` 에서 뺀다 · 설계 [DD-RM-14]<!--r566646774720--> «빼는 것» 행과 근거 소절 · [Phase 323](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_323.md)<!--r730827641532-->.
+- `Q-559` — 안 (가) · `ValuedCalls` 가 값을 넘기는 호출을 맞댄다 · 빠진 값 0 · 남는 값 하나(`export_public.py` → 대기열 [Q-568]<!--r307806015327-->) · 시험 [IT-47]<!--r731190652700--> 한 구절 · [Phase 10](../../Implementation/rule_monitoring/display_language/feature_task/phase_10.md)<!--r397461026070-->.
+- 계획과 다른 것(SDD 2차 · 차례의 어긋남 · 계획 밖 링크 한 줄 · 회귀 하나)은 [결과 보고](walkthrough.md)<!--r787809195429--> 1 절이 갖는다 · 판은 예측대로 안 올렸다.
 
 ## 변경이력
+
+- **2026-12-05 (4차)** — 닫기 — «변경 대상» 에 852차 문서 둘을 더했다(결과 보고 1.3 절 · 조정자 «Q-566 닫기 계획 밖 — (가)» · Claude Opus 5.5).
+
+- **2026-12-05 (3차)** — 닫았다 — `status: closed` · 결과 · 3 절 · 4 절 제목의 닻을 완료 854차로 넘겼다(조정자 «Q-566 묶음 닫기 시작» · Claude Opus 5.5).
 
 - **2026-12-05 (2차)** — 계획 승인 반영 — 이 걸음 · Phase 번호 323 · 10 · 판 올림 예측 첫 마디 «안 올림»(장부 `schedule` 알림)(Claude Opus 5.5).
 

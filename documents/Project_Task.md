@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 열린 묶음의 `검사 W4` 오탐 · 알림 호출 인자 대조 시험(`Q-566` · `Q-559`) | 닫기 기다림 | [진척](Works/w4_scope_message_args_q566_q559/work_task.md) · [Phase 323](Implementation/rule_monitoring/doc_checker/feature_task/phase_323.md) · [Phase 10](Implementation/rule_monitoring/display_language/feature_task/phase_10.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -59,6 +58,7 @@ tag: t589388193006
 | [Q-554]<!--t473521292594--> | **사슬 ID 분류 번호를 켠 project 에서 번호 장부가 «분류 안 다음 번호» 를 내게 한다** — `number_ledger.py` 는 병렬 가지에 번호를 «계열 최댓값 + 1» 로 낸다(`issued_max`). [완료 843차](Project_Task/completed_841_870/entry_2026-12-03_q553_chain_id_category.md)<!--r599183515440--> 이 `.doccheck.json` 열쇠 `chain_id_scheme: "category2_serial2"` 로 `MRS` · `OC` · `SR` · `IT` 번호를 «큰 분류 2자리 + 세부 2자리» 로 매기게 하면, 켜진 project 의 병렬 가지는 분류(AB)를 주고 그 분류 안 다음 CD 를 받아야 한다. [완료 843차](Project_Task/completed_841_870/entry_2026-12-03_q553_chain_id_category.md)<!--r599183515440--> 계획 승인 때 이번 범위 밖으로 뗐다(조정 쪽 판단 · 사람이 권고대로 정한 결정 일곱에 든 권고) — 경위는 [그 일의 계획서 7.2 절](Works/chain_id_category_q553/work_plan.md)<!--r491671465137--> | **트리거: 분류 번호를 켠 project 가 병렬 가지(번호 장부)를 처음 쓰기 전** — 지금 켜진 project 가 없다. 이 저장소는 켜지 않는다.<br>**깨지는 것**: 지금 `reserve` 는 계열 전체 최댓값 + 1 을 내고 분류 인자가 없어, 켠 project 에서 장부로 `SR` 을 받으면 다른 분류의 다음 번호가 나온다 — `doc-coordinate` 의 «번호는 장부로만» 과 부딪힌다.<br>**방안 후보**: `reserve` 에 큰 분류 인자를 더한다 · 켠 project 는 장부가 분류를 묻는다.<br>**출처**(보강): 조정자 분석 2026-12-04 · 사람의 원문 «대기열에 올려줘.» — 새 행 대신 이 칸을 보강했다(조정 쪽 판단) |
 | [Q-560]<!--t958996228800--> | **분류 번호를 켜고 seed 할 때 seed 도구가 사슬 진입 파일에 분류표 절과 표지를 심는다** — `scripts/seed_docs.py` 는 `.doccheck.json` 열쇠 `chain_id_scheme` 도 `<!--tag:category_table-->` 표지도 모른다. 그래서 `doc-seed` 와 설계 [DD-SK-22]<!--r342843345185--> 의 «doc-seed 가 심는다» 를 AI 가 손으로 하고, 빠뜨리면 seed 직후 `검사 D70` «분류표 없음» 이 운다. 템플릿 예시는 이미 있다(`templates.md` 의 `SyRS` 절 · `체계 v8.333`) | **트리거: 분류 번호를 켜는 첫 project 를 들이기 전**.<br>**방안 후보**: seed 도구가 열쇠를 읽어 빈 분류표 절과 표지를 심는다.<br>**출처**: 조정자 분석 2026-12-04(grep 판정 · 켠 상태로 seed 를 돌려 보지는 않음) · 사람의 원문 «대기열에 올려줘.» · 번호는 `gen_tags --next-queue`(병렬 가지가 아니다) |
 | [Q-567]<!--t814115677313--> | **번호 장부가 «판 올림 예측» 행을 이름 그대로 고르게 한다** — `number_ledger.plan_bumps` 가 «판 올림» 으로 시작하는 «첫» 행을 고른다. «판 올림 때 더할 파일» 행이 «판 올림 예측» 보다 앞에 오면 예측을 «판정 못 함» 으로 읽는다(2026-12-05 [완료 853차](Project_Task/completed_841_870/entry_2026-12-05_q565_sync_refs_scope.md)<!--r791877624313--> 의 착수에서 실측 — 행 차례를 바꿔 피했다) | **트리거: 다음에 `number_ledger` 를 고칠 때 · 또는 사람이 정할 때** — 깨지는 것: 계획서 머리글 표의 행 차례만으로 착수 판정이 «판정 못 함» 으로 바뀌어, 조정자가 예측 칸의 글을 의심하게 된다.<br>**방안 후보**: «변경 대상» 행처럼 행 이름을 «판 올림 예측» 과 그대로 맞댄다 · 앞머리 맞대기를 남기면 «판 올림 때 더할 파일» 을 건너뛴다.<br>**출처**: 그 묶음의 결과 보고 1 절 · 번호는 장부가 조정자 AI 세션을 거쳐 주었다(`--next-queue` 로 고르지 않았다) |
+| [Q-568]<!--t307806015327--> | **`export_public.py` 의 조건식 뒤 갈래 알림에 남는 값을 넘기지 않는다** — `scripts/export_public.py:1305` 조건식 뒤 갈래 `export.push_logged` 에도 `copied=` 를 넘긴다 — 버려지는 남는 값(시험 `ValuedCalls` 가 허용 · 2026-12-05 [완료 854차](Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md)<!--r165177664207--> 에서 실측) | **트리거: 다음에 `export_public.py` 의 그 알림을 고칠 때** — 깨지는 것: 지금은 없다(남는 값은 버려질 뿐 찍히지 않는다) · 두 갈래가 같은 값을 받는다고 잘못 읽게 된다.<br>**방안 후보**: 조건식을 두 호출로 나눠 앞 갈래에만 `copied=` 를 넘긴다 · 또는 `export.push_logged` 문장에 그 자리표시를 더한다.<br>**출처**: 그 묶음의 결과 보고 1.5 절 · 번호는 장부가 조정자 AI 세션을 거쳐 주었다(`--next-queue` 로 고르지 않았다) |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 
@@ -70,7 +70,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **841~870차** | 2026-12-03 ~ | 13 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
+| **841~870차** | 2026-12-03 ~ | 14 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |
 | 751~780차 | 2026-11-17 ~ 11-19 | 30 — 찼다 | [completed_751_780](Project_Task/completed_751_780.md)<!--r794636593997--> |

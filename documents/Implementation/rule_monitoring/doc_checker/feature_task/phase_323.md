@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-05
-status: draft
+status: closed
 tag: t730827641532
 ---
 
@@ -11,10 +11,10 @@ tag: t730827641532
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [322](phase_322.md)<!--r167235312485--> · 경위: 조율형 — [`Q-566` · `Q-559` 계획서](../../../../Works/w4_scope_message_args_q566_q559/work_plan.md)<!--r614706341532--> |
-| **대기열** | [Q-566]<!--r165177664207--> |
+| **대기열** | [Q-566](../../../../Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md)<!--r165177664207--> |
 | **이행** | 감시 설계 [DD-RM-14]<!--r566646774720--> `검사 W4` 의 «빼는 것» 행 |
 | **변경 대상** | `scripts/check_docs.py`(`_open_issues` 새로 · `check_closed_issues` 가 그 집합을 뺀다 · docstring) · `tests/test_check_docs.py`(`TestW4OpenBundle` 다섯) |
-| **상태** | 열림 — 묶음을 닫을 때 닫는다 |
+| **상태** | **닫았다**(2026-12-05) — [완료 854차](../../../../Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md)<!--r165177664207--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -43,6 +43,8 @@ tag: t730827641532
 | `module_task` | 그 완료 행이 가리키는 열린 폴더는 종전대로 `W4` 1 |
 
 ## 변경이력
+
+- **2026-12-05 (닫기)** — 닫았다 — 완료 854차(조정자 «Q-566 묶음 닫기 시작»). Claude (Opus 5.5).
 
 - **2026-12-05** — 열었다(코드 층) — 대기열 `Q-566` 안 (나)(조정자 «Q-566 묶음 계획 승인» · «Q-566 SDD 승인» · «Q-566 SDD 2차 승인»). Claude (Opus 5.5).
 

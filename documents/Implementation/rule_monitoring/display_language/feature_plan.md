@@ -41,6 +41,8 @@ source:
 
 ## 변경이력
 
+- **2026-12-05 (`Q-559` 닫기)** — [Phase 10](feature_task/phase_10.md)<!--r397461026070--> 을 닫았다 — 완료 854차 · 대기열 `Q-559` 닫음(Claude Opus 5.5).
+
 - **2026-12-05 (`Q-559`)** — [Phase 10](feature_task/phase_10.md)<!--r397461026070--> 을 열었다 — 값을 넘기는 알림 호출(조건식 이름 · 감싸개 포함)도 사전 자리표시와 맞대는 시험 `ValuedCalls` · 대기열 [Q-559]<!--r950421259902-->(Claude Opus 5.5).
 
 - **2026-11-23 (`Q-520`)** — [Phase 8](feature_task/phase_08.md)<!--r977347636274--> 을 열고 닫았다(판 그대로 · 완료 807차) — PowerShell 주석 도움말을 영어 먼저 · 한국어 다음 한 블록으로 · `#requires` 바로 뒤라 `Get-Help` 가 못 읽던 블록 일곱을 고침 · 시험 `test_powershell_help` · 주석 도움말은 알림 사전 밖이라 `implements` 는 그대로(Claude Opus 5.5 · 작업자 AI 세션 `aas-worker-20261123-2`).

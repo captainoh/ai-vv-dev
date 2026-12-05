@@ -641,7 +641,9 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-12-05 (5차)** — [Phase 323](feature_task/phase_323.md)<!--r730827641532--> 을 열었다 — `검사 W4` 가 «진행 중» 표가 가리키는 묶음을 종료로 읽지 않는다 · 대기열 [Q-566]<!--r165177664207-->(Claude Opus 5.5).
+- **2026-12-05 (6차)** — [Phase 323](feature_task/phase_323.md)<!--r730827641532--> 을 닫았다 — 완료 854차 · 대기열 `Q-566` 닫음(Claude Opus 5.5).
+
+- **2026-12-05 (5차)** — [Phase 323](feature_task/phase_323.md)<!--r730827641532--> 을 열었다 — `검사 W4` 가 «진행 중» 표가 가리키는 묶음을 종료로 읽지 않는다 · 대기열 [Q-566](../../../Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md)<!--r165177664207-->(Claude Opus 5.5).
 
 - **2026-12-05 (4차)** — [Phase 322](feature_task/phase_322.md)<!--r167235312485--> 를 닫았다 — 완료 852차 · 대기열 `Q-564` 닫음(Claude Opus 5.5).
 

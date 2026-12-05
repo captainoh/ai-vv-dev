@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-05
-status: draft
+status: closed
 tag: t557306179740
 ---
 
@@ -10,8 +10,8 @@ tag: t557306179740
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-564]<!--r137138137787--> · [Q-561]<!--r775808010567--> — 착수 때 예정 행을 지우고 두 닻을 이 문서 3 절 · 4 절 제목으로 옮겼다(한 제목에 닻 둘을 두지 않으려고 항목마다 제 절로 · 선례 `Q-551` 은 1 절 제목) |
-| **이 걸음** | **착수**(2026-12-05) — 조정자 «Q-561 묶음 계획 승인» · «착수 들이기 시작» · 물음 넷 권고대로(4.4 절) · 다음 멈춤은 `Q-564` 커밋 뒤 «SyRS» |
+| **대기열** | [Q-564]<!--r137138137787--> · [Q-561](../../Project_Task/completed_841_870/entry_2026-12-05_q561_q564_convert_links_scope.md)<!--r775808010567--> — 착수 때 예정 행을 지우고 두 닻을 이 문서 3 절 · 4 절 제목으로 옮겼다(한 제목에 닻 둘을 두지 않으려고 항목마다 제 절로 · 선례 `Q-551` 은 1 절 제목) |
+| **이 걸음** | **닫았다**(2026-12-05) — [완료 852차](../../Project_Task/completed_841_870/entry_2026-12-05_q561_q564_convert_links_scope.md)<!--r775808010567--> · 조정자 «Q-561 묶음 닫기 승인» · «Q-561 묶음 들이기 단계 시작» |
 | **차례** | `Q-564`(작다) → `Q-561` — 고치는 파일이 겹치지 않는다(조정 쪽 판단 · 2 절에서 확인했다) |
 | **변경 대상** | 계획 단계 — `documents/Works/convert_links_scope_q561_q564/work_plan.md` · `documents/Works/convert_links_scope_q561_q564/work_task.md` · `documents/Works/convert_links_scope_q561_q564/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 `Q-561` · `Q-564` 행 지움) · 닻이 옮겨 가 `--sync-refs` 가 경로만 고치는 `documents/Works/migration_table_size_q551/walkthrough.md` · `documents/Works/migration_table_size_q551/work_task.md` · `documents/Project_Task/completed_841_870/entry_2026-12-05_q551_migration_table_size.md`(`Q-564` 링크의 경로만 · 2026-12-05 실행 결과 셋) · Tag 사전(생성물).<br>`Q-564`(권고 안 가) — `scripts/check_all.py` · `scripts/gen_migration_table.py`(38행 주석만) · `tests/test_check_all.py` · `tests/test_check_d69_doc_size.py`(108행 주석만) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_322.md`(새 Phase) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(변경이력 한 줄 · 선례 Phase 321) · Phase 색인(생성물).<br>`Q-561`(권고 안 다) — `documents/SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md`(요구 신설 하나 · 4.4 절 물음 1) · `documents/SyRS/CHANGELOG.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 한 행 · 조정자 «원천 · 이행 선언 추가 승인») · `documents/Traceability.md`(4.1 절 [OC-0006]<!--r604118372509--> 행에 요구 하나 · 변경이력 한 줄 · 같은 승인) · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md`([DD-TT-04]<!--r525482671308--> 한 문단) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool.md`(frontmatter `implements` 에 요구 하나 · 조정자 «Q-561 SDD 승인 · implements · 4.2 행 추가 승인») · `documents/Traceability.md` 4.2 절(요구 → 설계 한 행 · 변경이력 한 줄 · 같은 승인) · `scripts/gen_tags.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_gen_tags.py` · `skills/doc-split/SKILL.md`(차례 7 한 줄) · `skills/doc-work/references/tag_generators.md`(전환 줄 한 줄) · `documents/Guide/invocation_map.md`(`gen_tags` 갈래 표 한 행 · 변경이력 한 줄 · 조정자 «Q-561 사전 늦음 — (가) · 안내서 둘 추가 승인») · `documents/Guide/system_internals/043_generator_deep_dive.md`(`--convert-links` 칸 한 마디 · 같은 승인) · `documents/Guide/system_internals.md`(043 의 변경이력 자리 · 한 줄) · `documents/Implementation/tag_tool/gen_tags/feature_task/phase_61.md`(새 Phase) · `documents/Implementation/tag_tool/gen_tags/feature_plan.md`(변경이력 한 줄) |
 | **판 올림 때 더할 파일** | 권고대로면 없다 — 판을 올리지 않는다(6 절) · 올리게 되면 `doc-edition` §A 여덟 걸음이 정하는 파일(변경로그 새 항목 · 색인 · 이행표 · 판 열쇠 자리) |
@@ -101,7 +101,7 @@ tag: t557306179740
   즉 **`doc-split` 은 전체 전환을 «간접으로» 부른다** — 2026-12-04 `energy_tower` 에서 계획 밖 파일이 바뀐 길이 이것으로 보인다(확신도: 추정 — 그 세션 기록은 읽지 않았다).
 - **요구 쪽**: [SR-58]<!--r415299667129-->(원문을 고치는 동작은 별도 모드 · 모드는 대상을 먼저 보이고 확인을 받는다) · [SR-59]<!--r646308525683-->(새로 붙일 때는 후보만)는 «모드를 가른다» 와 «고른 것만» 을 말하나, **모드가 고칠 «파일» 을 사람이 고를 수 있다** 는 약속은 어디에도 없다(`012_tag_dictionary.md` 를 읽었다 · 다른 SyRS 파일은 grep 만).
 
-## 3. `Q-564` — 방안 비교와 권고 [Q-564]<!--t137138137787-->
+## 3. `Q-564` — 방안 비교와 권고
 
 ### 3.1 세 안
 
@@ -123,7 +123,7 @@ tag: t557306179740
 - **사슬**: 없다 — 동작이 그대로이고([DD-RM-86]<!--r252669589737--> 의 «하나의 경로» 를 코드가 따라가는 일이다) 설계 문장을 바꾸지 않는다.
   - [DD-RM-86]<!--r252669589737--> «확인할 자리» 에 `check_all` 을 더할지는 4.4 절 물음 3 으로 묻는다 — 권고는 «더하지 않는다»(그 항목은 `검사 D69` 의 설계이고, `check_all` 은 들여오는 쪽일 뿐이다).
 
-## 4. `Q-561` — 방안 비교와 권고 [Q-561]<!--t775808010567-->
+## 4. `Q-561` — 방안 비교와 권고
 
 ### 4.1 세 안
 
@@ -207,9 +207,13 @@ tag: t557306179740
 
 ## 8. 결과
 
-**아직 없다** — 묶음을 닫을 때 쓴다(계획과 다른 것은 `walkthrough` 로).
+- `Q-564` — 안 (가) 그대로 · [Phase 322](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_322.md)<!--r167235312485-->.
+- `Q-561` — 안 (다) 그대로 · 꼴 일곱도 4.2 절 표대로 · 요구 [SR-260]<!--r774861610766--> 신설 · 설계 [DD-TT-04]<!--r525482671308--> 한 문단 · [Phase 61](../../Implementation/tag_tool/gen_tags/feature_task/phase_61.md)<!--r739521122985-->.
+- 계획과 다른 것(«변경 대상» 이 세 번 늘었다 · 사전 늦음 · 착수 오탐)은 [결과 보고](walkthrough.md)<!--r564786860571--> 1 절이 갖는다 · 판은 예측대로 안 올렸다.
 
 ## 변경이력
+
+- **2026-12-05 (6차)** — 닫았다 — `status: closed` · 8 절 결과 · 3 절 · 4 절 제목의 닻을 완료 852차로 넘겼다(조정자 «Q-561 묶음 닫기 승인» · «Q-561 묶음 들이기 단계 시작» · Claude Opus 5.5).
 
 - **2026-12-05 (5차)** — «변경 대상» 의 `Q-561` 몫에 안내서 둘(갈래 표 · 생성기 깊이 보기)과 그 변경이력 자리를 더했다 — 계획 점검 물음 «바꾸는 명령을 설명하는 안내서가 있나» 를 계획 단계에서 놓쳤다 · 조정자 «Q-561 사전 늦음 — (가) · 안내서 둘 추가 승인»(Claude Opus 5.5).
 

@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-05
-status: draft
+status: closed
 tag: t739521122985
 ---
 
@@ -11,10 +11,10 @@ tag: t739521122985
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r532428285252--> · 앞 Phase [60](phase_60.md)<!--r696341163246--> · 경위: 조율형 — [`Q-561` · `Q-564` 계획서](../../../../Works/convert_links_scope_q561_q564/work_plan.md)<!--r557306179740--> |
-| **대기열** | [Q-561]<!--r775808010567--> |
+| **대기열** | [Q-561](../../../../Project_Task/completed_841_870/entry_2026-12-05_q561_q564_convert_links_scope.md)<!--r775808010567--> |
 | **이행** | Tag 도구 설계 [DD-TT-04]<!--r525482671308--> 의 `--file` 문단 — 요구 [SR-260]<!--r774861610766--> |
 | **변경 대상** | `scripts/gen_tags.py`(`convert_targets` · `convert_links(only=)` · `convert_anchor_map` · `convert_chosen` · `--file` 인자 · `main` 의 갈래) · `scripts/messages/ko.json` · `scripts/messages/en.json`(알림 일곱) · `tests/test_gen_tags.py`(시험 여덟) · `skills/doc-work/references/tag_generators.md` · `skills/doc-split/SKILL.md`(차례 7) · 안내서 둘(`Guide/invocation_map.md` · `Guide/system_internals/043_generator_deep_dive.md`) |
-| **상태** | 코드 층 — 묶음을 닫을 때 함께 닫는다 |
+| **상태** | **닫았다**(2026-12-05) — [완료 852차](../../../../Project_Task/completed_841_870/entry_2026-12-05_q561_q564_convert_links_scope.md)<!--r775808010567--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -48,6 +48,8 @@ tag: t739521122985
 | 사전은 다음 전체 생성이 | 좁힌 뒤 `--check` 가 1 · 인자 없이 한 번 돌리면 0 · 그 실행은 사전 밖 문서를 바꾸지 않는다 |
 
 ## 변경이력
+
+- **2026-12-05 (닫기)** — 닫았다 — 완료 852차(조정자 «Q-561 묶음 닫기 승인» · «Q-561 묶음 들이기 단계 시작»). Claude (Opus 5.5).
 
 - **2026-12-05** — 열었다(코드 층) — 대기열 `Q-561` 안 (다)(조정자 «Q-561 묶음 계획 승인» · «Q-561 사전 늦음 — (가) · 안내서 둘 추가 승인»). Claude (Opus 5.5).
 

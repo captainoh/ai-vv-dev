@@ -61,7 +61,9 @@ source:
 
 ## 변경이력
 
-- **2026-12-05** — [Phase 61](feature_task/phase_61.md)<!--r739521122985--> 을 열었다 — `--convert-links --file <경로>` 로 고른 파일만 전환하고 사전은 쓰지 않는다 · 대기열 [Q-561]<!--r775808010567--> · 설계 [DD-TT-04]<!--r525482671308-->(Claude Opus 5.5).
+- **2026-12-05 (2차)** — [Phase 61](feature_task/phase_61.md)<!--r739521122985--> 을 닫았다 — 완료 852차 · 대기열 `Q-561` 닫음(Claude Opus 5.5).
+
+- **2026-12-05** — [Phase 61](feature_task/phase_61.md)<!--r739521122985--> 을 열었다 — `--convert-links --file <경로>` 로 고른 파일만 전환하고 사전은 쓰지 않는다 · 대기열 [Q-561](../../../Project_Task/completed_841_870/entry_2026-12-05_q561_q564_convert_links_scope.md)<!--r775808010567--> · 설계 [DD-TT-04]<!--r525482671308-->(Claude Opus 5.5).
 
 - **2026-12-04 (6차)** — [Phase 60](feature_task/phase_60.md)<!--r696341163246--> 를 닫았다 — 완료 850차 · 대기열 [Q-563](../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> 닫음(Claude Opus 5.5).
 

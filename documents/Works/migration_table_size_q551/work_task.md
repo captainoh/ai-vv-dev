@@ -65,7 +65,7 @@ tag: t178943271608
 
 - **2026-12-05** — 조정자 AI 세션 판정: «check_all 263 — 대기열» — `scripts/check_all.py` 263행의 15단계 경로 문자열은 이번에 고치지 않고 대기열 예정에 한 행 올린다(목적 · 트리거 · 출처 지정 · 번호는 `gen_tags --next-queue`) · D23 처리(Q-561 을 «닫지 않은 칸» 행으로) 동의.
   위임 원문 «aas 위임 — 사슬 승인 포함 (Recommended)» · 조정자가 `f42402ca` · `adc5e26c` · `migration_table_path.py` 를 직접 확인 · 신선도 37쌍 «고칠 것 0» 받음 · 찍기 권한은 사람에게 «작업자 창에서 직접 승인» 을 올림.
-  결과: 예정 [Q-564](../convert_links_scope_q561_q564/work_plan.md)<!--r137138137787--> 등록 · `walkthrough` 4 절 «남긴 것».
+  결과: 예정 [Q-564](../../Project_Task/completed_841_870/entry_2026-12-05_q561_q564_convert_links_scope.md)<!--r137138137787--> 등록 · `walkthrough` 4 절 «남긴 것».
 
 ## 신선도 판정 — 2026-12-05 (35쌍 · 찍기 전)
 
@@ -111,7 +111,7 @@ tag: t178943271608
 | 4 | 2026-12-05 · 멈춤 «Q-551 닫기» · 코드 층 커밋 `80516680` · 닫기 커밋 | 닫기 · 판 안 올림 · 신선도 35쌍 찍기 · 들이기 — 조정자 승인 | «aas 위임 — 사슬 승인 포함 (Recommended)» |
 | 5 | 2026-12-05 · 멈춤 «두 줄 처리» · [계획서 7.1 절](work_plan.md)<!--r942208044836--> | (나) — 이행표 경로 상수를 표준 라이브러리만 쓰는 작은 모듈로 옮긴다 · 계획 변경 — 조정자 판정 | «aas 위임 — 사슬 승인 포함 (Recommended)» |
 | 6 | 2026-12-05 · 멈춤 «Q-551 설계 2» · `SDD/020_SDD_rule_monitoring/020_overview.md` §2.4 800 · 802 · 803행 · 설계 층 2차 커밋 `f42402ca` | [DD-RM-86]<!--r252669589737--> 확인할 자리 — 이행표 경로 상수의 자리를 `scripts/migration_table_path.py` 로 — 조정자 승인 | «aas 위임 — 사슬 승인 포함 (Recommended)» |
-| 7 | 2026-12-05 · «check_all 263 — 대기열» · `scripts/check_all.py` 263행 | 이번에 고치지 않고 대기열 [Q-564](../convert_links_scope_q561_q564/work_plan.md)<!--r137138137787--> 로 — 조정자 판정 | «aas 위임 — 사슬 승인 포함 (Recommended)» |
+| 7 | 2026-12-05 · «check_all 263 — 대기열» · `scripts/check_all.py` 263행 | 이번에 고치지 않고 대기열 [Q-564](../../Project_Task/completed_841_870/entry_2026-12-05_q561_q564_convert_links_scope.md)<!--r137138137787--> 로 — 조정자 판정 | «aas 위임 — 사슬 승인 포함 (Recommended)» |
 
 ## 변경이력
 

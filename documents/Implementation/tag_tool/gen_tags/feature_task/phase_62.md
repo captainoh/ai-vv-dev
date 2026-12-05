@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-05
-status: draft
+status: closed
 tag: t527012648618
 ---
 
@@ -11,10 +11,10 @@ tag: t527012648618
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r532428285252--> · 앞 Phase [61](phase_61.md)<!--r739521122985--> · 경위: 조율형 — [`Q-565` 계획서](../../../../Works/sync_refs_scope_q565/work_plan.md)<!--r196280017213--> |
-| **대기열** | [Q-565](../../../../Works/sync_refs_scope_q565/work_plan.md)<!--r791877624313--> |
+| **대기열** | [Q-565](../../../../Project_Task/completed_841_870/entry_2026-12-05_q565_sync_refs_scope.md)<!--r791877624313--> |
 | **이행** | Tag 도구 설계 [DD-TT-04]<!--r525482671308--> 의 `--sync-refs --file` 문단 — 요구 [SR-261]<!--r179329797215--> |
 | **변경 대상** | `scripts/gen_tags.py`(`sync_targets` · `sync_refs(only=, left=)` · `match_chosen` · `convert_chosen` · `sync_chosen` · `main` 의 `--file` 갈래 · `run_root` 의 남은 파일 알림) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_gen_tags.py` · `skills/doc-work/references/tag_generators.md` · `skills/doc-split/SKILL.md`(차례 7) · 안내서 셋(`Guide/invocation_map.md` · `Guide/system_internals.md` · `Guide/system_internals/043_generator_deep_dive.md`) |
-| **상태** | 작업 — 코드 층 |
+| **상태** | **닫았다**(2026-12-05) — [완료 853차](../../../../Project_Task/completed_841_870/entry_2026-12-05_q565_sync_refs_scope.md)<!--r791877624313--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -48,6 +48,8 @@ tag: t527012648618
 | 고르지 않으면 | 두 문서가 함께 바뀐다(종전 동작) |
 
 ## 변경이력
+
+- **2026-12-05 (닫기)** — 닫았다 — 완료 853차(조정자 «Q-565 닫기 시작»). Claude (Opus 5.5).
 
 - **2026-12-05** — 열었다(코드 층) — 대기열 `Q-565` 안 (다)(조정자 «Q-565 계획 승인» · «Q-565 SDD 승인»). Claude (Opus 5.5).
 

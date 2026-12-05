@@ -11,8 +11,8 @@ tag: t196280017213
 | 항목 | 내용 |
 |------|------|
 | **대기열** | [Q-565]<!--r791877624313--> — 착수 때 예정 행을 지우고 닻을 이 문서 3 절 제목으로 옮겼다(선례 `Q-561`) |
-| **이 걸음** | 착수(2026-12-05 · 조정자 «Q-565 계획 승인» · «Q-565 착수 들이기 시작» · 장부 물결 1 · 들이기 가 → 나) — 다음은 멈춤 «SyRS» |
-| **변경 대상** | 계획 단계 — `documents/Works/sync_refs_scope_q565/work_plan.md` · `documents/Works/sync_refs_scope_q565/work_task.md` · `documents/Works/sync_refs_scope_q565/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 `Q-565` 행 지움).<br>사슬 — `documents/SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md`(요구 `SR-261` 신설 · 5 절 물음 1) · `documents/SyRS/CHANGELOG.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 한 행) · `documents/Traceability.md`(4.1 절 [OC-0006]<!--r604118372509--> 행에 요구 하나 · 4.2 절 요구 → 설계 한 행 · 변경이력 한 줄) · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md`([DD-TT-04]<!--r525482671308--> 한 문단) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool.md`(frontmatter `implements` 에 요구 하나).<br>코드 — `scripts/gen_tags.py` · `scripts/messages/ko.json` · `scripts/messages/en.json`(열쇠는 4.3 절) · `tests/test_gen_tags.py`.<br>부르는 자리 — `skills/doc-work/references/tag_generators.md`(좁힌 전환 문단에 한 줄) · `skills/doc-split/SKILL.md`(차례 7 에 한 마디) · `documents/Guide/invocation_map.md`(`gen_tags` 갈래 표 한 행 · 변경이력 한 줄) · `documents/Guide/system_internals.md`(3.5 절 인용문 한 줄 · 변경이력 두 줄 — 자기 것과 043 의 것) · `documents/Guide/system_internals/043_generator_deep_dive.md`(«순서는 닻 → 생성 → 동기화다» 곁 한 줄 · 조정자 보완).<br>구현 — `documents/Implementation/tag_tool/gen_tags/feature_task/phase_62.md`(새 Phase 62 · 장부 발급) · `documents/Implementation/tag_tool/gen_tags/feature_plan.md`(변경이력 한 줄 · 선례 Phase 61) |
+| **이 걸음** | 착수(2026-12-05 · 조정자 «Q-565 계획 승인» · «Q-565 착수 들이기 시작» · 장부 물결 1 · 들이기 가 → 나) — SyRS 층 작성 · 멈춤 «SyRS» |
+| **변경 대상** | 계획 단계 — `documents/Works/sync_refs_scope_q565/work_plan.md` · `documents/Works/sync_refs_scope_q565/work_task.md` · `documents/Works/sync_refs_scope_q565/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 `Q-565` 행 지움).<br>사슬 — `documents/SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md`(요구 `SR-261` 신설 · 5 절 물음 1) · `documents/SyRS/CHANGELOG.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 한 행) · `documents/Traceability.md`(4.1 절 [OC-0021]<!--r815817857745--> 행에 요구 하나 — 계획 때는 [OC-0006]<!--r604118372509--> 으로 적었다 · 4 절 · 4.2 절 요구 → 설계 한 행 · 변경이력 한 줄) · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md`([DD-TT-04]<!--r525482671308--> 한 문단) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool.md`(frontmatter `implements` 에 요구 하나).<br>코드 — `scripts/gen_tags.py` · `scripts/messages/ko.json` · `scripts/messages/en.json`(열쇠는 4.3 절) · `tests/test_gen_tags.py`.<br>부르는 자리 — `skills/doc-work/references/tag_generators.md`(좁힌 전환 문단에 한 줄) · `skills/doc-split/SKILL.md`(차례 7 에 한 마디) · `documents/Guide/invocation_map.md`(`gen_tags` 갈래 표 한 행 · 변경이력 한 줄) · `documents/Guide/system_internals.md`(3.5 절 인용문 한 줄 · 변경이력 두 줄 — 자기 것과 043 의 것) · `documents/Guide/system_internals/043_generator_deep_dive.md`(«순서는 닻 → 생성 → 동기화다» 곁 한 줄 · 조정자 보완).<br>구현 — `documents/Implementation/tag_tool/gen_tags/feature_task/phase_62.md`(새 Phase 62 · 장부 발급) · `documents/Implementation/tag_tool/gen_tags/feature_plan.md`(변경이력 한 줄 · 선례 Phase 61) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · Phase 색인(`tag_tool/gen_tags/feature_task.md`) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선 · `scripts/messages/ko.json` · `scripts/messages/en.json`(묶음 나 와 함께 고친다 — 들이기 때 차례로) |
 | **손대지 않는 것** | 다른 저장소 · `--sync-refs` 의 기본 동작(`--file` 없이 부르면 지금과 같다) · `--convert-links --file` 의 동작(852차 그대로) · `scripts/check_docs.py` · `tests/test_message_catalog.py`(묶음 나 의 파일 — 이름 집합 대조만 하므로 고치지 않아도 된다 · 4.3 절) · `scripts/number_ledger.py`(계획 밖 판정 — 4.1 절 기각안 (마)) · `doc-edition` · `doc-migrate` · `doc-seed` · `doc-place` 의 `--sync-refs` 줄(저장소 전체를 도는 것이 맞는 자리) · 규격(`documentation_system/`) 본문 |
 | **제공 · 필요** | 제공: `gen_tags.py --sync-refs --file <경로>`(반복 가능) · `gen_tags.sync_targets`(동기화가 훑는 파일 목록 — `sync_refs` 에서 뽑는다) · 고른 경로 맞대기 도우미(`convert_chosen` 에서 뽑아 두 모드가 함께 쓴다 · 이름은 코드 층에서) · 필요: `gen_tags.convert_targets` · `gen_tags.convert_chosen` · `gen_tags.sync_refs` · `gen_tags.run_root` · `gen_tags.DIFF_SHOW`(852차와 그 앞의 것) |
@@ -162,7 +162,7 @@ tag: t196280017213
 
 | 층 | 여나 | 무엇 |
 |---|---|---|
-| `OCD` | 안 연다 | 새 역할 · 새 흐름이 아니다 — 852차와 같이 [OC-0006]<!--r604118372509--> 이 받는다(이행 선언 4.1 절 그 행에 요구 하나) · 확신도: 중간 — 커밋 직전 계약 `requirement-to-scenario` 가 걸리면 멈춰 보고한다 |
+| `OCD` | 안 연다 | 새 역할 · 새 흐름이 아니다 — [OC-0021]<!--r815817857745-->(자기 루트 안에서 절이 이사한다 · 3단계가 사람이 참조를 맞추는 걸음)이 받는다(이행 선언 4.1 절 그 행에 요구 하나) · 계획 때 적은 [OC-0006]<!--r604118372509-->(참조를 새로 붙인다)은 852차 전환의 흐름이라 SyRS 층에서 바꿨다 · 확신도: 중간 — 커밋 직전 계약 `requirement-to-scenario` 가 걸리면 멈춰 보고한다 |
 | `SyRS` | 연다 | 요구 신설 하나(5 절 물음 1) · 원천 한 행 · 변경이력 |
 | `SDD` | 연다 | [DD-TT-04]<!--r525482671308--> 한 문단 · 설계 진입 `implements` · 이행 선언 4.2 절 한 행 · 변경이력 |
 | `Implementation` | 연다 | `tag_tool/gen_tags` 새 Phase |
@@ -204,6 +204,8 @@ tag: t196280017213
 (닫을 때 채운다)
 
 ## 변경이력
+
+- **2026-12-05 (4차)** — SyRS 층 — 요구 `SR-261` 을 신설하고, 이행 선언 4.1 절 행을 [OC-0006]<!--r604118372509--> 에서 [OC-0021]<!--r815817857745--> 으로 바꿔 «변경 대상» 과 4 절에 적었다(멈춤 보고에서 밝힘 · Claude Opus 5.5).
 
 - **2026-12-05 (3차)** — 착수 — 조정자 «Q-565 착수 들이기 시작» · 예정 행을 지우고 닻을 3 절 제목으로 옮겼다 · 장부 번호 `SR-261` · Phase 62 를 적었다 · «판 올림 때 더할 파일» 행을 «판 올림 예측» 뒤로 옮겼다 — 장부가 «판 올림» 으로 시작하는 첫 행을 읽어 «판정 못 함» 이 났다(Claude Opus 5.5).
 

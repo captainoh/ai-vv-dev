@@ -1601,69 +1601,82 @@ def _head_table_end(lines: list, mask: list) -> int | None:
     return end
 
 
-def convert_links(base: Path, root: Path, by_anchor: dict,
-                  dry: bool = False) -> tuple[list, list]:
-    """`.md` 링크에 열쇠를 붙인다. 반환은 (고친 곳, 사람 판단이 필요한 곳).
+def convert_targets(base: Path, root: Path):
+    """전환이 훑는 파일 — `(파일, 루트 상대 경로)` 를 낸다.
 
-    🔴 «동기화» 와 같은 축을 돈다([체계 §5.3.1]<!--r813540782699-->) — `documents/` 밖에도 참조가 산다.
-       열쇠는 주석이라 배포된 자리에서도 깨지지 않는다. 경로를 «새로» 붙이는
-       부착과는 다르다([SR-63]).
+    🔴 «고른 파일» 이 대상 안인지 가르는 것도 이 목록이다 — 사본을 두면
+       훑는 자리와 맞대는 자리가 갈린다([DD-TT-04]<!--r525482671308-->).
     """
-    done, ask = [], []
     axes = [base] + [root / d for d in ("skills", "profiles", "directives")]
     for top in [d for d in axes if d.is_dir()]:
         for f in iter_docs(top):
             rel = f.relative_to(root).as_posix()
             if any(x in "/" + rel for x in SKIP_PARTS):
                 continue
-            raw = read_doc(f)
-            lines = raw.split(NL)
-            mask = fence_mask(lines)
-            # 🔴 생성 색인은 «통째» 가 아니다 — 머리글 표는 사람이 쓴다 ([체계 §5.2.4]<!--r105895485722-->).
-            #    `검사 D15` 가 2026-08-24(`v8.128`)에 파일 단위 면제를 걷었는데
-            #    이 도구만 파일 단위로 남아, 새 저장소마다 사람이 손으로 붙여야 했다.
-            limit = len(lines)
-            # 🔴 사람 칸을 가진 생성물은 «첫 표까지» 가 아니라 «생성 구간 밖» 전부다 (Q-315).
-            machine = _machine_lines(raw)
-            if _is_generated(raw) and machine is None:
-                end = _head_table_end(lines, mask)
-                if end is None:
-                    continue             # 머리글 표가 없다 — 손댈 자리가 없다
-                limit = end
-            hit = False
-            for i, line in enumerate(lines):
-                if i > limit:
-                    break                # 여기부터는 생성 구역이다
-                if machine and i in machine:
-                    continue             # 생성 구간 — 그 생성기의 것이다
-                # 🔴 «낱말» 이 아니라 «지시» 를 본다 — 본문이 `no_check` 를 설명할 수 있다.
-                _sp = directive_spans(line, "no_check")
-                if mask[i] or _sp is None:
-                    continue
-                line = mask_spans(line, _sp)   # 인접 — 그 구간만 가린다 (Q-104)
-                if RECORD_ROW.search(line):
-                    continue                 # 「대상」 기록 행 — 그때의 사실이다
-                bare = strip_code_spans(line)
-                edits = []
-                for m in PLAIN_LINK.finditer(bare):
-                    tgt = (f.parent / m["path"].split("#")[0]).resolve()
-                    num = by_anchor.get(tgt)
-                    if not num:
-                        continue             # 닻이 없는 목적지 — 규격상 «바닥» 이다
-                    if SEC_IN_TEXT.search(m["text"]):
-                        ask.append(f"{rel}:{i + 1} — 표시 글자가 절을 말한다: {m['text']}")
-                        continue             # 파일인지 절인지 사람이 가른다
-                    edits.append((m.end(), "<!--r" + num + "-->"))
-                # 🔴 «원문» 에 넣는다 — 가린 줄에 넣고 쓰면 인접 `no_check` 링크가 공백으로 써진다(2026-10-26 실측)
-                line = lines[i]
-                for at, ins in reversed(edits):
-                    line = line[:at] + ins + line[at:]
-                if edits:
-                    lines[i] = line
-                    hit = True
-                    done.append(f"{rel}:{i + 1}")
-            if hit and not dry:
-                f.write_bytes(NL.join(lines).encode("utf-8"))
+            yield f, rel
+
+
+def convert_links(base: Path, root: Path, by_anchor: dict,
+                  dry: bool = False, only: set | None = None) -> tuple[list, list]:
+    """`.md` 링크에 열쇠를 붙인다. 반환은 (고친 곳, 사람 판단이 필요한 곳).
+
+    🔴 «동기화» 와 같은 축을 돈다([체계 §5.3.1]<!--r813540782699-->) — `documents/` 밖에도 참조가 산다.
+       열쇠는 주석이라 배포된 자리에서도 깨지지 않는다. 경로를 «새로» 붙이는
+       부착과는 다르다([SR-63]).
+    🔴 `only` 가 있으면 그 루트 상대 경로만 고친다 — 고른 파일 밖은 바이트가 그대로다([SR-260]<!--r774861610766-->).
+    """
+    done, ask = [], []
+    for f, rel in convert_targets(base, root):
+        if only is not None and rel not in only:
+            continue
+        raw = read_doc(f)
+        lines = raw.split(NL)
+        mask = fence_mask(lines)
+        # 🔴 생성 색인은 «통째» 가 아니다 — 머리글 표는 사람이 쓴다 ([체계 §5.2.4]<!--r105895485722-->).
+        #    `검사 D15` 가 2026-08-24(`v8.128`)에 파일 단위 면제를 걷었는데
+        #    이 도구만 파일 단위로 남아, 새 저장소마다 사람이 손으로 붙여야 했다.
+        limit = len(lines)
+        # 🔴 사람 칸을 가진 생성물은 «첫 표까지» 가 아니라 «생성 구간 밖» 전부다 (Q-315).
+        machine = _machine_lines(raw)
+        if _is_generated(raw) and machine is None:
+            end = _head_table_end(lines, mask)
+            if end is None:
+                continue             # 머리글 표가 없다 — 손댈 자리가 없다
+            limit = end
+        hit = False
+        for i, line in enumerate(lines):
+            if i > limit:
+                break                # 여기부터는 생성 구역이다
+            if machine and i in machine:
+                continue             # 생성 구간 — 그 생성기의 것이다
+            # 🔴 «낱말» 이 아니라 «지시» 를 본다 — 본문이 `no_check` 를 설명할 수 있다.
+            _sp = directive_spans(line, "no_check")
+            if mask[i] or _sp is None:
+                continue
+            line = mask_spans(line, _sp)   # 인접 — 그 구간만 가린다 (Q-104)
+            if RECORD_ROW.search(line):
+                continue                 # 「대상」 기록 행 — 그때의 사실이다
+            bare = strip_code_spans(line)
+            edits = []
+            for m in PLAIN_LINK.finditer(bare):
+                tgt = (f.parent / m["path"].split("#")[0]).resolve()
+                num = by_anchor.get(tgt)
+                if not num:
+                    continue             # 닻이 없는 목적지 — 규격상 «바닥» 이다
+                if SEC_IN_TEXT.search(m["text"]):
+                    ask.append(f"{rel}:{i + 1} — 표시 글자가 절을 말한다: {m['text']}")
+                    continue             # 파일인지 절인지 사람이 가른다
+                edits.append((m.end(), "<!--r" + num + "-->"))
+            # 🔴 «원문» 에 넣는다 — 가린 줄에 넣고 쓰면 인접 `no_check` 링크가 공백으로 써진다(2026-10-26 실측)
+            line = lines[i]
+            for at, ins in reversed(edits):
+                line = line[:at] + ins + line[at:]
+            if edits:
+                lines[i] = line
+                hit = True
+                done.append(f"{rel}:{i + 1}")
+        if hit and not dry:
+            f.write_bytes(NL.join(lines).encode("utf-8"))
     return done, ask
 
 
@@ -1930,6 +1943,68 @@ def apply_refs(root: Path, tsv: Path) -> int:
     return 1 if skipped else 0
 
 
+def convert_anchor_map(root: Path, siblings: list[Path] | None = None) -> dict:
+    """전환이 붙일 번호 — 경로 → 파일 닻. 형제 루트의 파일 닻도 담는다.
+
+    🔴 경로가 형제 루트에 들면 그 루트의 파일 닻을 본다 (v8.250 · [SR-55]<!--r788271081410--> · [SDD_tag_tool §6]<!--r559592855795-->).
+       이 루트만 담으면 Top 에서 module 로 가는 링크가 «닻 없는 목적지» 로 읽혀 열쇠가 안 붙는다.
+    """
+    by_path = anchor_by_file(root / DOCS)
+    for q in siblings or []:
+        if q.resolve() != root.resolve():
+            for p, n in anchor_by_file(q / DOCS).items():
+                by_path.setdefault(p, n)
+    return by_path
+
+
+def convert_chosen(root: Path, chosen: list[str], dry: bool) -> int:
+    """고른 파일 안의 열쇠 없는 링크에만 열쇠를 붙인다 — 사전은 쓰지 않는다([DD-TT-04]<!--r525482671308--> · [SR-260]<!--r774861610766-->).
+
+    🔴 «먼저 다 맞대고, 그 다음 쓴다» — 경로 하나라도 없거나 대상 밖이면 아무 파일도 쓰지 않는다.
+       오타가 «0곳 고침» 으로 통과하면 손으로 맞출 링크를 놓친다.
+    🔴 사전을 쓰지 않는다 — 사전은 공유 파일이라 범위를 좁힌 부름이 쓰면 `--refs-only` 와 같은 까닭으로
+       [DD-DS-10]<!--r638945300112--> 와 어긋난다. 참조 수는 다음 전체 생성이 맞춘다.
+    """
+    roots = _doc_roots(root)
+    want = {Path(c.replace("\\", "/")).as_posix() for c in chosen}   # `./a.md` · `a\b.md` 도 같은 꼴로
+    # 루트마다 «그 루트 상대 경로 → 저장소 상대 경로»
+    plan: list[tuple[Path, set]] = []
+    seen: set = set()
+    for r in roots:
+        prefix = r.relative_to(root).as_posix()
+        prefix = "" if prefix == "." else prefix + "/"
+        mine = set()
+        for _f, rel in convert_targets(r / DOCS, r):
+            full = prefix + rel
+            if full in want:
+                mine.add(rel)
+                seen.add(full)
+        plan.append((r, mine))
+    bad = 0
+    for c in sorted(want - seen):
+        key = "gen_tags.file_missing" if not (root / c).is_file() else "gen_tags.file_out_of_scope"
+        print(DL.t(key, path=c), file=sys.stderr)
+        bad += 1
+    if bad:
+        print(DL.t("gen_tags.file_nothing_written", count=bad), file=sys.stderr)
+        return 1
+    total = 0
+    for r, mine in plan:
+        if not mine:
+            continue
+        prefix = r.relative_to(root).as_posix()
+        prefix = "" if prefix == "." else prefix + "/"
+        done, ask = convert_links(r / DOCS, r, convert_anchor_map(r, roots), dry=dry, only=mine)
+        total += len(done)
+        if dry:
+            for item in done:
+                print(DL.t("gen_tags.convert_at", item=prefix + item))
+        for item in ask:
+            print(DL.t("gen_tags.convert_ask", item=prefix + item), file=sys.stderr)
+    print(DL.t("gen_tags.convert_done", count=total) if total else DL.t("gen_tags.convert_none"))
+    return 0
+
+
 def main() -> int:
     DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser()
@@ -1953,6 +2028,10 @@ def main() -> int:
                     help=DL.t("gen_tags.help.apply_refs"))
     ap.add_argument("--convert-links", action="store_true", dest="convert",
                     help=DL.t("gen_tags.help.convert_links"))
+    # 🔴 «고른 파일» 로 좁힌다(`DD-TT-04` · SR-260) — 전환만 하고 사전을 쓰지 않는다.
+    ap.add_argument("--file", action="append", default=[], dest="only_files",
+                    metavar=DL.t("gen_tags.help.metavar_path"),
+                    help=DL.t("gen_tags.help.file"))
     ap.add_argument("--fuse-anchors", action="store_true", dest="fuse",
                     help=DL.t("gen_tags.help.fuse_anchors"))
     ap.add_argument("--plant-anchors", action="store_true", dest="plant",
@@ -1986,6 +2065,11 @@ def main() -> int:
         a.sync_refs = True
     if a.apply_refs:                                 # 🔴 쓰는 모드는 이것 하나만 한다 — 사전 · 참조 동기화를 함께 돌리지 않는다
         return apply_refs(root, Path(a.apply_refs))
+    if a.only_files:                                 # 🔴 좁힌 전환도 그것 하나만 한다 — 사전을 쓰지 않는다(DD-TT-04)
+        if not a.convert:
+            print(DL.t("gen_tags.file_needs_convert"), file=sys.stderr)
+            return 1
+        return convert_chosen(root, a.only_files, dry=a.check)
     if a.refs_only:                                  # 🔴 참조만 맞추는 것이라 `--sync-refs` 를 함께 뜻한다
         a.sync_refs = True
     # 🔴 루트가 여럿일 수 있다 ([SR-53] · 2026-08-26) — subtree 로 흡수한 module 이
@@ -2144,11 +2228,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     if a.convert:
         # 🔴 경로가 형제 루트에 들면 그 루트의 파일 닻을 본다 (v8.250 · [SR-55]<!--r788271081410--> · [SDD_tag_tool §6]<!--r559592855795-->).
         #    이 루트만 담으면 Top 에서 module 로 가는 링크가 «닻 없는 목적지» 로 읽혀 열쇠가 안 붙는다.
-        by_path = anchor_by_file(base)
-        for q in siblings or []:
-            if q.resolve() != root.resolve():
-                for p, n in anchor_by_file(q / DOCS).items():
-                    by_path.setdefault(p, n)
+        by_path = convert_anchor_map(root, siblings)
         done, ask = convert_links(base, root, by_path, dry=a.check)
         print(DL.t("gen_tags.convert_done", count=len(done))
               if done else DL.t("gen_tags.convert_none"))

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-04
+updated: 2026-12-05
 status: draft
 tag: t532428285252
 implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28, DD-TT-13]
@@ -60,6 +60,8 @@ source:
 **접두 제거는 끝났다** — [Phase 19](feature_task/phase_19.md)<!--r811432933846-->(2026-08-22).
 
 ## 변경이력
+
+- **2026-12-05** — [Phase 61](feature_task/phase_61.md)<!--r739521122985--> 을 열었다 — `--convert-links --file <경로>` 로 고른 파일만 전환하고 사전은 쓰지 않는다 · 대기열 [Q-561]<!--r775808010567--> · 설계 [DD-TT-04]<!--r525482671308-->(Claude Opus 5.5).
 
 - **2026-12-04 (6차)** — [Phase 60](feature_task/phase_60.md)<!--r696341163246--> 를 닫았다 — 완료 850차 · 대기열 [Q-563](../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> 닫음(Claude Opus 5.5).
 

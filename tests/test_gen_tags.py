@@ -1219,3 +1219,107 @@ def test_parallel_branch_without_refs_only_is_told(tmp_path: Path) -> None:
     r = _run(root, "--sync-refs")
     assert r.returncode == 0, r.stdout + r.stderr
     assert MA.has_parts(r.stdout + r.stderr, "gen_tags.parallel_branch"), r.stdout + r.stderr
+
+
+# ── 고른 파일로 좁힌 전환 (`--convert-links --file` · Q-561 · DD-TT-04 · SR-260) ──────
+#   🔴 계획 범위로 묶인 일은 저장소 전체를 고치는 전환을 쓸 수 없었다 — 2026-12-04 `energy_tower`
+#      문서 나누기에서 세 번 돌려 세 번 되돌렸다. 고른 파일 밖은 바이트가 그대로여야 한다.
+_LINKED = ("---\ntype: reference\nupdated: 2026-09-01\nstatus: reviewed\n---\n\n"
+           "## 1. 절 [별명{n}]<!--t33333333333{n}-->\n\n[지도](README.md) 를 본다.\n")
+
+
+def _narrow_repo(tmp: Path) -> Path:
+    root = _repo(tmp, {"README.md": _README_T,
+                       "a.md": _LINKED.format(n=1), "b.md": _LINKED.format(n=2)})
+    assert _run(root).returncode == 0          # 사전을 먼저 만든다
+    return root
+
+
+def _bytes(root: Path) -> dict:
+    return {p: (root / p).read_bytes() for p in ("documents/a.md", "documents/b.md", "documents/Tag.md")}
+
+
+def test_file_converts_only_the_chosen_file(tmp_path: Path) -> None:
+    """★ 고른 문서만 바뀌고, 다른 문서와 Tag 사전은 바이트 그대로다."""
+    root = _narrow_repo(tmp_path)
+    before = _bytes(root)
+    r = _run(root, "--convert-links", "--file", "documents/a.md")
+    assert r.returncode == 0, r.stdout + r.stderr
+    after = _bytes(root)
+    assert "[지도](README.md)<!--r111111111111-->" in after["documents/a.md"].decode("utf-8")
+    assert after["documents/b.md"] == before["documents/b.md"]
+    assert after["documents/Tag.md"] == before["documents/Tag.md"]
+
+
+def test_file_accepts_backslash_and_dot_forms(tmp_path: Path) -> None:
+    root = _narrow_repo(tmp_path)
+    r = _run(root, "--convert-links", "--file", r".\documents\a.md")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "<!--r111111111111-->" in (root / "documents/a.md").read_text(encoding="utf-8")
+
+
+def test_missing_file_writes_nothing_and_fails(tmp_path: Path) -> None:
+    """★ 없는 경로가 하나라도 있으면 고른 다른 파일도 쓰지 않는다 — 실패 코드 · 경로가 출력에 나온다."""
+    root = _narrow_repo(tmp_path)
+    before = _bytes(root)
+    r = _run(root, "--convert-links", "--file", "documents/a.md", "--file", "documents/nope.md")
+    assert r.returncode == 1
+    assert MA.has_parts(r.stderr, "gen_tags.file_missing")
+    assert "documents/nope.md" in r.stderr
+    assert MA.has_parts(r.stderr, "gen_tags.file_nothing_written")
+    assert _bytes(root) == before
+
+
+def test_file_outside_the_scan_fails(tmp_path: Path) -> None:
+    """있는 파일이라도 전환이 훑지 않는 자리면 «대상 밖» 이다 — 0곳 고침으로 통과하지 않는다."""
+    root = _narrow_repo(tmp_path)
+    (root / "notes").mkdir()
+    (root / "notes" / "x.md").write_bytes(b"[map](../documents/README.md)\n")
+    r = _run(root, "--convert-links", "--file", "notes/x.md")
+    assert r.returncode == 1
+    assert MA.has_parts(r.stderr, "gen_tags.file_out_of_scope")
+    assert (root / "notes" / "x.md").read_bytes() == b"[map](../documents/README.md)\n"
+
+
+def test_file_with_check_prints_places_and_writes_nothing(tmp_path: Path) -> None:
+    root = _narrow_repo(tmp_path)
+    before = _bytes(root)
+    r = _run(root, "--convert-links", "--file", "documents/a.md", "--check")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "documents/a.md:9" in r.stdout
+    assert "documents/b.md" not in r.stdout
+    assert _bytes(root) == before
+
+
+def test_file_without_convert_links_fails(tmp_path: Path) -> None:
+    root = _narrow_repo(tmp_path)
+    before = _bytes(root)
+    r = _run(root, "--file", "documents/a.md")
+    assert r.returncode == 1
+    assert MA.has_parts(r.stderr, "gen_tags.file_needs_convert")
+    assert _bytes(root) == before
+
+
+def test_without_file_the_whole_repository_converts(tmp_path: Path) -> None:
+    """고르지 않고 부르면 두 문서가 함께 바뀐다 — 종전 동작."""
+    root = _narrow_repo(tmp_path)
+    assert _run(root, "--convert-links").returncode == 0
+    for p in ("documents/a.md", "documents/b.md"):
+        assert "<!--r111111111111-->" in (root / p).read_text(encoding="utf-8")
+
+
+def test_narrowed_conversion_leaves_the_dictionary_for_the_next_full_run(tmp_path: Path) -> None:
+    """사전은 다음 전체 생성이 맞춘다 — `--refs-only` 와 같은 성질이다.
+
+    좁힌 전환 뒤 참조 수가 하나 늘어 `--check` 가 «사전이 낡았다» 로 운다.
+    인자 없이 한 번 돌리면 맞고, 그 뒤 `--check` 가 조용하다 — doc-work 의 생성기 차례가 그 자리다.
+    """
+    root = _narrow_repo(tmp_path)
+    assert _run(root, "--convert-links", "--file", "documents/a.md").returncode == 0
+    stale = _run(root, "--check")
+    assert stale.returncode == 1, stale.stdout + stale.stderr
+    docs = {p: p.read_bytes() for p in (root / "documents").rglob("*.md") if p.name != "Tag.md"}
+    assert _run(root).returncode == 0
+    assert _run(root, "--check").returncode == 0
+    # 🔴 인자 없는 실행은 사전 «만» 쓴다 — 문서 본문 · 참조 경로는 그대로다(안내가 기대는 성질)
+    assert {p: p.read_bytes() for p in docs} == docs

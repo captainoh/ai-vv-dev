@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-04
+updated: 2026-12-05
 status: reviewed
 tag: t471284716543
 entrypoint: directory
@@ -643,6 +643,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-12-05** — 생성기 깊이 보기(043)의 `--convert-links` 칸에 `--file` 로 좁힌 전환 한 마디(대기열 `Q-561` · Phase 61 · Claude Opus 5.5).
 
 - **2026-12-04 (2차)** — 코드 표 `D` 행을 `D72` 까지 — 사슬 문서 본문의 추적 ID 에 참조 Tag 가 없다(Phase 313 · Claude Opus 5.5 · 작업자 AI 세션).
 

@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-12-04
+updated: 2026-12-05
 status: draft
 ---
 
@@ -64,7 +64,7 @@ python scripts/gen_completed_index.py  --root <루트>      # 완료 색인 — 
 python scripts/gen_code_map_index.py   --root <루트>      # 지도 색인 — 씨앗이 있는 루트만
 python scripts/gen_undecided.py        --root <루트>      # «미정» 목록 — 자기 metrics 생성기가 있는 루트 · 표지가 그대로인 흡수 module 은 건드리지 않는다
 python scripts/gen_works_index.py      --root <루트>      # Works 색인
-python scripts/gen_tags.py --root <루트> --convert-links  # 전환 — 열쇠 없는 .md 링크
+python scripts/gen_tags.py --root <루트> --convert-links  # 전환 — 열쇠 없는 .md 링크 · 계획 범위로 묶인 일이면 `--file <경로>` 로 좁힌다(아래)
 python scripts/gen_tags.py --root <루트> --fuse-anchors   # 접기 — 한 줄의 표시가 같은 닻 여럿을 하나로
 python scripts/gen_tags.py --root <루트> --check          # 🔴 물음 — 지우기 «전» 에 (아래)
 python scripts/gen_tags.py --root <루트> --sync-refs      # 동기화 — 별명·경로
@@ -78,6 +78,12 @@ pwsh install/sync_all.ps1                                # 배포 — copy 사�
 본보기 줄은 지운 행 대신 그 줄에 `tag:no_check` 를 단다 — 안 달면 다음 후보에 또 나온다.
 **링크 표시 글자 안의 ID 는 후보로 나오지 않는다** — 표준 오류의 자리마다 글자를 그대로 두고 그 링크 «뒤» 에 `[ID]<!--r번호-->` 를 손으로 붙인다(안에 넣으면 `검사 D15` · 체계 `v8.337`). <!--tag:no_check-->
 **줄임꼴의 뒤쪽 번호는 «구분자부터» 바꾸는 후보로 나온다** — `·15` → `·[SR-15]<!--r번호-->`. 같은 줄 앞쪽의 같은 숫자를 건드리지 않게 하려는 꼴이니 «지금 글자» 칸에서 구분자를 지우지 않는다(체계 `v8.338`). <!--tag:no_check-->
+
+**계획 범위로 묶인 일에서는 전환을 고른 파일로 좁힌다**(2026-12-05 · `Q-561`).
+`--convert-links --file <경로>`(여러 번 줄 수 있다)는 고른 파일만 고치고 사전은 쓰지 않는다 — 그 뒤 인자 없이 `gen_tags` 를 한 번 돌려 사전을 맞춘다.
+사전은 생성물이라 계획 밖 문서를 바꾸지 않는다.
+병렬 묶음이면 사전은 들이기 단계의 공유 파일이라 그때 맞춘다 — 그 전까지 `check_all` 10단계가 운다.
+없거나 대상 밖인 경로를 주면 아무것도 쓰지 않고 실패한다. 규격은 [DD-TT-04]<!--r525482671308--> 가 갖는다.
 
 **사람 칸은 심기 «뒤» · `--sync-refs` «앞» 이다**(2026-09-14 · `Q-250`).
 심어야 사전에 그 행이 생기고, `--sync-refs` 는 **한 실행 안에서 사람 칸을 먼저 읽어** 별명을 만들고 참조에 민다.
@@ -122,6 +128,8 @@ pwsh install/sync_all.ps1                                # 배포 — copy 사�
 **번호를 «고치는» 쪽이 아니라 «맞추는» 쪽을 고른다** — 참조가 여럿이면 닻을 되돌린다.
 
 ## 변경이력
+
+- **2026-12-05** — 전환을 고른 파일로 좁히는 `--file` 한 문단 · 차례 표의 전환 줄에 한 마디 — 사전은 그 뒤 인자 없는 `gen_tags` 한 번으로 맞춘다(대기열 `Q-561` · Phase 61 · Claude Opus 5.5).
 
 - **2026-12-04 (3차)** — 줄임꼴의 뒤쪽 번호는 구분자부터 바꾸는 후보로 나온다는 한 줄(대기열 `Q-563` · Phase 315 · Claude Opus 5.5).
 

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-04
+updated: 2026-12-05
 status: reviewed
 tag: t888072314972
 source:
@@ -480,6 +480,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 | 뽑기 | `--mint <개수>` | 새 닻 번호가 필요할 때 |
 | 심기 | `--plant-anchors` | 닻이 없는 문서에 |
 | 전환 | `--convert-links` | 열쇠 없는 링크에 |
+| 좁힌 전환 | `--convert-links --file <경로>` | 고른 파일만 고치고 사전은 쓰지 않는다 — 그 뒤 인자 없이 `gen_tags` 한 번으로 사전을 맞춘다 · 없거나 대상 밖 경로는 아무것도 쓰지 않고 실패 |
 | 접기 | `--fuse-anchors` | 한 줄에 표시가 같은 닻이 여럿일 때 |
 | 물음 | `--check` | 어긋남을 재기만 한다 · `--sync-refs --check` 는 참조마다 «파일:줄 — 지금 → 맞출» 을 찍는다 |
 | 맞추기 | `--sync-refs`(옛 이름 `--sync-skills`) | 별명·경로를 고친다 · 사전의 사람 칸(꼬리)을 참조에 민다 |
@@ -546,6 +547,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-05** — `gen_tags` 갈래 표에 «좁힌 전환»(`--convert-links --file`) 한 행. 경위: 대기열 `Q-561` · Phase 61(Claude Opus 5.5).
 
 - **2026-12-04 (2차)** — `OC-0006` 행에 `--suggest-refs` · `--apply-refs` · `검사 D72` 를 더하고 `gen_tags` 모드 표에 «고른 행 적용» 한 줄 — 사슬 문서 본문의 추적 ID 를 참조 Tag 로(Phase 313 · Claude Opus 5.5).
 

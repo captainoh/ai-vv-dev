@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 참조 맞추기의 범위(`Q-565`) | 작업 — SyRS · SDD 층 끝 · 코드 층 | [진척](Works/sync_refs_scope_q565/work_task.md)<!--r903520910924--> |
+| 참조 맞추기의 범위(`Q-565`) | 작업 — 코드 층 끝 · 닫기 대기 | [진척](Works/sync_refs_scope_q565/work_task.md)<!--r903520910924--> · [Phase 62](Implementation/tag_tool/gen_tags/feature_task/phase_62.md)<!--r527012648618--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

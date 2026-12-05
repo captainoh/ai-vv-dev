@@ -690,6 +690,7 @@ tag: t489237488650
 | `surface_sweep_after_body` | [본문 전달 뒤 첫 전수의 지적 가르기](surface_sweep_after_body/walkthrough.md)<!--r870701817974--> | 2026-09-01 |
 | `sweep_leftover_words_q545` | [스윕 밖에 남은 옛 말 둘을 고친다 `Q-545`](sweep_leftover_words_q545/walkthrough.md)<!--r460796899757--> | 2026-12-03 |
 | `sync_refs_edit_order` | [참조 맞추기가 한 줄의 고침 여럿을 «위치 순서» 로 적용하게 한다](sync_refs_edit_order/walkthrough.md)<!--r638380600730--> | 2026-10-23 |
+| `sync_refs_scope_q565` | [참조 맞추기의 범위 `Q-565`](sync_refs_scope_q565/walkthrough.md)<!--r997705376123--> | 2026-12-05 |
 | `syrs_011_split` | [SyRS `011_compliance_watch` 나누기](syrs_011_split/walkthrough.md)<!--r523664163663--> | 2026-11-26 |
 | `syrs_changelog_split` | [`SyRS` 변경이력 분리](syrs_changelog_split/walkthrough.md)<!--r243325201963--> | 2026-08-08 |
 | `syrs_flat_form_and_template_sync` | [`SyRS` 평면 형식 고정과 작성예시 정비](syrs_flat_form_and_template_sync/walkthrough.md)<!--r666715996646--> | 2026-09-11 |

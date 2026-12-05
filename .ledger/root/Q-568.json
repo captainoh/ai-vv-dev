@@ -1,0 +1,9 @@
+{
+  "alias": "Q-568",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261205-4",
+  "issued_at": "2026-12-05T11:45:19",
+  "by": "local_ffbf60e6-fefe-49e3-9935-1670cc346255",
+  "purpose": "export_public.py:1305 조건식 뒤 갈래 export.push_logged 에 copied= 가 남는 값"
+}

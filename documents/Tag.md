@@ -942,10 +942,11 @@ tag: t299259570106
 | Q-562 | `534670422049` | Q-562 |  | 수동 | [entry_2026-12-04_q562_link_text_trace_id.md](Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md) | (파일) | 19 |
 | Q-563 | `714202368572` | Q-563 |  | 수동 | [entry_2026-12-04_q563_short_form_trace_id.md](Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md) | (파일) | 27 |
 | Q-564 | `137138137787` | Q-564 |  | 수동 | [entry_2026-12-05_q561_q564_convert_links_scope.md](Project_Task/completed_841_870/entry_2026-12-05_q561_q564_convert_links_scope.md) | 852차 · 2026-12-05 — 링크 전환을 고른 파일로… | 7 |
-| Q-565 | `791877624313` | Q-565 |  | 수동 | [entry_2026-12-05_q565_sync_refs_scope.md](Project_Task/completed_841_870/entry_2026-12-05_q565_sync_refs_scope.md) | (파일) | 8 |
-| Q-566 | `165177664207` | Q-566 |  | 수동 | [entry_2026-12-05_q566_q559_w4_scope_message_args.md](Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md) | (파일) | 12 |
-| Q-567 | `814115677313` | Q-567 |  | 수동 | [entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md](Project_Task/completed_841_870/entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md) | (파일) | 10 |
+| Q-565 | `791877624313` | Q-565 |  | 수동 | [entry_2026-12-05_q565_sync_refs_scope.md](Project_Task/completed_841_870/entry_2026-12-05_q565_sync_refs_scope.md) | (파일) | 10 |
+| Q-566 | `165177664207` | Q-566 |  | 수동 | [entry_2026-12-05_q566_q559_w4_scope_message_args.md](Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md) | (파일) | 13 |
+| Q-567 | `814115677313` | Q-567 |  | 수동 | [entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md](Project_Task/completed_841_870/entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md) | (파일) | 11 |
 | Q-568 | `307806015327` | Q-568 |  | 수동 | [entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md](Project_Task/completed_841_870/entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md) | 855차 · 2026-12-05 — 장부가 «판 올림 예측»… | 6 |
+| Q-569 | `405817062434` | Q-569 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 52 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |

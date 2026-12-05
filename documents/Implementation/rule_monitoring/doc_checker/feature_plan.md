@@ -641,7 +641,9 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-12-05 (7차)** — [Phase 324](feature_task/phase_324.md)<!--r391928589333--> 을 열었다 — 장부가 «판 올림 예측» 행을 이름 그대로 고른다 · 대기열 [Q-567]<!--r814115677313-->(Claude Opus 5.5).
+- **2026-12-05 (8차)** — [Phase 324](feature_task/phase_324.md)<!--r391928589333--> 을 닫았다 — 완료 855차 · 대기열 `Q-567` 닫음(Claude Opus 5.5).
+
+- **2026-12-05 (7차)** — [Phase 324](feature_task/phase_324.md)<!--r391928589333--> 을 열었다 — 장부가 «판 올림 예측» 행을 이름 그대로 고른다 · 대기열 [Q-567](../../../Project_Task/completed_841_870/entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md)<!--r814115677313-->(Claude Opus 5.5).
 
 - **2026-12-05 (6차)** — [Phase 323](feature_task/phase_323.md)<!--r730827641532--> 을 닫았다 — 완료 854차 · 대기열 `Q-566` 닫음(Claude Opus 5.5).
 

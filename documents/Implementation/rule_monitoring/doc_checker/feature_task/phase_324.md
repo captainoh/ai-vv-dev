@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-05
-status: draft
+status: closed
 tag: t391928589333
 ---
 
@@ -11,10 +11,10 @@ tag: t391928589333
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [323](phase_323.md)<!--r730827641532--> · 경위: 조율형 — [`Q-567` · `Q-568` 계획서](../../../../Works/ledger_edition_row_push_log_q567_q568/work_plan.md)<!--r716325217147--> |
-| **대기열** | [Q-567]<!--r814115677313--> |
+| **대기열** | [Q-567](../../../../Project_Task/completed_841_870/entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md)<!--r814115677313--> |
 | **이행** | 감시 설계 [DD-RM-81]<!--r429800395921--> 의 «행 이름» 구절 — «판 올림 예측» 은 이름이 «같은» 행 |
 | **변경 대상** | `scripts/number_ledger.py`(`_named_cells` 새로 · `plan_bumps` · `plan_targets` 가 그것을 쓴다) · `tests/test_number_ledger.py`(`test_edition_row_found_by_exact_name`) |
-| **상태** | 코드 층 — 닫기에서 닫는다 |
+| **상태** | **닫았다**(2026-12-05) — [완료 855차](../../../../Project_Task/completed_841_870/entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md)<!--r814115677313--> |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -43,6 +43,8 @@ tag: t391928589333
 `EnglishRowNames` · `test_edition_read_from_first_phrase` · «변경 대상» 시험은 그대로 통과한다.
 
 ## 변경이력
+
+- **2026-12-05 (닫기)** — 닫았다 — 완료 855차. Claude (Opus 5.5).
 
 - **2026-12-05** — 열었다(코드 층) — 대기열 `Q-567` 안 (가)(조정자 «Q-567 묶음 계획 승인» · «Q-567 SDD 승인»). Claude (Opus 5.5).
 

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-05
-status: draft
+status: closed
 tag: t716325217147
 ---
 
@@ -10,10 +10,10 @@ tag: t716325217147
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | [Q-567]<!--r814115677313--> · [Q-568]<!--r307806015327--> — 착수에서 예정 행을 지우고 두 닻을 이 문서 3 절 · 4 절 제목으로 옮겼다(선례 `Q-566` 묶음) |
-| **이 걸음** | 착수 — 조정자 «Q-567 묶음 계획 승인» · «Q-567 착수 들이기 시작»(2026-12-05) — 물음 넷 권고대로 · 위임 «Q-567 와 Q-568 를 진행하고자 함» · «위임 같음» · 다음은 멈춤 «SDD» |
+| **대기열** | [Q-567](../../Project_Task/completed_841_870/entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md)<!--r814115677313--> · [Q-568]<!--r307806015327--> — 착수에서 예정 행을 지우고 두 닻을 이 문서 3 절 · 4 절 제목으로 옮겼다 · 닫기에서 완료 855차로 넘겼다 |
+| **이 걸음** | **닫았다**(2026-12-05) — [완료 855차](../../Project_Task/completed_841_870/entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md)<!--r814115677313--> · `f5ed42ab`(착수) · `4b16bc2f`(SDD) · `8ed57e23`(`Q-567` 코드) · `abe3eafb`(`Q-568` 코드) · 닫기 커밋 · 다음은 멈춤 «묶음 닫기»(조정자 확인 뒤 들이기) |
 | **차례** | `Q-567` → `Q-568` — 고치는 파일이 겹치지 않는다(아래 «변경 대상») · 사슬 층은 `Q-567` 의 SDD 하나뿐이라 그 멈춤을 먼저 지난다 |
-| **변경 대상** | 계획 단계 — `documents/Works/ledger_edition_row_push_log_q567_q568/work_plan.md` · `documents/Works/ledger_edition_row_push_log_q567_q568/work_task.md` · `documents/Works/ledger_edition_row_push_log_q567_q568/walkthrough.md` · `documents/Project_Task.md`(착수 때 «진행 중» 한 줄 · 예정 `Q-567` · `Q-568` 행 지움)<br>`Q-567` — `scripts/number_ledger.py` · `tests/test_number_ledger.py` · `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(생성물 색인) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_324.md`(새로)<br>`Q-568` — `scripts/export_public.py` · `tests/test_message_catalog.py`(`ValuedCalls` 설명 글의 보기 하나) · `documents/Implementation/deploy/public_export/feature_plan.md` · `documents/Implementation/deploy/public_export/feature_task.md`(생성물 색인) · `documents/Implementation/deploy/public_export/feature_task/phase_19.md`(새로) |
+| **변경 대상** | 계획 단계 — `documents/Works/ledger_edition_row_push_log_q567_q568/work_plan.md` · `documents/Works/ledger_edition_row_push_log_q567_q568/work_task.md` · `documents/Works/ledger_edition_row_push_log_q567_q568/walkthrough.md` · `documents/Project_Task.md`(착수 때 «진행 중» 한 줄 · 예정 `Q-567` · `Q-568` 행 지움) · 닫기에서 닻이 완료 855차로 옮기며 경로를 얻는 853차 문서 둘 `documents/Project_Task/completed_841_870/entry_2026-12-05_q565_sync_refs_scope.md` · `documents/Works/sync_refs_scope_q565/walkthrough.md`(각 한 줄 · `--sync-refs --file` 로 그 둘만 · 조정자 «Q-567 닫기 계획 밖 — (가)»)<br>`Q-567` — `scripts/number_ledger.py` · `tests/test_number_ledger.py` · `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(생성물 색인) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_324.md`(새로)<br>`Q-568` — `scripts/export_public.py` · `tests/test_message_catalog.py`(`ValuedCalls` 설명 글의 보기 하나) · `documents/Implementation/deploy/public_export/feature_plan.md` · `documents/Implementation/deploy/public_export/feature_task.md`(생성물 색인) · `documents/Implementation/deploy/public_export/feature_task/phase_19.md`(새로) |
 | **판 올림 예측** | 안 올림 — 둘 다 · 장부의 `schedule` 은 조정자가 부르는 명령이고 `check_all` 이 부르지 않는다 · 내보내기 알림은 이 저장소 안의 것이다(6 절 · 확신도: 높다고 본다 — 규격 본문을 안 고친다는 전제) |
 | **판 올림 때 더할 파일** | 권고대로면 없다 — 판을 올리지 않는다(6 절) · 올리게 되면 `doc-edition` §A 여덟 걸음이 정하는 파일 · 이 행은 «판 올림 예측» 행 «뒤» 에 둔다 — `Q-567` 이 고치기 전까지는 앞에 두면 장부가 이 행을 읽는다(2.1 절) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인(`documents/Project_Task/completed_841_870.md` · 그 폴더의 새 항목 파일) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌(`documents/Tag.md` · `documents/documentation_system/Tag.md`) · 신선도 기준선(`documents/.doc_provenance.json`) |
@@ -77,7 +77,7 @@ tag: t716325217147
 - `tests/test_message_catalog.py:191` — `ValuedCalls` 설명 글이 이 자리를 «남는 값은 허용한다» 의 보기로 든다. 남는 값 허용은 `Q-566` 묶음의 결정이다(조정자 «Q-566 묶음 계획 승인» — 안 (가) · 남는 값 허용).
 - `SyRS`(`SR-164` · `SR-165`) · 설계에 이 알림의 인자를 적은 자리는 없다(grep `push_logged` — 코드 · 사전 · 시험 · 닫힌 작업 문서뿐).
 
-## 3. `Q-567` — «판 올림 예측» 행을 이름 그대로 고른다 [Q-567]<!--t814115677313-->
+## 3. `Q-567` — «판 올림 예측» 행을 이름 그대로 고른다
 
 ### 3.1 방안 비교
 
@@ -106,7 +106,7 @@ tag: t716325217147
 1. 안 (가)로 가나 — 도우미를 «변경 대상» 과 함께 쓰는 것까지.
 2. «제공 · 필요» · «사슬 항목» 의 «포함» 은 그대로 둔다 — 지금 걸리는 실측이 없고, 그 두 행은 이름에 낱말 둘(«제공» · «필요»)이 «함께» 드는 규칙이라 (가)로 바꾸면 규범이 달라진다. 맞나.
 
-## 4. `Q-568` — 뒤 갈래에 남는 값을 넘기지 않는다 [Q-568]<!--t307806015327-->
+## 4. `Q-568` — 뒤 갈래에 남는 값을 넘기지 않는다
 
 ### 4.1 방안 비교
 
@@ -180,7 +180,15 @@ tag: t716325217147
    - 지시서대로 그 파일은 조정자의 결정 전에는 고치지 않는다.
 4. 항목을 빼야 할 판단 — 없다. 두 항목 모두 고치는 파일이 겹치지 않고, 사슬 층은 `Q-567` 의 SDD 한 구절뿐이다.
 
+## 결과
+
+- `Q-567` — 안 (가) · 설계 [DD-RM-81]<!--r429800395921--> «행 이름» 구절 · `_named_cells` 를 «변경 대상» 과 함께 쓴다 · 시험 먼저 · 장부 시험 85 통과 · Phase `doc_checker` 324.
+- `Q-568` — 안 (가) · 호출 둘로 · `ValuedCalls` 설명 글의 보기만 걷음 · 남는 값 0 · Phase `public_export` 19.
+- 판 — 안 올림(6 절 네 갈래 그대로) · 남은 것 없음 · 경위는 [walkthrough](walkthrough.md)<!--r399236633967-->.
+
 ## 변경이력
+
+- **2026-12-05 (3차)** — 닫기 — «이 걸음» 행 · 결과 절 · 닻을 완료 855차로(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-05 (2차)** — 착수 — 조정자 «Q-567 묶음 계획 승인» 을 9 절에 · 위임 원문을 1 절 · «승인» 행에 · 닻을 3 · 4 절 제목으로(Claude Opus 5.5 · 작업자 AI 세션).
 

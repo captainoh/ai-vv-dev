@@ -485,6 +485,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 | 물음 | `--check` | 어긋남을 재기만 한다 · `--sync-refs --check` 는 참조마다 «파일:줄 — 지금 → 맞출» 을 찍는다 |
 | 맞추기 | `--sync-refs`(옛 이름 `--sync-skills`) | 별명·경로를 고친다 · 사전의 사람 칸(꼬리)을 참조에 민다 |
 | 참조만 맞추기 | `--sync-refs --refs-only` | 병렬 묶음의 작업 단계 — 사전(공유 파일)은 쓰지 않는다 |
+| 좁힌 맞추기 | `--sync-refs --file <경로>` | 고른 파일의 참조만 맞추고 사전은 쓰지 않는다 · 맞출 것이 남은 다른 파일은 «파일:줄» 로 찍고 실패 · 없거나 대상 밖 경로는 아무것도 쓰지 않고 실패 |
 | 조회 | `--context r<번호>` | 그 절에 무엇이 적혔나 — 본문과 이웃까지 한 번에(`--lines` · `--neighbors` 로 상한) |
 | 조회(자리만) | `--resolve r<번호>` | 이 번호가 어느 파일·절인가 |
 | 조회(대기열) | `--next-queue` | 새 대기열 항목의 번호 — 발급 최대를 «닻» 으로 센다 |
@@ -547,6 +548,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-05 (2차)** — `gen_tags` 갈래 표에 «좁힌 맞추기»(`--sync-refs --file`) 한 행. 경위: 대기열 `Q-565` · Phase 62(Claude Opus 5.5).
 
 - **2026-12-05** — `gen_tags` 갈래 표에 «좁힌 전환»(`--convert-links --file`) 한 행. 경위: 대기열 `Q-561` · Phase 61(Claude Opus 5.5).
 

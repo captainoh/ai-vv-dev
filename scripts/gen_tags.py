@@ -1238,11 +1238,16 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               infer: bool = False,
               cands: list | None = None,
               by_self: dict | None = None,
-              diffs: list | None = None) -> tuple[list[str], list[str]]:
+              diffs: list | None = None,
+              only: set | None = None,
+              left: list | None = None) -> tuple[list[str], list[str]]:
     """`SYNC_DIRS` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
 
     `diffs` 를 넘기면 참조마다 (파일, 줄, 지금 표기, 맞출 표기)를 모은다 — 물음이 «어디를 어떻게» 를 찍는다
     ([SDD_tag_tool §4]<!--r525482671308--> · Q-453). 반환형은 그대로라 부르는 곳이 안 깨진다.
+
+    `only` 가 있으면 그 루트 상대 경로만 쓰고, 맞출 것이 남은 다른 파일은 쓰지 않고 `left` 에 모은다
+    ([SR-261]<!--r179329797215--> · Q-565) — 남은 참조는 확정된 고침이라 알려야 한다. `diffs` 에는 둘 다 든다.
 
     🔴 열쇠는 «숨은 번호» 다 — 절 번호와 이름이 둘 다 파생값이라
        절이 이사하면 `§1.2` → `§1.5` 까지 따라 바뀐다.
@@ -1251,28 +1256,17 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
     🔴 코드 펜스 안은 손대지 않는다 — `_live_text()` 는 «줄 수» 만 유지하므로 줄 단위로 쓴다.
     🔴 대상 폴더가 없으면 조용히 건너뛴다 — 없는 저장소를 울리면 [체계 §5.6.3]<!--r384691331686--> 의 경보 피로다.
     """
-    targets = [d for d in (root / n for n in SYNC_DIRS) if d.is_dir()]
-    if not targets:
+    if not any((root / n).is_dir() for n in SYNC_DIRS):
         return [], []
     mark_key = _mark_key_ref(root)
     changed: list[str] = []
     dead: list[str] = []
-    seen_paths: set = set()
-    for base in targets:
-      for path in iter_docs(base):
-          if path in seen_paths or path.name == INDEX:
-              continue                      # 사전은 생성물이다
-          head = path.read_bytes()[:400].decode('utf-8', 'replace')
-          mt = FM_TYPE.search(head)
-          kind = mt.group(1) if mt else None
-          if kind in GENERATED and kind not in PARTIAL:
-              continue                      # 색인도 생성물이다
-          seen_paths.add(path)
+    # 🔴 본문이 한 겹 더 깊은 것은 두 겹 loop 를 `sync_targets` 로 뽑으며 본문을 옮기지 않아서다(Q-565 · diff 를 작게).
+    for path, rel, kind in sync_targets(root):
           text = read_doc(path)
           machine = PARTIAL[kind](text) if kind in PARTIAL else set()
           lines = text.split(NL)
           live = _live_text(text).split(NL)
-          rel = path.relative_to(root).as_posix()
           hit = False
           _sp_cache: dict = {}
 
@@ -1432,10 +1426,34 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                       diffs.extend((rel, i + 1, old, new) for old, new in ref_changes(raw_line, edits))
           if not hit:
               continue
+          if only is not None and rel not in only:
+              if left is not None:
+                  left.append(rel)          # 고르지 않았다 — 쓰지 않고 알린다(SR-261)
+              continue
           if not dry:
               path.write_bytes(NL.join(lines).encode("utf-8"))
           changed.append(rel)
     return changed, dead
+
+
+def sync_targets(root: Path):
+    """동기화가 훑는 파일 — `(파일, 루트 상대 경로, frontmatter 종류)` 를 낸다.
+
+    🔴 «고른 파일» 이 대상 안인지 가르는 것도 이 목록이다 — 사본을 두면
+       훑는 자리와 맞대는 자리가 갈린다([DD-TT-04]<!--r525482671308--> · Q-565).
+    """
+    seen: set = set()
+    for base in [d for d in (root / n for n in SYNC_DIRS) if d.is_dir()]:
+        for path in iter_docs(base):
+            if path in seen or path.name == INDEX:
+                continue                      # 사전은 생성물이다
+            head = path.read_bytes()[:400].decode('utf-8', 'replace')
+            mt = FM_TYPE.search(head)
+            kind = mt.group(1) if mt else None
+            if kind in GENERATED and kind not in PARTIAL:
+                continue                      # 색인도 생성물이다
+            seen.add(path)
+            yield path, path.relative_to(root).as_posix(), kind
 
 
 sync_skills = sync_refs   # 옛 이름 — 부르는 곳이 남아 있을 수 있다(인자 `--sync-skills` 와 같은 방식)
@@ -1957,15 +1975,13 @@ def convert_anchor_map(root: Path, siblings: list[Path] | None = None) -> dict:
     return by_path
 
 
-def convert_chosen(root: Path, chosen: list[str], dry: bool) -> int:
-    """고른 파일 안의 열쇠 없는 링크에만 열쇠를 붙인다 — 사전은 쓰지 않는다([DD-TT-04]<!--r525482671308--> · [SR-260]<!--r774861610766-->).
+def match_chosen(root: Path, roots: list[Path], chosen: list[str], targets) -> list[tuple[Path, set]] | None:
+    """고른 경로를 루트마다 «그 루트 상대 경로» 집합으로 맞댄다 — 하나라도 안 맞으면 알리고 None.
 
+    `targets(r)` 는 그 모드가 훑는 루트 상대 경로를 낸다(전환 · 동기화가 저마다 자기 목록을 준다).
     🔴 «먼저 다 맞대고, 그 다음 쓴다» — 경로 하나라도 없거나 대상 밖이면 아무 파일도 쓰지 않는다.
-       오타가 «0곳 고침» 으로 통과하면 손으로 맞출 링크를 놓친다.
-    🔴 사전을 쓰지 않는다 — 사전은 공유 파일이라 범위를 좁힌 부름이 쓰면 `--refs-only` 와 같은 까닭으로
-       [DD-DS-10]<!--r638945300112--> 와 어긋난다. 참조 수는 다음 전체 생성이 맞춘다.
+       오타가 «0곳 고침» 으로 통과하면 손으로 맞출 링크를 놓친다([DD-TT-04]<!--r525482671308-->).
     """
-    roots = _doc_roots(root)
     want = {Path(c.replace("\\", "/")).as_posix() for c in chosen}   # `./a.md` · `a\b.md` 도 같은 꼴로
     # 루트마다 «그 루트 상대 경로 → 저장소 상대 경로»
     plan: list[tuple[Path, set]] = []
@@ -1974,7 +1990,7 @@ def convert_chosen(root: Path, chosen: list[str], dry: bool) -> int:
         prefix = r.relative_to(root).as_posix()
         prefix = "" if prefix == "." else prefix + "/"
         mine = set()
-        for _f, rel in convert_targets(r / DOCS, r):
+        for rel in targets(r):
             full = prefix + rel
             if full in want:
                 mine.add(rel)
@@ -1987,6 +2003,19 @@ def convert_chosen(root: Path, chosen: list[str], dry: bool) -> int:
         bad += 1
     if bad:
         print(DL.t("gen_tags.file_nothing_written", count=bad), file=sys.stderr)
+        return None
+    return plan
+
+
+def convert_chosen(root: Path, chosen: list[str], dry: bool) -> int:
+    """고른 파일 안의 열쇠 없는 링크에만 열쇠를 붙인다 — 사전은 쓰지 않는다([DD-TT-04]<!--r525482671308--> · [SR-260]<!--r774861610766-->).
+
+    🔴 사전을 쓰지 않는다 — 사전은 공유 파일이라 범위를 좁힌 부름이 쓰면 `--refs-only` 와 같은 까닭으로
+       [DD-DS-10]<!--r638945300112--> 와 어긋난다. 참조 수는 다음 전체 생성이 맞춘다.
+    """
+    roots = _doc_roots(root)
+    plan = match_chosen(root, roots, chosen, lambda r: (rel for _f, rel in convert_targets(r / DOCS, r)))
+    if plan is None:
         return 1
     total = 0
     for r, mine in plan:
@@ -2003,6 +2032,27 @@ def convert_chosen(root: Path, chosen: list[str], dry: bool) -> int:
             print(DL.t("gen_tags.convert_ask", item=prefix + item), file=sys.stderr)
     print(DL.t("gen_tags.convert_done", count=total) if total else DL.t("gen_tags.convert_none"))
     return 0
+
+
+def sync_chosen(root: Path, a) -> int:
+    """고른 파일 안의 열쇠 있는 참조만 사전에 맞춘다 — 사전은 쓰지 않는다([DD-TT-04]<!--r525482671308--> · [SR-261]<!--r179329797215-->).
+
+    🔴 사전 재료(닻 · 형제 · 밖 별명)는 저장소 전체에서 나오므로 `run_root` 를 거친다 — 경로만 먼저 다 맞댄다.
+    🔴 맞출 것이 남은 다른 파일은 쓰지 않고 «파일:줄» 로 알린 뒤 1 — 그 참조는 확정된 고침이라 남기면 낡는다.
+       남은 것은 모든 루트에서 센다(닻이 옮겨 간 결과는 루트를 가리지 않는다).
+    """
+    roots = _doc_roots(root)
+    plan = match_chosen(root, roots, a.only_files, lambda r: (rel for _p, rel, _k in sync_targets(r)))
+    if plan is None:
+        return 1
+    a.sync_refs = a.refs_only = True                 # 사전은 쓰지 않는다 — `--refs-only` 와 같은 갈래로 돌아간다
+    rc = 0
+    for r, mine in plan:
+        if len(roots) > 1:
+            print(DL.t("gen_tags.root_header", root=r.relative_to(root).as_posix() or "."))
+        a.only_sync = mine
+        rc |= run_root(r, a, roots)
+    return rc
 
 
 def main() -> int:
@@ -2065,11 +2115,16 @@ def main() -> int:
         a.sync_refs = True
     if a.apply_refs:                                 # 🔴 쓰는 모드는 이것 하나만 한다 — 사전 · 참조 동기화를 함께 돌리지 않는다
         return apply_refs(root, Path(a.apply_refs))
-    if a.only_files:                                 # 🔴 좁힌 전환도 그것 하나만 한다 — 사전을 쓰지 않는다(DD-TT-04)
-        if not a.convert:
-            print(DL.t("gen_tags.file_needs_convert"), file=sys.stderr)
+    if a.only_files:                                 # 🔴 좁힌 부름도 그것 하나만 한다 — 사전을 쓰지 않는다(DD-TT-04)
+        if bool(a.convert) == bool(a.sync_refs or a.refs_only):   # 둘 다이거나 둘 다 없다 — 쓰는 모드는 하나다
+            print(DL.t("gen_tags.file_needs_mode"), file=sys.stderr)
             return 1
-        return convert_chosen(root, a.only_files, dry=a.check)
+        if a.auto_key or a.suggest:                  # 추론 · 후보는 저장소 전체의 판별 일이다(Q-565)
+            print(DL.t("gen_tags.file_with_inference"), file=sys.stderr)
+            return 1
+        if a.convert:
+            return convert_chosen(root, a.only_files, dry=a.check)
+        return sync_chosen(root, a)
     if a.refs_only:                                  # 🔴 참조만 맞추는 것이라 `--sync-refs` 를 함께 뜻한다
         a.sync_refs = True
     # 🔴 루트가 여럿일 수 있다 ([SR-53] · 2026-08-26) — subtree 로 흡수한 module 이
@@ -2294,7 +2349,9 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
                                 by_alias={**_spec, **_sib, **alias_index(anchors)},
                                 infer=a.auto_key, cands=cands,
                                 by_self=self_alias_index(root, anchors),
-                                diffs=diffs)
+                                diffs=diffs,
+                                only=getattr(a, "only_sync", None),   # `getattr` — 아래 `refs_only` 와 같은 까닭
+                                left=(left := []))
         if a.suggest:
             # 🔴 기계가 읽을 수 있는 형식이다 — AI 가 골라 되돌릴 수 있어야 한다(`DD-DS-11`).
             cands += trace_candidates(root)
@@ -2326,6 +2383,17 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         if dead:
             print(DL.t("gen_tags.dead_hint"), file=sys.stderr)
         dead = dead + nested          # 둘 다 결함이다 — 끝에서 축을 붉힌다
+        # 🔴 고르지 않아 안 맞춘 파일 — 물음과 같은 꼴로 찍고 끝에서 1(SR-261 · Q-565).
+        #    그 참조는 확정된 고침이라 남기면 낡는다 — 조용히 0 이면 `check_all` 10단계에서야 드러난다.
+        for rel in left:
+            print(DL.t("gen_tags.sync_left", path=rel))
+            mine = [d for d in diffs if d[0] == rel]
+            for _, ln, old, new in mine[:DIFF_SHOW]:
+                print(f"  {rel}:{ln} — {old} → {new}")
+            if len(mine) > DIFF_SHOW:
+                print(DL.t("gen_tags.diff_more", count=len(mine) - DIFF_SHOW))
+        if left:
+            print(DL.t("gen_tags.sync_left_hint", count=len(left)), file=sys.stderr)
         if moved and a.check:
             for rel in moved:
                 # 🔴 낱말이 판정보다 «좁으면» 사람이 범위를 잘못 읽는다 (v8.147).
@@ -2345,7 +2413,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
                 print(DL.t("gen_tags.refs_applied", path=rel))
         if dead:
             return 1
-        if a.sync_refs and not moved:
+        if a.sync_refs and not moved and not left:
             print(DL.t("gen_tags.refs_current"))
         # 🔴 참조만 맞추고 사전은 쓰지 않는다([SDD_tag_tool §4]<!--r525482671308--> · Q-453) — 사전은 공유 파일이라
         #    병렬 묶음의 작업 단계가 쓰지 않는다(DD-SK-05). 들이기 단계도 같은 가지라 도구가 단계를 못 가른다.
@@ -2353,7 +2421,7 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
         #    새 인자가 없으면 «꺼짐» 으로 읽어야 그쪽이 안 깨진다(2026-11-16 회귀 10건에서 찾음).
         if getattr(a, "refs_only", False):
             print(DL.t("gen_tags.refs_only_skip"))
-            return 0
+            return 1 if left else 0
 
     dicts = find_dicts(base)
     # 🔴 Tag 를 아직 안 쓰는 저장소에 사전을 «만들어 주지» 않는다.

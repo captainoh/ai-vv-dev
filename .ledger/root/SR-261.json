@@ -1,0 +1,9 @@
+{
+  "alias": "SR-261",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261205-3",
+  "issued_at": "2026-12-05T10:49:24",
+  "by": "local_ffbf60e6-fefe-49e3-9935-1670cc346255",
+  "purpose": "Q-565 sync-refs --file 요구"
+}

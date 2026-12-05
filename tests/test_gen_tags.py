@@ -1296,8 +1296,100 @@ def test_file_without_convert_links_fails(tmp_path: Path) -> None:
     before = _bytes(root)
     r = _run(root, "--file", "documents/a.md")
     assert r.returncode == 1
-    assert MA.has_parts(r.stderr, "gen_tags.file_needs_convert")
+    assert MA.has_parts(r.stderr, "gen_tags.file_needs_mode")
     assert _bytes(root) == before
+
+
+def test_file_with_both_modes_fails(tmp_path: Path) -> None:
+    """쓰는 모드는 하나다 — 전환과 맞추기를 함께 주면 아무것도 쓰지 않는다(Q-565)."""
+    root = _narrow_repo(tmp_path)
+    before = _bytes(root)
+    r = _run(root, "--convert-links", "--sync-refs", "--file", "documents/a.md")
+    assert r.returncode == 1
+    assert MA.has_parts(r.stderr, "gen_tags.file_needs_mode")
+    assert _bytes(root) == before
+
+
+# ── 고른 파일로 좁힌 맞추기 (`--sync-refs --file` · Q-565 · DD-TT-04 · SR-261) ──────
+#   🔴 닻이 옮겨 가면 다른 묶음 문서의 참조 경로까지 바뀐다 — 계획 범위로 묶인 일은 그 파일을 몰래 쓸 수 없다.
+#      남은 참조는 확정된 고침이라 «안 맞췄다» 를 알리고 1 로 끝나야 한다.
+def _sync_narrow_repo(tmp: Path) -> Path:
+    root = _repo(tmp, {"a.md": f"# 문서{NL}{NL}{SEC}{NL}",
+                       "b.md": f"# 참조 하나{NL}{NL}첫 [틀림]<!--r478213905566-->{NL}",
+                       "c.md": f"# 참조 둘{NL}{NL}둘 [틀림]<!--r478213905566-->{NL}"})
+    assert _run(root).returncode == 0          # 사전을 먼저 만든다
+    return root
+
+
+def _sync_bytes(root: Path) -> dict:
+    return {p: (root / p).read_bytes() for p in ("documents/b.md", "documents/c.md", "documents/Tag.md")}
+
+
+def test_sync_file_aligns_only_the_chosen_file_and_reports_the_rest(tmp_path: Path) -> None:
+    """★ 고른 문서만 맞추고, 남은 문서는 «파일:줄» 로 알린 뒤 1 — 남은 문서와 사전은 바이트 그대로다."""
+    root = _sync_narrow_repo(tmp_path)
+    before = _sync_bytes(root)
+    r = _run(root, "--sync-refs", "--file", "documents/b.md")
+    assert r.returncode == 1, r.stdout + r.stderr
+    after = _sync_bytes(root)
+    assert "[틀림]" not in after["documents/b.md"].decode("utf-8")
+    assert after["documents/c.md"] == before["documents/c.md"]
+    assert after["documents/Tag.md"] == before["documents/Tag.md"]
+    assert MA.has_parts(r.stdout, "gen_tags.sync_left") and "documents/c.md:3" in r.stdout, r.stdout
+    assert MA.rendered("gen_tags.sync_left_hint", count=1) in r.stderr, r.stderr
+
+
+def test_sync_file_with_every_referrer_chosen_succeeds(tmp_path: Path) -> None:
+    """남은 것이 없으면 0 이다 — `--refs-only` 도 맞추기를 뜻하므로 같은 길로 간다."""
+    root = _sync_narrow_repo(tmp_path)
+    before = _sync_bytes(root)
+    r = _run(root, "--refs-only", "--file", "documents/b.md", "--file", "documents/c.md")
+    assert r.returncode == 0, r.stdout + r.stderr
+    after = _sync_bytes(root)
+    assert all("[틀림]" not in after[p].decode("utf-8") for p in ("documents/b.md", "documents/c.md"))
+    assert after["documents/Tag.md"] == before["documents/Tag.md"]
+    assert not MA.has_parts(r.stdout, "gen_tags.sync_left")
+
+
+def test_sync_file_missing_or_out_of_scope_writes_nothing(tmp_path: Path) -> None:
+    """★ 없는 경로 · 맞추기가 훑지 않는 자리(사전)는 아무것도 쓰지 않고 1 이다."""
+    root = _sync_narrow_repo(tmp_path)
+    before = _sync_bytes(root)
+    r = _run(root, "--sync-refs", "--file", "documents/b.md", "--file", "documents/nope.md")
+    assert r.returncode == 1
+    assert MA.has_parts(r.stderr, "gen_tags.file_missing") and "documents/nope.md" in r.stderr
+    r = _run(root, "--sync-refs", "--file", "documents/Tag.md")
+    assert r.returncode == 1
+    assert MA.has_parts(r.stderr, "gen_tags.file_out_of_scope")
+    assert _sync_bytes(root) == before
+
+
+def test_sync_file_with_check_splits_chosen_and_left_and_writes_nothing(tmp_path: Path) -> None:
+    root = _sync_narrow_repo(tmp_path)
+    before = _sync_bytes(root)
+    r = _run(root, "--sync-refs", "--file", "documents/b.md", "--check")
+    assert r.returncode == 1
+    assert MA.rendered("gen_tags.refs_differ", path="documents/b.md") in r.stdout, r.stdout
+    assert MA.rendered("gen_tags.sync_left", path="documents/c.md") in r.stdout, r.stdout
+    assert _sync_bytes(root) == before
+
+
+def test_sync_file_refuses_inference(tmp_path: Path) -> None:
+    root = _sync_narrow_repo(tmp_path)
+    before = _sync_bytes(root)
+    for extra in ("--auto-key", "--suggest-refs"):
+        r = _run(root, "--sync-refs", extra, "--file", "documents/b.md")
+        assert r.returncode == 1
+        assert MA.has_parts(r.stderr, "gen_tags.file_with_inference")
+    assert _sync_bytes(root) == before
+
+
+def test_sync_without_file_aligns_the_whole_repository(tmp_path: Path) -> None:
+    """고르지 않고 부르면 두 문서가 함께 바뀐다 — 종전 동작."""
+    root = _sync_narrow_repo(tmp_path)
+    assert _run(root, "--sync-refs").returncode == 0
+    for p in ("documents/b.md", "documents/c.md"):
+        assert "[틀림]" not in (root / p).read_text(encoding="utf-8")
 
 
 def test_without_file_the_whole_repository_converts(tmp_path: Path) -> None:

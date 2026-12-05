@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 닫기의 닻 옮김이 건드릴 파일을 계획 «변경 대상» 에 미리 넣는다(`Q-569`) | 설계 승인 — 다음 skill `doc-work` · Phase 316 | [진척](Works/closing_anchor_plan_targets_q569/work_task.md) |
+| 닫기의 닻 옮김이 건드릴 파일을 계획 «변경 대상» 에 미리 넣는다(`Q-569`) | skill 걸음 — 다음 닫기 | [진척](Works/closing_anchor_plan_targets_q569/work_task.md) · [Phase 316](Implementation/skills/doc_procedure/feature_task/phase_316.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

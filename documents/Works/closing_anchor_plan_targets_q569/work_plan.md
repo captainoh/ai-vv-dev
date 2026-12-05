@@ -109,7 +109,7 @@ tag: t807977925639
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| 316 | [doc-work §1.5]<!--r402430726297--> 인용 하나 · 설계 [DD-SK-03]<!--r486446433449--> 을 `implements` 그대로 따른다 | `documents/Implementation/skills/doc_procedure/feature_task/phase_316.md`(작업 단계에서 새로 · 이 계획서로 되돌아 링크) |
+| 316 | [doc-work §1.5]<!--r402430726297--> 인용 하나 · 설계 [DD-SK-03]<!--r486446433449--> 을 `implements` 그대로 따른다 | [Phase 316](../../Implementation/skills/doc_procedure/feature_task/phase_316.md)<!--r919545713991-->(작업 단계에서 새로 · 이 계획서로 되돌아 링크) |
 
 - 자리 판정(doc-place): 1단계 «한 작업의 산물» → `Works/` · 1-b단계 — 계획 · 경위는 이 작업으로 끝나고 skill 은 계속 산다 → 자리 둘 · 검증 문서 아님 · 성격 섞임 없음.
 

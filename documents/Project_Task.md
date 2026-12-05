@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 장부의 «판 올림 예측» 행 고르기 · 내보내기 알림의 남는 값(`Q-567` · `Q-568`) | 착수 — 다음 멈춤 «SDD» | [진척](Works/ledger_edition_row_push_log_q567_q568/work_task.md) |
+| 장부의 «판 올림 예측» 행 고르기 · 내보내기 알림의 남는 값(`Q-567` · `Q-568`) | 코드 층 — 다음 멈춤 «묶음 닫기» | [진척](Works/ledger_edition_row_push_log_q567_q568/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

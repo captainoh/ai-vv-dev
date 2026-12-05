@@ -1,0 +1,9 @@
+{
+  "alias": "Q-567",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261205-3",
+  "issued_at": "2026-12-05T11:23:20",
+  "by": "local_ffbf60e6-fefe-49e3-9935-1670cc346255",
+  "purpose": "장부 plan_bumps 가 «판 올림» 으로 시작하는 첫 행을 예측 칸으로 읽음"
+}

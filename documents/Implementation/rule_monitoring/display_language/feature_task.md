@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-11-23
+updated: 2026-12-05
 status: draft
 entrypoint: directory
 tag: t635243600069
@@ -26,6 +26,7 @@ tag: t635243600069
 | 7 | [Phase 7 ✅ — 알림 문장 안의 구조 낱말을 문서 언어 낱말로 끼운다 (2026-11-23)](feature_task/phase_07.md)<!--r254641647471--> | 🟢 |
 | 8 | [Phase 8 ✅ — PowerShell 주석 도움말을 두 언어로 · `Get-Help` 가 블록을 읽게 한다 (2026-11-23)](feature_task/phase_08.md)<!--r977347636274--> | 🟢 |
 | 9 | [Phase 9 ✅ — 알림이 가리키는 정의 밖 낱말을 자리표시로 (2026-11-23)](feature_task/phase_09.md)<!--r810482728515--> | 🟢 |
+| 10 | [값을 넘기는 알림 호출도 사전 자리표시와 맞댄다 (2026-12-05)](feature_task/phase_10.md)<!--r397461026070--> | 🟡 |
 
 ## 변경이력
 

@@ -3,10 +3,11 @@
 
 설계: documents/SDD/020_SDD_rule_monitoring/260_display_language.md §26.3<!--r368846094551--> (DD-RM-90)
 요구: SR-224(언어마다 모든 알림 문장) · SR-225(언어를 더할 때 코드를 고치지 않는다)
-시험 계획: IT-47(알림 이름과 사전)의 대조 몫 — 코드의 값 없는 호출과 사전 자리표시의 대조(Q-558) 포함
+시험 계획: IT-47(알림 이름과 사전)의 대조 몫 — 코드의 값 없는 호출과 사전 자리표시의 대조(Q-558) · 값을 넘기는 호출의 대조(Q-559) 포함
 """
 from __future__ import annotations
 
+import ast
 import json
 import re
 import shutil
@@ -42,6 +43,79 @@ def _bare_misses(sources: list[tuple[str, str]], book: dict[str, str]) -> list[t
             slots = _value_slots(book.get(m.group(1), ""))
             if slots:
                 out.append((origin, m.group(1), slots))
+    return out
+
+# ── 값을 넘기는 호출 — `ast` 로 읽는다(Q-559 · Phase 10) ────────────────────
+#   정규식은 여러 줄 호출 · 조건식 이름 · 감싸개 함수를 못 읽는다.
+#   훑는 자리는 `scripts/` · `hooks/` 다 — `skills/*/scripts/` 는 뺐다(감싸개 꼴이 달라 따로 볼 일 · 조정자 승인 4).
+VALUED_ROOTS = (SCRIPTS, SCRIPTS.parent / "hooks")
+_DL_MODULES = {"DL", "D"}          # `import display_language as DL` · 한 곳은 `as D`
+_NOT_VALUES = {"doc_lang"}         # `DL.message` 의 언어 인자 — 자리표시가 아니다
+
+
+def _is_dl_call(node: ast.AST) -> bool:
+    return (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name) and node.func.value.id in _DL_MODULES
+            and node.func.attr in ("t", "message"))
+
+
+def _wrappers(tree: ast.AST) -> dict[str, int]:
+    """이름을 받아 `DL.t(이름, **값)` 으로 넘기는 함수 → 그 이름이 몇째 위치 인자인가(`finding` · 훅의 `_m`)."""
+    out: dict[str, int] = {}
+    for f in ast.walk(tree):
+        if not isinstance(f, ast.FunctionDef) or f.args.kwarg is None:
+            continue
+        params = [a.arg for a in f.args.posonlyargs + f.args.args]
+        for n in ast.walk(f):
+            if (_is_dl_call(n) and n.args and isinstance(n.args[0], ast.Name) and n.args[0].id in params
+                    and any(k.arg is None for k in n.keywords)):
+                out[f.name] = params.index(n.args[0].id)
+    return out
+
+
+def _names_of(node: ast.AST) -> list[str] | None:
+    """이름 자리의 식 → 고를 수 있는 이름들 — 상수 하나 · 두 갈래가 다 상수인 조건식. 못 풀면 None."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return [node.value]
+    if isinstance(node, ast.IfExp):
+        a, b = _names_of(node.body), _names_of(node.orelse)
+        return a + b if a is not None and b is not None else None
+    return None
+
+
+def _collect_calls(sources: list[tuple[str, str]]) -> tuple[list[tuple[str, int, str, set[str]]], int]:
+    """정적으로 풀리는 알림 호출 — (출처, 줄, 이름, 넘긴 값 이름) 목록과 못 푼 호출 수."""
+    calls: list[tuple[str, int, str, set[str]]] = []
+    unresolved = 0
+    for origin, text in sources:
+        tree = ast.parse(text)
+        wrappers = _wrappers(tree)
+        for n in ast.walk(tree):
+            if not isinstance(n, ast.Call):
+                continue
+            if _is_dl_call(n):
+                at = 0
+            elif isinstance(n.func, ast.Name) and n.func.id in wrappers:
+                at = wrappers[n.func.id]
+            else:
+                continue
+            names = _names_of(n.args[at]) if len(n.args) > at else None
+            keys = [k.arg for k in n.keywords]
+            if names is None or None in keys:       # 변수 이름 · `**dict` — 세기만 한다
+                unresolved += 1
+                continue
+            given = set(keys) - _NOT_VALUES
+            calls += [(origin, n.lineno, name, given) for name in names]
+    return calls, unresolved
+
+
+def _missing_values(sources: list[tuple[str, str]], book: dict[str, str]) -> list[tuple[str, int, str, list[str]]]:
+    """넘기지 않은 값 자리표시가 남는 호출 — (출처, 줄, 이름, 빠진 자리표시). 남는 값은 허용한다(버려질 뿐 찍히지 않는다)."""
+    out = []
+    for origin, line, name, given in _collect_calls(sources)[0]:
+        missing = sorted(set(_value_slots(book.get(name, ""))) - given)
+        if missing:
+            out.append((origin, line, name, missing))
     return out
 
 
@@ -108,6 +182,47 @@ class BareCalls(unittest.TestCase):
         struct_only = next((n for n, t in self.book.items() if _fields(t) and not _value_slots(t)), None)
         if struct_only:
             self.assertEqual(_bare_misses([("fake.py", f'DL.t("{struct_only}")')], self.book), [])
+
+
+class ValuedCalls(unittest.TestCase):
+    """값을 넘기는 호출도 사전 문장의 값 자리표시를 다 채워야 한다 — 빠지면 `{이름}` 이 그대로 찍힌다(Q-559 · Phase 10).
+
+    조건식으로 고른 이름은 두 갈래를 다 본다 · 이름을 넘겨받는 감싸개(`check_docs.finding` · 훅의 `_m`)도 본다.
+    남는 값은 허용한다 — 조건식이 두 갈래에 같은 값을 넘기는 꼴이 있다(`export_public.py` 의 `export.push_logged`).
+    """
+
+    def setUp(self):
+        self.book = DL.catalog("ko")
+
+    def test_넘긴_값이_자리표시를_다_채운다(self):
+        sources = [(p.relative_to(SCRIPTS.parent).as_posix(), p.read_text(encoding="utf-8"))
+                   for root in VALUED_ROOTS for p in sorted(root.rglob("*.py"))]
+        calls, _ = _collect_calls(sources)
+        self.assertTrue(any(given for *_, given in calls),
+                        "값을 넘기는 호출을 하나도 못 찾았다 — 호출 꼴이 바뀌어 수집기가 낡았나")
+        self.assertTrue(any(o.startswith("hooks/") for o, *_ in calls), "훅의 감싸개 호출을 못 찾았다")
+        misses = _missing_values(sources, self.book)
+        self.assertEqual(misses, [], "사전 문장의 값 자리표시를 채우지 않는 호출이 있다 — "
+                         + " · ".join(f"{o}:{n} {name} {m}" for o, n, name, m in misses))
+
+    def test_가짜_소스를_잡는다(self):
+        """돌연변이 — 빠진 값은 잡고 · 남는 값은 넘기고 · 감싸개 너머와 조건식 갈래도 잡는다."""
+        name, slots = next((n, _value_slots(t)) for n, t in self.book.items() if len(_value_slots(t)) >= 2)
+        all_kw = ", ".join(f"{s}=1" for s in slots)
+        short_kw = ", ".join(f"{s}=1" for s in slots[1:])
+        self.assertEqual(_missing_values([("f.py", f'DL.t("{name}", {all_kw})')], self.book), [])
+        self.assertEqual(len(_missing_values([("f.py", f'DL.t("{name}",\n     {short_kw})')], self.book)), 1)
+        self.assertEqual(_missing_values([("f.py", f'DL.t("{name}", {all_kw}, extra=1)')], self.book), [])
+        wrapped = (f"def finding(name, path, /, **values):\n    return DL.t(name, **values)\n"
+                   f'finding("{name}", "p", {short_kw})\n')
+        self.assertEqual(len(_missing_values([("f.py", wrapped)], self.book)), 1)
+        bare = next(n for n, t in self.book.items() if not _value_slots(t))
+        self.assertEqual(len(_missing_values([("f.py", f'DL.t("{bare}" if c else "{name}", {short_kw})')],
+                                             self.book)), 1)
+
+    def test_못_푸는_호출은_세기만_한다(self):
+        calls, unresolved = _collect_calls([("f.py", "DL.t(name, a=1)\nDL.t('x', **d)\n")])
+        self.assertEqual((calls, unresolved), ([], 2))
 
 
 class AddLanguage(unittest.TestCase):

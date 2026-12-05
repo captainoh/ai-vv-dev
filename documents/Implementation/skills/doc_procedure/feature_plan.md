@@ -171,6 +171,8 @@ skills/
 
 ## 변경이력
 
+- **2026-12-05 (2차)** — [Phase 316](feature_task/phase_316.md)<!--r919545713991--> 를 닫았다 — 완료 856차(Claude Opus 5.5).
+
 - **2026-12-05** — [Phase 316](feature_task/phase_316.md)<!--r919545713991--> 를 열었다 — 대기열 칸을 닫는 계획은 완료 항목의 파일 닻을 물려받을 번호의 닻을 조회해 «변경 대상» 에 미리 넣는다([doc-work §1.5]<!--r402430726297--> · 설계 [DD-SK-03]<!--r486446433449--> — `implements` 그대로 · 대기열 `Q-569` · 경위 [계획서](../../../Works/closing_anchor_plan_targets_q569/work_plan.md)<!--r807977925639--> · Claude Opus 5.5).
 
 - **2026-12-04 (8차)** — [Phase 315](feature_task/phase_315.md)<!--r558713042521--> 를 닫았다 — 완료 850차 · 판 `v8.338` · 대기열 [Q-563](../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> 닫음(Claude Opus 5.5).

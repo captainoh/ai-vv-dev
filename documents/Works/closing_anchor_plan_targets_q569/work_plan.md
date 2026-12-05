@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-05
-status: draft
+status: closed
 tag: t807977925639
 ---
 
@@ -10,9 +10,9 @@ tag: t807977925639
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-569` — 착수에서 예정 행을 지우고 닻을 이 문서 3 절 제목으로 옮겼다 · 닫기에서 완료 항목 파일의 `tag:` 로 넘긴다 |
-| **이 걸음** | 착수 — 조정자 «Q-569 계획 승인» · «착수 들이기 시작»(물음 다섯 권고대로) · 다음은 멈춤 «Q-569 SDD» |
-| **변경 대상** | 계획 단계 — `documents/Works/closing_anchor_plan_targets_q569/work_plan.md` · `documents/Works/closing_anchor_plan_targets_q569/work_task.md` · `documents/Works/closing_anchor_plan_targets_q569/walkthrough.md` · `documents/Project_Task.md`(착수 때 «진행 중» 한 줄 · 예정 `Q-569` 행 지움)<br>설계 층 — `documents/SDD/030_SDD_skills/055_coordinate.md`(설계 [DD-SK-03]<!--r486446433449--> «범위» 칸 한 구절 · 표 아래 문단 하나) · `documents/SDD/030_SDD_skills/CHANGELOG.md`<br>skill · Phase — `skills/doc-work/SKILL.md`([doc-work §1.5]<!--r402430726297--> 의 묶음 계획서 문단 뒤 인용 하나) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄) · `documents/Implementation/skills/doc_procedure/feature_task.md`(생성물 색인) · `documents/Implementation/skills/doc_procedure/feature_task/phase_316.md`(새로)<br>닫기에서 닻 옮김으로 경로를 얻는 파일 — **없다**(2.3 절 · 방안 (가)의 시범 — `gen_tags --context r405817062434` 의 «이 절을 가리키는 곳» 0건 · 닫기 직전에 다시 조회한다) |
+| **대기열** | [Q-569](../../Project_Task/completed_841_870/entry_2026-12-05_q569_closing_anchor_plan_targets.md)<!--r405817062434--> — 착수에서 예정 행을 지우고 닻을 이 문서 3 절 제목으로 옮겼다 · 닫기에서 완료 856차로 넘겼다 |
+| **이 걸음** | **닫았다**(2026-12-05) — [완료 856차](../../Project_Task/completed_841_870/entry_2026-12-05_q569_closing_anchor_plan_targets.md)<!--r405817062434--> · `2aee71ae`(착수) · `69a4a66e`(SDD) · `8875f1fb`(skill) · 닫기 커밋 · 다음은 멈춤 «묶음 닫기»(조정자 확인 뒤 들이기) · 결과는 8 절 |
+| **변경 대상** | 계획 단계 — `documents/Works/closing_anchor_plan_targets_q569/work_plan.md` · `documents/Works/closing_anchor_plan_targets_q569/work_task.md` · `documents/Works/closing_anchor_plan_targets_q569/walkthrough.md` · `documents/Project_Task.md`(착수 때 «진행 중» 한 줄 · 예정 `Q-569` 행 지움)<br>설계 층 — `documents/SDD/030_SDD_skills/055_coordinate.md`(설계 [DD-SK-03]<!--r486446433449--> «범위» 칸 한 구절 · 표 아래 문단 하나) · `documents/SDD/030_SDD_skills/CHANGELOG.md`<br>skill · Phase — `skills/doc-work/SKILL.md`([doc-work §1.5]<!--r402430726297--> 의 묶음 계획서 문단 뒤 인용 하나) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄) · `documents/Implementation/skills/doc_procedure/feature_task.md`(생성물 색인) · `documents/Implementation/skills/doc_procedure/feature_task/phase_316.md`(새로)<br>닫기에서 닻 옮김으로 경로를 얻는 파일 — **없다**(2.3 절 · 방안 (가)의 시범 — `gen_tags --context r405817062434` 의 «이 절을 가리키는 곳» 0건 · 닫기 직전에 다시 조회한다 — 닫기 직전 1건: 이 묶음의 `work_task.md` · 이미 위에 있다) |
 | **판 올림 예측** | 안 올림 — 규격 본문 · 검사기 · hook 을 고치지 않는다 · skill 절차와 설계 한 칸뿐이다(6 절 · 확신도: 높다고 본다) |
 | **판 올림 때 더할 파일** | 권고대로면 없다 — 올리게 되면 `doc-edition` §A 여덟 걸음이 정하는 파일 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인(`documents/Project_Task/completed_841_870.md` · 그 폴더의 새 항목 파일) · `documents/Works/README.md`(생성물) · Tag 사전 두 벌(`documents/Tag.md` · `documents/documentation_system/Tag.md`) · 신선도 기준선(`documents/.doc_provenance.json`) |
@@ -84,7 +84,7 @@ tag: t807977925639
 - 닫기 직전에 한 번 더 조회한다 — 그 사이 다른 묶음이 이 번호를 적었으면 평소대로 계획 밖 파일로 멈춘다(4.1 절 물음 3).
 - 결과는 `walkthrough` 에 적는다 — «0건이 맞았나» 와 닫기에서 실제로 경로를 얻은 파일.
 
-## 3. `Q-569` — 계획 차례에 닻을 조회한다 [Q-569]<!--t405817062434-->
+## 3. `Q-569` — 계획 차례에 닻을 조회한다
 
 ### 3.1 무엇을 쓰나 — 두 자리
 
@@ -166,7 +166,16 @@ tag: t807977925639
 6. 닫기 — 닻 다시 조회 · 완료 항목 · `walkthrough` · 생성기 · 신선도 · `check_all` · 멈춤 «묶음 닫기».
 7. 들이기 — 원래 작업 폴더로 fast-forward · `sync_all`(원래 작업 폴더에서) · fetch · push(조정자 지시 뒤).
 
+## 8. 결과(2026-12-05)
+
+- 계획대로 두 자리에 적었다 — 설계 [DD-SK-03]<!--r486446433449--> «범위» 칸 한 구절과 표 아래 문단(`69a4a66e`) · [doc-work §1.5]<!--r402430726297--> 인용 하나(`8875f1fb`).
+- SDD 층에서 조정자가 낱말 하나를 좁혔다 — «완료 항목 파일로 옮겨 갈 닻» 은 둘째 번호까지 덮어서 «완료 항목의 파일 닻(`tag:`)을 물려받을 번호» 로 고쳤다.
+- 방안 (가)의 시범 — 계획 때 0건 · 닫기 직전 1건(이 묶음의 진척)이었고, 닫기는 계획 밖 멈춤 없이 지났다. 경위는 [walkthrough](walkthrough.md)<!--r703494338244--> 가 갖는다.
+- 판은 그대로다 — 완료 856차.
+
 ## 변경이력
+
+- **2026-12-05 (3차)** — 닫았다 — 닻을 완료 856차로 넘김 · 8 절 결과 · `status: closed`(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-05 (2차)** — 착수 — 조정자 «Q-569 계획 승인»(물음 다섯 권고대로 · 3.3 절 조율표 포함) · 예정 행을 지우고 닻을 3 절 제목으로 · 대기열 칸의 등록 기록을 1 절로(Claude Opus 5.5 · 작업자 AI 세션).
 

@@ -188,7 +188,7 @@ class ValuedCalls(unittest.TestCase):
     """값을 넘기는 호출도 사전 문장의 값 자리표시를 다 채워야 한다 — 빠지면 `{이름}` 이 그대로 찍힌다(Q-559 · Phase 10).
 
     조건식으로 고른 이름은 두 갈래를 다 본다 · 이름을 넘겨받는 감싸개(`check_docs.finding` · 훅의 `_m`)도 본다.
-    남는 값은 허용한다 — 조건식이 두 갈래에 같은 값을 넘기는 꼴이 있다(`export_public.py` 의 `export.push_logged`).
+    남는 값은 허용한다 — 조건식이 두 갈래에 같은 값을 넘기는 꼴을 막지 않는다(`Q-566` 묶음의 결정).
     """
 
     def setUp(self):

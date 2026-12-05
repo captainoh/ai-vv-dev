@@ -1302,7 +1302,11 @@ def _export(a: argparse.Namespace, repo: Path, out: Path, rules: Rules, fp: str)
     source = origins.get(head, "")
     print(DL.t("export.pushed", head=head[:8], source=source[:8], anchors=n_anchors))
     copied = record_push(repo, head, source, fp, rules)
-    print(DL.t("export.push_logged_copied" if copied else "export.push_logged", log=PUSH_LOG, copied=copied))
+    # 갈래마다 그 문장의 자리표시만 넘긴다 — 사본이 없는 갈래에 `copied=None` 을 넘기면 두 갈래가 같은 값을 받는다고 읽힌다(Q-568)
+    if copied:
+        print(DL.t("export.push_logged_copied", log=PUSH_LOG, copied=copied))
+    else:
+        print(DL.t("export.push_logged", log=PUSH_LOG))
     return 0
 
 

@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-01
+updated: 2026-12-05
 status: draft
 tag: t842516628623
 implements: [DD-TM-07, DD-TM-08, DD-TM-09, DD-TM-10]
@@ -76,6 +76,8 @@ source:
 | 9 | 공개본 자체 | 사본 끝에서 `check_all --tests`(시험 포함)의 지적 · 실패가 늘지 않는다 — 정리가 만드는 알려진 차이 셋은 세지 않는다([SDD_deploy §14.5]<!--r278285981390-->) |
 
 ## 변경이력
+
+- **2026-12-05** — [Phase 19](feature_task/phase_19.md)<!--r706367491103--> 을 열었다 — 보낸 기록 알림의 뒤 갈래에 남는 값을 넘기지 않는다 · 대기열 [Q-568]<!--r307806015327-->(Claude Opus 5.5).
 
 - **2026-12-01** — [Phase 18](feature_task/phase_18.md)<!--r492524333066--> 을 열었다 — 판단 표에 공개본 자체 관문의 한 행(시험 길 · 기준 결과 다시 쓰기 · `--retry` · 시간 값) · 시험 항목 9 를 `check_all --tests` 로(대기열 `Q-539` · Claude Opus 5.5).
 

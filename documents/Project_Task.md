@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| aas 세부 주제 1편 guide «AI(LLM)의 한계 및 대응방안» | guide 작성 — 다음 멈춤 «가이드 1 검토» | [work_task](Works/aas_series_guide_01_ai_limits/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

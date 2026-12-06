@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-05
+updated: 2026-12-06
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -244,6 +244,7 @@ tag: t489237488650
 | `workspace_profile_portability`    | [작업방식 프로필 이식 체계 구축](workspace_profile_portability/walkthrough.md)<!--r720299963524-->                     | 2026-07-27 |
 | issue | 무엇을 했나 | 마감 |
 |---|---|---|
+| `aas_series_guide_01_ai_limits` | [aas 세부 주제 1편 guide «AI(LLM)의 한계 및 대응방안»](aas_series_guide_01_ai_limits/walkthrough.md)<!--r772720583290--> | 2026-12-06 |
 | `absence_declaration_spec` | [「안 만들었다」 선언 규격](absence_declaration_spec/walkthrough.md)<!--r952925789406--> | 2026-09-01 |
 | `adapters_feature` | [어댑터 계열에 구현 문서 자리를 연다 — 결과](adapters_feature/walkthrough.md)<!--r486090819429--> | 2026-09-12 |
 | `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |

@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| aas 세부 주제 3편 guide «변화하는 문서의 대응방법(숨은 번호 · Tag)» | guide 작성 — «계획 3» 승인 · 다음 멈춤 «가이드 3 검토» | [work_task](Works/aas_series_guide_03_tag_changing_docs/work_task.md)<!--r758191842589--> |
+| aas 세부 주제 3편 guide «변화하는 문서의 대응방법(숨은 번호 · Tag)» | 닫기 — «가이드 3 검토» 승인 | [work_task](Works/aas_series_guide_03_tag_changing_docs/work_task.md)<!--r758191842589--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

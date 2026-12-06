@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| aas 세부 주제 2편 guide «V&V 의 문서체계 소개 및 변형» | guide 작성 중 — 다음 멈춤 «가이드 2 검토» | [work_task](Works/aas_series_guide_02_vv_doc_system/work_task.md)<!--r581257546063--> |
+| aas 세부 주제 2편 guide «V&V 의 문서체계 소개 및 변형» | 닫기 — «가이드 2 검토» 승인 | [work_task](Works/aas_series_guide_02_vv_doc_system/work_task.md)<!--r581257546063--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

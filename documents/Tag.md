@@ -131,7 +131,7 @@ tag: t299259570106
 | 035_hook_exec_guard | `438441711682` |  |  | 수동 | [035_hook_exec_guard.md](SDD/020_SDD_rule_monitoring/035_hook_exec_guard.md) | (파일) | 2 |
 | 035_secret_grades | `647252225884` |  |  | 수동 | [035_secret_grades.md](SDD/040_SDD_documentation_system/035_secret_grades.md) | (파일) | 1 |
 | 036_code_map_undecided | `580836860695` |  |  | 수동 | [036_code_map_undecided.md](SDD/040_SDD_documentation_system/036_code_map_undecided.md) | (파일) | 1 |
-| 03_tag_changing_docs | `282521802139` |  |  | 수동 | [03_tag_changing_docs.md](Analysis/aas_series/03_tag_changing_docs.md) | (파일) | 0 |
+| 03_tag_changing_docs | `282521802139` |  |  | 수동 | [03_tag_changing_docs.md](Analysis/aas_series/03_tag_changing_docs.md) | (파일) | 2 |
 | 040_SDD_documentation_system | `808011663892` |  |  | 수동 | [040_SDD_documentation_system.md](SDD/040_SDD_documentation_system.md) | (파일) | 33 |
 | 040_documents | `660008067751` |  |  | 수동 | [040_documents.md](documentation_system/040_documents.md) | (파일) | 4 |
 | 040_many_repos | `830851593888` |  |  | 수동 | [040_many_repos.md](OCD/000_OCD_ai_agent_skills/040_many_repos.md) | (파일) | 1 |
@@ -1339,7 +1339,7 @@ tag: t299259570106
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 41 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 8 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1049 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1050 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1827,7 +1827,7 @@ tag: t299259570106
 | completed_751_780 | `794636593997` |  |  | 수동 | [completed_751_780.md](Project_Task/completed_751_780.md) | (파일) | 31 |
 | completed_781_810 | `835097036277` |  |  | 수동 | [completed_781_810.md](Project_Task/completed_781_810.md) | (파일) | 31 |
 | completed_811_840 | `633520442928` |  |  | 수동 | [completed_811_840.md](Project_Task/completed_811_840.md) | (파일) | 31 |
-| completed_841_870 | `287439416775` |  |  | 수동 | [completed_841_870.md](Project_Task/completed_841_870.md) | (파일) | 19 |
+| completed_841_870 | `287439416775` |  |  | 수동 | [completed_841_870.md](Project_Task/completed_841_870.md) | (파일) | 20 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dd_ds_05_id_home_retired_2026-11-06 | `901208069476` |  |  | 수동 | [dd_ds_05_id_home_retired_2026-11-06.md](Analysis/dd_ds_05_id_home_retired_2026-11-06.md) | (파일) | 2 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
@@ -2361,6 +2361,7 @@ tag: t299259570106
 | entry_2026-12-04_d71_cleanup_edition | `110569024395` |  |  | 수동 | [entry_2026-12-04_d71_cleanup_edition.md](Project_Task/completed_841_870/entry_2026-12-04_d71_cleanup_edition.md) | (파일) | 1 |
 | entry_2026-12-06_aas_series_guide_01 | `130706168085` |  |  | 수동 | [entry_2026-12-06_aas_series_guide_01.md](Project_Task/completed_841_870/entry_2026-12-06_aas_series_guide_01.md) | (파일) | 1 |
 | entry_2026-12-06_aas_series_guide_02 | `793544786498` |  |  | 수동 | [entry_2026-12-06_aas_series_guide_02.md](Project_Task/completed_841_870/entry_2026-12-06_aas_series_guide_02.md) | (파일) | 1 |
+| entry_2026-12-07_aas_series_guide_03 | `634408546092` |  |  | 수동 | [entry_2026-12-07_aas_series_guide_03.md](Project_Task/completed_841_870/entry_2026-12-07_aas_series_guide_03.md) | (파일) | 0 |
 | environment_portability | `563313518715` |  |  | 수동 | [environment_portability.md](Guide/environment_portability.md) | (파일) | 10 |
 | environment_portability §4 | `684467553309` | environment_portability |  | 자동 | [environment_portability.md](Guide/environment_portability.md) | 4. 따라오지 «않는» 것 — 경계 일곱 | 2 |
 | environment_portability §6 | `219308426757` | environment_portability |  | 자동 | [environment_portability.md](Guide/environment_portability.md) | 6. 절차 | 1 |
@@ -3879,7 +3880,7 @@ tag: t299259570106
 | walkthrough | `778935818186` |  |  | 수동 | [walkthrough.md](Works/landing_words_q514_q516/walkthrough.md) | (파일) | 5 |
 | walkthrough | `784065687805` |  |  | 수동 | [walkthrough.md](Works/completed_entry_checks/walkthrough.md) | (파일) | 5 |
 | walkthrough | `784388288558` |  |  | 수동 | [walkthrough.md](Works/skillization/walkthrough.md) | (파일) | 4 |
-| walkthrough | `787488177022` |  |  | 수동 | [walkthrough.md](Works/aas_series_guide_03_tag_changing_docs/walkthrough.md) | (파일) | 2 |
+| walkthrough | `787488177022` |  |  | 수동 | [walkthrough.md](Works/aas_series_guide_03_tag_changing_docs/walkthrough.md) | (파일) | 3 |
 | walkthrough | `787809195429` |  |  | 수동 | [walkthrough.md](Works/w4_scope_message_args_q566_q559/walkthrough.md) | (파일) | 7 |
 | walkthrough | `787973084758` |  |  | 수동 | [walkthrough.md](Works/answer_log_eol/walkthrough.md) | (파일) | 5 |
 | walkthrough | `789877787728` |  |  | 수동 | [walkthrough.md](Works/stage_drift_verdict/walkthrough.md) | (파일) | 9 |
@@ -4480,7 +4481,7 @@ tag: t299259570106
 | work_plan | `889520102996` |  |  | 수동 | [work_plan.md](Works/comment_sweep_2026-09/work_plan.md) | (파일) | 1 |
 | work_plan | `891161348684` |  |  | 수동 | [work_plan.md](Works/feature_plan_drift/work_plan.md) | (파일) | 6 |
 | work_plan | `892441259978` |  |  | 수동 | [work_plan.md](Works/document_set_fixation/work_plan.md) | (파일) | 4 |
-| work_plan | `893425803336` |  |  | 수동 | [work_plan.md](Works/aas_series_guide_03_tag_changing_docs/work_plan.md) | (파일) | 4 |
+| work_plan | `893425803336` |  |  | 수동 | [work_plan.md](Works/aas_series_guide_03_tag_changing_docs/work_plan.md) | (파일) | 6 |
 | work_plan | `895709626405` |  |  | 수동 | [work_plan.md](Works/skill_when_to_call/work_plan.md) | (파일) | 6 |
 | work_plan | `896986691956` |  |  | 수동 | [work_plan.md](Works/trace_id_anchor_alias/work_plan.md) | (파일) | 2 |
 | work_plan | `897384974515` |  |  | 수동 | [work_plan.md](Works/skill_section_sync/work_plan.md) | (파일) | 2 |
@@ -4932,7 +4933,7 @@ tag: t299259570106
 | work_task | `749919907727` |  |  | 수동 | [work_task.md](Works/output_style_tool_recall/work_task.md) | (파일) | 0 |
 | work_task | `751971315981` |  |  | 수동 | [work_task.md](Works/worktree_principles_loading/work_task.md) | (파일) | 3 |
 | work_task | `752824551674` |  |  | 수동 | [work_task.md](Works/doc_system_split/work_task.md) | (파일) | 2 |
-| work_task | `758191842589` |  |  | 수동 | [work_task.md](Works/aas_series_guide_03_tag_changing_docs/work_task.md) | (파일) | 2 |
+| work_task | `758191842589` |  |  | 수동 | [work_task.md](Works/aas_series_guide_03_tag_changing_docs/work_task.md) | (파일) | 3 |
 | work_task | `761455471639` |  |  | 수동 | [work_task.md](Works/tag_notation_by_position/work_task.md) | (파일) | 3 |
 | work_task | `762181817955` |  |  | 수동 | [work_task.md](Works/multilingual_checker_notices/work_task.md) | (파일) | 2 |
 | work_task | `764064246879` |  |  | 수동 | [work_task.md](Works/header_row_impl_family/work_task.md) | (파일) | 2 |
@@ -5113,7 +5114,7 @@ tag: t299259570106
 | 다중세션운용 | `507203020869` | 다중세션운용 |  | 수동 | [042_non_chain.md](documentation_system/042_non_chain.md) | 4.8.10 다중 세션 운용 — 조정 기록은 «받은 저장소»… | 74 |
 | 단일원본결정 | `657823272051` | 단일원본결정 |  | 수동 | [010_SDD_deploy.md](SDD/010_SDD_deploy.md) | 2.1 단일 저장소 · 링크 우선 · 타입형 manifest… | 0 |
 | 대기열금지 | `680459066554` | 대기열금지 |  | 수동 | [040_documents.md](documentation_system/040_documents.md) | 4.0.1 사슬 문서는 «대기열» 을 가리키지 않는다 (이 … | 23 |
-| 대기열문턱 | `404547156753` | 대기열문턱 |  | 수동 | [043_task_layers.md](documentation_system/043_task_layers.md) | 대기열에 올리는 문턱 (2026-11-19 · 이 문서 v8… | 16 |
+| 대기열문턱 | `404547156753` | 대기열문턱 |  | 수동 | [043_task_layers.md](documentation_system/043_task_layers.md) | 대기열에 올리는 문턱 (2026-11-19 · 이 문서 v8… | 17 |
 | 도입한계 | `338372841596` | 도입한계 |  | 수동 | [adopt_in_new_workspace.md](Guide/adopt_in_new_workspace.md) | 7. 알려진 한계 | 2 |
 | 되풀이앞말 | `660450036989` | 되풀이앞말 |  | 수동 | [050_thresholds.md](SDD/020_SDD_rule_monitoring/050_thresholds.md) | 무엇을 세나 — 비율이 아니라 «되풀이 앞말» 이다 | 0 |
 | 되풀이회차 | `467557148354` | 되풀이회차 |  | 수동 | [043_task_layers.md](documentation_system/043_task_layers.md) | 되풀이 항목은 회차마다 닫고 새 번호로 잇는다 (2026-0… | 32 |

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-07
-status: draft
+status: closed
 tag: t893425803336
 ---
 
@@ -11,7 +11,7 @@ tag: t893425803336
 | 항목 | 내용 |
 |------|------|
 | **목적** | 사람의 PPT 3편(9쪽)과 aas 의 Tag 규격 · 결정 기록 · 측정 문서 · 도구를 짝지어, 사람이 검토하고 뒤에 영상 대본의 원본이 될 설명 문서 한 편을 쓴다 |
-| **이 걸음** | 계획 — 멈춤 «계획 3»(조정자 AI 세션 승인 · 차이 판정은 이때 사람에게) |
+| **이 걸음** | 닫음(2026-12-07) — 사람 «가이드 3 승인» · 결과는 9 절 |
 | **상위** | 없다 — 설명 문서 한 편이라 시스템이 «하는 일» 도, 그것을 «적고 부르는 법» 도 바뀌지 않는다. 1 · 2편과 같은 판정이다(`doc-syrs §0` 으로 `SyRS` 를 «안내서 · 소개» 로 찾아 관련 요구가 없음 — 2편 계획서 머리글 표) |
 | **변경 대상** | 계획 단계 — `documents/Works/aas_series_guide_03_tag_changing_docs/work_plan.md` · `documents/Works/aas_series_guide_03_tag_changing_docs/work_task.md` · `documents/Works/aas_series_guide_03_tag_changing_docs/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄)<br>guide — `documents/Analysis/aas_series/03_tag_changing_docs.md`(새 파일 · 자리는 사람 결정 «(가) Analysis/aas_series»)<br>닫기에서 닻 옮김으로 경로를 얻는 파일 — 없다(대기열 칸을 닫지 않는다) |
 | **들이기 때 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · `documents/metrics.md`(생성물 · 기준일) |
@@ -142,7 +142,17 @@ guide 는 차이 9건과 물음 2 를 **모두 권고안대로** 쓰고, 그 자
 
 1편 계획서 8 절에서 `Analysis` 꼴(조사 질문 · 방법 · 결과 · 해석 · 한계)에 맞춘 것을 그대로 쓴다 — `type: analysis` · 제목에 날짜 스냅샷 · 머리글 표 «성격: 박제» · 사람 검토 수정은 커밋 «전» 에만.
 
+## 9. 결과(2026-12-07)
+
+- guide 를 `documents/Analysis/aas_series/03_tag_changing_docs.md` 에 박제 스냅샷으로 썼다 — 5 절 목차의 1~10 절이 «결과» 열 절로, 맺음이 «해석» 절로 들어갔다.
+- 차이 9건과 물음 2 는 사람이 «문서 보고 정함» 으로 검토에 미뤘고, 권고안대로 쓴 것을 «가이드 3 승인» 으로 확정했다.
+- 검토에서 4 절을 보강하고 제목을 «찾는 것은 고정된 경로가 아니라 검색» 으로 바꿨다.
+- 커밋 `22edde4a`(착수) · `01e33662`(guide) · 판 그대로 · 완료 859차.
+- 계획과 달라진 것은 [walkthrough](walkthrough.md) 가 갖는다.
+
 ## 변경이력
+
+- **2026-12-07** — 9 절 결과를 더하고 닫았다(Claude Opus 5.5).
 
 - **2026-12-07** — 최초 작성(계획 단계 · Claude Opus 5.5).
 

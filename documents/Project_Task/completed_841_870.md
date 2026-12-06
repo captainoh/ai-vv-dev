@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-12-05
+updated: 2026-12-06
 status: reviewed
 tag: t287439416775
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 857 | 2026-12-06 | [aas 세부 주제 1편 guide «AI(LLM)의 한계 및 대응방안» 을 박제 스냅샷으로 썼다 · 판 그대로](completed_841_870/entry_2026-12-06_aas_series_guide_01.md)<!--r130706168085--> | — |
 | 856 | 2026-12-05 | [대기열 칸을 닫는 계획은 닫기의 닻 옮김이 건드릴 파일을 «변경 대상» 에 미리 넣는다(`Q-569` 닫음) · 판 그대로](completed_841_870/entry_2026-12-05_q569_closing_anchor_plan_targets.md)<!--r405817062434--> | — |
 | 855 | 2026-12-05 | [장부가 «판 올림 예측» 행을 이름 그대로 고른다 · 내보내기 보낸 기록 알림의 남는 값을 걷는다(`Q-567` · `Q-568` 닫음) · 판 그대로](completed_841_870/entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md) | |
 | 854 | 2026-12-05 | [열린 묶음을 `검사 W4` 가 종료로 읽지 않는다 · 값을 넘기는 알림 호출도 사전 자리표시와 맞댄다(`Q-566` · `Q-559` 닫음) · 판 그대로](completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md)<!--r165177664207--> | — |

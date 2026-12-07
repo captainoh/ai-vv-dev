@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-07
-status: draft
+status: closed
 tag: t323828391243
 ---
 
@@ -11,7 +11,7 @@ tag: t323828391243
 | 항목 | 내용 |
 |------|------|
 | **목적** | 사람의 PPT 4편(6쪽)과 aas 의 workflow · skill · 사람의 몫 · 진입점 정본을 짝지어 설명 문서 한 편을 쓰고, 따로 Obsidian plugin 둘(Tag Peek · Chain Review)의 사용법 문서를 화면 캡처와 함께 쓴다 — 사람이 검토하고 뒤에 영상 대본의 원본이 된다 |
-| **이 걸음** | «계획 4» 승인(2026-12-07) — 두 문서 초안 · 화면 캡처 뒤 멈춤 «가이드 4 검토» |
+| **이 걸음** | 닫음(2026-12-07) — 사람 «가이드 4 승인» · 결과는 9 절 |
 | **상위** | 없다 — 설명 문서 둘이라 시스템이 «하는 일» 도, 그것을 «적고 부르는 법» 도 바뀌지 않는다. 1 ~ 3편과 같은 판정이다(`doc-syrs §0` 으로 `SyRS` 를 «안내서 · 소개» 로 찾아 관련 요구가 없음 — 2편 계획서 머리글 표) |
 | **변경 대상** | 계획 단계 — `documents/Works/aas_series_guide_04_usage_workflow/work_plan.md` · `documents/Works/aas_series_guide_04_usage_workflow/work_task.md` · `documents/Works/aas_series_guide_04_usage_workflow/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄)<br>문서 — `documents/Analysis/aas_series/04_usage_workflow.md`(새 파일) · `documents/Analysis/aas_series/04a_obsidian_plugins.md`(새 파일) · `documents/Analysis/aas_series/assets/04_plugins/*.png`(새 그림 · 5 절 장면 목록) |
 | **들이기 때 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · `documents/metrics.md`(생성물 · 기준일) |
@@ -239,7 +239,18 @@ workflow 도식(4쪽 0~5 단계)은 왼쪽 → 오른쪽 화살표로 그리고 
 `type: analysis` · 제목에 날짜 스냅샷 · 머리글 표 «성격: 박제» · 사람 검토 수정은 커밋 «전».
 사용법 문서도 같은 꼴이다 — 화면은 plugin 판마다 바뀌므로 찍은 날짜와 plugin 판을 머리글 표에 적는다.
 
+## 9. 결과(2026-12-07)
+
+- guide 를 `documents/Analysis/aas_series/04_usage_workflow.md` 에, plugin 사용법을 `documents/Analysis/aas_series/04a_obsidian_plugins.md` 에 박제 스냅샷으로 썼다.
+- 그림은 장면 목록 11장에 대기열 탭 한 장(`cr_08_queue.png`)을 더해 12장이다 — `assets/04_plugins/`.
+- 차이 11건은 «계획 4» 에서 사람이 정한 대로 썼다(차이 2 는 aas 규칙 · 나머지 권고대로).
+- 검토에서 보완 다섯 회차를 거쳐 «가이드 4 승인» 으로 확정했다.
+- 커밋 `c9ea6055`(착수) · `9aedeba4`(두 문서와 그림) · 판 그대로 · 완료 861차.
+- 계획과 달라진 것은 [walkthrough](walkthrough.md)<!--r124090425075--> 가 갖는다.
+
 ## 변경이력
+
+- **2026-12-07** — 9 절 결과를 더하고 닫았다(Claude Opus 5.5).
 
 - **2026-12-07** — «계획 4» 승인과 사람 판정을 7 절 · 4 절 표에 적었다 · 차이 3 의 장치 이름을 바로잡았다(Claude Opus 5.5).
 

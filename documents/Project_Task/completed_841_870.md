@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-12-06
+updated: 2026-12-07
 status: reviewed
 tag: t287439416775
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 860 | 2026-12-07 | [aas 시리즈 guide 1~3편의 남은 것으로 등록한 대기열 셋(`Q-570` · `Q-571` · `Q-572`)을 기각으로 닫았다 — 등록 지시가 사람 말을 잘못 읽었다 · 판 그대로](completed_841_870/entry_2026-12-07_q570_q572_rejected.md) | — |
 | 859 | 2026-12-07 | [aas 세부 주제 3편 guide «변화하는 문서의 대응방법(숨은 번호 · Tag)» 을 박제 스냅샷으로 썼다 · 판 그대로](completed_841_870/entry_2026-12-07_aas_series_guide_03.md) | — |
 | 858 | 2026-12-06 | [aas 세부 주제 2편 guide «V&V 의 문서체계 소개 및 변형» 을 박제 스냅샷으로 썼다 · 판 그대로](completed_841_870/entry_2026-12-06_aas_series_guide_02.md)<!--r793544786498--> | — |
 | 857 | 2026-12-06 | [aas 세부 주제 1편 guide «AI(LLM)의 한계 및 대응방안» 을 박제 스냅샷으로 썼다 · 판 그대로](completed_841_870/entry_2026-12-06_aas_series_guide_01.md)<!--r130706168085--> | — |

@@ -247,6 +247,7 @@ tag: t489237488650
 | `aas_series_guide_01_ai_limits` | [aas 세부 주제 1편 guide «AI(LLM)의 한계 및 대응방안»](aas_series_guide_01_ai_limits/walkthrough.md)<!--r772720583290--> | 2026-12-06 |
 | `aas_series_guide_02_vv_doc_system` | [aas 세부 주제 2편 guide «V&V 의 문서체계 소개 및 변형»](aas_series_guide_02_vv_doc_system/walkthrough.md)<!--r692743010386--> | 2026-12-06 |
 | `aas_series_guide_03_tag_changing_docs` | [aas 세부 주제 3편 guide «변화하는 문서의 대응방법(숨은 번호 · Tag)»](aas_series_guide_03_tag_changing_docs/walkthrough.md)<!--r787488177022--> | 2026-12-07 |
+| `aas_series_guide_04_usage_workflow` | [aas 세부 주제 4편 guide «사용방식 및 workflow» · Obsidian plugin 사용법](aas_series_guide_04_usage_workflow/walkthrough.md)<!--r124090425075--> | 2026-12-07 |
 | `absence_declaration_spec` | [「안 만들었다」 선언 규격](absence_declaration_spec/walkthrough.md)<!--r952925789406--> | 2026-09-01 |
 | `adapters_feature` | [어댑터 계열에 구현 문서 자리를 연다 — 결과](adapters_feature/walkthrough.md)<!--r486090819429--> | 2026-09-12 |
 | `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |

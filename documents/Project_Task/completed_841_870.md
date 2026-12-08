@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 862 | 2026-12-08 | [aas 세부 주제 4편 guide 를 사람이 다시 정의한 다섯 단계 workflow 로 그 자리에서 고쳤다 · 판 그대로](completed_841_870/entry_2026-12-08_aas_series_guide_04_rev.md) | — |
 | 861 | 2026-12-07 | [aas 세부 주제 4편 guide «사용방식 및 workflow» 와 Obsidian plugin 사용법(화면 12장)을 박제 스냅샷으로 썼다 · 판 그대로](completed_841_870/entry_2026-12-07_aas_series_guide_04.md) | — |
 | 860 | 2026-12-07 | [aas 시리즈 guide 1~3편의 남은 것으로 등록한 대기열 셋(`Q-570` · `Q-571` · `Q-572`)을 기각으로 닫았다 — 등록 지시가 사람 말을 잘못 읽었다 · 판 그대로](completed_841_870/entry_2026-12-07_q570_q572_rejected.md) | — |
 | 859 | 2026-12-07 | [aas 세부 주제 3편 guide «변화하는 문서의 대응방법(숨은 번호 · Tag)» 을 박제 스냅샷으로 썼다 · 판 그대로](completed_841_870/entry_2026-12-07_aas_series_guide_03.md) | — |

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-08
-status: draft
+status: closed
 tag: t689049128367
 ---
 
@@ -141,7 +141,16 @@ guide 04 의 변경이력 맨 위에 둔다.
 - 고친 뒤 `gen_tags.py --sync-refs --file` · `gen_tags.py` · `check_all` · 표면 검토 직접 회차.
 - 멈춤 «가이드 4 보완 검토» 에서 미커밋으로 둔다 — 사람이 Chain Review 로 본다.
 
+## 9. 결과(2026-12-08)
+
+- `documents/Analysis/aas_series/04_usage_workflow.md` 를 사람의 다섯 단계 workflow 로 그 자리에서 고쳤다 — 2 절의 열세 자리 · 절 번호 지킴(3 절 A) · 도식 셋(4 절) · 변경이력(5 절).
+- 검토 중 사람이 보낸 슬라이드(PPT 3쪽 고친 판)를 인용 원본으로 더했다 — 계획 밖의 회차였다.
+- 사람 승인 «가이드 4 보완 승인» · 커밋 `d64bd1f2` · 판 그대로 · 완료 862차.
+- 계획과 달라진 것은 [walkthrough](walkthrough.md)<!--r972690693164--> 가 갖는다.
+
 ## 변경이력
+
+- **2026-12-08** — 9 절 결과를 더하고 닫았다(Claude Opus 5.5).
 
 - **2026-12-08** — «계획 4 보완» 승인과 물음 셋의 답을 6 절에 적었다(Claude Opus 5.5).
 

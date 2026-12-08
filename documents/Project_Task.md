@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| aas 세부 주제 4편 guide 보완 2 «doc-coordinate 가 필요한 때» | «가이드 4 보완 2 승인»(2026-12-08) — 커밋 · 닫기 중 | [work_task](Works/aas_series_guide_04_coordinate_scope/work_task.md)<!--r911127017786--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

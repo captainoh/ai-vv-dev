@@ -1,6 +1,6 @@
 ---
 type: project_task
-updated: 2026-12-09
+updated: 2026-12-10
 status: reviewed
 entrypoint: directory
 tag: t589388193006
@@ -31,7 +31,6 @@ tag: t589388193006
 | 작업 | 상태 | 링크 |
 |------|------|------|
 | aas 병렬 회차의 토큰 사용량 측정(`Q-575`) | 승인 «계획 B»(2026-12-10) — 측정 중 · 멈춤 «토큰 결과 검토» | [진척](Works/aas_parallel_token_usage/work_task.md)<!--r766166291901--> |
-| 조정 규약 — `doc-coordinate` 범위 · «세다» 행 · 단계 지시 말(`Q-573` · `Q-574` · `Q-576`) | 착수 — 다음 멈춤 «OCD» | [진척](Works/coordinate_rules_q573_q574_q576/work_task.md)<!--r464713931518--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -71,7 +70,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **841~870차** | 2026-12-03 ~ | 26 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
+| **841~870차** | 2026-12-03 ~ | 27 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |
 | 751~780차 | 2026-11-17 ~ 11-19 | 30 — 찼다 | [completed_751_780](Project_Task/completed_751_780.md)<!--r794636593997--> |

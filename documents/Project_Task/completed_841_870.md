@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-12-07
+updated: 2026-12-10
 status: reviewed
 tag: t287439416775
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 867 | 2026-12-10 | [조정자 AI 세션이 한 저장소의 묶음 병렬에도 선다 · «세다» 행이 «측정» 을 가른다 · 단계 말 넷 — `Q-573` · `Q-574` · `Q-576` 닫음 · 판 그대로](completed_841_870/entry_2026-12-10_q573_q574_q576_coordinate_rules.md) | — |
 | 866 | 2026-12-09 | [aas 병렬 진행의 속도 효과를 사람 시간을 뺀 기준으로 다시 쟀다 — 확정 회차 11개 · 핑퐁 대비 약 35% · 첫 시범 약 −4% · 판 그대로](completed_841_870/entry_2026-12-09_aas_parallel_speedup_remeasure.md) | — |
 | 865 | 2026-12-09 | [aas 세부 주제 6편 guide «예정 항목(Job)을 병렬로 진행하는 mechanism» 을 썼다 — 세 단계 · 떼어 낸 작업 폴더 · 번호 장부 · 스케줄 · 부딪힘 등급 · 첫 시범 실측 · 핑퐁과의 차이 · 판 그대로](completed_841_870/entry_2026-12-09_aas_series_guide_06.md) | — |
 | 864 | 2026-12-09 | [aas 세부 주제 5편 guide «문서시스템 동작방식» 을 썼다 — 여러 project · 작업공간에서 문서가 놓이고 기록이 쌓이고 원 저장소로 돌아가는 길 · 판 그대로](completed_841_870/entry_2026-12-09_aas_series_guide_05.md) | — |

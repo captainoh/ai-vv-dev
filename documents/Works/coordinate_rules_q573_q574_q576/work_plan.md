@@ -12,7 +12,7 @@ tag: t369108216091
 |------|------|
 | **대기열** | `Q-573` · `Q-574` · `Q-576` — 착수 때(2026-12-10) 예정 행 셋을 지우고 닻을 이 문서 3.1 · 3.2 · 3.3 절 제목으로 옮겼다(선례 `Q-565` · `Q-548`) · 등록 때의 행 전문은 커밋 `7a9fd7d5d` 가 갖는다 |
 | **이 걸음** | 착수(2026-12-10 · 조정자 «착수 들이기 시작») — 계획 승인(물음 1 · 2 · 4 · 5 권고대로 · 물음 3 은 사람 «Q-576 안 가» · 물음 6 은 재배포 앞에서) · 다음 멈춤 «OCD» |
-| **변경 대상** | 계획 단계 — `documents/Works/coordinate_rules_q573_q574_q576/work_plan.md` · `documents/Works/coordinate_rules_q573_q574_q576/work_task.md` · `documents/Works/coordinate_rules_q573_q574_q576/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 셋 지움).<br>작업 단계 — 운용: `documents/OCD/000_OCD_ai_agent_skills.md` · `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md` · `documents/OCD/CHANGELOG.md` · 요구: `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md` · `documents/SyRS/CHANGELOG.md` · 설계: `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · skill: `skills/doc-coordinate/SKILL.md` · `skills/doc-coordinate/references/handover.md` · `skills/doc-work/references/worker_side.md` · 그 밖: `documents/glossary.md` · `documents/Guide/invocation_map.md` · `README.md` · `profiles/workspace/CLAUDE.template.md` · `profiles/workspace/CHANGELOG.md` · (물음 5 가 «연다» 면) `documents/Implementation/skills/doc_procedure/feature_task/phase_<장부 번호>.md`.<br>운용 · 요구 · 설계 줄은 물음 1 이 «안 2» 일 때만이다(3.1 절). |
+| **변경 대상** | 계획 단계 — `documents/Works/coordinate_rules_q573_q574_q576/work_plan.md` · `documents/Works/coordinate_rules_q573_q574_q576/work_task.md` · `documents/Works/coordinate_rules_q573_q574_q576/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 셋 지움).<br>작업 단계 — 운용: `documents/OCD/000_OCD_ai_agent_skills.md` · `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md` · `documents/OCD/CHANGELOG.md` · 요구: `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md` · `documents/SyRS/CHANGELOG.md` · 설계: `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · skill: `skills/doc-coordinate/SKILL.md` · `skills/doc-coordinate/references/handover.md` · `skills/doc-work/references/worker_side.md` · 그 밖: `documents/glossary.md` · `documents/Guide/invocation_map.md` · `README.md` · `profiles/workspace/CLAUDE.template.md` · `profiles/workspace/CHANGELOG.md` · (물음 5 가 «연다» 면) `documents/Implementation/skills/doc_procedure/feature_task/phase_<장부 번호>.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 항목) · `documents/Implementation/skills/doc_procedure/feature_task.md`(색인 재생성) — 뒤 둘은 조정자 승인 2026-12-10.<br>운용 · 요구 · 설계 줄은 물음 1 이 «안 2» 일 때만이다(3.1 절). |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 구간 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선 · (Phase 를 열면) `documents/Implementation/skills/doc_procedure/feature_task.md` 색인 · 장치 배포(`sync_all`) · 작업공간 주입(`bootstrap_profile`) |
 | **손대지 않는 것** | 다른 저장소 · 원래 작업 폴더 · 작업공간 `CLAUDE.md` · `GEMINI.md` 의 마커 안(고칠 곳은 템플릿) · 박제(재측정 분석 · 앞 회차 계획서 · 완료 이력) · 절 제목과 숨은 번호(`OC-0041` · `§5.5` · `WP-33` 제목은 3.1 절 판단대로) · `scripts/messages/*.json`(«들이기 단계 시작» 한 곳뿐이고 말이 그대로다) · 검사기 · hook |
 | **제공 · 필요** | 제공: 조정자 AI 세션의 단계 지시 말 넷(물음 3 의 답 — 권고 «계획 단계 시작» · «착수 들이기 시작» · «작업 단계 시작» · «들이기 단계 시작») · 필요: 없음 — 코드 · 명령 · 함수를 바꾸지 않는다 |
@@ -175,7 +175,7 @@ tag: t369108216091
 | 4 | `skills/doc-coordinate/SKILL.md` · `skills/doc-coordinate/references/handover.md` · `skills/doc-work/references/worker_side.md` | description · 제목 · 0 절 표 · 4 절 단계 말 · 용어표 · 점검표 한 줄 · 변경이력 | `Q-573` · `Q-576` |
 | 5 | `documents/glossary.md` · `documents/Guide/invocation_map.md` · `README.md` | 용어 정의 · 진입 한 행 · 첫 화면 한 문장 · 변경이력 | `Q-573` |
 | 6 | `profiles/workspace/CLAUDE.template.md` · `profiles/workspace/CHANGELOG.md` | `WP-33` 첫 문장 · `WP-30` «세다» 행 · 바이트 재기 | `Q-573` · `Q-574` |
-| 7 | (물음 5 가 «연다» 면) `documents/Implementation/skills/doc_procedure/feature_task/phase_<N>.md` | skill 두 곳의 고침 경위 | `Q-573` · `Q-576` |
+| 7 | (물음 5 가 «연다» 면) `documents/Implementation/skills/doc_procedure/feature_task/phase_<N>.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task.md` | skill 두 곳의 고침 경위 · Feature 계획서 변경이력 한 항목 · Phase 색인 재생성(뒤 둘은 조정자 승인 2026-12-10) | `Q-573` · `Q-576` |
 
 **닫기가 건드릴 파일**([doc-work §1.5]<!--r402430726297--> 의 닻 조회): 대기열 닻 셋(`t691452365636` · `t810774499022` · `t729266753339`)을 가리키는 `documents/` 파일은 2026-12-10 에 **없다**(`grep -rln "r<닻>" --include=*.md .`) — 닫기 직전에 한 번 더 조회한다.
 
@@ -248,6 +248,8 @@ skill · 작업 원칙은 따르는 저장소의 세션에 배포로 닿지만 �
 ---
 
 ## 변경이력
+
+- **2026-12-10 (4차)** — «변경 대상» · 4 절 차례 7 에 Phase 317 에 딸린 두 파일(`feature_plan.md` 변경이력 · `feature_task.md` 색인) — 조정자 승인(Claude Opus 5.5).
 
 - **2026-12-10 (3차)** — 물음 3 의 사람 답 «Q-576 안 가» 를 8 절 · 머리글에 반영(Claude Opus 5.5).
 

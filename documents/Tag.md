@@ -163,7 +163,7 @@ tag: t299259570106
 | 060_file_refs | `362881670323` |  |  | 수동 | [060_file_refs.md](SDD/050_SDD_tag_tool/060_file_refs.md) | (파일) | 6 |
 | 060_helper | `562316895776` |  |  | 수동 | [060_helper.md](SDD/020_SDD_rule_monitoring/060_helper.md) | (파일) | 10 |
 | 060_lifecycle | `427323050634` |  |  | 수동 | [060_lifecycle.md](documentation_system/060_lifecycle.md) | (파일) | 4 |
-| 06_parallel_jobs | `608345874149` |  |  | 수동 | [06_parallel_jobs.md](Analysis/aas_series/06_parallel_jobs.md) | (파일) | 3 |
+| 06_parallel_jobs | `608345874149` |  |  | 수동 | [06_parallel_jobs.md](Analysis/aas_series/06_parallel_jobs.md) | (파일) | 4 |
 | 070_notation | `896013223886` |  |  | 수동 | [070_notation.md](SDD/050_SDD_tag_tool/070_notation.md) | (파일) | 1 |
 | 070_sources | `746521834373` |  |  | 수동 | [070_sources.md](SyRS/000_SyRS_ai_agent_skills/070_sources.md) | (파일) | 2 |
 | 070_traceability | `999962706614` |  |  | 수동 | [070_traceability.md](documentation_system/070_traceability.md) | (파일) | 2 |
@@ -436,7 +436,7 @@ tag: t299259570106
 | DD-SK-02 | `519361379610` | DD-SK-02 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.1 메시지 꼴 넷 ( · · · DD-SK-02) | 17 |
 | DD-SK-03 | `486446433449` | DD-SK-03 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.2 지시서 칸 ( · · · DD-SK-03) | 69 |
 | DD-SK-04 | `425165600321` | DD-SK-04 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.3 조정 기록 칸 ( · · DD-SK-04) | 55 |
-| DD-SK-05 | `682768128807` | DD-SK-05 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.4 작업자 AI 세션 띄우기 ( · · · · · ·… | 195 |
+| DD-SK-05 | `682768128807` | DD-SK-05 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.4 작업자 AI 세션 띄우기 ( · · · · · ·… | 196 |
 | DD-SK-06 | `884060901285` | DD-SK-06 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.5 결정 묶기 ( · DD-SK-06) | 17 |
 | DD-SK-07 | `810316584678` | DD-SK-07 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.6 멈춤마다 내용 검토 ( · · DD-SK-07) | 55 |
 | DD-SK-08 | `908112173309` | DD-SK-08 |  | 수동 | [055_coordinate.md](SDD/030_SDD_skills/055_coordinate.md) | 5.5.7 AI 세션 무리 교대 ( · · · · DD-SK… | 30 |
@@ -957,6 +957,10 @@ tag: t299259570106
 | Q-570 | `684751874218` | Q-570 |  | 수동 | [entry_2026-12-07_q570_q572_rejected.md](Project_Task/completed_841_870/entry_2026-12-07_q570_q572_rejected.md) | (파일) | 0 |
 | Q-571 | `958161455255` | Q-571 |  | 수동 | [entry_2026-12-07_q570_q572_rejected.md](Project_Task/completed_841_870/entry_2026-12-07_q570_q572_rejected.md) | 860차 · 2026-12-07 — aas 시리즈 guide… | 0 |
 | Q-572 | `100385567125` | Q-572 |  | 수동 | [entry_2026-12-07_q570_q572_rejected.md](Project_Task/completed_841_870/entry_2026-12-07_q570_q572_rejected.md) | 860차 · 2026-12-07 — aas 시리즈 guide… | 0 |
+| Q-573 | `691452365636` | Q-573 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-574 | `810774499022` | Q-574 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-575 | `379795814173` | Q-575 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-576 | `729266753339` | Q-576 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 56 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |
@@ -1851,7 +1855,7 @@ tag: t299259570106
 | doc-coordinate §1 | `378637053514` | doc-coordinate |  | 자동 | [SKILL.md](../skills/doc-coordinate/SKILL.md) | 1. 먼저 — 조정자 AI 세션의 자리 () | 3 |
 | doc-coordinate §2 | `516796567572` | doc-coordinate |  | 자동 | [SKILL.md](../skills/doc-coordinate/SKILL.md) | 2. 결정 묶기 — 무엇을 사람에게 묻나 () | 4 |
 | doc-coordinate §3 | `685641054517` | doc-coordinate |  | 자동 | [SKILL.md](../skills/doc-coordinate/SKILL.md) | 3. 지시서를 쓴다 () | 32 |
-| doc-coordinate §4 | `464488048096` | doc-coordinate |  | 자동 | [SKILL.md](../skills/doc-coordinate/SKILL.md) | 4. 작업자 AI 세션을 띄우거나 보낸다 ( ·) | 58 |
+| doc-coordinate §4 | `464488048096` | doc-coordinate |  | 자동 | [SKILL.md](../skills/doc-coordinate/SKILL.md) | 4. 작업자 AI 세션을 띄우거나 보낸다 ( ·) | 59 |
 | doc-coordinate §5 | `862927422525` | doc-coordinate |  | 자동 | [SKILL.md](../skills/doc-coordinate/SKILL.md) | 5. 메시지 꼴 넷 () | 3 |
 | doc-coordinate §6 | `261081563959` | doc-coordinate |  | 자동 | [SKILL.md](../skills/doc-coordinate/SKILL.md) | 6. 멈춤마다 내용 검토 () | 19 |
 | doc-coordinate §7 | `662659247304` | doc-coordinate |  | 자동 | [SKILL.md](../skills/doc-coordinate/SKILL.md) | 7. 보고를 직접 확인한다 | 1 |
@@ -2454,7 +2458,7 @@ tag: t299259570106
 | overview_2026-11-11 | `807423566165` |  |  | 수동 | [overview_2026-11-11.md](Analysis/code_map/020_rule_monitoring/overview_2026-11-11.md) | (파일) | 11 |
 | parallel_pilot_scheduling_2026-11-14 | `523112591714` |  |  | 수동 | [parallel_pilot_scheduling_2026-11-14.md](Analysis/parallel_pilot_scheduling_2026-11-14.md) | (파일) | 14 |
 | parallel_queue_items_2026-11-14 | `815362813744` |  |  | 수동 | [parallel_queue_items_2026-11-14.md](Analysis/parallel_queue_items_2026-11-14.md) | (파일) | 16 |
-| parallel_speedup_remeasure_2026-12-09 | `134079323321` |  |  | 수동 | [parallel_speedup_remeasure_2026-12-09.md](Analysis/parallel_speedup_remeasure_2026-12-09.md) | (파일) | 4 |
+| parallel_speedup_remeasure_2026-12-09 | `134079323321` |  |  | 수동 | [parallel_speedup_remeasure_2026-12-09.md](Analysis/parallel_speedup_remeasure_2026-12-09.md) | (파일) | 6 |
 | phase_01 | `130355936051` |  |  | 수동 | [phase_01.md](Implementation/documentation_system/seed_tool/feature_task/phase_01.md) | (파일) | 1 |
 | phase_01 | `204938216333` |  |  | 수동 | [phase_01.md](Implementation/skills/pandoc_slide/feature_task/phase_01.md) | (파일) | 3 |
 | phase_01 | `228351193897` |  |  | 수동 | [phase_01.md](Implementation/documentation_system/doc_rules/feature_task/phase_01.md) | (파일) | 2 |
@@ -3742,7 +3746,7 @@ tag: t299259570106
 | walkthrough | `510057130570` |  |  | 수동 | [walkthrough.md](Works/deploy_anchor_demotion/walkthrough.md) | (파일) | 4 |
 | walkthrough | `510868410407` |  |  | 수동 | [walkthrough.md](Works/design_item_ids/walkthrough.md) | (파일) | 5 |
 | walkthrough | `511423236959` |  |  | 수동 | [walkthrough.md](Works/body_evidence_r7/walkthrough.md) | (파일) | 6 |
-| walkthrough | `513604207292` |  |  | 수동 | [walkthrough.md](Works/aas_series_guide_04_coordinate_scope/walkthrough.md) | (파일) | 4 |
+| walkthrough | `513604207292` |  |  | 수동 | [walkthrough.md](Works/aas_series_guide_04_coordinate_scope/walkthrough.md) | (파일) | 6 |
 | walkthrough | `515346688102` |  |  | 수동 | [walkthrough.md](Works/trace_id_anchor_check/walkthrough.md) | (파일) | 4 |
 | walkthrough | `518370772411` |  |  | 수동 | [walkthrough.md](Works/deploy_chain_review_q500/walkthrough.md) | (파일) | 5 |
 | walkthrough | `519453327932` |  |  | 수동 | [walkthrough.md](Works/staleness_bulk_stamp_q365/walkthrough.md) | (파일) | 3 |
@@ -3818,7 +3822,7 @@ tag: t299259570106
 | walkthrough | `638380600730` |  |  | 수동 | [walkthrough.md](Works/sync_refs_edit_order/walkthrough.md) | (파일) | 5 |
 | walkthrough | `643500208612` |  |  | 수동 | [walkthrough.md](Works/stale_banner_scope/walkthrough.md) | (파일) | 2 |
 | walkthrough | `644703585724` |  |  | 수동 | [walkthrough.md](Works/codex_subagent_visibility/walkthrough.md) | (파일) | 2 |
-| walkthrough | `646648774486` |  |  | 수동 | [walkthrough.md](Works/aas_parallel_speedup_remeasure/walkthrough.md) | (파일) | 4 |
+| walkthrough | `646648774486` |  |  | 수동 | [walkthrough.md](Works/aas_parallel_speedup_remeasure/walkthrough.md) | (파일) | 5 |
 | walkthrough | `648065102527` |  |  | 수동 | [walkthrough.md](Works/indented_zone_anchors/walkthrough.md) | (파일) | 6 |
 | walkthrough | `655397110772` |  |  | 수동 | [walkthrough.md](Works/multilingual_hook_notices/walkthrough.md) | (파일) | 2 |
 | walkthrough | `656291868269` |  |  | 수동 | [walkthrough.md](Works/eol_requirement/walkthrough.md) | (파일) | 6 |
@@ -3826,7 +3830,7 @@ tag: t299259570106
 | walkthrough | `657037715959` |  |  | 수동 | [walkthrough.md](Works/session_group_handover/walkthrough.md) | (파일) | 7 |
 | walkthrough | `657352265007` |  |  | 수동 | [walkthrough.md](Works/skill_ref_hidden_key/walkthrough.md) | (파일) | 7 |
 | walkthrough | `660217885295` |  |  | 수동 | [walkthrough.md](Works/system_internals_split_q517/walkthrough.md) | (파일) | 4 |
-| walkthrough | `662309168587` |  |  | 수동 | [walkthrough.md](Works/aas_series_guide_06_parallel_jobs/walkthrough.md) | (파일) | 4 |
+| walkthrough | `662309168587` |  |  | 수동 | [walkthrough.md](Works/aas_series_guide_06_parallel_jobs/walkthrough.md) | (파일) | 5 |
 | walkthrough | `662999312108` |  |  | 수동 | [walkthrough.md](Works/h7_loader_ratchet_bundle/walkthrough.md) | (파일) | 5 |
 | walkthrough | `663322146803` |  |  | 수동 | [walkthrough.md](Works/scenario_flow_and_sibling_alias/walkthrough.md) | (파일) | 4 |
 | walkthrough | `665588908215` |  |  | 수동 | [walkthrough.md](Works/surface_reproducibility/walkthrough.md) | (파일) | 7 |
@@ -4459,7 +4463,7 @@ tag: t299259570106
 | work_plan | `813886507332` |  |  | 수동 | [work_plan.md](Works/deploy_chain/work_plan.md) | (파일) | 4 |
 | work_plan | `814695142493` |  |  | 수동 | [work_plan.md](Works/stale_sweep_2026-09/work_plan.md) | (파일) | 3 |
 | work_plan | `815680083721` |  |  | 수동 | [work_plan.md](Works/checker_design_q498_q504/work_plan.md) | (파일) | 9 |
-| work_plan | `816535992749` |  |  | 수동 | [work_plan.md](Works/aas_series_guide_04_coordinate_scope/work_plan.md) | (파일) | 4 |
+| work_plan | `816535992749` |  |  | 수동 | [work_plan.md](Works/aas_series_guide_04_coordinate_scope/work_plan.md) | (파일) | 6 |
 | work_plan | `817484331802` |  |  | 수동 | [work_plan.md](Works/sdd_redundancy_030/work_plan.md) | (파일) | 9 |
 | work_plan | `817929417519` |  |  | 수동 | [work_plan.md](Works/decl_heading_check_q443/work_plan.md) | (파일) | 9 |
 | work_plan | `818043910054` |  |  | 수동 | [work_plan.md](Works/test_runner_of_record/work_plan.md) | (파일) | 2 |

@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| aas 세부 주제 6편 guide «예정 항목(Job)을 병렬로 진행하는 mechanism» | 승인 «계획 6 — A·권고대로»(2026-12-09) — «가이드 6 승인»(2026-12-09) · 커밋 · 닫기 중 | [work_task](Works/aas_series_guide_06_parallel_jobs/work_task.md)<!--r774550159949--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -69,7 +68,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **841~870차** | 2026-12-03 ~ | 24 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
+| **841~870차** | 2026-12-03 ~ | 25 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |
 | 751~780차 | 2026-11-17 ~ 11-19 | 30 — 찼다 | [completed_751_780](Project_Task/completed_751_780.md)<!--r794636593997--> |

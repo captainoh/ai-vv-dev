@@ -959,9 +959,9 @@ tag: t299259570106
 | Q-572 | `100385567125` | Q-572 |  | 수동 | [entry_2026-12-07_q570_q572_rejected.md](Project_Task/completed_841_870/entry_2026-12-07_q570_q572_rejected.md) | 860차 · 2026-12-07 — aas 시리즈 guide… | 0 |
 | Q-573 | `691452365636` | Q-573 |  | 수동 | [entry_2026-12-10_q573_q574_q576_coordinate_rules.md](Project_Task/completed_841_870/entry_2026-12-10_q573_q574_q576_coordinate_rules.md) | (파일) | 0 |
 | Q-574 | `810774499022` | Q-574 |  | 수동 | [entry_2026-12-10_q573_q574_q576_coordinate_rules.md](Project_Task/completed_841_870/entry_2026-12-10_q573_q574_q576_coordinate_rules.md) | 867차 · 2026-12-10 — 조정자 AI 세션이 한 … | 0 |
-| Q-575 | `379795814173` | Q-575 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
+| Q-575 | `379795814173` | Q-575 |  | 수동 | [entry_2026-12-10_aas_parallel_token_usage.md](Project_Task/completed_841_870/entry_2026-12-10_aas_parallel_token_usage.md) | (파일) | 0 |
 | Q-576 | `729266753339` | Q-576 |  | 수동 | [entry_2026-12-10_q573_q574_q576_coordinate_rules.md](Project_Task/completed_841_870/entry_2026-12-10_q573_q574_q576_coordinate_rules.md) | 867차 · 2026-12-10 — 조정자 AI 세션이 한 … | 0 |
-| README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 56 |
+| README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 57 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |
 | README | `788597774391` |  |  | 수동 | [README.md](documentation_system/README.md) | (파일) | 92 |
@@ -1350,7 +1350,7 @@ tag: t299259570106
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 41 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 7 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1060 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1063 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1838,7 +1838,7 @@ tag: t299259570106
 | completed_751_780 | `794636593997` |  |  | 수동 | [completed_751_780.md](Project_Task/completed_751_780.md) | (파일) | 31 |
 | completed_781_810 | `835097036277` |  |  | 수동 | [completed_781_810.md](Project_Task/completed_781_810.md) | (파일) | 31 |
 | completed_811_840 | `633520442928` |  |  | 수동 | [completed_811_840.md](Project_Task/completed_811_840.md) | (파일) | 31 |
-| completed_841_870 | `287439416775` |  |  | 수동 | [completed_841_870.md](Project_Task/completed_841_870.md) | (파일) | 28 |
+| completed_841_870 | `287439416775` |  |  | 수동 | [completed_841_870.md](Project_Task/completed_841_870.md) | (파일) | 29 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dd_ds_05_id_home_retired_2026-11-06 | `901208069476` |  |  | 수동 | [dd_ds_05_id_home_retired_2026-11-06.md](Analysis/dd_ds_05_id_home_retired_2026-11-06.md) | (파일) | 2 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
@@ -2459,6 +2459,7 @@ tag: t299259570106
 | parallel_pilot_scheduling_2026-11-14 | `523112591714` |  |  | 수동 | [parallel_pilot_scheduling_2026-11-14.md](Analysis/parallel_pilot_scheduling_2026-11-14.md) | (파일) | 14 |
 | parallel_queue_items_2026-11-14 | `815362813744` |  |  | 수동 | [parallel_queue_items_2026-11-14.md](Analysis/parallel_queue_items_2026-11-14.md) | (파일) | 16 |
 | parallel_speedup_remeasure_2026-12-09 | `134079323321` |  |  | 수동 | [parallel_speedup_remeasure_2026-12-09.md](Analysis/parallel_speedup_remeasure_2026-12-09.md) | (파일) | 7 |
+| parallel_token_usage_2026-12-10 | `730589445065` |  |  | 수동 | [parallel_token_usage_2026-12-10.md](Analysis/parallel_token_usage_2026-12-10.md) | (파일) | 2 |
 | phase_01 | `130355936051` |  |  | 수동 | [phase_01.md](Implementation/documentation_system/seed_tool/feature_task/phase_01.md) | (파일) | 1 |
 | phase_01 | `204938216333` |  |  | 수동 | [phase_01.md](Implementation/skills/pandoc_slide/feature_task/phase_01.md) | (파일) | 3 |
 | phase_01 | `228351193897` |  |  | 수동 | [phase_01.md](Implementation/documentation_system/doc_rules/feature_task/phase_01.md) | (파일) | 2 |
@@ -3535,7 +3536,7 @@ tag: t299259570106
 | walkthrough | `161806919866` |  |  | 수동 | [walkthrough.md](Works/surface_label_truth/walkthrough.md) | (파일) | 6 |
 | walkthrough | `161868640953` |  |  | 수동 | [walkthrough.md](Works/review_screen_operating_env/walkthrough.md) | (파일) | 5 |
 | walkthrough | `163712675239` |  |  | 수동 | [walkthrough.md](Works/skill_layer_fill/walkthrough.md) | (파일) | 4 |
-| walkthrough | `165901854172` |  |  | 수동 | [walkthrough.md](Works/aas_parallel_token_usage/walkthrough.md) | (파일) | 2 |
+| walkthrough | `165901854172` |  |  | 수동 | [walkthrough.md](Works/aas_parallel_token_usage/walkthrough.md) | (파일) | 3 |
 | walkthrough | `166875593661` |  |  | 수동 | [walkthrough.md](Works/sdd_conformance_q439_020/walkthrough.md) | (파일) | 4 |
 | walkthrough | `167491509705` |  |  | 수동 | [walkthrough.md](Works/partial_freshness/walkthrough.md) | (파일) | 5 |
 | walkthrough | `168336112724` |  |  | 수동 | [walkthrough.md](Works/completed_per_entry/walkthrough.md) | (파일) | 5 |
@@ -3832,7 +3833,7 @@ tag: t299259570106
 | walkthrough | `657037715959` |  |  | 수동 | [walkthrough.md](Works/session_group_handover/walkthrough.md) | (파일) | 7 |
 | walkthrough | `657352265007` |  |  | 수동 | [walkthrough.md](Works/skill_ref_hidden_key/walkthrough.md) | (파일) | 7 |
 | walkthrough | `660217885295` |  |  | 수동 | [walkthrough.md](Works/system_internals_split_q517/walkthrough.md) | (파일) | 4 |
-| walkthrough | `662309168587` |  |  | 수동 | [walkthrough.md](Works/aas_series_guide_06_parallel_jobs/walkthrough.md) | (파일) | 5 |
+| walkthrough | `662309168587` |  |  | 수동 | [walkthrough.md](Works/aas_series_guide_06_parallel_jobs/walkthrough.md) | (파일) | 4 |
 | walkthrough | `662999312108` |  |  | 수동 | [walkthrough.md](Works/h7_loader_ratchet_bundle/walkthrough.md) | (파일) | 5 |
 | walkthrough | `663322146803` |  |  | 수동 | [walkthrough.md](Works/scenario_flow_and_sibling_alias/walkthrough.md) | (파일) | 4 |
 | walkthrough | `665588908215` |  |  | 수동 | [walkthrough.md](Works/surface_reproducibility/walkthrough.md) | (파일) | 7 |
@@ -4459,7 +4460,7 @@ tag: t299259570106
 | work_plan | `807977925639` |  |  | 수동 | [work_plan.md](Works/closing_anchor_plan_targets_q569/work_plan.md) | (파일) | 7 |
 | work_plan | `808648086028` |  |  | 수동 | [work_plan.md](Works/unverifiable_task_record/work_plan.md) | (파일) | 2 |
 | work_plan | `808767779330` |  |  | 수동 | [work_plan.md](Works/ocd_answer_readability/work_plan.md) | (파일) | 1 |
-| work_plan | `808812930647` |  |  | 수동 | [work_plan.md](Works/aas_parallel_token_usage/work_plan.md) | (파일) | 1 |
+| work_plan | `808812930647` |  |  | 수동 | [work_plan.md](Works/aas_parallel_token_usage/work_plan.md) | (파일) | 3 |
 | work_plan | `809232459814` |  |  | 수동 | [work_plan.md](Works/tag_design_code_sync/work_plan.md) | (파일) | 2 |
 | work_plan | `809845313226` |  |  | 수동 | [work_plan.md](Works/skeleton_result_pointer/work_plan.md) | (파일) | 2 |
 | work_plan | `811537145680` |  |  | 수동 | [work_plan.md](Works/indented_zone_anchors/work_plan.md) | (파일) | 3 |

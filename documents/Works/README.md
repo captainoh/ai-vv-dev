@@ -349,6 +349,7 @@ tag: t489237488650
 | `convert_links_scope_q561_q564` | [링크 전환의 범위 · `check_all` 이행표 경로 `Q-561` · `Q-564`](convert_links_scope_q561_q564/walkthrough.md)<!--r564786860571--> | 2026-12-05 |
 | `coordinate_ledger_q496_q499_q505` | [조정 절차 · 장부(Q-496 · Q-499 · Q-505)](coordinate_ledger_q496_q499_q505/walkthrough.md)<!--r707599072114--> | 2026-11-19 |
 | `coordinate_overlap_q475` | [스킬 설계와 `doc-coordinate` 의 겹침을 어느 쪽에 둘지 정한다](coordinate_overlap_q475/walkthrough.md)<!--r331920033167--> | 2026-11-19 |
+| `coordinate_rules_q573_q574_q576` | [조정 규약 `Q-573` · `Q-574` · `Q-576`](coordinate_rules_q573_q574_q576/walkthrough.md)<!--r997011708424--> | 2026-12-10 |
 | `coordination_env_cases` | [조정 규약을 Desktop 앱 하나에서 VSCode 까지 넓힌다](coordination_env_cases/walkthrough.md)<!--r244608036321--> | 2026-10-30 |
 | `coordination_log_commit_message` | [작업 문서가 없는 조정 지시의 기록](coordination_log_commit_message/walkthrough.md)<!--r733965454448--> | 2026-10-29 |
 | `coordination_log_tool_commit` | [도구가 지은 마지막 커밋의 조정 기록](coordination_log_tool_commit/walkthrough.md)<!--r257068304995--> | 2026-10-30 |

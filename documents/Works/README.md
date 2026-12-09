@@ -251,6 +251,7 @@ tag: t489237488650
 | `aas_series_guide_04_usage_workflow` | [aas 세부 주제 4편 guide «사용방식 및 workflow» · Obsidian plugin 사용법](aas_series_guide_04_usage_workflow/walkthrough.md)<!--r124090425075--> | 2026-12-07 |
 | `aas_series_guide_04_workflow_redefine` | [aas 세부 주제 4편 guide 보완 «workflow 다시 정의»](aas_series_guide_04_workflow_redefine/walkthrough.md)<!--r972690693164--> | 2026-12-08 |
 | `aas_series_guide_05_doc_system_operation` | [aas 세부 주제 5편 guide «문서시스템 동작방식»](aas_series_guide_05_doc_system_operation/walkthrough.md)<!--r398736683919--> | 2026-12-09 |
+| `aas_series_guide_06_parallel_jobs` | [aas 세부 주제 6편 guide «예정 항목(Job)을 병렬로 진행하는 mechanism»](aas_series_guide_06_parallel_jobs/walkthrough.md)<!--r662309168587--> | 2026-12-09 |
 | `absence_declaration_spec` | [「안 만들었다」 선언 규격](absence_declaration_spec/walkthrough.md)<!--r952925789406--> | 2026-09-01 |
 | `adapters_feature` | [어댑터 계열에 구현 문서 자리를 연다 — 결과](adapters_feature/walkthrough.md)<!--r486090819429--> | 2026-09-12 |
 | `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |

@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t217333532002
 ---
 
@@ -13,7 +13,7 @@ tag: t217333532002
 | **상위** | [계획서](../feature_plan.md)<!--r682138365086--> · 앞 Phase [316](phase_316.md)<!--r919545713991--> |
 | **이행** | 스킬 층 — 설계 [조정절차]<!--r451867470462--> 첫 문단(적용 때)과 [DD-SK-05]<!--r682768128807--> 단계 말 문단(`implements` 그대로)을 받는 `doc-coordinate` · `doc-work` 곁 문서 |
 | **변경 대상** | `skills/doc-coordinate/SKILL.md`(description · 문서 제목 · [doc-coordinate §0]<!--r378637053514--> 표 한 행 · [doc-coordinate §4]<!--r464488048096--> 단계 말 · 용어 요약표) · `skills/doc-coordinate/references/handover.md`(3 절 점검표 한 줄 · 용어 요약표) · `skills/doc-work/references/worker_side.md`(머리 문장 · 용어 요약표) |
-| **상태** | 열었다(2026-12-10) — 묶음 닫기에서 닫는다 |
+| **상태** | 닫았다(2026-12-10) — skill 커밋 `36df0c091` · 완료 항목은 들이기 단계 |
 | **작업** | 조율형 [작업 폴더](../../../../Works/coordinate_rules_q573_q574_q576/work_plan.md)<!--r369108216091--> — 대기열 `Q-573` · `Q-576` · 사슬 몫은 같은 작업 폴더의 OCD · SyRS · SDD 커밋 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261210` |
 
@@ -35,6 +35,8 @@ tag: t217333532002
 - `skills/doc-work/references/worker_side.md` — 머리 문장의 «조정 구성» · 용어 요약표 한 행.
 
 ## 변경이력
+
+- **2026-12-10 (2차)** — 닫았다 — skill 커밋 `36df0c091` · 묶음 닫기. Claude (Opus 5.5).
 
 - **2026-12-10** — 열었다(조정자 «공유 파일은 (가)로 … 그 뒤 skill 차례로 가세요.» · 사람 위임 «A·B 병렬 — 위임(사슬 승인 포함)» 안). Claude (Opus 5.5).
 

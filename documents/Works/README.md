@@ -244,6 +244,7 @@ tag: t489237488650
 | `workspace_profile_portability`    | [작업방식 프로필 이식 체계 구축](workspace_profile_portability/walkthrough.md)<!--r720299963524-->                     | 2026-07-27 |
 | issue | 무엇을 했나 | 마감 |
 |---|---|---|
+| `aas_parallel_speedup_remeasure` | [aas 병렬 진행의 속도 효과 재측정](aas_parallel_speedup_remeasure/walkthrough.md)<!--r646648774486--> | 2026-12-09 |
 | `aas_series_guide_01_ai_limits` | [aas 세부 주제 1편 guide «AI(LLM)의 한계 및 대응방안»](aas_series_guide_01_ai_limits/walkthrough.md)<!--r772720583290--> | 2026-12-06 |
 | `aas_series_guide_02_vv_doc_system` | [aas 세부 주제 2편 guide «V&V 의 문서체계 소개 및 변형»](aas_series_guide_02_vv_doc_system/walkthrough.md)<!--r692743010386--> | 2026-12-06 |
 | `aas_series_guide_03_tag_changing_docs` | [aas 세부 주제 3편 guide «변화하는 문서의 대응방법(숨은 번호 · Tag)»](aas_series_guide_03_tag_changing_docs/walkthrough.md)<!--r787488177022--> | 2026-12-07 |

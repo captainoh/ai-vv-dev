@@ -12,7 +12,7 @@ tag: t369108216091
 |------|------|
 | **대기열** | `Q-573` · `Q-574` · `Q-576` — 착수 때(2026-12-10) 예정 행 셋을 지우고 닻을 이 문서 3.1 · 3.2 · 3.3 절 제목으로 옮겼다(선례 `Q-565` · `Q-548`) · 등록 때의 행 전문은 커밋 `7a9fd7d5d` 가 갖는다 |
 | **이 걸음** | 착수(2026-12-10 · 조정자 «착수 들이기 시작») — 계획 승인(물음 1 · 2 · 4 · 5 권고대로 · 물음 3 은 사람 «Q-576 안 가» · 물음 6 은 재배포 앞에서) · 다음 멈춤 «OCD» |
-| **변경 대상** | 계획 단계 — `documents/Works/coordinate_rules_q573_q574_q576/work_plan.md` · `documents/Works/coordinate_rules_q573_q574_q576/work_task.md` · `documents/Works/coordinate_rules_q573_q574_q576/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 셋 지움).<br>작업 단계 — 운용: `documents/OCD/000_OCD_ai_agent_skills.md` · `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md` · `documents/OCD/CHANGELOG.md` · 요구: `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md` · `documents/SyRS/CHANGELOG.md` · 설계: `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · skill: `skills/doc-coordinate/SKILL.md` · `skills/doc-coordinate/references/handover.md` · `skills/doc-work/references/worker_side.md` · 그 밖: `documents/glossary.md` · `documents/Guide/invocation_map.md` · `README.md` · `profiles/workspace/CLAUDE.template.md` · `profiles/workspace/CHANGELOG.md` · (물음 5 가 «연다» 면) `documents/Implementation/skills/doc_procedure/feature_task/phase_<장부 번호>.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 항목) · `documents/Implementation/skills/doc_procedure/feature_task.md`(색인 재생성) — 뒤 둘은 조정자 승인 2026-12-10.<br>운용 · 요구 · 설계 줄은 물음 1 이 «안 2» 일 때만이다(3.1 절). |
+| **변경 대상** | 계획 단계 — `documents/Works/coordinate_rules_q573_q574_q576/work_plan.md` · `documents/Works/coordinate_rules_q573_q574_q576/work_task.md` · `documents/Works/coordinate_rules_q573_q574_q576/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 셋 지움).<br>작업 단계 — 운용: `documents/OCD/000_OCD_ai_agent_skills.md` · `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md` · `documents/OCD/CHANGELOG.md` · 요구: `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md` · `documents/SyRS/CHANGELOG.md` · 설계: `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · skill: `skills/doc-coordinate/SKILL.md` · `skills/doc-coordinate/references/handover.md` · `skills/doc-work/references/worker_side.md` · 그 밖: `documents/glossary.md` · `documents/Guide/invocation_map.md` · `README.md` · `profiles/workspace/CLAUDE.template.md` · `profiles/workspace/CHANGELOG.md` · (물음 5 가 «연다» 면) `documents/Implementation/skills/doc_procedure/feature_task/phase_317.md`(장부 번호 317) · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 항목) · `documents/Implementation/skills/doc_procedure/feature_task.md`(색인 재생성) — 뒤 둘은 조정자 승인 2026-12-10.<br>운용 · 요구 · 설계 줄은 물음 1 이 «안 2» 일 때만이다(3.1 절). |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 행 · 닫기) · 완료 이력 새 항목과 구간 색인 · `documents/Works/README.md`(생성물) · Tag 사전 두 벌 · 신선도 기준선 · 경고 기준선 · (Phase 를 열면) `documents/Implementation/skills/doc_procedure/feature_task.md` 색인 · 장치 배포(`sync_all`) · 작업공간 주입(`bootstrap_profile`) |
 | **손대지 않는 것** | 다른 저장소 · 원래 작업 폴더 · 작업공간 `CLAUDE.md` · `GEMINI.md` 의 마커 안(고칠 곳은 템플릿) · 박제(재측정 분석 · 앞 회차 계획서 · 완료 이력) · 절 제목과 숨은 번호(`OC-0041` · `§5.5` · `WP-33` 제목은 3.1 절 판단대로) · `scripts/messages/*.json`(«들이기 단계 시작» 한 곳뿐이고 말이 그대로다) · 검사기 · hook |
 | **제공 · 필요** | 제공: 조정자 AI 세션의 단계 지시 말 넷(물음 3 의 답 — 권고 «계획 단계 시작» · «착수 들이기 시작» · «작업 단계 시작» · «들이기 단계 시작») · 필요: 없음 — 코드 · 명령 · 함수를 바꾸지 않는다 |
@@ -183,9 +183,13 @@ tag: t369108216091
 
 ## 5. 바이트 — 작업공간 지침의 적재 상한
 
-- **남은 몫 511 B** 안에 `WP-33` 첫 문장 넓힘과 «세다» 행 고침이 들어가야 한다.
+- **예산은 시험 `IT-44` 의 22,000 B 다**(상한 24,000 − 꼬리 예비분 2,000 · `tests/test_integration.py`) — 2026-12-10 작업 단계에서 바로잡았다.
+  계획 때 적은 «남은 몫 511 B» 는 작업공간 `GEMINI.md`(23,489 B)를 상한 24,000 B 에 댄 값이었고, 템플릿 주입 구간은 이미 21,997 B 라 남은 자리가 3 B 였다.
+  `-DryRun` 은 크기를 재지 않는다(`install/bootstrap_profile.ps1` — `-DryRun` 이 아닐 때만 잰다).
+- **결과**(조정자 승인 2026-12-10): `WP-33` 첫 문장 +11 B · «세다» 행 +47 B · `WP-30` 병기 줄 꼬리(93 B) 지움 → 21,962 B · 시험 `IT-44` 통과. 작업공간 `GEMINI.md` 24,000 B 는 멈춤 «재배포 앞» 에서 다시 본다.
+- 아래 두 줄은 계획 때의 어림이다.
 - 어림: `WP-33` 첫 문장 약 +90 B · «세다» 행(안 ㄱ) 약 +110 B — 합 약 200 B(확신도: 추정 · 글자로만 어림했다).
-- **재는 법**: 템플릿을 고친 뒤 `install/bootstrap_profile.ps1 -WorkspaceRoot <루트> -DryRun` 이 상한을 알리는지 본다 — 넘으면 같은 변경에서 그 두 항목의 근거 꼬리를 줄인다(선례 2026-11-14 `WP-33` 장부 줄 — 22,416 → 22,285 B). 규칙 문장은 빼지 않는다.
+- **재는 법**: 템플릿을 고친 뒤 시험 `IT-44`(`python -m pytest tests/test_integration.py -k budget`)로 잰다 — 넘으면 같은 변경에서 그 두 항목의 근거 꼬리를 줄인다(선례 2026-11-14 `WP-33` 장부 줄 — 22,416 → 22,285 B). 규칙 문장은 빼지 않는다.
 
 ---
 
@@ -248,6 +252,8 @@ skill · 작업 원칙은 따르는 저장소의 세션에 배포로 닿지만 �
 ---
 
 ## 변경이력
+
+- **2026-12-10 (5차)** — 5 절 바이트를 바로잡았다 — 예산은 시험 `IT-44` 의 22,000 B 이고 «511 B · `-DryRun` 으로 잰다» 는 틀렸다 · `WP-30` 병기 줄 꼬리(93 B)를 지우는 결과 — 조정자 승인(Claude Opus 5.5).
 
 - **2026-12-10 (4차)** — «변경 대상» · 4 절 차례 7 에 Phase 317 에 딸린 두 파일(`feature_plan.md` 변경이력 · `feature_task.md` 색인) — 조정자 승인(Claude Opus 5.5).
 

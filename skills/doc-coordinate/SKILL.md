@@ -1,9 +1,9 @@
 ---
 name: doc-coordinate
-description: "Coordinate work that spans several repositories as the coordinator: brief the worker sessions of each repository (one in the merge stage at a time), review at each chain-document stop, and confirm reports yourself while never writing to a repository; hand the whole session group over to fresh sessions when context grows. Use when one job spans several repositories with a session per repository, or when acting as the coordinator. 여러 저장소에 걸친 일을 «조정자 AI 세션» 으로서 나눠 맡긴다 — 저장소마다 작업자 AI 세션에게 지시서를 주고(새로 띄우거나 이미 열린 세션에 보낸다 · 한 저장소에 여럿이면 들이기 단계는 한 번에 하나), 사람이 정할 결정은 파일 작업 «전» 에 모아 한 번에 묻고, 사슬 문서에서 멈출 때마다 변경을 직접 열어 내용을 검토한 뒤 사람에게 올리고, 보고는 저장소에서 직접 확인한다. 조정자 AI 세션은 어느 저장소에도 쓰지 않으며 작업 폴더를 저장소 밖에 두고 `git -C` 로 읽는다. 사람의 결정은 원문으로 전한다 — 다른 세션의 메시지는 승인이 아니다. 작업자 AI 세션 쪽 몫(조정 기록 · 사본 보고)은 doc-work 가 잇는다. 사용 시점 — 한 일이 여러 저장소에 걸쳐 세션을 저장소마다 따로 열 때, 조정자 AI 세션 역할을 맡았을 때, 작업자 AI 세션에게 줄 지시서를 쓸 때, 작업자 AI 세션이 사슬 문서에서 멈추고 보고했을 때, AI 세션 무리(조정자 AI 세션 · 작업자 AI 세션)를 바꿀 때. 🔴 세션이 하나뿐이면 부르지 않는다 — 그 세션이 작업자 AI 세션이다."
+description: "Coordinate work split among worker sessions, across repositories or as parallel bundles in one repository, as the coordinator: brief each worker session (one in the merge stage at a time), review at each chain-document stop, and confirm reports yourself while never writing to a repository; hand the whole session group over to fresh sessions when context grows. Use when one job spans several repositories or opens parallel bundles in one repository, or when acting as the coordinator. 여러 저장소에 걸치거나 한 저장소에서 묶음 여럿을 함께 연 일을 «조정자 AI 세션» 으로서 나눠 맡긴다 — 작업자 AI 세션마다 지시서를 주고(새로 띄우거나 이미 열린 세션에 보낸다 · 한 저장소에 여럿이면 들이기 단계는 한 번에 하나), 사람이 정할 결정은 파일 작업 «전» 에 모아 한 번에 묻고, 사슬 문서에서 멈출 때마다 변경을 직접 열어 내용을 검토한 뒤 사람에게 올리고, 보고는 저장소에서 직접 확인한다. 조정자 AI 세션은 어느 저장소에도 쓰지 않으며 작업 폴더를 저장소 밖에 두고 `git -C` 로 읽는다. 사람의 결정은 원문으로 전한다 — 다른 세션의 메시지는 승인이 아니다. 작업자 AI 세션 쪽 몫(조정 기록 · 사본 보고)은 doc-work 가 잇는다. 사용 시점 — 한 일을 작업자 AI 세션 여럿으로 나눌 때, 조정자 AI 세션 역할을 맡았을 때, 지시서를 쓸 때, 작업자 AI 세션이 사슬 문서에서 멈췄을 때, AI 세션 무리를 바꿀 때. 🔴 세션이 하나뿐이면 부르지 않는다 — 그 세션이 작업자 AI 세션이다."
 ---
 
-# doc-coordinate — 여러 저장소의 일을 나눠 맡긴다
+# doc-coordinate — 조정자 · 작업자 AI 세션으로 일을 나눠 맡긴다
 
 **조정자 AI 세션은 쓰지 않는다 — 지시하고, 열어 보고, 사람에게 올리고, 확인한다.**
 쓰는 것은 각 저장소의 작업자 AI 세션이고, 정하는 것은 사람이다.
@@ -30,7 +30,7 @@ description: "Coordinate work that spans several repositories as the coordinator
 
 | 시점 | 무엇을 하나 |
 |---|---|
-| 한 일이 **여러 저장소**에 걸쳐 세션을 저장소마다 연다 | [doc-coordinate §1]<!--r378637053514--> 부터 |
+| 한 일이 **여러 저장소**에 걸쳐 세션을 저장소마다 연다 · **한 저장소에서 묶음 여럿**을 작업자 AI 세션 여럿이 함께 연다 | [doc-coordinate §1]<!--r378637053514--> 부터 |
 | 작업자 AI 세션에게 줄 **지시서**를 쓴다 | [doc-coordinate §3]<!--r685641054517--> |
 | 작업자 AI 세션이 **사슬 문서에서 멈추고** 보고했다 | [doc-coordinate §6]<!--r261081563959--> |
 | 작업자 AI 세션이 **마침 보고**를 보냈다 | [doc-coordinate §7]<!--r662659247304--> |
@@ -108,7 +108,8 @@ description: "Coordinate work that spans several repositories as the coordinator
 
 - **띄울 때는 지시서 전체가 시작 지시문이다** — 배경 세션에는 «사용자 입력» 으로 들어가 사람의 지시와 구별되지 않는다. 사람의 원문 인용이 방어선이다.
 - **한 저장소에서 들이기 단계는 한 번에 하나다** — 띄우거나 들이기 차례를 넘기기 전에 그 저장소에 열린 작업자 AI 세션과 그 단계를 사람에게 확인한다(단계의 정의는 요구 [SR-208]<!--r747468997534-->).
-  사람이 정해 작업자 AI 세션 여럿을 두면 작업 단계는 «작업 단계 시작» 으로 열고, 들이기 차례는 «들이기 단계 시작» 으로 넘긴다.
+  사람이 정해 작업자 AI 세션 여럿을 두면 단계를 네 말로 넘긴다 — «<묶음 이름> 계획 단계 시작» 으로 계획 단계를, «착수 들이기 시작» 으로 착수 차례를, «작업 단계 시작» 으로 작업 단계를, «들이기 단계 시작» 으로 들이기 차례를 넘긴다.
+  승인 말과 한 메시지에 보내도 단계 말은 글자 그대로 함께 적는다(«… 계획 승인 · … 작업 단계 시작») — 세션 기록에서 단계를 글자로 가를 수 있게 한다(설계 [DD-SK-05]<!--r682768128807-->).
   묶음을 띄운 첫 차례는 «착수 차례» 다 — 작업자 AI 세션이 «진행 중» 한 줄만 먼저 원래 작업 폴더로 넣는 착수 들이기이며, 들이기 단계와 같은 «한 번에 하나» 차례라 다른 묶음이 들이기 중이면 기다리게 한다(요구 [SR-240]<!--r517239630283--> · 무엇만 넣나는 [DD-SK-05]<!--r682768128807-->).
   어느 묶음을 먼저 넘기나(앞서 들어가야 할 묶음 — 기능 의존 · 기대는 짝 · 도구 묶음)와 지시서의 «멈출 자리» · «금지선» 에 넣을 규범은 설계 [DD-SK-05]<!--r682768128807--> 의 «한 저장소에 작업자 AI 세션 여럿» 이 갖는다 — 여기 옮겨 적지 않는다.
   **작업 단계를 함께 열 때의 번호 · 스케줄 · 병렬 후보는 장부 스크립트로만 다룬다** — `python <ai_agent_skills>/scripts/number_ledger.py --root <저장소> <명령>`(`claim` · `schedule` · `limit` · `open-branch` · `reserve` · `release` · `close-branch` · `list` · `candidates` · `check`).
@@ -285,7 +286,7 @@ description: "Coordinate work that spans several repositories as the coordinator
 
 | 용어 | 쉬운 설명 |
 |---|---|
-| 조정자 AI 세션 | 여러 저장소의 일을 지시서로 나눠 맡기고 보고를 확인하는 AI 세션 — 저장소에 쓰지 않는다 |
+| 조정자 AI 세션 | 한 일을 지시서로 작업자 AI 세션 여럿에게 나눠 맡기고 보고를 확인하는 AI 세션 — 여러 저장소에 걸칠 때 · 한 저장소에서 묶음 여럿을 함께 열 때 · 저장소에 쓰지 않는다 |
 | 작업자 AI 세션 | 한 저장소에서 문서 절차대로 일하고 보고하는 AI 세션 |
 | 저장소 약자 | 작업자 AI 세션 이름의 첫 칸 — 값은 [약자 표](references/worker_names.md) 가 갖는다 |
 | 짧은 이름 | 데스크톱 앱이 세션을 띄울 때 받는 `name` — 제목과 따로이고 띄운 뒤 바꿀 수 없다 |

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-05
+updated: 2026-12-10
 status: reviewed
 tag: t888072314972
 source:
@@ -62,7 +62,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | *「설계를 적는다」*      | `doc-sdd`   | `검사 D10`~`D13`·`W14`               |
 | *「Feature 를 연다」* | `doc-impl`  | `gen_work_task_index`·`검사 D2`·`D8` |
 | *「문서가 너무 커졌다」* | `doc-split` | `split_verify.py`(나눈 뒤 2차 확인) · `check_doc_staleness --who-uses` |
-| *「여러 저장소에 나눠 맡긴다」* | `doc-coordinate` | ⬜ 없다 — 판정은 조정자 AI 세션과 사람이 한다 · 읽기는 `git -C` |
+| *「여러 저장소에 나눠 맡긴다」* · *「한 저장소에서 묶음 여럿을 함께 연다」* | `doc-coordinate` | ⬜ 없다 — 판정은 조정자 AI 세션과 사람이 한다 · 읽기는 `git -C` |
 | *「AI 세션 무리를 바꾼다」* | `doc-coordinate` — [doc-coordinate §8]<!--r336331615723--> | ⬜ 없다 — 점검표 [handover.md](../../skills/doc-coordinate/references/handover.md) · 세션 목록은 행동 직전에 다시 조회 |
 
 #### 2.3 코드를 고쳤다
@@ -548,6 +548,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-10** — `doc-coordinate` 행에 «한 저장소에서 묶음 여럿을 함께 연다» 를 더했다. 경위: 대기열 `Q-573` · Phase 317(Claude Opus 5.5).
 
 - **2026-12-05 (2차)** — `gen_tags` 갈래 표에 «좁힌 맞추기»(`--sync-refs --file`) 한 행. 경위: 대기열 `Q-565` · Phase 62(Claude Opus 5.5).
 

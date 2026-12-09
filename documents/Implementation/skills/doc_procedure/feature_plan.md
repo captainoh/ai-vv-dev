@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-05
+updated: 2026-12-10
 status: draft
 tag: t682138365086
 source:
@@ -170,6 +170,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-12-10** — [Phase 317](feature_task/phase_317.md)<!--r217333532002--> 를 열었다 — `doc-coordinate` 의 적용 때를 한 저장소의 묶음 병렬까지 넓히고 단계 말 넷을 옮겨 적는다(대기열 `Q-573` · `Q-576` · 설계 [DD-SK-05]<!--r682768128807-->)(Claude Opus 5.5).
 
 - **2026-12-05 (2차)** — [Phase 316](feature_task/phase_316.md)<!--r919545713991--> 를 닫았다 — 완료 856차(Claude Opus 5.5).
 

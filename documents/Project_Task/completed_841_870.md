@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 864 | 2026-12-09 | [aas 세부 주제 5편 guide «문서시스템 동작방식» 을 썼다 — 여러 project · 작업공간에서 문서가 놓이고 기록이 쌓이고 원 저장소로 돌아가는 길 · 판 그대로](completed_841_870/entry_2026-12-09_aas_series_guide_05.md) | — |
 | 863 | 2026-12-08 | [aas 세부 주제 4편 guide 에 doc-coordinate 가 필요한 때를 «저장소 여럿 + 한 저장소의 병렬 Work» 로 넓혀 적었다 · 판 그대로](completed_841_870/entry_2026-12-08_aas_series_guide_04_rev2.md) | — |
 | 862 | 2026-12-08 | [aas 세부 주제 4편 guide 를 사람이 다시 정의한 다섯 단계 workflow 로 그 자리에서 고쳤다 · 판 그대로](completed_841_870/entry_2026-12-08_aas_series_guide_04_rev.md) | — |
 | 861 | 2026-12-07 | [aas 세부 주제 4편 guide «사용방식 및 workflow» 와 Obsidian plugin 사용법(화면 12장)을 박제 스냅샷으로 썼다 · 판 그대로](completed_841_870/entry_2026-12-07_aas_series_guide_04.md) | — |

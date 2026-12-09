@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-12-09
+updated: 2026-12-10
 status: reviewed
 tag: t185390181258
 ---
@@ -2458,7 +2458,7 @@ tag: t185390181258
 | overview_2026-11-11 | `807423566165` |  |  | 수동 | [overview_2026-11-11.md](../Analysis/code_map/020_rule_monitoring/overview_2026-11-11.md) | (파일) | 11 |
 | parallel_pilot_scheduling_2026-11-14 | `523112591714` |  |  | 수동 | [parallel_pilot_scheduling_2026-11-14.md](../Analysis/parallel_pilot_scheduling_2026-11-14.md) | (파일) | 14 |
 | parallel_queue_items_2026-11-14 | `815362813744` |  |  | 수동 | [parallel_queue_items_2026-11-14.md](../Analysis/parallel_queue_items_2026-11-14.md) | (파일) | 16 |
-| parallel_speedup_remeasure_2026-12-09 | `134079323321` |  |  | 수동 | [parallel_speedup_remeasure_2026-12-09.md](../Analysis/parallel_speedup_remeasure_2026-12-09.md) | (파일) | 6 |
+| parallel_speedup_remeasure_2026-12-09 | `134079323321` |  |  | 수동 | [parallel_speedup_remeasure_2026-12-09.md](../Analysis/parallel_speedup_remeasure_2026-12-09.md) | (파일) | 7 |
 | phase_01 | `130355936051` |  |  | 수동 | [phase_01.md](../Implementation/documentation_system/seed_tool/feature_task/phase_01.md) | (파일) | 1 |
 | phase_01 | `204938216333` |  |  | 수동 | [phase_01.md](../Implementation/skills/pandoc_slide/feature_task/phase_01.md) | (파일) | 3 |
 | phase_01 | `228351193897` |  |  | 수동 | [phase_01.md](../Implementation/documentation_system/doc_rules/feature_task/phase_01.md) | (파일) | 2 |
@@ -3534,6 +3534,7 @@ tag: t185390181258
 | walkthrough | `161806919866` |  |  | 수동 | [walkthrough.md](../Works/surface_label_truth/walkthrough.md) | (파일) | 6 |
 | walkthrough | `161868640953` |  |  | 수동 | [walkthrough.md](../Works/review_screen_operating_env/walkthrough.md) | (파일) | 5 |
 | walkthrough | `163712675239` |  |  | 수동 | [walkthrough.md](../Works/skill_layer_fill/walkthrough.md) | (파일) | 4 |
+| walkthrough | `165901854172` |  |  | 수동 | [walkthrough.md](../Works/aas_parallel_token_usage/walkthrough.md) | (파일) | 2 |
 | walkthrough | `166875593661` |  |  | 수동 | [walkthrough.md](../Works/sdd_conformance_q439_020/walkthrough.md) | (파일) | 4 |
 | walkthrough | `167491509705` |  |  | 수동 | [walkthrough.md](../Works/partial_freshness/walkthrough.md) | (파일) | 5 |
 | walkthrough | `168336112724` |  |  | 수동 | [walkthrough.md](../Works/completed_per_entry/walkthrough.md) | (파일) | 5 |
@@ -4455,6 +4456,7 @@ tag: t185390181258
 | work_plan | `807977925639` |  |  | 수동 | [work_plan.md](../Works/closing_anchor_plan_targets_q569/work_plan.md) | (파일) | 7 |
 | work_plan | `808648086028` |  |  | 수동 | [work_plan.md](../Works/unverifiable_task_record/work_plan.md) | (파일) | 2 |
 | work_plan | `808767779330` |  |  | 수동 | [work_plan.md](../Works/ocd_answer_readability/work_plan.md) | (파일) | 1 |
+| work_plan | `808812930647` |  |  | 수동 | [work_plan.md](../Works/aas_parallel_token_usage/work_plan.md) | (파일) | 1 |
 | work_plan | `809232459814` |  |  | 수동 | [work_plan.md](../Works/tag_design_code_sync/work_plan.md) | (파일) | 2 |
 | work_plan | `809845313226` |  |  | 수동 | [work_plan.md](../Works/skeleton_result_pointer/work_plan.md) | (파일) | 2 |
 | work_plan | `811537145680` |  |  | 수동 | [work_plan.md](../Works/indented_zone_anchors/work_plan.md) | (파일) | 3 |
@@ -4945,7 +4947,7 @@ tag: t185390181258
 | work_task | `705910005633` |  |  | 수동 | [work_task.md](../Works/placement_judgment_gaps/work_task.md) | (파일) | 1 |
 | work_task | `706567716863` |  |  | 수동 | [work_task.md](../Works/phase_upstream_link/work_task.md) | (파일) | 2 |
 | work_task | `707704214937` |  |  | 수동 | [work_task.md](../Works/checker_design_q498_q504/work_task.md) | (파일) | 5 |
-| work_task | `710050541740` |  |  | 수동 | [work_task.md](../Works/aas_parallel_speedup_remeasure/work_task.md) | (파일) | 3 |
+| work_task | `710050541740` |  |  | 수동 | [work_task.md](../Works/aas_parallel_speedup_remeasure/work_task.md) | (파일) | 4 |
 | work_task | `710637701297` |  |  | 수동 | [work_task.md](../Works/summary_rows_stale/work_task.md) | (파일) | 2 |
 | work_task | `710845076327` |  |  | 수동 | [work_task.md](../Works/chain_review_line_numbers/work_task.md) | (파일) | 3 |
 | work_task | `716515660137` |  |  | 수동 | [work_task.md](../Works/design_entry_perishables/work_task.md) | (파일) | 2 |
@@ -4971,6 +4973,7 @@ tag: t185390181258
 | work_task | `761455471639` |  |  | 수동 | [work_task.md](../Works/tag_notation_by_position/work_task.md) | (파일) | 3 |
 | work_task | `762181817955` |  |  | 수동 | [work_task.md](../Works/multilingual_checker_notices/work_task.md) | (파일) | 2 |
 | work_task | `764064246879` |  |  | 수동 | [work_task.md](../Works/header_row_impl_family/work_task.md) | (파일) | 2 |
+| work_task | `766166291901` |  |  | 수동 | [work_task.md](../Works/aas_parallel_token_usage/work_task.md) | (파일) | 2 |
 | work_task | `768547238858` |  |  | 수동 | [work_task.md](../Works/append_region_exemption/work_task.md) | (파일) | 1 |
 | work_task | `769169086280` |  |  | 수동 | [work_task.md](../Works/queue_tag_anchor/work_task.md) | (파일) | 2 |
 | work_task | `769423711146` |  |  | 수동 | [work_task.md](../Works/ledger_form_q476/work_task.md) | (파일) | 2 |

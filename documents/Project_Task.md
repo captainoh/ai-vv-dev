@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| aas 병렬 회차의 토큰 사용량 측정(`Q-575`) | 승인 «계획 B»(2026-12-10) — 측정 중 · 멈춤 «토큰 결과 검토» | [진척](Works/aas_parallel_token_usage/work_task.md)<!--r766166291901--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

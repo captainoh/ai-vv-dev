@@ -346,6 +346,86 @@ class Landing(Base):
         self.assertEqual(MA.rendered("ledger.skip_no_ledger"), L.skip_reason(bare.orig))
 
 
+class BaseAnchors(Base):
+    """«새 번호» 는 분기점 `documents/` 에 닻이 없던 번호다(Q-580 · Q-581 · [DD-RM-79] §25.4).
+
+    사전에 새로 생긴 행이라도 닻이 분기점에 있었으면 발급이 아니다 — 닫은 대기열 항목 · seed 작성예시.
+    """
+
+    def open_branch(self, base_files: dict[str, str], drop_tag: bool = False) -> Path:
+        d = self.repo.orig / "documents"
+        if drop_tag:
+            (d / "Tag.md").unlink()
+        for rel, text in base_files.items():
+            (self.repo.orig / rel).write_text(text, encoding="utf-8")
+        git(self.repo.orig, "add", "-A")
+        git(self.repo.orig, "commit", "-qm", "base files")
+        wt = self.repo.worktree("w1")
+        run("--root", self.root(), "claim")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
+        return wt
+
+    def add_rows(self, wt: Path, rows: list[tuple[str, str]], fresh_tag: bool = False):
+        tag = wt / "documents" / "Tag.md"
+        text = HEAD if fresh_tag else tag.read_text(encoding="utf-8")
+        tag.write_text(text + "".join(ROW.format(a=a, n=n) for a, n in rows), encoding="utf-8")
+        git(wt, "add", "-A")
+        git(wt, "commit", "-qm", "rows")
+
+    def test_closed_queue_item_is_not_issued(self):
+        """Q-581 — 분기점의 예정 행에 닻이 있던 `Q-228` 을 닫아 사전에 행이 생겨도 통과한다."""
+        wt = self.open_branch({"documents/Project_Task.md": "| [Q-228]<!--t100000000228--> | 할 일 |\n"})
+        self.add_rows(wt, [("Q-228", "100000000228")])
+        rc, out = run("--root", str(wt), "check")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("Q-228", out)
+
+    def test_closed_item_with_file_anchor_is_not_issued(self):
+        """닻이 분기점에서 «파일 닻»(`tag: t…`)이었어도 이미 있던 번호다."""
+        wt = self.open_branch({"documents/plan.md": "---\ntag: t100000000229\n---\n# 계획\n"})
+        self.add_rows(wt, [("Q-229", "100000000229")])
+        self.assertEqual(run("--root", str(wt), "check")[0], 0)
+
+    def test_seed_examples_without_base_dictionary(self):
+        """Q-580 — 분기점에 사전이 없고 문서에 작성예시 닻만 있으면, 처음 지은 사전의 그 별명은 통과한다."""
+        wt = self.open_branch({"documents/SyRS.md": "예: [SR-1]<!--t100000000001-->\n"}, drop_tag=True)
+        self.add_rows(wt, [("SR-1", "100000000001")], fresh_tag=True)
+        rc, out = run("--root", str(wt), "check")
+        self.assertEqual(rc, 0, out)
+
+    def test_new_anchor_still_blocked_without_base_dictionary(self):
+        """반대쪽 — 사전이 없는 분기점에서도 닻이 분기점에 없던 별명은 장부 밖이면 막힌다."""
+        wt = self.open_branch({"documents/SyRS.md": "예: [SR-1]<!--t100000000001-->\n"}, drop_tag=True)
+        self.add_rows(wt, [("SR-1", "100000000001"), ("SR-209", "100000000209")], fresh_tag=True)
+        rc, out = run("--root", str(wt), "check")
+        self.assertEqual(rc, 1)
+        self.assertIn(MA.rendered("ledger.check_not_mine", alias="SR-209", branch="w1"), out)
+        self.assertNotIn("SR-1 ", out)
+
+    def test_alias_text_without_anchor_is_still_new(self):
+        """반대쪽 — 분기점에 별명 «글자» 만 있고 닻이 없었으면 새 번호다(물음 1 · 글자로 가르지 않는다)."""
+        wt = self.open_branch({"documents/Project_Task.md": "다음은 Q-436 이다\n"})
+        self.add_rows(wt, [("Q-436", "100000000436")])
+        rc, out = run("--root", str(wt), "check")
+        self.assertEqual(rc, 1)
+        self.assertIn(MA.rendered("ledger.check_not_mine", alias="Q-436", branch="w1"), out)
+
+    def test_git_failure_falls_back_to_dictionary_rows(self):
+        """git 이 분기점의 닻을 못 모으면 사전 행만 견준다 — 닫은 항목도 막힌다(물음 3 · 덜 막는 쪽으로 새지 않는다)."""
+        wt = self.open_branch({"documents/Project_Task.md": "| [Q-228]<!--t100000000228--> | 할 일 |\n"})
+        self.add_rows(wt, [("Q-228", "100000000228")])
+        real = L.git
+
+        def broken(root, *args):
+            return (128, "") if args[:1] == ("grep",) else real(root, *args)
+
+        with mock.patch.object(L, "git", side_effect=broken):
+            self.assertIsNone(L.base_anchors(wt, "HEAD"))
+            rc, out = run("--root", str(wt), "check")
+        self.assertEqual(rc, 1)
+        self.assertIn(MA.rendered("ledger.check_not_mine", alias="Q-228", branch="w1"), out)
+
+
 class LandWhere(Base):
     """`land` 는 들이기 단계에 든 가지가 꺼내진 작업 폴더에만 쓴다(DD-RM-79 · Q-459)."""
 

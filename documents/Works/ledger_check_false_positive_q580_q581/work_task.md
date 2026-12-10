@@ -24,7 +24,8 @@ tag: t519461090597
 | 계획 | 승인(2026-12-10 · 조정자(위임) · 물음 셋 모두 (가)) | 계획서 커밋(제 가지) — 착수 커밋 뒤 |
 | 착수 들이기 | 끝 — 커밋 `529028d11` = `origin/main`(2026-12-10) | 원래 작업 폴더 fast-forward · `sync_all` · push |
 | 사슬 층 | `SDD` 승인(2026-12-10 · 조정자(위임)) — 사슬 층 끝 | `SDD` 25.4 절 둘째 항목 · 변경이력 한 항목 · 표면 검토 직접 회차 물음 2 · 지적 1 — 119행(§25.3 의 2026-11-14 줄)은 이번 변경 밖 · 대기열 `Q-578` 사례로 판정(조정자) |
-| 도구 · 시험 | — | `number_ledger.py` · 시험 셋 · Phase 하나(번호는 장부) |
+| 도구 · 시험 | 끝(2026-12-10) — 코드 층 커밋 | `number_ledger.py`(`new_aliases` · `dict_alias_nums` · `base_anchors`) · 시험 `BaseAnchors` 여섯(계획 셋 + 파일 닻 · 글자만 · git 실패) · [Phase 326](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_326.md)<!--r712821421885--> · 회귀 453 통과 · 1 실패(새 Phase 닻이 사전에 아직 없다 — 들이기에서 사전을 다시 지으면 풀린다) |
+| 신선도 판정 | 끝(2026-12-10) — 기준선은 들이기에서 한 쌍씩 찍는다 | `Guide/landing_and_fast_forward.md` ← `number_ledger.py`: 고칠 것 없음(`land` 차례만) · `250_number_ledger.md` ← `number_ledger.py`: 맞음(SDD 층) · `090_tests.md` · `Integration_Test.md` ← `tests/`: 몫 아님(장부 시험을 다루지 않는다) · `regression_tests` · `spec_layer` 의 `feature_plan.md` ← `SDD/020_SDD_rule_monitoring/`: 고칠 것 없음(25.4 절을 가리키지 않는다) · `metrics.md`: 생성물 |
 | 판 · 닫기 · 들이기 | — | 안 올림 예측 · 장부 `land` · 생성물 · 기준선 · `sync_all` |
 
 ## 조정 기록

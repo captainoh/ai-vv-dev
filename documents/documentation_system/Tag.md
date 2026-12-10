@@ -2842,7 +2842,7 @@ tag: t185390181258
 | phase_18 | `485377822639` |  |  | 수동 | [phase_18.md](../Implementation/deploy/profile_bootstrap/feature_task/phase_18.md) | (파일) | 4 |
 | phase_18 | `492524333066` |  |  | 수동 | [phase_18.md](../Implementation/deploy/public_export/feature_task/phase_18.md) | (파일) | 7 |
 | phase_18 | `660720307950` |  |  | 수동 | [phase_18.md](../Implementation/tag_tool/gen_tags/feature_task/phase_18.md) | (파일) | 3 |
-| phase_18 | `940578175865` |  |  | 수동 | [phase_18.md](../Implementation/documentation_system/seed_tool/feature_task/phase_18.md) | (파일) | 6 |
+| phase_18 | `940578175865` |  |  | 수동 | [phase_18.md](../Implementation/documentation_system/seed_tool/feature_task/phase_18.md) | (파일) | 7 |
 | phase_180 | `469879916833` |  |  | 수동 | [phase_180.md](../Implementation/documentation_system/doc_rules/feature_task/phase_180.md) | (파일) | 6 |
 | phase_180 | `692319533087` |  |  | 수동 | [phase_180.md](../Implementation/skills/doc_procedure/feature_task/phase_180.md) | (파일) | 2 |
 | phase_180 | `807640690650` |  |  | 수동 | [phase_180.md](../Implementation/rule_monitoring/doc_checker/feature_task/phase_180.md) | (파일) | 3 |

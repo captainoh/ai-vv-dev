@@ -10,8 +10,8 @@ tag: t653711782310
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 작업 단계 — 코드 층(2026-12-11 · `SDD` 승인 뒤) |
-| **다음 작업** | `number_ledger.py` 이력 거름 · 시험 셋 · Phase 328 → 작업 단계 마침 보고(들이기 전) |
+| **현재 단계** | 작업 단계 마침(2026-12-11) — 들이기 단계 시작을 기다린다(들이기 순서 첫째) |
+| **다음 작업** | 조정자의 «들이기 단계 시작» 뒤 — 기준 가지 합치기 · 공유 파일(완료 항목 · 생성물 · 기준선) · `land` · `check_all` |
 | **차단 요소** | 없다 |
 | **계획** | [work_plan.md](work_plan.md)<!--r140251635321--> |
 
@@ -22,6 +22,7 @@ tag: t653711782310
 | 착수 | 끝 — `44d21e84b`(원래 작업 폴더로 fast-forward · push · `origin/main` 일치) | «진행 중» 한 줄 · 예정 행 지움 · 닻을 계획서 1 절로 · 작업 문서 셋 첫 꼴 |
 | 계획 | 끝 — 승인(2026-12-11 · `2c7fe38d5`) | 물음 1 (i) · 물음 2 (가) · 물음 3 올리지 않음 |
 | 사슬 층 | 끝 — 사람 «Q-591 SDD 승인»(2026-12-11) | [DD-RM-79]<!--r220421373998--> 25.4 절 둘째 항목 · 하위 항목 하나 더함 |
+| 코드 | 끝 — Phase 328(2026-12-11) | `number_ledger.py` `history_closed` · 시험 `HistoryAnchors` 셋 · 장부 시험 전체 통과 |
 | 문서 · 닫기 · 들이기 | 기다림 | 들이기 순서 첫째(가 → 나 → 다) |
 
 ## 조정 기록
@@ -42,7 +43,23 @@ tag: t653711782310
   조정자 검토(사람의 원문이 아님): 고친 25.4 절은 승인된 계획(물음 2 (가))과 맞음 · 표면 지적 1(25.3 절 119행 옛 줄 `C2`)은 «이 묶음에서 고치지 않음».
   결과: `SDD` 층 커밋(SHA 는 보고에) → 코드 층. 앞 보고의 «미커밋 4파일» 은 잘못 센 것 — 실제는 셋(`SDD` · 감시 설계 변경이력 · 진척).
 
+## 신선도 판정 — 코드 층(2026-12-11)
+
+`check_doc_staleness` 가 STALE 일곱을 냈다. 근거를 읽고 판정했다 — 기준선(`.doc_provenance.json`)은 공유 파일이라 들이기 때 짝마다 `--update` 한다(지시서 금지선).
+
+| 문서 | 근거 | 판정 |
+|---|---|---|
+| `Guide/landing_and_fast_forward.md` | `scripts/number_ledger.py` | 고칠 것 없음 — `land` 의 자리와 차례만 적고 `check` 의 판별은 적지 않는다 |
+| `Implementation/rule_monitoring/regression_tests/feature_plan.md` | 감시 설계 폴더 | 고칠 것 없음 — 장부를 말하지 않는다 |
+| `Implementation/rule_monitoring/spec_layer/feature_plan.md` | 감시 설계 폴더 | 고칠 것 없음 — 장부를 말하지 않는다 |
+| `Integration_Test/Integration_Test.md` | `tests/` | 고칠 것 없음 — 장부 시험을 되풀이 시험 항목으로 갖지 않는다 |
+| `SDD/020_SDD_rule_monitoring/090_tests.md` | `tests/` | 고칠 것 없음 — 장부 시험을 말하지 않는다 |
+| `SDD/020_SDD_rule_monitoring/250_number_ledger.md` | `scripts/number_ledger.py` | 맞음 — `SDD` 층(`84534f11a`)이 먼저 적은 판별과 코드가 같다 |
+| `metrics.md` | 설계 폴더(생성물) | 들이기 때 `gen_undecided.py` 로 다시 짓는다 |
+
 ## 변경이력
+
+- **2026-12-11** — 코드 층 마침 · 신선도 판정을 적었다(Claude Opus 5.5).
 
 - **2026-12-11** — `SDD` 승인 · 코드 층 시작을 적었다(Claude Opus 5.5).
 

@@ -416,14 +416,60 @@ class BaseAnchors(Base):
         self.add_rows(wt, [("Q-228", "100000000228")])
         real = L.git
 
-        def broken(root, *args):
-            return (128, "") if args[:1] == ("grep",) else real(root, *args)
+        def broken(root, *args):                    # 이력(`log`)도 못 답한다 — 답하면 이력이 닫기로 읽는다(Q-591)
+            return (128, "") if args[:1] in (("grep",), ("log",)) else real(root, *args)
 
         with mock.patch.object(L, "git", side_effect=broken):
             self.assertIsNone(L.base_anchors(wt, "HEAD"))
             rc, out = run("--root", str(wt), "check")
         self.assertEqual(rc, 1)
         self.assertIn(MA.rendered("ledger.check_not_mine", alias="Q-228", branch="w1"), out)
+
+
+class HistoryAnchors(Base):
+    """착수가 예정 행을 지워 분기점에 닻이 없어도, 기준 가지 이력에 있던 닻이면 닫기다(Q-591 · [DD-RM-79] §25.4)."""
+
+    open_branch = BaseAnchors.open_branch          # 상속하면 그 시험들이 두 번 돈다
+    add_rows = BaseAnchors.add_rows
+
+    def open_after_kickoff(self) -> Path:
+        """기준 가지에 예정 행(닻)을 넣고 → 다음 커밋(착수)에서 그 행을 지운 뒤 가지를 연다."""
+        pt = self.repo.orig / "documents" / "Project_Task.md"
+        pt.write_text("| [Q-585]<!--t100000000585--> | 할 일 |\n", encoding="utf-8")
+        git(self.repo.orig, "add", "-A")
+        git(self.repo.orig, "commit", "-qm", "queue row")
+        return self.open_branch({"documents/Project_Task.md": "| 작업 | 상태 |\n"})
+
+    def test_kickoff_deleted_anchor_is_closing(self):
+        """2026-12-10 묶음 다 — 착수가 지운 닻을 완료 항목이 이어받아도 통과한다."""
+        wt = self.open_after_kickoff()
+        self.assertNotIn("100000000585", (wt / "documents" / "Project_Task.md").read_text(encoding="utf-8"))
+        self.add_rows(wt, [("Q-585", "100000000585")])
+        rc, out = run("--root", str(wt), "check")
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("Q-585", out)
+
+    def test_old_alias_with_new_anchor_is_still_blocked(self):
+        """반대쪽 — 옛 별명을 새 닻 번호로 다시 쓰면 이력에 없어 막힌다."""
+        wt = self.open_after_kickoff()
+        self.add_rows(wt, [("Q-585", "100000000999")])
+        rc, out = run("--root", str(wt), "check")
+        self.assertEqual(rc, 1)
+        self.assertIn(MA.rendered("ledger.check_not_mine", alias="Q-585", branch="w1"), out)
+
+    def test_git_log_failure_keeps_error(self):
+        """git 이 이력을 답하지 못하면 그 후보는 그대로 오류다 — 덜 막는 쪽으로 새지 않는다."""
+        wt = self.open_after_kickoff()
+        self.add_rows(wt, [("Q-585", "100000000585")])
+        real = L.git
+
+        def broken(root, *args):
+            return (128, "") if args[:1] == ("log",) else real(root, *args)
+
+        with mock.patch.object(L, "git", side_effect=broken):
+            rc, out = run("--root", str(wt), "check")
+        self.assertEqual(rc, 1)
+        self.assertIn(MA.rendered("ledger.check_not_mine", alias="Q-585", branch="w1"), out)
 
 
 class LandWhere(Base):

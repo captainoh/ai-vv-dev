@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-03
+updated: 2026-12-10
 status: reviewed
 tag: t728719028696
 source:
@@ -78,6 +78,7 @@ mode_stop(g, payload, all_paths, transcript)
   │
   ├─ [H8]  by_repo(all_paths) 로 저장소별로 묶고, 그 루트 기준 상대경로가
   │        │        documents/Project_Task* 로 시작하나            ← cwd 를 쓰지 «않는다»
+  │        ├─ check_docs.bind_languages(root)            그 루트의 문서 언어로 묶는다(2026-12-10 · H9 도)
   │        ├─ check_docs.check_project_task(...) 를 «지금» 돌린다
   │        ├─ load_baseline(...) 과 코드별로 대조         기준선이 None 이면 침묵
   │        └─ 늘어난 코드만 "D5 26 → 27 (+1)" 꼴로 낸다
@@ -137,6 +138,8 @@ main()                                            PostToolUse 마다
   ├─ 확장자가 .md 이고 실재하는가                  아니면 exit 0
   ├─ find_root(target)                           문서 루트를 거슬러 찾는다
   │     감시 트리(documents · skills) 밖이면 None → exit 0
+  ├─ bind_root_languages(root)                   그 루트의 표시 언어 · 문서 언어를 묶는다(2026-12-10)
+  │     ← 안 묶으면 구조 낱말이 import 때의 한국어로 남아 영어 문서 루트에 거짓 지적
   ├─ is_new 판정 = is_tracked(...) is False
   │                and not already_touched(...)   ← 두 조건의 «곱»이다
   ├─ check_docs.run_one(root, target, th, is_new) ← 문서 단위 검사만

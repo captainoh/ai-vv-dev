@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| Mac 회차(2026-12-10) 지적 고침 · 다시 내보내기 · Mac 재측정 | 작업 단계(2026-12-10) — `R1` · `R2` 고침(hook · seed) | [work_task](Works/mac_round_20261210_fixes/work_task.md)<!--r934112868200--> · [Phase 177](Implementation/rule_monitoring/hooks/feature_task/phase_177.md)<!--r669893976529--> · [Phase 19](Implementation/documentation_system/seed_tool/feature_task/phase_19.md)<!--r908507313112--> |
+| Mac 회차(2026-12-10) 지적 고침 · 다시 내보내기 · Mac 재측정 | 작업 단계(2026-12-10) — 들이기 준비(`R1` · `R2` · `R4` · `G1` ~ `G3` · 대기열 셋 끝) | [work_task](Works/mac_round_20261210_fixes/work_task.md)<!--r934112868200--> · [Phase 177](Implementation/rule_monitoring/hooks/feature_task/phase_177.md)<!--r669893976529--> · [Phase 19](Implementation/documentation_system/seed_tool/feature_task/phase_19.md)<!--r908507313112--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

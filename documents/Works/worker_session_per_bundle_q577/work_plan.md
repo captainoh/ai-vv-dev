@@ -14,7 +14,7 @@ tag: t731696799893
 |------|------|
 | **대기열** | `Q-577` — 착수 때(2026-12-10) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `49d4cf8c2` 가 갖는다 |
 | **이 걸음** | 작업 단계(2026-12-10 · 조정자 «작업 단계 시작») — 다음 멈춤 «Q-577 SDD 멈춤» |
-| **변경 대상** | 계획 단계 — `documents/Works/worker_session_per_bundle_q577/work_plan.md` · `documents/Works/worker_session_per_bundle_q577/work_task.md` · `documents/Works/worker_session_per_bundle_q577/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계 — `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `skills/doc-coordinate/SKILL.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_<N>.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(뒤 셋은 물음 3 이 «연다» 면) — 차례는 4 절 |
+| **변경 대상** | 계획 단계 — `documents/Works/worker_session_per_bundle_q577/work_plan.md` · `documents/Works/worker_session_per_bundle_q577/work_task.md` · `documents/Works/worker_session_per_bundle_q577/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계 — `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `skills/doc-coordinate/SKILL.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_318.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(뒤 셋은 물음 3 이 «연다» 면) — 차례는 4 절 |
 | **사슬 층** | 설계(`SDD`)만 — 운용 · 요구 · 시험 계획은 고치지 않는다(3 절) · 멈춤은 «Q-577 SDD 멈춤» 하나 |
 | **사슬 항목** | 고치는 것: 설계 [DD-SK-05]<!--r682768128807--> 한 규범(5.5.4 «띄운다 / 보낸다» 줄 뒤) · 신설: 없음 |
 | **검사 무게** | 가볍다 — 사슬 문서 하나(설계)의 표면 검토 · skill 하나 · 시험 대상 아님(`skills/` 가 바뀌어 `check_all` 13단계가 돈다) |
@@ -102,7 +102,7 @@ tag: t731696799893
 |:-:|---|---|
 | 1 | `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` | 5.5.4 136행 뒤에 규범 한 줄(아래 문장 방향) · 변경이력 → 멈춤 «Q-577 SDD 멈춤» |
 | 2 | `skills/doc-coordinate/SKILL.md` | 4 절 1 단계 괄호를 «묶음이 바뀌면 열려 있어도 띄운다» 로 · (물음 2 가 «고친다» 면) 이름 표 «같은 날 둘째» 행을 «같은 날 둘째 이상 · 끝에 `_2` · `_3` …» 로 |
-| 3 | (물음 3 이 «연다» 면) `documents/Implementation/skills/doc_procedure/feature_task/phase_<N>.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task.md` | skill 고침의 경위 · Feature 계획서 변경이력 한 항목 · Phase 색인(생성물 — 들이기 때 다시 짓는다) |
+| 3 | (물음 3 이 «연다» 면) `documents/Implementation/skills/doc_procedure/feature_task/phase_318.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task.md` | skill 고침의 경위 · Feature 계획서 변경이력 한 항목 · Phase 색인(생성물 — 들이기 때 다시 짓는다) |
 
 **설계 규범의 문장 방향**(문안은 작업 단계에서 쓰고 «Q-577 SDD 멈춤» 에서 검토받는다):
 

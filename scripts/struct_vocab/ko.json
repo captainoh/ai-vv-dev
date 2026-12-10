@@ -1,4 +1,6 @@
 {
+  "column.category_table.category": "분류",
+  "column.category_table.meaning": "뜻",
   "column.declaration.deliverable": "이행물",
   "column.declaration.design": "어느 설계",
   "column.declaration.requirement": "요구",
@@ -54,6 +56,7 @@
   "mark.section": ["체계", "SyRS", "SDD", "MRS", "OCD", "계획서", "명세", "이 문서", "ADR"],
   "marker.undecided": "미정",
   "section.breaks": "끊긴 자리",
+  "section.category_table": "분류표",
   "section.changelog": ["변경이력", "변경 이력"],
   "section.declaration": "이행 선언",
   "section.done": "완료",

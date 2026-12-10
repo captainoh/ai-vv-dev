@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-12-10
 status: draft
 tag: t265737517530
-implements: [DD-DS-13, DD-DS-14, DD-DS-15, DD-DS-30]
+implements: [DD-DS-13, DD-DS-14, DD-DS-15, DD-DS-30, DD-RM-91]
 source:
   - documents/SDD/040_SDD_documentation_system/031_seed.md
 ---
@@ -30,6 +30,7 @@ source:
 |---|---|---|
 | `seed_docs.py` | 유형을 제시하고 골라진 범위대로 심는다 | `DD-DS-13` · `DD-DS-15` |
 | `check_all.py` 수정 | 건너뛴 단계에 **이유 한 줄** | `DD-DS-14` |
+| 구조 낱말(`struct_vocab` · `struct_words.py`) · `gen_works_index.py` | 머리글 표 머리 줄과 `Works` 색인 표 머리를 문서 언어로 심는다 · 낱말 찾기 명령 | `DD-RM-91` |
 
 ## 2. 순서
 
@@ -59,11 +60,14 @@ source:
 | V11 | 열쇠 붙은 참조가 살아 남는다 | 도구형 · 제품형 산출물에 «열쇠는 있는데 코드 꼴인» 참조 0 · `검사 D15` · `D37` 0 · 열쇠 없는 깨질 링크는 백틱 |
 | V12 | 사슬 골격에 자리표가 남지 않는다 | 도구형 · 제품형 골격에 `<!--t번호-->` · `<!--r번호-->` · 열쇠 없는 «이 문서 §N» 0 · 골격에서 `검사 D11` · `D22` · `D53` 0 · 예시 본문은 남는다([Phase 17](feature_task/phase_17.md)<!--r134795173208-->) |
 | V13 | 분류 번호를 켜면 분류표 절이 선다 | 켠 채 심은 `MRS` · `OCD` · `SyRS` 진입 파일마다 표지 하나 · 첫 절 앞 · 행은 비었다 · `검사 D70` «분류표 없음» 0 · 끄면 0 · 이미 있는 진입 파일은 안 바뀐다([Phase 18](feature_task/phase_18.md)<!--r940578175865-->) |
+| V14 | 문서 언어 `en` 으로 심으면 머리 줄이 영어다 | 표지 바로 아래 머리 줄이 `Item · Content` · `Works` 색인 표 머리 영어 · `ko` 는 한국어 그대로 · 표지 없는 본문 표는 그대로 |
 
 **기준선(2026-08-29 스냅샷)** — 빈 git 저장소에서 `check_all` 12단계가
 **통과 4 · 오류 1 · 건너뜀 7**. 이 값이 V1·V2 의 비교 대상이다.
 
 ## 변경이력
+
+- **2026-12-10 (3차)** — [Phase 20](feature_task/phase_20.md)<!--r581189916446--> 를 닫았다 — en 으로 심은 project 의 머리글 표 머리 줄 · `Works` 색인 머리를 문서 언어로 · 작성예시 번호 알림 걷기 · 1 절 산출물 한 행 · 검증 표에 V14 · `implements` 에 `DD-RM-91`(완료 876차 · 판 `v8.339` · Claude Opus 5.5).
 
 - **2026-12-10 (2차)** — [Phase 18](feature_task/phase_18.md)<!--r940578175865--> 를 닫았다(완료 869차 · 판 그대로 · Claude Opus 5.5).
 

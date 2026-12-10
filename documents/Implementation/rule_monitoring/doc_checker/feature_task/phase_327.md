@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t223951220749
 ---
 
-## Phase 327 — 검사 D70 이 골격 문서를 재지 않는다 (2026-12-10)
+## Phase 327 — 검사 D70 이 골격 문서를 재지 않는다 ✅ (2026-12-10)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t223951220749
 | **조율** | [en_seed_residue_q579 계획서](../../../../Works/en_seed_residue_q579/work_plan.md)<!--r303193979443--> — 병렬 묶음 나(들이기 순서 셋째) |
 | **이행** | 감시 설계 [DD-RM-99]<!--r502980351306--> «골격 문서는 재지 않는다» — 대기열 `Q-579` |
 | **변경 대상** | `scripts/check_docs.py`(`check_chain_id_scheme`) · `tests/test_check_chain_id_scheme.py` · 규격 `051_checks.md`(`D70` 행) · `templates.md`(분류 번호 문장) · 판 `v8.339` · 이 파일 · 진입점 색인 |
-| **상태** | 작업 단계 — 들이기 때 닫는다 |
+| **상태** | **닫았다**(2026-12-10) — 완료 876차 · 판 `v8.339` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261210-7` |
 
 ### 조정 기록
@@ -37,5 +37,7 @@ tag: t223951220749
 - 재현(2026-12-10): 켠 채 새로 심은 en · ko 사본에서 `D70` 0 · 설계 멈춤 전에 심은 사본도 0.
 
 ## 변경이력
+
+- **2026-12-10 (2차)** — 닫았다 — 완료 876차 · 판 `v8.339`(Claude Opus 5.5).
 
 - **2026-12-10** — 열었다 · 코드 · 시험 — 번호는 장부(`Phase-rule_monitoring.doc_checker-327` · 조정자 전달)(Claude Opus 5.5).

@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t581189916446
 ---
 
-## Phase 20 — en project 의 머리글 표 머리 줄 · Works 색인 표 머리를 문서 언어로 심고, 찾기 명령을 둔다 (2026-12-10)
+## Phase 20 — en project 의 머리글 표 머리 줄 · Works 색인 표 머리를 문서 언어로 심고, 찾기 명령을 둔다 ✅ (2026-12-10)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t581189916446
 | **조율** | [en_seed_residue_q579 계획서](../../../../Works/en_seed_residue_q579/work_plan.md)<!--r303193979443--> — 병렬 묶음 나(들이기 순서 셋째) |
 | **이행** | 구조 낱말 설계 [DD-RM-91]<!--r358318052856--> · 문서 체계 설계 [DD-DS-13]<!--r612952399365--> «작성예시 항목의 번호» — 대기열 `Q-583` · `Q-588` · `Q-579`(seed 알림) |
 | **변경 대상** | `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json`(`head_table.*` · `column.works_index.*`) · `scripts/struct_words.py`(`HEAD_TABLE_MARK` · `_localize_head_row` · `lookup` · `main`) · `scripts/seed_docs.py`(`category_tables` 의 알림) · `scripts/gen_works_index.py`(`table_head` · `split_head`) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `skills/doc-language/SKILL.md` · `skills/doc-work/references/queue_closing.md` · 시험 다섯 · 이 파일 · 진입점 색인 |
-| **상태** | 작업 단계 — 들이기 때 닫는다 |
+| **상태** | **닫았다**(2026-12-10) — 완료 876차 · 판 `v8.339` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261210-7` |
 
 ### 조정 기록
@@ -63,5 +63,7 @@ tag: t581189916446
   en 의 `MRS` 작성예시 표 둘(`| 항목 | 내용 |` · 표지 없음)은 본문이라 그대로다.
 
 ## 변경이력
+
+- **2026-12-10 (2차)** — 닫았다 — 완료 876차 · 판 `v8.339`(Claude Opus 5.5).
 
 - **2026-12-10** — 열었다 · 코드 · 시험 — 번호는 장부(`Phase-documentation_system.seed_tool-20` · 조정자 전달)(Claude Opus 5.5).

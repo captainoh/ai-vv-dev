@@ -646,6 +646,8 @@ python scripts/check_docs.py --root <루트> --print-config
 
 ## 변경이력
 
+- **2026-12-10 (2차)** — 생성기 깊이 보기(043)에 `Works` 색인 표 머리를 문서 언어로 쓰고 두 꼴(문서 언어 · 한국어) 중 먼저 나오는 머리에서 자른다는 한 문단(대기열 `Q-583` · 판 `v8.339` · Claude Opus 5.5). 경위: [en_seed_residue_q579 계획서](../Works/en_seed_residue_q579/work_plan.md)<!--r303193979443-->
+
 - **2026-12-10** — `§4.2` 문서 편집 흐름과 [041_hook_deep_dive](system_internals/041_hook_deep_dive.md)<!--r728719028696--> 의 `H2` 호출 순서 · `H8` 갈래에 «그 루트의 문서 언어를 묶는다» 한 줄씩을 더했다 — 영어 문서 루트의 거짓 지적을 고친 [hooks Phase 177](../Implementation/rule_monitoring/hooks/feature_task/phase_177.md)<!--r669893976529--> 를 따라 신선도 판정에서 «고침» 으로 나왔다(Claude Opus 5.5).
 
 - **2026-12-05 (2차)** — `§3.5` «넷째만 쓰기가 둘이다» 인용문에 `--sync-refs --file`(고른 파일만 · 남은 파일은 찍고 실패) 한 줄 · 생성기 깊이 보기(043)의 «순서는 닻 → 생성 → 동기화다» 곁에 좁힌 맞추기 한 줄(대기열 `Q-565` · Phase 62 · Claude Opus 5.5).

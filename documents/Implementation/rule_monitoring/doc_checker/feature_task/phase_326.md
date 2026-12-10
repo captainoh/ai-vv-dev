@@ -1,20 +1,20 @@
 ---
 type: phase
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t712821421885
 ---
 
-## Phase 326 — 장부 `check` 가 이미 있던 번호를 발급으로 읽지 않는다 (2026-12-10)
+## Phase 326 — 장부 `check` 가 이미 있던 번호를 발급으로 읽지 않는다 ✅ (2026-12-10)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [325](phase_325.md)<!--r719475408598--> · 경위: [`Q-580` · `Q-581` 계획서](../../../../Works/ledger_check_false_positive_q580_q581/work_plan.md)<!--r254116512797--> |
-| **대기열** | [Q-580](../../../../Works/ledger_check_false_positive_q580_q581/work_plan.md)<!--r408520854401--> · [Q-581](../../../../Works/ledger_check_false_positive_q580_q581/work_plan.md)<!--r114785682236--> |
+| **대기열** | [Q-580](../../../../Project_Task/completed_871_900/entry_2026-12-10_q580_q581_ledger_check_false_positive.md)<!--r408520854401--> · [Q-581](../../../../Project_Task/completed_871_900/entry_2026-12-10_q580_q581_ledger_check_false_positive.md)<!--r114785682236--> |
 | **이행** | 감시 설계 [DD-RM-79]<!--r220421373998--> 25.4 절 둘째 항목 — 요구 [SR-209]<!--r810789761507--> · [SR-221]<!--r217810825784--> |
 | **변경 대상** | `scripts/number_ledger.py`(`new_aliases` · `dict_alias_nums` · `base_anchors`) · `tests/test_number_ledger.py`(`BaseAnchors`) |
-| **상태** | 열었다(2026-12-10 · 코드 층) — 들이기에서 닫는다 |
+| **상태** | **닫았다**(2026-12-10) — 완료 874차 · 판 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -46,5 +46,7 @@ tag: t712821421885
 옛 코드로 돌리면 앞 넷이 깨진다(2026-12-10 확인) — 뒤 둘은 옛 코드에서도 막히던 자리다.
 
 ## 변경이력
+
+- **2026-12-10 (닫기)** — 들이기와 함께 닫았다 — 완료 874차(Claude Opus 5.5).
 
 - **2026-12-10** — 열었다(코드 층) — 대기열 `Q-580` · `Q-581`(조정자 «Q-580·Q-581 SDD 승인(위임)» · 사람 «Q-584 나에 넣음 · 위임(사슬 승인 포함)»). Claude (Opus 5.5).

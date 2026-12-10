@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t731696799893
 ---
 
@@ -13,7 +13,7 @@ tag: t731696799893
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-577` — 착수 때(2026-12-10) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `49d4cf8c2` 가 갖는다 |
-| **이 걸음** | 작업 단계(2026-12-10 · 조정자 «작업 단계 시작») — 다음 멈춤 «Q-577 SDD 멈춤» |
+| **이 걸음** | 묶음 닫기(2026-12-10) — 다음은 들이기 단계(사람 «Q-577 들이기 단계 시작» 뒤) |
 | **변경 대상** | 계획 단계 — `documents/Works/worker_session_per_bundle_q577/work_plan.md` · `documents/Works/worker_session_per_bundle_q577/work_task.md` · `documents/Works/worker_session_per_bundle_q577/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계 — `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `skills/doc-coordinate/SKILL.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_318.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(뒤 셋은 물음 3 이 «연다» 면) — 차례는 4 절 |
 | **사슬 층** | 설계(`SDD`)만 — 운용 · 요구 · 시험 계획은 고치지 않는다(3 절) · 멈춤은 «Q-577 SDD 멈춤» 하나 |
 | **사슬 항목** | 고치는 것: 설계 [DD-SK-05]<!--r682768128807--> 한 규범(5.5.4 «띄운다 / 보낸다» 줄 뒤) · 신설: 없음 |
@@ -174,6 +174,8 @@ tag: t731696799893
 5. (조정자 «들이기 단계 시작» 뒤 · `Q-560` → `Q-554` 다음) 기준 가지 합치기 · 회귀 · 공유 파일(착수 줄 지움 · 완료 이력 · 생성물 · 기준선) · 장부 `land` · fast-forward · `sync_all` · push.
 
 ## 변경이력
+
+- **2026-12-10 (5차)** — 닫았다 — 판 안 올림 · [walkthrough](walkthrough.md)<!--r613234174266-->(Claude Opus 5.5).
 
 - **2026-12-10 (4차)** — 계획 승인(«둘 다 권고대로») · Phase 318 발급 · 8 절 «정한 것»(Claude Opus 5.5).
 

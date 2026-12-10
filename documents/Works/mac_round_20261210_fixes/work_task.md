@@ -23,7 +23,7 @@ tag: t934112868200
 | 착수 들이기 | 끝(2026-12-10 · `e237cb12b` push) | «진행 중» 한 줄 · 작업 문서 셋 → fast-forward · push(조정자의 «착수 들이기 시작» 뒤) |
 | 작업 — 시험 계획 | 승인(2026-12-10 · `92f352866`) | `IT-49` 행 → 멈춤 «aas Mac 지적 시험 계획 멈춤» |
 | 작업 — R1 | 끝(2026-12-10) | hook 두 파일 · 새 시험 · `rule_monitoring/hooks` Phase 177 — 고침을 걷으면 새 시험 둘이 실패한다 · 진행 중 행에 Phase 177 링크 |
-| 작업 — R2 | 기다림 | `seed_docs.py` · 견본 · 새 시험 · `documentation_system/seed_tool` Phase 19 |
+| 작업 — R2 | 끝(2026-12-10) | `seed_docs.py` · 견본 · 새 시험 · `documentation_system/seed_tool` Phase 19 — 고침을 걷으면 새 시험 셋이 실패한다 · 표지는 판정을 좁히기만 한다 |
 | 작업 — R4 · G1 ~ G3 | 기다림 | `queue_closing.md` 한 문장 · 내보내기 안내 두 절 |
 | 닫기 | 기다림 | 대기열 세 행 · 판 판정 · `check_all` · walkthrough · `closed` |
 | 들이기 | 기다림 | 기준 가지 합치기 · 장부 `land` · 완료 항목 · 생성기 · fast-forward · `sync_all` · push |
@@ -57,6 +57,8 @@ tag: t934112868200
   결과: 계획서 «변경 대상» 에 기준선 한 줄 · 쌍 판정은 R2 뒤 들이기 준비에서 한 번에(R2 도 짝을 낡게 한다).
 
 ## 변경이력
+
+- **2026-12-10 (4차)** — `R2` 끝을 단계 표에 적었다(Claude Opus 5.5).
 
 - **2026-12-10 (3차)** — 착수 들이기 · 시험 계획 승인 · `R1` 끝을 단계 표에 적었다(Claude Opus 5.5).
 

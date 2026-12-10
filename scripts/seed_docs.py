@@ -239,17 +239,29 @@ def strip_examples(block: str) -> str:
     | 운영 문서(`Project_Task`·`Traceability`…) | **걷는다** — 거짓 사실이 된다 |
 
     머리글 표는 남긴다 — 그 행은 project 데이터가 아니라 «이 문서가 무엇인가» 다.
+
+    🔴 머리글 표는 «`<!--tag:head_table-->` 바로 아래 표» 다 — 표지가 있는 본보기에서는 그것만 남긴다
+       (Mac 회차 2026-12-10 `R2`). «첫 `##` 앞» 으로만 가르면 절이 없는 생성물 본보기(`works_index`)의
+       견본 행이 머리글 표로 읽혀 그대로 심겼다. 표지가 없는 본보기만 «첫 `##` 앞» 규칙을 쓴다.
     """
+    lines = block.split("\n")
+    marked = any(_declares_mark(l, "head_table") for l in lines)
     out, seen_section, in_table, kept_header = [], False, False, False
-    for line in block.split("\n"):
+    keep_table, prev = False, ""
+    for line in lines:
         if line.startswith("## "):
             seen_section, in_table, kept_header = True, False, False
         row = line.lstrip().startswith("|")
         if not row:
             in_table, kept_header = False, False
             out.append(line)
+            prev = line
             continue
-        if not seen_section:                     # 머리글 표 — 그대로 둔다
+        if not in_table:                         # 표의 첫 줄 — 머리글 표인가
+            keep_table = not seen_section and (not marked or _declares_mark(prev, "head_table"))
+        prev = line
+        if keep_table:                           # 머리글 표 — 그대로 둔다
+            in_table = True
             out.append(line)
             continue
         sep = set(line.replace("|", "").replace(" ", "")) <= set(":-")

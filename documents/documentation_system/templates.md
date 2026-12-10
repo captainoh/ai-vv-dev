@@ -1283,7 +1283,8 @@ tag: t123456789012
 > python <ai_agent_skills>/scripts/gen_works_index.py --root <루트>   # --check 로 대조
 > ```
 
-| issue | 무엇을 했나 | 마감 |          ← 여기부터 생성기가 쓴다
+<!-- 여기부터 생성기가 쓴다 -->
+| issue | 무엇을 했나 | 마감 |
 |---|---|---|
 | `alias_target_mismatch` | [별명과 목적지가 어긋난 링크](alias_target_mismatch/walkthrough.md) | 2026-08-26 |
 ````

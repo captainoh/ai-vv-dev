@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-12-03
+updated: 2026-12-10
 status: reviewed
 tag: t511096604967
 source:
@@ -110,7 +110,7 @@ Guide 에만 있는 명령은 실험에서 **하나도 안 돌았고**, skill �
 | 묻지 않는 갈래 | 이미 들인 project 를 옮기거나(`doc-migrate`) 판을 따라갈 때(`doc-edition`)는 묻지 않는다. 왜: 사람이 «새 Project에서부터» 로 정했다 |
 
 - 하지 않는 것: 분류표의 행(분류의 뜻)을 AI 가 미리 채우지 않는다.
-- 확인할 자리: `skills/doc-adopt/SKILL.md` · `skills/doc-seed/SKILL.md`.
+- 확인할 자리: `skills/doc-adopt/SKILL.md` · `skills/doc-seed/SKILL.md` · 켰으면 분류표 절을 심는 도구 `scripts/seed_docs.py`(그 규범은 [DD-DS-13]<!--r612952399365--> 이 갖는다).
 
 ---
 

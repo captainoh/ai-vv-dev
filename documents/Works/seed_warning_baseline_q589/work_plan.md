@@ -7,14 +7,15 @@ tag: t277826535632
 
 # skill 길로 들인 project 에 경고 기준선이 서지 않아 `hook H8` 이 늘 조용하다 `Q-589` — 계획
 
-> **계획 승인을 기다린다** — 멈춤 «Q-589 계획 승인». 사람이 정할 것 넷은 9 절에 있다.
-> 아래 «변경 대상» · «사슬 항목» · «필요한 번호» 는 9 절의 **권고대로 고를 때**의 값이다 — 다른 안을 고르면 승인 뒤 고쳐 다시 올린다.
+> **계획 승인을 받았다**(2026-12-11 · 사람의 원문 «Q-591 · Q-578 · Q-589 계획 승인 — 모두 권고대로.» · 조정자 전달) — 9 절의 물음 넷 모두 권고안이다.
+> 작업 단계는 조정자의 «작업 단계 시작» 과 장부 번호를 받은 뒤 연다.
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-589` — 착수 때(2026-12-11) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `cc1b57c7b` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 계획(2026-12-11) — 멈춤 «Q-589 계획 승인» |
+| **이 걸음** | 계획 승인(2026-12-11) — 다음은 조정자의 «작업 단계 시작» |
+| **승인** | 2026-12-11 · 사람의 원문 «Q-591 · Q-578 · Q-589 계획 승인 — 모두 권고대로.»(조정자 전달) — 물음 1 (a)+(d) · 2 요구 신설 둘 · 3 `OC-0013` 한 단계 · 4 판 한 판 올림 |
 | **변경 대상** | 계획 단계 — `documents/Works/seed_warning_baseline_q589/work_plan.md` · `documents/Works/seed_warning_baseline_q589/work_task.md` · `documents/Works/seed_warning_baseline_q589/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 기준 · 고칠 안만) — 운용 `documents/OCD/000_OCD_ai_agent_skills/060_adopt_publish.md` · `documents/OCD/CHANGELOG.md` · 요구 `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md` · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md`(이행 선언 행) · 설계 `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/030_SDD_skills/050_procedures.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/SDD/040_SDD_documentation_system/031_seed.md` · `documents/SDD/040_SDD_documentation_system/CHANGELOG.md` · 코드 `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 시험 `tests/test_check_docs.py` · skill `skills/doc-seed/SKILL.md`(본문만) · 규격 `documents/documentation_system/051_checks.md` · 판 `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` · `.doccheck.json` · Phase 파일 둘과 그 진입점(번호를 받은 뒤 경로를 적는다).<br>공유 파일(생성물 · 기준선 · Tag 사전 · 대기열 · 완료 이력)은 들이기 단계에서만 |
 | **사슬 층** | 운용(`OCD`) → 요구(`SyRS`) → 설계(`SDD`) 세 층 · 시험 계획은 고치지 않는다(4 절) — 층마다 멈춤 «Q-589 <층> 멈춤» |
 | **사슬 항목** | 고치는 것 `OC-0013` · `DD-RM-26` · `DD-DS-13` · 설계 절 [심기절차]<!--r230790445721--> · 신설 요구 둘(번호는 장부) |
@@ -179,6 +180,8 @@ tag: t277826535632
 | 4 | 판 | **올림 한 판**(물음 1 이 d 를 고를 때) | 올리지 않고 이행표 행만 — 따르는 저장소가 `D35` 를 처음 볼 때 까닭을 찾을 곳이 없어 권하지 않는다 |
 
 ## 변경이력
+
+- **2026-12-11 (3차)** — 계획 승인을 머리 배너 · 승인 행에 적었다(Claude Opus 5.5).
 
 - **2026-12-11 (2차)** — 계획 본문 — 재현 · 후보 넷 비교 · 사슬 층 판정 · 물을 것 넷(Claude Opus 5.5).
 

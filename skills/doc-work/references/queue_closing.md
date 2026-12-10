@@ -80,6 +80,7 @@ status: draft
   그것은 나누는 날 닫혔다([초기구간]<!--r555925399849--> · 체계 `v8.247`). 번호 구간이 없으면 `completed_001_030` 을 열고 차수 1 부터 매긴다.
   그때 `Project_Task.md` 머리에 `entrypoint: directory` 를 함께 적는다 — 짝 폴더 `Project_Task/` 가 생기는데 선언이 없으면 `검사 D40`, 폴더보다 먼저 적으면 `검사 D39` 가 운다(Mac 회차 2026-12-10).
   구간 파일과 항목 파일의 꼴은 [`templates.md`](../../../documents/documentation_system/templates.md)<!--r822565670541--> «Project_Task» 절 끝의 아카이브 예시를 쓴다 —
+  예시의 구조 낱말(«경위» 같은 머리 칸)은 문서 언어가 한국어가 아니면 `python scripts/struct_words.py --root <루트> --word <낱말>` 이 답하는 그 루트의 낱말로 쓴다 —
   초기 구간만 있으면 `검사 W12` 가 운다. 진입점의 «완료» 절은 **손으로 고치지 않는다** —
   `gen_completed_index.py` 가 구간 파일에서 다시 쓴다(체계 `v8.246` · [doc-work §2.7]<!--r633340905776--> 생성기 차례).
   링크가 한 단계 깊어진다 — `Works/…` 가 아니라 **`../Works/…`** 다.
@@ -98,6 +99,8 @@ status: draft
   `check_all` **9단계**가 어긋남을 잡는다.
 
 ## 변경이력
+
+- **2026-12-10 (2차)** — 완료 항목 꼴의 구조 낱말을 문서 언어 낱말로 찾는 명령(`struct_words.py --word`)을 적었다 — `Q-588`(Claude Opus 5.5). 경위: [en_seed_residue_q579 계획서](../../../documents/Works/en_seed_residue_q579/work_plan.md)<!--r303193979443-->.
 
 - **2026-12-10** — 첫 번호 구간을 열 때 `Project_Task.md` 머리에 `entrypoint: directory` 를 함께 적는다 — Mac 회차(2026-12-10) 지적 `R4`(Claude Opus 5.5). 경위: [mac_round_20261210_fixes 계획서](../../../documents/Works/mac_round_20261210_fixes/work_plan.md)<!--r522437342963-->.
 

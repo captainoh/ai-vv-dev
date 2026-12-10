@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-10
 status: skeleton
+tag: t221903671212
 ---
 
 # 결과 보고 — en project seed 의 한국어 · 작성예시 잔재 (`Q-579` · `Q-583` · `Q-584` · `Q-588`)
@@ -14,7 +15,7 @@ status: skeleton
 |------|------|
 | 무엇을 했나 | (마감 때 채운다) |
 | 결과 | (마감 때 채운다) |
-| 계획 | [work_plan.md](work_plan.md) |
+| 계획 | [work_plan.md](work_plan.md)<!--r303193979443--> |
 
 ## 변경이력
 

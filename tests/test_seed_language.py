@@ -102,6 +102,18 @@ class SeedLanguage(unittest.TestCase):
         self.assertIn("| **Entry Point** |", text)
         self.assertNotIn("| **진입점** |", text)
 
+    def test_머리글_표_머리_줄과_Works_색인_머리도_영어(self):
+        """Q-583 — 표지 바로 아래 머리 줄만 · Works 색인 표 머리는 열 이름 갈래로(DD-RM-91)."""
+        mark = "<!--tag:head_table-->\n"
+        for p in (self.en / "documents").rglob("*.md"):
+            text = p.read_text(encoding="utf-8")
+            if mark in text:
+                self.assertIn(mark + "| Item | Content |", text, p.name)
+        works = (self.en / "documents" / "Works" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("| issue | What was done | Closed |", works)
+        ko_works = (self.ko / "documents" / "Works" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("| issue | 무엇을 했나 | 마감 |", ko_works)
+
     def test_본문은_한국어_작성예시_그대로(self):
         """구조 낱말만 바뀐다 — 한국어 본문 글자가 남아 있어야 한다(옮기는 것은 AI 몫)."""
         text = "\n".join(p.read_text(encoding="utf-8") for p in (self.en / "documents").rglob("*.md"))

@@ -838,11 +838,9 @@ def category_tables(root: Path, kind: str, project: str, skels: list) -> list:
     if on is None:
         return skels
     out = []
-    planted = 0
     for p, t, body in skels:
         if t in CATEGORY_DOC_TYPES:
             body = plant_category_table(body)
-            planted += 1
             print(DL.t("seed.category_planted", path=p.relative_to(root)))
         out.append((p, t, body))
     fresh = {p for p, _, _ in skels}
@@ -851,8 +849,6 @@ def category_tables(root: Path, kind: str, project: str, skels: list) -> list:
         if t in CATEGORY_DOC_TYPES and p.is_file() and p not in fresh \
                 and not has_category_table(p.read_bytes().decode("utf-8")):
             print(DL.t("seed.category_existing", path=p.relative_to(root)))
-    if planted:
-        print(DL.t("seed.category_example_ids"))
     return out
 
 

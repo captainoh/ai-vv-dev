@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-12-04
+updated: 2026-12-10
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-10 | `v8.339` | [골격 문서는 검사 D70 이 재지 않고, 표 머리를 문서 언어로 쓴다](Changelog/change_log_2026-12-10_v8.339_seed_residue_doc_language.md)<!--r884065910587--> | `051_checks.md` — `D70` 행(골격 문서는 재지 않는다) · `templates.md` — 분류 번호를 켠 project 의 작성예시 번호 문장 · 검사기 `check_docs.py`(`D70` 이 `status` 에 `skeleton` 이 든 문서를 건너뛴다) · 구조 낱말표(`head_table.*` · `column.works_index.*`) · `struct_words.py`(머리글 표 머리 줄 · 찾기 명령 `--word`) · `seed_docs.py`(알림 `seed.category_example_ids` 를 걷었다) · `gen_works_index.py`(표 머리를 문서 언어로) · `gen_tags.py`(기록 행 판독을 문서 언어로) |
 | 2026-12-04 | `v8.338` | [줄임꼴 추적 ID 의 뒤쪽 번호도 Tag 로 펼쳐 쓴다(검사 D72)](Changelog/change_log_2026-12-04_v8.338_short_form_trace_id.md)<!--r306900482704--> | `052_reference.md` — [본문인용]<!--r964247790710--> 표의 «줄임꼴의 뒤쪽 번호» 행 · `051_checks.md` — `D72` 행(줄임꼴 판독 · 처방 · 후보) · `980_glossary.md` — «줄임꼴» 한 행 · 검사기 `check_docs.py`(`D72` 의 줄임꼴 판독 · 처방 갈래 · 판 거름 값 `v8.338`) · 도구 `gen_tags.py`(`--suggest-refs` 는 구분자부터 바꾸는 후보 · `--apply-refs` 는 구분자로 시작하는 글자에서 앞 경계를 보지 않음) |
 | 2026-12-04 | `v8.337` | [링크 표시 글자 안의 추적 ID 는 그 링크 뒤에 Tag 를 붙인다(검사 D72 · D15)](Changelog/change_log_2026-12-04_v8.337_link_text_trace_id.md)<!--r637631971540--> | `052_reference.md` — [본문인용]<!--r964247790710--> 표의 «링크 표시 글자 안» 행 · `051_checks.md` — `D72` 행(조용한 자리 «바로 뒤에 같은 ID 의 Tag» 의 넓힘 · 처방 · 후보 밖) · 검사기 `check_docs.py`(`D72` 의 처방 갈래 · 조용함) · 도구 `gen_tags.py --suggest-refs`(그 자리를 후보로 내지 않음) |
 | 2026-12-04 | `v8.336` | [사슬 문서 본문의 추적 ID 를 참조 Tag 로 쓴다(검사 D72)](Changelog/change_log_2026-12-04_v8.336_body_trace_id_tag.md)<!--r445784222938--> | `052_reference.md` — 새 소절 [본문인용]<!--r964247790710--> · `041_chain.md` — [SDD칸갈래]<!--r215725026362--> 의 «ID 로 가리킨다» 가 참조 Tag 라는 문단 · `051_checks.md` — `D72` 행 · `980_glossary.md` — «인용(추적 ID)» 행 · `templates.md` — 사슬 문서 작성예시의 본문 ID · `migration_table.md` — `v8.335` 칸 (2) · `v8.336` 칸 · 검사기 `check_docs.py`(`D72` · `CODE_SINCE`) · `gen_tags.py`(`--suggest-refs` 가 본문 추적 ID 후보도 낸다 · `--apply-refs`) |

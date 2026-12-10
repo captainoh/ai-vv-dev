@@ -28,6 +28,7 @@ import re
 import sys
 from pathlib import Path
 import display_language as DL  # noqa: E402
+import struct_words as SW  # noqa: E402
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 DOCS = "documents"
@@ -36,7 +37,18 @@ INDEX = "README.md"
 REPORT = "walkthrough.md"
 
 # 표 위쪽(머리글 표·주의)은 사람이 쓴다. 생성기는 «표 본문» 만 갈아 끼운다.
-TABLE_HEAD = "| issue | 무엇을 했나 | 마감 |\n|---|---|---|\n"
+#   🔴 표 머리는 그 루트의 문서 언어 낱말로 쓴다 — 구조 낱말표의 `column.works_index.*`
+#      (DD-RM-91 «생성기가 쓰고 다시 찾는 표 머리»). 자를 때는 문서 언어 꼴과 한국어 꼴을 다 받는다 —
+#      언어를 바꾼 project 에서 옛 표를 못 찾으면 새 표가 덧붙어 색인이 두 벌이 된다.
+WORKS_COLUMNS = ("column.works_index.issue", "column.works_index.summary", "column.works_index.closed")
+
+
+def table_head(lang: str | None = None) -> str:
+    """그 언어의 표 머리 두 줄 — 언어를 안 주면 지금 묶인 문서 언어."""
+    return "| " + " | ".join(SW.written(n, lang) for n in WORKS_COLUMNS) + " |\n|---|---|---|\n"
+
+
+TABLE_HEAD = table_head(SW.BASE_LANGUAGE)   # 한국어 꼴 — 옛 색인 · 시험이 쓴다
 
 H1 = re.compile(r"^#\s+(.+?)\s*$", re.M)
 FM_TAG = re.compile(r"^tag: (t\d{12,})$", re.M)
@@ -105,6 +117,13 @@ def find_targets(root: Path) -> list[Path]:
     return [base] if base.is_dir() and (base / INDEX).is_file() else []
 
 
+def split_head(cur: str) -> str:
+    """표 머리 «앞» 의 사람 몫 — 문서 언어 꼴 · 한국어 꼴 중 먼저 나오는 머리에서 자른다. 없으면 통째."""
+    heads = dict.fromkeys((table_head(), TABLE_HEAD))
+    at = min((cur.find(h) for h in heads if h in cur), default=-1)
+    return cur[:at] if at >= 0 else cur
+
+
 def build(works: Path) -> tuple[str, list[str]]:
     """`(표 본문, 결손 issue 목록)`.
 
@@ -123,7 +142,7 @@ def build(works: Path) -> tuple[str, list[str]]:
             continue
         title, done, key = got
         rows.append(f"| `{d.name}` | [{title}]({d.name}/{REPORT}){key} | {done} |\n")
-    return TABLE_HEAD + "".join(rows), missing
+    return table_head() + "".join(rows), missing
 
 
 # 🔴 «루트마다» 돈다 (Q-125 · 2026-08-27) — 흡수한 하위 저장소의 `documents/` 도 본다.
@@ -154,12 +173,13 @@ def main() -> int:
         return 0
 
     works = targets[0]
+    SW.bind_root(works.parent.parent)      # 그 문서 루트의 문서 언어로 표 머리를 쓴다
     idx = works / INDEX
     # 🔴 «바이트로» 읽고 «바이트로» 비교한다 — read_text 는 CRLF 를 LF 로 바꿔 읽으므로
     #    디스크가 CRLF 여도 "이미 최신" 으로 판정되어 영영 안 쓰인다(2026-08-08 실사고).
     raw = idx.read_bytes()
     cur = raw.decode("utf-8").replace("\r\n", "\n")
-    head = cur.split(TABLE_HEAD)[0] if TABLE_HEAD in cur else cur
+    head = split_head(cur)
     table, missing = build(works)
     new = head + table
 

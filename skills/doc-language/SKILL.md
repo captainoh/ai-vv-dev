@@ -126,7 +126,7 @@ description: "Set a project's document body language and translate seeded docume
 
 | 때 | 어떻게 |
 |---|---|
-| 새 문서를 쓸 때 | `doc-work` 등이 `doc_language` 를 읽고 본문을 그 언어로, 구조 낱말을 표의 그 언어 낱말로 쓴다 |
+| 새 문서를 쓸 때 | `doc-work` 등이 `doc_language` 를 읽고 본문을 그 언어로, 구조 낱말을 표의 그 언어 낱말로 쓴다 — 낱말은 `python scripts/struct_words.py --root <루트> --word <낱말>` 로 찾는다(어느 언어로 줘도 그 루트의 낱말을 답한다 · 표에 없으면 구조 낱말이 아니다) |
 | 규격 판이 올랐을 때 | 이행표의 할 일은 한국어 구조 낱말을 가리킨다 — 표에서 같은 이름의 문서 언어 낱말을 찾아 밟는다. 새로 들어온 작성예시 문장만 옮긴다 |
 
 ---

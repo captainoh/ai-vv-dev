@@ -170,6 +170,35 @@ class 형태(Base):
             self.assertTrue(self.index_of(root).startswith(HEAD))
 
 
+class 문서언어(Base):
+    """표 머리는 그 루트의 문서 언어로 쓰고, 자를 때 두 언어 꼴을 다 받는다(DD-RM-91 · Q-583)."""
+
+    def tearDown(self) -> None:
+        import struct_words as SW
+        SW.bind(SW.BASE_LANGUAGE)
+
+    def test_영어_루트는_영어_머리(self):
+        with self.repo([("a", "보고 — 가", "2026-01-01", None)]) as root:
+            (root / ".doccheck.json").write_text('{"doc_language": "en"}', encoding="utf-8")
+            self.run_gen(root)
+            idx = self.index_of(root)
+            self.assertIn("| issue | What was done | Closed |\n|---|---|---|\n", idx)
+            self.assertNotIn("무엇을 했나", idx)
+            self.assertTrue(idx.startswith(HEAD))
+
+    def test_한국어_머리의_옛_색인을_영어로_바꿔도_한_벌(self):
+        with self.repo([("a", "보고 — 가", "2026-01-01", None)]) as root:
+            self.run_gen(root)                                   # 한국어 루트로 한 번
+            self.assertIn(G.TABLE_HEAD, self.index_of(root))
+            (root / ".doccheck.json").write_text('{"doc_language": "en"}', encoding="utf-8")
+            self.run_gen(root)                                   # 언어를 바꾼 뒤
+            idx = self.index_of(root)
+            self.assertNotIn(G.TABLE_HEAD, idx)
+            self.assertEqual(idx.count("|---|---|---|"), 1)
+            self.assertEqual(idx.count("(a/walkthrough.md)"), 1)
+            self.assertEqual(self.run_gen(root, check=True)[0], 0)
+
+
 class 멱등(Base):
 
     def test_두_번_돌려도_같다(self):

@@ -368,6 +368,22 @@ def test_record_row_is_left_alone(tmp_path: Path) -> None:
     assert kept.strip() == row, kept
 
 
+def test_record_row_is_left_alone_in_a_document_language_root(tmp_path: Path) -> None:
+    """`Q-584` — 문서 언어가 `en` 인 루트에서도 기록 행을 알아본다(영어 낱말 · 한국어 낱말 둘 다).
+
+    🔴 `gen_tags` 가 `RECORD_ROW` 를 import 한 순간의 값(한국어)으로 붙잡고 `SW.bind_root` 만 불러,
+       en 루트의 `| **Change Target** |` 행을 기록 행으로 못 보고 `--sync-refs` 가 별명을 덮었다.
+    """
+    en_row = f"| **Change Target** | [기록행글자]<!--r478213905566--> |{NL}"
+    en_short = f"| **Target** | [기록행글자]<!--r478213905566--> |{NL}"
+    ko_row = f"| **변경 대상** | [기록행글자]<!--r478213905566--> |{NL}"
+    root = _rename_repo(tmp_path, en_row + NL + en_short + NL + ko_row)
+    (root / ".doccheck.json").write_text('{"doc_language": "en"}\n', encoding="utf-8")
+    _run(root, "--sync-refs")
+    for row in (en_row, en_short, ko_row):
+        assert row in _b(root), _b(root)
+
+
 def test_the_dictionary_itself_is_not_touched(tmp_path: Path) -> None:
     """`Tag.md` 는 생성물이다 — 손대면 다음 생성과 어긋난다."""
     root = _repo(tmp_path, {"documentation_system/03b.md": SEC + "\n"})

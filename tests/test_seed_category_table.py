@@ -95,13 +95,14 @@ class SeedCategoryTable(unittest.TestCase):
         run_seed(root, "product")
         codes = d70_codes(root)
         self.assertNotIn("D70.no_category_table", codes)
-        self.assertIn("D70.not_four_digits", codes)                      # 작성예시 번호는 옛 꼴 그대로 둔다
+        # 작성예시 번호는 옛 꼴 그대로 두지만 골격이라 D70 이 재지 않는다(DD-RM-99 · Q-579)
+        self.assertEqual(codes, [])
 
-    def test_예시_번호를_알린다(self) -> None:
+    def test_예시_번호를_알리지_않는다(self) -> None:
+        """Q-579 — 골격을 재지 않으니 «D70 이 운다» 고 미리 알릴 것이 없다(DD-DS-13)."""
         root = make(self.tmp, "prodmsg", ON)
         out = run_seed(root, "product")
-        self.assertIn("D70", out)
-        self.assertIn("SR-0001", out)
+        self.assertNotIn("SR-0001", out)
 
     def test_끄면_안_심는다(self) -> None:
         root = make(self.tmp, "prodoff", None)

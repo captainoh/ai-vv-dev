@@ -145,6 +145,16 @@ def test_D70_철회_항목은_재지_않는다(tmp_path: Path):
     assert _d70(tmp_path, p) == []
 
 
+def test_D70_골격_문서는_재지_않는다(tmp_path: Path):
+    """Q-579 — 골격의 작성예시 번호는 «항목» 이 아니라 형식 본보기다(DD-RM-99) · status 를 걷으면 다시 잰다."""
+    _repo(tmp_path, ON)
+    p = _doc(tmp_path, SYRS, "syrs", _req("SR-07"))                 # 분류표도 없고 번호도 옛 꼴
+    p.write_text(p.read_text(encoding="utf-8").replace("status: draft", "status: skeleton"), encoding="utf-8")
+    assert _d70(tmp_path, p) == []
+    p.write_text(p.read_text(encoding="utf-8").replace("status: skeleton", "status: draft"), encoding="utf-8")
+    assert {x.name for x in _d70(tmp_path, p)} == {"D70.no_category_table", "D70.not_four_digits"}
+
+
 def test_D70_인용과_본문_언급은_재지_않는다(tmp_path: Path):
     _repo(tmp_path, ON)
     p = _doc(tmp_path, SYRS, "syrs", TABLE + _req("SR-0101") + [

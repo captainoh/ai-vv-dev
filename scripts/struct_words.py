@@ -185,6 +185,9 @@ def localize(block: str, lang: str | None = None) -> str:
             fence = not fence
             out.append(line)
             continue
+        if not fence and i and lines[i - 1].strip() == HEAD_TABLE_MARK and line.lstrip().startswith("|"):
+            out.append(_localize_head_row(line, base, lang))
+            continue
         if not fence:
             m = _LOC_HEAD.match(line)
             if m and m.group(2) in heads:
@@ -212,6 +215,19 @@ _EXCLUSION_VALUES = ("value.exclusion.by_definition", "value.exclusion.by_scope"
 _LOC_LINE = re.compile(r"^(>?[ \t]*\*\*)([^*]+?)(\.?\*\*)")
 _LOC_SEP = re.compile(r"^\|?[ \t]*:?-{3,}")
 _LOC_BLOCKER = (("value.blocker.none", ""), ("value.blocker.blocked", ":"), ("value.blocker.trigger", ":"))
+
+
+HEAD_TABLE_MARK = "<!--tag:head_table-->"
+
+
+def _localize_head_row(line: str, base: dict, lang: str) -> str:
+    """머리글 표의 머리 줄(«항목 · 내용») — 표지 바로 아래 행만 바꾼다(DD-RM-91 «심기만 하는 낱말»).
+
+    🔴 다른 표의 같은 낱말(«항목» 열 등)은 건드리지 않는다 — 그래서 열 이름 갈래(`column.*`)에 두지 않았다.
+    """
+    cols = {w: n for n, ws in base.items() if n.startswith("head_table.") for w in ws}
+    return "|".join(c.replace(c.strip(), written(cols[c.strip()], lang)) if c.strip() in cols else c
+                    for c in line.split("|"))
 
 
 def _localize_out_of_definition(line: str, nxt: str, base: dict, lang: str) -> str:
@@ -247,3 +263,38 @@ def has(text: str, *names: str, lang: str | None = None) -> bool:
     """칸의 낱말이 그 이름들의 낱말을 «포함» 하나 — 머리글 행 판정의 «낱말 포함» 규칙."""
     low = strip_gloss(text).casefold()
     return any(w.casefold() in low for n in names for w in words(n, lang))
+
+
+def lookup(word: str) -> list[str]:
+    """한 낱말을 «어느 언어로 주든» 받는 이름들 — 표의 모든 언어 · 옛 꼴까지 견준다(DD-RM-91 «낱말을 찾는 길»)."""
+    key = strip_gloss(word).strip().casefold()
+    langs = available() or [BASE_LANGUAGE]
+    return sorted({n for lg in langs for n, ws in table(lg).items() if key in (w.casefold() for w in ws)})
+
+
+# ── 낱말을 찾는 명령 — `python scripts/struct_words.py --root <루트> --word <낱말>` ──
+#   🔴 쓰는 사람이 한국어 작성예시의 낱말로 그 루트의 문서 언어 낱말을 찾는다 — 제 나름으로 옮기지 않게.
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import display_language as DL
+    DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
+    ap = argparse.ArgumentParser(description=DL.t("struct_words.help.description"))
+    ap.add_argument("--root", default=".", help=DL.t("struct_words.help.root"))
+    ap.add_argument("--word", required=True, help=DL.t("struct_words.help.word"))
+    args = ap.parse_args(argv)
+    root = Path(args.root).resolve()
+    DL.bind(root)
+    lang = bind_root(root)
+    names = lookup(args.word)
+    if not names:
+        print(DL.t("struct_words.word_missing", word=args.word))
+        return 1
+    for n in names:
+        print(DL.t("struct_words.word_found", name=n, lang=lang, word=written(n, lang)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

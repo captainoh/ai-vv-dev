@@ -7141,6 +7141,10 @@ def check_chain_id_scheme(doc: Doc, root: Path) -> list[Finding]:
     kind = (doc.frontmatter.get("type") or "").strip()
     if kind not in TRACE_DEF_HEAD or chain_id_scheme(root) is None:
         return []
+    # 🔴 골격 문서는 재지 않는다 — 작성예시 번호는 «항목» 이 아니라 형식 본보기다(DD-RM-99 · Q-579).
+    #    골격이 남은 것은 검사 W3 이 알리고, 채우며 status 를 걷는 순간부터 잰다.
+    if "skeleton" in doc.status:
+        return []
     prefix = TRACE_DEF_HEAD[kind]
     table = None
     defs: list[tuple[int, str, str]] = []           # (줄, ID, 번호)

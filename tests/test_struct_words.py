@@ -106,5 +106,54 @@ class TableChoice(unittest.TestCase):
             self.assertEqual(W.bind_root(Path(td)), "en")
 
 
+class HeadTableRow(unittest.TestCase):
+    """머리글 표 머리 줄 — 표지 바로 아래 행만 바꾼다(DD-RM-91 «심기만 하는 낱말» · Q-583)."""
+
+    BLOCK = "\n".join(["# 제목", "", "<!--tag:head_table-->", "| 항목 | 내용 |", "|------|------|",
+                       "| **상위** | x |", "", "| 항목 | 왜 아직 없나 |", "|---|---|", "| a | b |"])
+
+    def test_영어면_표지_아래_머리만_바꾼다(self):
+        out = W.localize(self.BLOCK, "en").split("\n")
+        self.assertEqual(out[3], "| Item | Content |")
+        self.assertEqual(out[7], "| 항목 | 왜 아직 없나 |")       # 다른 표의 같은 낱말은 그대로
+
+    def test_한국어면_그대로(self):
+        self.assertEqual(W.localize(self.BLOCK, "ko"), self.BLOCK)
+
+    def test_표지가_펜스_안이면_예시라_그대로(self):
+        block = "```markdown\n<!--tag:head_table-->\n| 항목 | 내용 |\n```"
+        self.assertEqual(W.localize(block, "en"), block)
+
+
+class Lookup(unittest.TestCase):
+    """낱말을 찾는 길 — 어느 언어로 주든 이름을 답한다(DD-RM-91 «낱말을 찾는 길» · Q-588)."""
+
+    def tearDown(self) -> None:
+        W.bind(W.BASE_LANGUAGE)
+
+    def test_한국어_영어_병기_모두_같은_이름(self):
+        for w in ("경위", "Background", "background", "경위(Background)"):
+            self.assertEqual(W.lookup(w), ["label.background"], w)
+
+    def test_표에_없으면_빈_목록(self):
+        self.assertEqual(W.lookup("사과"), [])
+
+    def test_명령이_그_루트의_낱말을_답한다(self):
+        import subprocess
+        import tempfile
+        script = Path(__file__).resolve().parent.parent / "scripts" / "struct_words.py"
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td) / ".doccheck.json").write_text('{"doc_language": "en"}', encoding="utf-8")
+            hit = subprocess.run([sys.executable, str(script), "--root", td, "--word", "경위"],
+                                 capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(hit.returncode, 0, hit.stderr)
+            self.assertIn("label.background", hit.stdout)
+            self.assertIn("Background", hit.stdout)
+            miss = subprocess.run([sys.executable, str(script), "--root", td, "--word", "사과"],
+                                  capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(miss.returncode, 1)
+            self.assertIn("사과", miss.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

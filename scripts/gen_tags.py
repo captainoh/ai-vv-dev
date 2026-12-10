@@ -31,7 +31,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_docs import (RECORD_ROW, anchor_dirs as check_anchor_dirs, anchor_spot_files,
+# 🔴 RECORD_ROW 처럼 문서 언어로 «다시 짓는» 패턴은 이름으로 붙잡지 않는다 — 부를 때 CD.<이름> 으로 읽는다(Q-584).
+#    import 한 순간의 값(한국어)이 남아, en 루트로 묶은 뒤에도 영어 기록 행을 못 알아본다.
+import check_docs as CD  # noqa: E402
+from check_docs import (anchor_dirs as check_anchor_dirs, anchor_spot_files,
                         directives, directive_spans, fence_mask,   # noqa: E402 — 판정의 정본은 저쪽이다
                         link_text_spans, mask_spans, strip_code_spans,
                         load as cd_load, _number_space as cd_number_space,
@@ -1287,7 +1290,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               if i in machine:
                   continue                      # 생성 구간 — 그 생성기의 것이다(Q-315)
               _sp = directive_spans(line, "fixed")
-              if not live[i] or RECORD_ROW.match(line) or _sp is None:
+              if not live[i] or CD.RECORD_ROW.match(line) or _sp is None:
                   continue                      # 코드 펜스 안 · 「대상」 기록 행 · 제외 표시
               raw_line = line
               # 🔴 비밀 참조도 가린다 ([DD-TT-13]<!--r131723856081--> · DD-TT-13) — 사전 이름은 비밀 절의 제목이라
@@ -1672,7 +1675,7 @@ def convert_links(base: Path, root: Path, by_anchor: dict,
             if mask[i] or _sp is None:
                 continue
             line = mask_spans(line, _sp)   # 인접 — 그 구간만 가린다 (Q-104)
-            if RECORD_ROW.search(line):
+            if CD.RECORD_ROW.search(line):
                 continue                 # 「대상」 기록 행 — 그때의 사실이다
             bare = strip_code_spans(line)
             edits = []
@@ -2105,8 +2108,9 @@ def main() -> int:
     ap.add_argument("--date", default=None, help=DL.t("gen_tags.help.date"))
     a = ap.parse_args()
     root = Path(a.root).resolve()
-    DL.bind(root)                                    # 화면 알림의 언어 — 루트를 받은 직후 한 번
-    SW.bind_root(root)                               # 쓰는 구조 낱말의 문서 언어(DD-RM-91)
+    # 화면 알림의 언어 · 쓰는 구조 낱말의 문서 언어(DD-RM-91) — 루트를 받은 직후 한 번.
+    #   🔴 SW.bind_root 만 부르면 check_docs 가 지어 둔 패턴(RECORD_ROW 등)이 한국어로 남는다(Q-584).
+    CD.bind_languages(root)
     # 🔴 `--rename` 은 `--sync-refs` 로 흡수됐다 (2026-09-14 · [SDD_tag_tool §4]<!--r525482671308--> · Q-253) — 이름만 남긴다.
     #    옛 `rename()` 은 사람 칸을 지우고 · 닻 대괄호를 참조에 밀고 · 기록 행 · 코드 펜스 · 관계어까지 덮었다.
     #    `--sync-refs` 가 못 하는데 그것만 하던 일은 없었다. 지우면 손으로 부르던 명령이 인자 오류로 멈춘다.

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-05
+updated: 2026-12-10
 status: reviewed
 tag: t104119580843
 source:
@@ -154,6 +154,9 @@ documents/Works/README.md 가 «있으면» 그 폴더를 대상으로
         └─ 없거나 못 읽으면 «건너뛰고 stderr 로 알린다»
   └─ 이름순으로 표 본문을 만들어 «표 머리 아래» 만 갈아 끼운다
 ```
+
+**표 머리는 그 루트의 문서 언어 낱말로 쓴다**(`.doccheck.json` 의 `doc_language` · 구조 낱말표의 `column.works_index.*`).
+자를 때는 문서 언어 꼴과 한국어 꼴을 다 받는다 — 언어를 바꾼 project 에서 옛 표 머리를 못 찾으면 새 표가 덧붙어 색인이 두 벌이 된다.
 
 **씨앗을 요구하는 것이 이 생성기의 특징이다** — `README.md` 가 없는 저장소에서는
 **대상 0 으로 조용히 통과**한다. `gen_changelog_index` 가 `Changelog/` 와 `CHANGELOG.md` 를

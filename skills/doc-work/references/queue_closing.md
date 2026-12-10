@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-11-07
+updated: 2026-12-10
 status: draft
 ---
 
@@ -77,7 +77,8 @@ status: draft
 - **추정한 날짜를 적지 않는다.** 모르면 `git log --diff-filter=A -1 -- <파일>` 로 최초 커밋일을 쓴다.
 - **완료 구역을 «나눈» 프로젝트라면 「완료」가 색인 표다**([체계 §4.13.2]<!--r263143846134-->).
   새 항목은 **가장 높은 «번호» 구간 파일 맨 위**에 넣는다 — 🔴 **초기 구간(`completed_000_early`)에는 넣지 않는다.**
-  그것은 나누는 날 닫혔다([초기구간]<!--r555925399849--> · 체계 `v8.247`). 번호 구간이 없으면 `completed_001_030` 을 열고 차수 1 부터 매긴다 —
+  그것은 나누는 날 닫혔다([초기구간]<!--r555925399849--> · 체계 `v8.247`). 번호 구간이 없으면 `completed_001_030` 을 열고 차수 1 부터 매긴다.
+  그때 `Project_Task.md` 머리에 `entrypoint: directory` 를 함께 적는다 — 짝 폴더 `Project_Task/` 가 생기는데 선언이 없으면 `검사 D40`, 폴더보다 먼저 적으면 `검사 D39` 가 운다(Mac 회차 2026-12-10).
   구간 파일과 항목 파일의 꼴은 [`templates.md`](../../../documents/documentation_system/templates.md)<!--r822565670541--> «Project_Task» 절 끝의 아카이브 예시를 쓴다 —
   초기 구간만 있으면 `검사 W12` 가 운다. 진입점의 «완료» 절은 **손으로 고치지 않는다** —
   `gen_completed_index.py` 가 구간 파일에서 다시 쓴다(체계 `v8.246` · [doc-work §2.7]<!--r633340905776--> 생성기 차례).
@@ -97,6 +98,8 @@ status: draft
   `check_all` **9단계**가 어긋남을 잡는다.
 
 ## 변경이력
+
+- **2026-12-10** — 첫 번호 구간을 열 때 `Project_Task.md` 머리에 `entrypoint: directory` 를 함께 적는다 — Mac 회차(2026-12-10) 지적 `R4`(Claude Opus 5.5). 경위: [mac_round_20261210_fixes 계획서](../../../documents/Works/mac_round_20261210_fixes/work_plan.md)<!--r522437342963-->.
 
 - **2026-11-07 (2차)** — 칸 여럿을 한 항목으로 닫을 때 줄을 나눈다 · «접기:» 줄과 닻 수를 읽는다(Claude Opus 5.5). 경위: [gen_tags Phase 55](../../../documents/Implementation/tag_tool/gen_tags/feature_task/phase_55.md)<!--r565053883636-->.
 

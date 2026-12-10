@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-01
+updated: 2026-12-10
 status: draft
 tag: t172115493465
 source: [scripts/export_public.py]
@@ -29,6 +29,7 @@ source: [scripts/export_public.py]
 | 검토 규칙 | `documents/secret/level_2/public_review/rules.yaml` — 사람이 쓴다(낱말 자체가 비밀일 수 있다) |
 
 - 칸 이름의 견본은 `local.config.example.yaml` 이 갖는다.
+- `--verify` 만 하는 장치(Mac 등)의 최소는 `public_export:` 의 `noreply` 와 `out_root` 둘이다 — `noreply` 는 어느 명령이든 먼저 읽고, `out_root` 는 `--out` 을 안 줄 때 출력 자리가 된다. 값은 그 장치의 것을 적는다.
 - **값은 저장소에 커밋하지 않는다** — 값 자체가 개인 정보다.
 
 ## 2. 한 번 내보내기 — 관문까지(보내지 않는다)
@@ -146,6 +147,22 @@ git diff --name-only $old HEAD
 - 설치기(`install.ps1`)는 `CLAUDE_CONFIG_DIR` 를 따르지 않는다 — 그 한계와 대응은 [지원 범위와 한계](support_and_limits.md)<!--r925536952542--> 의 «Claude 설정 폴더 바꾸기» 행이 갖는다.
 - 회차를 마치면 빈 설정 폴더와 시험용 저장소를 지운다 — 받은 사본과 작업 저장소는 지우지 않는다.
 
+### 5.2 다른 장치로 bundle 로 옮길 때
+
+**받은 사본을 원격 없이 옮길 때의 차례다.** `--verify` 는 bundle 파일을 그대로 출처로 받지 못한다 —
+뺀 닻 목록을 «출처 폴더 옆» 의 `excluded_anchors.txt` 에서 찾고, 없으면 받은 clone 의 원격 `history-map` 가지에서 찾기 때문이다.
+둘 다 없으면 시험의 뺀 닻 대조가 실패한다(2026-12-10 Mac 회차).
+
+| 차례 | 어디서 | 할 일 |
+|:-:|---|---|
+| 1 | 보내는 장치 | 회차의 `copy` 에서 `git bundle create <파일>.bundle --all` · 같은 회차 폴더의 `excluded_anchors.txt` 를 함께 옮긴다 |
+| 2 | 받는 장치 | 빈 폴더를 만들고 그 안에서 `git clone <파일>.bundle copy` — clone 이 bundle 을 검증한다 |
+| 3 | 받는 장치 | `excluded_anchors.txt` 를 `copy` 의 «옆»(같은 빈 폴더)에 둔다 |
+| 4 | 받는 장치 | `python scripts/export_public.py --verify --source <그 폴더>/copy` |
+
+- `git bundle verify` 를 따로 돌리려면 git 저장소 안에서 돈다 — 밖에서는 «need a repository» 로 멈춘다. 빈 폴더에 `git init` 하고 그 안에서 부른다.
+- 받는 장치의 설정 최소는 위 «준비» 절의 `noreply` · `out_root` 둘이다.
+
 ## 6. 보내기
 
 ```powershell
@@ -222,6 +239,8 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 - 하나라도 멈추면 끝 코드가 0 이 아니다 — 출력마다 «지움» 이나 «멈춤» 과 그 까닭이 한 줄씩 나온다.
 
 ## 변경이력
+
+- **2026-12-10** — 1 절에 «`--verify` 만 하는 장치의 최소 열쇠» 한 줄 · 5.2 «다른 장치로 bundle 로 옮길 때» 를 더했다 — Mac 회차(2026-12-10) 지적 `G1` ~ `G3`. 경위: [mac_round_20261210_fixes 계획서](../Works/mac_round_20261210_fixes/work_plan.md)<!--r522437342963--> (Claude Opus 5.5)
 
 - **2026-12-01 (2차)** — 2 절 관문 표의 «공개본 자체» 행에 `check_all --tests` · 시간 값 · 기준 결과 다시 쓰기를 더했고, `--retry` 와 `baseline_cache/` 두 줄을 더했다. 경위: [public_export Phase 18](../Implementation/deploy/public_export/feature_task/phase_18.md)<!--r492524333066--> · 대기열 `Q-539` (Claude Opus 5.5)
 

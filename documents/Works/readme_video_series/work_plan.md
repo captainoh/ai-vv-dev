@@ -1,28 +1,29 @@
 ---
 type: work_plan
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t706663257998
 ---
 
-# README 영상 시리즈 목록 · 대기열 후속 셋 등록 · 공개 — 계획
+# README 영상 시리즈 목록 · 대기열 후속 넷 등록 · 공개 — 계획
 
 > **계획 승인을 받았다**(2026-12-10 · 사람 «aas README 영상 목록 계획 승인 — 물음 1~4 권고대로» · 조정자 전달) — 물음 넷 모두 권고 · 10 절.
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | 닫는 항목 없음 — 사람의 직접 요청이다 · 이 일이 대기열에 셋을 «등록» 한다(6 절) |
-| **이 걸음** | 착수 들이기(2026-12-10) — 다음은 작업 단계 · 들이기 단계 · 공개 내보내기(조정자의 «… 시작» 을 받은 뒤) |
+| **대기열** | 닫는 항목 없음 — 사람의 직접 요청이다 · 이 일이 대기열에 넷을 «등록» 한다(6 절 · 넷째는 범위 추가) |
+| **이 걸음** | 작업 단계 끝 · 묶음 닫기(2026-12-10) — 들이기 준비에서 멈춤 · 다음은 들이기 단계 · 공개 내보내기(조정자의 «… 시작» 을 받은 뒤) |
+| **범위 추가** | 2026-12-10 · 사람의 원문(조정자 전달) «aas README 영상 목록 작업 단계 시작 · 후속 넷째 등록» — 대기열 넷째 후보 (라)(6 절) |
 | **승인** | 2026-12-10 · 사람의 원문(조정자 전달) «m2v 묶음 다 들이기 단계 시작 · aas README 영상 목록 계획 승인 — 물음 1~4 권고대로 · aas README 영상 목록 착수 들이기 시작» — 물음 1 역슬래시 붙인 세로줄 · 물음 2 절 이름을 글로 · 물음 3 이 저장소 몫만 · 물음 4 Mac 회차까지 돈 뒤 보내기 직전 멈춤 |
-| **변경 대상** | 계획 단계 — `documents/Works/readme_video_series/work_plan.md` · `documents/Works/readme_video_series/work_task.md` · `documents/Works/readme_video_series/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄).<br>작업 단계 — `README.md`(새 절 하나 · 22행 · 42행) · `documents/Project_Task.md`(«예정» 세 행).<br>들이기 단계 — `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/completed_871_900/` 의 완료 항목 하나 · 생성물(`documents/Works/README.md` 색인 · Tag 사전 두 벌 · 완료 색인).<br>공개 — `documents/secret/level_2/public_export/pushes.tsv`(보낼 때 도구가 한 줄 더한다 · 커밋한다) · `documents/secret/level_2/public_review/` 보고서(후보가 있으면) |
+| **변경 대상** | 계획 단계 — `documents/Works/readme_video_series/work_plan.md` · `documents/Works/readme_video_series/work_task.md` · `documents/Works/readme_video_series/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄).<br>작업 단계 — `README.md`(새 절 하나 · 22행 · 42행) · `documents/Project_Task.md`(«예정» 네 행 — 넷째는 범위 추가).<br>들이기 단계 — `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/completed_871_900/` 의 완료 항목 하나 · 생성물(`documents/Works/README.md` 색인 · Tag 사전 두 벌 · 완료 색인).<br>공개 — `documents/secret/level_2/public_export/pushes.tsv`(보낼 때 도구가 한 줄 더한다 · 커밋한다) · `documents/secret/level_2/public_review/` 보고서(후보가 있으면) |
 | **사슬 층** | 없다 — README 는 문서 검사망 밖의 첫 화면이고, 대기열 등록은 «예정» 칸이다(3 절) |
 | **사슬 항목** | 고치는 것 없음 · 신설 없음 |
-| **필요한 번호** | 대기열 3(`gen_tags.py --next-queue` — 2026-12-10 조회 `Q-578` · 작업 단계에서 다시 조회) · 완료 차수 1(들이기 때) · 요구 · 시나리오 · 설계 항목 · 시험 항목 · Phase 0 |
+| **필요한 번호** | 대기열 4(`gen_tags.py --next-queue` — 작업 단계 재조회 `Q-578` → `Q-578` ~ `Q-581`) · 완료 차수 1(들이기 때) · 요구 · 시나리오 · 설계 항목 · 시험 항목 · Phase 0 |
 | **판 올림 예측** | 안 올린다(8 절) |
 | **검사 무게** | 가볍다 — 검사망 밖 파일 하나와 대기열 칸 · 사슬 문서 표면 검토 없음 · 시험 대상 아님(`check_all` 13단계는 건너뛸 것으로 본다) |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261210-4` · 가지 `aas-worker-20261210-4` · 바탕 `1438a7a3f`(원래 작업 폴더 `main` = `origin/main`) · 이 저장소에 함께 열린 다른 묶음 없음 |
-| **자리 판정** | `doc-place` 1단계 «한 작업의 산물» → 1-b단계 «이 작업으로 종료된다»(README 한 절과 대기열 세 행을 넣고 끝난다 · 다시 열 Feature 가 없다) → `Works/<issue>/` |
+| **자리 판정** | `doc-place` 1단계 «한 작업의 산물» → 1-b단계 «이 작업으로 종료된다»(README 한 절과 대기열 네 행을 넣고 끝난다 · 다시 열 Feature 가 없다) → `Works/<issue>/` |
 | **진척** | [work_task.md](work_task.md)<!--r485053881005--> · 결과는 [walkthrough](walkthrough.md)<!--r280025007313--> |
 | **작성** | 2026-12-10 · Claude Opus 5.5(작업자 AI 세션 aas_worker_20261210_4 · 떼어 낸 작업 폴더) |
 
@@ -82,7 +83,7 @@ How to run many jobs in parallel — plan and work together, land one at a time 
 | 1 | 계획(지금) | 작업 문서 셋 · 이 계획서 | 멈춤 «aas README 영상 목록 계획 멈춤» — 커밋하지 않음 |
 | 2 | 착수 들이기 | 제 가지 첫 커밋 — 작업 문서 셋 · `Project_Task.md` «진행 중» 한 줄 → 원래 작업 폴더로 fast-forward · push | 조정자 «… 착수 들이기 시작» |
 | 3 | 작업 — README | 5 절 그대로 · 커밋 하나 | 조정자 «… 작업 단계 시작» |
-| 4 | 작업 — 대기열 | 6 절 세 행 · `--next-queue` 재조회 · `--mint 3` 으로 닻 · 커밋 하나 | 〃 |
+| 4 | 작업 — 대기열 | 6 절 네 행 · `--next-queue` 재조회 · `--mint 4` 로 닻 · 커밋 하나 | 〃 |
 | 5 | 닫기 | 판 판정 기록(안 올림) · walkthrough · 계획서 · 진척 `closed` | 〃 |
 | 6 | 들이기 | «진행 중» 줄 지움 · 완료 항목 · 생성기 · `check_all` · 원래 작업 폴더로 fast-forward · push · `sync_all`(README 는 배포 대상이 아니라 바뀌는 것이 없을 것으로 본다 — 차례는 지킨다) | 조정자 «… 들이기 단계 시작» |
 | 7 | 공개 | 7 절 — 관문 · 검토 · 1겹 검증 · Mac 회차 · Claude Code 회차까지 하고 **`--push` 직전에 멈춘다** | 사람 «ai-vv-dev 공개 내보내기 승인» |
@@ -135,18 +136,20 @@ How to run many jobs in parallel — plan and work together, land one at a time 
 | 담지 않는 것 — 절차 전문 · 요구 · 설계 근거 · 아키텍처 · 불변식 | 하나도 담지 않는다 |
 | 잘 바뀌는 사실은 담지 않는다(끝 주석) | 영상이 늘면 이 표를 손으로 고친다 — 편 수는 표 행이 말하고, 22행 · 42행 · 소개 줄의 «일곱» 이 같은 수를 세 번 적는다(물음 2 의 다른 안이 이것을 줄인다) |
 
-## 6. 대기열 세 행 — 등록 초안
+## 6. 대기열 네 행 — 등록 초안
 
-**문턱**([대기열문턱]<!--r404547156753-->): 셋 다 «지금 깨지는 것» 이 있다 — 칸 첫머리는 [차단칸]<!--r296354713109--> 대로.
-번호는 작업 단계에서 `gen_tags.py --root . --next-queue` 로 다시 조회한다(2026-12-10 지금 `Q-578`). 닻은 `--mint 3`.
+**문턱**([대기열문턱]<!--r404547156753-->): 넷 다 «지금 깨지는 것» 이 있다 — 칸 첫머리는 [차단칸]<!--r296354713109--> 대로.
+번호는 작업 단계에서 `gen_tags.py --root . --next-queue` 로 다시 조회한다(2026-12-10 재조회 `Q-578` → (가)~(라) 가 `Q-578` ~ `Q-581`). 닻은 `--mint 4`.
 
 | 차례 | 목적(초안) | 차단 요소 칸(초안) |
 |:-:|---|---|
 | (가) | **사슬 문서의 옛 줄에 시점 표지를 단다 — 또는 표면 검토 `C2` 가 이번에 쓴 줄만 짚게 한다** — 표면 검토 `C2`(현재를 말하는 문장에 «언제» 가 없다)가 묶음이 손대지 않은 옛 줄을 거듭 짚어, 멈춤 보고마다 «이 묶음에서 고치지 않음» 판정이 붙는다 | **차단 없음** — 지금 깨지는 것: 멈춤 보고의 지적 수가 이번 변경과 무관한 줄로 부풀어 조정자 · 사람이 매번 가려 읽는다(2026-12-10 하루 `Q-560` · `Q-554` · `Q-577` · `md_to_video` 묶음 가 · 다).<br>**방안 후보**(판정은 열 때): (1) 짚힌 옛 줄에 시점을 다는 한 회차 정리 (2) `C2` 후보를 이번 변경 줄로 좁힌다 — 검토기가 바뀌므로 판 판정이 따른다.<br>**범위**: 이 저장소 몫만 — `md_to_video` 의 옛 줄은 그 저장소 대기열이다(물음 3).<br>**출처**: [Q-577 walkthrough](../worker_session_per_bundle_q577/walkthrough.md)<!--r613234174266--> 1.4 절 · `seed_category_table_q560` 진척 조정 기록 · 조정자 전달(`md_to_video` 묶음 가 · 다).<br>**등록 경위**: 사람 «Q-577 보관 뒤 지워 · 후속 셋 등록»(2026-12-10 · 조정자 전달) |
 | (나) | **seed 가 심는 작성예시 시나리오 번호 `OC-0001` 을 `검사 D70` 이 짚지 않게 한다** — 사슬 ID 분류 번호를 켠 project 에서 `D70` 이 그 번호를 네 자리 분류 꼴 아님으로 짚는다 | **트리거: 분류 번호(`chain_id_scheme`)를 켠 project 를 seed 로 새로 심을 때 · 또는 `seed_docs` · `D70` 을 다음에 손댈 때** — 지금 깨지는 것: 심은 직후 경고 한 줄(seed 가 «작성예시 번호» 알림을 이미 낸다).<br>**출처**: [Q-554 walkthrough](../ledger_category_number_q554/walkthrough.md)<!--r208790474929--> 5 절(완료 870차).<br>**등록 경위**: 위와 같다 |
 | (다) | **Tag 사전이 없는 기준 가지에서 장부 `check` 가 seed 의 작성예시 별명을 오류로 내지 않게 한다** — 기준 가지에 사전을 짓지 않은 채 가지를 내면 «이 가지 몫이 아니다» 오류가 난다 | **트리거: seed 로 심은 project 가 Tag 사전을 짓기 전에 병렬 가지를 열 때 · 또는 `number_ledger.py check` 를 다음에 손댈 때** — 지금 깨지는 것: 그 경우 `check_all` 20단계가 오류를 낸다 · 기준 가지에서 사전을 지으면 풀린다.<br>**출처**: 위와 같다(완료 870차).<br>**등록 경위**: 위와 같다 |
+| (라) | **장부 `check` 가 «닫은» 대기열 번호를 «발급» 으로 읽지 않게 한다** — 가지가 번호를 내지 않고 이미 있던 대기열 항목을 닫기만 해도, 닫으며 Tag 사전에 새로 생긴 행을 `check` 가 발급으로 읽어 «이 가지 몫으로 없다 · reserve 를 청한다» 오류를 낸다. `reserve Q` 는 새 번호를 내는 명령이라 그 오류를 풀 길도 없다 | **트리거: `number_ledger.py check` 를 다음에 손댈 때 · 또는 같은 오탐이 다시 날 때** — 지금 깨지는 것: 항목을 닫는 묶음의 들이기에서 `check_all` 20단계가 오류를 내고 조정자가 매번 오탐 판정을 해야 한다(2026-12-10 `md_to_video` 묶음 다 — `Q-228`(장부 «커밋본») · `Q-238`(장부에 없음) 두 오류 · reserve 없이 들였다).<br>**출처**: `md_to_video` 완료 126차 묶음의 walkthrough 1.6 절(`Works/agent1_input_interpretation` — 다른 저장소라 링크하지 않는다) · 조정자 전달.<br>**등록 경위**: 사람 «aas README 영상 목록 작업 단계 시작 · 후속 넷째 등록»(2026-12-10 · 조정자 전달) |
 
 - **«완료 870차» 는 `Q-554` 완료 항목**이다 — 작업 단계에서 그 항목 파일 경로를 링크로 단다.
+- **(다) 와 (라) 는 따로 둔다**(조정자 권고와 같은 판정) — 같은 도구(`number_ledger.py check`)지만 원인이 다르다. (다) 는 기준 가지에 사전이 «없어서» 작성예시 별명을 모르는 것이고, (라) 는 사전에 «새로 생긴 행» 을 발급과 가르지 못하는 것이다. 한 항목이면 하나를 고치고 닫을 때 다른 하나가 묻힌다.
 
 ## 7. 공개 내보내기 — 차례만(이 묶음의 마지막 걸음)
 
@@ -199,6 +202,10 @@ How to run many jobs in parallel — plan and work together, land one at a time 
 - 공개 뒤에는 되돌리지 않고 다음 공개본에서 고친다 — 공개본 `main` 은 fast-forward 로만 움직인다.
 
 ## 변경이력
+
+- **2026-12-10 (3차)** — 닫았다(`status: closed` · 결과는 walkthrough · Claude Opus 5.5).
+
+- **2026-12-10 (2차)** — 범위 추가: 대기열 넷째 후보 (라) — 사람 «aas README 영상 목록 작업 단계 시작 · 후속 넷째 등록»(조정자 전달) · 머리글 · 4 절 · 6 절(Claude Opus 5.5).
 
 - **2026-12-10** — 최초 작성(계획 단계 · Claude Opus 5.5).
 

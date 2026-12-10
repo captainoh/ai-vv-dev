@@ -554,6 +554,7 @@ tag: t489237488650
 | `queue_ref_volatility` | [「예정 N」 지칭의 휘발성](queue_ref_volatility/walkthrough.md)<!--r287741090741--> | 2026-08-26 |
 | `queue_reference_integrity` | [예정 항목 참조 정합성](queue_reference_integrity/walkthrough.md)<!--r452982030767--> | 2026-08-14 |
 | `queue_tag_anchor` | [대기열 항목에 Tag 닻을 붙였다 (`Q-n`)](queue_tag_anchor/walkthrough.md)<!--r895949552665--> | 2026-08-26 |
+| `readme_video_series` | [README 영상 시리즈 목록 · 대기열 후속 넷 등록 · 공개](readme_video_series/walkthrough.md)<!--r280025007313--> | 2026-12-10 |
 | `recall_gaps` | [«안 만든 것» 을 만났을 때 먼저 보게 한다 — 경위](recall_gaps/walkthrough.md)<!--r215832105293--> | 2026-09-05 |
 | `record_row_key` | [기록 행 추적 열쇠](record_row_key/walkthrough.md)<!--r736974105020--> | 2026-08-22 |
 | `record_table_column` | [열 방향 「기록 표」를 잴까](record_table_column/walkthrough.md)<!--r330144527608--> | 2026-08-26 |

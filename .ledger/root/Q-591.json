@@ -1,0 +1,9 @@
+{
+  "alias": "Q-591",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261210-8",
+  "issued_at": "2026-12-10T22:02:24",
+  "by": "local_7f0a8ea6-1e13-41eb-a51d-af5413d16c69",
+  "purpose": "장부 check: 착수 때 예정 행 닻을 옮기지 않고 지우면 닫은 대기열이 다시 발급으로 읽힌다(Q-581 고침 밖)"
+}

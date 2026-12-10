@@ -16,6 +16,8 @@ tag: t731696799893
 | **이 걸음** | 계획(착수 커밋 `63cde2549` 뒤) — 멈춤 «Q-577 계획 승인» |
 | **변경 대상** | 계획 단계 — `documents/Works/worker_session_per_bundle_q577/work_plan.md` · `documents/Works/worker_session_per_bundle_q577/work_task.md` · `documents/Works/worker_session_per_bundle_q577/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계 — `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `skills/doc-coordinate/SKILL.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_<N>.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(뒤 셋은 물음 3 이 «연다» 면) — 차례는 4 절 |
 | **사슬 층** | 설계(`SDD`)만 — 운용 · 요구 · 시험 계획은 고치지 않는다(3 절) · 멈춤은 «Q-577 SDD 멈춤» 하나 |
+| **사슬 항목** | 고치는 것: 설계 [DD-SK-05]<!--r682768128807--> 한 규범(5.5.4 «띄운다 / 보낸다» 줄 뒤) · 신설: 없음 |
+| **검사 무게** | 가볍다 — 사슬 문서 하나(설계)의 표면 검토 · skill 하나 · 시험 대상 아님(`skills/` 가 바뀌어 `check_all` 13단계가 돈다) |
 | **필요한 번호** | 요구 0 · 시나리오 0 · 설계 항목 0 · 시험 항목 0 · 대기열 0 · Phase 1(`skills/doc_procedure` · 물음 3 이 «연다» 면) · 완료 차수 1(들이기 때) — 병렬 가지라 조정자 AI 세션이 장부로 준다 |
 | **판 올림 예측** | 안 올린다(6 절) |
 | **제공 · 필요** | 제공 없음 — 다른 묶음이 이 결과에 기대지 않는다 · 필요 없음 — 앞 두 묶음의 결과에 기대지 않는다. 같은 파일 하나(`skills/doc-coordinate/SKILL.md`)를 `Q-554` 묶음과 함께 고칠 수 있다(7 절 · 물음 1) |
@@ -71,6 +73,13 @@ tag: t731696799893
 
 - 2026-12-10 회차는 묶음 셋에 작업자 AI 세션 셋을 새로 띄웠다(`aas_worker_20261210` · `_2` · `_3`).
 - 분석 3.5 절의 8묶음 회차는 «작업자 셋이 이어 맡아» 겹침이 셋에 머물렀다 — (가) 가 막는 꼴이 그것이다.
+
+### 2.4 계획 점검 물음 둘([doc-work §1.5]<!--r402430726297-->)
+
+- **바꾸는 절차를 설명하는 안내서가 있나** — 없다.
+  `documents/Guide/invocation_map.md`(65 · 66 · 184 · 327행)와 `documents/Guide/landing_and_fast_forward.md` 는 `doc-coordinate` 를 가리키기만 하고 «열린 세션에 보낸다» 를 적지 않는다.
+  [가이드 6](../../Analysis/aas_series/06_parallel_jobs.md)<!--r608345874149--> 에도 이어 맡기는 문장이 없다(`grep -n "이어 맡\|열린 세션\|새 세션\|새로 띄\|보낸다"` 0건).
+- **바꾸는 함수를 바꿔 끼우는(mock) 시험이 있나** — 없다. 코드를 고치지 않는다.
 
 ---
 
@@ -162,6 +171,8 @@ tag: t731696799893
 5. (조정자 «들이기 단계 시작» 뒤 · `Q-560` → `Q-554` 다음) 기준 가지 합치기 · 회귀 · 공유 파일(착수 줄 지움 · 완료 이력 · 생성물 · 기준선) · 장부 `land` · fast-forward · `sync_all` · push.
 
 ## 변경이력
+
+- **2026-12-10 (3차)** — `doc-work` 시작 절차 점검: 머리글 «사슬 항목» · «검사 무게» 행 · 2.4 절 계획 점검 물음 둘(Claude Opus 5.5).
 
 - **2026-12-10 (2차)** — 계획 본문(읽은 것 · 사슬 층 판정 · 바뀌는 파일 · 검증 · 판 판정 · 겹침 · 물음 셋 · 차례) — 멈춤 «Q-577 계획 승인»(Claude Opus 5.5).
 

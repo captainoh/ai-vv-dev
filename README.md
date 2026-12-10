@@ -19,7 +19,7 @@ The AI answers in your language; this repository's documents and specification a
 6. **Hooks mostly point things out** — they remind at session start, after an edit and at the end of a turn; only one dangerous command is blocked ([system internals](documents/Guide/system_internals.md)).
 7. **The person decides** — across several repositories, a coordinator AI session hands out the work, worker AI sessions write, and approvals come from the person in their own words ([operational concept](documents/OCD/000_OCD_ai_agent_skills.md)).
 
-- **Overview video** — [https://youtu.be/JuE8urNnubg](https://youtu.be/JuE8urNnubg) (Korean: [https://youtu.be/KVBvKK4SwQQ](https://youtu.be/KVBvKK4SwQQ)).
+- **Video series** — seven episodes in Korean and English; episode 1 is the overview. See «영상 시리즈 · Video series» below.
 - **Install** — the three lines under Quick Start below, then the English Quick Start in [Guide/install.md](documents/Guide/install.md).
 - **Check** — the English Quick Start in [Guide/verify.md](documents/Guide/verify.md).
 - **Your own documents in another language** — the [doc-language](skills/doc-language/SKILL.md) skill.
@@ -39,7 +39,7 @@ Evidence and the full table: section 1.1 of [support and limits](documents/Guide
 AI CLI(Claude Code · Antigravity · Codex)와 함께 개발할 때 쓰는 skill · hook · 문서 체계를 모은 저장소입니다.
 운용 → 요구 → 설계 → 구현 → 시험을 문서로 잇고, 그 문서가 규칙을 지키는지 검사기가 봅니다.
 
-개요 소개 영상(한국어): [https://youtu.be/KVBvKK4SwQQ](https://youtu.be/KVBvKK4SwQQ)
+영상 시리즈 — 한국어 · 영어 일곱 편, 1편이 개요 소개입니다. 아래 «영상 시리즈 · Video series» 절에 있습니다.
 
 ## 한눈에 — 왜 문서이고, 어떻게 굴러가나
 
@@ -120,6 +120,21 @@ Claude 는 plugin 으로 원본을 바로 읽고, Codex 는 원본을 가리키�
 🟢 구현하고 실측 · 🟡 구현했으나 실측 전 · — 하지 않기로 했거나 그 CLI 에 자리가 없음.
 앞으로 진행할 부분: Codex hook 의 실제 세션 실측 · Antigravity 대화형 세션 실측 · Codex 하위 에이전트가 목록에 안 뜨는 문제 · Claude 두 줄 채택의 세션 실측(다음 공개본 뒤).
 근거와 갈래별 자세한 표 — [지원 범위와 한계](documents/Guide/support_and_limits.md) 1.1 절.
+
+## 영상 시리즈 · Video series
+
+문서로 AI 와 일하는 법을 한국어 · 영어 영상 일곱 편으로 풀었습니다 — 1편이 개요 소개입니다.
+*Seven episodes, each in Korean and English; episode 1 is the overview.*
+
+| 편 | 한국어 | English |
+|:-:|---|---|
+| 1 | [AI 와 어떻게 협업을 할까 — 문서로 AI 와 일하는 법 \| 아빠와 딸의 개발 이야기](https://youtu.be/KVBvKK4SwQQ) | [How to work with AI — working with AI through documents \| From Father To Daughter](https://youtu.be/JuE8urNnubg) |
+| 2 | [AI의 한계 세 가지와 대응법 — 기억 · 읽기 · 실행](https://youtu.be/bkQUkmFb4Wc) | [AI's three limits and how to work around them — memory, reading, doing](https://youtu.be/7_XskLIIqvY) |
+| 3 | [AI와 쓰는 문서 체계 — V&V에서 빌리고 바꾼 것 (설계 문서 · 결정 기록)](https://youtu.be/Lw8NTUdOpZw) | [A doc system built with AI — what we borrowed from V&V, and what we changed](https://youtu.be/lhvPQeVnc6U) |
+| 4 | [바뀌어도 안 깨지는 문서 — 제목도 경로도 아닌, 숨은 번호 (AI와 쓰는 문서 체계)](https://youtu.be/dj9cuR4h2E8) | [Docs that don't break when they change — not titles, not paths, but a hidden number](https://youtu.be/DHr5UYQvEcc) |
+| 5 | [AI와 일하는 workflow — 사람은 monitoring과 구조를 정한다 (AI와 쓰는 문서 체계)](https://youtu.be/7wKmMjS_oog) | [Working with AI: the workflow — people monitor and decide the structure](https://youtu.be/H9xlsPP6fpc) |
+| 6 | [문서 시스템이 동작하는 법 — 문서는 코드를 따라, 기록은 한 곳에 (AI와 쓰는 문서 체계)](https://youtu.be/a_awZ4clEz8) | [How the document system works — docs follow the code, records in one place](https://youtu.be/pGG2zSJffzE) |
+| 7 | [여러 일을 병렬로 하는 법 — 계획 · 작업은 함께, 들이기는 하나씩 (AI와 쓰는 문서 체계)](https://youtu.be/kLJZ1W5BCjs) | [How to run many jobs in parallel — plan and work together, land one at a time](https://youtu.be/zxAgeCiOPIs) |
 
 ## Quick Start
 

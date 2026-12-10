@@ -1,4 +1,6 @@
 {
+  "column.category_table.category": "Category",
+  "column.category_table.meaning": "Meaning",
   "column.declaration.deliverable": "Deliverable",
   "column.declaration.design": "Design",
   "column.declaration.requirement": "Requirement",
@@ -54,6 +56,7 @@
   "mark.section": ["system", "SyRS", "SDD", "MRS", "OCD", "plan", "specification", "this document", "ADR"],
   "marker.undecided": "Undecided",
   "section.breaks": "Breaks",
+  "section.category_table": "Category table",
   "section.changelog": "Change History",
   "section.declaration": "Fulfilment declaration",
   "section.done": "Done",

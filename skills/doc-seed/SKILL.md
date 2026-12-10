@@ -153,8 +153,10 @@ seed 도구는 심지 않는다 — 무엇을 적을지는 그 저장소가 정�
 - `src_dirs`(2026-09-01 · `DD-RM-25`): 기본값은 `scripts`·`hooks`·`install` 이다.
   실측에서 **154건 중 87%가 오탐**이었다. `check_src_coverage` 가 목록 밖 소스를 알리므로
   **그 알림을 보고 두면 된다.**
-- `chain_id_scheme`(2026-12-03 · [DD-SK-22]<!--r342843345185-->): **켰을 때만 적는다.** 그때 심는 사슬 문서의 진입 파일마다 «분류표» 절을 두고
-  표 바로 위에 `<!--tag:category_table-->` 를 심는다 — **행은 비운다**(분류의 뜻은 사람이 정한다). 표가 없으면 `검사 D70` 이 운다.
+- `chain_id_scheme`(2026-12-03 · [DD-SK-22]<!--r342843345185-->): **켰을 때만 적는다 — 심기 «전» 에**([doc-seed §5]<!--r574593728217--> 의 2) 앞 줄).
+  그러면 seed 도구가 열쇠를 읽어 그 실행에서 심는 사슬 진입 파일마다 «분류표» 절과 표 바로 위의 `<!--tag:category_table-->` 를 심는다 — **행은 비운다**(분류의 뜻은 사람이 정한다 · 2026-12-10 · [DD-DS-13]<!--r612952399365-->).
+  **이미 있는 진입 파일은 도구가 안 고친다** — 심은 뒤에 켰으면 도구가 파일마다 알리고, 그 절은 손으로 둔다. 표가 없으면 `검사 D70` 이 운다.
+  켠 채 심은 직후 작성예시 항목의 번호(`SR-0001` 등)는 옛 꼴이라 `검사 D70` 이 운다 — 결함이 아니다. 채울 때 분류 번호로 다시 매긴다.
 - `ref_marks`(2026-09-02 · `DD-RM-27`): 계열 다섯의 표지를 **더한다**(덮지 않는다).
   **알려 주는 장치가 없다** — `검사 R1` 지적을 읽고 사람이 판단한다.
   왜 짝을 안 두나는 [ADR-0030](../../documents/Decisions/0030_no_ref_marks_coverage_check.md)<!--r895753515565--> 가 갖는다.
@@ -171,6 +173,8 @@ git -C <project> add .gitattributes
 git -C <project> commit -m "Docs: fix line endings to LF"
 
 # 2) 심는다 — 계획을 먼저 본다 (규칙 파일 빈 껍데기가 함께 심긴다)
+#    분류 번호를 켰으면(doc-adopt 의 물을 값 6) 그 열쇠를 «먼저» 적는다 — 도구가 읽어 분류표 절을 심는다(§4.1)
+Set-Content -Path <project>/.doccheck.json -Value '{ "chain_id_scheme": "category2_serial2" }' # 켰을 때만 — 끄면 이 줄을 건너뛴다
 python <ai_agent_skills>/scripts/seed_docs.py --root <project> --type <유형> --dry-run
 python <ai_agent_skills>/scripts/seed_docs.py --root <project> --type <유형>
 

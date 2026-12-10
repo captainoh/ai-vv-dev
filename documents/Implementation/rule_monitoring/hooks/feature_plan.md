@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-11-27
+updated: 2026-12-10
 status: draft
 tag: t281039382772
-implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55, DD-RM-68, DD-RM-70, DD-RM-72, DD-RM-85, DD-RM-95]
+implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55, DD-RM-68, DD-RM-70, DD-RM-72, DD-RM-85, DD-RM-91, DD-RM-95]
 source:
   - documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md
   - documents/SDD/020_SDD_rule_monitoring/033_hook_code.md
@@ -245,6 +245,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-12-10** — [Phase 177](feature_task/phase_177.md)<!--r669893976529--> — hook 이 검사 전에 그 루트의 문서 언어를 묶는다 · `implements` 에 `DD-RM-91`(Claude Opus 5.5).
 
 - **2026-11-27** — [Phase 175](feature_task/phase_175.md)<!--r674336327635--> 를 열었다 — 표면 검토 hook 이 검사기를 끊을 때 트리째(조율 [surface_reviewing_marker_pileup](../../../Works/surface_reviewing_marker_pileup/work_plan.md)<!--r432201198277--> · Claude Opus 5.5).
 

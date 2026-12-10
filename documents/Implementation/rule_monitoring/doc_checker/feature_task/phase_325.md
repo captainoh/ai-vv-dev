@@ -1,19 +1,20 @@
 ---
 type: phase
 updated: 2026-12-10
-status: draft
+status: closed
+tag: t719475408598
 ---
 
-## Phase 325 — 번호 장부가 분류 번호를 켠 project 에서 분류 안 다음 번호를 낸다 (2026-12-10)
+## Phase 325 — 번호 장부가 분류 번호를 켠 project 에서 분류 안 다음 번호를 낸다 ✅ (2026-12-10)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [324](phase_324.md)<!--r391928589333--> · 경위: [`Q-554` 계획서](../../../../Works/ledger_category_number_q554/work_plan.md)<!--r128764875311--> |
-| **대기열** | [Q-554]<!--r473521292594--> |
+| **대기열** | [Q-554](../../../../Project_Task/completed_841_870/entry_2026-12-10_q554_ledger_category_number.md)<!--r473521292594--> |
 | **이행** | 감시 설계 [DD-RM-103]<!--r194256215620--> — 요구 [SR-262]<!--r594860086099--> |
 | **변경 대상** | `scripts/number_ledger.py`(`reserve --category` · `category_on` · `category_tables` · `category_max` · `reserve_in_category`) · `tests/test_number_ledger.py`(`CategoryReserve` · `CategoryOff`) |
-| **상태** | **작업 중**(2026-12-10) — 알림 문장(`scripts/messages/ko.json` · `en.json`)은 `Q-560` 이 들어간 뒤 넣는다 |
+| **상태** | **닫았다**(2026-12-10) — 완료 870차 · 판 그대로 · 알림 문장 일곱은 `Q-560` 이 들어간 뒤 `scripts/messages/ko.json` · `en.json` 에 넣었다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -50,5 +51,7 @@ status: draft
 알림은 이름으로 단언한다(`message_head`) — 사전에 문장이 들어가기 전에는 이름이, 들어간 뒤에는 문장 머리가 나온다.
 
 ## 변경이력
+
+- **2026-12-10 (닫기)** — 들이기와 함께 닫았다 — 완료 870차(Claude Opus 5.5).
 
 - **2026-12-10** — 열었다(코드 층) — 대기열 `Q-554`(조정자 «Q-554 SDD 승인» · 사람 «둘 다 권고대로»). Claude (Opus 5.5).

@@ -7,15 +7,15 @@ tag: t476517118534
 
 # 표면 검토 `C2` 가 묶음이 손대지 않은 사슬 문서의 옛 줄을 거듭 짚는다 `Q-578` — 계획
 
-> **계획 승인을 기다린다** — 멈춤 «Q-578 계획 승인» 에서 사람이 방안과 넓이를 고른다(5 절).
-> 아래 «변경 대상» 의 작업 단계 몫은 **권고안 (2) 기준**이다 — (1) 을 고르면 6 절의 (1) 목록으로 바꾼다.
+> **계획 승인됨**(2026-12-11 · 사람의 원문 «Q-591 · Q-578 · Q-589 계획 승인 — 모두 권고대로.» · 조정자 전달) — 5 절의 권고 넷 그대로다: (2) · (2-나) · 범위 «줄» 물음 전부 · 화면 한 줄 + `old=K` + 기록.
+> 작업 단계는 «위층부터» — `SDD` 를 먼저 고치고 멈춤 «Q-578 SDD 멈춤» 에서 선 뒤 코드로 간다.
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-578` — 착수 때(2026-12-11) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `44d21e84b` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 계획(2026-12-11) — 멈춤 «Q-578 계획 승인» |
-| **변경 대상** | 계획 단계 — `documents/Works/surface_c2_old_lines_q578/work_plan.md` · `documents/Works/surface_c2_old_lines_q578/work_task.md` · `documents/Works/surface_c2_old_lines_q578/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 (2)) — `scripts/check_surface.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_surface_old_lines.py`(새 파일) · `tests/test_surface_hook.py` · `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `skills/doc-work/references/worker_side.md` · `skills/doc-coordinate/SKILL.md` · `documents/Implementation/rule_monitoring/surface_checker/feature_task/phase_NN.md`(새 Phase · 번호는 장부) · `documents/Implementation/rule_monitoring/surface_checker/feature_task.md`(Phase 색인 · 생성기).<br>닫기 — 1 절 닻 Q-578 을 가리키는 documents 쪽 파일은 0건이다(2026-12-11 gen_tags.py 의 --context r279778340076 조회) · 닫기 직전에 다시 조회한다 |
+| **이 걸음** | 작업 단계(2026-12-11 · 조정자 «작업 단계 시작» · Phase 243) — 다음 멈춤 «Q-578 SDD 멈춤» |
+| **변경 대상** | 계획 단계 — `documents/Works/surface_c2_old_lines_q578/work_plan.md` · `documents/Works/surface_c2_old_lines_q578/work_task.md` · `documents/Works/surface_c2_old_lines_q578/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 (2)) — `scripts/check_surface.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_surface_old_lines.py`(새 파일) · `tests/test_surface_hook.py` · `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `skills/doc-work/references/worker_side.md` · `skills/doc-coordinate/SKILL.md` · `documents/Implementation/rule_monitoring/surface_checker/feature_task/phase_243.md`(새 Phase · 장부 발급 243) · `documents/Implementation/rule_monitoring/surface_checker/feature_task.md`(Phase 색인 · 생성기).<br>닫기 — 1 절 닻 Q-578 을 가리키는 documents 쪽 파일은 0건이다(2026-12-11 gen_tags.py 의 --context r279778340076 조회) · 닫기 직전에 다시 조회한다 |
 | **제공 · 필요** | 제공 — `check_surface.py` 의 «옛 줄» 가르기(새 화면 줄 · 회차 표지의 `old=K` 칸 · 기록의 옛 줄 칸) · 메시지 열쇠 `check_surface.old_lines` 계열(이름은 작업 단계에서 확정).<br>필요 — `check_surface.py` 의 `new_lines` · `edited_lines` · `verify` · `left_note` · `ROUND_TAG` · `keep_answer` · `gen_surface_prompt.surface_items`(물음의 범위 칸) · `hooks/surface_check_notice.py` 의 `FINDING`(읽기만 · 고치지 않는다) |
 | **사슬 항목** | `DD-RM-17`(SDD_RM §3.11<!--r286005509756--> «무엇을 넘기나 — 증분») · `DD-RM-18`(SDD_RM §3.11.1<!--r507957193423--> «「바뀐 자리」는 좌표와 따로 간다») — 고친다 · `SR-43` · `SR-44` · `SR-45` 는 고치지 않는다(7 절) |
 | **판 올림 예측** | 안 올림(예측) — 네 갈래가 모두 «아니오» 다(8 절) · 작업 단계 마감에서 다시 판정한다 |

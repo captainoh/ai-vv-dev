@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-01
+updated: 2026-12-10
 status: draft
 entrypoint: directory
 tag: t846729299149
@@ -41,6 +41,7 @@ tag: t846729299149
 | 15 | [Phase 15 ✅ — seed 가 구조 낱말을 문서 언어 표의 낱말로 심는다 (2026-11-23)](feature_task/phase_15.md)<!--r548476110429--> | 🟢 |
 | 16 | [Phase 16 ✅ — seed 가 정의 밖 낱말도 문서 언어 표의 낱말로 심는다 (2026-11-23)](feature_task/phase_16.md)<!--r264341611623--> | 🟢 |
 | 17 | [Phase 17 ✅ — seed 가 사슬 골격의 자리표를 그 저장소의 사실로 고쳐 심는다 (2026-11-30 ~ 12-01)](feature_task/phase_17.md)<!--r134795173208--> | 🟢 |
+| 18 | [분류 번호를 켰으면 seed 가 사슬 진입 파일에 빈 분류표 절을 심는다 (2026-12-10)](feature_task/phase_18.md)<!--r940578175865--> | 🟢 |
 
 ## 변경이력
 

@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t940578175865
 ---
 
@@ -13,7 +13,7 @@ tag: t940578175865
 | **상위** | [계획서](../feature_plan.md)<!--r265737517530--> · 앞 Phase [17](phase_17.md)<!--r134795173208--> · 설계 [DD-DS-13]<!--r612952399365--> «분류 번호를 켰으면 분류표 절을 심는다» |
 | **조율** | [seed_category_table_q560 계획서](../../../../Works/seed_category_table_q560/work_plan.md)<!--r657258270944--> — 대기열 `Q-560` · 병렬 묶음(들이기 순서 첫째) |
 | **변경 대상** | `scripts/seed_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `tests/test_seed_category_table.py` · `skills/doc-seed/SKILL.md` |
-| **상태** | 작업 단계 — 할 것 1 ~ 4 끝 · 닫기는 들이기 단계 |
+| **상태** | **닫았다**(2026-12-10) — 완료 869차 · 판 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261210` |
 
 ### 조정 기록
@@ -48,6 +48,8 @@ tag: t940578175865
 - 다시 돌리면 «심을 것이 없다» — 멱등이다.
 
 ### 변경이력
+
+- **2026-12-10 (2차)** — 들이기와 함께 닫았다(Claude Opus 5.5).
 
 - **2026-12-10** — 열고 할 것 1 ~ 4 를 했다(Claude Opus 5.5).
 

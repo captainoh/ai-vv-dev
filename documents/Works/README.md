@@ -457,6 +457,7 @@ tag: t489237488650
 | `index_doc_type` | [`type: index` 신설](index_doc_type/walkthrough.md)<!--r243457135410--> | 2026-08-06 |
 | `invocation_map_resync` | [계획대로 되지 않은 것 — 진입점 지도 전수 재대조](invocation_map_resync/walkthrough.md)<!--r268815122327--> | 2026-09-26 |
 | `landing_words_q514_q516` | [들이기 낱말 정리 셋(`Q-514` · `Q-515` · `Q-516`)](landing_words_q514_q516/walkthrough.md)<!--r778935818186--> | 2026-11-20 |
+| `ledger_category_number_q554` | [번호 장부가 분류 안 다음 번호를 낸다 `Q-554`](ledger_category_number_q554/walkthrough.md)<!--r208790474929--> | 2026-12-10 |
 | `ledger_chain_test_items_q506` | [장부 스케줄의 «사슬 항목» 이 시험 항목을 안다(Q-506)](ledger_chain_test_items_q506/walkthrough.md)<!--r979268805813--> | 2026-11-20 |
 | `ledger_edition_row_push_log_q567_q568` | [장부의 «판 올림 예측» 행 고르기 · 내보내기 알림의 남는 값 `Q-567` · `Q-568`](ledger_edition_row_push_log_q567_q568/walkthrough.md)<!--r399236633967--> | 2026-12-05 |
 | `ledger_form_q476` | [장부 설계의 명령 표 · 장부 나무가 «승인된 꼴» 인지 정한다](ledger_form_q476/walkthrough.md)<!--r811041459573--> | 2026-11-19 |
@@ -628,6 +629,7 @@ tag: t489237488650
 | `section_ref_alerts` | [문서의 평문 절 참조를 알리고, 쓰는 순간 되먹이게 만든다 — 결과](section_ref_alerts/walkthrough.md)<!--r460391064645--> | 2026-09-13 |
 | `section_ref_correction` | [숨은번호 없는 절 참조와 규격 조각의 뜻 어긋남을 맥락을 읽고 바로잡는다 — 결과](section_ref_correction/walkthrough.md)<!--r619071600243--> | 2026-09-13 |
 | `section_ref_recurrence` | [절이 이사해도 참조가 조용히 틀리지 않게 한다 — 결과](section_ref_recurrence/walkthrough.md)<!--r206632758990--> | 2026-09-13 |
+| `seed_category_table_q560` | [seed 도구가 분류표 절을 심는다 `Q-560`](seed_category_table_q560/walkthrough.md)<!--r789180406092--> | 2026-12-10 |
 | `seed_output_check` | [seed 산출물 규격 검사](seed_output_check/walkthrough.md)<!--r122654047377--> | 2026-09-06 |
 | `self_defined_in_list` | [목록 항목의 「그 자리 정의」를 예외로 받는다](self_defined_in_list/walkthrough.md)<!--r475604036336--> | 2026-09-02 |
 | `semantic_drift_residue` | [뜻 어긋남 분석에서 «읽어서 판정할» 넷을 닫는다 — 결과](semantic_drift_residue/walkthrough.md)<!--r377822185255--> | 2026-09-14 |
@@ -778,6 +780,7 @@ tag: t489237488650
 | `wording_bundle_q557` | [낱말 · 문장 바로잡기 묶음 `Q-557` · v8.334 이행표 · `Q-543` · `Q-550` · `Q-558`](wording_bundle_q557/walkthrough.md)<!--r956430138871--> | 2026-12-04 |
 | `work_closure_checks` | [작업 마감 시점 검사](work_closure_checks/walkthrough.md)<!--r975642759539--> | 2026-08-30 |
 | `work_task_foldering` | [`Work_Task` 를 Phase 별 폴더로](work_task_foldering/walkthrough.md)<!--r246601834884--> | 2026-08-09 |
+| `worker_session_per_bundle_q577` | [묶음마다 새 작업자 AI 세션을 띄운다 `Q-577`](worker_session_per_bundle_q577/walkthrough.md)<!--r613234174266--> | 2026-12-10 |
 | `works_index` | [`Works/` 색인을 생성기가 쓴다](works_index/walkthrough.md)<!--r469759654017--> | 2026-08-26 |
 | `works_placement_audit` | [`Works/` 배치 전수 판정](works_placement_audit/walkthrough.md)<!--r548337913971--> | 2026-08-14 |
 | `workspace_principles_load_margin` | [작업공간 지침의 Antigravity 적재 상한 여유](workspace_principles_load_margin/walkthrough.md)<!--r811784544527--> | 2026-11-17 |

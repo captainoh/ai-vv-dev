@@ -31,6 +31,9 @@ HERE = Path(__file__).resolve().parent
 # 🔴 이름 꼴은 검사기가 정본이다 — 여기서 다시 적으면 «둘이 갈린다»([체계 §5.7.3]<!--r884230376688-->).
 sys.path.insert(0, str(HERE))
 from check_docs import NAME_SHAPE, implementation_units  # noqa: E402
+# 🔴 분류 번호의 열쇠 · 값 · 표지는 검사기(`검사 D70`)가 정본이다 — 다시 적으면 둘이 갈린다(작업 원칙 WP-3.7).
+from check_docs import (CATEGORY_TABLE_MARK, CHAIN_ID_SCHEME_KEY, CHAIN_ID_SCHEMES,  # noqa: E402
+                        _config_data, _declares_mark)
 import display_language as DL  # noqa: E402
 import struct_words as SW  # noqa: E402 — 구조 낱말은 심을 때 문서 언어로 고른다(DD-DS-30)
 
@@ -755,6 +758,92 @@ def register_triggers(docs: Path, skels: list) -> int:
     return len(rows)
 
 
+# ── 분류 번호를 켰으면 분류표 절을 심는다 ([DD-DS-13]<!--r612952399365--> · [DD-SK-22]<!--r342843345185--> · 2026-12-10 · `Q-560`) ──
+#   🔴 열쇠는 «읽기만» 한다 — `.doccheck.json` 은 심기 전에 AI 가 적는다(설정은 도구가 쓰지 않는다).
+#   🔴 분류표를 두는 계열은 `검사 D70` 이 재는 넷 중 seed 가 심는 셋이다 — 시험 계획(`IT`)은 seed 가 안 심는다.
+#   🔴 행은 비운다 — 분류의 뜻은 사람이 정한다.
+CATEGORY_DOC_TYPES = frozenset({"mrs", "ocd", "syrs"})
+
+
+def chain_id_scheme_setting(root: Path) -> tuple[str | None, str | None]:
+    """(켠 값, 모르는 값) — 열쇠가 없으면 둘 다 None(끈 것)."""
+    data = _config_data(root)
+    if CHAIN_ID_SCHEME_KEY not in data:
+        return None, None
+    v = data[CHAIN_ID_SCHEME_KEY]
+    return (v, None) if v in CHAIN_ID_SCHEMES else (None, str(v))
+
+
+def has_category_table(text: str) -> bool:
+    """표지를 «선언» 한 줄이 있나 — 펜스 · 백틱 안은 인용이라 세지 않는다(검사기와 같은 규율)."""
+    fence = False
+    for line in text.split(NEWLINE):
+        if line.lstrip().startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if not fence and _declares_mark(line, CATEGORY_TABLE_MARK):
+            return True
+    return False
+
+
+def plant_category_table(body: str) -> str:
+    """머리글 표 다음 · 첫 절 앞에 빈 분류표 절을 넣는다 — 이미 있으면 그대로(멱등).
+
+    🔴 낱말은 구조 낱말표의 «지금 묶인 언어» 로 고른다(DD-DS-30) — 검사는 표지와 첫 열만 읽는다.
+    """
+    if has_category_table(body):
+        return body
+    lines = body.split(NEWLINE)
+    head = next((i for i, l in enumerate(lines) if _declares_mark(l, "head_table")), -1)
+    fence = False
+    at = None
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if i > head and not fence and line.startswith("## "):
+            at = i
+            break
+    if at is None:
+        return body
+    block = [f"## {SW.written('section.category_table')}", "",
+             f"<!--tag:{CATEGORY_TABLE_MARK}-->",
+             f"| {SW.written('column.category_table.category')} | {SW.written('column.category_table.meaning')} |",
+             "|---|---|", ""]
+    lines[at:at] = block
+    return NEWLINE.join(lines)
+
+
+def category_tables(root: Path, kind: str, project: str, skels: list) -> list:
+    """켰으면 심을 골격에 분류표 절을 넣고 · 알릴 것을 찍는다 — 고친 골격 목록을 돌려준다.
+
+    🔴 이미 있는 진입 파일은 고치지 않는다 — seed 는 멱등이다. 대신 파일마다 «손으로 둔다» 를 말한다(SR-68).
+    """
+    on, unknown = chain_id_scheme_setting(root)
+    if unknown is not None:
+        print(DL.t("seed.category_unknown_value", value=unknown, known=" · ".join(CHAIN_ID_SCHEMES)))
+        return skels
+    if on is None:
+        return skels
+    out = []
+    planted = 0
+    for p, t, body in skels:
+        if t in CATEGORY_DOC_TYPES:
+            body = plant_category_table(body)
+            planted += 1
+            print(DL.t("seed.category_planted", path=p.relative_to(root)))
+        out.append((p, t, body))
+    fresh = {p for p, _, _ in skels}
+    for rel, t in TYPES[kind]["skeletons"]:
+        p = docs_root(root) / rel.format(project=project)
+        if t in CATEGORY_DOC_TYPES and p.is_file() and p not in fresh \
+                and not has_category_table(p.read_bytes().decode("utf-8")):
+            print(DL.t("seed.category_existing", path=p.relative_to(root)))
+    if planted:
+        print(DL.t("seed.category_example_ids"))
+    return out
+
+
 def main() -> int:
     DL.bind_from_argv()  # 도움말도 표시 언어로 — 만들기 «전» 에 묶는다(DD-RM-88)
     ap = argparse.ArgumentParser(description=DL.t("seed.help.description"))
@@ -818,6 +907,7 @@ def main() -> int:
         return 0
 
     files, dirs, skels = plan(root, args.type, tpl, proj)
+    skels = category_tables(root, args.type, proj, skels)   # 켰을 때만 — 계획과 함께 찍혀 --dry-run 도 보인다
     contract = docs_root(root) / CONTRACT_REL
     want_contract = not contract.exists() and CONTRACT_TEMPLATE.is_file()
     if not (files or dirs or skels or want_contract):

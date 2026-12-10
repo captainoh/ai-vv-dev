@@ -7,18 +7,18 @@ tag: t731696799893
 
 # 묶음마다 새 작업자 AI 세션을 띄운다 `Q-577` — 계획
 
-> **계획 승인을 기다린다** — 멈춤 «Q-577 계획 승인». 물음은 8 절에 있다.
+> **계획 승인을 받았다**(2026-12-10 · 사람 «둘 다 권고대로» · 조정자 전달) — 물음 셋 모두 (ㄱ) · 8 절 끝 «정한 것».
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-577` — 착수 때(2026-12-10) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `49d4cf8c2` 가 갖는다 |
-| **이 걸음** | 계획(착수 커밋 `63cde2549` 뒤) — 멈춤 «Q-577 계획 승인» |
+| **이 걸음** | 작업 단계(2026-12-10 · 조정자 «작업 단계 시작») — 다음 멈춤 «Q-577 SDD 멈춤» |
 | **변경 대상** | 계획 단계 — `documents/Works/worker_session_per_bundle_q577/work_plan.md` · `documents/Works/worker_session_per_bundle_q577/work_task.md` · `documents/Works/worker_session_per_bundle_q577/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계 — `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `skills/doc-coordinate/SKILL.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_<N>.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(뒤 셋은 물음 3 이 «연다» 면) — 차례는 4 절 |
 | **사슬 층** | 설계(`SDD`)만 — 운용 · 요구 · 시험 계획은 고치지 않는다(3 절) · 멈춤은 «Q-577 SDD 멈춤» 하나 |
 | **사슬 항목** | 고치는 것: 설계 [DD-SK-05]<!--r682768128807--> 한 규범(5.5.4 «띄운다 / 보낸다» 줄 뒤) · 신설: 없음 |
 | **검사 무게** | 가볍다 — 사슬 문서 하나(설계)의 표면 검토 · skill 하나 · 시험 대상 아님(`skills/` 가 바뀌어 `check_all` 13단계가 돈다) |
-| **필요한 번호** | 요구 0 · 시나리오 0 · 설계 항목 0 · 시험 항목 0 · 대기열 0 · Phase 1(`skills/doc_procedure` · 물음 3 이 «연다» 면) · 완료 차수 1(들이기 때) — 병렬 가지라 조정자 AI 세션이 장부로 준다 |
+| **필요한 번호** | 요구 0 · 시나리오 0 · 설계 항목 0 · 시험 항목 0 · 대기열 0 · Phase 1(`skills/doc_procedure` · 물음 3 이 «연다» 면) · 완료 차수 1(들이기 때) — 병렬 가지라 조정자 AI 세션이 장부로 준다 → 발급: Phase 318(2026-12-10 · `Phase-skills.doc_procedure-318`) |
 | **판 올림 예측** | 안 올린다(6 절) |
 | **제공 · 필요** | 제공 없음 — 다른 묶음이 이 결과에 기대지 않는다 · 필요 없음 — 앞 두 묶음의 결과에 기대지 않는다. 같은 파일 하나(`skills/doc-coordinate/SKILL.md`)를 `Q-554` 묶음과 함께 고칠 수 있다(7 절 · 물음 1) |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261210-3` · 가지 `aas-worker-20261210-3` · 바탕 `49d4cf8c2`(원래 작업 폴더 `main` = `origin/main` · `Q-554` 착수 뒤) · 병렬 가지(`Q-560` · `Q-554` 묶음과 함께 연다 · 들이기 순서 셋째) |
@@ -160,6 +160,9 @@ tag: t731696799893
 | 2. 이름 표 «같은 날 둘째» | (ㄱ) 이 묶음에서 «둘째 이상 · `_2` · `_3` …» 로 고친다 · (ㄴ) 그대로 둔다 | **(ㄱ)** — 규칙 (가) 가 같은 날 셋째를 흔하게 만든다. 이번 회차가 이미 `_3` 을 썼다 |
 | 3. Phase 를 여나 | (ㄱ) 연다 — `skills/doc_procedure` 에 Phase 하나 · (ㄴ) 열지 않는다 — 경위는 이 작업 문서만 갖는다 | **(ㄱ)** — skill 을 고친 경위를 Phase 가 갖는 선례(Phase 317 · 같은 skill)를 따른다 |
 
+**정한 것**(2026-12-10 · 사람의 원문 «둘 다 권고대로» · 조정자 AI 세션 전달 — 조정자가 읽은 뜻: 물음 셋 모두 (ㄱ) · 겹침 허용 · 보충 `7c696b813` 까지 승인 대상): 물음 1 (ㄱ) — `SKILL.md` 걸음은 `Q-554` 가 들어가 제 가지에 기준 가지를 합친 뒤 · 설계 걸음은 먼저 · 물음 2 (ㄱ) — 이름 표도 `SKILL.md` 안이라 같은 때 · 물음 3 (ㄱ) — Phase 318.
+장부: 가지 `aas-worker-20261210-3` 을 물결 3 으로 열었다 · `SKILL.md` 겹침은 사람 허락으로 넘겼다(사유: 위 물음 1).
+
 ---
 
 ## 9. 차례와 멈춤
@@ -171,6 +174,8 @@ tag: t731696799893
 5. (조정자 «들이기 단계 시작» 뒤 · `Q-560` → `Q-554` 다음) 기준 가지 합치기 · 회귀 · 공유 파일(착수 줄 지움 · 완료 이력 · 생성물 · 기준선) · 장부 `land` · fast-forward · `sync_all` · push.
 
 ## 변경이력
+
+- **2026-12-10 (4차)** — 계획 승인(«둘 다 권고대로») · Phase 318 발급 · 8 절 «정한 것»(Claude Opus 5.5).
 
 - **2026-12-10 (3차)** — `doc-work` 시작 절차 점검: 머리글 «사슬 항목» · «검사 무게» 행 · 2.4 절 계획 점검 물음 둘(Claude Opus 5.5).
 

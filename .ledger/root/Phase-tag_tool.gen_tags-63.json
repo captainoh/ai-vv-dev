@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-tag_tool.gen_tags-63",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261210-7",
+  "issued_at": "2026-12-10T21:25:07",
+  "by": "local_7f0a8ea6-1e13-41eb-a51d-af5413d16c69",
+  "purpose": "Q-584 gen_tags RECORD_ROW 언어 묶기"
+}

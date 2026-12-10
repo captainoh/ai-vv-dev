@@ -406,6 +406,7 @@ tag: t489237488650
 | `edition_pushback_notice` | [판을 올린 뒤 «단독 저장소로 보냈나» 를 묻게 한다 — 결과](edition_pushback_notice/walkthrough.md)<!--r278100849229--> | 2026-09-12 |
 | `edition_table_backfill` | [이행표 소급 + 도구의 죽은 이름 걷기](edition_table_backfill/walkthrough.md)<!--r520766800233--> | 2026-09-07 |
 | `edition_trigger_generated` | [판 올림 환기의 트리거 좁히기](edition_trigger_generated/walkthrough.md)<!--r334426063042--> | 2026-09-10 |
+| `en_seed_residue_q579` | [en project seed 의 한국어 · 작성예시 잔재 (`Q-579` · `Q-583` · `Q-584` · `Q-588`)](en_seed_residue_q579/walkthrough.md) | 2026-12-10 |
 | `entry_prefix_unification` | [`000_` 을 진입점 전용으로](entry_prefix_unification/walkthrough.md)<!--r746502546626--> | 2026-09-06 |
 | `entrypoint_declaration` | [진입점을 «이름» 이 아니라 «선언» 이 말하게 했다](entrypoint_declaration/walkthrough.md)<!--r155645890667--> | 2026-09-06 |
 | `eol_across_languages` | [줄끝 규율이 «언어» 를 건너게 한다](eol_across_languages/walkthrough.md)<!--r414885187171--> | 2026-09-09 |
@@ -459,6 +460,7 @@ tag: t489237488650
 | `landing_words_q514_q516` | [들이기 낱말 정리 셋(`Q-514` · `Q-515` · `Q-516`)](landing_words_q514_q516/walkthrough.md)<!--r778935818186--> | 2026-11-20 |
 | `ledger_category_number_q554` | [번호 장부가 분류 안 다음 번호를 낸다 `Q-554`](ledger_category_number_q554/walkthrough.md)<!--r208790474929--> | 2026-12-10 |
 | `ledger_chain_test_items_q506` | [장부 스케줄의 «사슬 항목» 이 시험 항목을 안다(Q-506)](ledger_chain_test_items_q506/walkthrough.md)<!--r979268805813--> | 2026-11-20 |
+| `ledger_check_false_positive_q580_q581` | [장부 `check` 가 이미 있던 번호를 발급으로 읽지 않는다 `Q-580` · `Q-581`](ledger_check_false_positive_q580_q581/walkthrough.md)<!--r128912157362--> | 2026-12-10 |
 | `ledger_edition_row_push_log_q567_q568` | [장부의 «판 올림 예측» 행 고르기 · 내보내기 알림의 남는 값 `Q-567` · `Q-568`](ledger_edition_row_push_log_q567_q568/walkthrough.md)<!--r399236633967--> | 2026-12-05 |
 | `ledger_form_q476` | [장부 설계의 명령 표 · 장부 나무가 «승인된 꼴» 인지 정한다](ledger_form_q476/walkthrough.md)<!--r811041459573--> | 2026-11-19 |
 | `ledger_new_feature_q518` | [번호 장부가 새 Feature 의 첫 Phase 를 발급한다](ledger_new_feature_q518/walkthrough.md)<!--r120211597685--> | 2026-11-20 |
@@ -545,6 +547,7 @@ tag: t489237488650
 | `project_task_changelog_split` | [`Project_Task` 변경이력 분리](project_task_changelog_split/walkthrough.md)<!--r612103750557--> | 2026-08-08 |
 | `project_task_queue_hygiene` | [`Project_Task` §2 예정 표 정리](project_task_queue_hygiene/walkthrough.md)<!--r474081073646--> | 2026-08-09 |
 | `project_task_split` | [`Project_Task.md` cap 초과 분할](project_task_split/walkthrough.md)<!--r775007572991--> | 2026-08-08 |
+| `public_export_guide_q585_q587` | [공개 내보내기 안내 보완(Q-585 · Q-586 · Q-587)](public_export_guide_q585_q587/walkthrough.md) | 2026-12-10 |
 | `public_release` | [새 public 저장소로 공개한다](public_release/walkthrough.md)<!--r380748053393--> | 2026-12-01 |
 | `quality_req_upstream` | [품질 절에 갇힌 요구 셋에 상위를 잇는다](quality_req_upstream/walkthrough.md)<!--r454983437130--> | 2026-09-02 |
 | `question_check_overlap` | [사람 물음과 기계 검사가 겹치나](question_check_overlap/walkthrough.md)<!--r685740255341--> | 2026-08-26 |

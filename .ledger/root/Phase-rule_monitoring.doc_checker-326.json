@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-326",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261210-6",
+  "issued_at": "2026-12-10T21:24:58",
+  "by": "local_7f0a8ea6-1e13-41eb-a51d-af5413d16c69",
+  "purpose": "Q-580·Q-581 장부 check 오탐"
+}

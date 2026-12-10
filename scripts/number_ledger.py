@@ -3,8 +3,9 @@
 
 설계: [SDD_RM §25]<!--r220421373998--> (DD-RM-79) · 병렬 후보 [SDD_RM §25.6]<!--r507461917199--> (DD-RM-80)
       · 스케줄 · 상한 [SDD_RM §25.7]<!--r429800395921--> (DD-RM-81) · 계획 밖 [SDD_RM §25.8]<!--r185256378122--> (DD-RM-82)
+      · 분류 안 번호 [SDD_RM §25.9]<!--r194256215620--> (DD-RM-103)
 요구: [SR-209]<!--r810789761507--> · [SR-210]<!--r216233988305--> · [SR-211]<!--r268627642010-->
-      · [SR-212]<!--r254033739609--> · [SR-213]<!--r459211321895-->
+      · [SR-212]<!--r254033739609--> · [SR-213]<!--r459211321895--> · [SR-262]<!--r594860086099-->
 
 명령(조정자 AI 세션은 저장소 밖에서 `--root <저장소>` 로 부른다)
   claim [--takeover]                       주인 조정자를 적는다 · 넘겨받는다
@@ -12,6 +13,7 @@
   limit [--set <N> --by <사람의 원문>]      이 장치의 함께 열 수 상한 · 추천값 · 지난 회차
   open-branch <가지> [--plan <계획서>] [--allow-overlap <사유>] [--allow-unscheduled <사유>]
   reserve <Q|SR|OC|IT|DD|Phase> --branch <가지> [--abbr RM] [--feature <Unit>/<Feature>] [--purpose …]
+          [--category AB]                   분류 번호를 켠 project 의 SR · OC · IT — 그 큰 분류 안 다음 번호
   release <별명>                            쓰지 않은 커밋 전 발급을 지운다
   close-branch <가지>                       들이기 단계를 마친 가지를 내리고 그 회차를 남긴다
   list                                      누구나 — 주인 · 병렬 가지 · 발급 · 정리할 것
@@ -72,6 +74,8 @@ KINDS = ("Q", "SR", "OC", "IT", "DD", "Phase")   # IT — 시험 항목(Q-496 ·
 ALIAS = re.compile(r"^(?:(Q|SR|OC|IT)-(\d+)|DD-([A-Z]+)-(\d+)|Phase-([\w.\-]+?)-(\d+))$")
 PHASE_FILE = re.compile(r"^documents/Implementation/(.+)/feature_task/phase_(\d+)(?:_[^/]+)?\.md$")
 EXIT_REFUSE = 3
+CATEGORY_KINDS = {"SR": "syrs", "OC": "ocd", "IT": "test"}   # 분류 번호를 받는 계열 → 문서 type(DD-RM-103)
+CATEGORY_ARG = re.compile(r"^\d{2}$")
 
 
 # ── git ────────────────────────────────────────────────────────────────
@@ -268,6 +272,63 @@ def ledger_max(bases: list[Path], kind: str, abbr: str, feature: str) -> int:
                 n = same_kind(f.stem, kind, abbr, feature)
                 if n is not None:
                     top = max(top, n)
+    return top
+
+
+# ── 분류 안 번호 ([SDD_RM §25.9]<!--r194256215620--> · DD-RM-103) ─────────────────
+def category_on(orig: Path) -> bool:
+    """«켰나» — `검사 D70` 과 같은 판정(모르는 값은 끈 것)."""
+    import check_docs as C  # noqa: PLC0415
+    return C.chain_id_scheme(orig) is not None
+
+
+def _doc_type(path: Path) -> str:
+    """frontmatter 의 `type` 만 — 문서를 통째로 읽지 않는다."""
+    try:
+        with path.open(encoding="utf-8", errors="replace") as fh:
+            if fh.readline().strip() != "---":
+                return ""
+            for _ in range(60):
+                line = fh.readline()
+                if not line or line.strip() == "---":
+                    return ""
+                if line.startswith("type:"):
+                    return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return ""
+
+
+def category_tables(orig: Path, kind: str) -> set[str] | None:
+    """그 계열 진입 파일들의 분류표를 합친 것 — 표가 하나도 없으면 None.
+
+    진입 파일 찾기 · 분류표 읽기는 `검사 D70` 의 것을 그대로 부른다(두 벌로 짜지 않는다).
+    진입 파일이 여럿이면 어느 한 표에라도 있으면 받는다(사람 결정 2026-12-10).
+    """
+    import check_docs as C  # noqa: PLC0415
+    from types import SimpleNamespace  # noqa: PLC0415
+    want = CATEGORY_KINDS[kind]
+    docs = orig / "documents"
+    seen: set[Path] = set()
+    for p in (C.iter_docs(docs) if docs.is_dir() else []):
+        if _doc_type(p) == want:
+            seen.add(C._chain_entry_file(SimpleNamespace(path=p), orig))
+    tables = [t for e in sorted(seen) if (t := C._category_table(e)) is not None]
+    return set().union(*tables) if tables else None
+
+
+def category_max(orig: Path, kind: str, cat: str) -> int:
+    """원래 작업 폴더와 장부에서 그 분류 안 순번 최대 — 닻 방식([DD-RM-57]<!--r722696399683-->)을 접두만 좁힌다."""
+    from gen_tags import alias_issued, scan  # noqa: PLC0415
+    rx = re.compile(rf"^{kind}-{cat}(\d{{2}})$")
+    anchors, _ = scan(orig)
+    got = alias_issued(orig, anchors, rx)
+    top = got[-1][0] if got else 0
+    for committed in (False, True):
+        for f, _ in entries(orig, committed):
+            m = rx.match(f.stem)
+            if m:
+                top = max(top, int(m.group(1)))
     return top
 
 
@@ -862,9 +923,28 @@ def cmd_reserve(orig: Path, a) -> int:
     if a.kind == "Phase" and not a.feature:
         print(DL.t("ledger.phase_needs_feature"))
         return 2
+    cat = getattr(a, "category", None)
+    # 분류 안 번호 — 인자를 고치면 되는 거절은 2, 장부 · 분류표의 상태로 거절은 3 (DD-RM-103)
+    if cat is not None and a.kind not in CATEGORY_KINDS:
+        print(DL.t("ledger.category_not_for_kind", kind=a.kind))
+        return 2
+    on = a.kind in CATEGORY_KINDS and category_on(orig)
+    if cat is not None and not on:
+        print(DL.t("ledger.category_off"))
+        return 2
+    if on and cat is None:
+        tables = category_tables(orig, a.kind)
+        print(DL.t("ledger.category_required", kind=a.kind,
+                   categories=" · ".join(sorted(tables)) if tables else "—"))
+        return 2
+    if cat is not None and (not CATEGORY_ARG.match(cat) or cat == "00"):
+        print(DL.t("ledger.category_bad", category=cat))
+        return 2
     if not (pend(orig) / BRANCHES / f"{safe_branch(a.branch)}.json").is_file():
         print(DL.t("ledger.reserve_not_parallel", branch=a.branch))
         return EXIT_REFUSE
+    if cat is not None:
+        return reserve_in_category(orig, a, me, cat)
     planned = False
     if a.kind == "Phase":
         impl = orig / "documents" / "Implementation"
@@ -897,6 +977,39 @@ def cmd_reserve(orig: Path, a) -> int:
     print(alias)
     if planned:
         print(DL.t("ledger.new_feature_from_plan", feature=a.feature, branch=a.branch))
+    return 0
+
+
+def reserve_in_category(orig: Path, a, me: str, cat: str) -> int:
+    """분류 번호를 켠 project 에서 그 큰 분류 안의 다음 번호를 낸다 ([SDD_RM §25.9]<!--r194256215620--> · DD-RM-103)."""
+    import check_docs as C  # noqa: PLC0415
+    tables = category_tables(orig, a.kind)
+    if tables is None or cat not in tables:
+        print(DL.t("ledger.category_not_in_table", kind=a.kind, category=cat,
+                   categories=" · ".join(sorted(tables)) if tables else "—"))
+        return EXIT_REFUSE
+    cleanup(orig)
+    serial = category_max(orig, a.kind, cat) + 1
+    sp = space_token(a.space)
+    while True:
+        if serial > 99:                            # 자릿수를 늘리지 않는다 — 새 분류를 연다(DD-RM-99)
+            print(DL.t("ledger.category_full", kind=a.kind, category=cat))
+            return EXIT_REFUSE
+        alias = f"{a.kind}-{cat}{serial:02d}"
+        p = pend(orig) / sp / f"{alias}.json"
+        if (orig / LEDGER / sp / f"{alias}.json").is_file():
+            serial += 1
+            continue
+        try:
+            write_json(p, {"alias": alias, "kind": a.kind, "space": sp, "branch": a.branch,
+                           "issued_at": now(), "by": me, "purpose": a.purpose or "",
+                           "category": cat}, exclusive=True)
+            break
+        except FileExistsError:                    # 동시 호출 — 다음 번호로(배타 생성이 잠금이다)
+            serial += 1
+    print(alias)
+    if serial >= C.CATEGORY_SERIAL_THRESHOLD:     # `검사 D70` 과 같은 문턱 · 같은 권고
+        print(DL.t("ledger.category_threshold", kind=a.kind, category=cat, limit=C.CATEGORY_SERIAL_THRESHOLD))
     return 0
 
 
@@ -1205,6 +1318,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--feature")
     r.add_argument("--space", default=".")
     r.add_argument("--purpose")
+    r.add_argument("--category", help="분류 번호를 켠 project 의 SR · OC · IT — 큰 분류 두 자리(DD-RM-103)")
     rl = sub.add_parser("release", parents=[common])
     rl.add_argument("alias")
     rl.add_argument("--space", default=".")

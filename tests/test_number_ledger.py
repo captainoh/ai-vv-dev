@@ -186,6 +186,99 @@ class Reserve(Base):
         self.assertEqual(run("--root", self.root(), "reserve", "Q", "--branch", "w1")[1].strip(), "Q-436")
 
 
+
+def _syrs(path: Path, cats: tuple[str, ...]) -> None:
+    rows = "".join(f"| `{c}` | 분류 {c} |\n" for c in cats)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("---\ntype: syrs\nupdated: 2026-12-10\nstatus: draft\n---\n\n# 요구\n\n## 분류표\n\n"
+                    "<!--tag:category_table-->\n| 분류 | 뜻 |\n|---|---|\n" + rows, encoding="utf-8")
+
+
+class CategoryReserve(Base):
+    """분류 번호를 켠 project 의 `reserve --category` ([DD-RM-103] · [SR-262] · Q-554).
+
+    분류표 `01` · `02` 와 요구 `01` 의 순번 `03` · `02` 의 순번 `01` 을 두고 받는다 — SR-262 의 검증 문장 그대로.
+    """
+
+    def setUp(self):
+        super().setUp()
+        o = self.repo.orig
+        L.write_json(o / ".doccheck.json", {"chain_id_scheme": "category2_serial2"})
+        _syrs(o / "documents" / "SyRS" / "000_SyRS_t.md", ("01", "02"))
+        tag = o / "documents" / "Tag.md"
+        tag.write_text(tag.read_text(encoding="utf-8") + ROW.format(a="SR-0103", n="100000000103")
+                       + ROW.format(a="SR-0201", n="100000000201"), encoding="utf-8")
+        run("--root", self.root(), "claim")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
+
+    def reserve(self, *args: str) -> tuple[int, str]:
+        return run("--root", self.root(), "reserve", *args, "--branch", "w1")
+
+    def test_next_inside_category(self):
+        got = [self.reserve("SR", "--category", c)[1].strip() for c in ("01", "02", "01")]
+        self.assertEqual(got, ["SR-0104", "SR-0202", "SR-0105"])
+        self.assertEqual(L.read_json(L.pend(self.repo.orig) / "root" / "SR-0104.json")["category"], "01")
+
+    def test_refusals_by_arguments_are_2(self):
+        for args, name in ((("SR",), "ledger.category_required"),
+                           (("SR", "--category", "1"), "ledger.category_bad"),
+                           (("SR", "--category", "00"), "ledger.category_bad"),
+                           (("Q", "--category", "01"), "ledger.category_not_for_kind")):
+            rc, out = self.reserve(*args)
+            self.assertEqual(rc, 2, args)
+            self.assertIn(MA.message_head(name), out, args)
+        self.assertEqual(L.entries(self.repo.orig, committed=False), [])
+
+    def test_refusals_by_state_are_3(self):
+        rc, out = self.reserve("SR", "--category", "03")
+        self.assertEqual(rc, L.EXIT_REFUSE)
+        self.assertIn(MA.message_head("ledger.category_not_in_table"), out)
+        rc, out = self.reserve("OC", "--category", "01")       # 시나리오 분류표가 없다
+        self.assertEqual(rc, L.EXIT_REFUSE)
+        self.assertEqual(L.entries(self.repo.orig, committed=False), [])
+
+    def test_threshold_notice_then_refuse_past_99(self):
+        tag = self.repo.orig / "documents" / "Tag.md"
+        tag.write_text(tag.read_text(encoding="utf-8") + ROW.format(a="SR-0298", n="100000000298"), encoding="utf-8")
+        rc, out = self.reserve("SR", "--category", "02")
+        self.assertEqual(rc, 0)
+        self.assertEqual(out.splitlines()[0], "SR-0299")
+        self.assertIn(MA.message_head("ledger.category_threshold"), out)
+        rc, out = self.reserve("SR", "--category", "02")
+        self.assertEqual(rc, L.EXIT_REFUSE)
+        self.assertIn(MA.message_head("ledger.category_full"), out)
+
+    def test_any_entry_table_accepts(self):
+        _syrs(self.repo.orig / "documents" / "SyRS" / "010_SyRS_more.md", ("05",))
+        rc, out = self.reserve("SR", "--category", "05")
+        self.assertEqual((rc, out.strip()), (0, "SR-0501"))
+
+    def test_other_kinds_unchanged_when_on(self):
+        self.assertEqual(self.reserve("Q")[1].strip(), "Q-436")
+        self.assertEqual(self.reserve("DD", "--abbr", "RM")[1].strip(), "DD-RM-79")
+
+
+class CategoryOff(Base):
+    """끈 project — `--category` 는 거절하고, 주지 않으면 종전대로 낸다(사람 결정 2026-12-10)."""
+
+    def setUp(self):
+        super().setUp()
+        run("--root", self.root(), "claim")
+        run("--root", self.root(), "open-branch", "w1", "--allow-unscheduled", "시험")
+
+    def test_off_refuses_category_and_keeps_old_way(self):
+        rc, out = run("--root", self.root(), "reserve", "SR", "--branch", "w1", "--category", "01")
+        self.assertEqual(rc, 2)
+        self.assertIn(MA.message_head("ledger.category_off"), out)
+        rc, out = run("--root", self.root(), "reserve", "SR", "--branch", "w1")
+        self.assertEqual((rc, out.strip()), (0, "SR-209"))
+
+    def test_unknown_scheme_is_off(self):
+        L.write_json(self.repo.orig / ".doccheck.json", {"chain_id_scheme": "category2_serial3"})
+        rc, _ = run("--root", self.root(), "reserve", "SR", "--branch", "w1")
+        self.assertEqual(rc, 0)
+
+
 class Landing(Base):
     """들이기 — land · Ledger 커밋 · fast-forward · 들이기 검사."""
 

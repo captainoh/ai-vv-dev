@@ -30,6 +30,8 @@ source: [scripts/export_public.py]
 
 - 칸 이름의 견본은 `local.config.example.yaml` 이 갖는다.
 - `--verify` 만 하는 장치(Mac 등)의 최소는 `public_export:` 의 `noreply` 와 `out_root` 둘이다 — `noreply` 는 어느 명령이든 먼저 읽고, `out_root` 는 `--out` 을 안 줄 때 출력 자리가 된다. 값은 그 장치의 것을 적는다.
+  - 그 파일의 자리는 «도구가 든 저장소의 루트» 다 — `--verify` 만 하는 장치에서는 받은 사본(`copy`)의 루트에 `local.config.yaml` 로 둔다. git 이 무시하는 파일이라 사본에 커밋으로 섞이지 않는다.
+  - 다른 자리에 두려면 `--config <그 파일>` 을 준다.
 - **값은 저장소에 커밋하지 않는다** — 값 자체가 개인 정보다.
 
 ## 2. 한 번 내보내기 — 관문까지(보내지 않는다)
@@ -134,14 +136,15 @@ git diff --name-only $old HEAD
 
 **받은 사본** — `--verify` 가 잰 것과 같은 곳이다.
 첫 공개는 스테이징 원격의 clone, 공개 뒤에는 `--push` 없이 내보낸 사본이다.
-그 사본은 읽기 전용이다 — 이 회차의 세션은 사본에 커밋하지 않고 지적만 넘긴다. 지적은 작업 저장소에서 고친다.
+그 사본에는 커밋하지 않는다 — 이 회차의 세션은 지적만 넘기고, 지적은 작업 저장소에서 고친다.
+git 이 무시하는 장치 설정(위 «준비» 절의 `local.config.yaml`)을 사본 루트에 두는 것은 이와 어긋나지 않는다.
 
 | 차례 | 할 일 | 통과 |
 |:-:|---|---|
 | 1 | 빈 폴더를 하나 만들고, 환경변수 `CLAUDE_CONFIG_DIR` 를 그 폴더로 준 셸에서 `claude plugin list` 를 먼저 돈다 | «plugin 없음» — 이 장치의 plugin · hook 이 섞이지 않는다 · 실제 설정은 그대로 · **전역 지침(`~/.claude/CLAUDE.md`)은 섞일 수 있다** — 2026-11-30 Mac 회차에서 빈 설정 폴더의 세션도 그것을 읽었다. 지침 없는 사용자의 경험은 이 회차가 재지 못한다 |
 | 2 | 같은 셸에서 Claude Code 새 세션을 연다 → 받은 사본을 marketplace 로 더하고 plugin 을 깐다 — 명령은 [install §3]<!--r927160511843--> · 경로만 받은 사본으로 → skill 하나를 부른다 | skill 이 불린다 · hook 이 오류 없이 돈다 |
-| 3 | 저장소 밖에 빈 git 저장소를 만들고 그 세션에서 채택한다 — `doc-adopt` → `doc-seed` → 본문 언어 맞추기(`doc-language`) | `check_all` 오류 0 |
-| 4 | 그 저장소에서 `doc-work` 로 작업 하나를 시작하고 마감한 뒤 커밋한다 | 마감 환기가 뜬다 · `check_all` 오류 0 · 커밋이 선다 |
+| 3 | 저장소 밖에 빈 git 저장소를 만들고 그 세션에서 채택한다 — `doc-adopt` → `doc-seed` → 본문 언어 맞추기(`doc-language`) | `check_all` 오류 0 · 경고 기준선 `documents/.doc_warnings.json` 이 섰나 본다 — 없으면 «안내 빠짐» 지적으로 적고, `check_docs.py --root <그 저장소> --update-baseline` 으로 세운 뒤 4 로 간다 |
+| 4 | 그 저장소에서 `doc-work` 로 작업 하나를 시작하고 마감한 뒤 커밋한다 | 마감 환기가 뜬다 · `check_all` 오류 0 · 커밋이 선다 · 기준선이 있는 채로 마감했다 — 없으면 `hook H8` 이 «늘었다» 를 비교 없이 빈 목록으로 내 회귀를 못 잰다 |
 | 5 | 지적을 모아 작업 저장소의 진척에 옮긴다 | 지적마다 코드 · 규격과 맞대 «결함 · 안내 빠짐 · 결함 아님» 으로 가른다 |
 
 - 설치기(`install.ps1`)는 `CLAUDE_CONFIG_DIR` 를 따르지 않는다 — 그 한계와 대응은 [지원 범위와 한계](support_and_limits.md)<!--r925536952542--> 의 «Claude 설정 폴더 바꾸기» 행이 갖는다.
@@ -149,19 +152,20 @@ git diff --name-only $old HEAD
 
 ### 5.2 다른 장치로 bundle 로 옮길 때
 
-**받은 사본을 원격 없이 옮길 때의 차례다.** `--verify` 는 bundle 파일을 그대로 출처로 받지 못한다 —
+**받은 사본을 원격 없이 옮길 때의 차례다.** 받는 쪽은 bundle 과 함께 온 이 안내 파일의 이 절부터 읽는다 — 안내가 bundle 안에만 있으면 clone 하기 전에는 차례를 못 읽는다.
+`--verify` 는 bundle 파일을 그대로 출처로 받지 못한다 —
 뺀 닻 목록을 «출처 폴더 옆» 의 `excluded_anchors.txt` 에서 찾고, 없으면 받은 clone 의 원격 `history-map` 가지에서 찾기 때문이다.
 둘 다 없으면 시험의 뺀 닻 대조가 실패한다(2026-12-10 Mac 회차).
 
 | 차례 | 어디서 | 할 일 |
 |:-:|---|---|
-| 1 | 보내는 장치 | 회차의 `copy` 에서 `git bundle create <파일>.bundle --all` · 같은 회차 폴더의 `excluded_anchors.txt` 를 함께 옮긴다 |
+| 1 | 보내는 장치 | 회차의 `copy` 에서 `git bundle create <파일>.bundle --all` · 같은 회차 폴더의 `excluded_anchors.txt` 와, 같은 `copy` 의 이 안내(`documents/Guide/public_export.md`)를 함께 옮긴다 |
 | 2 | 받는 장치 | 빈 폴더를 만들고 그 안에서 `git clone <파일>.bundle copy` — clone 이 bundle 을 검증한다 |
 | 3 | 받는 장치 | `excluded_anchors.txt` 를 `copy` 의 «옆»(같은 빈 폴더)에 둔다 |
 | 4 | 받는 장치 | `python scripts/export_public.py --verify --source <그 폴더>/copy` |
 
 - `git bundle verify` 를 따로 돌리려면 git 저장소 안에서 돈다 — 밖에서는 «need a repository» 로 멈춘다. 빈 폴더에 `git init` 하고 그 안에서 부른다.
-- 받는 장치의 설정 최소는 위 «준비» 절의 `noreply` · `out_root` 둘이다.
+- 받는 장치의 설정 최소는 위 «준비» 절의 `noreply` · `out_root` 둘이다 — 자리도 그 절이 갖는다(받은 `copy` 의 루트).
 
 ## 6. 보내기
 
@@ -239,6 +243,8 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 - 하나라도 멈추면 끝 코드가 0 이 아니다 — 출력마다 «지움» 이나 «멈춤» 과 그 까닭이 한 줄씩 나온다.
 
 ## 변경이력
+
+- **2026-12-10 (2차)** — Mac 재측정(2026-12-10)의 안내 빠짐 셋을 메웠다 — 1 절에 받는 장치 설정 파일의 자리(받은 사본 루트 · `--config`) · 5.1 절 «읽기 전용» 을 «커밋하지 않는다» 로 좁힘 · 5.1 절 차례 3 · 4 에 경고 기준선 확인(없으면 지적으로 적고 세운다) · 5.2 절에 안내 파일을 함께 옮기고 그것부터 읽는다. 대기열 `Q-585` · `Q-586` · `Q-587`. 경위: [public_export_guide_q585_q587 계획서](../Works/public_export_guide_q585_q587/work_plan.md)<!--r793551600409--> (Claude Opus 5.5)
 
 - **2026-12-10** — 1 절에 «`--verify` 만 하는 장치의 최소 열쇠» 한 줄 · 5.2 «다른 장치로 bundle 로 옮길 때» 를 더했다 — Mac 회차(2026-12-10) 지적 `G1` ~ `G3`. 경위: [mac_round_20261210_fixes 계획서](../Works/mac_round_20261210_fixes/work_plan.md)<!--r522437342963--> (Claude Opus 5.5)
 

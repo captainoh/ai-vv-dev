@@ -25,7 +25,7 @@ tag: t934112868200
 | 작업 — R1 | 끝(2026-12-10) | hook 두 파일 · 새 시험 · `rule_monitoring/hooks` Phase 177 — 고침을 걷으면 새 시험 둘이 실패한다 · 진행 중 행에 Phase 177 링크 |
 | 작업 — R2 | 끝(2026-12-10) | `seed_docs.py` · 견본 · 새 시험 · `documentation_system/seed_tool` Phase 19 — 고침을 걷으면 새 시험 셋이 실패한다 · 표지는 판정을 좁히기만 한다 |
 | 작업 — R4 · G1 ~ G3 | 끝(2026-12-10) | `queue_closing.md` 한 문장 · 내보내기 안내 두 절 |
-| 닫기 | 기다림 | 대기열 세 행 · 판 판정 · `check_all` · walkthrough · `closed` |
+| 닫기 | 작업 중(2026-12-10) — 대기열 세 행 등록(`Q-582` · `Q-583` · `Q-584`) | 대기열 세 행 · 판 판정 · `check_all` · walkthrough · `closed` |
 | 들이기 | 기다림 | 기준 가지 합치기 · 장부 `land` · 완료 항목 · 생성기 · fast-forward · `sync_all` · push |
 | 다시 내보내기 · Mac 재측정 · 공개 | 기다림 | 등급 A · 관문 · 1겹 · bundle → Mac M 항목 → 멈춤 «ai-vv-dev 공개 내보내기 승인» |
 

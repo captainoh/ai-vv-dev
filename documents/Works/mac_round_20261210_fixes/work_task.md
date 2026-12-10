@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t934112868200
 ---
 
@@ -25,8 +25,8 @@ tag: t934112868200
 | 작업 — R1 | 끝(2026-12-10) | hook 두 파일 · 새 시험 · `rule_monitoring/hooks` Phase 177 — 고침을 걷으면 새 시험 둘이 실패한다 · 진행 중 행에 Phase 177 링크 |
 | 작업 — R2 | 끝(2026-12-10) | `seed_docs.py` · 견본 · 새 시험 · `documentation_system/seed_tool` Phase 19 — 고침을 걷으면 새 시험 셋이 실패한다 · 표지는 판정을 좁히기만 한다 |
 | 작업 — R4 · G1 ~ G3 | 끝(2026-12-10) | `queue_closing.md` 한 문장 · 내보내기 안내 두 절 |
-| 닫기 | 작업 중(2026-12-10) — 대기열 세 행 등록(`Q-582` · `Q-583` · `Q-584`) · 신선도 31 쌍 판정(고침 3 쌍 · 문서 2 · 맞음 28) · 판 안 올림(13.2 판정 넷 모두 «아니오» — 새로 우는 검사 · 쓸 것 · 규격 밖 표기 · 읽는 자리 변화 없음) · walkthrough · `closed` 는 들이기 준비 보고 뒤 | 대기열 세 행 · 판 판정 · `check_all` · walkthrough · `closed` |
-| 들이기 | 기다림 | 기준 가지 합치기 · 장부 `land` · 완료 항목 · 생성기 · fast-forward · `sync_all` · push |
+| 닫기 | 끝(2026-12-10) — 대기열 세 행 등록(`Q-582` · `Q-583` · `Q-584`) · 신선도 31 쌍 판정(고침 3 쌍 · 문서 2 · 맞음 28) · 판 안 올림(13.2 판정 넷 모두 «아니오» — 새로 우는 검사 · 쓸 것 · 규격 밖 표기 · 읽는 자리 변화 없음) · walkthrough · `closed` 는 들이기 준비 보고 뒤 | 대기열 세 행 · 판 판정 · `check_all` · walkthrough · `closed` |
+| 들이기 | 작업 중(2026-12-10 · «aas Mac 지적 들이기 단계 시작») | 기준 가지 합치기 · 장부 `land` · 완료 항목 · 생성기 · fast-forward · `sync_all` · push |
 | 다시 내보내기 · Mac 재측정 · 공개 | 기다림 | 등급 A · 관문 · 1겹 · bundle → Mac M 항목 → 멈춤 «ai-vv-dev 공개 내보내기 승인» |
 
 ## 조정 기록
@@ -60,6 +60,8 @@ tag: t934112868200
   결과: `rule_monitoring/hooks` 계획서 `implements` 에 `DD-RM-91` · `updated` 2026-12-10 · 계획서 «변경 대상» 에 경로 — 따로 커밋 · 들이기 지시까지 대기.
 
 ## 변경이력
+
+- **2026-12-10 (8차)** — 닫았다 — 결과 보고 [walkthrough](walkthrough.md)<!--r987148891220--> · 완료 873차 · 다시 내보내기 · Mac 재측정은 이 걸음 밖(Claude Opus 5.5).
 
 - **2026-12-10 (7차)** — 조정 기록 한 행(hooks 계획서 `implements`)(Claude Opus 5.5).
 

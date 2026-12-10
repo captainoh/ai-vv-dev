@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t908507313112
 ---
 
@@ -13,7 +13,7 @@ tag: t908507313112
 | **상위** | [계획서](../feature_plan.md)<!--r265737517530--> · 앞 Phase [18](phase_18.md)<!--r940578175865--> · 설계 [DD-DS-13]<!--r612952399365--> «운영 문서의 본문 예시는 걷는다» |
 | **조율** | [mac_round_20261210_fixes 계획서](../../../../Works/mac_round_20261210_fixes/work_plan.md)<!--r522437342963--> — Mac 회차(2026-12-10) 지적 `R2` · 병렬 묶음(들이기 순서 둘째) |
 | **변경 대상** | `scripts/seed_docs.py` · `documents/documentation_system/templates.md`(`works_index` 견본) · `tests/test_seed_works_index.py` · 이 파일 · 진입점 색인 |
-| **상태** | 작업 중 — 코드 · 견본 · 시험 끝 · 닫기는 묶음 닫기와 함께 |
+| **상태** | **닫았다**(2026-12-10) — 완료 873차 · 판 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261210-5` |
 
 ### 조정 기록
@@ -44,5 +44,7 @@ tag: t908507313112
 - 회귀: seed · 색인 · 견본 관련 시험 통과(2026-12-10).
 
 ## 변경이력
+
+- **2026-12-10 (2차)** — 닫았다 — 완료 873차(Claude Opus 5.5).
 
 - **2026-12-10** — 열었다 · 코드 · 견본 · 시험 — 번호는 장부(`Phase-documentation_system.seed_tool-19` · 조정자 전달)(Claude Opus 5.5).

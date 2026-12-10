@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t522437342963
 ---
 
@@ -234,6 +234,8 @@ tag: t522437342963
 - 안내 고침은 문서 두 곳이다 — 되돌려도 코드에 영향이 없다.
 
 ## 변경이력
+
+- **2026-12-10 (5차)** — 닫았다 — 결과는 [walkthrough](walkthrough.md)<!--r987148891220--> 가 갖는다 · 완료 873차(Claude Opus 5.5).
 
 - **2026-12-10 (4차)** — «변경 대상» 에 `rule_monitoring/hooks` 계획서를 더했다(조정 쪽 판단)(Claude Opus 5.5).
 

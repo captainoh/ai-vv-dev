@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t669893976529
 ---
 
@@ -13,7 +13,7 @@ tag: t669893976529
 | **상위** | [계획서](../feature_plan.md)<!--r281039382772--> · 앞 Phase [176](phase_176.md)<!--r758047247780--> · 조율: [mac_round_20261210_fixes 계획서](../../../../Works/mac_round_20261210_fixes/work_plan.md)<!--r522437342963--> 4.2 · 5 절 · 설계 [DD-RM-91]<!--r358318052856--> «문서 언어를 읽는 차례» |
 | **지킬 요구** | 요구는 그대로다 — 설계 [DD-RM-91]<!--r358318052856--> 의 규범을 hook 이 못 지킨 것을 고친다 · 시험 계획 [IT-49]<!--r640883089997--> 에 hook 경로를 더했다(`92f352866`) |
 | **변경 대상** | `hooks/doc_check_notice.py` · `hooks/session_close_notice.py` · `tests/test_hook_doc_language.py` · 이 파일 · 진입점 색인 |
-| **상태** | 작업 중 — 코드 · 시험 끝 · 신선도 판정에서 멈춤(아래) |
+| **상태** | **닫았다**(2026-12-10) — 완료 873차 · 판 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261210-5` |
 
 ---
@@ -44,5 +44,7 @@ tag: t669893976529
 - 시험이 묶은 언어를 끝나고 되돌린다 — 안 되돌리면 뒤 시험 `test_hook_edition_notice` 가 영어 문장을 받아 실패했다(첫 회귀에서 드러남).
 
 ## 변경이력
+
+- **2026-12-10 (2차)** — 닫았다 — 신선도 판정에서 Guide 둘의 호출 순서 그림을 고쳤다 · 계획서 `implements` 에 `DD-RM-91` · 완료 873차(Claude Opus 5.5).
 
 - **2026-12-10** — 열었다 · 코드 · 시험 — 번호는 장부(`Phase-rule_monitoring.hooks-177` · 조정자 전달)(Claude Opus 5.5).

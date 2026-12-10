@@ -1,7 +1,7 @@
 ---
 type: work_task
 updated: 2026-12-10
-status: draft
+status: closed
 tag: t519461090597
 ---
 
@@ -10,9 +10,9 @@ tag: t519461090597
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 계획 승인됨(2026-12-10 · 조정자(위임)) — 커밋 전 |
-| **다음 작업** | 조정자 «착수 들이기 시작» 을 받으면 착수 커밋 · 그 뒤 계획서 커밋 · `SDD` 층 → 멈춤 «Q-580·Q-581 SDD 멈춤» |
-| **차단 요소** | 조정자 «착수 들이기 시작»(장부를 짠 뒤) |
+| **현재 단계** | 닫았다(2026-12-10) — 멈춤 «들이기 준비» · 결과는 [walkthrough](walkthrough.md)<!--r128912157362--> |
+| **다음 작업** | 조정자 «들이기 단계 시작» 을 받으면 기준 가지 합침 · 공유 파일 · 장부 `land` · 원래 작업 폴더 fast-forward · push |
+| **차단 요소** | 조정자 «들이기 단계 시작» |
 | **계획** | [work_plan.md](work_plan.md)<!--r254116512797--> |
 
 ## 단계
@@ -26,7 +26,8 @@ tag: t519461090597
 | 사슬 층 | `SDD` 승인(2026-12-10 · 조정자(위임)) — 사슬 층 끝 | `SDD` 25.4 절 둘째 항목 · 변경이력 한 항목 · 표면 검토 직접 회차 물음 2 · 지적 1 — 119행(§25.3 의 2026-11-14 줄)은 이번 변경 밖 · 대기열 `Q-578` 사례로 판정(조정자) |
 | 도구 · 시험 | 끝(2026-12-10) — 코드 층 커밋 | `number_ledger.py`(`new_aliases` · `dict_alias_nums` · `base_anchors`) · 시험 `BaseAnchors` 여섯(계획 셋 + 파일 닻 · 글자만 · git 실패) · [Phase 326](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_326.md)<!--r712821421885--> · 회귀 453 통과 · 1 실패(새 Phase 닻이 사전에 아직 없다 — 들이기에서 사전을 다시 지으면 풀린다) |
 | 신선도 판정 | 끝(2026-12-10) — 기준선은 들이기에서 한 쌍씩 찍는다 | `Guide/landing_and_fast_forward.md` ← `number_ledger.py`: 고칠 것 없음(`land` 차례만) · `250_number_ledger.md` ← `number_ledger.py`: 맞음(SDD 층) · `090_tests.md` · `Integration_Test.md` ← `tests/`: 몫 아님(장부 시험을 다루지 않는다) · `regression_tests` · `spec_layer` 의 `feature_plan.md` ← `SDD/020_SDD_rule_monitoring/`: 고칠 것 없음(25.4 절을 가리키지 않는다) · `metrics.md`: 생성물 |
-| 판 · 닫기 · 들이기 | — | 안 올림 예측 · 장부 `land` · 생성물 · 기준선 · `sync_all` |
+| 판 · 닫기 | 끝(2026-12-10) — 닫기 커밋 · 멈춤 «들이기 준비» | 판 안 올림 — [walkthrough](walkthrough.md)<!--r128912157362--> 3 절 · 계획서 · 진척 `closed` |
+| 들이기 | 기다림 — 조정자 «들이기 단계 시작» | 기준 가지 합침 · 장부 `land` · 생성물 · 신선도 기준선 여섯 쌍 · 완료 항목 · Phase 326 닫기 · `sync_all` |
 
 ## 조정 기록
 
@@ -54,9 +55,11 @@ tag: t519461090597
 | # | 자리(파일 · 절 · 커밋) | 무엇을 정하나 | 근거(위임 원문) |
 |:-:|---|---|---|
 | 1 | `documents/Works/ledger_check_false_positive_q580_q581/work_plan.md` 3 절 · 5 절 물음 1 ~ 3 · 착수 커밋 `529028d11` | «계획 승인» — 새 번호를 닻 번호로 가른다 · 설계 [DD-RM-79]<!--r220421373998--> 25.4 절 문장 고침(새 설계 항목 없음) · git 실패 시 종전 판정 · 시험 셋(재현 A · B · 반대쪽) | 사람 «Q-584 나에 넣음 · 위임(사슬 승인 포함)»(2026-12-10) · 조정자 «Q-580·Q-581 계획 승인(위임) — 물음 1~3 모두 (가)» |
-| 2 | `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md` 25.4 절 둘째 항목 · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · SDD 층 커밋(뒤에 채운다) | «SDD 층» — 새 번호 = 분기점 `documents/` 에 닻이 없던 번호(두 증상을 함께 받는다 · [SR-209]<!--r810789761507--> 그대로) · git 이 못 모으면 종전 판정 · 표면 검토 지적 1 은 변경 밖(대기열 `Q-578` 사례) | 사람 «Q-584 나에 넣음 · 위임(사슬 승인 포함)»(2026-12-10) · 조정자 «Q-580·Q-581 SDD 승인(위임)» |
+| 2 | `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md` 25.4 절 둘째 항목 · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · SDD 층 커밋 `00a72d167` | «SDD 층» — 새 번호 = 분기점 `documents/` 에 닻이 없던 번호(두 증상을 함께 받는다 · [SR-209]<!--r810789761507--> 그대로) · git 이 못 모으면 종전 판정 · 표면 검토 지적 1 은 변경 밖(대기열 `Q-578` 사례) | 사람 «Q-584 나에 넣음 · 위임(사슬 승인 포함)»(2026-12-10) · 조정자 «Q-580·Q-581 SDD 승인(위임)» |
 
 ## 변경이력
+
+- **2026-12-10 (3차)** — 착수 · SDD 층 · 코드 층 · 신선도 판정 · 최종 평가 목록 2 행 · 닫음(Claude Opus 5.5).
 
 - **2026-12-10 (2차)** — 위임 · 계획 승인 · 최종 평가 목록 1 행(Claude Opus 5.5).
 

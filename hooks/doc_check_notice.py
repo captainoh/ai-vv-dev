@@ -62,11 +62,24 @@ def _m(name: str, /, **values: object) -> str:
 
 
 try:
-    from check_docs import (LANG_EXTS, Thresholds, load, run_one, split_held,  # noqa: E402
-                            source_file_keys, source_file_refs, src_dirs, testing_dirs)
+    from check_docs import (LANG_EXTS, Thresholds, bind_languages, load, run_one,  # noqa: E402
+                            source_file_keys, source_file_refs, split_held, src_dirs,
+                            testing_dirs)
 except Exception as e:                                        # 검사기를 못 찾으면 관여하지 않는다
     print(_m("H2.engine_load_failed", error=e), file=sys.stderr)
     sys.exit(0)
+
+
+def bind_root_languages(root: Path) -> None:
+    """검사를 부르기 «전» 에 그 루트의 표시 언어와 문서 언어를 묶는다([DD-RM-91]<!--r358318052856-->).
+
+    🔴 표시 언어만 묶으면 구조 낱말 정규식이 import 때의 한국어로 남는다 — 영어 문서 루트의
+       편집마다 `W14` · `L2` · `D12` 거짓 지적이 났다(2026-12-10 Mac 회차 R1). 검사기 진입과 같은 함수를 부른다.
+    """
+    try:
+        bind_languages(root)
+    except Exception:
+        pass
 
 WATCHED_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 DOCS_DIR = "documents"
@@ -168,6 +181,8 @@ def source_notice(payload: dict, target: Path) -> int:
     🔴 기계는 소스를 고치지 않는다 — 알리고 붙일 숨은번호를 보여 줄 뿐이다([SR-118]<!--r253011835071-->).
     """
     root = find_source_root(target) if target.is_file() else None
+    if root is not None:
+        bind_root_languages(root)
     if root is None:
         return 0
     try:
@@ -494,6 +509,7 @@ def main() -> int:
     root = find_root(target)
     if root is None:
         return 0                                   # `documents/` 밖이면 이 체계의 대상이 아니다
+    bind_root_languages(root)                      # 문서 언어 — 검사 «전» 에(Mac 회차 R1)
 
     # SR-40 — 추적되지 «않고» 이 세션에서 처음 건드린 파일만. 나머지는 침묵한다
     #    🔴 검사보다 «먼저» 구한다 — 신설이면 검사 집합 자체가 달라진다([SDD_RM §2.3]<!--r132571989905-->)

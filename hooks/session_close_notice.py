@@ -770,6 +770,8 @@ def queue_regressions(root: Path) -> list[str]:
     if not docs.is_dir():
         return []
     try:
+        # 🔴 문서 언어를 «먼저» 묶는다 — 안 묶으면 «완료» 절 이름이 import 때의 한국어로 남는다([DD-RM-91]<!--r358318052856--> · Mac 회차 R1)
+        C.bind_languages(root)
         # 🔴 안 밟은 판의 코드는 «늘었다» 로 세지 않는다([SDD_RM §5.9]<!--r731524318750-->).
         found = C.split_held(root, C.check_project_task(root, docs, C.Thresholds.load(root, {})))[0]
         base = C.load_baseline(root, "documents")
@@ -813,6 +815,7 @@ def repo_regressions(root: Path) -> list[str]:
     if not (root / "documents").is_dir():
         return []
     try:
+        C.bind_languages(root)                     # 문서 언어 — H8 과 같은 차례(Mac 회차 R1)
         found = C.split_held(root, C.check_source_refs(root))[0]
         base = C.load_baseline(root, "documents")
     except Exception:

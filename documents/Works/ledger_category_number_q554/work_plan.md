@@ -7,13 +7,13 @@ tag: t128764875311
 
 # 번호 장부가 분류 안 다음 번호를 낸다 `Q-554` — 계획
 
-> **멈춤 «Q-554 계획 승인» 에서 선 계획이다** — 정할 것은 4 절의 물음 다섯이다. 사람의 답을 받기 전에는 작업 단계를 열지 않는다.
+> **승인된 계획이다**(2026-12-10) — 4 절 물음 다섯은 모두 (가)로 정해졌다(사람 «둘 다 권고대로» · 조정자 전달). 받은 번호는 «필요한 번호» 행에 있다.
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-554` — 착수 때(2026-12-10) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `f9273ea55` 가 갖는다 |
-| **이 걸음** | 계획 단계(2026-12-10 · 착수 커밋 `49d4cf8c2`) — 멈춤 «Q-554 계획 승인» |
+| **이 걸음** | 작업 단계(2026-12-10 · 계획 승인 — 사람 «둘 다 권고대로» · 4 절 물음 다섯 모두 (가)) — 사슬 층마다 멈춤 |
 | **변경 대상** | `scripts/number_ledger.py`(`reserve --category` · 분류 안 최대 · 머리 설명의 명령 줄) |
 | **변경 대상** | `scripts/messages/ko.json` · `scripts/messages/en.json`(장부 알림 넷 — 6 절) |
 | **변경 대상** | `tests/test_number_ledger.py`(새 시험 묶음 — 7 절) |
@@ -22,11 +22,12 @@ tag: t128764875311
 | **변경 대상** | `documents/SyRS/000_SyRS_ai_agent_skills/014_anchor_scope.md`(새 요구 — `SR-221` 다음) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(출처 한 행) · `documents/SyRS/CHANGELOG.md` |
 | **변경 대상** | `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md`(§25.2 곁 새 설계 항목) · `documents/SDD/020_SDD_rule_monitoring.md`(§25 행 요지 — 바뀌면) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` |
 | **변경 대상** | `documents/Traceability.md`(생성기로 표 행 · 변경이력 한 줄) |
+| **변경 대상** | `documents/Guide/invocation_map.md`(`OC-0049` 진입점 칸에 병렬 가지의 `number_ledger.py reserve --category` · 변경이력 한 줄 — 작업 단계 끝 · 2026-12-10 `OCD` 멈춤 때 더함 · 사람 «OCD 승인 · 대상 추가») |
 | **변경 대상** | `documents/Implementation/rule_monitoring/doc_checker/feature_task/`(Phase 하나 — 번호는 장부) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(변경이력) |
 | **변경 대상** | `documents/Works/ledger_category_number_q554/work_plan.md` · `documents/Works/ledger_category_number_q554/work_task.md` · `documents/Works/ledger_category_number_q554/walkthrough.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/`(완료 항목 — `Q-554` 닻 승계) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md` · `documents/.doc_provenance.json` · `documents/.doc_warnings.json` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(Phase 색인) · `.ledger/` |
 | **제공 · 필요** | 제공 — `number_ledger.py reserve … --category AB`(가칭 아님 · 사람이 «권고대로» 정한 이름) · 장부 함수 `category_max`(가칭 · 아직 없다).<br>필요 — `check_docs.py` 의 `chain_id_scheme` · `_category_table` · `_chain_entry_file` · `CATEGORY_SERIAL_THRESHOLD`(고치지 않고 부른다) · `gen_tags.py` 의 `alias_issued` · `scan` · **`Q-560` 묶음의 `seed_docs.py` 가 분류 번호를 켠 project 에 빈 분류표 절과 `<!--tag:category_table-->` 를 심는 것**(끝에서 끝까지 확인 V5 — 먼저 들어간다) |
-| **필요한 번호** | 요구 1(새 `SR`) · 설계 항목 1(새 `DD-RM`) · 시나리오 0 · 시험 항목 0 · Phase 1(Feature `rule_monitoring/doc_checker`) · 대기열 0 |
+| **필요한 번호** | 요구 1(새 `SR`) · 설계 항목 1(새 `DD-RM`) · 시나리오 0 · 시험 항목 0 · Phase 1(Feature `rule_monitoring/doc_checker`) · 대기열 0 — 받음(2026-12-10 · 장부): `SR-262` · `DD-RM-103` · Phase 325 |
 | **사슬 항목** | 신설 — 요구 하나 · 설계 항목 하나 · 고침 — 운용 [OC-0049]<!--r617655514470--> «어긋날 때» 한 줄(물음 4) · 그대로 — [SR-209]<!--r810789761507--> · [SR-221]<!--r217810825784--> · [SR-254]<!--r448108787062--> ~ [SR-256]<!--r207278502743--> · [DD-RM-79]<!--r220421373998--> · [DD-RM-99]<!--r502980351306--> |
 | **판 올림 예측** | 안 올림 — 규격(`documentation_system`)과 검사기(`check_docs.py`)를 고치지 않는다 · 따르는 저장소에서 새로 울 검사가 없다([판올림판정]<!--r822839541044--> 넷 다 «아니오») |
 | **검사 무게** | 보통 — 장부 코드를 고치므로 회귀 시험(13단계)이 돈다 · 표면 검토는 사슬 세 층(`OCD` · `SyRS` · `SDD`)마다 |

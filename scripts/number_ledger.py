@@ -1147,18 +1147,46 @@ def skip_reason(root: Path) -> str | None:
     return None
 
 
-def dict_aliases(text: str) -> set[str]:
+def dict_alias_nums(text: str) -> dict[str, str]:
+    """사전의 장부 별명 → 닻 번호(12자리 숫자)."""
     from check_docs import DICT_FULL  # noqa: PLC0415
-    out = set()
+    out: dict[str, str] = {}
     for line in text.split("\n"):
         m = DICT_FULL.match(line)
         if m and ALIAS.match(m["alias"].strip()):
-            out.add(m["alias"].strip())
+            out[m["alias"].strip()] = m["num"]
     return out
 
 
+def dict_aliases(text: str) -> set[str]:
+    return set(dict_alias_nums(text))
+
+
+#: 문서에 박힌 닻 — 절 닻 `<!--t번호-->` 과 파일 닻 `tag: t번호`(완료 항목이 이어받으면 파일 닻이 된다)
+BASE_ANCHOR_PATTERNS = ("<!--t[0-9]{12,}-->", "^tag: t[0-9]{12,}")
+ANCHOR_NUM = re.compile(r"t(\d{12,})")
+
+
+def base_anchors(root: Path, base: str) -> set[str] | None:
+    """분기점 커밋의 `documents/` 에 있던 닻 번호 — git 이 답하지 못하면 None([SDD_RM §25]<!--r220421373998-->)."""
+    args = ["grep", "-h", "-o", "-E"]
+    for p in BASE_ANCHOR_PATTERNS:
+        args += ["-e", p]
+    rc, out = git(root, *args, base, "--", "documents")
+    if rc == 1 and not out.strip():                 # 찾은 것이 없다 — 실패가 아니다
+        return set()
+    if rc:
+        return None
+    return set(ANCHOR_NUM.findall(out))
+
+
 def new_aliases(root: Path) -> set[str]:
-    """기준 가지와의 분기점 뒤로 새로 생긴 번호 — 사전의 별명 · 새 Phase 파일."""
+    """기준 가지와의 분기점 뒤로 새로 생긴 번호 — 분기점에 닻이 없던 사전 별명 · 새 Phase 파일.
+
+    🔴 사전에 «새로 생긴 행» 이 다 발급은 아니다 — 닫은 대기열 항목(`Q-581`)과 분기점에 사전이 없던
+       project 의 seed 작성예시(`Q-580`)는 닻이 분기점 문서에 이미 있다([SDD_RM §25]<!--r220421373998--> · DD-RM-79).
+       git 이 분기점의 닻을 못 모으면 사전 행만 견주는 판정으로 돌아간다 — 덜 막는 쪽으로 새지 않게.
+    """
     bb = base_branch(root)
     if not bb:
         return set()
@@ -1170,7 +1198,10 @@ def new_aliases(root: Path) -> set[str]:
     rc, old = git(root, "show", f"{base}:{tag}")
     cur_p = root / tag
     cur = cur_p.read_text(encoding="utf-8") if cur_p.is_file() else ""
-    out = dict_aliases(cur) - (dict_aliases(old) if rc == 0 else set())
+    seen = dict_aliases(old) if rc == 0 else set()
+    known = base_anchors(root, base)
+    out = {a for a, n in dict_alias_nums(cur).items()
+           if a not in seen and (known is None or n not in known)}
     _, added = git(root, "diff", "--name-only", "--diff-filter=A", base)
     _, others = git(root, "ls-files", "--others", "--exclude-standard")
     for rel in {*added.split(), *others.split()}:

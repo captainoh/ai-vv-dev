@@ -215,5 +215,27 @@ class TestCheck(unittest.TestCase):
             self.assertEqual(raw.count(b"\n"), raw.count(b"\r\n"), "LF 만 남은 줄이 있다")
 
 
+class TestDocLanguage(unittest.TestCase):
+    """표 머리는 문서 언어로 쓴다(DD-RM-91 «다시 찾는 표 머리» · `completed_sections` · Q-590)."""
+
+    def tearDown(self):
+        G.SW.bind(G.SW.BASE_LANGUAGE)
+
+    def test_en_writes_english_head_and_stays_quiet(self):
+        G.SW.bind("en")
+        with Repo() as r:
+            G.run(r.root, apply=True)
+            t = r.text()
+            self.assertIn("| Range | Period | Items | File |\n|---|---|---:|---|\n", t)
+            self.assertNotIn("| 구간 | 기간 | 항목 | 파일 |", t)
+            self.assertEqual(0, G.run(r.root, apply=False))
+
+    def test_ko_head_is_unchanged(self):
+        G.SW.bind("ko")
+        with Repo() as r:
+            G.run(r.root, apply=True)
+            self.assertIn("| 구간 | 기간 | 항목 | 파일 |\n", r.text())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1258,7 +1258,7 @@
   "gen_module_task.no_done_table": "`## {@section.done}` 절에 표가 없다",
   "gen_module_task.no_entry_table": "[gen_module_task] 🔴 진입점 표를 못 찾아 쓰지 않았다: {item}",
   "gen_module_task.stale": "[gen_module_task] 🔴 발췌가 어긋난다: {path}",
-  "gen_module_task.table_hint": "  `## {@section.done}` 아래에 `| {@label.range} | 기간 | 항목 | 파일 |` 표를 둔다(체계 §4.14.2)",
+  "gen_module_task.table_hint": "  `## {@section.done}` 아래에 `| {@table_head.completed_sections.range} | {@table_head.completed_sections.period} | {@table_head.completed_sections.items} | {@table_head.completed_sections.file} |` 표를 둔다(체계 §4.14.2)",
   "gen_module_task.up_to_date": "[gen_module_task] 이미 최신 (module {count}개)",
   "gen_surface_prompt.help.description": "표면 검토 프롬프트 생성기 — `SKILL.md` 에서 뽑아 만든다.",
   "gen_surface_prompt.help.rules_root": "판정 규칙이 사는 저장소. 없으면 «엔진 위치»",

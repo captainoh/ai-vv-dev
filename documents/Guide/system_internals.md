@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-10
+updated: 2026-12-11
 status: reviewed
 tag: t471284716543
 entrypoint: directory
@@ -645,6 +645,8 @@ python scripts/check_docs.py --root <루트> --print-config
 ---
 
 ## 변경이력
+
+- **2026-12-11** — 생성기 깊이 보기(043)의 module 발췌 그림 아래에 표 머리 한 문단 — 발췌 색인 · 진입점 «완료» 표 · `Project_Task.md` «완료» 표 · 사슬 집계 두 표의 머리를 문서 언어로 쓰고(구조 낱말표 `table_head.*`) 다시 찾는 머리는 두 꼴을 다 받는다(대기열 `Q-590` · Claude Opus 5.5). 경위: [en_generator_words_q590 계획서](../Works/en_generator_words_q590/work_plan.md)<!--r601331370697-->
 
 - **2026-12-10 (2차)** — 생성기 깊이 보기(043)에 `Works` 색인 표 머리를 문서 언어로 쓰고 두 꼴(문서 언어 · 한국어) 중 먼저 나오는 머리에서 자른다는 한 문단(대기열 `Q-583` · 판 `v8.339` · Claude Opus 5.5). 경위: [en_seed_residue_q579 계획서](../Works/en_seed_residue_q579/work_plan.md)<!--r303193979443-->
 

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-10
+updated: 2026-12-11
 status: reviewed
 tag: t104119580843
 source:
@@ -65,6 +65,10 @@ Project_Task/completed_<구간>/entry_*.md 를 읽는다
         ├─ 기간은 그 module 몫의 첫 날짜 ~ 마지막 날짜
         └─ 표가 없으면 쓰지 않고 알린다                  ← 사람이 쓰는 파일이다
 ```
+
+**표 머리는 그 루트의 문서 언어로 쓴다** — 발췌 색인은 구조 낱말표의 `table_head.module_excerpt.*`, 진입점 «완료» 표는 `table_head.completed_sections.*` 다.
+진입점 표 머리는 사람이 심은 것이라 문서 언어 꼴과 한국어 꼴을 다 받는다 — 언어를 바꾼 project 에서 옛 머리를 못 받으면 생성이 멈춘다.
+`gen_completed_index` 가 `Project_Task.md` «완료» 표에, `gen_traceability` 가 사슬 집계 두 표에 같은 갈래(`table_head.*`)를 쓴다.
 
 **이것이 검사 `D7` 을 대체한다**(2026-08-16 · [체계 §4.14.2]<!--r183608548257-->).
 「사람이 옮겼나」를 묻던 것이 **「생성물이 최신인가」**로 바뀌었다 —

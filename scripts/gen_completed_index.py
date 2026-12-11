@@ -43,7 +43,12 @@ ENTRY = re.compile(r"^entry_(\d{4}-\d{2}-\d{2})_")
 
 BANNER = ("> **이 절은 생성물이다** — `gen_completed_index.py` 가 `Project_Task/` 의 구간 파일에서 "
           "다시 쓴다(체계 `v8.246`). 손으로 고치지 않는다.")
-TABLE_HEAD = ["| 구간 | 기간 | 항목 | 파일 |", "|---|---|---:|---|"]
+TABLE_HEAD = ["| 구간 | 기간 | 항목 | 파일 |", "|---|---|---:|---|"]   # 한국어 꼴 — 쓸 때는 `table_head()` 가 문서 언어로(Q-590)
+
+
+def table_head() -> list[str]:
+    """«완료» 표 머리 두 줄 — 묶인 문서 언어로(DD-RM-91 «다시 찾는 표 머리» · `completed_sections`)."""
+    return [SW.table_head("completed_sections"), TABLE_HEAD[1]]
 NONE_YET = "**아직 없다** — 마감한 작업이 생기면 `Project_Task/` 에 구간이 서고 이 표가 생긴다."
 # 🔴 흡수한 module 의 저장소만 — 상위의 발췌가 같은 이름으로 서면 두 계열이 헷갈린다(결정 E).
 RULE_THREE = ("> **완료 구간은 상위와 겹치지 않게 이름 짓는다** — 상위의 발췌가 "
@@ -110,7 +115,7 @@ def rows(secs: list[tuple[str, int, list[str], str]]) -> list[str]:
 
 def block(secs: list[tuple[str, int, list[str], str]], module: bool) -> list[str]:
     if secs:
-        return [BANNER, "", *TABLE_HEAD, *rows(secs)]
+        return [BANNER, "", *table_head(), *rows(secs)]
     return [BANNER, "", NONE_YET, *(["", RULE_THREE] if module else [])]
 
 

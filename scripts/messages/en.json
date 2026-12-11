@@ -1258,7 +1258,7 @@
   "gen_module_task.no_done_table": "no table in the `## {@section.done}` section",
   "gen_module_task.no_entry_table": "[gen_module_task] 🔴 entry-point table not found, not written: {item}",
   "gen_module_task.stale": "[gen_module_task] 🔴 excerpt is out of step: {path}",
-  "gen_module_task.table_hint": "  Put a `| {@label.range} | 기간 | 항목 | 파일 |` table under `## {@section.done}` (system §4.14.2)",
+  "gen_module_task.table_hint": "  Put a `| {@table_head.completed_sections.range} | {@table_head.completed_sections.period} | {@table_head.completed_sections.items} | {@table_head.completed_sections.file} |` table under `## {@section.done}` (system §4.14.2)",
   "gen_module_task.up_to_date": "[gen_module_task] already up to date ({count} modules)",
   "gen_surface_prompt.help.description": "Surface review prompt generator — builds it from `SKILL.md`.",
   "gen_surface_prompt.help.rules_root": "repository holding the judgement rules. Without it, «the engine's place»",

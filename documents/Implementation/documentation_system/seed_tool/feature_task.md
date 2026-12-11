@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-10
+updated: 2026-12-11
 status: draft
 entrypoint: directory
 tag: t846729299149
@@ -44,6 +44,7 @@ tag: t846729299149
 | 18 | [분류 번호를 켰으면 seed 가 사슬 진입 파일에 빈 분류표 절을 심는다 (2026-12-10)](feature_task/phase_18.md)<!--r940578175865--> | 🟢 |
 | 19 | [seed 가 `Works/README.md` 에 견본 행 · 표 머리 꼬리를 심지 않는다 (2026-12-10)](feature_task/phase_19.md)<!--r908507313112--> | 🟢 |
 | 20 | [en project 의 머리글 표 머리 줄 · Works 색인 표 머리를 문서 언어로 심고, 찾기 명령을 둔다 ✅ (2026-12-10)](feature_task/phase_20.md)<!--r581189916446--> | 🟢 |
+| 21 | [구조 낱말표에 생성기 표 머리 갈래를 더한다 (2026-12-11)](feature_task/phase_21.md)<!--r618693529403--> | 🟡 |
 
 ## 변경이력
 

@@ -1431,3 +1431,19 @@ def test_narrowed_conversion_leaves_the_dictionary_for_the_next_full_run(tmp_pat
     assert _run(root, "--check").returncode == 0
     # 🔴 인자 없는 실행은 사전 «만» 쓴다 — 문서 본문 · 참조 경로는 그대로다(안내가 기대는 성질)
     assert {p: p.read_bytes() for p in docs} == docs
+
+
+def test_en_root_writes_the_head_row_in_english(tmp_path: Path) -> None:
+    """사전의 머리글 표 머리도 문서 언어로 쓴다 — 표지가 없어 `localize` 가 못 받던 자리(DD-RM-91 · Q-590)."""
+    root = _repo(tmp_path, {"a.md": "# 문서\n\n## 어떤 절 " + ANCHOR + "\n\n본문.\n"})
+    (root / ".doccheck.json").write_text('{"doc_language": "en"}', encoding="utf-8")
+    assert _run(root).returncode == 0
+    text = _dict_of(root).read_text(encoding="utf-8")
+    assert "| Item | Content |" in text and "| 항목 | 내용 |" not in text
+    assert _run(root, "--check").returncode == 0
+
+
+def test_ko_root_keeps_the_korean_head_row(tmp_path: Path) -> None:
+    root = _repo(tmp_path, {"a.md": "# 문서\n\n## 어떤 절 " + ANCHOR + "\n\n본문.\n"})
+    assert _run(root).returncode == 0
+    assert "| 항목 | 내용 |" in _dict_of(root).read_text(encoding="utf-8")

@@ -207,3 +207,39 @@ def test_lines_outside_the_span_survive_a_regeneration() -> None:
 def test_generated_lines_is_empty_without_the_seed_heads() -> None:
     """표 머리가 없으면 «구간 없음» 이다 — 막는 것은 생성기 자신의 몫이다(`splice()` 가 선다)."""
     assert G.generated_lines("# 표지가 없다\n") == set()
+
+
+# ── 문서 언어 표 머리 (DD-RM-91 «생성기가 쓰고 다시 찾는 표 머리» · Q-590) ──
+
+import struct_words as SW  # noqa: E402
+
+
+def test_en_root_replaces_the_korean_head_with_the_english_one() -> None:
+    """en 루트 — 한국어 씨앗 머리를 찾아 영어 머리로 갈아 끼우고, 다시 돌려도 표는 하나다."""
+    SW.bind("en")
+    try:
+        once = G.splice(SEED, G.HEAD_STAGE, G.head_stage() + "| OCD | 1 | — | — |\n")
+        twice = G.splice(once, G.HEAD_STAGE, G.head_stage() + "| OCD | 2 | — | — |\n")
+    finally:
+        SW.bind(SW.BASE_LANGUAGE)
+    assert "| Stage | Items | Linked | Broken |" in once
+    assert "| 단 | 항목 | 이어짐 | 끊김 |" not in once
+    assert twice.count("| Stage | Items | Linked | Broken |") == 1
+    assert "| OCD | 2 |" in twice and "| OCD | 1 |" not in twice
+
+
+def test_generated_lines_finds_a_head_in_any_language() -> None:
+    """다른 언어로 묶인 채 읽어도 구간을 찾는다 — `gen_tags` 가 여러 루트를 한 묶음으로 읽는다."""
+    SW.bind("en")
+    try:
+        en_text = G.splice(SEED, G.HEAD_STAGE, G.head_stage() + "| OCD | 1 | — | — |\n")
+    finally:
+        SW.bind(SW.BASE_LANGUAGE)
+    lines = en_text.split("\n")
+    assert "| Stage | Items | Linked | Broken |" in {lines[i] for i in G.generated_lines(en_text)}
+
+
+def test_ko_root_writes_the_korean_head_unchanged() -> None:
+    """한국어 루트는 종전과 같은 글자를 쓴다."""
+    SW.bind("ko")
+    assert G.head_stage() == G.HEAD_STAGE and G.head_broken() == G.HEAD_BROKEN

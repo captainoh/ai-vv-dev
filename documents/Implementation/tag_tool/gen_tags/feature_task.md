@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-10
+updated: 2026-12-11
 status: draft
 entrypoint: directory
 tag: t767435030204
@@ -89,6 +89,7 @@ tag: t767435030204
 | 61 | [`--convert-links` 를 고른 파일로 좁힌다(`--file`) (2026-12-05)](feature_task/phase_61.md)<!--r739521122985--> | 🟢 |
 | 62 | [`--sync-refs` 를 고른 파일로 좁힌다(`--file`) (2026-12-05)](feature_task/phase_62.md)<!--r527012648618--> | 🟢 |
 | 63 | [문서 언어가 영어인 루트에서도 기록 행을 알아본다 ✅ (2026-12-10)](feature_task/phase_63.md)<!--r317537767994--> | 🟢 |
+| 64 | [사전 머리글 표 머리와 사슬 집계 표 머리를 문서 언어로 쓴다 (2026-12-11)](feature_task/phase_64.md)<!--r121539271493--> | 🟡 |
 
 ## Phase 목록
 

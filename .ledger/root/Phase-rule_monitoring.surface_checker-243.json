@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.surface_checker-243",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261211-2",
+  "issued_at": "2026-12-11T08:15:18",
+  "by": "local_a81ad1a4-ed0d-41c5-a0b1-1ceeae8100ef",
+  "purpose": "Q-578 old-line findings split"
+}

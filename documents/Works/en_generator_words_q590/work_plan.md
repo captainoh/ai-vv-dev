@@ -1,25 +1,25 @@
 ---
 type: work_plan
 updated: 2026-12-11
-status: draft
+status: closed
 tag: t601331370697
 ---
 
 # 생성기 넷이 en 루트에 한국어 구조 낱말을 쓴다 `Q-590` — 계획
 
-> **계획 승인을 받았다**(2026-12-11 · 사람의 원문 «Q-590 계획 승인 · Q-582 계획 승인 — 모두 권고대로 · Q-582 겹침 허용» · 조정자 전달) — 물음 넷 모두 권고대로(9 절).
+> **닫았다(2026-12-11)** — 계획 승인 «Q-590 계획 승인 · Q-582 계획 승인 — 모두 권고대로 · Q-582 겹침 허용» · «Q-590 SDD 승인 · 영어 낱말 · 계획 밖 둘 추가» · «Q-590 계획 밖 둘 추가 승인» · «Q-590 계획서 둘 추가 승인» — 완료 [880차](../../Project_Task/completed_871_900/entry_2026-12-11_q590_en_generator_words.md)<!--r317952866141--> · 결과는 [walkthrough](walkthrough.md)<!--r694661762635--> 가 갖는다.
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-590` — 착수 때(2026-12-11) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `b34e64eb9` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 작업 단계(2026-12-11 · 조정자 «작업 단계 시작») — 설계 승인(«Q-590 SDD 승인 · 영어 낱말 · 계획 밖 둘 추가») 뒤 코드 단계 |
+| **이 걸음** | 닫았다(2026-12-11 · 들이기 단계 · 조정자 «들이기 단계 시작») — 닻은 완료 항목 파일이 이었다 |
 | **승인** | 2026-12-11 · 사람의 원문 «Q-590 계획 승인 · Q-582 계획 승인 — 모두 권고대로 · Q-582 겹침 허용»(조정자 전달) — 물음 1 ~ 4 권고대로 · 함께 열린 묶음 마 `Q-582`(겹침 허용 · 들이기 순서 라 → 마) |
-| **변경 대상** | 계획 단계 — `documents/Works/en_generator_words_q590/work_plan.md` · `documents/Works/en_generator_words_q590/work_task.md` · `documents/Works/en_generator_words_q590/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계 — `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/struct_words.py` · `scripts/gen_tags.py` · `scripts/gen_undecided.py` · `scripts/gen_module_task.py` · `scripts/gen_traceability.py` · `scripts/gen_completed_index.py`(물음 3 «넣는다») · `scripts/seed_docs.py`(심는 `Traceability.md` 표 머리가 `localize` 로 바뀌는지 작업 단계에서 확인 — 안 바뀌면 고친다) · 시험 `tests/test_struct_words.py` · `tests/test_gen_traceability.py` · `tests/test_gen_tags.py` · `tests/test_file_anchor.py` · `tests/test_undecided.py` · `tests/test_gen_module_task.py` · `tests/test_seed_language.py` · 설계 `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md`(`DD-RM-91`) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 안내 `documents/Guide/system_internals/043_generator_deep_dive.md`(생성기 그림의 표 머리 문장) · Phase 셋 `documents/Implementation/tag_tool/gen_tags/feature_task/phase_64.md` · `documents/Implementation/documentation_system/seed_tool/feature_task/phase_21.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_330.md` 과 그 진입점 색인 `documents/Implementation/tag_tool/gen_tags/feature_task.md` · `documents/Implementation/documentation_system/seed_tool/feature_task.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` · `documents/.doc_provenance.json`(쌍마다 판정 뒤 하나씩).<br>작업 단계에 더함(2026-12-11 · 사람의 원문 «Q-590 SDD 승인 · 영어 낱말 · 계획 밖 둘 추가») — `documents/metrics.md`(«미정» 목록 생성물 — 설계 «미정» 한 줄을 걷어 다시 짓는다) · `scripts/messages/ko.json` · `scripts/messages/en.json`(열쇠 `gen_module_task.table_hint` 만 — 묶음 마도 고치는 파일이다).<br>작업 단계에 더함(2026-12-11 · 사람의 원문 «Q-590 계획 밖 둘 추가 승인») — `tests/test_gen_completed_index.py`(`gen_completed_index.py` 의 짝 시험) · `documents/Guide/system_internals.md`(변경이력 한 줄만 — 검사 코드 표는 묶음 마 몫).<br>들이기 단계 — `documents/Project_Task.md`(«진행 중» 줄 지움 · «예정» 에 `Q-592` 한 행 — 물음 4) · 완료 항목 하나 · `documents/Project_Task/completed_871_900/entry_2026-12-10_q579_en_seed_residue.md`(`Q-590` 닻을 가리키는 곳 — 닫기에서 그 닻이 완료 항목 파일 닻이 되면 `--sync-refs` 가 경로를 붙인다 · 2026-12-11 `--context` 조회 1 파일) · 생성물(`documents/Works/README.md` 색인 · Tag 사전 두 벌 · 완료 색인) |
+| **변경 대상** | 계획 단계 — `documents/Works/en_generator_words_q590/work_plan.md` · `documents/Works/en_generator_words_q590/work_task.md` · `documents/Works/en_generator_words_q590/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계 — `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/struct_words.py` · `scripts/gen_tags.py` · `scripts/gen_undecided.py` · `scripts/gen_module_task.py` · `scripts/gen_traceability.py` · `scripts/gen_completed_index.py`(물음 3 «넣는다») · `scripts/seed_docs.py`(심는 `Traceability.md` 표 머리가 `localize` 로 바뀌는지 작업 단계에서 확인 — 안 바뀌면 고친다) · 시험 `tests/test_struct_words.py` · `tests/test_gen_traceability.py` · `tests/test_gen_tags.py` · `tests/test_file_anchor.py` · `tests/test_undecided.py` · `tests/test_gen_module_task.py` · `tests/test_seed_language.py` · 설계 `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md`(`DD-RM-91`) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 안내 `documents/Guide/system_internals/043_generator_deep_dive.md`(생성기 그림의 표 머리 문장) · Phase 셋 `documents/Implementation/tag_tool/gen_tags/feature_task/phase_64.md` · `documents/Implementation/documentation_system/seed_tool/feature_task/phase_21.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_330.md` 과 그 진입점 색인 `documents/Implementation/tag_tool/gen_tags/feature_task.md` · `documents/Implementation/documentation_system/seed_tool/feature_task.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` · `documents/.doc_provenance.json`(쌍마다 판정 뒤 하나씩).<br>작업 단계에 더함(2026-12-11 · 사람의 원문 «Q-590 SDD 승인 · 영어 낱말 · 계획 밖 둘 추가») — `documents/metrics.md`(«미정» 목록 생성물 — 설계 «미정» 한 줄을 걷어 다시 짓는다) · `scripts/messages/ko.json` · `scripts/messages/en.json`(열쇠 `gen_module_task.table_hint` 만 — 묶음 마도 고치는 파일이다).<br>작업 단계에 더함(2026-12-11 · 사람의 원문 «Q-590 계획 밖 둘 추가 승인») — `tests/test_gen_completed_index.py`(`gen_completed_index.py` 의 짝 시험) · `documents/Guide/system_internals.md`(변경이력 한 줄만 — 검사 코드 표는 묶음 마 몫).<br>들이기 단계에 더함(2026-12-11 · 사람의 원문 «Q-590 계획서 둘 추가 승인») — `documents/Implementation/tag_tool/gen_tags/feature_plan.md`(`implements` 에 `DD-RM-91` · `updated`) · `documents/Implementation/documentation_system/seed_tool/feature_plan.md`(`updated`).<br>판 올림(2026-12-11 · 사람의 원문 «Q-590 판 올림 (가)») — `documents/documentation_system/Changelog/change_log_2026-12-11_v8.341_generator_doc_language.md` · `.doccheck.json` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md`.<br>들이기 단계 — `documents/Project_Task.md`(«진행 중» 줄 지움 · «예정» 에 `Q-592` 한 행 — 물음 4) · 완료 항목 하나 · `documents/Project_Task/completed_871_900/entry_2026-12-10_q579_en_seed_residue.md`(`Q-590` 닻을 가리키는 곳 — 닫기에서 그 닻이 완료 항목 파일 닻이 되면 `--sync-refs` 가 경로를 붙인다 · 2026-12-11 `--context` 조회 1 파일) · 생성물(`documents/Works/README.md` 색인 · Tag 사전 두 벌 · 완료 색인) |
 | **제공 · 필요** | 제공 — 구조 낱말표 갈래 `table_head.*`(표 머리 «행 전체» 가 맞을 때만 바꾸는 이름 묶음) · 이름 `label.covers` · `label.not_covers` · `value.traceability.*` · 함수 `struct_words.table_head` · 필요 — `struct_words.written` · `struct_words.localize` · `struct_words.bind_root` · `check_docs.bind_languages`(이미 있다) |
 | **사슬 층** | 설계(`SDD`) 한 층 — `DD-RM-91` 의 두 행을 넓히고 한 행을 더한다(3 절) · 요구 · 운용 · 시험 계획은 고치지 않는다(권고 · 9 절 물음 1) |
 | **사슬 항목** | 고치는 것 `DD-RM-91` · 신설 없음 |
-| **판 올림 예측** | 안 올림 — 규격 문장과 검사기가 바뀌지 않는다 · 확신도: 추정이다(6 절) |
+| **판 올림 예측** | 안 올림 — 규격 문장과 검사기가 바뀌지 않는다 · 확신도: 추정이다(6 절) · 닫기 판정은 `v8.341`(사람의 원문 «Q-590 판 올림 (가)» · [결과 보고](walkthrough.md)<!--r694661762635--> 1.7) |
 | **검사 무게** | 무거움 — 생성기 넷(다섯) · 구조 낱말 모듈 · 시험 일곱 파일 · 설계 문서 하나 · `check_all` 13단계(회귀 시험)가 돈다 |
 | **필요한 번호** | 장부 발급(2026-12-11 · 조정자) — `Phase-tag_tool.gen_tags-64` · `Phase-documentation_system.seed_tool-21` · `Phase-rule_monitoring.doc_checker-330` · `Q-592`(물음 4 의 새 대기열 행) · 완료 차수 1(들이기 때) · 요구 · 시나리오 · 설계 항목 · 시험 항목 신설 0 |
 | **겹침** | 묶음 마 `Q-582` 와 `documents/Guide/system_internals.md` — 같은 파일 다른 자리(라는 변경이력 한 줄 · 마는 검사 코드 표 `D` 범위) · 라가 먼저 들어감(2026-12-11 조정자 확인) · 그 밖에는 이 묶음 혼자다 — `scripts/number_ledger.py` 가 `gen_tags` 의 `alias_issued` · `scan` · `dict_rows` · `history_closed` 를 import 하나 이 묶음은 그 함수를 고치지 않는다(머리글 판 `HEADER` · `EXT_HEADER` 만) · 장부 시험은 회귀 대상으로만 돈다 |
@@ -30,7 +30,7 @@ tag: t601331370697
 
 ---
 
-## 1. 대기열 `Q-590` — 무엇을 바라나 [Q-590]<!--t317952866141-->
+## 1. 대기열 `Q-590` — 무엇을 바라나
 
 **대기열 행의 요지**(행 전문은 커밋 `b34e64eb9` 의 `documents/Project_Task.md`):
 
@@ -159,6 +159,10 @@ tag: t601331370697
 **사람의 답**(2026-12-11 · 조정자 전달): «Q-590 계획 승인 · Q-582 계획 승인 — 모두 권고대로 · Q-582 겹침 허용» — 물음 1 설계만 · 2 `table_head.*` 행 전체가 맞을 때만 · 3 `gen_completed_index` 넣음 · 4 이 묶음 밖 · 새 대기열 `Q-592`(들이기 때 «예정» 에 등록).
 
 ## 변경이력
+
+- **2026-12-11** — 닫았다 — `Q-590` 닻을 완료 880차 파일 닻으로 넘기고 1 절 제목에서 걷었다(Claude Opus 5.5).
+
+- **2026-12-11** — 들이기 단계 «변경 대상» 에 Feature 계획서 둘(사람의 원문 «Q-590 계획서 둘 추가 승인» · Claude Opus 5.5).
 
 - **2026-12-11** — 계획 밖 둘을 «변경 대상» 에 · «겹침» 칸에 묶음 마와 같은 파일 하나(사람의 원문 «Q-590 계획 밖 둘 추가 승인» · Claude Opus 5.5).
 

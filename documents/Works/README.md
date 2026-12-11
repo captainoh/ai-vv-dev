@@ -406,6 +406,7 @@ tag: t489237488650
 | `edition_pushback_notice` | [판을 올린 뒤 «단독 저장소로 보냈나» 를 묻게 한다 — 결과](edition_pushback_notice/walkthrough.md)<!--r278100849229--> | 2026-09-12 |
 | `edition_table_backfill` | [이행표 소급 + 도구의 죽은 이름 걷기](edition_table_backfill/walkthrough.md)<!--r520766800233--> | 2026-09-07 |
 | `edition_trigger_generated` | [판 올림 환기의 트리거 좁히기](edition_trigger_generated/walkthrough.md)<!--r334426063042--> | 2026-09-10 |
+| `en_generator_words_q590` | [생성기 넷이 en 루트에 한국어 구조 낱말을 쓴다 `Q-590`](en_generator_words_q590/walkthrough.md)<!--r694661762635--> | 2026-12-11 |
 | `en_seed_residue_q579` | [en project seed 의 한국어 · 작성예시 잔재 (`Q-579` · `Q-583` · `Q-584` · `Q-588`)](en_seed_residue_q579/walkthrough.md)<!--r221903671212--> | 2026-12-10 |
 | `entry_prefix_unification` | [`000_` 을 진입점 전용으로](entry_prefix_unification/walkthrough.md)<!--r746502546626--> | 2026-09-06 |
 | `entrypoint_declaration` | [진입점을 «이름» 이 아니라 «선언» 이 말하게 했다](entrypoint_declaration/walkthrough.md)<!--r155645890667--> | 2026-09-06 |
@@ -644,6 +645,7 @@ tag: t489237488650
 | `short_form_trace_id_q563` | [줄임꼴 추적 ID 의 뒤쪽 번호(Q-563)](short_form_trace_id_q563/walkthrough.md)<!--r495419968975--> | 2026-12-04 |
 | `skeleton_result_pointer` | [골격 완료 보고의 «주소» 를 고쳤다](skeleton_result_pointer/walkthrough.md)<!--r494013555461--> | 2026-08-25 |
 | `skeleton_walkthrough_check` | [골격 완료 보고를 잴 것인가](skeleton_walkthrough_check/walkthrough.md)<!--r935111442651--> | 2026-08-23 |
+| `skill_desc_budget_q582` | [skill 설명이 Claude Code 의 skill 목록 예산에 잘리지 않게 줄인다 `Q-582`](skill_desc_budget_q582/walkthrough.md)<!--r593554450447--> | 2026-12-11 |
 | `skill_layer_fill` | [스킬 층 설계 채우기](skill_layer_fill/walkthrough.md)<!--r163712675239--> | 2026-08-14 |
 | `skill_md_anchor_exclusion` | [`SKILL.md` 를 닻 대상에서 빼고 배포했다](skill_md_anchor_exclusion/walkthrough.md)<!--r102346105670--> | 2026-08-23 |
 | `skill_ref_hidden_key` | [열쇠를 숨은 번호로 뒤집는다](skill_ref_hidden_key/walkthrough.md)<!--r657352265007--> | 2026-08-18 |

@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-12-10
+updated: 2026-12-11
 status: draft
 tag: t532428285252
-implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28, DD-TT-13]
+implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28, DD-TT-13, DD-RM-91]
 source:
   - documents/SDD/050_SDD_tag_tool/010_core.md
   - documents/SDD/050_SDD_tag_tool/030_scope_modes.md
@@ -60,6 +60,8 @@ source:
 **접두 제거는 끝났다** — [Phase 19](feature_task/phase_19.md)<!--r811432933846-->(2026-08-22).
 
 ## 변경이력
+
+- **2026-12-11** — [Phase 64](feature_task/phase_64.md)<!--r121539271493--> 를 열고 닫았다 — Tag 사전 머리글 표 머리와 사슬 집계(`gen_traceability`) 표 머리 · 값을 문서 언어로 쓰고 다시 찾을 때는 모든 언어 꼴을 받는다 · `implements` 에 `DD-RM-91`(완료 880차 · 대기열 `Q-590` 닫음 · 판 `v8.341` · Claude Opus 5.5).
 
 - **2026-12-10** — [Phase 63](feature_task/phase_63.md)<!--r317537767994--> 을 열고 닫았다 — 문서 언어가 영어인 루트에서 기록 행(`Change Target` 등)을 알아보게 `check_docs.bind_languages` 로 묶고 `RECORD_ROW` 를 부를 때 읽는다(`DD-TT-03` 이 정본 판정을 `check_docs` 에 둔 것을 되살림 · 완료 876차 · 대기열 `Q-584` 닫음 · 판 `v8.339` · Claude Opus 5.5).
 

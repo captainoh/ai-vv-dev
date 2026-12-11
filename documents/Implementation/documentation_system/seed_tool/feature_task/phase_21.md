@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-12-11
-status: draft
+status: closed
 tag: t618693529403
 ---
 
-## Phase 21 — 구조 낱말표에 생성기 표 머리 갈래를 더한다 (2026-12-11)
+## Phase 21 — 구조 낱말표에 생성기 표 머리 갈래를 더한다 ✅ (2026-12-11)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t618693529403
 | **조율** | [en_generator_words_q590 계획서](../../../../Works/en_generator_words_q590/work_plan.md)<!--r601331370697--> — 병렬 묶음 라(들이기 순서 첫째) |
 | **이행** | 구조 낱말 설계 [DD-RM-91]<!--r358318052856--> 의 «생성기가 쓰고 다시 찾는 표 머리» — 대기열 `Q-590` |
 | **변경 대상** | `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/struct_words.py` · `tests/test_struct_words.py` · 이 파일 · 진입점 색인 |
-| **상태** | 작업 단계 — 들이기 전 |
+| **상태** | **닫았다**(2026-12-11) — 완료 880차 · 판 `v8.341` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas_worker_20261211_4` |
 
 ### 조정 기록
@@ -37,5 +37,7 @@ tag: t618693529403
 - `tests/test_struct_words.py` — 행 전체가 맞으면 바꾼다 · 낱말을 나눠 가진 다른 표는 그대로 · 구분선이 없으면 표 머리가 아니다 · 한국어면 그대로 · 쓰는 꼴과 받는 꼴 · 모든 표의 모든 칸이 두 언어에 있다.
 
 ## 변경이력
+
+- **2026-12-11 (2차)** — 닫았다 — 완료 880차 · 판 `v8.341`(Claude Opus 5.5).
 
 - **2026-12-11** — 열었다 · 코드 · 시험 — 번호는 장부(`Phase-documentation_system.seed_tool-21` · 조정자 전달)(Claude Opus 5.5).

@@ -34,7 +34,7 @@ tag: t330793819567
 - `검사 D70` — 골격 문서(`status: skeleton`)를 재지 않는다. seed 의 작성예시 번호 알림을 걷었다.
 - 낱말 찾기 명령 — `python scripts/struct_words.py --root <루트> --word <낱말>` 이 그 루트의 낱말을 답한다. skill 둘이 그 명령을 가리킨다.
 - `gen_tags` — 언어를 `check_docs.bind_languages` 로 묶고 기록 행 판정을 부를 때 읽는다.
-- 생성기 넷이 en 루트에 한국어 구조 낱말을 쓰는 «쓰기» 축은 대기열 [Q-590]<!--r317952866141--> 로 넘겼다.
+- 생성기 넷이 en 루트에 한국어 구조 낱말을 쓰는 «쓰기» 축은 대기열 [Q-590](entry_2026-12-11_q590_en_generator_words.md)<!--r317952866141--> 로 넘겼다.
 - **사람의 원문**(조정자 전달): «Q-584 나에 넣음 · 위임(사슬 승인 포함)» — 계획 · 설계 · 들이기의 단계 말은 조정자(위임)가 넘겼다.
 - **사슬** — 설계 `DD-RM-91` · `DD-RM-99` · `DD-DS-13` 을 고쳤다. 요구 · 운용 · 시험 계획은 그대로다.
 
@@ -43,5 +43,5 @@ tag: t330793819567
 | 커밋 | `b1992697`(착수) · `d8aeabf2`(설계 층) · `354323a2`(코드 층) · `8ee50f41`(기준 합침) · 들이기 커밋 |
 | 판 | `v8.339` — `검사 D70` 이 재는 범위가 줄고, 머리 줄과 색인 머리를 문서 언어로 쓴다 |
 | Phase | [seed_tool 20](../../Implementation/documentation_system/seed_tool/feature_task/phase_20.md)<!--r581189916446--> · [doc_checker 327](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_327.md)<!--r223951220749--> · [gen_tags 63](../../Implementation/tag_tool/gen_tags/feature_task/phase_63.md)<!--r317537767994--> |
-| 남은 것 | en 의 `MRS` 작성예시 표 둘은 표지가 없는 본문이라 한국어로 남는다 · 생성기 넷의 «쓰기» 축은 [Q-590]<!--r317952866141--> |
+| 남은 것 | en 의 `MRS` 작성예시 표 둘은 표지가 없는 본문이라 한국어로 남는다 · 생성기 넷의 «쓰기» 축은 [Q-590](entry_2026-12-11_q590_en_generator_words.md)<!--r317952866141--> |
 | 병렬 | 그렇다 — 떼어 낸 작업 폴더의 가지 `aas-worker-20261210-7` · 물결 1 · 들이기 순서 셋째(마지막) |

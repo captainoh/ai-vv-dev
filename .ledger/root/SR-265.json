@@ -1,0 +1,9 @@
+{
+  "alias": "SR-265",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261211-5",
+  "issued_at": "2026-12-11T11:16:05",
+  "by": "local_a81ad1a4-ed0d-41c5-a0b1-1ceeae8100ef",
+  "purpose": "Q-582 skill 설명이 목록 예산에 잘려도 무엇·언제가 보인다"
+}

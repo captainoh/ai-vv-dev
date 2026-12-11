@@ -1,0 +1,9 @@
+{
+  "alias": "DD-RM-104",
+  "kind": "DD",
+  "space": "root",
+  "branch": "aas-worker-20261211-5",
+  "issued_at": "2026-12-11T11:16:08",
+  "by": "local_a81ad1a4-ed0d-41c5-a0b1-1ceeae8100ef",
+  "purpose": "Q-582 skill 설명 길이 검사"
+}

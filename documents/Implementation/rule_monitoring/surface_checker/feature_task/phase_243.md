@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-12-11
-status: draft
+status: closed
 tag: t719161316555
 ---
 
-## Phase 243 — 표면 검토가 바뀐 자리 밖 좌표를 «옛 줄» 로 갈라 지적으로 세지 않는다 (2026-12-11)
+## Phase 243 ✅ — 표면 검토가 바뀐 자리 밖 좌표를 «옛 줄» 로 갈라 지적으로 세지 않는다 (2026-12-11)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t719161316555
 | **지킬 요구** | [SR-43]<!--r150995637068-->(위반은 어느 줄인지와 함께) — 요구는 그대로다 |
 | **설계** | [DD-RM-17]<!--r286005509756-->(«줄 하나 — 증분 된다» 는 지적 좌표를 바뀐 줄로 좁힌다) · [DD-RM-18]<!--r507957193423-->(옛 줄 가르기) |
 | **변경 대상** | `scripts/check_surface.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_surface_old_lines.py`(새) · `tests/test_surface_hook.py` · `skills/doc-work/references/worker_side.md` · `skills/doc-coordinate/SKILL.md` · 이 파일 |
-| **상태** | 코드 · 시험 · 안내 끝 — 들이기 기다림 |
+| **상태** | **닫았다**(2026-12-11) — 완료 879차 · 판 그대로 · 사람 «Q-578 SDD 승인» · 조정자 «들이기 단계 시작» |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261211-2` |
 
 ---
@@ -55,6 +55,8 @@ tag: t719161316555
 - `tests/test_surface_hook.py` — `TestOldLinesAreNotFindings` 한 갈래.
 
 ## 변경이력
+
+- **2026-12-11** — 닫았다 — 완료 879차 · 판 그대로 · 조정자 «들이기 단계 시작»(Claude Opus 5.5).
 
 - **2026-12-11** — 코드 · 시험 · 안내 두 곳(Claude Opus 5.5).
 

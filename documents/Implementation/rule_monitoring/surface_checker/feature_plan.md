@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-11-19
+updated: 2026-12-11
 status: draft
 tag: t914266666500
 implements: [DD-RM-16, DD-RM-17, DD-RM-24, DD-RM-18, DD-RM-51, DD-RM-72, DD-RM-93]
@@ -49,6 +49,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-12-11 (`Q-578`)** — [Phase 243](feature_task/phase_243.md)<!--r719161316555--> 을 열고 닫았다(완료 879차) — 표면 검토가 «줄» 범위 물음의 바뀐 자리 밖 좌표를 지적으로 세지 않고 «옛 줄» 로 따로 적는다(조율 [surface_c2_old_lines_q578 계획서](../../../Works/surface_c2_old_lines_q578/work_plan.md)<!--r476517118534-->) (Claude Opus 5.5).
 
 - **2026-11-27** — [Phase 242](feature_task/phase_242.md)<!--r172150082804--> 를 열었다 — 흩기 부모가 «검토자 안» 을 한 번 판정 · 형제에 문서별 상한(조율 [surface_reviewing_marker_pileup](../../../Works/surface_reviewing_marker_pileup/work_plan.md)<!--r432201198277--> · Claude Opus 5.5).
 

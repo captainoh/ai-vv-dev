@@ -1,21 +1,20 @@
 ---
 type: work_plan
 updated: 2026-12-11
-status: draft
+status: closed
 tag: t476517118534
 ---
 
 # 표면 검토 `C2` 가 묶음이 손대지 않은 사슬 문서의 옛 줄을 거듭 짚는다 `Q-578` — 계획
 
-> **계획 승인됨**(2026-12-11 · 사람의 원문 «Q-591 · Q-578 · Q-589 계획 승인 — 모두 권고대로.» · 조정자 전달) — 5 절의 권고 넷 그대로다: (2) · (2-나) · 범위 «줄» 물음 전부 · 화면 한 줄 + `old=K` + 기록.
-> 작업 단계는 «위층부터» — `SDD` 를 먼저 고치고 멈춤 «Q-578 SDD 멈춤» 에서 선 뒤 코드로 간다.
+> **닫았다(2026-12-11)** — 계획 승인 «Q-591 · Q-578 · Q-589 계획 승인 — 모두 권고대로.» · «Q-578 겹침 허용 — 지금 열기» · «Q-578 SDD 승인» — 결과는 [walkthrough](walkthrough.md)<!--r392443836474--> 가 갖는다.
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-578` — 착수 때(2026-12-11) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `44d21e84b` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 작업 단계(2026-12-11 · 조정자 «작업 단계 시작» · Phase 243) — 다음 멈춤 «Q-578 SDD 멈춤» |
-| **변경 대상** | 계획 단계 — `documents/Works/surface_c2_old_lines_q578/work_plan.md` · `documents/Works/surface_c2_old_lines_q578/work_task.md` · `documents/Works/surface_c2_old_lines_q578/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 (2)) — `scripts/check_surface.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_surface_old_lines.py`(새 파일) · `tests/test_surface_hook.py` · `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `skills/doc-work/references/worker_side.md` · `skills/doc-coordinate/SKILL.md` · `documents/Implementation/rule_monitoring/surface_checker/feature_task/phase_243.md`(새 Phase · 장부 발급 243) · `documents/Implementation/rule_monitoring/surface_checker/feature_task.md`(Phase 색인 · 생성기).<br>닫기 — 1 절 닻 Q-578 을 가리키는 documents 쪽 파일은 0건이다(2026-12-11 gen_tags.py 의 --context r279778340076 조회) · 닫기 직전에 다시 조회한다 |
+| **대기열** | `Q-578` — 착수 때(2026-12-11) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 닫을 때(2026-12-11) [879차 완료 항목](../../Project_Task/completed_871_900/entry_2026-12-11_q578_surface_old_lines.md)<!--r279778340076--> 이 그 닻을 이었다 · 등록 때의 행 전문은 커밋 `44d21e84b` 의 `documents/Project_Task.md` 가 갖는다 |
+| **이 걸음** | 닫았다(2026-12-11) — 착수 `0caaec68e` · 계획 `283b6af63` · 설계 `5589c982b` · 코드 `0898867d2` · 기준 합침 `b1e0484e4` · `c529746b0` · 들이기 |
+| **변경 대상** | 계획 단계 — `documents/Works/surface_c2_old_lines_q578/work_plan.md` · `documents/Works/surface_c2_old_lines_q578/work_task.md` · `documents/Works/surface_c2_old_lines_q578/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 (2)) — `scripts/check_surface.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_surface_old_lines.py`(새 파일) · `tests/test_surface_hook.py` · `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `skills/doc-work/references/worker_side.md` · `skills/doc-coordinate/SKILL.md` · `documents/Implementation/rule_monitoring/surface_checker/feature_task/phase_243.md`(새 Phase · 장부 발급 243) · `documents/Implementation/rule_monitoring/surface_checker/feature_task.md`(Phase 색인 · 생성기).<br>들이기(조정자 판단 «변경 계약이 요구하는 자리라 계획서 «변경 대상» 에 더하고 고친다» — 들이기 때 대상 추가) — `documents/Implementation/rule_monitoring/surface_checker/feature_plan.md`(`updated` · 변경이력 한 줄).<br>닫기 — 1 절 닻 Q-578 을 가리키는 documents 쪽 파일은 0건이다(2026-12-11 gen_tags.py 의 --context r279778340076 조회) · 닫기 직전에 다시 조회한다 |
 | **제공 · 필요** | 제공 — `check_surface.py` 의 «옛 줄» 가르기(새 화면 줄 · 회차 표지의 `old=K` 칸 · 기록의 옛 줄 칸) · 메시지 열쇠 `check_surface.old_lines` 계열(이름은 작업 단계에서 확정).<br>필요 — `check_surface.py` 의 `new_lines` · `edited_lines` · `verify` · `left_note` · `ROUND_TAG` · `keep_answer` · `gen_surface_prompt.surface_items`(물음의 범위 칸) · `hooks/surface_check_notice.py` 의 `FINDING`(읽기만 · 고치지 않는다) |
 | **사슬 항목** | `DD-RM-17`(SDD_RM §3.11<!--r286005509756--> «무엇을 넘기나 — 증분») · `DD-RM-18`(SDD_RM §3.11.1<!--r507957193423--> «「바뀐 자리」는 좌표와 따로 간다») — 고친다 · `SR-43` · `SR-44` · `SR-45` 는 고치지 않는다(7 절) |
 | **판 올림 예측** | 안 올림(예측) — 네 갈래가 모두 «아니오» 다(8 절) · 작업 단계 마감에서 다시 판정한다 |
@@ -27,7 +26,7 @@ tag: t476517118534
 
 ---
 
-## 1. 대기열 `Q-578` — 무엇을 바라나 [Q-578]<!--t279778340076-->
+## 1. 대기열 `Q-578` — 무엇을 바라나
 
 **대기열 행의 요지**(등록 2026-12-10 · 행 전문은 커밋 `44d21e84b` 의 `documents/Project_Task.md`):
 
@@ -176,6 +175,8 @@ SDD_RM §3.11(`DD-RM-17`)의 «무엇을 넘기나 — 증분» 표가 판정 �
 작업 단계 커밋을 `git revert` 로 되돌리면 지금 동작(옛 줄도 지적)으로 돌아간다 — 기록의 새 칸은 남아도 읽는 쪽이 없다.
 
 ## 변경이력
+
+- **2026-12-11 (5차)** — 닫았다 — 1 절 제목의 `Q-578` 닻을 879차 완료 항목이 이었다 · 머리 배너 · «대기열» · «이 걸음» 행 · «변경 대상» 에 Feature 계획서 하나(들이기 · Claude Opus 5.5).
 
 - **2026-12-11 (2차)** — 계획 본문 — 원인 · 잰 것 · 방안 비교 · 권고와 정할 것 · 변경 대상 · 사슬 층 · 판 · 번호 · 검증 · 되돌리기(Claude Opus 5.5).
 

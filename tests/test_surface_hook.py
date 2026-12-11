@@ -502,6 +502,25 @@ class TestNoReviewerIsKept(unittest.TestCase):
         self.assertTrue(all(r.get("via") == "hook" for r in rows))
 
 
+class TestOldLinesAreNotFindings(unittest.TestCase):
+    """옛 줄만 있는 회차를 재진입 판정이 «지적» 으로 읽지 않는다 (`Q-578` · [DD-RM-18]).
+
+    🔴 옛 줄 칸은 지적 칸 «뒤» 에 붙고 지적 칸은 옛 줄을 뺀 수다 — `findings=0 old=K` 는 조용해야 한다.
+       옛 줄의 화면 줄은 «지적» 낱말을 쓰지 않는다 — `FINDING_OLD` 가 한국어 옛 줄을 «지적 N» 으로 찾는다.
+    """
+
+    def test_old_field_does_not_wake_finding(self):
+        import check_surface as S
+        for lang in ("ko", "en"):
+            head = MA.rendered("check_surface.round", lang, where="d.md", asked=2, found=0)
+            tag = S.ROUND_TAG.format(doc="d.md", asked=2, found=0)[:-1] + S.OLD_FIELD.format(old=3)
+            old = MA.rendered("check_surface.old_lines", lang, item="C2", lines="L3, L4")
+            for line in (head + "  " + tag, old):
+                self.assertFalse(H.FINDING.search(line) or H.FINDING_OLD.search(line), (lang, line))
+            found = S.ROUND_TAG.format(doc="d.md", asked=2, found=1)[:-1] + S.OLD_FIELD.format(old=3)
+            self.assertTrue(H.FINDING.search(found), lang)   # 지적이 있으면 옛 줄 칸이 붙어도 읽힌다
+
+
 class TestFindRoot(unittest.TestCase):
     def test_finds_repo_root(self):
         here = Path(__file__).resolve().parent

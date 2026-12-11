@@ -992,6 +992,7 @@
   "check_surface.no_rules": "[표면] 판정 규칙을 찾지 못했다 — {skill} · {rel} 이 «검토 없이» 지나갔다",
   "check_surface.not_chain": "[표면] 사슬 문서가 아니다 — 건너뛴다 ({rel})",
   "check_surface.nothing_new": "[표면] 새로 볼 줄이 없다 — 건너뛴다 ({rel})",
+  "check_surface.old_lines": "  [옛 줄] {item} {lines} — 이번에 바뀐 자리 밖이라 세지 않는다(이 묶음이 손대지 않은 줄)",
   "check_surface.passed_unreviewed": "[표면] {why} — {rel} 이 «검토 없이» 지나갔다",
   "check_surface.rerun_hint": "[표면] 검토 없음 — 지적 0 이 아니다. 직접 회차로 다시 돌린다: python {script} --root {root} --file {rel} --timeout {timeout}",
   "check_surface.reviewing_skip": "[표면] 다른 검토가 도는 중 — 건너뛴다 ({rel}) · 상태를 쓰지 않았다. 다음 회차가 다시 묻는다",

@@ -56,6 +56,9 @@ DOC_MARK = "[표면:문서끝]"
 #    문장은 표시 언어를 따라 바뀐다 — 회차 줄은 계측(`measure/count_c2_target`)과 hook `H10` 의 «지적 N» 이,
 #    건너뛴 줄은 hook `H10` 의 거르기가 읽는다. 값(문서 · 물음 수 · 지적 수)도 표지가 싣는다. 바꾸면 읽는 쪽을 함께 고친다.
 ROUND_TAG = "[check_surface:round doc={doc} asked={asked} findings={found}]"
+# 🔴 옛 줄 칸은 «있을 때만» 지적 칸 뒤에 붙인다 (`Q-578` · [DD-RM-18]<!--r507957193423-->) —
+#    지적 칸은 옛 줄을 뺀 수다. 0 이면 붙이지 않아 옛 꼴을 읽는 쪽(측정 · 시험)이 그대로 읽는다.
+OLD_FIELD = " old={old}]"
 SKIP_TAG = "[check_surface:skip]"
 # 🔴 검토자 제한의 기본값 (W18 · 2026-11-14) — 끝난 검토의 최대가 순차 260초 · 동시 4 에서 277초였다.
 #    hook 의 문서별 제한은 이것에 30초를 더한 값이다(hook 쪽 `DOC_SLACK`).
@@ -588,7 +591,9 @@ def rotate_log(f: Path) -> None:
 
 def keep_answer(path: str | None, source: str, judged: str,
                 result: list[tuple], answer: str, text: str = "",
-                repo: str = "", worktree: str = "", asks: dict | None = None) -> None:
+                repo: str = "", worktree: str = "", asks: dict | None = None,
+                shown: str | None = None, changed: set[int] | None = None,
+                old: dict | None = None) -> None:
     """검토가 돈 회차를 남긴다 — 지적 0 은 등급만(`Q-397` · 2026-11-12) · 지적이 있으면 «두 층» (Q-143 · 2026-08-27).
 
     | 층 | 언제 | 무엇 |
@@ -636,7 +641,9 @@ def keep_answer(path: str | None, source: str, judged: str,
         f.parent.mkdir(parents=True, exist_ok=True)
         # 🔴 «좌표» 를 요약층에 담는다 — 원문을 안 남겨도 되짚을 수 있어야 한다.
         #    `BLOCK` 을 재사용한다(사본을 두면 «묻는 형식» 과 «읽는 형식» 이 갈린다).
-        coord = {m.group(1): m.group(3).strip() for m in BLOCK.finditer(answer)} if found else {}
+        #    🔴 좌표는 «보일 답» 에서 — 옛 줄을 뺀 안쪽 좌표다(`Q-578`). 원문(`answer`)은 그대로 싣는다.
+        coord = ({m.group(1): m.group(3).strip() for m in BLOCK.finditer(shown if shown is not None else answer)}
+                 if found else {})
         # 🔴 «시각» 을 남긴다 (`Q-369` · 2026-11-07) — 답 행에 없어 회차의 차례를 행 순서로만 알았다.
         verdict = ([{"item": i, "grade": g, "why": w, "lines": coord.get(i, "")} for i, g, w in result]
                    if found else [{"item": i, "grade": g} for i, g, _ in result])   # 지적 0 — 등급만
@@ -654,6 +661,11 @@ def keep_answer(path: str | None, source: str, judged: str,
                           #    (`Q-421` · 2026-11-13). 통과 항목의 `why` 는 `Yes` · `No` 뿐이라
                           #    검토자의 이유 문장이 원문에만 있다. 지적 0 행은 분모라 싣지 않는다.
                           "answer": answer if found else "",
+                          # 🔴 바뀐 줄 집합과 옛 줄 좌표 (`Q-578` · [DD-RM-18]<!--r507957193423-->) — 증분 회차에만.
+                          #    전수 회차는 가르지 않으므로 키가 없다. 옛 줄이 없어도 집합은 남긴다(왜 0 인지 되짚는다).
+                          **({"changed": line_ranges(changed),
+                              "old": {i: _lines_text(ns) for i, ns in (old or {}).items()}}
+                             if changed else {}),
                           # 🔴 떼어 낸 작업 폴더면 그 이름 (Q-484) — 원래 폴더면 키가 없다
                           **({"worktree": worktree} if worktree else {})}, ensure_ascii=False)
         # 🔴 «덧붙인다» — 통째로 다시 쓰면 두 세션이 같은 `old` 를 읽어
@@ -793,6 +805,80 @@ def asked_head_map(prompt: str) -> dict[str, str]:
 
 
 QUESTION = re.compile(r"^([A-Z]\d)\s+\([^)]*\)\s+(.+)$", re.M)
+SCOPE = re.compile(r"^([A-Z]\d)\s+\((\S+) 범위\)", re.M)   # 물음 줄의 범위 칸 — 꼴은 `gen_surface_prompt` 가 정본
+LINE_SCOPE = "줄"
+OLD_WHY = "옛 줄"      # 바뀐 자리 밖 좌표만 댄 물음 — 지적이 아니다(`Q-578`)
+
+
+# ── 옛 줄 가르기 (`Q-578` · [DD-RM-18]<!--r507957193423-->) ──────────────
+#   🔴 검토자는 본문 전체를 받아 손대지 않은 옛 문장을 짚을 수 있다 — 그 좌표를 지적으로 세면
+#      멈춤 보고마다 «이 묶음에서 고치지 않음» 을 가려 읽는다. 버리지는 않는다([ADR-0021 §2.1]<!--r825763168345-->).
+def asked_scopes(prompt: str) -> dict[str, str]:
+    """물음 번호 → 범위 칸(`줄` · `절` · `문서`)."""
+    return dict(SCOPE.findall(prompt))
+
+
+def _lines_text(nums: list[int]) -> str:
+    return ", ".join(f"L{n}" for n in nums)
+
+
+def split_old(root: Path, rel: str, layer: str, result: list[tuple], answer: str,
+              scopes: dict[str, str], changed: set[int] | None) -> tuple[list[tuple], dict, str]:
+    """«줄» 범위 물음의 `Yes` 좌표를 바뀐 줄 집합 안과 밖으로 가른다 → (결과, 옛 줄, 보일 답).
+
+    - 안이 하나라도 있으면 안 좌표만으로 다시 대조한다 — 밖 좌표는 옛 줄로 따로 남긴다.
+    - 밖만 있으면 `(물음, "통과", OLD_WHY)` — 지적 수에서 빠진다(`keep_answer` 의 셈과 같은 선).
+    - `오류` · `No` · «절» · «문서» 범위 · `changed` 가 없는 회차(전수)는 그대로 둔다.
+    «보일 답» 은 좌표를 안쪽만 남긴 답이다 — 화면 절 접기 · 상태 · 기록 좌표가 이것을 읽는다.
+    """
+    if not changed:
+        return result, {}, answer
+    got = {m.group(1): (m.group(2), [int(x) for x in re.findall(r"L(\d+)", m.group(3))])
+           for m in BLOCK.finditer(answer)}
+    old: dict[str, list[int]] = {}
+    keep: dict[str, list[int]] = {}
+    out = []
+    for item, grade, why in result:
+        judge, nums = got.get(item, ("", []))
+        if grade == "오류" or judge != "Yes" or scopes.get(item) != LINE_SCOPE:
+            out.append((item, grade, why))
+            continue
+        inside = [n for n in nums if n in changed]
+        outside = [n for n in nums if n not in changed]
+        if not outside:
+            out.append((item, grade, why))
+            continue
+        old[item] = outside
+        keep[item] = inside
+        out.append((item, grade, why) if inside else (item, "통과", OLD_WHY))
+    narrowed = [i for i, ns in keep.items() if ns]
+    if narrowed:
+        # 🔴 안 좌표만으로 «다시» 대조한다 — 후보 밖 판정이 밖 좌표에 끌려 남지 않게.
+        again = {r[0]: r for r in verify(root, rel, layer, narrowed, "\n".join(
+            f"ITEM {i} JUDGE Yes LINES {_lines_text(keep[i])}" for i in narrowed))}
+        out = [again.get(r[0], r) for r in out]
+
+    def shrink(m: re.Match) -> str:
+        if m.group(1) not in keep:
+            return m.group(0)
+        # 🔴 빈 칸으로 두지 않는다 — `BLOCK` 의 `LINES\s+` 가 줄바꿈을 넘어 다음 줄을 좌표로 읽는다.
+        return f"ITEM {m.group(1)} JUDGE {m.group(2)} LINES {_lines_text(keep[m.group(1)]) or '-'}"
+    return out, old, BLOCK.sub(shrink, answer)
+
+
+def line_ranges(nums) -> str:
+    """줄 번호 → `3,336-338` 꼴 — 기록 행이 커지지 않게 접는다."""
+    parts, run = [], []
+    for n in sorted(set(nums)):
+        if run and n == run[-1] + 1:
+            run.append(n)
+            continue
+        if run:
+            parts.append(f"{run[0]}-{run[-1]}" if len(run) > 1 else str(run[0]))
+        run = [n]
+    if run:
+        parts.append(f"{run[0]}-{run[-1]}" if len(run) > 1 else str(run[0]))
+    return ",".join(parts)
 
 
 def _judge_output(code: int, stdout: str, stderr: str) -> tuple[bool, str]:
@@ -1333,11 +1419,15 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     # 🔴 줄 목록은 «이번 편집» 이 있으면 그 줄을 싣는다 (`Q-369` · 2026-11-07) — 물음 집합이 바뀐 첫 회차처럼
     #    새 줄이 편집보다 많으면 파일 순서로 자를 때 앞머리만 가리킨다([SDD_RM §3.11.1]<!--r507957193423--> «규칙이 바뀌면 전부 다시 본다»).
     #    이번 편집이 없으면 파일 순서다 — 커밋한 뒤 직접 부른 회차 · git 이 답하지 못한 회차.
-    spot = []
+    spot, changed = [], set()
     if not sweep:
         nums = [n for n, _ in fresh]
         edited = edited_lines(root, rel)
-        spot = ([n for n in nums if n in edited] or nums)[:SPOT_MAX]
+        # 🔴 옛 줄을 가르는 집합은 «자르기 전» 이다 (`Q-578` · [DD-RM-18]<!--r507957193423-->) —
+        #    상한으로 자른 목록으로 가르면 상한 뒤의 바뀐 줄 위반이 옛 줄로 빠진다.
+        whole = [n for n in nums if n in edited] or nums
+        changed = set(whole)
+        spot = whole[:SPOT_MAX]
     if spot:
         head = f"{coord} — " if coord else ""
         prompt += "\n\n## 이번에 바뀐 자리\n\n" + f"{head}줄 {spot}\n"
@@ -1392,6 +1482,8 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
 
     asked = re.findall(r"^([A-Z]\d)\s+\(", prompt, re.M)
     result = verify(root, rel, layer, asked, out)
+    # 🔴 «줄» 범위 물음의 옛 줄을 지적에서 뺀다 (`Q-578`) — 전수 회차는 `changed` 가 비어 그대로다.
+    result, old, shown = split_old(root, rel, layer, result, out, asked_scopes(prompt), changed)
     bad = [r for r in result if r[1] != "통과"]
     yes = [r for r in result if r[1] == "통과" and r[2] == "Yes"]
     # 🔴 «절» 을 붙여 보인다 — 판정은 줄이고 화면만 접는다 (334차).
@@ -1406,26 +1498,33 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     #    (실측 2026-09-05: 네 회차가 한 화면에 나와 좌표를 «판정 대상» 기준으로 오독했다).
     #    🔴 정보가 없던 것이 아니라 «늦게» 왔다 — 순서만 바꾼다.
     found = len(bad) + len(yes)
+    tag = ROUND_TAG.format(doc=rel, asked=len(asked), found=found)
+    old_count = len({n for ns in old.values() for n in ns})
+    if old_count:
+        tag = tag[:-1] + OLD_FIELD.format(old=old_count)
     print(DL.t("check_surface.round", where=where, asked=len(asked), found=found)
-          + left_note(text, entry, digest) + "  " + ROUND_TAG.format(doc=rel, asked=len(asked), found=found))
+          + left_note(text, entry, digest) + "  " + tag)
     asks = asked_head_map(prompt)
     if asks:                               # 🔴 무엇을 물었나 — 요약 줄 «바로 아래» 한 줄 (Q-492)
         print(DL.t("check_surface.asked", heads=asked_heads(prompt)))
     for item, grade, why in bad + yes:
-        at = fold_sections(out, item, smap)
+        at = fold_sections(shown, item, smap)
         print(f"  [{screen_label(grade)}] {item}{' ' + at if at else ''} — {why}")
-    keep_answer(log, rel, rel, result, out, text, repo, worktree=wt, asks=asks)
+    for item, nums in old.items():         # 🔴 옛 줄은 물음마다 한 줄 — «지적» 낱말을 쓰지 않는다 (hook `FINDING_OLD`)
+        print(DL.t("check_surface.old_lines", item=item, lines=_lines_text(nums)))
+    keep_answer(log, rel, rel, result, out, text, repo, worktree=wt, asks=asks,
+                shown=shown, changed=changed, old=old)
     if defer_state:
         # 🔴 전수 fan-off 회차에서는 «부모가» 한 번에 쓴다 (2026-09-10).
         #    자식마다 상태를 통째로 쓰면 «마지막 하나만» 남는다 —
         #    각자 자기 시점에 읽은 것을 되쓰기 때문이다.
         #    표지로 알리고 저장은 넘긴다. 경위: `Works/check_parallelism` Phase D
-        keys = " ".join(sorted(answer_flagged(text, out)))
+        keys = " ".join(sorted(answer_flagged(text, shown)))
         print(f"{STATE_MARK} {rel}" + (f"\t{keys}" if keys else ""))
     elif unreadable:
         print(DL.t("check_surface.state_not_written", why=unreadable))
     else:
-        why = update_state(root, [(rel, digest, answer_flagged(text, out))])
+        why = update_state(root, [(rel, digest, answer_flagged(text, shown))])
         if why:
             print(DL.t("check_surface.state_not_written", why=why))
             keep_failure(log, rel, rel, DL.t("check_surface.fail.state_not_written", detail=why), len(prompt), len(fresh),

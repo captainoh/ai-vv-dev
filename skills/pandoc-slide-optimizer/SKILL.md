@@ -1,7 +1,6 @@
 ---
 name: pandoc-slide-optimizer
-description: >-
-  Optimizes slide layouts in Pandoc markdown files to fit a user-defined line range per slide by grouping sections under a unified heading, supporting customizable slide levels (Version 8). Use when restructuring a Pandoc Markdown deck so each slide's line count stays within a min/max range, optionally generating a PPTX.
+description: "Fit each slide of a Pandoc Markdown deck into a line range by grouping sections under one heading, with a configurable slide level. Use when restructuring a Pandoc Markdown deck so each slide's line count stays within a min/max range, optionally producing a PPTX. 사용 시점 — Pandoc 슬라이드의 장마다 줄 수를 맞출 때."
 ---
 
 # Pandoc Slide Optimizer (Version 8)

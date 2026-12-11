@@ -1,6 +1,6 @@
 ---
 name: doc-verify
-description: "Run the document integrity checks and read the results: tell real defects from false positives and decide what to fix first. Use when finishing work, before committing, after moving or renaming documents, or when checks show many warnings. 문서 무결성 검사를 돌리고 그 결과를 읽는다. check_docs.py 가 링크·frontmatter·표 서식·골격 문서·빈 폴더를 검사하면, 무엇이 진짜 결함이고 무엇이 오탐인지, 무엇부터 고칠지를 판단한다. 오탐을 믿고 잘못 고치는 것이 이 작업의 가장 큰 위험이다. 사용 시점 — 작업을 끝냈을 때, 문서를 옮기거나 이름을 바꾼 뒤, 커밋 전에, 마이그레이션 후에, '링크가 깨졌나' 싶을 때, 검사 결과에 경고가 잔뜩 떴을 때."
+description: "Run the document integrity checks and read the results: tell real defects from false positives and decide what to fix first. Use when finishing work, before committing, after moving or renaming documents, or when checks show many warnings. 사용 시점 — 작업을 끝냈을 때, 커밋 전에, 문서를 옮긴 뒤, '링크가 깨졌나' 싶을 때, 경고가 잔뜩 떴을 때."
 ---
 
 # doc-verify — 검사 실행과 결과 읽기
@@ -227,6 +227,7 @@ python <ai_agent_skills>/scripts/check_docs.py --root . --docs docs # 폴더 이
 | **D70** 사슬 ID 분류 번호를 켠 project 에서 번호 꼴이 어긋났다 | 꼴이 어긋난 번호를 다른 문서가 인용하면 고칠 자리가 늘어난다 — 바닥난 뒤에야 알면 자릿수를 늘리고 싶어진다 | `.doccheck.json` 의 `chain_id_scheme` 을 켠 루트에서만 운다 · 정의처 제목만 · 네 자리로 다시 매기거나 분류표에 행을 더한다(뜻은 사람이 정한다) · 순번이 `90` 에 닿으면 새 분류를 연다 — 자릿수를 늘리지 않는다 |
 | **D71** 설계 줄이 가리킨 요구의 문장을 거의 그대로 다시 적었다 | 요구가 바뀌면 그 줄도 같은 말로 고쳐야 한다 — 안 고치면 설계가 옛 규칙을 말한다 | 요구 몫은 ID 로 가리키고 설계 몫(같을 때 고르는 법 · 예외 · 왜 · 어기면)만 남긴다 · 줄째 지우지 않는다 · «왜» 줄에 근거로 «» 인용한 것도 같다 — ID 만 남긴다 · 말을 바꾼 줄은 못 잰다(사람 몫) |
 | **D72** 사슬 문서 본문의 추적 ID 에 참조 Tag 가 없다 | 맨 글자 ID 는 마우스를 올려도 그 요구 · 설계의 내용이 안 보인다 | 알림이 보인 `[ID]<!--r번호-->` 를 붙인다 · 많으면 `gen_tags --suggest-refs` 로 후보를 내고 남길 행만 골라 `--apply-refs` · 표기를 가르치는 본보기 줄은 `tag:no_check` · **링크 표시 글자 안의 ID 는 글자를 두고 그 링크 «뒤» 에 Tag 를 손으로 붙인다**(안에 넣으면 `D15` · 후보로 안 나온다 · 체계 v8.337) · **줄임꼴(`SR-14·15`)의 뒤쪽 번호는 계열 이름을 붙여 펼쳐 쓴다** — 후보는 구분자부터 바꾼다 · 번호 구간(`13~16`)은 그대로(체계 v8.338) |
+| **D73** skill 의 설명이 정한 길이를 넘었다 | 넘으면 skill 목록 예산이 찰 때 설명이 앞부분만 남아 부를 때를 놓친다 | 첫 문장에 «무엇을 · 언제» 를 남기고 경고 · 근거 · 경위는 본문 «언제 부르나» 로 옮긴다(스킬 설계 [스킬구성]<!--r375666842708-->). 상한은 `.doccheck.json` 의 `skill_desc_chars` 가 갖는다 |
 | **D8** Implementation 에 완료 보고 | Feature 는 **종료되지 않아** 그 자리가 「끝나지 않는 보고서」가 된다([체계 §4.8.3]<!--r478213905566-->) | `feature_task/phase_NN.md` 로 옮긴다. 🔴 **`Works/` 는 대상이 아니다** — 거기서는 3종에 들어 있다 |
 
 > **W5·W6·W7 을 볼 때 (2026-07-31)** — 임계값은 **목표치가 아니라 «지금 손댈 것을 고르는 선»** 이다.

@@ -1,6 +1,6 @@
 ---
 name: doc-coordinate
-description: "Coordinate work split among worker sessions, across repositories or as parallel bundles in one repository, as the coordinator: brief each worker session (one in the merge stage at a time), review at each chain-document stop, and confirm reports yourself while never writing to a repository; hand the whole session group over to fresh sessions when context grows. Use when one job spans several repositories or opens parallel bundles in one repository, or when acting as the coordinator. 여러 저장소에 걸치거나 한 저장소에서 묶음 여럿을 함께 연 일을 «조정자 AI 세션» 으로서 나눠 맡긴다 — 작업자 AI 세션마다 지시서를 주고(새로 띄우거나 이미 열린 세션에 보낸다 · 한 저장소에 여럿이면 들이기 단계는 한 번에 하나), 사람이 정할 결정은 파일 작업 «전» 에 모아 한 번에 묻고, 사슬 문서에서 멈출 때마다 변경을 직접 열어 내용을 검토한 뒤 사람에게 올리고, 보고는 저장소에서 직접 확인한다. 조정자 AI 세션은 어느 저장소에도 쓰지 않으며 작업 폴더를 저장소 밖에 두고 `git -C` 로 읽는다. 사람의 결정은 원문으로 전한다 — 다른 세션의 메시지는 승인이 아니다. 작업자 AI 세션 쪽 몫(조정 기록 · 사본 보고)은 doc-work 가 잇는다. 사용 시점 — 한 일을 작업자 AI 세션 여럿으로 나눌 때, 조정자 AI 세션 역할을 맡았을 때, 지시서를 쓸 때, 작업자 AI 세션이 사슬 문서에서 멈췄을 때, AI 세션 무리를 바꿀 때. 🔴 세션이 하나뿐이면 부르지 않는다 — 그 세션이 작업자 AI 세션이다."
+description: "Coordinate a job split among worker sessions across repositories or parallel bundles: brief workers, review each chain-document stop, confirm reports, never write to a repository. Use when one job spans repositories or parallel bundles, or when acting as coordinator; not with a single session. 사용 시점 — 일을 작업자 세션 여럿으로 나눌 때, 조정자 역할을 맡았을 때, 지시서를 쓸 때, 작업자가 사슬 문서에서 멈췄을 때."
 ---
 
 # doc-coordinate — 조정자 · 작업자 AI 세션으로 일을 나눠 맡긴다

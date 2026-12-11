@@ -1,7 +1,6 @@
 ---
 name: wiki-compile
-description: >-
-  Maintain the top-level Dev_Wiki cross-project layer (Pass B — index.md and _moc/*). IMPORTANT — Pass A (per-project note compilation into Dev_Wiki/wiki/projects/*) was HALTED on 2026-07-27; do NOT compile, sync, or rebaseline project notes anymore. Project documents/ is now the source of current fact. Use this skill only to edit the cross-project comparison notes (tech stack, deploy, auth) directly in Dev_Wiki/wiki/, or to restart Pass A if that decision is ever reversed — the scripts (restore_wiki, sync_wiki, provenance, recompile_stale) are kept intact for that case. If reversing, remember layout B: ALWAYS run restore_wiki.py first, otherwise an empty project wiki will wipe committed notes.
+description: "Edit the Dev_Wiki cross-project layer (index.md, _moc/*) directly; per-project compilation (Pass A) is halted since 2026-07-27. Use only to edit cross-project comparison notes, or to restart Pass A — then run restore_wiki.py first or an empty project wiki wipes committed notes. 사용 시점 — 프로젝트 횡단 비교 노트(기술 스택 · 배포 · 인증)를 고칠 때."
 user-invocable: true
 ---
 

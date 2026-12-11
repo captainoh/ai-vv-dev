@@ -23,10 +23,15 @@ tag: t935391190076
 | 계획 | 승인 — 사람의 원문 «Q-590 계획 승인 · Q-582 계획 승인 — 모두 권고대로 · Q-582 겹침 허용» | 재 본 것 · 세 안 · 설명의 꼴 · 사슬 층 · 물음 넷(모두 권고대로) |
 | 요구 층 | 승인 — 사람의 원문 «Q-582 SyRS 승인 · 원천 표 대상 추가» | `SR-265` 신설(`SR-202` 옆 · 가르는 문장) · `Traceability.md` §4.1 `OC-0001` 행 · `SyRS` 변경이력 · `§7` 원천 표 한 행 |
 | 설계 층 | 승인 — 사람의 원문 «Q-582 SDD 승인 · 계획 밖 하나 추가» | `SDD_skills §1.1` `description` 행(첫 문장 «무엇을 · 언제» · `when_to_use` 없음) · `DD-RM-104`(`검사 D73` · 감시 설계 §2.4) · 문턱 열쇠 `skill_desc_chars` · `Traceability.md` §4.2 한 행 · 두 설계 변경이력 |
-| 코드 · skill · 안내 · 규격 | 기다림 | Phase `doc_checker-331` · `doc_procedure-320` |
+| 코드 · skill · 안내 · 규격 | 끝 — 작업 단계 마침(들이기 전) · 계획 밖 둘은 사람 승인 «Q-582 계획 밖 feature_plan 추가 · doc-verify §3 행 승인» | [Phase 331](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_331.md)<!--r315482627443--> `검사 D73` · 시험 · 규격 행 · 안내 / [Phase 320](../../Implementation/skills/doc_procedure/feature_task/phase_320.md)<!--r615279884638--> skill 설명 20 개 · `workflow.md` 5.1 |
 | 문서 · 닫기 · 들이기 | 기다림 | 들이기는 한 번에 하나(묶음 라 `Q-590` 과 차례) |
 
 ## 조정 기록
+
+- **2026-12-11 (7)** — 조정자 AI 세션 지시: «묶음 마 — 사람의 답: «Q-590 계획서 둘 추가 승인 · Q-582 계획 밖 feature_plan 추가 · doc-verify §3 행 승인»(2026-12-11)».
+  사람의 원문(이 묶음 몫) «Q-582 계획 밖 feature_plan 추가 · doc-verify §3 행 승인».
+  조정 쪽 알림(사람의 원문이 아님): 묶음 라가 들이기 중(첫째) · 그 뒤 `main` 합침 · 들이기 단계 시작은 조정자가 보낸다.
+  결과: «변경 대상» 에 `doc_checker/feature_plan.md` · `doc-verify` 칸 고침 · `implements` 에 `DD-RM-104` · 작업 단계 커밋 → 작업 단계 마침 보고.
 
 - **2026-12-11 (6)** — 조정자 AI 세션 지시: «묶음 마 — 사람의 답: «Q-582 SDD 승인 · 계획 밖 하나 추가»(2026-12-11)».
   사람의 원문 «Q-582 SDD 승인 · 계획 밖 하나 추가».

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""`검사 D62` · `D63` · `D64` — 새로 알리는 검사 셋 (`Q-392` · `Q-384` · 묶음 `W10`).
+"""`검사 D62` · `D63` · `D64` — 새로 알리는 검사 셋 (`Q-392` · `Q-384` · 묶음 `W10`) · 같은 자리의 `D73`(`Q-582`).
 
-설계: [DD-RM-73]<!--r429803589467--> · [DD-RM-74]<!--r607084416161--> · [DD-RM-75]<!--r499009739818-->.
-요구: [SR-200]<!--r590622385998--> · [SR-201]<!--r764669897629--> · [SR-202]<!--r483518776005-->.
+설계: [DD-RM-73]<!--r429803589467--> · [DD-RM-74]<!--r607084416161--> · [DD-RM-75]<!--r499009739818--> · [DD-RM-104]<!--r489399932377-->.
+요구: [SR-200]<!--r590622385998--> · [SR-201]<!--r764669897629--> · [SR-202]<!--r483518776005--> · [SR-265]<!--r949490439210-->.
 요구의 검증 칸을 그대로 짝으로 둔다.
 """
 from __future__ import annotations
@@ -193,4 +193,74 @@ def test_D64_편집_순간과_일괄_검사가_같다(tmp_path: Path):
     th = C.Thresholds(skill_read_bytes=400)
     one = [(x.code, x.message) for x in C.run_one(tmp_path, p, th) if x.code == "D64"]
     allr = [(x.code, x.message) for x in C.run(tmp_path, "skills", th) if x.code == "D64"]
+    assert one and one == allr
+
+
+# ── D73 — skill 설명의 길이 ([DD-RM-104]<!--r489399932377-->) ─────────────────
+
+def _skill_desc(tmp: Path, name: str, desc_lines: list[str], sub: str = "SKILL.md") -> Path:
+    return _w(tmp / "skills" / name / sub, ["---", f"name: {name}", *desc_lines, "---", "", "# s", ""])
+
+
+def _d73_one(tmp: Path, p: Path, cap: int) -> list:
+    doc = C.load(p, tmp)
+    return [x for x in C.check_skill_desc(doc, C.Thresholds(skill_desc_chars=cap)) if x.code == "D73"]
+
+
+def test_D73_상한을_넘기면_skill_글자_수_상한을_보인다(tmp_path: Path):
+    p = _skill_desc(tmp_path, "big", ['description: "' + "가" * 41 + '"'])
+    got = _d73_one(tmp_path, p, 40)
+    assert len(got) == 1
+    assert "big" in got[0].message and "41" in got[0].message and "40" in got[0].message
+
+
+def test_D73_상한_이하는_침묵한다(tmp_path: Path):
+    p = _skill_desc(tmp_path, "ok", ['description: "' + "a" * 40 + '"'])
+    assert _d73_one(tmp_path, p, 40) == []
+
+
+def test_D73_바이트가_아니라_글자로_잰다(tmp_path: Path):
+    p = _skill_desc(tmp_path, "ko", ['description: "' + "가" * 40 + '"'])   # 120 바이트 · 40 글자
+    assert _d73_one(tmp_path, p, 40) == []
+
+
+def test_D73_블록_값도_이어_읽는다(tmp_path: Path):
+    p = _skill_desc(tmp_path, "blk", ["description: >-", "  " + "a" * 30, "  " + "b" * 30])
+    doc = C.load(p, tmp_path)
+    assert C.skill_description(doc) == "a" * 30 + " " + "b" * 30
+    assert len(_d73_one(tmp_path, p, 60)) == 1
+
+
+def test_D73_설명이_없으면_침묵한다(tmp_path: Path):
+    p = _skill_desc(tmp_path, "none", [])
+    assert _d73_one(tmp_path, p, 1) == []
+
+
+def test_D73_곁_문서와_skills_밖은_침묵한다(tmp_path: Path):
+    side = _skill_desc(tmp_path, "s", ['description: "' + "a" * 99 + '"'], sub="references/x.md")
+    assert _d73_one(tmp_path, side, 10) == []
+    out = _w(tmp_path / "documents" / "x" / "SKILL.md", _fm("reference", ['description: "' + "a" * 99 + '"']))
+    assert _d73_one(tmp_path, out, 10) == []
+
+
+def test_D73_기본_상한이_있다():
+    assert C.Thresholds().skill_desc_chars > 0
+
+
+def test_D73_설정_파일로_상한을_바꾼다(tmp_path: Path):
+    (tmp_path / C.CONFIG_NAME).write_text('{"skill_desc_chars": 120}', encoding="utf-8")
+    assert C.Thresholds.load(tmp_path, {}).skill_desc_chars == 120
+
+
+def test_D73_skills_가_없는_저장소는_침묵한다(tmp_path: Path):
+    _w(tmp_path / "documents" / "a.md", _fm("reference") + ["# a", ""])
+    th = C.Thresholds(skill_desc_chars=1)
+    assert [x for x in C.run(tmp_path, "documents", th) if x.code == "D73"] == []   # skills 축은 돌지 않는다
+
+
+def test_D73_편집_순간과_일괄_검사가_같다(tmp_path: Path):
+    p = _skill_desc(tmp_path, "big", ['description: "' + "a" * 50 + '"'])
+    th = C.Thresholds(skill_desc_chars=40)
+    one = [(x.code, x.message) for x in C.run_one(tmp_path, p, th) if x.code == "D73"]
+    allr = [(x.code, x.message) for x in C.run(tmp_path, "skills", th) if x.code == "D73"]
     assert one and one == allr

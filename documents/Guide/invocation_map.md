@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-10
+updated: 2026-12-11
 status: reviewed
 tag: t888072314972
 source:
@@ -193,7 +193,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 
 |OC|무엇을 묻나|진입점|
 |---|---|---|
-|`OC-0001`|요구에서 산출물까지|`gen_traceability` · 층별 skill 넷 · `검사 D71`(설계 줄의 요구 되풀이)|
+|`OC-0001`|요구에서 산출물까지|`gen_traceability` · 층별 skill 넷 · `검사 D71`(설계 줄의 요구 되풀이) · `검사 D73`(skill 설명의 길이)|
 |`OC-0002`|지금 어디까지 왔나|`hook H1`(시작) · `hook H4`(종료)|
 |`OC-0003`|그때 왜 그렇게 했나|`check_doc_staleness`|
 |`OC-0004`|내 요구가 어디까지 갔나|`gen_traceability` · `검사 D13` · `검사 L2`|
@@ -548,6 +548,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-11** — 시나리오 → 진입점 표의 `OC-0001` 행에 `검사 D73`(skill 의 설명이 정한 길이를 넘었다). 경위: 대기열 `Q-582` · Phase 331(Claude Opus 5.5).
 
 - **2026-12-10 (2차)** — «분류 번호를 켠 project 에서 번호를 매긴다» 행에 장부의 `reserve --category` 를 더했다. 경위: 대기열 `Q-554` · Phase 325(Claude Opus 5.5).
 

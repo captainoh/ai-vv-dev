@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-07-30
+updated: 2026-12-11
 status: reviewed
 tag: t812776368279
 source: [install/sync_all.ps1, install/install.ps1, manifest.yaml]
@@ -111,6 +111,7 @@ skills/<new_skill>/{SKILL.md, scripts/} 생성
 ```
 
 - 스킬 등록 시 **`manifest.yaml` 도 함께 본다** — 등록 절차는 각 `SKILL.md` 가 정본이다
+- `description` 은 첫 문장에 «무엇을 · 언제» 를 담고 상한 안에 둔다 — 꼴은 스킬 설계 [스킬구성]<!--r375666842708-->, 길이는 `검사 D73` 이 잰다(skill 목록 예산이 넘치면 설명이 앞부분만 남는다 · 2026-12-11)
 
 ### 5.2 포맷이 다른 자산(transform) 빌드 — 단방향·온디맨드 [workflow §5.2]<!--t632889912168-->
 
@@ -154,6 +155,8 @@ SoT(예: agents/foo.md) 수정
 ---
 
 ## 변경이력
+
+- **2026-12-11** — 5.1 절에 `description` 의 꼴과 길이(스킬 설계 «스킬구성» · `검사 D73`)를 가리키는 한 줄을 더했다. 경위: 대기열 `Q-582` · Phase 320(Claude Opus 5.5).
 
 - **2026-07-30** — 최초 작성. `guide_extraction` 1단계.
   원천은 **저장소 루트 `README.md` §일상 워크플로 · 설계 문서 §5.2~§5.5** 다.

@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-10-27
+updated: 2026-12-11
 status: reviewed
 tag: t423836016114
 ---
@@ -93,7 +93,7 @@ tag: t423836016114
 |---|---|
 | 위치 | 개인 `~/.claude/skills/<name>/SKILL.md` · 프로젝트 `.claude/skills/...` · 플러그인 `<plugin>/skills/<name>/SKILL.md` |
 | 포맷(실측) | YAML frontmatter `name`, `description` (+선택 `version`, `allowed-tools`, `user-invocable`) + 마크다운 본문, 선택 `scripts/`·`references/` |
-| 찾는 법 | 시작 시 위 경로 스캔. **frontmatter의 `name`+`description`만 항상 컨텍스트 로드**(본문 미로드) |
+| 찾는 법 | 시작 시 위 경로 스캔. **frontmatter의 `name`+`description`만 항상 컨텍스트 로드**(본문 미로드) · 그 목록은 예산(문맥의 1% · `skillListingBudgetFraction`)이 넘치면 덜 불린 skill 부터 설명을 앞부분만 남기고 자른다(이름은 남는다 · 2026-12-11 공식 문서) — 우리 쪽 상한은 `검사 D73` |
 | 적용 법 | Claude가 작업 맥락이 `description`과 맞으면 **자율적으로** 스킬을 열어 본문/스크립트 사용 (model-invoked) |
 
 ### (2) Agent / 서브에이전트 (Claude가 생성)
@@ -180,6 +180,8 @@ tag: t423836016114
 - Level Up Coding — *A Mental Model for Claude Code: Skills, Subagents, Plugins*: https://levelup.gitconnected.com/a-mental-model-for-claude-code-skills-subagents-and-plugins-3dea9924bf05
 
 ## 변경이력
+
+- **2026-12-11** — «찾는 법» 행에 skill 목록 예산과 설명이 잘리는 차례(2026-12-11 공식 문서)를 더했다. 경위: 대기열 `Q-582`(Claude Opus 5.5).
 
 - **2026-10-27 (2차)** — plugin 이름을 `ai-vv-dev` 로 바꿨다(public_release 결정 11 — 공개 저장소 이름에 맞춘다). 날짜 붙은 옛 기록 줄은 «(현 …)» 로 덧붙였다.
 

@@ -2654,6 +2654,7 @@ UNIVERSAL_CODES = (
     "D55",                 # 대기열 번호는 «저장소» 의 것이다 — 문서 계열과 무관하다
     "D60",                 # 출처는 «수명주기» 로 가른다 — 문서 계열로 답하지 않는다(DD-RM-66)
     "D64",                 # `skills/<이름>/SKILL.md` 라는 «자리» 로 거른다 — 문서 계열이 아니다(DD-RM-75)
+    "D73",                 # 같은 «자리» 의 frontmatter `description` — 문서 계열이 아니다(DD-RM-104)
     "D65",                 # 저장소 루트 파일 하나 — 문서 계열과 무관하다(DD-RM-76)
     "D66",                 # 장치 설정 두 벌 — 문서 계열과 무관하다(DD-RM-77)
     "D69",                 # «수명주기» 로 거른다 — 문서 계열이 아니다(DD-RM-86)
@@ -5392,6 +5393,7 @@ MAX_TASK_ITEM_CHARS = 300        # W8 Project_Task 항목 길이 ([체계 §4.13
 MAX_TASK_STALE_DAYS = 7          # W15 진행 중 항목이 열린 채 며칠인가 (SR-48 · 사용자 결정)
 HANDOFF_STALE_DAYS = 14          # 재개 문서가 열린 채 며칠인가 — `hook H1` (Q-227)
 MAX_SKILL_READ_BYTES = 51500     # D64 SKILL.md 한 번 읽기 상한 25,000 토큰의 바이트 어림 (Q-384 · DD-RM-75 · 추정)
+MAX_SKILL_DESC_CHARS = 400      # D73 skill 설명 글자 수 — 우리 몫의 어림(도구의 한 skill 상한보다 낮게 · Q-582 · DD-RM-104 · 추정)
 MAX_DOC_READ_BYTES = 103000      # D69 고쳐 나가는 문서의 문턱 — 래칫 1차(한 번 읽기 상한의 두 배) · 목표 51,500 (Q-329 · DD-RM-86)
                                  #   🔴 2026-11-17 실측: 상한 그대로면 네 저장소 32 건 · 두 배면 6 건 — 조이는 때는 사람이 정한다
                                  #   🔴 2026-08-02 실측: 최장 647자 · 200자 초과 24줄 / 232줄
@@ -5517,6 +5519,7 @@ class Thresholds:
     #    재는 대상이 다르므로 값이 갈려도 된다. 쓰는 쪽은 검사기가 아니라 hook 이다.
     handoff_stale_days: int = HANDOFF_STALE_DAYS    # 재개 문서의 나이 (Q-227 · [SDD_RM §5.1]<!--r284756006030-->)
     skill_read_bytes: int = MAX_SKILL_READ_BYTES    # D64 — SKILL.md 한 번 읽기 상한의 바이트 ([SDD_RM §5.1]<!--r284756006030-->)
+    skill_desc_chars: int = MAX_SKILL_DESC_CHARS    # D73 — skill 설명이 목록에 실리기에 길다고 볼 글자 수 ([SDD_RM §5.1]<!--r284756006030-->)
     doc_read_bytes: int = MAX_DOC_READ_BYTES        # D69 — 고쳐 나가는 문서가 나눌 만큼 커졌다고 볼 바이트 ([SDD_RM §5.1]<!--r284756006030-->)
     # 🔴 «값 필드가 아니다» — 키마다 어느 단에서 왔나 (SR-72 · [SDD_RM §5.3]<!--r882477268766-->).
     #    설정 파일이 이 이름을 주더라도 받지 않는다(아래 VALUE_FIELDS 가 거른다).
@@ -6963,6 +6966,54 @@ def check_skill_size(doc: Doc, th: "Thresholds") -> list[Finding]:
                     v1=f'{n:,}',
                     v2=f'{int(n * SKILL_TOKENS_PER_BYTE):,}',
                     v3=f'{th.skill_read_bytes:,}')]
+
+
+# ── D73 skill 의 설명이 정한 길이를 넘었다 ([DD-RM-104]<!--r489399932377--> · SR-265 · 2026-12-11) ──
+#   🔴 글자로 잰다 — 설명은 읽기 도구가 아니라 skill 목록에 실리고, 그 예산이 글자로 정해져 있다.
+#   🔴 문서 단위다 — `D64` 와 같은 자리에서 `run` 과 `run_one` 둘 다 부른다.
+#   🔴 «꼴»(첫 문장에 무엇을 · 언제)은 재지 않는다 — 잘려 남는 길이는 관측값이다(DD-RM-104).
+_FM_KEY = re.compile(r"^[A-Za-z_][\w-]*:")
+
+
+def skill_description(doc: Doc) -> str | None:
+    """frontmatter `description` 의 값을 한 문자열로 — 따옴표 한 줄 · 맨 값 · `>` · `|` 블록을 받는다.
+
+    🔴 `doc.frontmatter` 는 «한 줄 = 한 값» 이라 블록 값(`>-`)에서 뒷줄을 잃는다 — 여기서 따로 읽는다.
+    """
+    lines = doc.lines[:doc.fm_end]
+    for i, line in enumerate(lines):
+        if not line.startswith("description:"):
+            continue
+        head = line.split(":", 1)[1].strip()
+        rest = []
+        for nxt in lines[i + 1:]:
+            if _FM_KEY.match(nxt) or nxt.strip() == "---":
+                break
+            rest.append(nxt.strip())
+        if head[:1] in (">", "|"):
+            sep = "\n" if head[0] == "|" else " "
+            return sep.join(x for x in rest if x)
+        if head[:1] in ('"', "'"):
+            q = head[0]
+            body = " ".join([head] + [x for x in rest if x])
+            body = body[1:-1] if body.endswith(q) and len(body) > 1 else body[1:]
+            return body.replace('\\"', '"') if q == '"' else body.replace("''", "'")
+        return " ".join([head] + [x for x in rest if x])
+    return None
+
+
+def check_skill_desc(doc: Doc, th: "Thresholds") -> list[Finding]:
+    """D73 skill 설명이 상한(`skill_desc_chars`)을 넘었다 — 본문 · 곁 문서는 보지 않는다."""
+    if not SKILL_BODY.match(doc.rel):
+        return []
+    desc = skill_description(doc)
+    if desc is None:                     # 빠짐은 이 검사의 몫이 아니다(DD-RM-104 «침묵하는 자리»)
+        return []
+    n = len(desc)
+    if n <= th.skill_desc_chars:
+        return []
+    return [finding("D73.skill_desc_over_limit", doc.rel, 1, DL.t("D73.skill_desc_over_limit_fix"),
+                    v1=doc.rel.split("/")[1], v2=f'{n:,}', v3=f'{th.skill_desc_chars:,}')]
 
 
 # ── D69 고쳐 나가는 문서가 나눌 만큼 커졌다 ([DD-RM-86]<!--r252669589737--> · SR-220 · 2026-11-17) ──
@@ -9610,6 +9661,7 @@ def _run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_alias_target(doc, root)
     out += check_readability(doc, th)
     out += check_skill_size(doc, th)        # D64 — 편집 순간과 일괄 검사가 같은 답 (DD-RM-75)
+    out += check_skill_desc(doc, th)        # D73 — 같은 자리 · 같은 까닭 (DD-RM-104)
     out += check_doc_size(doc, th)          # D69 — 같은 자리 · 같은 까닭 (DD-RM-86)
     out += check_changelog_entry_date(doc)  # W17 — 같은 자리 · 같은 까닭 (DD-RM-96)
     out += check_chain_id_scheme(doc, root)  # D70 — 편집 순간에 hook H2 가 되먹인다 (DD-RM-100)
@@ -9745,6 +9797,7 @@ def _run_docs(root: Path, docs: str, th: Thresholds) -> list[Finding]:
         findings += check_alias_target(doc, root)
         findings += check_readability(doc, th)
         findings += check_skill_size(doc, th)
+        findings += check_skill_desc(doc, th)        # D73 (DD-RM-104)
         findings += check_doc_size(doc, th)          # D69 (DD-RM-86)
         findings += check_changelog_entry_date(doc)  # W17 (DD-RM-96)
         findings += check_chain_id_scheme(doc, root)  # D70 (DD-RM-99)
@@ -9930,7 +9983,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
               "W13", "W14", "W15", "W16", "W17",
-              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69", "D70", "D71", "D72"]
+              "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69", "D70", "D71", "D72", "D73"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 class _CodeDesc(Mapping):
     """검사 코드 → 한 줄 설명 — 문장은 표시 언어 사전의 `<코드>.desc` 다([DD-RM-89]<!--r100471352443-->).

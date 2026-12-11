@@ -1,0 +1,9 @@
+{
+  "alias": "SR-264",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261211-3",
+  "issued_at": "2026-12-11T08:13:44",
+  "by": "local_a81ad1a4-ed0d-41c5-a0b1-1ceeae8100ef",
+  "purpose": "Q-589 req B missing baseline is visible"
+}

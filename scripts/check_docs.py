@@ -8906,7 +8906,12 @@ REQUIRED_CONFIGS = (
     (".gitattributes", "D35.why_gitattributes", False, False),
     ("documents/change_contract.yaml", "D35.why_change_contract", False, False),
     (".surface_check.json", "D35.why_surface_check", True, True),
+    ("documents/.doc_warnings.json", "D35.why_warning_baseline", False, False),
 )
+# 경고 기준선 — 없으면 «늘었나» 판정이 조용히 멎는다 ([SR-264] · [SDD_RM §5.5]<!--r806728040674--> · 2026-12-11).
+#   🔴 알리기는 한다 · 경고 기준선의 «늘었나» 에서만 뺀다 — 쓰는 순간 한 건이 굳고 다음 실행이 «줄었다» 를 찍는다.
+#   🔴 자리는 `baseline_path(root, "documents")` 와 같다 — 아래 `BASELINE_NAME` 정의 곁의 assert 가 묶는다.
+WARNING_BASELINE = "documents/.doc_warnings.json"
 # 장치마다 두는 git 밖 설정 — 새 clone 이면 어느 장치든 빠져 있다 ([SDD_RM §5.5]<!--r806728040674--> · 2026-10-27).
 #   🔴 알리기는 한다([SR-76]) · 경고 기준선의 «늘었나» 에서만 뺀다 — 세면 새 clone 의 `check_all` 이 실패한다.
 DEVICE_CONFIGS = frozenset(rel for rel, *_, device in REQUIRED_CONFIGS if device)
@@ -8918,7 +8923,7 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
     🔴 «존재» 만 잰다 — `.gitattributes` 의 옳은 범위는 저장소마다 다르다.
        이 저장소는 전체이고 `md_to_video` 는 `documents/**` 뿐이다.
        내용을 판정하면 [SR-28] 을 넘는다.
-    🔴 «셋의 실패 양상이 다르다» — 그래서 메시지를 하나로 묶지 않고 자리마다 적는다.
+    🔴 «자리마다 실패 양상이 다르다» — 그래서 메시지를 하나로 묶지 않고 자리마다 적는다.
        `.gitattributes` 는 «예방이 아니라 지금 결함» 이다 — 메시지에 실측(2026-09-01)을 함께 적는다.
     🔴 `.doccheck.json` 의 «파일» 은 안 본다 — 선택 사항이라 없어도 오류가 아니고,
        `check_src_coverage`([SR-75]) 가 그 자리를 갖는다.
@@ -8939,6 +8944,12 @@ def check_config_presence(root: Path, docs: str = "documents") -> list[Finding]:
         # 🔴 장치 설정은 품은 저장소에서 물려받은 것도 «있음» 이다 ([DD-RM-77]<!--r170893669089--> · 2026-11-14) —
         #    hook · 표면 검사기와 같은 함수로 찾는다. 안 그러면 사본을 지운 module 루트에서 늘 운다.
         if device and device_config.find(root, rel) is not None:
+            continue
+        # 🔴 기준선은 «읽고 고친 뒤 굳힌다» 를 붙인다 — 옮기는 중 project 에서 «지금 굳혀라» 로 읽히면
+        #    고칠 경고가 기준에 묻힌다(거짓 신선 · [SDD_RM §5.5]<!--r806728040674-->).
+        if rel == WARNING_BASELINE:
+            out.append(finding("D35.missing_baseline", rel, 0,
+                               DL.t("D35.missing_baseline_fix"), why=DL.t(why)))
             continue
         out.append(finding("D35.missing_device" if device else "D35.missing", rel, 0,
                            DL.t("D35.missing_fix"), why=DL.t(why)))
@@ -10060,6 +10071,7 @@ def report_roots(root: Path, docs: str, rows: list[tuple[Path, list[Finding]]],
 # ── 경고 기준선 — 「늘었는가」를 잡는다 ([SDD_RM §5.2]<!--r571050023468-->) ───────────────────────────
 
 BASELINE_NAME = ".doc_warnings.json"     # 🔴 «생성물» 이다. 사람이 쓰는 .doccheck.json 과 섞지 않는다
+assert WARNING_BASELINE == f"documents/{BASELINE_NAME}"   # `검사 D35` 가 재는 자리와 같은 파일이다
 
 # ── 기준선이 «계산하지 않는» 코드 — 저장소 «상태» 다 ([SDD_RM §5.2]<!--r557300615566--> · DD-RM-56) ──
 #   🔴 가르는 자는 «「늘었나」를 물을 수 있는가» 다. `D46`(밀렸다)은 0 아니면 1 인 상태라
@@ -10088,6 +10100,7 @@ CODE_SINCE: dict[str, str] = {
     "W17": "v8.331",       # 변경이력 항목이 날짜로 시작하지 않는다 ([DD-RM-96]<!--r361789063150--> · SR-251)
     "D70": "v8.333",       # 사슬 ID 분류 번호를 켠 project 의 번호 꼴 ([DD-RM-99]<!--r502980351306--> · SR-254)
     "D71": "v8.334",       # 설계 줄이 가리킨 요구의 문장을 거의 그대로 다시 적었다 ([DD-RM-101]<!--r237092263954--> · SR-258)
+    "D35:documents/.doc_warnings.json": "v8.340",  # 경고 기준선이 빠졌다 ([DD-RM-26]<!--r806728040674--> · SR-264)
     "D72": "v8.338",       # 사슬 문서 본문의 추적 ID 에 참조 Tag 가 없다 ([DD-RM-102]<!--r498806328453--> · SR-259) — v8.336 신설 · v8.338 줄임꼴 뒤쪽 번호로 넓힘(값은 판 하나)
 }
 HELD_MARK = "[판 거름]"                   # 옛 첫 줄의 머리 — 표지를 달기 전 출력을 읽는 쪽이 쓴다
@@ -10170,10 +10183,12 @@ def count_warnings(findings: list[Finding]) -> dict[str, int]:
     🔴 «상태» 코드도 뺀다 — 「늘었나」를 물을 수 있는 것만 계산한다(`STATE_CODES`).
     🔴 장치 설정의 «빠짐» 도 뺀다(`DEVICE_CONFIGS`) — 새 clone 이면 늘 빠져 있다. 알림은 그대로 낸다.
     🔴 장치 설정의 «두 벌» (`D66`)도 뺀다 — 같은 까닭이다([DD-RM-77]<!--r170893669089-->).
+    🔴 경고 기준선의 «빠짐» 도 뺀다(`WARNING_BASELINE` · 2026-12-11) — 세면 기준선을 쓰는 순간
+       그 지적이 한 건으로 굳고, 쓴 뒤에는 사라져 «줄었다» 를 찍는다. 알림은 그대로 낸다.
     """
     out: dict[str, int] = {}
     for f in findings:
-        if f.code == "D35" and f.path in DEVICE_CONFIGS:
+        if f.code == "D35" and (f.path in DEVICE_CONFIGS or f.path == WARNING_BASELINE):
             continue
         if f.code == "D66":           # 장치 설정 두 벌 — 새 clone 이면 늘 다르게 생긴다(DD-RM-77)
             continue

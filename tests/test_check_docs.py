@@ -1241,6 +1241,40 @@ class TestWarningBaseline(unittest.TestCase):
             paths = [f.path for f in C.check_config_presence(r.root) if f.code == "D35"]
             self.assertNotIn(".surface_check.json", paths)
 
+    # ── 경고 기준선의 «빠짐» — 알리되 세지 않는다 ([SR-264] · Q-589 · 2026-12-11) ──
+    #   🔴 skill 길로 심은 project 에 기준선이 서지 않아 «늘었나» 판정이 조용히 멎었다(2026-12-11 재현).
+    def test_missing_warning_baseline_is_reported(self):
+        with TempRepo() as r:
+            (r.root / "documents").mkdir(parents=True, exist_ok=True)
+            names = {f.path: f.name for f in C.check_config_presence(r.root) if f.code == "D35"}
+            self.assertEqual(names.get(C.WARNING_BASELINE), "D35.missing_baseline")
+
+    def test_present_warning_baseline_is_silent(self):
+        with TempRepo() as r:
+            (r.root / "documents").mkdir(parents=True, exist_ok=True)
+            C.baseline_path(r.root, "documents").write_text("{}", encoding="utf-8")
+            paths = [f.path for f in C.check_config_presence(r.root) if f.code == "D35"]
+            self.assertNotIn(C.WARNING_BASELINE, paths)
+
+    def test_warning_baseline_absence_is_not_counted(self):
+        """세면 기준선을 쓰는 순간 한 건이 굳고, 쓴 뒤에는 «줄었다» 가 뜬다."""
+        counts = C.count_warnings([C.Finding("D35", C.WARNING_BASELINE, 0, "m")])
+        self.assertEqual(counts, {})
+
+    def test_writing_the_baseline_does_not_change_counts(self):
+        """기준선을 쓰기 «전» 과 «뒤» 의 계수가 같다 — 쓴 직후 «줄었다» 가 뜨지 않는다."""
+        with TempRepo() as r:
+            (r.root / "documents").mkdir(parents=True, exist_ok=True)
+            before = C.count_warnings(C.check_config_presence(r.root))
+            C.baseline_path(r.root, "documents").write_text("{}", encoding="utf-8")
+            after = C.count_warnings(C.check_config_presence(r.root))
+            self.assertEqual(before, after)
+
+    def test_warning_baseline_is_not_asked_on_other_axes(self):
+        """축마다 재면 같은 지적이 세 번 뜬다."""
+        with TempRepo() as r:
+            self.assertEqual(C.check_config_presence(r.root, docs="skills"), [])
+
 
 class TestCliSpecExempt(unittest.TestCase):
     """CLI 규격 frontmatter 를 쓰는 파일은 면제다 (2026-08-08 · Phase 58).

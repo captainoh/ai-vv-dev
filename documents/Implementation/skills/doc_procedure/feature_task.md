@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-10
+updated: 2026-12-11
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -203,6 +203,7 @@ tag: t662879854391
 | 316 | [닫기의 닻 옮김이 건드릴 파일을 계획 «변경 대상» 에 미리 넣는 걸음 · skill 한 자리 (2026-12-05)](feature_task/phase_316.md)<!--r919545713991--> | 🟢 |
 | 317 | [`doc-coordinate` 의 적용 때를 한 저장소의 묶음 병렬까지 넓히고 단계 말 넷을 옮겨 적는 걸음 (2026-12-10)](feature_task/phase_317.md)<!--r217333532002--> | 🟢 |
 | 318 | [`doc-coordinate` 가 새 묶음마다 새 작업자 AI 세션을 띄우게 하는 걸음 (2026-12-10)](feature_task/phase_318.md)<!--r185521647448--> | 🟢 |
+| 319 | [`doc-seed` 가 첫 검사 결과를 읽은 뒤 경고 기준선을 굳히는 걸음 (2026-12-11)](feature_task/phase_319.md)<!--r340217086494--> | 🟢 |
 
 ## 관찰 기록
 

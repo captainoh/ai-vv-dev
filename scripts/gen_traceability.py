@@ -28,11 +28,39 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_docs as C  # noqa: E402
 import display_language as DL  # noqa: E402
+import struct_words as SW  # noqa: E402 — 표 머리 · 칸 값은 문서 언어로(DD-RM-91 · Q-590)
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 SHEET = "Traceability.md"
-HEAD_STAGE = "| 단 | 항목 | 이어짐 | 끊김 |\n|---|---:|---:|---:|\n"
-HEAD_BROKEN = "| 항목 | 어디서 멎나 |\n|---|---|\n"
+SEP_STAGE = "|---|---:|---:|---:|\n"
+SEP_BROKEN = "|---|---|\n"
+
+
+def head_stage(lang: str | None = None) -> str:
+    """단별 현황 표 머리 두 줄 — 언어를 안 주면 지금 묶인 문서 언어."""
+    return SW.table_head("traceability_stages", lang) + "\n" + SEP_STAGE
+
+
+def head_broken(lang: str | None = None) -> str:
+    """끊긴 자리 표 머리 두 줄."""
+    return SW.table_head("traceability_breaks", lang) + "\n" + SEP_BROKEN
+
+
+#: 한국어 꼴 — 옛 표 · 시험 · `gen_tags.PARTIAL` 이 쓴다(`gen_works_index.TABLE_HEAD` 와 같은 꼴).
+#:    🔴 표 머리는 생성기가 다시 찾는 표지다 — 찾을 때는 문서 언어 꼴과 이 꼴을 다 받는다(`_heads`).
+HEAD_STAGE = head_stage(SW.BASE_LANGUAGE)
+HEAD_BROKEN = head_broken(SW.BASE_LANGUAGE)
+
+
+def _heads(head: str) -> list[str]:
+    """찾을 때 받는 표 머리 — 한국어 꼴 `head` 의 문서 언어 꼴 먼저, 그다음 고를 수 있는 모든 언어 꼴.
+
+    🔴 모든 언어를 받는다 — `gen_tags` 는 한 루트의 언어로 묶인 채 다른 루트의 사슬 집계를 읽는다(`PARTIAL`).
+    """
+    make = head_stage if head == HEAD_STAGE else head_broken if head == HEAD_BROKEN else None
+    if make is None:
+        return [head]
+    return list(dict.fromkeys([make(), head, *(make(lg) for lg in SW.available())]))
 
 #: 사슬의 «단» — 위에서 아래로. 🔴 한 행이 한 단이라 `MRS` 는 «행 하나» 로 얹힌다.
 #:    체계 §4.1 이 `MRS-nnnn` · `documents/MRS/MRS.md` · 갱신으로 규격화해 두었다.
@@ -125,21 +153,24 @@ def tables(data: dict) -> tuple[str, str]:
         cut = [x for x in items[s] if x not in got]
         rows.append(f"| {s} | {len(items[s])} | {len(items[s]) - len(cut)} | {len(cut)} |\n")
         for x in cut:
-            broken.append(f"| `{x}` | {s} — 아래가 받지 않았다 |\n")
+            broken.append(f"| `{x}` | {s} — {SW.written('value.traceability.not_taken')} |\n")
     if not broken:
-        broken.append("| — | 끊긴 자리가 없다 |\n")
-    return HEAD_STAGE + "".join(rows), HEAD_BROKEN + "".join(broken)
+        broken.append(f"| — | {SW.written('value.traceability.no_breaks')} |\n")
+    return head_stage() + "".join(rows), head_broken() + "".join(broken)
 
 
 def _span(cur: str, head: str) -> tuple[int, int] | None:
     """표 머리 두 줄과 «그 아래 이어지는 표 행» 의 글자 범위 — 이 생성기가 쓰는 자리다.
 
     🔴 `splice()` 와 `generated_lines()` 가 «이 하나» 를 쓴다 — 경계를 두 곳에 적으면 갈린다.
+    🔴 `head` 는 한국어 꼴로 받고 문서 언어 꼴 · 한국어 꼴 중 먼저 나오는 것을 찾는다 —
+       언어를 바꾼 project 에서 옛 표를 못 찾으면 생성이 멈춘다(Q-590).
     """
-    if head not in cur:
+    found = [(cur.index(h), h) for h in _heads(head) if h in cur]
+    if not found:
         return None
-    a = cur.index(head)
-    b = a + len(head)
+    a, hit = min(found)
+    b = a + len(hit)
     while b < len(cur):
         nl = cur.find("\n", b)
         line = cur[b:nl if nl >= 0 else len(cur)]
@@ -189,6 +220,8 @@ def main() -> int:
     # 🔴 `doc_roots_or_self` 는 «저장소 루트» 를 준다 — 문서 폴더는 그 아래다.
     for base in C.doc_roots_or_self(root):
         docs = base / "documents"
+        SW.bind_root(base)                              # 표 머리 · 칸 값은 그 루트의 문서 언어(DD-RM-91 · Q-590)
+        #   🔴 읽기는 묶지 않아도 맞다 — `load` 가 닿는 정규식은 모든 언어를 받는다(Q-584 잼).
         sheet = docs / SHEET
         if not sheet.is_file():
             print(DL.t("gen_trace.no_sheet", sheet=SHEET))

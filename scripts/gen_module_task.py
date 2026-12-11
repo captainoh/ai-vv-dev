@@ -53,7 +53,7 @@ FM_TAG = re.compile(r"^tag: (t\d{12})\r?$", re.M)
 NUM_SEEN = re.compile(r"(?:^tag: t|<!--[tr])(\d{12})", re.M)   # 새로 뽑을 때 피할 번호(닻 · 참조)
 TITLE = re.compile(r"^#\s+(.+)$", re.M)
 DATED_TITLE = re.compile(r"^\d{4}-\d{2}-\d{2}\s*[—-]\s*")
-TABLE_HEAD = "| 날짜 | 항목 |\n|---|---|\n"
+TABLE_HEAD = "| 날짜 | 항목 |\n|---|---|\n"   # 한국어 꼴 — 쓸 때는 `excerpt_head()` 가 문서 언어로 쓴다(Q-590)
 
 BANNER = (
     "> **상위 제품의 완료 기록에서 발췌한 것이다** — 이 파일은 **생성물**이다.\n"
@@ -239,7 +239,18 @@ def section_title(section: str) -> str:
 #      (`triangle_game` 실측 2026-10-10: 표 «2건» · 구간 폴더 24건).
 import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
 DONE_HEAD = re.compile(SW.heading_name_re("section.done", level=2), re.I)
-DONE_COLS = ["구간", "기간", "항목", "파일"]
+DONE_COLS = SW.table_head_cells("completed_sections", SW.BASE_LANGUAGE)   # 한국어 꼴
+
+
+def excerpt_head() -> str:
+    """발췌 색인의 표 머리 두 줄 — 묶인 문서 언어로(DD-RM-91 «생성기가 쓰기만 하는 낱말» · Q-590)."""
+    return SW.table_head("module_excerpt") + "\n|---|---|\n"
+
+
+def done_cols_accepted() -> list[list[str]]:
+    """진입점 «완료» 표 머리로 받는 꼴 — 문서 언어 꼴 먼저, 그다음 한국어 꼴(DD-RM-91 «다시 찾는 표 머리»)."""
+    forms = [SW.table_head_cells("completed_sections"), DONE_COLS]
+    return [f for i, f in enumerate(forms) if f not in forms[:i]]
 ROW_SECTION = re.compile(rf"\]\((?:\./)?{MODULE_DIR}/(completed_[0-9]+_(?:[0-9]+|early))\.md\)")
 
 
@@ -278,8 +289,8 @@ def entry_table(text: str, rows: dict[str, str],
         i += 1
     block = lines[start:i]
     cols = [c.strip() for c in block[0].strip().strip("|").split("|")] if block else []
-    if len(block) < 2 or cols != DONE_COLS:
-        return None, DL.t("gen_module_task.bad_done_head", cols=" | ".join(DONE_COLS))
+    if len(block) < 2 or cols not in done_cols_accepted():
+        return None, DL.t("gen_module_task.bad_done_head", cols=" | ".join(done_cols_accepted()[0]))
 
     eol = "\r\n" if block[0].endswith("\r\n") else "\n"   # 🔴 줄끝은 그 파일의 것을 따른다
     kept: list[tuple[str, str]] = []
@@ -325,7 +336,7 @@ def _index_of(module: str, section: str, files: dict[str, str],
             f"| 항목 | 내용 |\n|------|------|\n"
             f"| **진입점** | [`module_task`](../{MODULE_ENTRY}){_key(head_num)} |\n"
             f"| **성격** | **생성물**이다 — 상위의 항목 파일에서 만들어진다 |\n\n"
-            f"{BANNER}\n---\n\n{TABLE_HEAD}{rows}")
+            f"{BANNER}\n---\n\n{excerpt_head()}{rows}")
 
 
 def top_sections(root: Path) -> set[str]:

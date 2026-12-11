@@ -158,6 +158,20 @@ class Writer(unittest.TestCase):
             self.assertIn("type: metrics", text)
             self.assertIn("**미정 1건 · 가장 오래된 것 25일** (기준일 2026-11-04)", text)
 
+    def test_en_root_writes_head_labels_in_english(self):
+        """머리글 열쇠 «다루는 것 · 다루지 않는 것» 도 문서 언어로(DD-RM-91 «쓰기만 하는 낱말» · Q-590)."""
+        files = {"documents/SDD/a.md": SDD_B, ".doccheck.json": '{"doc_language": "en"}'}
+        try:
+            with tree(files) as root:
+                self.assertEqual(run_gen(root, "--today", "2026-11-04")[0], 0)
+                text = (root / "documents/metrics.md").read_text(encoding="utf-8")
+                for word in ("| **Covers** |", "| **Does not cover** |", "| Item | Content |"):
+                    self.assertIn(word, text)
+                for word in ("다루는 것", "다루지 않는 것", "| 항목 | 내용 |"):
+                    self.assertNotIn(word, text)
+        finally:
+            G.SW.bind(G.SW.BASE_LANGUAGE)
+
     def test_no_sdd_no_file(self):
         with tree({"documents/Analysis/x.md": NOT_SDD}) as root:
             run_gen(root)

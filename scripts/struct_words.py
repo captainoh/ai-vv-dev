@@ -159,6 +159,42 @@ def heading_name_re(*names: str, level: int) -> str:
     return rf"^#{{{level}}}\s*(?:\d+\.\s*)?{alt(*names)}{GLOSS}\s*$"
 
 
+# ── 표 머리 갈래 — 다른 표와 같은 낱말을 가진 표 머리 (DD-RM-91 «생성기가 쓰고 다시 찾는 표 머리» · Q-590) ──
+#   🔴 «항목» 처럼 여러 표의 열 이름으로 오는 낱말은 열 이름 갈래(`column.*`)에 못 둔다 —
+#      그 갈래는 모든 표 머리 행의 같은 낱말을 바꾼다. 그래서 표 하나의 머리를 «행 전체» 로만 맞댄다.
+#   🔴 열의 차례는 여기, 낱말은 표가 갖는다 — 언어를 더할 때 이 목록은 그대로다.
+TABLE_HEADS: dict[str, tuple[str, ...]] = {
+    "traceability_stages": ("stage", "items", "linked", "broken"),
+    "traceability_breaks": ("item", "stops_at"),
+    "completed_sections": ("range", "period", "items", "file"),
+    "module_excerpt": ("date", "item"),
+}
+
+
+def table_head_cells(name: str, lang: str | None = None) -> list[str]:
+    """표 머리 `name` 의 열 이름을 그 언어의 «쓰는 낱말» 로 — 차례는 `TABLE_HEADS`."""
+    return [written(f"table_head.{name}.{c}", lang) for c in TABLE_HEADS[name]]
+
+
+def table_head(name: str, lang: str | None = None) -> str:
+    """표 머리 행 한 줄(`| a | b |`) — 구분 행은 쓰는 쪽이 붙인다(정렬이 표마다 다르다)."""
+    return "| " + " | ".join(table_head_cells(name, lang)) + " |"
+
+
+def table_heads(name: str, lang: str | None = None) -> list[str]:
+    """다시 찾을 때 받는 표 머리 행 — 문서 언어 꼴 먼저, 그다음 한국어 꼴. 같으면 한 번."""
+    return list(dict.fromkeys((table_head(name, lang), table_head(name, BASE_LANGUAGE))))
+
+
+def _localize_table_head(line: str, lang: str) -> str | None:
+    """표 머리 행 «전체» 가 어떤 표 머리 갈래의 한국어 머리와 같으면 그 언어 꼴 — 아니면 None."""
+    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+    for name in TABLE_HEADS:
+        if cells == table_head_cells(name, BASE_LANGUAGE):
+            return table_head(name, lang)
+    return None
+
+
 _LOC_HEAD = re.compile(r"^(#{1,6}[ \t]+(?:\d+\.[ \t]*)?)(\S.*?)([ \t]*)$")
 _LOC_LABEL = re.compile(r"^(\|[ \t]*\*\*)([^*|]+?)(\*\*[ \t]*\|)")
 _FENCE = re.compile(r"^[ \t]*(```|~~~)")
@@ -188,6 +224,12 @@ def localize(block: str, lang: str | None = None) -> str:
         if not fence and i and lines[i - 1].strip() == HEAD_TABLE_MARK and line.lstrip().startswith("|"):
             out.append(_localize_head_row(line, base, lang))
             continue
+        if (not fence and line.lstrip().startswith("|") and i + 1 < len(lines)
+                and _LOC_SEP.match(lines[i + 1].strip())):
+            head = _localize_table_head(line, lang)        # 표 머리 갈래 — 행 전체가 맞을 때만(Q-590)
+            if head is not None:
+                out.append(head)
+                continue
         if not fence:
             m = _LOC_HEAD.match(line)
             if m and m.group(2) in heads:

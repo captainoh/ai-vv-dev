@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-330",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261211-4",
+  "issued_at": "2026-12-11T11:15:46",
+  "by": "local_a81ad1a4-ed0d-41c5-a0b1-1ceeae8100ef",
+  "purpose": "Q-590 gen_undecided · gen_module_task 문서 언어 낱말"
+}

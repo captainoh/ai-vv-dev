@@ -125,6 +125,43 @@ class HeadTableRow(unittest.TestCase):
         self.assertEqual(W.localize(block, "en"), block)
 
 
+class TableHead(unittest.TestCase):
+    """생성기가 쓰고 다시 찾는 표 머리 — 행 «전체» 가 그 표의 한국어 머리일 때만 바꾼다(DD-RM-91 · Q-590)."""
+
+    def tearDown(self):
+        W.bind(W.BASE_LANGUAGE)
+
+    def test_행_전체가_맞으면_그_표의_머리로(self):
+        block = "| 단 | 항목 | 이어짐 | 끊김 |\n|---|---:|---:|---|\n| OCD | 1 | — | — |"
+        self.assertEqual(W.localize(block, "en").split("\n")[0], "| Stage | Items | Linked | Broken |")
+
+    def test_낱말을_나눠_가진_다른_표는_그대로(self):
+        for row in ("| 항목 | 왜 아직 없나 |", "| 항목 | 어디서 |", "| 날짜 | 항목 | 비고 |"):
+            block = f"{row}\n|---|---|"
+            self.assertEqual(W.localize(block, "en"), block, row)
+
+    def test_구분선이_없으면_표_머리가_아니다(self):
+        self.assertEqual(W.localize("| 날짜 | 항목 |", "en"), "| 날짜 | 항목 |")
+
+    def test_한국어면_그대로(self):
+        block = "| 구간 | 기간 | 항목 | 파일 |\n|---|---|---:|---|"
+        self.assertEqual(W.localize(block, "ko"), block)
+
+    def test_쓰는_꼴과_받는_꼴(self):
+        W.bind("en")
+        self.assertEqual(W.table_head("module_excerpt"), "| Date | Item |")
+        self.assertEqual(W.table_heads("module_excerpt"), ["| Date | Item |", "| 날짜 | 항목 |"])
+        W.bind("ko")
+        self.assertEqual(W.table_heads("module_excerpt"), ["| 날짜 | 항목 |"])
+
+    def test_모든_표의_모든_칸이_두_언어에_있다(self):
+        for name, cols in W.TABLE_HEADS.items():
+            for lang in ("ko", "en"):
+                cells = W.table_head_cells(name, lang)
+                self.assertEqual(len(cells), len(cols), (name, lang))
+                self.assertTrue(all(cells), (name, lang))
+
+
 class Lookup(unittest.TestCase):
     """낱말을 찾는 길 — 어느 언어로 주든 이름을 답한다(DD-RM-91 «낱말을 찾는 길» · Q-588)."""
 

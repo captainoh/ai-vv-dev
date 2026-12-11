@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-10
+updated: 2026-12-11
 status: draft
 tag: t265737517530
 implements: [DD-DS-13, DD-DS-14, DD-DS-15, DD-DS-30, DD-RM-91]
@@ -66,6 +66,8 @@ source:
 **통과 4 · 오류 1 · 건너뜀 7**. 이 값이 V1·V2 의 비교 대상이다.
 
 ## 변경이력
+
+- **2026-12-11** — [Phase 21](feature_task/phase_21.md)<!--r618693529403--> 를 열고 닫았다 — 구조 낱말표에 생성기 표 머리 갈래(`table_head.*`)를 더하고 `localize` 가 표 머리 «행 전체» 가 맞을 때만 바꾼다(완료 880차 · 대기열 `Q-590` 닫음 · 판 `v8.341` · Claude Opus 5.5).
 
 - **2026-12-10 (3차)** — [Phase 20](feature_task/phase_20.md)<!--r581189916446--> 를 닫았다 — en 으로 심은 project 의 머리글 표 머리 줄 · `Works` 색인 머리를 문서 언어로 · 작성예시 번호 알림 걷기 · 1 절 산출물 한 행 · 검증 표에 V14 · `implements` 에 `DD-RM-91`(완료 876차 · 판 `v8.339` · Claude Opus 5.5).
 

@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 880 | 2026-12-11 | [생성기 다섯이 en 루트에 표 머리 · 머리글 열쇠 · 값을 문서 언어로 쓴다(`Q-590` 닫음) · 판 `v8.341`](completed_871_900/entry_2026-12-11_q590_en_generator_words.md) | — |
 | 879 | 2026-12-11 | [표면 검토가 바뀐 자리 밖 좌표를 지적으로 세지 않고 «옛 줄» 로 따로 적는다(`Q-578` 닫음) · 판 그대로](completed_871_900/entry_2026-12-11_q578_surface_old_lines.md) | — |
 | 878 | 2026-12-11 | [skill 길로 들인 project 에도 경고 기준선이 서고, 빠지면 검사 D35 가 알린다(`Q-589` 닫음) · 판 `v8.340`](completed_871_900/entry_2026-12-11_q589_seed_warning_baseline.md) | — |
 | 877 | 2026-12-11 | [장부 `check` 가 착수에서 닻이 지워진 닫기를 발급으로 읽지 않는다(`Q-591` 닫음) · 판 그대로](completed_871_900/entry_2026-12-11_q591_ledger_check_kickoff_anchor.md) | — |

@@ -359,9 +359,9 @@ def build(anchors: list[dict], refs: list[dict], date: str, here: str = "",
     #    README 에 파일 닻이 없으면 붙일 번호가 없다 — 지어내지 않는다(전환도 붙일 것이 없다).
     readme_key = next((a["num"] for a in anchors
                        if a.get("is_file") and a.get("file") == "README.md"), "")
-    head = SW.localize(HEADER.format(date=date, readme=fix("README.md"),
+    head = _head_row(SW.localize(HEADER.format(date=date, readme=fix("README.md"),
                          readme_key=f"<!--r{readme_key}-->" if readme_key else "", spec=spec,
-                         tagline=("tag: " + tag + chr(10)) if tag else ""))   # 머리의 구조 낱말은 문서 언어로(DD-RM-91)
+                         tagline=("tag: " + tag + chr(10)) if tag else "")))   # 머리의 구조 낱말은 문서 언어로(DD-RM-91)
     return head + NL + body + NL
 
 
@@ -480,6 +480,17 @@ def external_entries(root: Path) -> list[dict]:
     return sorted(out, key=lambda x: (x["origin"], x["alias"], x["num"]))
 
 
+HEAD_ROW = "| 항목 | 내용 |"
+
+
+def _head_row(text: str) -> str:
+    """두 사전 머리의 머리글 표 머리 줄을 문서 언어로 — 첫 한 줄만(DD-RM-91 «생성기가 쓰기만 하는 낱말» · Q-590).
+
+    🔴 판에 선언 표지를 더하지 않는다 — 더하면 한국어 루트의 사전도 한 줄이 늘어 따르는 저장소마다 바뀐다.
+    """
+    return text.replace(HEAD_ROW, f"| {SW.written('head_table.key')} | {SW.written('head_table.value')} |", 1)
+
+
 def _readme_key(readme: Path) -> str:
     """README 의 파일 닻 번호 — 없으면 빈 글. 밖 캐시 머리의 진입점 열쇠에 쓴다(Q-275)."""
     if not readme.is_file():
@@ -534,7 +545,7 @@ def build_external(root: Path, date: str) -> tuple[Path, int, bool]:
     body = NL.join(rows) if items else "**담을 밖 번호가 없다.**"
     # 🔴 진입점 링크에 열쇠를 찍는다 — 사전 템플릿과 같은 까닭이다(Q-275).
     key = _readme_key(root / DOCS / "README.md")
-    text = SW.localize(EXT_HEADER.format(date=date, readme_key=f"<!--r{key}-->" if key else "")) + NL + body + NL
+    text = _head_row(SW.localize(EXT_HEADER.format(date=date, readme_key=f"<!--r{key}-->" if key else ""))) + NL + body + NL
     out = root / DOCS / EXT_INDEX
     old = read_doc(out) if out.is_file() else ""
     changed = old != text

@@ -503,5 +503,42 @@ class TestNumberFirst(unittest.TestCase):
             self.assertEqual(0, G.run(r.root, apply=False))
 
 
+class TestDocLanguage(unittest.TestCase):
+    """표 머리 — 발췌 색인은 문서 언어로 쓰고, «완료» 표 머리는 두 꼴을 다 받는다(DD-RM-91 · Q-590)."""
+
+    EN_HEAD = "| Range | Period | Items | File |\n"
+    KO_HEAD = "| 구간 | 기간 | 항목 | 파일 |\n"
+
+    def tearDown(self):
+        G.SW.bind(G.SW.BASE_LANGUAGE)
+
+    def _run(self, head: str, lang: str) -> tuple[int, str, str]:
+        G.SW.bind(lang)
+        with Repo() as r:
+            r.point.write_bytes(ENTRY_POINT.replace(self.KO_HEAD, head).encode("utf-8"))
+            r.entry("entry_2026-08-16_quiz.md", ENTRY)
+            code = G.run(r.root, apply=True)
+            idx = (r.mod / "module_task/completed_151_180.md").read_text("utf-8")
+            return code, r.point.read_text("utf-8"), idx
+
+    def test_en_writes_english_excerpt_head(self):
+        code, point, idx = self._run(self.EN_HEAD, "en")
+        self.assertEqual(0, code)
+        self.assertIn("| Date | Item |\n|---|---|\n", idx)
+        self.assertNotIn("| 날짜 | 항목 |", idx)
+        self.assertIn(self.EN_HEAD, point)
+        self.assertRegex(point, r"\| \*\*151~180차\*\* \| 2026-08-16 \| 1 \|")
+
+    def test_en_still_accepts_the_korean_done_head(self):
+        """언어를 바꾸기 전에 심은 표 — 받지 못하면 생성이 멈춘다."""
+        code, point, _ = self._run(self.KO_HEAD, "en")
+        self.assertEqual(0, code)
+        self.assertRegex(point, r"\| \*\*151~180차\*\* \| 2026-08-16 \| 1 \|")
+
+    def test_ko_writes_the_korean_excerpt_head(self):
+        _, _, idx = self._run(self.KO_HEAD, "ko")
+        self.assertIn("| 날짜 | 항목 |\n|---|---|\n", idx)
+
+
 if __name__ == "__main__":
     unittest.main()

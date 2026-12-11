@@ -397,6 +397,7 @@ tag: t300343585831
 | v8.339 | 이행 있음 — 분류 번호를 켠 project 이거나 문서 언어가 한국어가 아닌 project 만(2026-12-10). 이 판을 밟으면 `검사 D70` 이 골격 문서(`status` 에 `skeleton`)를 재지 않는다 — 골격 때문에 둔 `D70` 처리는 그대로 두어도 된다. 문서 언어가 한국어가 아니면 `gen_works_index.py` 를 한 번 돌려 `Works/README.md` 색인 표 머리를 문서 언어로 바꾼다(표는 한 벌로 남는다). 이미 심은 머리글 표 머리 줄(표지 `<!--tag:head_table-->` 바로 아래 `\| 항목 \| 내용 \|`)도 이때 문서 언어 낱말로 바꾼다 — 남기면 새 문서의 본보기가 된다 · 낱말은 `struct_words.py --root <루트> --word 항목` 이 답한다 |
 | v8.340 | 이행 있음 — 경고 기준선(`documents/.doc_warnings.json`)이 없는 project 만(2026-12-11). 이 판을 밟으면 `검사 D35` 가 «경고 기준선이 없다» 를 낸다 — 첫 검사 결과를 읽고 고칠 것을 고친 «뒤» `check_docs.py --root <루트> --update-baseline` 으로 굳힌다. 읽기 전에 굳히면 고칠 경고가 기준선에 묻힌다. 문서를 옮기는 중(`doc-migrate`)이면 그 절차를 마친 뒤 굳힌다. 기준선이 있는 project 는 할 일이 없다. |
 | v8.341 | 이행 있음 — 문서 언어(`doc_language`)가 한국어가 아닌 project 만(2026-12-11). 생성기를 한 번 돌린다 — `gen_tags.py` · `gen_traceability.py` · `gen_module_task.py` · `gen_completed_index.py` · `gen_undecided.py`(그 project 에 있는 것만) — 표 머리 · 머리글 열쇠 · 값이 문서 언어로 바뀌고 옛 한국어 머리는 생성기가 찾아 바꾼다. 돌리기 전까지 `check_all` 의 생성물 대조가 운다. 한국어 project(칸이 없으면 한국어)는 할 일이 없다 |
+| v8.342 | 이행 있음 — `skills/` 를 가진 project 만(2026-12-11). `check_docs.py --docs skills` 를 돌려 `검사 D73` 을 본다 — 걸린 skill 은 설명의 첫 문장에 «무엇을 · 언제» 를 남기고 경고 · 근거 · 경위를 본문으로 옮긴다 · 상한을 바꾸려면 `.doccheck.json` 에 `skill_desc_chars` 를 둔다. `skills/` 가 없으면 할 일이 없다 — 검사가 침묵한다 |
 
 ---
 

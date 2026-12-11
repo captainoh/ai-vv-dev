@@ -1,24 +1,26 @@
 ---
 type: work_plan
 updated: 2026-12-11
-status: draft
+status: closed
 tag: t634580022741
 ---
 
 # skill 설명이 Claude Code 의 skill 목록 예산에 잘리지 않게 줄인다 `Q-582` — 계획
 
+> **닫았다(2026-12-11)** — 사람의 원문 «Q-590 계획 승인 · Q-582 계획 승인 — 모두 권고대로 · Q-582 겹침 허용» · «Q-590 SDD 승인 · 영어 낱말 · 계획 밖 둘 추가 · Q-582 SyRS 승인 · 원천 표 대상 추가» · «Q-582 SDD 승인 · 계획 밖 하나 추가» · «Q-590 계획서 둘 추가 승인 · Q-582 계획 밖 feature_plan 추가 · doc-verify §3 행 승인» · «Q-590 판 올림 (가)»(→ 마는 v8.342) · 결과는 [결과 보고](walkthrough.md)<!--r593554450447--> 가 갖는다.
+
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-582` — 착수 때(2026-12-11) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `b34e64eb9` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 작업 단계(2026-12-11 · 조정자 «작업 단계 시작») — 다음 멈춤 «Q-582 SyRS 멈춤» |
+| **이 걸음** | 닫았다(2026-12-11 · 들이기 단계 · 조정자 «들이기 단계 시작») — 닻은 완료 881차 파일이 이었다 |
 | **승인** | 2026-12-11 · 사람의 원문 «Q-590 계획 승인 · Q-582 계획 승인 — 모두 권고대로 · Q-582 겹침 허용»(조정자 전달) — 10 절 물음 1 ~ 4 모두 권고대로 · 계획서 덧붙임 `839090b8b`(안내서 둘) 포함 |
 | **변경 대상** | 계획 단계 — `documents/Works/skill_desc_budget_q582/work_plan.md` · `documents/Works/skill_desc_budget_q582/work_task.md` · `documents/Works/skill_desc_budget_q582/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 기준) — 요구 `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행 — 사람 «원천 표 대상 추가») · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md`(이행 선언 행) · 설계 `documents/SDD/030_SDD_skills/010_scope.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring.md`(진입점 `implements` 에 `SR-265` 한 개 — 사람 «계획 밖 하나 추가») · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 코드 `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 시험 `tests/test_check_d62_d64.py` · skill 21개의 `skills/<이름>/SKILL.md`(frontmatter `description` — `skills/doc-verify/SKILL.md` 는 `description` 과 §3<!--r210846598718--> `D73` 행 · 사람 «doc-verify §3 행 승인» · 빼는 문장의 자리가 본문에 없을 때만 본문이나 `references/`) — 고친 것 20 개(`pilot-hello` 는 대조군이라 그대로): `skills/change-contract/SKILL.md` · `skills/doc-adopt/SKILL.md` · `skills/doc-coordinate/SKILL.md` · `skills/doc-edition/SKILL.md` · `skills/doc-impl/SKILL.md` · `skills/doc-language/SKILL.md` · `skills/doc-migrate/SKILL.md` · `skills/doc-ocd/SKILL.md` · `skills/doc-place/SKILL.md` · `skills/doc-sdd/SKILL.md` · `skills/doc-seed/SKILL.md` · `skills/doc-split/SKILL.md` · `skills/doc-syrs/SKILL.md` · `skills/doc-trace/SKILL.md` · `skills/doc-verify/SKILL.md` · `skills/doc-work/SKILL.md` · `skills/pandoc-slide-optimizer/SKILL.md` · `skills/subtree-absorb/SKILL.md` · `skills/wiki-compile/SKILL.md` · `skills/wiki-consult/SKILL.md` · 안내 `documents/Guide/workflow.md`(5.1 절 한 줄) · `documents/Guide/system_internals.md`(코드 표 `D` 행의 범위) · `documents/Guide/invocation_map.md`(`OC-0001` 행 — `검사 D71` 이 실린 자리) · 참고 `documents/Reference/claude_structure.md`(skill 행 한 줄) · 규격 `documents/documentation_system/051_checks.md` · 판 `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/Changelog/`(그 판의 파일 하나) · `documents/documentation_system/migration_table.md` · `.doccheck.json` · Phase `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_331.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(`implements` 에 `DD-RM-104` · 변경이력 한 줄 — 사람 «Q-582 계획 밖 feature_plan 추가») · `documents/Implementation/skills/doc_procedure/feature_task/phase_320.md` · 그 진입점 `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` · `documents/Implementation/skills/doc_procedure/feature_task.md` · `documents/.doc_provenance.json`(쌍마다 판정 뒤 하나씩).<br>공유 파일(생성물 · 기준선 · Tag 사전 · 대기열 · 완료 이력)은 들이기 단계에서만 |
 | **사슬 층** | 요구(`SyRS`) → 설계(`SDD`) 두 층 · 운용(`OCD`)과 시험 계획은 고치지 않는다(5 절) — 층마다 멈춤 «Q-582 <층> 멈춤» |
 | **사슬 항목** | 고치는 것 — 설계 [스킬구성]<!--r375666842708--> 표의 `description` 행 · 신설 — 요구 `SR-265` · 설계 항목 `DD-RM-104`(새 검사 — 코드는 작업 단계에서 그때 비어 있는 것을 확인해 쓴다 · 계획 때 가칭 `D73`) — 장부 발급 2026-12-11 |
 | **제공 · 필요** | 제공 — `검사 D73`(가칭 · skill 설명이 상한을 넘었다) · 설정 열쇠 `skill_desc_chars`(가칭) · 알림 이름 `D73.skill_desc_over_limit`(가칭) · 필요 — `check_docs.SKILL_BODY` · `check_docs.Thresholds` · `check_docs.check_skill_size` 의 꼴(이미 있다 — `검사 D64`) |
 | **필요한 번호** | 장부 발급(2026-12-11 · 조정자 «작업 단계 시작» · 물결 2 · 겹침 허용) — 요구 `SR-265` · 설계 항목 `DD-RM-104` · Phase `Phase-rule_monitoring.doc_checker-331` · `Phase-skills.doc_procedure-320` · 검사 코드는 장부 밖이라 작업 단계에서 빈 번호를 확인한다 |
-| **판 올림 예측** | 올림 한 판 — 새 검사 코드 · 설정 열쇠가 체계 §5.6 표(`051_checks.md`)에 든다 · 확신도: 권고안(물음 2 «검사로 지킨다»)을 고를 때의 추정이다 — 검사를 두지 않으면 안 올린다(9 절) |
+| **판 올림 예측** | 올림 한 판 — 새 검사 코드 · 설정 열쇠가 체계 §5.6 표(`051_checks.md`)에 든다 · 확신도: 권고안(물음 2 «검사로 지킨다»)을 고를 때의 추정이다 — 검사를 두지 않으면 안 올린다(9 절) · 닫기 판정은 `v8.342`(사람의 원문 «Q-590 판 올림 (가)»(→ 마는 v8.342) · [결과 보고](walkthrough.md)<!--r593554450447--> 1.5) |
 | **검사 무게** | 무거움 — 검사기 · 알림 문장 두 언어 · 시험 · 사슬 두 층 · 규격 · 판 올림 · skill 21개의 frontmatter · `check_all` 13단계(회귀 시험)가 돈다 |
 | **겹침** | 묶음 라(`Q-590`) — 그 계획서 «변경 대상» 과 겹치는 파일은 `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`(L0 · 위에 쌓기) · `documents/.doc_provenance.json`(쌍마다) · 들이기 단계의 공유 파일뿐이다(2026-12-11 · 그 가지 `879def114` 의 계획서를 읽고 대조) · 코드 · 시험 · skill 은 겹치지 않는다 · 덧붙임(2026-12-11 · 조정자 알림 — 라의 사람 승인 «Q-590 계획 밖 둘 추가 승인»): `documents/Guide/system_internals.md` — 라는 변경이력 한 줄 · 마는 검사 코드 표의 D 범위(같은 파일 다른 자리 · 라가 먼저 들어가니 들이기 때 합침) |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261211-5` · 가지 `aas-worker-20261211-5` · 바탕 `b34e64eb9` · 착수 때 원래 작업 폴더 `main`(`944c6b3fe` · 묶음 라의 착수)을 합쳤다 · 착수 커밋 `5eee07536` · 합침 `563c9a1d2` · 병렬 가지(둘째 물결 · 묶음 라 `Q-590` 과 함께 열림 · 착수 차례 둘째) |
@@ -28,7 +30,7 @@ tag: t634580022741
 
 ---
 
-## 1. 대기열 `Q-582` — 무엇을 바라나 [Q-582]<!--t494063652115-->
+## 1. 대기열 `Q-582` — 무엇을 바라나
 
 **대기열 행의 요지**(행 전문은 커밋 `b34e64eb9` 의 `documents/Project_Task.md`):
 
@@ -180,6 +182,8 @@ tag: t634580022741
 | 4 | 범위 | 이 저장소 skill 21개 모두(`wiki-*` · `pilot-hello` 포함 — 면제는 본문 규격이지 설명이 아니다) · 사용자 설정(`skillOverrides` · 예산 설정)은 안내하지 않는다 | 사용자 설정을 `Guide/` 에 한 줄 안내한다 |
 
 ## 변경이력
+
+- **2026-12-11 (닫기)** — 닫았다 — `Q-582` 닻을 완료 881차 파일 닻으로 넘기고 1 절 제목에서 걷었다 · 판 예측 칸에 닫기 판정(Claude Opus 5.5).
 
 - **2026-12-11 (작업 단계 · 2차)** — «변경 대상» 의 skill 칸에 고친 20 개 경로를 적었다 — 장부 «계획 밖» 이 자리표시(`<이름>`)를 경로로 못 읽었다 · 고친 파일은 승인된 범위 그대로다(Claude Opus 5.5).
 

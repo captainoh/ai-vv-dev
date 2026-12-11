@@ -402,11 +402,11 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 
 ## 6. skill 목록 — 「사용 시점」이 곧 라우팅 표
 
-**AI 는 `description` 의 이 한 줄만 보고 고른다.** 그래서 이것이 진입점 선언이다.
+**AI 는 `description` 을 보고 고른다** — 2026-12-11 부터 영어 첫 문장(무엇을)과 `Use when …` 이 앞에 서고 이 한 줄이 뒤를 잇는다. 그래서 이것이 진입점 선언이다.
 
 | skill | 사용 시점(요약) |
 |---|---|
-| `doc-work` | 새 작업을 시작할 때 · 끝냈을 때 · 진척이 어디 적혔는지 모를 때 |
+| `doc-work` | 새 작업을 시작할 때 · 끝냈을 때 · 계획서를 어디 만들지 모를 때 |
 | `doc-verify` | 작업을 끝냈을 때 · 커밋 전에 · 링크가 깨졌나 싶을 때 |
 | `doc-place` | 새 문서를 만들 때 · 재분류할 때 · 「이걸 어디 두지」 |
 | `doc-trace` | `hook H3` 이 알렸을 때 · 이름을 바꿨을 때 · 파일을 옮겼을 때 |
@@ -419,7 +419,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 | `doc-migrate` | 다른 project 에 체계를 들일 때 · 흡수 뒤 재배치할 때 |
 | `subtree-absorb` | 흡수할 때 · 되돌려 보낼 때 · 「push-back 이 안 된다」 |
 | `change-contract` | 장치를 처음 들일 때 · 규칙을 추가할 때 |
-| `doc-edition` | `검사 D46` 이 「밀렸다」고 알렸을 때 · 규격 판을 올린 뒤 · 새 project 에 첫 값을 적을 때 |
+| `doc-edition` | 마감에 판 올림을 판정할 때 · `검사 D46` 이 「밀렸다」고 알렸을 때 · 이행 도중 멈췄을 때 |
 
 **`doc-adopt` 는 그 셋의 «앞» 에 선다**(2026-09-17) — 갈래를 가른 뒤 넘긴다.
 **어느 갈래인지 이미 알면 건너뛴다** — 그 skill 을 바로 부르면 된다.
@@ -548,6 +548,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-11 (2차)** — 6 절 머리 문장을 설명의 새 꼴(영어 첫 문장 · `Use when …` 뒤에 이 한 줄)에 맞추고, 표의 `doc-work` · `doc-edition` 행을 다시 쓴 «사용 시점» 줄에 맞췄다. 경위: 대기열 `Q-582` · Phase 320(Claude Opus 5.5).
 
 - **2026-12-11** — 시나리오 → 진입점 표의 `OC-0001` 행에 `검사 D73`(skill 의 설명이 정한 길이를 넘었다). 경위: 대기열 `Q-582` · Phase 331(Claude Opus 5.5).
 

@@ -1,22 +1,21 @@
 ---
 type: work_plan
 updated: 2026-12-11
-status: draft
+status: closed
 tag: t277826535632
 ---
 
 # skill 길로 들인 project 에 경고 기준선이 서지 않아 `hook H8` 이 늘 조용하다 `Q-589` — 계획
 
-> **계획 승인을 받았다**(2026-12-11 · 사람의 원문 «Q-591 · Q-578 · Q-589 계획 승인 — 모두 권고대로.» · 조정자 전달) — 9 절의 물음 넷 모두 권고안이다.
-> 작업 단계는 조정자의 «작업 단계 시작» 과 장부 번호를 받은 뒤 연다.
+> **닫았다(2026-12-11)** — 계획 승인 «Q-591 · Q-578 · Q-589 계획 승인 — 모두 권고대로.» · «Q-589 OCD 승인» · «Q-589 SyRS 승인 · 원천 표 대상 추가» · «Q-589 SDD 승인 · 설계 진입 파일 대상 추가»(사람의 원문 · 조정자 전달) · 결과는 [walkthrough](walkthrough.md)<!--r409990269112--> · 완료 878차 · 판 `v8.340`.
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-589` — 착수 때(2026-12-11) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `cc1b57c7b` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 작업 단계(2026-12-11 · 조정자 «작업 단계 시작») — 다음 멈춤 «Q-589 OCD 멈춤» |
+| **대기열** | `Q-589` — 착수 때(2026-12-11) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 닫을 때(2026-12-11) [878차 완료 항목](../../Project_Task/completed_871_900/entry_2026-12-11_q589_seed_warning_baseline.md)<!--r922293467148--> 이 그 닻을 이었다 · 등록 때의 행 전문은 커밋 `cc1b57c7b` 의 `documents/Project_Task.md` 가 갖는다 |
+| **이 걸음** | 닫았다(2026-12-11) — 착수 `1276551b8` · 계획 `eb2950ebe` · 운용 `ded3c9709` · 요구 `32516de32` · 설계 `a8993d74f` · 코드 `b50dc6bdb` · 판 `6d540b7ab` · 들이기 |
 | **승인** | 2026-12-11 · 사람의 원문 «Q-591 · Q-578 · Q-589 계획 승인 — 모두 권고대로.»(조정자 전달) — 물음 1 (a)+(d) · 2 요구 신설 둘 · 3 `OC-0013` 한 단계 · 4 판 한 판 올림 |
-| **변경 대상** | 계획 단계 — `documents/Works/seed_warning_baseline_q589/work_plan.md` · `documents/Works/seed_warning_baseline_q589/work_task.md` · `documents/Works/seed_warning_baseline_q589/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 기준 · 고칠 안만) — 운용 `documents/OCD/000_OCD_ai_agent_skills/060_adopt_publish.md` · `documents/OCD/CHANGELOG.md` · 요구 `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행 · 2026-12-11 대상 추가) · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md`(이행 선언 행) · 설계 `documents/SDD/020_SDD_rule_monitoring.md`(`implements:` 하나 · 2026-12-11 대상 추가) · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/030_SDD_skills.md`(`implements:` 하나 · 2026-12-11 대상 추가) · `documents/SDD/030_SDD_skills/050_procedures.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/SDD/040_SDD_documentation_system/031_seed.md` · `documents/SDD/040_SDD_documentation_system/CHANGELOG.md` · 코드 `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 시험 `tests/test_check_docs.py` · skill `skills/doc-seed/SKILL.md`(본문만) · 규격 `documents/documentation_system/051_checks.md` · 판 `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` · `.doccheck.json` · Phase `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_329.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_319.md` 와 그 진입점 `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(색인 — 생성기) · Feature 계획서 `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄씩 · 2026-12-11 들이기 때 대상 추가).<br>공유 파일(생성물 · 기준선 · Tag 사전 · 대기열 · 완료 이력)은 들이기 단계에서만 |
+| **변경 대상** | 계획 단계 — `documents/Works/seed_warning_baseline_q589/work_plan.md` · `documents/Works/seed_warning_baseline_q589/work_task.md` · `documents/Works/seed_warning_baseline_q589/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 기준 · 고칠 안만) — 운용 `documents/OCD/000_OCD_ai_agent_skills/060_adopt_publish.md` · `documents/OCD/CHANGELOG.md` · 요구 `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행 · 2026-12-11 대상 추가) · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md`(이행 선언 행) · 설계 `documents/SDD/020_SDD_rule_monitoring.md`(`implements:` 하나 · 2026-12-11 대상 추가) · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/030_SDD_skills.md`(`implements:` 하나 · 2026-12-11 대상 추가) · `documents/SDD/030_SDD_skills/050_procedures.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/SDD/040_SDD_documentation_system/031_seed.md` · `documents/SDD/040_SDD_documentation_system/CHANGELOG.md` · 코드 `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 시험 `tests/test_check_docs.py` · skill `skills/doc-seed/SKILL.md`(본문만) · 규격 `documents/documentation_system/051_checks.md` · 판 `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` · `.doccheck.json` · Phase `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_329.md` · `documents/Implementation/skills/doc_procedure/feature_task/phase_319.md` 와 그 진입점 `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(색인 — 생성기) · Feature 계획서 `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(변경이력 한 줄씩 · 2026-12-11 들이기 때 대상 추가).<br>판 올림(들이기) — `documents/documentation_system/Changelog/change_log_2026-12-11_v8.340_seed_warning_baseline.md` · `.doccheck.json` · `documents/documentation_system/CHANGELOG.md`(색인 — 생성기) · `documents/documentation_system/migration_table.md`(칸 하나 — 생성기가 줄을 세운다) · `scripts/check_docs.py`(`CODE_SINCE` 한 행).<br>공유 파일(생성물 · 기준선 · Tag 사전 · 대기열 · 완료 이력)은 들이기 단계에서만 |
 | **사슬 층** | 운용(`OCD`) → 요구(`SyRS`) → 설계(`SDD`) 세 층 · 시험 계획은 고치지 않는다(4 절) — 층마다 멈춤 «Q-589 <층> 멈춤» |
 | **사슬 항목** | 고치는 것 `OC-0013` · `DD-RM-26` · `DD-DS-13` · 설계 절 [심기절차]<!--r230790445721--> · 신설 요구 둘 `SR-263`(요구 A) · `SR-264`(요구 B) — 장부 발급 2026-12-11 |
 | **제공 · 필요** | 제공 — `검사 D35` 의 다섯째 자리(`documents/.doc_warnings.json` 이 있나) · 알림 이름 `D35.why_warning_baseline`(가칭) · `doc-seed` 5 절의 기준선 걸음 · 필요 — `check_docs.REQUIRED_CONFIGS` · `check_docs.count_warnings` · `check_docs.BASELINE_NAME` · `check_all.d35_gaps`(이미 있다) |
@@ -31,7 +30,7 @@ tag: t277826535632
 
 ---
 
-## 1. 대기열 `Q-589` — 무엇을 바라나 [Q-589]<!--t922293467148-->
+## 1. 대기열 `Q-589` — 무엇을 바라나
 
 **대기열 행의 요지**(등록 2026-12-10 · 행 전문은 커밋 `cc1b57c7b` 의 `documents/Project_Task.md`):
 
@@ -180,6 +179,8 @@ tag: t277826535632
 | 4 | 판 | **올림 한 판**(물음 1 이 d 를 고를 때) | 올리지 않고 이행표 행만 — 따르는 저장소가 `D35` 를 처음 볼 때 까닭을 찾을 곳이 없어 권하지 않는다 |
 
 ## 변경이력
+
+- **2026-12-11 (7차)** — 닫았다 — 1 절 제목의 `Q-589` 닻을 878차 완료 항목이 이었다 · 머리 배너 · «대기열» · «이 걸음» 행 · «변경 대상» 에 Feature 계획서 둘(Claude Opus 5.5).
 
 - **2026-12-11 (6차)** — 머리글 «변경 대상» 에 설계 진입 파일 둘(`020_SDD_rule_monitoring.md` · `030_SDD_skills.md` — `implements:` 하나씩)을 더했다 — 사람의 원문 «Q-589 SDD 승인 · 설계 진입 파일 대상 추가»(조정자 전달 · Claude Opus 5.5).
 

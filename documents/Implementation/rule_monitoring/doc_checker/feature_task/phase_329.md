@@ -14,7 +14,7 @@ tag: t105369511933
 | **조율** | [seed_warning_baseline_q589 계획서](../../../../Works/seed_warning_baseline_q589/work_plan.md)<!--r277826535632--> — 병렬 묶음 다(들이기 순서 둘째) |
 | **이행** | 감시 설계 [DD-RM-26]<!--r806728040674--> 다섯째 자리 · «경고 기준선의 «빠짐» 도 알리되 기준선이 세지 않는다» — 요구 [SR-264]<!--r986835077039--> · 대기열 `Q-589` |
 | **변경 대상** | `scripts/check_docs.py`(`REQUIRED_CONFIGS` · `WARNING_BASELINE` · `check_config_presence` · `count_warnings`) · `scripts/messages/ko.json` · `en.json`(`D35.missing_baseline` 셋) · `tests/test_check_docs.py` · 규격 `051_checks.md`(`D35` 행) · 이 파일 · 진입점 색인(생성기) |
-| **상태** | **닫았다**(2026-12-11 · 작업 단계 마침) — 판 올림 · 완료 항목은 들이기 단계 |
+| **상태** | **닫았다**(2026-12-11 · 작업 단계 마침) — 들이기(2026-12-11) 판 `v8.340` · 완료 878차 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261211-3` |
 
 ### 조정 기록
@@ -42,6 +42,8 @@ tag: t105369511933
 - `tests/test_check_docs.py` — 없으면 `D35.missing_baseline` · 있으면 침묵 · 계수에서 빠진다 · 쓰기 전과 뒤의 계수가 같다 · `skills` 축에서는 묻지 않는다.
 
 ## 변경이력
+
+- **2026-12-11 (2차)** — 들이기 — 상태 행에 완료 878차를 적었다(Claude Opus 5.5).
 
 - **2026-12-11** — 열었다 · 코드 · 시험 · 닫았다(작업 단계 마침) — 번호는 장부(`Phase-rule_monitoring.doc_checker-329` · 조정자 전달)(Claude Opus 5.5).
 

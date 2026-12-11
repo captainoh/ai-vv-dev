@@ -1211,6 +1211,29 @@ def new_aliases(root: Path) -> set[str]:
     return out
 
 
+def history_closed(root: Path, aliases: set[str]) -> set[str]:
+    """후보 가운데 그 닻 번호가 기준 가지 이력의 `documents/` 에 한 번이라도 있던 별명 — 발급이 아니라 닫기다.
+
+    🔴 착수 커밋이 예정 행을 지우면 그 착수가 들어간 뒤의 분기점에는 닻이 없고 이력에만 남는다
+       ([SDD_RM §25]<!--r220421373998--> 25.4 · `Q-591`). 이력 조회는 번호 하나에 수 초라 장부에 이 가지 몫이
+       아닌 후보에만 묻는다. git 이 답하지 못하면 그 후보를 넣지 않는다 — 덜 막는 쪽으로 새지 않게.
+    """
+    bb = base_branch(root)
+    tag = root / "documents" / "Tag.md"
+    if not bb or not aliases or not tag.is_file():
+        return set()
+    nums = dict_alias_nums(tag.read_text(encoding="utf-8"))
+    out: set[str] = set()
+    for alias in aliases:
+        n = nums.get(alias)
+        if not n:                                   # 새 Phase 파일 — 사전의 닻이 없다
+            continue
+        rc, hit = git(root, "log", "-S", f"t{n}", "--format=%h", "-1", bb, "--", "documents")
+        if rc == 0 and hit.strip():
+            out.add(alias)
+    return out
+
+
 def cmd_check(root: Path, a) -> int:
     why = skip_reason(root)
     if why:
@@ -1223,6 +1246,7 @@ def cmd_check(root: Path, a) -> int:
         for f, d in entries(base, committed):
             mine.setdefault(f.stem, d.get("branch"))
     fresh = new_aliases(root)
+    fresh -= history_closed(root, {x for x in fresh if mine.get(x) != b})
     bad = sorted(x for x in fresh if mine.get(x) != b)
     reason = read_json(pend(orig) / BRANCHES / f"{safe_branch(b)}.json").get("allow_overlap")
     if reason:

@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-10
+updated: 2026-12-11
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -461,6 +461,7 @@ tag: t489237488650
 | `ledger_category_number_q554` | [번호 장부가 분류 안 다음 번호를 낸다 `Q-554`](ledger_category_number_q554/walkthrough.md)<!--r208790474929--> | 2026-12-10 |
 | `ledger_chain_test_items_q506` | [장부 스케줄의 «사슬 항목» 이 시험 항목을 안다(Q-506)](ledger_chain_test_items_q506/walkthrough.md)<!--r979268805813--> | 2026-11-20 |
 | `ledger_check_false_positive_q580_q581` | [장부 `check` 가 이미 있던 번호를 발급으로 읽지 않는다 `Q-580` · `Q-581`](ledger_check_false_positive_q580_q581/walkthrough.md)<!--r128912157362--> | 2026-12-10 |
+| `ledger_check_kickoff_anchor_q591` | [장부 check 가 착수 때 닻을 옮기지 않은 예정 행을 새 발급으로 읽는다 `Q-591`](ledger_check_kickoff_anchor_q591/walkthrough.md)<!--r253457002135--> | 2026-12-11 |
 | `ledger_edition_row_push_log_q567_q568` | [장부의 «판 올림 예측» 행 고르기 · 내보내기 알림의 남는 값 `Q-567` · `Q-568`](ledger_edition_row_push_log_q567_q568/walkthrough.md)<!--r399236633967--> | 2026-12-05 |
 | `ledger_form_q476` | [장부 설계의 명령 표 · 장부 나무가 «승인된 꼴» 인지 정한다](ledger_form_q476/walkthrough.md)<!--r811041459573--> | 2026-11-19 |
 | `ledger_new_feature_q518` | [번호 장부가 새 Feature 의 첫 Phase 를 발급한다](ledger_new_feature_q518/walkthrough.md)<!--r120211597685--> | 2026-11-20 |
@@ -636,6 +637,7 @@ tag: t489237488650
 | `section_ref_recurrence` | [절이 이사해도 참조가 조용히 틀리지 않게 한다 — 결과](section_ref_recurrence/walkthrough.md)<!--r206632758990--> | 2026-09-13 |
 | `seed_category_table_q560` | [seed 도구가 분류표 절을 심는다 `Q-560`](seed_category_table_q560/walkthrough.md)<!--r789180406092--> | 2026-12-10 |
 | `seed_output_check` | [seed 산출물 규격 검사](seed_output_check/walkthrough.md)<!--r122654047377--> | 2026-09-06 |
+| `seed_warning_baseline_q589` | [skill 길로 들인 project 에 경고 기준선이 서지 않아 `hook H8` 이 늘 조용하다 `Q-589`](seed_warning_baseline_q589/walkthrough.md)<!--r409990269112--> | 2026-12-11 |
 | `self_defined_in_list` | [목록 항목의 「그 자리 정의」를 예외로 받는다](self_defined_in_list/walkthrough.md)<!--r475604036336--> | 2026-09-02 |
 | `semantic_drift_residue` | [뜻 어긋남 분석에서 «읽어서 판정할» 넷을 닫는다 — 결과](semantic_drift_residue/walkthrough.md)<!--r377822185255--> | 2026-09-14 |
 | `session_group_handover` | [AI 세션 무리 교대를 `doc-coordinate` 에 담는다](session_group_handover/walkthrough.md)<!--r657037715959--> | 2026-10-31 |
@@ -687,6 +689,7 @@ tag: t489237488650
 | `summary_rows_stale` | [요약 자리 넷을 실물에 맞춘다](summary_rows_stale/walkthrough.md)<!--r958340960889--> | 2026-08-24 |
 | `surface_answer_keep_w13` | [위반만 찾은 회차의 원문 · «언제 없는 현재» 한 줄(묶음 `W13`)](surface_answer_keep_w13/walkthrough.md)<!--r583292119395--> | 2026-11-13 |
 | `surface_budget_q445` | [표면 검토 시간 예산 `Q-445`](surface_budget_q445/walkthrough.md)<!--r538644127304--> | 2026-11-16 |
+| `surface_c2_old_lines_q578` | [표면 검토 `C2` 가 묶음이 손대지 않은 사슬 문서의 옛 줄을 거듭 짚는다 `Q-578`](surface_c2_old_lines_q578/walkthrough.md)<!--r392443836474--> | 2026-12-11 |
 | `surface_c2_target` | [표면 항목 `C2` 의 물음을 다시 세운다](surface_c2_target/walkthrough.md)<!--r227965190663--> | 2026-08-28 |
 | `surface_direct_cmd` | [턴 안에서 부른 표면 검토가 검토자 없이 건너뛴다(묶음 `W4-0`)](surface_direct_cmd/walkthrough.md)<!--r345365413333--> | 2026-11-12 |
 | `surface_evidence_gap` | [표면 검사의 대조 두 층을 조였다](surface_evidence_gap/walkthrough.md)<!--r554187979791--> | 2026-08-26 |

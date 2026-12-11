@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-12-10
+updated: 2026-12-11
 status: reviewed
 tag: t363145219859
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 877 | 2026-12-11 | [장부 `check` 가 착수에서 닻이 지워진 닫기를 발급으로 읽지 않는다(`Q-591` 닫음) · 판 그대로](completed_871_900/entry_2026-12-11_q591_ledger_check_kickoff_anchor.md) | — |
 | 876 | 2026-12-10 | [en 으로 심은 project 의 한국어 · 작성예시 잔재를 걷었다(`Q-579` · `Q-583` · `Q-584` · `Q-588` 닫음 · `Q-590` 등록) · 판 `v8.339`](completed_871_900/entry_2026-12-10_q579_en_seed_residue.md) | — |
 | 875 | 2026-12-10 | [공개 내보내기 안내에 bundle 안내 먼저 읽기 · 받는 장치 설정 자리 · 경고 기준선 걸음을 메웠다(`Q-585` · `Q-586` · `Q-587` 닫음 · `Q-589` 등록) · 판 그대로](completed_871_900/entry_2026-12-10_q585_q587_public_export_guide.md)<!--r625019544863--> | — |
 | 874 | 2026-12-10 | [장부 `check` 가 이미 있던 번호를 발급으로 읽지 않는다(`Q-580` · `Q-581` 닫음) · 판 그대로](completed_871_900/entry_2026-12-10_q580_q581_ledger_check_false_positive.md)<!--r408520854401--> | — |

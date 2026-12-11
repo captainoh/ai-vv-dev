@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-10
+updated: 2026-12-11
 status: draft
 tag: t923254708673
 implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76, DD-RM-77, DD-RM-78, DD-RM-79, DD-RM-80, DD-RM-81, DD-RM-82, DD-RM-83, DD-RM-84, DD-RM-86, DD-RM-87, DD-RM-91, DD-RM-96, DD-RM-97, DD-RM-98, DD-RM-99, DD-RM-100, DD-RM-101, DD-RM-102, DD-RM-103]
@@ -640,6 +640,10 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-12-11 (2차)** — [Phase 328](feature_task/phase_328.md)<!--r196216333454--> 을 닫았다 — 완료 877차 · 대기열 `Q-591` 닫음(Claude Opus 5.5).
+
+- **2026-12-11** — [Phase 328](feature_task/phase_328.md)<!--r196216333454--> 을 열었다 — 장부 `check` 가 착수에서 닻이 지워진 닫기(기준 가지 이력에 닻이 있던 번호)를 발급으로 읽지 않는다 · 대기열 `Q-591` · 설계 [DD-RM-79]<!--r220421373998--> 25.4 절(Claude Opus 5.5).
 
 - **2026-12-10** — [Phase 326](feature_task/phase_326.md)<!--r712821421885--> 을 열었다 — 장부 `check` 가 분기점에 닻이 있던 번호(닫은 대기열 항목 · seed 작성예시)를 발급으로 읽지 않는다 · 대기열 `Q-580` · `Q-581` · 설계 [DD-RM-79]<!--r220421373998--> 25.4 절(Claude Opus 5.5).
 

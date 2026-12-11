@@ -1,6 +1,6 @@
 ---
 type: project_task
-updated: 2026-12-10
+updated: 2026-12-11
 status: reviewed
 entrypoint: directory
 tag: t589388193006
@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 장부 check 가 착수 때 닻을 옮기지 않은 예정 행을 새 발급으로 읽는다(`Q-591`) | 착수 — 다음 멈춤 «Q-591 계획 승인» | [진척](Works/ledger_check_kickoff_anchor_q591/work_task.md)<!--r653711782310--> |
 | 표면 검토 `C2` 가 묶음이 손대지 않은 사슬 문서의 옛 줄을 거듭 짚는다(`Q-578`) | 착수 — 다음 멈춤 «Q-578 계획 승인» | [진척](Works/surface_c2_old_lines_q578/work_task.md)<!--r911273676455--> |
 | skill 길로 들인 project 에 경고 기준선이 서지 않아 `hook H8` 이 늘 조용하다(`Q-589`) | 착수 — 다음 멈춤 «Q-589 계획 승인» | [진척](Works/seed_warning_baseline_q589/work_task.md)<!--r467094488451--> |
 
@@ -71,7 +70,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **871~900차** | 2026-12-10 ~ | 6 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
+| **871~900차** | 2026-12-10 ~ | 7 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
 | 841~870차 | 2026-12-03 ~ 12-10 | 30 — 찼다 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |

@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-12-10
+updated: 2026-12-11
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-11 | `v8.340` | [경고 기준선이 빠진 것을 검사 D35 가 알린다](Changelog/change_log_2026-12-11_v8.340_seed_warning_baseline.md)<!--r803943678657--> | `051_checks.md` — `D35` 행(다섯째 자리 `documents/.doc_warnings.json` · 그 빠짐은 경고 기준선이 세지 않는다) · 검사기 `check_docs.py`(`REQUIRED_CONFIGS` · 알림 `D35.missing_baseline` · `count_warnings` · `CODE_SINCE`) · 알림 사전 ko · en · skill `doc-seed`(설정 표 다섯째 행 · 실행 순서 9) 걸음) |
 | 2026-12-10 | `v8.339` | [골격 문서는 검사 D70 이 재지 않고, 표 머리를 문서 언어로 쓴다](Changelog/change_log_2026-12-10_v8.339_seed_residue_doc_language.md)<!--r884065910587--> | `051_checks.md` — `D70` 행(골격 문서는 재지 않는다) · `templates.md` — 분류 번호를 켠 project 의 작성예시 번호 문장 · 검사기 `check_docs.py`(`D70` 이 `status` 에 `skeleton` 이 든 문서를 건너뛴다) · 구조 낱말표(`head_table.*` · `column.works_index.*`) · `struct_words.py`(머리글 표 머리 줄 · 찾기 명령 `--word`) · `seed_docs.py`(알림 `seed.category_example_ids` 를 걷었다) · `gen_works_index.py`(표 머리를 문서 언어로) · `gen_tags.py`(기록 행 판독을 문서 언어로) |
 | 2026-12-04 | `v8.338` | [줄임꼴 추적 ID 의 뒤쪽 번호도 Tag 로 펼쳐 쓴다(검사 D72)](Changelog/change_log_2026-12-04_v8.338_short_form_trace_id.md)<!--r306900482704--> | `052_reference.md` — [본문인용]<!--r964247790710--> 표의 «줄임꼴의 뒤쪽 번호» 행 · `051_checks.md` — `D72` 행(줄임꼴 판독 · 처방 · 후보) · `980_glossary.md` — «줄임꼴» 한 행 · 검사기 `check_docs.py`(`D72` 의 줄임꼴 판독 · 처방 갈래 · 판 거름 값 `v8.338`) · 도구 `gen_tags.py`(`--suggest-refs` 는 구분자부터 바꾸는 후보 · `--apply-refs` 는 구분자로 시작하는 글자에서 앞 경계를 보지 않음) |
 | 2026-12-04 | `v8.337` | [링크 표시 글자 안의 추적 ID 는 그 링크 뒤에 Tag 를 붙인다(검사 D72 · D15)](Changelog/change_log_2026-12-04_v8.337_link_text_trace_id.md)<!--r637631971540--> | `052_reference.md` — [본문인용]<!--r964247790710--> 표의 «링크 표시 글자 안» 행 · `051_checks.md` — `D72` 행(조용한 자리 «바로 뒤에 같은 ID 의 Tag» 의 넓힘 · 처방 · 후보 밖) · 검사기 `check_docs.py`(`D72` 의 처방 갈래 · 조용함) · 도구 `gen_tags.py --suggest-refs`(그 자리를 후보로 내지 않음) |

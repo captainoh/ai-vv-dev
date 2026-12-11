@@ -1,20 +1,20 @@
 ---
 type: phase
 updated: 2026-12-11
-status: draft
+status: closed
 tag: t196216333454
 ---
 
-## Phase 328 — 장부 `check` 가 착수에서 닻이 지워진 닫기를 발급으로 읽지 않는다
+## Phase 328 — 장부 `check` 가 착수에서 닻이 지워진 닫기를 발급으로 읽지 않는다 ✅ (2026-12-11)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [327](phase_327.md)<!--r223951220749--> · 경위: [`Q-591` 계획서](../../../../Works/ledger_check_kickoff_anchor_q591/work_plan.md)<!--r140251635321--> |
-| **대기열** | [Q-591](../../../../Works/ledger_check_kickoff_anchor_q591/work_plan.md)<!--r936345915427--> |
+| **대기열** | [Q-591](../../../../Project_Task/completed_871_900/entry_2026-12-11_q591_ledger_check_kickoff_anchor.md)<!--r936345915427--> |
 | **이행** | 감시 설계 [DD-RM-79]<!--r220421373998--> 25.4 절 둘째 항목(기준 가지 이력 · 하위 항목) — 요구 [SR-209]<!--r810789761507--> |
 | **변경 대상** | `scripts/number_ledger.py`(`history_closed` 신설 · `cmd_check` 한 줄) · `tests/test_number_ledger.py`(`HistoryAnchors` 신설 · `BaseAnchors` 의 git 실패 시험 한 자리) |
-| **상태** | 열림(2026-12-11) — 코드 층 · 들이기 때 닫는다 |
+| **상태** | **닫았다**(2026-12-11) — 완료 877차 · 판 그대로 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 |
 
 ### 조정 기록
@@ -48,5 +48,7 @@ tag: t196216333454
 - 회귀: `tests/test_number_ledger.py` 전체 통과(2026-12-11 · 약 8분).
 
 ## 변경이력
+
+- **2026-12-11 (닫기)** — 들이기와 함께 닫았다 — 완료 877차(Claude Opus 5.5).
 
 - **2026-12-11** — 열었다(코드 층) — 대기열 `Q-591`(사람 «Q-591 SDD 승인 · Q-589 OCD 승인 · Q-578 SDD 승인» · 조정자 전달). Claude (Opus 5.5).

@@ -12,7 +12,7 @@ tag: t634580022741
 |------|------|
 | **대기열** | `Q-582` — 착수 때(2026-12-11) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `b34e64eb9` 의 `documents/Project_Task.md` 가 갖는다 |
 | **이 걸음** | 계획(2026-12-11) — 멈춤 «Q-582 계획 승인» |
-| **변경 대상** | 계획 단계 — `documents/Works/skill_desc_budget_q582/work_plan.md` · `documents/Works/skill_desc_budget_q582/work_task.md` · `documents/Works/skill_desc_budget_q582/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 기준) — 요구 `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md` · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md`(이행 선언 행) · 설계 `documents/SDD/030_SDD_skills/010_scope.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 코드 `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 시험 `tests/test_check_d62_d64.py` · skill 21개의 `skills/<이름>/SKILL.md`(frontmatter `description` · 빼는 문장의 자리가 본문에 없을 때만 본문이나 `references/`) · 안내 `documents/Guide/workflow.md`(5.1 절 한 줄) · 참고 `documents/Reference/claude_structure.md`(skill 행 한 줄) · 규격 `documents/documentation_system/051_checks.md` · 판 `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/Changelog/`(그 판의 파일 하나) · `documents/documentation_system/migration_table.md` · `.doccheck.json` · Phase 파일 둘과 그 진입점(번호를 받은 뒤 경로를 적는다) · `documents/.doc_provenance.json`(쌍마다 판정 뒤 하나씩).<br>공유 파일(생성물 · 기준선 · Tag 사전 · 대기열 · 완료 이력)은 들이기 단계에서만 |
+| **변경 대상** | 계획 단계 — `documents/Works/skill_desc_budget_q582/work_plan.md` · `documents/Works/skill_desc_budget_q582/work_task.md` · `documents/Works/skill_desc_budget_q582/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 기준) — 요구 `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md` · `documents/SyRS/CHANGELOG.md` · `documents/Traceability.md`(이행 선언 행) · 설계 `documents/SDD/030_SDD_skills/010_scope.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 코드 `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 시험 `tests/test_check_d62_d64.py` · skill 21개의 `skills/<이름>/SKILL.md`(frontmatter `description` · 빼는 문장의 자리가 본문에 없을 때만 본문이나 `references/`) · 안내 `documents/Guide/workflow.md`(5.1 절 한 줄) · `documents/Guide/system_internals.md`(코드 표 `D` 행의 범위) · `documents/Guide/invocation_map.md`(`OC-0001` 행 — `검사 D71` 이 실린 자리) · 참고 `documents/Reference/claude_structure.md`(skill 행 한 줄) · 규격 `documents/documentation_system/051_checks.md` · 판 `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/Changelog/`(그 판의 파일 하나) · `documents/documentation_system/migration_table.md` · `.doccheck.json` · Phase 파일 둘과 그 진입점(번호를 받은 뒤 경로를 적는다) · `documents/.doc_provenance.json`(쌍마다 판정 뒤 하나씩).<br>공유 파일(생성물 · 기준선 · Tag 사전 · 대기열 · 완료 이력)은 들이기 단계에서만 |
 | **사슬 층** | 요구(`SyRS`) → 설계(`SDD`) 두 층 · 운용(`OCD`)과 시험 계획은 고치지 않는다(5 절) — 층마다 멈춤 «Q-582 <층> 멈춤» |
 | **사슬 항목** | 고치는 것 — 설계 [스킬구성]<!--r375666842708--> 표의 `description` 행 · 신설 — 요구 하나 · 설계 항목 하나(`검사 D73` 가칭) |
 | **제공 · 필요** | 제공 — `검사 D73`(가칭 · skill 설명이 상한을 넘었다) · 설정 열쇠 `skill_desc_chars`(가칭) · 알림 이름 `D73.skill_desc_over_limit`(가칭) · 필요 — `check_docs.SKILL_BODY` · `check_docs.Thresholds` · `check_docs.check_skill_size` 의 꼴(이미 있다 — `검사 D64`) |
@@ -143,7 +143,7 @@ tag: t634580022741
 | 코드 | `check_docs.py` — `검사 D64` 옆에 검사 함수 하나(frontmatter 의 `description` 글자 수) · 문턱 열쇠 · 판 표 한 행 · 알림 문장 두 언어 |
 | 시험 | 넘으면 뜬다 · 상한 아래 침묵 · `skills/` 없는 저장소 침묵 · 편집 순간(`run_one`)과 일괄(`run`)이 같다 · 문턱을 `.doccheck.json` 으로 바꾼다 |
 | skill | 21개 `description` 을 4 절 꼴로 · 빼는 문장의 자리 대조 |
-| 안내 · 참고 | `Guide/workflow.md` 5.1 절의 «name·description 기재» 줄에 설계 링크 · `Reference/claude_structure.md` 의 «`name`+`description` 만 항상 로드» 줄에 예산 · 줄임 한 줄 |
+| 안내 · 참고 | `Guide/workflow.md` 5.1 절의 «name·description 기재» 줄에 설계 링크 · `Guide/system_internals.md` 코드 표의 `D` 범위 · `Guide/invocation_map.md` 의 `OC-0001` 행에 새 검사 · `Reference/claude_structure.md` 의 «`name`+`description` 만 항상 로드» 줄에 예산 · 줄임 한 줄 |
 | 규격 · 판 | `051_checks.md` 한 행 · 판 올림 여덟 걸음(`doc-edition`) |
 
 ## 7. 차례
@@ -179,6 +179,8 @@ tag: t634580022741
 | 4 | 범위 | 이 저장소 skill 21개 모두(`wiki-*` · `pilot-hello` 포함 — 면제는 본문 규격이지 설명이 아니다) · 사용자 설정(`skillOverrides` · 예산 설정)은 안내하지 않는다 | 사용자 설정을 `Guide/` 에 한 줄 안내한다 |
 
 ## 변경이력
+
+- **2026-12-11 (계획 · 2차)** — `doc-work §1.5` 계획 점검: 새 검사를 적는 안내서 둘(`system_internals.md` · `invocation_map.md`)을 «변경 대상» 에 더했다 · 바꿔 끼우는 시험은 이미 든 `tests/test_check_d62_d64.py` 하나 · 대기열 닻 `Q-582` 를 가리키는 곳 0건이라 닫기가 건드릴 파일은 더하지 않았다(Claude Opus 5.5).
 
 - **2026-12-11 (계획)** — 2 절 재 본 것(합계 · 상한별 합계 · 이 세션 목록에서 7개 잘림 · 공식 문서의 «덜 부른 순») · 3 절 세 안 비교 · 4 절 설명의 꼴 · 5 절 사슬 층(요구 신설 하나 · 설계 두 자리) · 6 ~ 9 절 · 10 절 물음 넷 · 머리글 표 채움(Claude Opus 5.5).
 

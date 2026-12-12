@@ -40,15 +40,41 @@ import sys
 from pathlib import Path
 
 import display_language as DL  # noqa: E402
+import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
 from gen_common import same_ignoring_updated, write_generated  # noqa: E402
 
 DOCS = "documents"
 MAP_DIR = ("Analysis", "code_map")
 INDEX = "README.md"
-UNKNOWN = "알 수 없음"
 
-TABLE_HEAD = ("| Unit | 주제 | 최신 판 | 이전 판 | 기준 커밋 | 그 뒤 바뀐 근거 파일 |\n"
-              "|---|---|---|---:|---|---:|\n")
+# 🔴 표 머리 · 칸 값 «알 수 없음» 은 그 루트의 문서 언어로 쓰고, 표를 다시 찾을 때는 문서 언어 꼴과
+#    한국어 꼴을 다 받는다(DD-RM-91 «생성기가 쓰고 다시 찾는 표 머리» · Q-593) — 한 꼴만 찾으면
+#    머리를 문서 언어로 고친 project 에서 옛 표를 못 찾아 새 표를 덧붙여 색인이 두 벌이 된다.
+TABLE_SEP = "|---|---|---|---:|---|---:|\n"
+
+
+def table_head(lang: str | None = None) -> str:
+    """색인 표 머리 두 줄 — 그 언어(안 주면 묶인 문서 언어)의 낱말로."""
+    return SW.table_head("code_map_index", lang) + "\n" + TABLE_SEP
+
+
+def table_heads() -> list[str]:
+    """다시 찾을 때 받는 표 머리 — 문서 언어 꼴 먼저, 그다음 한국어 꼴. 같으면 한 번."""
+    return [h + "\n" + TABLE_SEP for h in SW.table_heads("code_map_index")]
+
+
+def found_head(cur: str) -> str | None:
+    """`cur` 에 있는 표 머리 — 문서 언어 꼴 · 한국어 꼴 차례로. 없으면 None."""
+    return next((h for h in table_heads() if h in cur), None)
+
+
+def unknown() -> str:
+    """셀 수 없을 때의 칸 값 — 묶인 문서 언어의 낱말."""
+    return SW.written("value.code_map.unknown")
+
+
+TABLE_HEAD = table_head(SW.BASE_LANGUAGE)                     # 한국어 꼴 — 옛 표 · 시험이 쓴다
+UNKNOWN = SW.written("value.code_map.unknown", SW.BASE_LANGUAGE)   # 한국어 꼴 — 시험이 쓴다
 
 MAP_NAME = re.compile(r"^(?P<topic>.+)_(?P<date>\d{4}-\d{2}-\d{2})\.md$")
 FM_BLOCK = re.compile(r"\A---\n(.*?)\n---\n", re.S)
@@ -99,23 +125,24 @@ def changed_count(repo: Path, basis: str, covers: list[str]) -> str:
     세지 못하면(기준 커밋 · `covers` 가 없거나 이력에 없다) «알 수 없음».
     """
     if not basis or not covers or not basis_known(repo, basis):
-        return UNKNOWN
+        return unknown()
     out = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", basis, "--", *covers],
                          capture_output=True, text=True, encoding="utf-8")
     new = subprocess.run(["git", "-C", str(repo), "ls-files", "--others", "--exclude-standard",
                           "--", *covers], capture_output=True, text=True, encoding="utf-8")
     if out.returncode != 0 or new.returncode != 0:
-        return UNKNOWN
+        return unknown()
     changed = {p for p in (out.stdout + "\n" + new.stdout).splitlines() if p.strip()}
     return str(len(changed))
 
 
 def written_counts(cur: str) -> dict[str, str]:
     """이미 적힌 표의 `{마지막 칸 앞까지: 수}` — 수가 아닌 칸(«알 수 없음» 등)은 담지 않는다."""
-    if TABLE_HEAD not in cur:
+    head = found_head(cur)                                   # 문서 언어 꼴 · 한국어 꼴(Q-593)
+    if head is None:
         return {}
     out: dict[str, str] = {}
-    for line in cur.split(TABLE_HEAD, 1)[1].split("\n"):
+    for line in cur.split(head, 1)[1].split("\n"):
         if not line.startswith("|"):
             break
         front, sep, count = line.rstrip(" |").rpartition(" | ")
@@ -147,7 +174,7 @@ def build(code_map: Path, repo: Path, written: dict[str, str]) -> tuple[str, lis
         covers = frontmatter_value(fm, "covers")
         key = f"<!--r{t.group(1)}-->" if (t := FM_TAG.search(fm)) else ""
         rel = latest.relative_to(code_map).as_posix()
-        shown = f"`{basis[:8]}`" if basis else UNKNOWN
+        shown = f"`{basis[:8]}`" if basis else unknown()
         front = f"| `{unit}` | [{topic}]({rel}){key} | {date} | {len(versions) - 1} | {shown} | "
         if basis and covers and not basis_known(repo, basis) and front in written:
             count = written[front]
@@ -155,7 +182,7 @@ def build(code_map: Path, repo: Path, written: dict[str, str]) -> tuple[str, lis
         else:
             count = changed_count(repo, basis, covers)
         rows.append(f"{front}{count} |\n")
-    return TABLE_HEAD + "".join(rows), skipped, kept
+    return table_head() + "".join(rows), skipped, kept       # 묶인 문서 언어로 쓴다(Q-593)
 
 
 def _doc_roots(root: Path) -> list[Path]:
@@ -168,7 +195,6 @@ def _doc_roots(root: Path) -> list[Path]:
         return [root]
 
 
-import struct_words as SW  # noqa: E402 — 구조 낱말은 표에서 고른다(DD-RM-91)
 _SEED_TAIL = re.compile(rf"^## (?:{SW.alt('section.changelog', 'section.glossary')})", re.M | re.I)
 
 
@@ -178,8 +204,8 @@ def split_seed(cur: str) -> tuple[str, str]:
     표가 있으면 표 머리 앞과 마지막 표 행 뒤로 가른다.
     아직 표가 없으면 첫 `## 변경이력` · `## 용어 요약표` 앞으로 가르고, 그것도 없으면 끝이다.
     """
-    if TABLE_HEAD in cur:
-        head, rest = cur.split(TABLE_HEAD, 1)
+    if (found := found_head(cur)) is not None:              # 문서 언어 꼴 · 한국어 꼴(Q-593)
+        head, rest = cur.split(found, 1)
         lines = rest.split("\n")
         i = 0
         while i < len(lines) and lines[i].startswith("|"):

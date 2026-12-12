@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-11
+updated: 2026-12-12
 status: draft
 tag: t265737517530
 implements: [DD-DS-13, DD-DS-14, DD-DS-15, DD-DS-30, DD-RM-91]
@@ -66,6 +66,8 @@ source:
 **통과 4 · 오류 1 · 건너뜀 7**. 이 값이 V1·V2 의 비교 대상이다.
 
 ## 변경이력
+
+- **2026-12-12 (3차)** — [Phase 23](feature_task/phase_23.md)<!--r214657630095--> 을 열고 닫았다 — 박제 지도 색인의 표 머리 여섯과 칸 값 «알 수 없음» 을 구조 낱말표에 둔다 · 대기열 `Q-593` · `implements` 그대로 · 짝 Phase 는 `doc_checker` 332(Claude Opus 5.5).
 
 - **2026-12-12 (2차)** — [Phase 22](feature_task/phase_22.md)<!--r709391254878--> 를 닫았다 — 판 `v8.343` · 완료 [882차](../../../Project_Task/completed_871_900/entry_2026-12-12_q592_en_seed_words.md)<!--r917197921722-->(Claude Opus 5.5).
 

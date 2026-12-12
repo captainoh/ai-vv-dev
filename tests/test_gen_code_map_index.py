@@ -379,6 +379,46 @@ class ModuleRoot(Base):
             self.assertNotIn(MA.message_head("gen_code_map.keep_count"), out)
 
 
+class EnRoot(Base):
+    """문서 언어가 en 인 루트 — 표 머리 · «알 수 없음» 을 en 으로 쓰고, 다시 찾을 때는 두 꼴을 다 받는다(Q-593)."""
+
+    def setUp(self):
+        self.addCleanup(G.SW.bind, G.SW.BASE_LANGUAGE)       # 묶인 언어를 다음 시험에 흘리지 않는다
+
+    def en(self, root: Path) -> None:
+        (root / ".doccheck.json").write_text('{"doc_language": "en"}\n', encoding="utf-8")
+
+    def test_writes_head_and_unknown_in_doc_language(self):
+        with self.repo() as root:
+            self.en(root)
+            self.write_map(root, "flow", "2026-11-02", "deadbeef", ["lib/a.dart"])
+            self.assertEqual(self.run_gen(root)[0], 0)
+            idx = self.index(root)
+            self.assertIn(G.table_head("en"), idx)
+            self.assertNotIn(G.TABLE_HEAD, idx)
+            self.assertIn("| `deadbeef` | unknown |", idx)
+            self.assertEqual(self.run_gen(root, check=True)[0], 0)
+
+    def test_old_korean_table_is_replaced_not_doubled(self):
+        """한국어 머리로 적힌 옛 표를 en 루트가 다시 찾아 갈아 낀다 — 표가 두 벌이 되지 않는다."""
+        with self.repo() as root:
+            self.write_map(root, "flow", "2026-11-02", _git(root, "rev-parse", "HEAD"), ["lib/a.dart"])
+            self.assertEqual(self.run_gen(root)[0], 0)          # 한국어 루트로 먼저 쓴다
+            self.assertIn(G.TABLE_HEAD, self.index(root))
+            self.en(root)
+            self.assertEqual(self.run_gen(root)[0], 0)
+            idx = self.index(root)
+            self.assertNotIn(G.TABLE_HEAD, idx)
+            self.assertEqual(idx.count(G.table_head("en")), 1, idx)
+            self.assertEqual(idx.count("[flow]("), 1, idx)
+
+    def test_written_counts_reads_either_head(self):
+        row = "| `u` | [a](u/a.md) | 2026-11-02 | 0 | `aaaaaaaa` | "
+        G.SW.bind("en")
+        for head in (G.table_head("en"), G.TABLE_HEAD):
+            self.assertEqual(G.written_counts("x\n\n" + head + row + "3 |\n"), {row: "3"})
+
+
 class WrittenCounts(unittest.TestCase):
 
     def test_rows_and_cells(self):

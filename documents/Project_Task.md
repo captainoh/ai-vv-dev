@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| `doc_checker` 계획서 변경이력 구역에 다시 쓰인 항목을 짝 `CHANGELOG.md` 로 옮기기(`Q-598`) | 계획 — 다음 멈춤 «Q-598 계획 승인» | [진척](Works/feature_plan_changelog_regrowth_q598/work_task.md) |
+| `doc_checker` 계획서 변경이력 구역에 다시 쓰인 항목을 짝 `CHANGELOG.md` 로 옮기기(`Q-598`) | 작업 끝 — 다음 멈춤 «Q-598 들이기 승인» | [진척](Works/feature_plan_changelog_regrowth_q598/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -14,7 +14,8 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-598` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮긴다 · 등록 때의 행 전문은 커밋 `4ebfc8041` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 계획 — 이 문서를 쓰고 멈춤 «Q-598 계획 승인» |
+| **이 걸음** | 작업 — 3.1 절대로 옮기기 · `check_all` · 가지에 커밋 → 멈춤 «Q-598 들이기 승인» |
+| **승인** | 2026-12-12 · 조정자 AI 세션 «Q-598 계획 승인 — 셋 다 권고대로((1) Phase 안 엶 · (2) 짝 CHANGELOG 맨 위에 옮김 한 줄 · (3) 안내 두 줄 그대로) · 작업 단계 시작.» — 맡긴 범위의 멈춤 · 사람의 위임 원문 «이번 session에 한해서 aas 관련 결정권한을 너에게 위임 함.» · «aas 관련 사슬승인도 포함하는 것으로 한다.»(2026-12-12) |
 | **사람의 결정** | «Q-598 (가) 열기»(2026-12-12 · 조정자 전달) — (가) 는 조정자가 올린 안 «문서만 바로잡기 — 짝 `CHANGELOG.md` 맨 위로 옮기고 계획서에는 안내 한 줄만 · 사슬 멈춤 없음 · 판 올림 없음» · (나)(기계 검사 추가)는 고르지 않았다 |
 | **변경 대상** | 계획 단계 — `documents/Works/feature_plan_changelog_regrowth_q598/work_plan.md` · `documents/Works/feature_plan_changelog_regrowth_q598/work_task.md` · `documents/Works/feature_plan_changelog_regrowth_q598/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-598` 행 지움) |
 | **변경 대상** | 작업 단계 — `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(`## 변경이력` 구역의 항목 31 개를 걷고 안내 두 줄만 남김 · frontmatter 와 본문은 안 고친다) · `documents/Implementation/rule_monitoring/doc_checker/CHANGELOG.md`(`## 변경이력` 아래 맨 위에 옮긴 항목과 이 작업 한 줄 · `updated`) |
@@ -160,6 +161,8 @@ awk 'NR>=642&&NR<=705&&/^- \*\*/{n++; if(/feature_task\/phase_/)p++} END{print n
 **필요한 번호**: 없다 — (1) 이 (나) 면 `doc_checker` Phase 하나를 조정자 장부에 청한다.
 
 ## 변경이력
+
+- **2026-12-12 (2차)** — 계획 승인을 적었다 — 머리글 «승인» 행 · «이 걸음» · 물음 셋 다 (가)(조정자 승인 · 위임 원문은 «승인» 행)(Claude Opus 5.5).
 
 - **2026-12-12** — 최초 작성 — 계획 단계(Claude Opus 5.5 · 작업자 AI 세션). 사람의 원문 «Q-598 (가) 열기»(조정자 전달).
 

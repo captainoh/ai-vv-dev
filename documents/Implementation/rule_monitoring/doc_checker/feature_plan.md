@@ -641,68 +641,6 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 
 ## 변경이력
 
-- **2026-12-12 (2차)** — `implements` 에 감시 설계 [DD-RM-105]<!--r930071486202--> 를 더했다(`검사 W18` · 대기열 `Q-597`)(Claude Opus 5.5).
-
-- **2026-12-12** — [Phase 332](feature_task/phase_332.md)<!--r430056863589--> 를 열고 닫았다 — 박제 지도 색인 생성기가 표 머리 · «알 수 없음» 을 문서 언어로 쓰고 옛 표를 두 꼴로 다시 찾는다(대기열 `Q-593` · 구조 낱말 설계 [DD-RM-91]<!--r358318052856--> · `implements` 그대로)(Claude Opus 5.5).
-
-- **2026-12-11 (4차)** — [Phase 331](feature_task/phase_331.md)<!--r315482627443--> 을 열고 닫았다 — `검사 D73` 이 skill 설명의 길이를 잰다(대기열 `Q-582` · 감시 설계 [DD-RM-104]<!--r489399932377--> · `implements` 에 더함)(Claude Opus 5.5).
-
-- **2026-12-11 (3차)** — [Phase 329](feature_task/phase_329.md)<!--r105369511933--> 을 열고 닫았다 — `검사 D35` 가 경고 기준선의 빠짐을 알리되 세지 않는다(대기열 `Q-589` · 감시 설계 [DD-RM-26]<!--r806728040674-->) · 완료 878차 · 판 `v8.340`(Claude Opus 5.5).
-
-- **2026-12-11 (2차)** — [Phase 328](feature_task/phase_328.md)<!--r196216333454--> 을 닫았다 — 완료 877차 · 대기열 `Q-591` 닫음(Claude Opus 5.5).
-
-- **2026-12-11** — [Phase 328](feature_task/phase_328.md)<!--r196216333454--> 을 열었다 — 장부 `check` 가 착수에서 닻이 지워진 닫기(기준 가지 이력에 닻이 있던 번호)를 발급으로 읽지 않는다 · 대기열 `Q-591` · 설계 [DD-RM-79]<!--r220421373998--> 25.4 절(Claude Opus 5.5).
-
-- **2026-12-10** — [Phase 326](feature_task/phase_326.md)<!--r712821421885--> 을 열었다 — 장부 `check` 가 분기점에 닻이 있던 번호(닫은 대기열 항목 · seed 작성예시)를 발급으로 읽지 않는다 · 대기열 `Q-580` · `Q-581` · 설계 [DD-RM-79]<!--r220421373998--> 25.4 절(Claude Opus 5.5).
-
-- **2026-12-05 (8차)** — [Phase 324](feature_task/phase_324.md)<!--r391928589333--> 을 닫았다 — 완료 855차 · 대기열 `Q-567` 닫음(Claude Opus 5.5).
-
-- **2026-12-05 (7차)** — [Phase 324](feature_task/phase_324.md)<!--r391928589333--> 을 열었다 — 장부가 «판 올림 예측» 행을 이름 그대로 고른다 · 대기열 [Q-567](../../../Project_Task/completed_841_870/entry_2026-12-05_q567_q568_ledger_edition_row_push_log.md)<!--r814115677313-->(Claude Opus 5.5).
-
-- **2026-12-05 (6차)** — [Phase 323](feature_task/phase_323.md)<!--r730827641532--> 을 닫았다 — 완료 854차 · 대기열 `Q-566` 닫음(Claude Opus 5.5).
-
-- **2026-12-05 (5차)** — [Phase 323](feature_task/phase_323.md)<!--r730827641532--> 을 열었다 — `검사 W4` 가 «진행 중» 표가 가리키는 묶음을 종료로 읽지 않는다 · 대기열 [Q-566](../../../Project_Task/completed_841_870/entry_2026-12-05_q566_q559_w4_scope_message_args.md)<!--r165177664207-->(Claude Opus 5.5).
-
-- **2026-12-05 (4차)** — [Phase 322](feature_task/phase_322.md)<!--r167235312485--> 를 닫았다 — 완료 852차 · 대기열 `Q-564` 닫음(Claude Opus 5.5).
-
-- **2026-12-05 (3차)** — [Phase 322](feature_task/phase_322.md)<!--r167235312485--> 을 열었다 — `check_all` 15단계가 건너뛰기에 쓰는 이행표 경로를 `migration_table_path.TABLE_REL` 에서 읽는다 · 대기열 [Q-564]<!--r137138137787-->(Claude Opus 5.5).
-
-- **2026-12-05 (2차)** — [Phase 321](feature_task/phase_321.md)<!--r345628510784--> 을 닫았다 — 완료 851차 · 대기열 [Q-551](../../../Project_Task/completed_841_870/entry_2026-12-05_q551_migration_table_size.md)<!--r515553603473--> 닫음(Claude Opus 5.5).
-
-- **2026-12-05** — [Phase 321](feature_task/phase_321.md)<!--r345628510784--> 을 열었다 — `검사 D69` 가 규격버전 이행표를 «기계가 만드는 문서» 로 알아보고 침묵한다(생성기의 경로 상수) · 대기열 [Q-551](../../../Project_Task/completed_841_870/entry_2026-12-05_q551_migration_table_size.md)<!--r515553603473-->(Claude Opus 5.5).
-
-- **2026-12-04 (10차)** — [Phase 320](feature_task/phase_320.md)<!--r506037655428--> 를 닫았다 — 완료 850차 · 대기열 [Q-563](../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> 닫음(Claude Opus 5.5).
-
-- **2026-12-04 (9차)** — [Phase 320](feature_task/phase_320.md)<!--r506037655428--> 를 열었다 — `검사 D72` 가 줄임꼴 추적 ID(`SR-14·15`)의 뒤쪽 번호를 펼친 ID 로 짚고 «펼쳐 쓴다» 를 처방 · 대기열 [Q-563](../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> · `implements` 그대로([DD-RM-102]<!--r498806328453-->). Claude (Opus 5.5). <!--tag:no_check-->
-
-- **2026-12-04 (8차)** — [Phase 319](feature_task/phase_319.md)<!--r744454320798--> 을 닫았다 — 완료 849차 · 판 `v8.337`(Claude Opus 5.5).
-
-- **2026-12-04 (7차)** — [Phase 319](feature_task/phase_319.md)<!--r744454320798--> 를 열었다 — `검사 D72` 가 링크 표시 글자 안의 추적 ID 에 «링크 뒤 Tag» 를 처방하고, 링크 바로 뒤 같은 ID 의 Tag 면 조용 · 대기열 [Q-562](../../../Project_Task/completed_841_870/entry_2026-12-04_q562_link_text_trace_id.md)<!--r534670422049--> · `implements` 그대로([DD-RM-102]<!--r498806328453-->). Claude (Opus 5.5).
-
-- **2026-12-04 (6차)** — [Phase 318](feature_task/phase_318.md)<!--r272421929935--> 을 닫았다 — 완료 848차 · 판 `v8.336`(Claude Opus 5.5).
-
-- **2026-12-04 (5차)** — [Phase 318](feature_task/phase_318.md)<!--r272421929935--> 를 열었다 — `검사 D72` 사슬 문서 본문의 추적 ID 에 참조 Tag 가 없다 · `implements` 에 [DD-RM-102]<!--r498806328453-->. Claude (Opus 5.5).
-
-- **2026-12-04 (4차)** — [Phase 317](feature_task/phase_317.md)<!--r547758045497--> 를 닫았다 — `main` 에 들였다 · 대기열 `Q-558`(사전 문장 자리표시와 부르는 쪽 인자 대조)(Claude Opus 5.5).
-
-- **2026-12-04 (3차)** — [Phase 317](feature_task/phase_317.md)<!--r547758045497--> 를 열었다 — `검사 D71` 고칠 길 문장의 `{tid}` 가 채워지지 않던 결함 · 판 안 올림(Claude Opus 5.5).
-
-- **2026-12-04 (2차)** — [Phase 316](feature_task/phase_316.md)<!--r878028123981--> 를 닫았다 — 완료 845차 · 대기열 `Q-556` 닫음(Claude Opus 5.5).
-
-- **2026-12-04** — [Phase 316](feature_task/phase_316.md)<!--r878028123981--> 를 열었다 — `검사 D71`([DD-RM-101]<!--r237092263954-->) · `implements` 에 `DD-RM-101` · 대기열 `Q-556`(Claude Opus 5.5).
-
-- **2026-12-03 (3차)** — [Phase 315](feature_task/phase_315.md)<!--r409799896155--> 를 닫았다 — 완료 843차 · 대기열 `Q-553` 닫음(Claude Opus 5.5).
-
-- **2026-12-03 (2차)** — [Phase 315](feature_task/phase_315.md)<!--r409799896155--> 를 열었다 — `검사 D70`(사슬 ID 분류 번호 · 켠 project 에서만) · `hook H2` 되먹임 · `implements` 에 [DD-RM-97]<!--r908782207240--> ~ [DD-RM-100]<!--r209476241043-->(대기열 `Q-553` · Claude Opus 5.5).
-
-- **2026-12-03** — [Phase 314](feature_task/phase_314.md)<!--r566307058248--> 를 열었다 — 문서 제목(`#`)은 변경이력 구역을 열지 않는다(`CHANGELOG_HEADING` · `D19` 의 `CHANGELOG_HEAD` · `surface_candidates.live_lines` 의 여는 판정) · `implements` 그대로(설계 [DD-RM-14]<!--r566646774720--> `검사 W14` 행 · [DD-RM-96]<!--r361789063150-->)(대기열 `Q-549` · Claude Opus 5.5).
-
-- **2026-12-02** — [Phase 313](feature_task/phase_313.md)<!--r989408550459--> 을 열었다 — `검사 W17`(변경이력 항목이 날짜로 시작하지 않는다) · `implements` 에 [DD-RM-96]<!--r361789063150-->(대기열 `Q-548` · Claude Opus 5.5).
-
-- **2026-12-01** — [Phase 312](feature_task/phase_312.md)<!--r301553169675--> 을 열었다 — `검사 D6` 의 «이름 + 의 + `Q-n`» 은 곁 폴더 없이도 자기 이름이 아니면 뗀다 · 밖 캐시 파일이 없으면 `D37` · `R3` 를 «판정 보류» 한 줄로(대기열 `Q-373` · Claude Opus 5.5).
-
-- **2026-11-27** — [Phase 309](feature_task/phase_309.md)<!--r958683181916--> 를 열었다 — 이번 변경에서 연 작업이 «진행 중» 에 없으면 알리는 `검사 W16`(설계 [DD-RM-14]<!--r566646774720--> 판정 절차 — `implements` 그대로). 경위: [계획서](../../../Works/doc_work_enforcement/work_plan.md)<!--r735948563192-->(Claude Opus 5.5).
-
 **이 계획서의 변경이력은 같은 폴더 [`CHANGELOG.md`](CHANGELOG.md)<!--r816159677606--> 가 갖는다** — 새 줄은 그 파일 맨 위에 쓴다.
 2026-11-20 에 문턱(`검사 D69`)을 넘어 문장 그대로 옮겼다([체계 §5.1]<!--r682374265893-->).
 

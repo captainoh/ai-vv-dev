@@ -70,6 +70,8 @@ source:
 
 ## 변경이력
 
+- **2026-12-12 (2차)** — [Phase 218](feature_task/phase_218.md)<!--r633680004502--> 를 닫았다 — 판 `v8.343` · 완료 차수는 들이기 단계에서 붙인다(Claude Opus 5.5).
+
 - **2026-12-12** — [Phase 218](feature_task/phase_218.md)<!--r633680004502--> 를 열었다 — Phase 색인 생성기가 Phase 목록 표 머리를 그 루트의 문서 언어로 쓰고 두 꼴을 받는다 · 대기열 `Q-592` · `implements` 그대로(Claude Opus 5.5).
 
 - **2026-12-04 (8차)** — [Phase 217](feature_task/phase_217.md)<!--r511949942791--> 를 닫았다 — 완료 850차 · 판 `v8.338` · 대기열 [Q-563](../../../Project_Task/completed_841_870/entry_2026-12-04_q563_short_form_trace_id.md)<!--r714202368572--> 닫음(Claude Opus 5.5).

@@ -60,7 +60,7 @@ tag: t185390181258
 | 0018_reject_bundling_for_deploy | `547908311624` |  |  | 수동 | [0018_reject_bundling_for_deploy.md](../Decisions/0018_reject_bundling_for_deploy.md) | (파일) | 10 |
 | 0019_widen_d15_not_the_axis | `604719238551` |  |  | 수동 | [0019_widen_d15_not_the_axis.md](../Decisions/0019_widen_d15_not_the_axis.md) | (파일) | 12 |
 | 0020_reject_skeleton_report_check | `181043695259` |  |  | 수동 | [0020_reject_skeleton_report_check.md](../Decisions/0020_reject_skeleton_report_check.md) | (파일) | 12 |
-| 0021_surface_check_by_external_model | `825763168345` |  |  | 수동 | [0021_surface_check_by_external_model.md](../Decisions/0021_surface_check_by_external_model.md) | (파일) | 23 |
+| 0021_surface_check_by_external_model | `825763168345` |  |  | 수동 | [0021_surface_check_by_external_model.md](../Decisions/0021_surface_check_by_external_model.md) | (파일) | 24 |
 | 0022_split_by_hook_not_section | `381956320024` |  |  | 수동 | [0022_split_by_hook_not_section.md](../Decisions/0022_split_by_hook_not_section.md) | (파일) | 4 |
 | 0023_reject_externalizing_spec_vocabulary | `266369460375` |  |  | 수동 | [0023_reject_externalizing_spec_vocabulary.md](../Decisions/0023_reject_externalizing_spec_vocabulary.md) | (파일) | 15 |
 | 0024_retire_skill_version_field | `759469513600` |  |  | 수동 | [0024_retire_skill_version_field.md](../Decisions/0024_retire_skill_version_field.md) | (파일) | 11 |
@@ -986,7 +986,8 @@ tag: t185390181258
 | Q-596 | `484721804133` | Q-596 |  | 수동 | [entry_2026-12-12_q595_q596_plan_lines_link_keys.md](../Project_Task/completed_871_900/entry_2026-12-12_q595_q596_plan_lines_link_keys.md) | 883차 · 2026-12-12 — Feature 계획서의 … | 0 |
 | Q-597 | `338490278007` | Q-597 |  | 수동 | [entry_2026-12-12_q597_feature_plan_phase_line.md](../Project_Task/completed_871_900/entry_2026-12-12_q597_feature_plan_phase_line.md) | (파일) | 6 |
 | Q-598 | `588691920424` | Q-598 |  | 수동 | [entry_2026-12-12_q598_doc_checker_changelog_move.md](../Project_Task/completed_871_900/entry_2026-12-12_q598_doc_checker_changelog_move.md) | (파일) | 5 |
-| Q-599 | `169544167090` | Q-599 |  | 수동 | [entry_2026-12-12_q599_surface_value_remeasure.md](../Project_Task/completed_871_900/entry_2026-12-12_q599_surface_value_remeasure.md) | (파일) | 0 |
+| Q-599 | `169544167090` | Q-599 |  | 수동 | [entry_2026-12-12_q599_surface_value_remeasure.md](../Project_Task/completed_871_900/entry_2026-12-12_q599_surface_value_remeasure.md) | (파일) | 1 |
+| Q-600 | `509762029794` | Q-600 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 56 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |
@@ -1282,7 +1283,7 @@ tag: t185390181258
 | SR-264 | `986835077039` | SR-264 |  | 수동 | [015_chain_seed.md](../SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-264 · 경고 기준선이 없는 project 는 그 사… | 17 |
 | SR-265 | `949490439210` | SR-265 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-265 · skill 의 설명이 정한 길이를 넘으면 기… | 14 |
 | SR-266 | `349123054243` | SR-266 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-266 · Feature 계획서 변경이력에 Phase … | 14 |
-| SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 90 |
+| SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 91 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 243 |
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](../SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 14 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 94 |
@@ -1300,7 +1301,7 @@ tag: t185390181258
 | SR-42 | `398065835275` | SR-42 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-42 · 시험이 밝힌 요구와 사슬을 거꾸로 올라간 요구… | 55 |
 | SR-43 | `150995637068` | SR-43 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-43 · 표면 검토 대상의 «문장» 이 규칙을 어겼는지… | 40 |
 | SR-44 | `587004512699` | SR-44 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-44 · 그 검토는 문서를 고친 «그 작업 안에서» 돈다 | 52 |
-| SR-45 | `779814695026` | SR-45 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-45 · 검토가 돌지 못한 편집은 그 사실이 남는다 | 75 |
+| SR-45 | `779814695026` | SR-45 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-45 · 검토가 돌지 못한 편집은 그 사실이 남는다 | 76 |
 | SR-46 | `278053714655` | SR-46 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-46 · 문서가 «살아 있는 것처럼» 설명하는 코드 심… | 14 |
 | SR-47 | `978710856005` | SR-47 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-47 · 작업을 «닫은» 시점에 마감 산출물이 갖춰졌는… | 24 |
 | SR-48 | `235692438259` | SR-48 |  | 수동 | [010_watch_alarms.md](../SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-48 · 진행 중 작업이 «얼마나 오래» 열려 있는지 … | 21 |
@@ -3527,7 +3528,7 @@ tag: t185390181258
 | surface_model_38_comparison | `614820397551` |  |  | 수동 | [surface_model_38_comparison.md](../Analysis/surface_model_38_comparison.md) | (파일) | 6 |
 | surface_s1_precision_census | `291205657676` |  |  | 수동 | [surface_s1_precision_census.md](../Analysis/surface_s1_precision_census.md) | (파일) | 10 |
 | surface_sweep_denominator | `884107911408` |  |  | 수동 | [surface_sweep_denominator.md](../Analysis/surface_sweep_denominator.md) | (파일) | 2 |
-| surface_value_remeasure_q599 | `719093612775` |  |  | 수동 | [surface_value_remeasure_q599.md](../Analysis/surface_value_remeasure_q599.md) | (파일) | 0 |
+| surface_value_remeasure_q599 | `719093612775` |  |  | 수동 | [surface_value_remeasure_q599.md](../Analysis/surface_value_remeasure_q599.md) | (파일) | 1 |
 | system_internals | `471284716543` |  |  | 수동 | [system_internals.md](../Guide/system_internals.md) | (파일) | 29 |
 | system_internals §1 | `950007325098` | system_internals |  | 자동 | [system_internals.md](../Guide/system_internals.md) | 1. 전체 지도 — 어디에 무엇이 있나 | 2 |
 | system_internals §2 | `805596481912` | system_internals |  | 자동 | [system_internals.md](../Guide/system_internals.md) | 2. 층 B (1) — `hooks/` · 자동으로 도는 것 | 1 |

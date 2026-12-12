@@ -178,8 +178,11 @@ Implementation/**/feature_task/ 를 찾는다
         ├─ 본문 첫 «## Phase N — …» 에서 제목
         └─ frontmatter 의 status 로 상태 기호
               skeleton ⬜ · draft 🟡 · closed 🟢 · 그 밖 ⬜
-  └─ 진입점 feature_task.md 의 | # | Phase | 상태 | 표를 갈아 끼운다
+  └─ 진입점 feature_task.md 의 Phase 목록 표를 갈아 끼운다
 ```
+
+**Phase 목록 표 머리는 그 루트의 문서 언어 낱말로 쓴다**(구조 낱말표의 `table_head.phase_index.*` · 2026-12-12 `Q-592`).
+자를 때는 문서 언어 꼴(`| # | Phase | Status |`)과 한국어 꼴(`| # | Phase | 상태 |`)을 다 받는다 — 심는 도구가 Feature 를 열 때 그 표를 문서 언어로 심으므로, 한 꼴만 찾으면 표가 두 벌이 된다.
 
 **`--next <Feature>` 는 색인을 안 만들고 «다음 빈 번호» 만 답한다** (2026-09-25 · 체계 `v8.237`) —
 같은 `FNAME` 으로 번호를 **숫자로** 뽑아 최대 + 1 과 그 경로를 찍는다. Feature 폴더 · 진입점 · Phase 폴더 어느 것이나 받는다.

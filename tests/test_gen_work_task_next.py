@@ -68,3 +68,41 @@ def test_명령으로_부른다(tmp_path):
         env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     assert r.returncode == 0, r.stderr
     assert "phase_04.md" in r.stdout
+
+
+# ── 표 머리는 그 루트의 문서 언어로 쓰고 두 꼴을 받는다 (DD-RM-91 «생성기가 쓰고 다시 찾는 표 머리» · Q-592) ──
+#   🔴 한 꼴만 찾으면 언어를 바꾼 project 에서 옛 표를 못 찾아 머리 끝에 새 표를 넣는다 — 표가 두 벌이 된다.
+def _run(root: Path, *args: str) -> subprocess.CompletedProcess:
+    env = {**os.environ, "PYTHONUTF8": "1"}
+    return subprocess.run([sys.executable, str(SCRIPT), "--root", str(root), *args],
+                          capture_output=True, text=True, encoding="utf-8", env=env)
+
+
+def _index_feature(tmp: Path, lang: str, head: str) -> Path:
+    (tmp / ".doccheck.json").write_text(f'{{"doc_language": "{lang}"}}', encoding="utf-8")
+    feat = tmp / "documents" / "Implementation" / "unit" / "feat"
+    (feat / "feature_task").mkdir(parents=True)
+    (feat / "feature_task" / "phase_01.md").write_text(
+        "---\ntype: phase\nstatus: closed\n---\n\n## Phase 1 — 한 일\n", encoding="utf-8")
+    (feat / "feature_task.md").write_text(
+        "---\ntype: feature_task\n---\n\n# 진척\n\n## Phase 목록\n\n"
+        f"{head}| 1 | [옛 줄](feature_task/phase_01.md) | ⬜ |\n\n## 앞으로\n\n남는 절\n", encoding="utf-8")
+    return feat / "feature_task.md"
+
+
+def test_en_루트는_영어_머리로_쓰고_한국어_옛_표를_갈아_끼운다(tmp_path):
+    idx = _index_feature(tmp_path, "en", G.TABLE_HEAD)
+    assert _run(tmp_path).returncode == 0
+    text = idx.read_text(encoding="utf-8")
+    assert "| # | Phase | Status |\n|--:|---|:--:|\n| 1 | [한 일]" in text
+    assert "| # | Phase | 상태 |" not in text and text.count("| # | Phase") == 1
+    assert "남는 절" in text                                   # 표 뒤 절은 그대로
+    assert _run(tmp_path).returncode == 0 and idx.read_text(encoding="utf-8") == text   # 다시 돌려도 한 벌
+    assert _run(tmp_path, "--check").returncode == 0
+
+
+def test_한국어_루트는_바이트로_그대로(tmp_path):
+    idx = _index_feature(tmp_path, "ko", G.TABLE_HEAD)
+    assert _run(tmp_path).returncode == 0
+    text = idx.read_text(encoding="utf-8")
+    assert G.TABLE_HEAD + "| 1 | [한 일]" in text and "Status" not in text

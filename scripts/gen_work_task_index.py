@@ -61,7 +61,23 @@ def pair_of(doc):
     return PHASE_PAIRS[0]
 
 # 표 위쪽(머리글·기호 정의)은 사람이 쓴다. 생성기는 «표 본문» 만 갈아 끼운다.
-TABLE_HEAD = "| # | Phase | 상태 |\n|--:|---|:--:|\n"
+# 🔴 표 머리는 그 루트의 문서 언어로 쓰고, 다시 찾을 때는 문서 언어 꼴과 한국어 꼴을 다 받는다
+#    (DD-RM-91 «생성기가 쓰고 다시 찾는 표 머리» · Q-592) — 한 꼴만 찾으면 언어를 바꾼 project 에서
+#    옛 표를 못 찾아 머리 끝에 새 표를 넣어 두 벌이 된다. 심는 도구도 이 머리를 문서 언어로 심는다.
+TABLE_SEP = "|--:|---|:--:|\n"
+
+
+def table_head(lang: str | None = None) -> str:
+    """Phase 색인 표 머리 두 줄 — 그 언어(안 주면 묶인 문서 언어)의 낱말로."""
+    return SW.table_head("phase_index", lang) + "\n" + TABLE_SEP
+
+
+def table_heads() -> list[str]:
+    """다시 찾을 때 받는 표 머리 — 문서 언어 꼴 먼저, 그다음 한국어 꼴. 같으면 한 번."""
+    return [h + "\n" + TABLE_SEP for h in SW.table_heads("phase_index")]
+
+
+TABLE_HEAD = table_head(SW.BASE_LANGUAGE)            # 한국어 꼴 — 옛 표 · 시험이 쓴다
 
 FNAME = re.compile(r"^phase_(\d+)(?:_(.+))?\.md$")
 # 🔴 `#` 과 `##` 을 «둘 다» 받는다 — 잘라 낸 Phase 절은 `## Phase N — …` 으로 시작한다.
@@ -160,7 +176,7 @@ def build(doc: Path) -> str:
         num, title, status = got
         rows.append((num, title, MARK.get(status, FALLBACK), f.name, _key_of(f)))
     rows.sort()                      # Phase 번호 오름차순 — 시간 순서다
-    out = [TABLE_HEAD]
+    out = [table_head()]                             # 묶인 문서 언어로 쓴다(Q-592)
     for num, title, mark, name, key in rows:
         out.append(f"| {num} | [{plain_title(title)}]({pdir}/{name}){key} | {mark} |\n")
     return "".join(out)
@@ -174,8 +190,9 @@ def splice(cur: str, table: str) -> str:
        표 뒤를 잘라 버리면 그 절들이 조용히 사라진다.
     표가 아직 없으면 **첫 `---` 구분선 뒤**(머리 끝)에 새로 넣는다.
     """
-    if TABLE_HEAD in cur:
-        head, rest = cur.split(TABLE_HEAD, 1)
+    found = next((h for h in table_heads() if h in cur), None)     # 문서 언어 꼴 · 한국어 꼴(Q-592)
+    if found is not None:
+        head, rest = cur.split(found, 1)
         # 표 본문은 `|` 로 시작하는 연속 줄이다 — 거기까지만 걷어낸다
         lines = rest.split("\n")
         i = 0
@@ -250,8 +267,9 @@ def main() -> int:
         print(DL.t("gen_work_task.next_phase_note"))
         return 0
 
-    targets = ([t for r in _doc_roots(root) for t in find_targets(r, None)]
-               if a.doc is None else find_targets(root, a.doc))
+    # 🔴 표 머리는 «그 루트» 의 문서 언어다 — 흡수한 하위 저장소는 언어가 다를 수 있다(Q-592 · gen_traceability 와 같은 결)
+    targets = ([(r, t) for r in _doc_roots(root) for t in find_targets(r, None)]
+               if a.doc is None else [(root, t) for t in find_targets(root, a.doc)])
     if not targets:
         where = a.doc or f"{DOCS}/{IMPL}/**/{PHASE_DIR}"
         print(DL.t("gen_work_task.no_target", where=where, phase_dir=PHASE_DIR, index=INDEX),
@@ -259,7 +277,8 @@ def main() -> int:
         return 0                     # 🔴 아직 분할 전이면 «정상» 이다 — 2 로 죽지 않는다
 
     stale, wrote = [], []
-    for doc in targets:
+    for base, doc in targets:
+        SW.bind_root(base)                              # 표 머리를 그 루트의 문서 언어로(DD-RM-91 · Q-592)
         idx = doc / pair_of(doc)[1]
         # 🔴 «바이트로» 읽고 «바이트로» 비교한다 — read_text 는 CRLF 를 LF 로 바꿔 읽어
         #    디스크가 CRLF 여도 "이미 최신" 으로 판정된다(gen_changelog_index 와 같은 함정).

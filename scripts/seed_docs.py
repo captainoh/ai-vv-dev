@@ -749,8 +749,11 @@ def register_triggers(docs: Path, skels: list) -> int:
     if not pt.is_file():
         return 0
     lines = pt.read_bytes().decode("utf-8").split(NEWLINE)
+    # 🔴 예정 표 머리는 문서 언어로 심긴다 — 다시 찾을 때 문서 언어 꼴과 한국어 꼴(옛 루트)을 다 받는다
+    #    (DD-RM-91 «쓰고 다시 찾는 표 머리» · Q-592). 한국어 꼴만 찾으면 en 루트에서 골격 예정 줄이 0 줄이 된다.
+    heads = set(SW.table_heads("queue_planned"))
     try:
-        i = next(n for n, l in enumerate(lines) if l.startswith("| 번호 |"))
+        i = next(n for n, l in enumerate(lines) if l.strip() in heads)
     except StopIteration:
         return 0
     # 🔴 표의 «마지막 줄» 뒤에 넣는다 — 새 항목은 끝에 붙어야 번호순이 선다([체계 §4.13.1]<!--r498091526149-->).

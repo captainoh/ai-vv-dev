@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-12
 status: draft
+tag: t661898296302
 ---
 
 # 심는 도구가 en 루트에 한국어 표 머리 · 절 이름을 남긴다 `Q-592` — 계획
@@ -12,7 +13,7 @@ status: draft
 | **대기열** | `Q-592` — 착수 때(2026-12-12) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `c9dc6a9c7` 의 `documents/Project_Task.md` 가 갖는다 |
 | **이 걸음** | 작업 단계 — 설계 층 → 멈춤 «Q-592 SDD 멈춤»(커밋하지 않고 보고) |
 | **승인** | 2026-12-12 · 사람의 원문 «Q-592 계획 승인 — 모두 권고대로»(조정자 전달) — 물음 1 설계만 · 2 (가) 진입 문서 표 머리 여섯 + 절 «판단» · 3 `gen_work_task_index` 넣음 · 4 `gen_code_map_index` 는 이 묶음 밖 · 새 대기열 한 행 · 5 영어 낱말은 «Q-592 SDD 멈춤» 에서(조정 쪽 읽기) |
-| **변경 대상** | 계획 단계 — `documents/Works/en_seed_words_q592/work_plan.md` · `documents/Works/en_seed_words_q592/work_task.md` · `documents/Works/en_seed_words_q592/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 예정 행 지움).<br>작업 단계(2026-12-12 승인 — 물음 2 (가) · 3 넣음 · 4 밖) — `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/struct_words.py` · `scripts/gen_work_task_index.py` · 시험 `tests/test_struct_words.py` · `tests/test_seed_language.py` · `tests/test_seed_output.py` · `tests/test_gen_work_task_next.py` · 설계 `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md`(`DD-RM-91`) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · Phase 둘 `documents/Implementation/documentation_system/seed_tool/feature_task/phase_22.md` · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_218.md` 과 그 진입점 색인 `documents/Implementation/documentation_system/seed_tool/feature_task.md` · `documents/Implementation/documentation_system/doc_rules/feature_task.md` · `documents/.doc_provenance.json`(쌍마다 판정 뒤 하나씩).<br>들이기 단계 — `documents/Project_Task.md`(«진행 중» 줄 지움 · 물음 4 의 새 대기열 행 `Q-593`) · 완료 항목 하나 · `documents/Project_Task/completed_871_900/entry_2026-12-11_q590_en_generator_words.md`(`Q-592` 닻을 가리키는 곳 — 닫기에서 그 닻이 완료 항목 파일 닻이 되면 `--sync-refs` 가 경로를 붙인다 · 2026-12-12 `--context` 조회 1 파일) · 생성물(`documents/Works/README.md` 색인 · Tag 사전 두 벌 · 완료 색인) |
+| **변경 대상** | 계획 단계 — `documents/Works/en_seed_words_q592/work_plan.md` · `documents/Works/en_seed_words_q592/work_task.md` · `documents/Works/en_seed_words_q592/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 예정 행 지움).<br>작업 단계(2026-12-12 승인 — 물음 2 (가) · 3 넣음 · 4 밖) — `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/struct_words.py` · `scripts/gen_work_task_index.py` · 시험 `tests/test_struct_words.py` · `tests/test_seed_language.py` · `tests/test_seed_output.py` · `tests/test_gen_work_task_next.py` · 설계 `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md`(`DD-RM-91`) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · Phase 둘 `documents/Implementation/documentation_system/seed_tool/feature_task/phase_22.md` · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_218.md` 과 그 진입점 색인 `documents/Implementation/documentation_system/seed_tool/feature_task.md` · `documents/Implementation/documentation_system/doc_rules/feature_task.md` · `documents/.doc_provenance.json`(쌍마다 판정 뒤 하나씩).<br>들이기 단계 — `documents/Project_Task.md`(«진행 중» 줄 지움 · 물음 4 의 새 대기열 행 `Q-593`) · 완료 항목 하나 · `documents/Project_Task/completed_871_900/entry_2026-12-11_q590_en_generator_words.md`(`Q-592` 닻을 가리키는 곳 — 닫기에서 그 닻이 완료 항목 파일 닻이 되면 `--sync-refs` 가 경로를 붙인다 · 2026-12-12 `--context` 조회 1 파일) · 생성물(`documents/Works/README.md` 색인 · Tag 사전 두 벌 · 완료 색인).<br>계획 밖 승인(2026-12-12 · 사람의 원문 «권고대로 승인» · 조정자 전달 — 회귀 시험이 심는 도구의 예정 표 머리 찾기를 잡음) — `scripts/seed_docs.py` · `documents/Guide/system_internals/043_generator_deep_dive.md` · `documents/Implementation/documentation_system/doc_rules/feature_plan.md` · `documents/Implementation/documentation_system/seed_tool/feature_plan.md` · `documents/Project_Task.md`(«진행 중» 줄의 상태 칸 · Phase 링크) · 새 파일 닻(`gen_tags --plant-anchors` — Works 셋 · Phase 둘 · Tag 사전 두 벌 재생성) · 신선도 쌍 판정만 `documents/SDD/040_SDD_documentation_system/031_seed.md` |
 | **제공 · 필요** | 제공 — 구조 낱말표의 표 머리 갈래 이름(`table_head.queue_running.*` · `table_head.queue_planned.*` · `table_head.doc_map_find.*` · `table_head.doc_map_ssot.*` · `table_head.declaration_market.*` · `table_head.declaration_scenario.*` · 물음 3 이면 `table_head.phase_index.*`) · 절 이름 `section.judgement` · 필요 — `struct_words.localize` · `struct_words.TABLE_HEADS` · `struct_words.table_heads`(이미 있다 · 880차) |
 | **사슬 층** | 설계(`SDD`) 한 층 — `DD-RM-91` 의 «심기만 하는 낱말» 행을 넓힌다(3 절) · 요구 · 운용 · 시험 계획은 고치지 않는다(권고 · 9 절 물음 1) |
 | **사슬 항목** | 고치는 것 `DD-RM-91` · 신설 없음 |
@@ -22,7 +23,7 @@ status: draft
 | **겹침** | 없다 — 이 묶음 혼자다(2026-12-12 조정자 지시 · 판 따라가기는 이 묶음 뒤) |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261212` · 가지 `aas-worker-20261212` · 바탕 `c9dc6a9c7`(원래 작업 폴더 `main` = `origin/main` · 판 `v8.342`) · 병렬 가지가 아니다 |
 | **자리 판정** | `doc-place` 1-b단계 «이 작업으로 종료되나» — 종료된다(심는 도구의 낱말 몇을 고치고 끝난다) → `Works/<issue>/` |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r956066003531--> · 결과는 [walkthrough](walkthrough.md)<!--r309010869472--> |
 | **작성** | 2026-12-12 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더 `aas-worker-20261212`) |
 
 ---

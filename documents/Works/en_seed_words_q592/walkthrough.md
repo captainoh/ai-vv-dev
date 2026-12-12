@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-12
 status: skeleton
+tag: t309010869472
 ---
 
 # 결과 보고 — 심는 도구가 en 루트에 한국어 표 머리 · 절 이름을 남긴다 `Q-592`

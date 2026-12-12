@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 심는 도구가 en 루트에 남기는 한국어 표 머리 · 절 이름을 문서 언어로 심는다(`Q-592`) | 계획 — 다음 멈춤 «Q-592 계획 승인» | [진척](Works/en_seed_words_q592/work_task.md) |
+| 심는 도구가 en 루트에 남기는 한국어 표 머리 · 절 이름을 문서 언어로 심는다(`Q-592`) | 작업 — 다음 멈춤 «Q-592 판 올림» | [진척](Works/en_seed_words_q592/work_task.md)<!--r956066003531--> · [Phase 22](Implementation/documentation_system/seed_tool/feature_task/phase_22.md)<!--r709391254878--> · [Phase 218](Implementation/documentation_system/doc_rules/feature_task/phase_218.md)<!--r633680004502--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

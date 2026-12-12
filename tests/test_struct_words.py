@@ -154,6 +154,26 @@ class TableHead(unittest.TestCase):
         W.bind("ko")
         self.assertEqual(W.table_heads("module_excerpt"), ["| 날짜 | 항목 |"])
 
+    def test_진입_문서_표_머리와_절_이름(self):
+        """Q-592 — 심기만 하는 표 머리(행 전체) · 절 이름 «판단»(번호 뒤 전체)(DD-RM-91 «심기만 하는 낱말»)."""
+        for ko, en in (("| 작업 | 상태 | 링크 |", "| Task | Status | Link |"),
+                       ("| 번호 | 목적 | 차단 요소 |", "| No. | Purpose | Blocker |"),
+                       ("| 알고 싶은 것 | 볼 곳 |", "| What you want to know | Where to look |"),
+                       ("| 정보 | 정본 |", "| Information | Source of truth |"),
+                       ("| 시장 요구 | 이 운용들이 이행한다 |", "| Market requirement | Fulfilled by these scenarios |"),
+                       ("| 시나리오 | 이 요구들이 이행한다 |", "| Scenario | Fulfilled by these requirements |"),
+                       ("| # | Phase | 상태 |", "| # | Phase | Status |")):
+            self.assertEqual(W.localize(f"{ko}\n|---|---|", "en").split("\n")[0], en, ko)
+        self.assertEqual(W.localize("## 3. 판단", "en"), "## 3. Judgement")
+
+    def test_같은_낱말이_다른_자리에_오면_그대로(self):
+        """«상태» · «판단» 이 한 칸 · 문장 · 다른 제목에 와도 바뀌지 않는다(Q-592)."""
+        for row in ("| 상태 | 비고 |", "| # | 항목 | 통과 기준 |", "| 작업 | 상태 |"):
+            block = f"{row}\n|---|---|"
+            self.assertEqual(W.localize(block, "en"), block, row)
+        for line in ("## 판단 근거", "**표는 «끊겼다» 까지만 말한다** — 판단은 여기", "| 작업 | 상태 | 링크 |"):
+            self.assertEqual(W.localize(line, "en"), line, line)     # 마지막 줄은 구분선이 없어 표 머리가 아니다
+
     def test_모든_표의_모든_칸이_두_언어에_있다(self):
         for name, cols in W.TABLE_HEADS.items():
             for lang in ("ko", "en"):

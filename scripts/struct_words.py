@@ -168,6 +168,14 @@ TABLE_HEADS: dict[str, tuple[str, ...]] = {
     "traceability_breaks": ("item", "stops_at"),
     "completed_sections": ("range", "period", "items", "file"),
     "module_excerpt": ("date", "item"),
+    "phase_index": ("number", "phase", "status"),               # Phase 색인 — 생성기가 다시 찾는다(Q-592)
+    # 심기만 하는 표 머리 — 진입 문서(DD-RM-91 «심기만 하는 낱말» · Q-592) · 아무 도구도 다시 찾지 않는다
+    "queue_running": ("task", "status", "link"),
+    "queue_planned": ("number", "purpose", "blocker"),
+    "doc_map_find": ("want", "where"),
+    "doc_map_ssot": ("info", "source"),
+    "declaration_market": ("requirement", "fulfilled_by"),
+    "declaration_scenario": ("scenario", "fulfilled_by"),
 }
 
 

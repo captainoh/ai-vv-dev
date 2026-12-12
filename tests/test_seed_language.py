@@ -114,6 +114,48 @@ class SeedLanguage(unittest.TestCase):
         ko_works = (self.ko / "documents" / "Works" / "README.md").read_text(encoding="utf-8")
         self.assertIn("| issue | 무엇을 했나 | 마감 |", ko_works)
 
+    def test_진입_문서의_표_머리와_절_이름도_영어(self):
+        """Q-592 — 심기만 하는 표 머리 여섯 · 절 «판단» · Phase 목록 표 머리(생성기가 두 꼴을 받아 한 벌)(DD-RM-91)."""
+        docs = self.en / "documents"
+        task = (docs / "Project_Task.md").read_text(encoding="utf-8")
+        self.assertIn("| Task | Status | Link |", task)
+        self.assertIn("| No. | Purpose | Blocker |", task)
+        readme = (docs / "README.md").read_text(encoding="utf-8")
+        self.assertIn("| What you want to know | Where to look |", readme)
+        self.assertIn("| Information | Source of truth |", readme)
+        trace = (docs / "Traceability.md").read_text(encoding="utf-8")
+        self.assertIn("## 3. Judgement", trace)
+        self.assertIn("| Market requirement | Fulfilled by these scenarios |", trace)
+        self.assertIn("| Scenario | Fulfilled by these requirements |", trace)
+        phase = (docs / "Implementation" / "sample" / "feature_task.md").read_text(encoding="utf-8")
+        self.assertEqual(phase.count("| # | Phase |"), 1)
+        self.assertIn("| # | Phase | Status |", phase)
+        ko = self.ko / "documents"
+        self.assertIn("| 작업 | 상태 | 링크 |", (ko / "Project_Task.md").read_text(encoding="utf-8"))
+        self.assertIn("## 3. 판단", (ko / "Traceability.md").read_text(encoding="utf-8"))
+        self.assertIn("| # | Phase | 상태 |",
+                      (ko / "Implementation" / "sample" / "feature_task.md").read_text(encoding="utf-8"))
+
+    def test_예정_표_머리는_두_꼴_모두_찾아_골격_줄을_붙인다(self):
+        """Q-592 — 심는 도구가 예정 표 머리를 다시 찾는다(DD-RM-91 «쓰고 다시 찾는 표 머리»).
+
+        영어 머리로 심은 표에도, 이 변경 전에 한국어 머리로 심은 en 루트의 표에도 골격 예정 줄이 붙어야 한다.
+        """
+        trigger = f"| **{W.written('value.blocker.trigger', 'en')}:**"
+        task = (self.en / "documents" / "Project_Task.md").read_text(encoding="utf-8")
+        self.assertIn(trigger, task)
+        old = self._td / "en_old_head"
+        shutil.copytree(self.en, old)
+        pt = old / "documents" / "Project_Task.md"
+        text = pt.read_text(encoding="utf-8").replace("| No. | Purpose | Blocker |", "| 번호 | 목적 | 차단 요소 |")
+        pt.write_text("\n".join(l for l in text.split("\n") if "를 채운다**" not in l), encoding="utf-8")
+        r = subprocess.run([sys.executable, "-X", "utf8", str(SCRIPTS / "seed_docs.py"), "--root", str(old),
+                            "--type", "tool"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        again = pt.read_text(encoding="utf-8")
+        self.assertIn("| 번호 | 목적 | 차단 요소 |", again)
+        self.assertIn(trigger, again)
+
     def test_본문은_한국어_작성예시_그대로(self):
         """구조 낱말만 바뀐다 — 한국어 본문 글자가 남아 있어야 한다(옮기는 것은 AI 몫)."""
         text = "\n".join(p.read_text(encoding="utf-8") for p in (self.en / "documents").rglob("*.md"))

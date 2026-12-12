@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 표면 검토 끄기 또는 줄이기 — 걸친 자리 전수 · 방안 셋 · 권고(`Q-600`) | 계획 — 다음 멈춤 «Q-600 계획 승인» | [진척](Works/surface_check_retire_q600/work_task.md) |
+| 표면 검토 끄기 또는 줄이기 — 매 턴 검토 한시 꺼짐 · 주기 검토 실험의 단계 0(`Q-600`) | 계획(2차) — 다음 멈춤 «Q-600 계획 승인» | [진척](Works/surface_check_retire_q600/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

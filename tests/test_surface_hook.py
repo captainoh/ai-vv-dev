@@ -653,3 +653,70 @@ class TestPauseKey(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestQuotaNotice(unittest.TestCase):
+    """몫 알림 줄 (Q-604 · [DD-RM-51]<!--r518019415053--> 5 · 6) — 재진입에서도 말하고, 여러 문서 회차의 꼬리에서도 줍는다.
+
+    🔴 «한 번» 은 검사기가 지킨다(쉼 표지에 알린 사실을 적는다) — hook 은 받은 줄을 거르지 않고 전한다.
+    🔴 검사기 · 검토자를 실제로 부르지 않는다 — 검사기 결과를 꾸며 넣는다.
+    """
+
+    LINE = ("[표면] 검토자 몫 때문에 문서 2개를 검토하지 못했다 — 계정 한도 소진 · 다시 부를 수 있는 시각 08:03 · "
+            "사용량 Weekly=0%  [check_surface:quota verdict=exhausted docs=2 until=08:03 usage=Weekly=0%]")
+
+    def _main(self, payload, stdout, docs):
+        import io
+        import json
+        import sys
+        from unittest import mock
+
+        def fake_run(cmd, **k):
+            return subprocess.CompletedProcess(cmd, 0, stdout, "")
+
+        out = io.StringIO()
+        with mock.patch.object(sys, "stdin", io.StringIO(json.dumps(payload))), \
+             mock.patch.object(H, "changed_chain_docs", lambda root: list(docs)), \
+             mock.patch.object(H, "load_config", lambda root: {"cmd": "reviewer"}), \
+             mock.patch.object(H, "pause_state", return_value=("", "")), \
+             mock.patch.object(H, "session_edits", lambda p: None), \
+             mock.patch.object(H, "coordinator_session", lambda p: False), \
+             mock.patch.object(H, "_keep_reentry_failure", lambda *a: None), \
+             mock.patch.object(H, "log_file", lambda root: root.parent / H.LOG_NAME), \
+             mock.patch.object(H.subprocess, "run", fake_run), mock.patch.object(H, "run_checker", fake_run), \
+             mock.patch.object(sys, "stdout", out), mock.patch.object(sys, "stderr", out):
+            H.main()
+        return out.getvalue()
+
+    def test_tag_agrees_with_the_checker(self):
+        import check_surface as S
+        self.assertEqual(H.QUOTA_TAG, S.QUOTA_TAG)
+
+    def test_reentry_speaks_the_quota_line_only(self):
+        root = str(Path(__file__).resolve().parent.parent)
+        said = self._main({"stop_hook_active": True, "cwd": root},
+                          "[표면] 몫 소진 — 계정 한도 소진 · 초기화 08:03 까지 부르지 않는다 — x 의 3줄이 «검토 없이» 지나갔다\n"
+                          + self.LINE + "\n", ["documents/SDD/x.md"])
+        self.assertIn("[check_surface:quota verdict=exhausted", said)
+        self.assertNotIn("검토 없이", said, "재진입에서 건너뜀 줄을 말했다")
+
+    def test_reentry_without_quota_line_stays_quiet(self):
+        root = str(Path(__file__).resolve().parent.parent)
+        said = self._main({"stop_hook_active": True, "cwd": root},
+                          "[표면] 몫 소진 중 — x 의 3줄이 «검토 없이» 지나갔다\n", ["documents/SDD/x.md"])
+        self.assertNotIn("check_surface:quota", said)
+        self.assertNotIn("검토 없이", said)
+
+    def test_multi_doc_tail_is_picked_up(self):
+        """🔴 알림 줄은 회차 끝 — 마지막 문서 경계 뒤에 온다. 문서별로 나누는 쪽은 그 꼬리를 버린다."""
+        root = str(Path(__file__).resolve().parent.parent)
+        out = (f"[표면] a\n{H.DOC_MARK}\tdocuments/SDD/a.md\t0\n"
+               f"[표면] b\n{H.DOC_MARK}\tdocuments/SDD/b.md\t0\n{self.LINE}\n")
+        for active in (False, True):
+            said = self._main({"stop_hook_active": active, "cwd": root}, out,
+                              ["documents/SDD/a.md", "documents/SDD/b.md"])
+            self.assertIn("[check_surface:quota verdict=exhausted docs=2", said, f"stop_hook_active={active}")
+
+    def test_tail_helper(self):
+        out = f"x\n{H.DOC_MARK}\ta\t0\ny\n\n{H.DOC_MARK}\tb\t0\n{self.LINE}\n"
+        self.assertEqual(H.tail_after_marks(out), [self.LINE])

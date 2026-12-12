@@ -303,6 +303,7 @@ FINDING = re.compile(r"\[check_surface:round [^\]]*findings=[1-9]")
 FINDING_OLD = re.compile(r"지적 [1-9]")
 # 건너뛴 줄의 표지 — `check_surface.SKIP_TAG` · 옛 줄은 «건너뛴다» 낱말로 받는다.
 SKIP_TAG = "[check_surface:skip]"
+QUOTA_TAG = "[check_surface:quota"   # `check_surface.QUOTA_TAG` 와 같아야 한다 — 시험이 잰다 · 몫 알림 줄(Q-604)
 SKIP_OLD = "건너뛴다"
 
 
@@ -457,6 +458,17 @@ def split_blocks(out: str) -> dict:
     return got
 
 
+def tail_after_marks(out: str) -> list[str]:
+    """마지막 문서 경계 표지 뒤의 줄 — 회차 끝에 한 번 내는 몫 알림 줄이 여기 온다(Q-604)."""
+    tail = []
+    for line in out.splitlines():
+        if line.startswith(DOC_MARK):
+            tail = []
+        else:
+            tail.append(line)
+    return [l for l in tail if l.strip()]
+
+
 def main() -> int:
     """최상위 예외를 받는 껍데기 — 스스로 죽을 때는 `exit 0` 으로 빠진다 (Q-480 `B09` · [DD-RM-01]<!--r711883871262-->).
 
@@ -578,7 +590,10 @@ def _main() -> int:
                 said.append(_m("H10.foreign"))
             return
         if reentry and not any(FINDING.search(l) or FINDING_OLD.search(l) for l in lines):
-            return                         # 🔴 재진입 — 지적이 아니면 말하지 않는다(검사기가 기록을 남겼다)
+            # 🔴 재진입 — 지적이 아니면 말하지 않는다(검사기가 기록을 남겼다).
+            #    다만 몫 알림 줄은 말한다 — 검사기가 쉼 표지 하나에 한 번만 낸다(Q-604 · [DD-RM-51]<!--r518019415053--> 6)
+            said.extend(l for l in lines if QUOTA_TAG in l)
+            return
         said.extend(lines)
         # 🔴 «거르지» 않고 표시만 붙인다 ([SDD_RM §3.12]<!--r249948547057-->) — 위 검사는 이미 전부 돌았다.
         if mine is not None and len(said) > before and _norm(root / rel) not in mine:
@@ -630,6 +645,8 @@ def _main() -> int:
                     judge(rel, r.returncode or 1, "", r.stderr)
                 else:
                     judge(rel, got[0], got[1], r.stderr)
+            # 🔴 몫 알림 줄은 회차 끝 — 마지막 문서 경계 «뒤» 에 온다(Q-604). `split_blocks` 는 그 꼬리를 버린다.
+            said.extend(l for l in tail_after_marks(r.stdout) if QUOTA_TAG in l)
 
 
     if note and said:

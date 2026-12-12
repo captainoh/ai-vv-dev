@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-12
 status: draft
+tag: t374590986977
 ---
 
 # 표면 검토자의 429 가르기 · 사람 알림 · 병렬 줄이기 `Q-604` — 계획
@@ -33,7 +34,7 @@ status: draft
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261212-11` · 가지 `aas-worker-20261212-11` · 바탕 `2204ad3c6`(v8.346) · 함께 열린 aas 묶음 없음 |
 | **들이기 조건** | `md_to_video` 처음 정리(`Q-601`)가 들어간 뒤 — 그 작업자가 원래 폴더의 `check_surface.py` 를 부르고 있다(지시서 금지선) |
 | **자리 판정** | `doc-place` 1-b단계 — «이 작업으로 그것이 종료되는가» 에 예(들이면 닫힌다 · 검사기는 이미 있는 것을 고친다) → `Works/` · `Q-600` 과 같은 판정 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r516260868045--> · 결과는 [walkthrough](walkthrough.md)<!--r391411783691--> |
 | **작성** | 2026-12-12 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---

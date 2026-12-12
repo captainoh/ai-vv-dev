@@ -987,7 +987,7 @@
   "check_surface.help.full": "ask about the «whole» of each given document, ignoring the reviewed-lines memory — for a first-cleanup round. State is written as usual and log rows carry `mode: full`. The hook never gives it",
   "check_surface.help.file": "changed file (repository-relative path) — given several times, the files are fanned out (W18)",
   "check_surface.help.held": "a document whose state is not written — the hook gives it for documents the coordinator AI session did not change",
-  "check_surface.help.jobs": "number of reviewers to call at once in a full sweep (default {sweep_jobs})",
+  "check_surface.help.jobs": "number of reviewers to call at once when scattering (default {sweep_jobs} · {full_jobs} with `--full`)",
   "check_surface.help.log": "round record file. If not given, the same place as the hook — beside that repository's original working folder ([DD-RM-72])",
   "check_surface.help.log_file_arg": "argument that hands the reviewer a log file (e.g. agy's `--log-file`). If given, the log is watched and the run is cut as soon as the quota is used up (`Q-247`)",
   "check_surface.help.no_log": "keep no record — for calls that are not rounds, such as tests (`Q-397`)",
@@ -1989,5 +1989,14 @@
   "export.retry_no_record": "no gate record or copy in the earlier run — {out} · not rerunning",
   "export.retry_mismatch": "source commit · rules differ from the earlier run — source {was} → {now} · same rules: {same_rules} · not rerunning (export from scratch)",
   "export.retry_kept": "carried over from the earlier run",
-  "export.baseline_reused": "== {name} — reused the baseline result: {where}"
+  "export.baseline_reused": "== {name} — reused the baseline result: {where}",
+  "check_surface.backoff": "[surface] the reviewer refused for a moment (transient refusal) — waiting {wait}s and calling again (refusal {tries})",
+  "check_surface.fail.quota_hit": "quota exhausted — {verdict} · not calling until the reset at {until}",
+  "check_surface.help.quota_mark": "used by scattered siblings — emit mark lines instead of the notice line for documents missed because of the quota (`Q-604`)",
+  "check_surface.help.usage_cmd": "the reviewer account's usage command (e.g. `agy usage`). Called once on a `429` to tell an account quota from a transient refusal — without it «Resets in» decides (`Q-604`)",
+  "check_surface.help.usage_group": "group name to read in the usage output (e.g. `Gemini Models`) — without it the 429 cannot be told apart (`Q-604`)",
+  "check_surface.quota_notice": "[surface] {docs} documents were not reviewed because of the reviewer's quota — {verdict} · review can run again at {until} · usage {usage}",
+  "check_surface.verdict.exhausted": "account quota exhausted",
+  "check_surface.verdict.transient": "transient refusal (retries used up)",
+  "check_surface.verdict.unknown": "cannot tell"
 }

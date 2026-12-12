@@ -987,7 +987,7 @@
   "check_surface.help.full": "본 줄 기억을 보지 않고 넘긴 문서마다 «전체» 를 묻는다 — 처음 정리 회차에 쓴다. 상태는 평소처럼 쓰고 기록 행에 `mode: full` 을 남긴다. hook 은 주지 않는다",
   "check_surface.help.file": "바뀐 파일 (저장소 상대경로) — 여러 번 주면 흩어 돈다(W18)",
   "check_surface.help.held": "상태를 쓰지 않을 문서 — hook 이 조정자 AI 세션이 고치지 않은 문서에 준다",
-  "check_surface.help.jobs": "전수에서 동시에 부를 검토자 수 (기본 {sweep_jobs})",
+  "check_surface.help.jobs": "흩을 때 동시에 부를 검토자 수 (기본 {sweep_jobs} · `--full` 이면 {full_jobs})",
   "check_surface.help.log": "회차 기록 파일. 안 주면 hook 과 같은 자리 — 그 저장소 원래 작업 폴더의 부모([DD-RM-72])",
   "check_surface.help.log_file_arg": "검토자에게 로그 파일을 주는 인자(예: agy 의 `--log-file`). 주면 로그를 지켜보다 몫 소진에서 곧바로 끊는다 (`Q-247`)",
   "check_surface.help.no_log": "기록을 남기지 않는다 — 시험처럼 회차가 아닌 호출이 쓴다(`Q-397`)",
@@ -1989,5 +1989,14 @@
   "export.retry_no_record": "앞 회차의 관문 기록이나 사본이 없다 — {out} · 다시 돌지 않는다",
   "export.retry_mismatch": "앞 회차와 원본 커밋 · 규칙이 다르다 — 원본 {was} → {now} · 규칙 같음: {same_rules} · 다시 돌지 않는다(처음부터 내보낸다)",
   "export.retry_kept": "앞 회차 결과를 옮겨 적었다",
-  "export.baseline_reused": "== {name} — 기준 결과를 다시 썼다: {where}"
+  "export.baseline_reused": "== {name} — 기준 결과를 다시 썼다: {where}",
+  "check_surface.backoff": "[표면] 검토자가 잠깐 거절했다(일시 거절) — {wait}초 기다렸다 다시 부른다 ({tries}번째 거절)",
+  "check_surface.fail.quota_hit": "몫 소진 — {verdict} · 초기화 {until} 까지 부르지 않는다",
+  "check_surface.help.quota_mark": "흩은 형제가 쓴다 — 몫 때문에 못 본 문서를 알림 줄 대신 표지 줄로 낸다 (`Q-604`)",
+  "check_surface.help.usage_cmd": "검토자 계정의 사용량 명령(예: `agy usage`). `429` 를 받으면 한 번 불러 계정 한도와 일시 거절을 가른다 — 없으면 «Resets in» 으로 가른다 (`Q-604`)",
+  "check_surface.help.usage_group": "사용량 출력에서 볼 묶음 이름(예: `Gemini Models`) — 없으면 가르지 못한다 (`Q-604`)",
+  "check_surface.quota_notice": "[표면] 검토자 몫 때문에 문서 {docs}개를 검토하지 못했다 — {verdict} · 다시 부를 수 있는 시각 {until} · 사용량 {usage}",
+  "check_surface.verdict.exhausted": "계정 한도 소진",
+  "check_surface.verdict.transient": "일시 거절(물러섬을 다 썼다)",
+  "check_surface.verdict.unknown": "가를 수 없음"
 }

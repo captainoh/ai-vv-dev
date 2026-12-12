@@ -119,7 +119,12 @@ class TestWatchedRun(_Guarded):
         self.assertFalse(ok)
         self.assertIn("몫 소진", why)
         self.assertLess(took, 20, "첫 429 에서 끊지 않고 기다렸다")
-        self.assertIsNotNone(S.quota_until(" ".join(cmd)))
+        # 🔴 쉼 표지는 여기서 두지 않는다 (Q-604) — 일시 거절이면 부르는 쪽이 물러섰다 다시 부른다.
+        #    대신 로그 꼬리와 읽은 초기화 시간을 들고 나온다 — 로그는 회차 뒤 지워진다.
+        self.assertIsNone(S.quota_until(" ".join(cmd)))
+        self.assertIsInstance(why, S.QuotaHit)
+        self.assertIn("RESOURCE_EXHAUSTED", why.raw)
+        self.assertEqual(why.reset, S.parse_reset(REAL_429))
 
     def test_normal_answer_passes(self):
         cmd = _fake(self.tmp, """

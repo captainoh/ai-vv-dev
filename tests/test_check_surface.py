@@ -475,3 +475,207 @@ class TestFullRound(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ── Q-604 · 검토자 몫 알림 ([DD-RM-51]<!--r518019415053--> 3 · 4 · 6) ─────────────
+# 🔴 실제 검토자 · 실제 사용량 명령을 부르지 않는다 — 가짜 명령과 가짜 검토자 결과로만 잰다.
+import json as _json            # noqa: E402
+import tempfile as _tempfile    # noqa: E402
+import textwrap as _textwrap    # noqa: E402
+import time as _time            # noqa: E402
+from unittest import mock as _mock   # noqa: E402
+
+import check_surface as S       # noqa: E402
+
+USAGE_OUT = ("Gemini Models\tWeekly Limit Remaining\t{weekly}%\t2026-12-16T23:03:08Z\n"
+             "Gemini Models\tFive Hour Limit Remaining\t{five}%\t2026-12-12T15:52:22Z\n"
+             "Claude and GPT models\tWeekly Limit Remaining\t100%\n"
+             "Claude and GPT models\tFive Hour Limit Remaining\t100%\n")
+
+
+class _QuotaBase(unittest.TestCase):
+    """쉼 표지 자리를 임시 폴더로 돌린다 — 실제 기계의 표지를 건드리지 않는다."""
+
+    def setUp(self):
+        self._tmp = _tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+        self._p = _mock.patch.object(S, "GUARD_DIR", self.tmp / "guard")
+        self._p.start()
+        S._QUOTA_HITS.clear()
+
+    def tearDown(self):
+        self._p.stop()
+        S._QUOTA_HITS.clear()
+        self._tmp.cleanup()
+
+    def usage_cmd(self, weekly: int, five: int, code: int = 0) -> str:
+        p = self.tmp / "fake_usage.py"
+        p.write_text(_textwrap.dedent(f"""
+            import sys
+            sys.stdout.write({USAGE_OUT.format(weekly=weekly, five=five)!r})
+            sys.exit({code})
+        """), encoding="utf-8")
+        return f"{sys.executable} {p}"
+
+    @staticmethod
+    def hit(reset=None) -> "S.QuotaHit":
+        h = S.QuotaHit("몫 소진 — 검토자가 거절했다")
+        h.raw, h.reset = "... RESOURCE_EXHAUSTED (code 429) ...", reset
+        return h
+
+
+class TestUsageParse(_QuotaBase):
+    def test_reads_only_the_group(self):
+        rows = S.parse_usage(USAGE_OUT.format(weekly=73, five=92), "Gemini Models")
+        self.assertEqual([(k, p) for k, p, _ in rows],
+                         [("Weekly Limit Remaining", 73.0), ("Five Hour Limit Remaining", 92.0)])
+        self.assertIsNotNone(rows[0][2])
+
+    def test_hundred_percent_has_no_reset(self):
+        rows = S.parse_usage(USAGE_OUT.format(weekly=1, five=1), "Claude and GPT models")
+        self.assertEqual([ts for _k, _p, ts in rows], [None, None])
+
+    def test_spaces_instead_of_tabs(self):
+        text = USAGE_OUT.format(weekly=5, five=0).replace("\t", "   ")
+        self.assertEqual(len(S.parse_usage(text, "Gemini Models")), 2)
+
+    def test_usage_text_has_no_spaces(self):
+        rows = S.parse_usage(USAGE_OUT.format(weekly=73, five=92), "Gemini Models")
+        self.assertEqual(S.usage_text(rows), "Weekly=73%,FiveHour=92%")
+
+
+class TestClassify(_QuotaBase):
+    def test_left_above_threshold_is_transient(self):
+        v, rest, usage = S.classify_quota(self.usage_cmd(73, 92), "Gemini Models", self.hit())
+        self.assertEqual((v, rest), ("transient", 0))
+        self.assertIn("Weekly=73%", usage)
+
+    def test_zero_left_is_exhausted_until_the_later_reset(self):
+        now = _time.time()
+        v, rest, _ = S.classify_quota(self.usage_cmd(0, 0), "Gemini Models", self.hit(), now=now)
+        self.assertEqual(v, "exhausted")
+        later = S._parse_ts("2026-12-16T23:03:08Z")
+        self.assertAlmostEqual(rest, int(later - now), delta=2)
+
+    def test_no_config_cannot_tell_and_keeps_the_old_path(self):
+        """🔴 설정이 없으면 종전 길 — «Resets in», 없으면 기본 쉼 시간(설정 전 장치의 동작이 안 바뀐다)."""
+        self.assertEqual(S.classify_quota(None, None, self.hit(reset=600)), ("unknown", 600, ""))
+        self.assertEqual(S.classify_quota(None, None, self.hit()), ("unknown", S.QUOTA_DEFAULT, ""))
+
+    def test_failing_or_missing_group_cannot_tell(self):
+        self.assertEqual(S.classify_quota(self.usage_cmd(0, 0, code=1), "Gemini Models", self.hit())[0], "unknown")
+        self.assertEqual(S.classify_quota(self.usage_cmd(0, 0), "No Such Group", self.hit())[0], "unknown")
+        self.assertEqual(S.classify_quota("definitely-not-a-real-binary-xyz", "G", self.hit())[0], "unknown")
+
+
+class TestBackoff(_QuotaBase):
+    """일시 거절은 물러섰다 다시 부르고, 다 쓰면 짧은 쉼 표지 — 물러서는 동안은 표지를 두지 않는다."""
+
+    def _call(self, answers, judged, timeout=10_000):
+        calls, slept, marks_seen = [], [], []
+
+        def fake_ext(cmd, prompt, left, cwd=None, log_arg=None):
+            calls.append(left)
+            marks_seen.append(S.quota_until("fake"))
+            return answers[len(calls) - 1]
+
+        with _mock.patch.object(S, "run_external", fake_ext), \
+             _mock.patch.object(S, "classify_quota", return_value=judged) as cl, \
+             _mock.patch.object(S, "reviewing_now", return_value=False), \
+             _mock.patch("builtins.print"):
+            got = S.call_reviewer(self.tmp, "fake", "p", timeout, "--log-file", "u", "g",
+                                  sleep=slept.append)
+        return got, calls, slept, marks_seen, cl.call_count
+
+    def test_transient_then_success(self):
+        (ok, out, quota), calls, slept, marks, judged = self._call(
+            [(False, self.hit()), (True, "answer")], ("transient", 0, "Weekly=73%"))
+        self.assertTrue(ok)
+        self.assertIsNone(quota)
+        self.assertEqual(slept, [S.BACKOFF[0]])
+        self.assertEqual(marks, [None, None], "물러서는 동안 쉼 표지를 두었다 — 형제가 멈춘다")
+
+    def test_transient_used_up_rests_briefly(self):
+        answers = [(False, self.hit())] * (len(S.BACKOFF) + 1)
+        (ok, _out, quota), calls, slept, _m, judged = self._call(answers, ("transient", 0, "Weekly=73%"))
+        self.assertFalse(ok)
+        self.assertEqual(len(calls), len(S.BACKOFF) + 1)
+        self.assertEqual(slept, list(S.BACKOFF))
+        self.assertEqual(judged, 1, "판별을 회차에서 한 번만 불러야 한다")
+        verdict, until, usage, tries, raw = quota
+        self.assertEqual((verdict, tries), ("transient", len(S.BACKOFF) + 1))
+        self.assertAlmostEqual(until - _time.time(), S.TRANSIENT_REST, delta=5)
+        self.assertIn("RESOURCE_EXHAUSTED", raw)
+        self.assertEqual(S.quota_mark("fake").get("verdict"), "transient")
+
+    def test_backoff_stays_inside_the_doc_limit(self):
+        (ok, _out, quota), calls, slept, _m, _j = self._call(
+            [(False, self.hit())], ("transient", 0, ""), timeout=S.BACKOFF[0] - 1)
+        self.assertEqual(slept, [], "문서별 제한을 넘는 물러섬")
+        self.assertEqual(quota[0], "transient")
+
+    def test_exhausted_does_not_back_off(self):
+        (ok, _out, quota), calls, slept, _m, _j = self._call([(False, self.hit())], ("exhausted", 3600, "Weekly=0%"))
+        self.assertEqual((len(calls), slept), (1, []))
+        self.assertEqual(S.quota_mark("fake").get("usage"), "Weekly=0%")
+
+
+class TestQuotaRowAndNotice(_QuotaBase):
+    def test_failure_row_carries_the_fields(self):
+        log = self.tmp / "log.jsonl"
+        keep_failure(str(log), "x.md", "x.md", "why", 1, 1, "r",
+                     extra={"verdict": "exhausted", "usage": "Weekly=0%", "tries": 1, "raw": "429 …"})
+        row = _json.loads(log.read_text(encoding="utf-8").splitlines()[0])
+        self.assertEqual((row["verdict"], row["usage"], row["tries"], row["raw"]),
+                         ("exhausted", "Weekly=0%", 1, "429 …"))
+
+    def test_notice_tag_is_language_neutral(self):
+        line = S.quota_notice([("transient", 0.0, ""), ("exhausted", _time.time() + 60, "Weekly=0%")])
+        self.assertIn(f"{S.QUOTA_TAG} verdict=exhausted docs=2 until=", line)
+        self.assertIn("usage=Weekly=0%]", line)
+
+    def _speak(self, via, quota_mark=False):
+        a = _mock.Mock(quota_mark=quota_mark, via=via, cmd="fake")
+        with _mock.patch("builtins.print") as pr:
+            S._speak_quota(a)
+        return [c.args[0] for c in pr.call_args_list]
+
+    def test_direct_speaks_every_round(self):
+        S.mark_quota("fake", 600, verdict="unknown")
+        S.note_quota("unknown", _time.time() + 600, "")
+        self.assertEqual(len(self._speak("direct")), 1)
+        self.assertEqual(len(self._speak("direct")), 1)
+
+    def test_hook_speaks_once_per_rest_mark(self):
+        S.mark_quota("fake", 600, verdict="exhausted")
+        S.note_quota("exhausted", _time.time() + 600, "")
+        self.assertEqual(len(self._speak("hook")), 1)
+        self.assertEqual(self._speak("hook"), [], "같은 쉼 표지를 hook 이 다시 말했다")
+        S.mark_quota("fake", 600, verdict="exhausted")      # 새 쉼 표지 — 다시 한 번
+        self.assertEqual(len(self._speak("hook")), 1)
+
+    def test_siblings_hand_marks_to_the_parent(self):
+        S.note_quota("transient", 123.0, "u")
+        lines = self._speak("hook", quota_mark=True)
+        self.assertEqual(lines, [f"{S.QUOTA_MARK}\ttransient\t123.0\tu"])
+
+    def test_silent_without_hits(self):
+        self.assertEqual(self._speak("direct"), [])
+
+
+class TestFullJobsDefault(unittest.TestCase):
+    """처음 정리(`--full`)는 평소보다 적게 흩는다 — `--jobs` 가 이긴다 (Q-604 · 결정 4)."""
+
+    def _jobs(self, *extra) -> int:
+        got = {}
+        argv = ["check_surface.py", "--root", str(ROOT), "--cmd", "fake", "--file", "x.md", "--no-log", *extra]
+        with _mock.patch.object(sys, "argv", argv), \
+             _mock.patch.object(S, "_dispatch", lambda root, a: got.setdefault("jobs", a.jobs) and 0):
+            S.main()
+        return got["jobs"]
+
+    def test_defaults(self):
+        self.assertLess(S.FULL_JOBS, S.SWEEP_JOBS)
+        self.assertEqual(self._jobs(), S.SWEEP_JOBS)
+        self.assertEqual(self._jobs("--full"), S.FULL_JOBS)
+        self.assertEqual(self._jobs("--full", "--jobs", "5"), 5)

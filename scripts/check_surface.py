@@ -686,7 +686,8 @@ def keep_answer(path: str | None, source: str, judged: str,
 
 def keep_failure(path: str | None, source: str, judged: str,
                  reason: str, prompt_bytes: int, fresh: int,
-                 repo: str = "", key: str = "failure", worktree: str = "", name: str = "") -> None:
+                 repo: str = "", key: str = "failure", worktree: str = "", name: str = "",
+                 extra: dict | None = None) -> None:
     """검토가 «돌지 못한» 회차를 남긴다 ([SR-45] · Phase 23 · 2026-09-01).
 
     🔴 «다른 검토가 도는 중» 은 `key=SKIPPED_KEY` 로 남긴다 (`Q-369` · 2026-11-07) —
@@ -722,6 +723,8 @@ def keep_failure(path: str | None, source: str, judged: str,
             data[REASON_KEY] = name
         if _REENTRY:                       # 🔴 재진입 회차는 화면에 말하지 않으므로 기록이 유일한 흔적이다
             data[REENTRY_KEY] = True
+        if extra:                          # 🔴 몫 소진 행의 판별 · 사용량 · 부른 횟수 · 로그 꼬리(Q-604 · [DD-RM-51]<!--r518019415053--> 4)
+            data.update({k: v for k, v in extra.items() if v not in (None, "")})
         row = json.dumps(data, ensure_ascii=False)
         # 🔴 «덧붙인다» — 통째로 다시 쓰면 두 세션이 같은 `old` 를 읽어
         #    나중 쓰기가 앞 행을 덮는다(Q-178). `check_answer.write_log` 가 선례다.
@@ -1043,15 +1046,158 @@ def quota_until(cmd: str, now: float | None = None) -> float | None:
     return until
 
 
-def mark_quota(cmd: str, seconds: int, now: float | None = None) -> float:
+def mark_quota(cmd: str, seconds: int, now: float | None = None,
+               verdict: str = "", usage: str = "") -> float:
+    """쉼 표지를 둔다 — 판별 · 읽은 사용량도 함께 적는다(Q-604 · [DD-RM-51]<!--r518019415053--> 3 · 6).
+
+    🔴 판별을 표지에 두는 까닭 — 쉬는 동안 건너뛴 회차도 알림 줄에 «왜 쉬나» 를 말해야 한다.
+    """
     until = (time.time() if now is None else now) + seconds
     p = _quota_file(cmd)
+    data = {"until": until}
+    if verdict:
+        data["verdict"] = verdict
+    if usage:
+        data["usage"] = usage
     try:
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(json.dumps({"until": until}).encode("utf-8"))
+        p.write_bytes(json.dumps(data).encode("utf-8"))
     except OSError:
         pass
     return until
+
+
+def quota_mark(cmd: str) -> dict:
+    """살아 있는 쉼 표지의 내용 — 없거나 풀렸으면 빈 dict."""
+    if not quota_until(cmd):
+        return {}
+    try:
+        return json.loads(_quota_file(cmd).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def quota_notified(cmd: str) -> bool:
+    """이 쉼 표지를 hook 회차가 이미 사람에게 말했나 — 쉼 표지 하나에 한 번(Q-604 · [DD-RM-51]<!--r518019415053--> 6)."""
+    return bool(quota_mark(cmd).get("notified"))
+
+
+def mark_notified(cmd: str) -> None:
+    """🔴 표지를 «고쳐 쓴다» — 풀리는 시각은 그대로 두고 알린 사실만 더한다. 새 표지가 서면 이 칸은 없다."""
+    data = quota_mark(cmd)
+    if not data:
+        return
+    data["notified"] = True
+    try:
+        _quota_file(cmd).write_bytes(json.dumps(data).encode("utf-8"))
+    except OSError:
+        pass
+
+
+# ── 429 가르기 (Q-604 · [DD-RM-51]<!--r518019415053--> 3) ─────────────────────
+# 🔴 값은 여기가 정본이다 — 사람의 결정 «Q-604 계획 승인 — 1 (가) · 3 (가)»(2026-12-12).
+USAGE_THRESHOLD = 0          # 묶음 줄의 남은 몫(%)이 이 값 «이하» 면 계정 한도다
+BACKOFF = (60, 120)          # 일시 거절 뒤 다시 부르기 전 기다리는 초 — 길이가 곧 물러섬 횟수다
+TRANSIENT_REST = 5 * 60      # 물러섬을 다 쓴 일시 거절의 쉼
+USAGE_TIMEOUT = 60           # 사용량 명령의 상한(초)
+RAW_TAIL = 2000              # 실패 행에 옮기는 검토자 로그 꼬리(글자) — 기록 한 행이 커지지 않게 자른다
+QUOTA_TAG = "[check_surface:quota"   # 알림 줄의 표지 머리 — 표시 언어와 무관하다 · hook 이 이것으로 찾는다
+QUOTA_MARK = "[표면:몫]"     # 흩은 형제가 부모에게 넘기는 줄 — 사람에게 보낼 말이 아니다
+VERDICTS = ("exhausted", "unknown", "transient")   # 앞이 «더 센» 판별 — 한 회차에 섞이면 앞을 말한다
+
+
+class QuotaHit(str):
+    """«첫 `429` 에서 끊었다» — 글은 종전 사유 그대로이고 로그 꼬리 · 읽은 초기화 시간을 함께 든다."""
+
+    raw: str = ""
+    reset: int | None = None
+
+
+def _parse_ts(text: str) -> float | None:
+    try:
+        return datetime.fromisoformat(text.strip().replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def parse_usage(text: str, group: str) -> list[tuple[str, float, float | None]]:
+    """사용량 명령의 출력에서 그 묶음의 줄만 — `(한도 종류, 남은 %, 초기화 시각 | None)`.
+
+    꼴(2026-12-12 `agy usage`): 탭으로 가른 «묶음 · 한도 종류 · 남은 % · 초기화 UTC» — 100% 면 시각 칸이 빈다.
+    🔴 탭이 없으면 두 칸 넘는 공백으로 가른다 — 터미널이 탭을 공백으로 바꿔 내는 일이 있다(추정).
+    """
+    got = []
+    for line in text.splitlines():
+        parts = [p.strip() for p in (line.split("\t") if "\t" in line else re.split(r"\s{2,}", line))]
+        parts = [p for p in parts if p]
+        if len(parts) < 3 or parts[0] != group:
+            continue
+        m = re.match(r"^([\d.]+)\s*%$", parts[2])
+        if not m:
+            continue
+        got.append((parts[1], float(m.group(1)), _parse_ts(parts[3]) if len(parts) > 3 else None))
+    return got
+
+
+def usage_text(rows: list[tuple[str, float, float | None]]) -> str:
+    """알림 줄 · 기록에 넣는 사용량 — 공백 없이(표지 칸이 공백으로 갈린다). 예: `Weekly=73%,FiveHour=92%`."""
+    out = []
+    for kind, pct, _ts in rows:
+        name = re.sub(r"\s+", "", re.sub(r"\s*Limit\s*Remaining\s*", "", kind)) or "limit"
+        out.append(f"{name}={pct:g}%")
+    return ",".join(out)
+
+
+def classify_quota(usage_cmd: str | None, group: str | None, hit: QuotaHit,
+                   now: float | None = None) -> tuple[str, int, str]:
+    """`429` 하나를 가른다 — `(판별, 쉴 초, 사용량)`. 일시 거절이면 쉴 초는 0 이다(물러섬은 부르는 쪽이 한다).
+
+    🔴 사용량 명령과 묶음 이름은 설정이 준다 — 코드에 박지 않는다. 없으면 «가를 수 없음» 으로 종전 길이다.
+    🔴 막지 않는다 — 명령이 실패해도 예외를 내지 않고 «가를 수 없음» 으로 간다([SR-27]).
+    """
+    now = time.time() if now is None else now
+    fallback = ("unknown", hit.reset or QUOTA_DEFAULT, "")
+    if not (usage_cmd and group):
+        return fallback
+    try:
+        r = run_tree(usage_cmd.split(), timeout=USAGE_TIMEOUT)
+    except (OSError, subprocess.TimeoutExpired):
+        return fallback
+    if r.returncode != 0:
+        return fallback
+    rows = parse_usage(r.stdout or "", group)
+    if not rows:
+        return fallback
+    used = usage_text(rows)
+    low = [ts for _k, pct, ts in rows if pct <= USAGE_THRESHOLD]
+    if not low:
+        return "transient", 0, used
+    # 🔴 한도 줄이 둘 다 문턱 이하면 «늦은» 초기화까지 쉰다 — 앞 것이 풀려도 뒤 것이 막는다
+    ends = [ts for ts in low if ts]
+    rest = int(max(ends) - now) if ends else 0
+    return "exhausted", (rest if rest > 0 else (hit.reset or QUOTA_DEFAULT)), used
+
+
+_QUOTA_HITS: list[tuple[str, float, str]] = []   # 이 회차에 몫 때문에 못 본 문서 — `(판별, 풀리는 시각, 사용량)`
+
+
+def note_quota(verdict: str, until: float, usage: str) -> None:
+    _QUOTA_HITS.append((verdict or "unknown", until, usage))
+
+
+def quota_notice(hits: list[tuple[str, float, str]]) -> str:
+    """사람에게 한 줄 — 못 본 문서 수 · 판별 · 다시 부를 수 있는 시각 · 사용량 (Q-604 · [DD-RM-51]<!--r518019415053--> 6).
+
+    🔴 표지 칸(판별 · 문서 수 · 시각 · 사용량)은 기계가 찾는 자리라 문구 언어를 바꿔도 그대로다.
+    """
+    rank = {v: i for i, v in enumerate(VERDICTS)}
+    verdict = min((h[0] for h in hits), key=lambda v: rank.get(v, len(VERDICTS)))
+    until = max(h[1] for h in hits)
+    usage = next((h[2] for h in reversed(hits) if h[2]), "") or "-"
+    when = hhmm(until) if until else "-"
+    tag = f"{QUOTA_TAG} verdict={verdict} docs={len(hits)} until={when} usage={usage}]"
+    return DL.t("check_surface.quota_notice", docs=len(hits), until=when, usage=usage,
+                verdict=DL.t(f"check_surface.verdict.{verdict}")) + "  " + tag
 
 
 def hhmm(ts: float) -> str:
@@ -1141,8 +1287,13 @@ def _run_watched(cmd: list[str], prompt: str, timeout: int, cwd: Path | None,
                 seen = _read_tail(log)
                 if QUOTA.search(seen):
                     _kill_tree(proc)
-                    until = mark_quota(" ".join(cmd), parse_reset(seen) or QUOTA_DEFAULT)
-                    return False, f"몫 소진 — 초기화 {hhmm(until)}"
+                    # 🔴 쉼 표지는 여기서 두지 «않는다» (Q-604) — 일시 거절이면 부르는 쪽이 물러섰다 다시 부른다.
+                    #    여기서 두면 물러서는 동안 형제가 모두 멈춘다. 로그는 아래 `finally` 가 지우므로
+                    #    꼬리를 지금 옮긴다 — 종전에는 `429` 가 무엇을 말했는지 기록에 남지 않았다.
+                    hit = QuotaHit("몫 소진 — 검토자가 거절했다")
+                    hit.raw = seen[-RAW_TAIL:]
+                    hit.reset = parse_reset(seen)
+                    return False, hit
                 if code is not None:
                     break
                 if time.monotonic() - t0 > timeout:
@@ -1175,6 +1326,7 @@ def chain_docs(root: Path) -> list[str]:
 # 🔴 동시에 부를 «검토자» 수의 기본값 — 밖을 부르는 장치라 상한이 필요하다.
 #    24건을 한꺼번에 던지면 그쪽이 거절할 수 있다. `--jobs` 로 올린다.
 SWEEP_JOBS = 6
+FULL_JOBS = 2    # 처음 정리(`--full`)의 기본 — 2026-12-12 처음 정리가 일시 거절을 불렀다(Q-604 · 결정 4 (가))
 
 
 def sweep_parallel(root: Path, files: list[str], a) -> int:
@@ -1212,6 +1364,12 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
         # 🔴 `=` 로 붙인다 — 값이 `--` 로 시작하면 따로 넘길 때 argparse 가 거절한다
         base += [f"--log-file-arg={a.log_file_arg}"]
     base += ["--via", getattr(a, "via", "direct")]
+    # 🔴 형제도 같은 사용량 명령으로 가른다(Q-604) — 형제는 알림 줄 대신 표지 줄을 내고 부모가 한 줄로 모은다
+    if getattr(a, "usage_cmd", None):
+        base += [f"--usage-cmd={a.usage_cmd}"]
+    if getattr(a, "usage_group", None):
+        base += [f"--usage-group={a.usage_group}"]
+    base += ["--quota-mark"]
     if getattr(a, "full", False):
         base += ["--full"]                 # 🔴 형제도 본 줄 기억을 무시한다(Q-600) — 빠뜨리면 흩은 회차만 증분이 된다
     held = set(getattr(a, "held", None) or [])
@@ -1242,8 +1400,12 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
         else:
             name, why = "", None
         if why:
+            mark = quota_mark(a.cmd) if name == "check_surface.fail.quota" and a.cmd else {}
             keep_failure(a.log, rel, rel, why, 0, 0, repo_name(root) if a.log else root.name,
-                         worktree=worktree_name(root) if a.log else "", name=name)
+                         worktree=worktree_name(root) if a.log else "", name=name,
+                         extra={"verdict": mark.get("verdict"), "usage": mark.get("usage")})
+            if name == "check_surface.fail.quota":   # 🔴 알림 줄이 세는 «몫 때문에 못 본 문서»(Q-604)
+                note_quota(mark.get("verdict", ""), quota_until(a.cmd) or 0, mark.get("usage", ""))
             # 🔴 예산 건너뜀은 «커밋 전에 직접 돌린다» 를 함께 말한다 (2026-11-16 · [DD-RM-17]<!--r286005509756-->) —
             #    상태를 찍지 않아 미커밋이면 다음 회차가 다시 묻지만, 커밋하면 다시 묻지 않는다.
             hint = (DL.t("check_surface.budget_hint", rel=rel)
@@ -1282,6 +1444,14 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
                 # 지적 낸 줄의 키가 탭 뒤에 온다 (`Q-369`) — 자식은 상태를 안 쓴다
                 done, _, keys = line[len(STATE_MARK):].strip().partition("\t")
                 asked.append((done, set(keys.split())))
+            elif line.startswith(QUOTA_MARK):
+                # 🔴 형제가 몫 때문에 못 본 문서 — 부모가 회차 끝에 한 줄로 모은다(Q-604)
+                parts = line.split("\t")
+                if len(parts) >= 4:
+                    try:
+                        note_quota(parts[1], float(parts[2]), parts[3])
+                    except ValueError:
+                        pass
             else:
                 body.append(line)
         text = chr(10).join(body).rstrip()
@@ -1367,10 +1537,45 @@ def worktree_name(root: Path) -> str:
     return ""
 
 
+def call_reviewer(root: Path, cmd: str, prompt: str, timeout: int, log_arg: str | None,
+                  usage_cmd: str | None, usage_group: str | None,
+                  sleep=time.sleep) -> tuple[bool, str, tuple | None]:
+    """검토자를 부른다 — `429` 면 가르고, 일시 거절은 문서별 제한 안에서 물러섰다 다시 부른다 (Q-604).
+
+    돌려주는 셋째 칸은 몫 때문에 못 본 경우의 `(판별, 풀리는 시각, 사용량, 부른 횟수, 로그 꼬리)` — 아니면 `None`.
+    🔴 판별은 이 회차에서 «한 번» 만 부른다 — 사용량 명령도 밖을 부르는 장치다(추정).
+    🔴 물러섬은 남은 제한 안에서만 — 넘으면 hook 이 끊어 «시간 초과» 로 남고 까닭이 섞인다.
+    🔴 쉼 표지는 물러섬을 다 쓴 뒤에만 둔다 — 물러서는 동안 두면 형제가 모두 멈춘다.
+    """
+    t0 = time.monotonic()
+    tries, judged = 0, None
+    while True:
+        tries += 1
+        left = max(1, int(timeout - (time.monotonic() - t0)))
+        with reviewing(root):
+            ok, out = run_external(cmd.split(), prompt, left, cwd=root, log_arg=log_arg)
+        if ok or not isinstance(out, QuotaHit):
+            return ok, out, None
+        if judged is None:
+            judged = classify_quota(usage_cmd, usage_group, out)
+        verdict, rest, usage = judged
+        if verdict == "transient" and tries <= len(BACKOFF):
+            wait = BACKOFF[tries - 1]
+            if time.monotonic() - t0 + wait < timeout:
+                print(DL.t("check_surface.backoff", wait=wait, tries=tries) + "  " + SKIP_TAG)
+                sleep(wait)
+                continue
+        if verdict == "transient":
+            rest = TRANSIENT_REST
+        until = mark_quota(cmd, rest, verdict=verdict, usage=usage)
+        return False, out, (verdict, until, usage, tries, out.raw)
+
+
 def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
             log: str | None = None, sweep: bool = False,
             rules: Path | None = None, defer_state: bool = False,
-            log_arg: str | None = None, sibling: bool = False) -> int:
+            log_arg: str | None = None, sibling: bool = False,
+            usage_cmd: str | None = None, usage_group: str | None = None) -> int:
     layer = resolve_layer(rel, root)
     if not layer:
         print(DL.t("check_surface.not_chain", rel=rel) + "  " + SKIP_TAG)
@@ -1473,12 +1678,25 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
     if until:
         why = DL.t("check_surface.fail.quota", until=hhmm(until))
         print(DL.t("check_surface.lines_unreviewed", why=why, rel=rel, count=len(fresh)))
+        mark = quota_mark(cmd)
         keep_failure(log, rel, rel, why, len(prompt), len(fresh), repo, worktree=wt,
-                     name="check_surface.fail.quota")
+                     name="check_surface.fail.quota",
+                     extra={"verdict": mark.get("verdict"), "usage": mark.get("usage")})
+        note_quota(mark.get("verdict", ""), until, mark.get("usage", ""))
         return 0
 
-    with reviewing(root):
-        ok, out = run_external(cmd.split(), prompt, timeout, cwd=root, log_arg=log_arg)
+    ok, out, quota = call_reviewer(root, cmd, prompt, timeout, log_arg, usage_cmd, usage_group)
+    if quota:                              # 🔴 몫 때문에 못 봤다 — 쉼 표지가 섰다(Q-604 · [DD-RM-51]<!--r518019415053--> 3)
+        verdict, until, usage, tries, raw = quota
+        why = DL.t("check_surface.fail.quota_hit", until=hhmm(until),
+                   verdict=DL.t(f"check_surface.verdict.{verdict}"))
+        print(DL.t("check_surface.lines_unreviewed", why=why, rel=rel, count=len(fresh)))
+        keep_failure(log, rel, rel, DL.t("check_surface.fail.reviewer_failed", detail=why),
+                     len(prompt), len(fresh), repo, worktree=wt,
+                     name="check_surface.fail.reviewer_failed",
+                     extra={"verdict": verdict, "usage": usage, "tries": tries, "raw": raw})
+        note_quota(verdict, until, usage)
+        return 0
     if not ok:
         print(DL.t("check_surface.lines_unreviewed", why=out, rel=rel, count=len(fresh)))
         if out.startswith("시간 초과"):
@@ -1584,8 +1802,8 @@ def main() -> int:
     ap.add_argument("--via", choices=VIAS, default="direct",
                     help=DL.t("check_surface.help.via"))
     ap.add_argument("--dry-run", action="store_true", help=DL.t("check_surface.help.dry_run"))
-    ap.add_argument("--jobs", type=int, default=SWEEP_JOBS,
-                    help=DL.t("check_surface.help.jobs", sweep_jobs=SWEEP_JOBS))
+    ap.add_argument("--jobs", type=int, default=None,
+                    help=DL.t("check_surface.help.jobs", sweep_jobs=SWEEP_JOBS, full_jobs=FULL_JOBS))
     ap.add_argument("--serial", action="store_true",
                     help=DL.t("check_surface.help.serial"))
     ap.add_argument("--sibling", action="store_true",
@@ -1604,7 +1822,14 @@ def main() -> int:
                     help=DL.t("check_surface.help.reentry"))
     ap.add_argument("--full", action="store_true",
                     help=DL.t("check_surface.help.full"))
+    ap.add_argument("--usage-cmd", help=DL.t("check_surface.help.usage_cmd"))
+    ap.add_argument("--usage-group", help=DL.t("check_surface.help.usage_group"))
+    ap.add_argument("--quota-mark", action="store_true",
+                    help=DL.t("check_surface.help.quota_mark"))
     a = ap.parse_args()
+    # 🔴 처음 정리(`--full`)는 평소보다 적게 흩는다 (Q-604 · [DD-RM-18]<!--r507957193423-->) — `--jobs` 가 이긴다
+    if a.jobs is None:
+        a.jobs = FULL_JOBS if a.full else SWEEP_JOBS
     root = a.root.resolve()
     DL.bind(root)                          # 화면 문장의 표시 언어 — 그 루트의 차례로 한 번 고른다(DD-RM-88)
     global _REENTRY, _VIA, _FULL
@@ -1631,6 +1856,36 @@ def main() -> int:
         a.cmd = cfg.get("cmd") or None
         if not a.log_file_arg and cfg.get("log_file_arg"):
             a.log_file_arg = cfg["log_file_arg"]
+        # 🔴 사용량 명령 · 묶음 이름도 설정이 준다(Q-604) — 없으면 «가를 수 없음» 으로 종전 길이다
+        if not a.usage_cmd and cfg.get("usage_cmd"):
+            a.usage_cmd = cfg["usage_cmd"]
+        if not a.usage_group and cfg.get("usage_group"):
+            a.usage_group = cfg["usage_group"]
+    rc = _dispatch(root, a)
+    _speak_quota(a)
+    return rc
+
+
+def _speak_quota(a) -> None:
+    """회차 끝 — 몫 때문에 못 본 문서가 있으면 한 줄 (Q-604 · [DD-RM-51]<!--r518019415053--> 6).
+
+    🔴 형제는 표지 줄만 낸다 — 부모가 모아 한 줄로 말한다.
+    🔴 hook 회차는 쉼 표지 하나에 한 번 — 살아 있는 동안 Stop 마다 말하면 되풀이가 된다. 직접 회차는 매번.
+    """
+    if not _QUOTA_HITS:
+        return
+    if a.quota_mark:
+        for verdict, until, usage in _QUOTA_HITS:
+            print(f"{QUOTA_MARK}\t{verdict}\t{until}\t{usage}")
+        return
+    if a.via == "hook" and a.cmd:
+        if quota_notified(a.cmd):
+            return
+        mark_notified(a.cmd)
+    print(quota_notice(_QUOTA_HITS))
+
+
+def _dispatch(root: Path, a) -> int:
 
     if a.all:
         # 🔴 `check_all` 에 넣지 않는다 — 문서마다 수십 초라
@@ -1648,7 +1903,8 @@ def main() -> int:
             rc = 0
             for rel in files:
                 rc |= run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log,
-                              sweep=True, rules=a.rules_root, log_arg=a.log_file_arg)
+                              sweep=True, rules=a.rules_root, log_arg=a.log_file_arg,
+                              usage_cmd=a.usage_cmd, usage_group=a.usage_group)
             return rc
         return sweep_parallel(root, files, a)
 
@@ -1665,7 +1921,8 @@ def main() -> int:
         code = run_one(root, rel, a.cmd, a.timeout, a.dry_run, a.log,
                        sweep=a.sweep, rules=a.rules_root,
                        defer_state=a.defer_state or rel in a.held,
-                       log_arg=a.log_file_arg, sibling=a.sibling)
+                       log_arg=a.log_file_arg, sibling=a.sibling,
+                       usage_cmd=a.usage_cmd, usage_group=a.usage_group)
         rc |= code
         if a.via == "hook":
             print(f"{DOC_MARK}\t{rel}\t{code}")

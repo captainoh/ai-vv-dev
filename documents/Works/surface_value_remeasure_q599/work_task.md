@@ -10,17 +10,17 @@ tag: t859570374312
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **현재 단계** | 닫았다(2026-12-12) — [888차](../../Project_Task/completed_871_900/entry_2026-12-12_q599_surface_value_remeasure.md) |
+| **현재 단계** | 닫았다(2026-12-12) — [888차](../../Project_Task/completed_871_900/entry_2026-12-12_q599_surface_value_remeasure.md)<!--r169544167090--> |
 | **다음 작업** | 없다 |
 | **차단 요소** | 없다 |
-| **계획** | [work_plan.md](work_plan.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r859257080049--> |
 
 ## 단계
 
 | 단계 | 상태 | 무엇 |
 |---|---|---|
 | 계획 | 끝 — 승인 «Q-599 계획 승인 — 1 (가) · 2 (가) · 3 (가)» | 선례 조사 · 창 확정(729행 재현) · 조정자 집계 밖 «위반» 6 발견 · 방법 · 미리 정한 판정 · 물음 셋 |
-| 측정 | 끝 — 결과는 «Q-599 들이기 승인» 멈춤에 함께 올린다(조정자 지시) | 창 추출 · 재가름 63 · 서식만 대조 · 비용 집계 → [결과 박제](../../Analysis/surface_value_remeasure_q599.md) · 계획과 다른 것 → [walkthrough §1](walkthrough.md) |
+| 측정 | 끝 — 결과는 «Q-599 들이기 승인» 멈춤에 함께 올린다(조정자 지시) | 창 추출 · 재가름 63 · 서식만 대조 · 비용 집계 → [결과 박제](../../Analysis/surface_value_remeasure_q599.md)<!--r719093612775--> · 계획과 다른 것 → [walkthrough §1](walkthrough.md) |
 | 닫기 · 들이기 | 끝 — 888차 · 승인 «Q-599 들이기 승인» | `walkthrough` · 완료 항목(닻 승계) · 원래 작업 폴더로 fast-forward · push — 멈춤 «Q-599 들이기 승인» |
 
 ## 조정 기록

@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-11
+updated: 2026-12-12
 status: reviewed
 tag: t888072314972
 source:
@@ -154,7 +154,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | ------------------- | --------------------------- | ------------------- |
 | `SessionStart`      | `session_handoff_notice.py` | 이어갈 작업이 있나 · **끊긴 링크가 있나**          |
 | `PostToolUse`       | `doc_check_notice.py`       | 방금 고친 문서가 규격에 맞나    |
-| `Stop`              | `surface_check_notice.py`   | 고친 **문장**을 검토기에 묻는다 |
+| `Stop`              | `surface_check_notice.py`   | 고친 **문장**을 검토기에 묻는다 · 멈춘 저장소는 묻지 않고 멈춤 줄만 |
 | `Stop`              | `check_answer.py`           | **이 답변**이 형식 규약에 맞나 |
 | `Stop`·`SessionEnd` | `session_close_notice.py`   | 남긴 것이 있나            |
 
@@ -439,7 +439,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 |---|---|---|
 | `SessionStart` | `session_handoff_notice.py` | 이어갈 작업이 있나 · **끊긴 링크가 있나** |
 | `PostToolUse` | `doc_check_notice.py` | 방금 고친 문서가 규격에 맞나 |
-| `Stop` | `surface_check_notice.py` | 고친 **문장**을 검토기에 묻는다 |
+| `Stop` | `surface_check_notice.py` | 고친 **문장**을 검토기에 묻는다 — 그 저장소 `.doccheck.json` 에 `surface_review_pause` 가 있으면 묻지 않고 매 턴 멈춤 줄만 낸다(2026-12-12 · [ADR-0048](../Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764-->) |
 | `Stop` | `check_answer.py` | **이 답변**이 형식 규약에 맞나 |
 | `Stop`·`SessionEnd` | `session_close_notice.py` | 남긴 것이 있나 |
 
@@ -548,6 +548,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-12** — `Stop` 의 `surface_check_notice.py` 두 행 — 매 턴 검토를 멈춘 저장소는 검토기에 묻지 않고 멈춤 줄만 낸다(대기열 `Q-600` · Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-11 (2차)** — 6 절 머리 문장을 설명의 새 꼴(영어 첫 문장 · `Use when …` 뒤에 이 한 줄)에 맞추고, 표의 `doc-work` · `doc-edition` 행을 다시 쓴 «사용 시점» 줄에 맞췄다. 경위: 대기열 `Q-582` · Phase 320(Claude Opus 5.5).
 

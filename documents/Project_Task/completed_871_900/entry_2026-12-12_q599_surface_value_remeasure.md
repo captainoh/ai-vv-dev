@@ -12,7 +12,7 @@ tag: t169544167090
 |------|------|
 | **구간** | [871~900차](../completed_871_900.md)<!--r363145219859--> — 색인은 그 문서가 갖는다 |
 | **닫은 칸** | `Q-599` — 이 파일이 그 닻을 이었다(착수 때 계획서 1 절 제목으로 옮겨 두었던 닻) |
-| **경위** | [계획서](../../Works/surface_value_remeasure_q599/work_plan.md) · [진척](../../Works/surface_value_remeasure_q599/work_task.md)(조정 기록 · 최종 평가 목록) · [결과 보고](../../Works/surface_value_remeasure_q599/walkthrough.md) · [결과 박제](../../Analysis/surface_value_remeasure_q599.md) |
+| **경위** | [계획서](../../Works/surface_value_remeasure_q599/work_plan.md)<!--r859257080049--> · [진척](../../Works/surface_value_remeasure_q599/work_task.md)<!--r859570374312-->(조정 기록 · 최종 평가 목록) · [결과 보고](../../Works/surface_value_remeasure_q599/walkthrough.md)<!--r116693382294--> · [결과 박제](../../Analysis/surface_value_remeasure_q599.md)<!--r719093612775--> |
 | **성격** | **누적** — 그때의 사실이다. 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 
 ---

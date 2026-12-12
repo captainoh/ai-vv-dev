@@ -409,5 +409,69 @@ class TestPortableRules(unittest.TestCase):
 
 
 
+class TestFullRound(unittest.TestCase):
+    """`--full` — 본 줄 기억을 무시하고 문서 전체를 묻는다 (Q-600 · [DD-RM-18] «본 줄 기억을 무시하고 …» · 2026-12-12).
+
+    🔴 `--all` 은 문서를 다 넘겨도 문서마다 «안 본 줄» 만 묻는다 — 처음 정리의 기준선이 서지 않는다.
+    🔴 상태는 평소처럼 쓴다 — 정리 뒤의 주기 검토가 «지난 검토 뒤 바뀐 줄» 을 세려면 정리가 본 줄이 기억돼야 한다.
+    """
+
+    CHAIN = "documents/SDD/000_SDD_ai_agent_skills.md"
+    BODY = ("---\ntype: sdd\nupdated: 2026-12-12\nstatus: draft\n---\n"
+            "\n# 설계\n\n지금 하나.\n둘째 줄.\n")
+
+    def _round(self, full: bool):
+        import io, json, tempfile
+        from contextlib import redirect_stdout
+        from unittest import mock
+        import check_surface as S
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "documents" / "SDD").mkdir(parents=True)
+            (root / self.CHAIN).write_text(self.BODY, encoding="utf-8")
+            state: dict = {}
+            S.mark_seen(root, self.CHAIN, state, S.item_digest(S.rules_root(), "SDD"))
+            S.save_state(root, state)
+            log = root / "log.jsonl"
+            asked = []
+            with mock.patch.object(S, "run_external",
+                                   lambda *a, **k: asked.append(1) or (True, "ITEM C1 JUDGE No LINES -")), \
+                    mock.patch.object(S, "reviewing_now", lambda r: False), \
+                    mock.patch.object(S, "quota_until", lambda c: 0), \
+                    mock.patch.object(S, "_FULL", full), \
+                    redirect_stdout(io.StringIO()):
+                S.run_one(root, self.CHAIN, "echo", 30, False, log=str(log))
+            rows = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+            after = S.load_state(root)
+        return asked, rows, after
+
+    def test_incremental_asks_nothing_when_all_seen(self):
+        asked, rows, _ = self._round(False)
+        self.assertEqual(asked, [], "본 줄만 있는 문서를 평소 회차가 물었다")
+
+    def test_full_asks_whole_document(self):
+        asked, rows, after = self._round(True)
+        self.assertEqual(asked, [1], "`--full` 이 본 줄 기억을 따랐다")
+        self.assertEqual([r.get("mode") for r in rows], ["full"])
+        self.assertIn(self.CHAIN, after, "`--full` 회차가 상태를 쓰지 않았다")
+
+    def test_fan_out_passes_full(self):
+        """흩은 형제도 `--full` 을 받는다 — 빠뜨리면 여러 문서 회차만 증분이 된다."""
+        import subprocess, types
+        from unittest import mock
+        import check_surface as S
+        seen = []
+        a = types.SimpleNamespace(timeout=30, cmd=None, rules_root=None, log_file_arg=None, via="direct",
+                                  held=[], budget=None, jobs=2, log=None, reentry=False, full=True)
+
+        def fake(cmd, timeout):
+            seen.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+        with mock.patch.object(S, "run_tree", fake), mock.patch.object(S, "reviewing_now", lambda r: False), \
+                mock.patch("sys.stdout"):
+            S.fan_out(Path("."), ["documents/SDD/a.md", "documents/SDD/b.md"], a)
+        self.assertTrue(seen and all("--full" in c for c in seen), seen)
+
+
 if __name__ == "__main__":
     unittest.main()

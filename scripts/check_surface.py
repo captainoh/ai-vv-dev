@@ -522,6 +522,9 @@ FINDINGS_KEY = "findings"      # 회차 행의 지적 수 — 0 이면 분모만
 VIA_KEY = "via"                # 부른 길 — `hook` / `direct`. 손 검토도 회차다(`Q-397`)
 VIAS = ("hook", "direct")
 _VIA = "direct"                # `--via` 가 정한다 — 기록 행에만 쓴다
+MODE_KEY = "mode"              # 본 줄 기억을 무시한 회차의 표지 — `--full` 이면 `full` · 평소 회차는 키가 없다([DD-RM-18]<!--r507957193423--> · Q-600)
+FULL_MODE = "full"
+_FULL = False                  # `--full` 이 켠다 — 넘긴 문서마다 문서 전체를 묻는다(상태는 평소처럼 쓴다)
 
 
 def _row(line: str) -> dict:
@@ -667,7 +670,9 @@ def keep_answer(path: str | None, source: str, judged: str,
                               "old": {i: _lines_text(ns) for i, ns in (old or {}).items()}}
                              if changed else {}),
                           # 🔴 떼어 낸 작업 폴더면 그 이름 (Q-484) — 원래 폴더면 키가 없다
-                          **({"worktree": worktree} if worktree else {})}, ensure_ascii=False)
+                          **({"worktree": worktree} if worktree else {}),
+                          # 🔴 본 줄 기억을 무시한 회차(`--full` · Q-600) — 평소 회차는 키가 없다
+                          **({MODE_KEY: FULL_MODE} if _FULL else {})}, ensure_ascii=False)
         # 🔴 «덧붙인다» — 통째로 다시 쓰면 두 세션이 같은 `old` 를 읽어
         #    나중 쓰기가 앞 행을 덮는다(Q-178). `check_answer.write_log` 가 선례다.
         # 🔴 `newline=""` 가 없으면 Windows 에서 `\\n` 이 CRLF 가 되어
@@ -711,6 +716,8 @@ def keep_failure(path: str | None, source: str, judged: str,
                 "at": datetime.now().isoformat(timespec="seconds")}
         if worktree:                       # 🔴 떼어 낸 작업 폴더면 그 이름 (Q-484) — `keep_answer` 와 같다
             data["worktree"] = worktree
+        if _FULL:                          # 🔴 정리 회차와 주기 회차를 가른다(Q-600) — 평소 회차는 키가 없다
+            data[MODE_KEY] = FULL_MODE
         if name:                           # 🔴 까닭 이름 — 글은 표시 언어를 따르므로 다시 읽기는 이 이름으로(DD-RM-93)
             data[REASON_KEY] = name
         if _REENTRY:                       # 🔴 재진입 회차는 화면에 말하지 않으므로 기록이 유일한 흔적이다
@@ -1205,6 +1212,8 @@ def fan_out(root: Path, files: list[str], a, sweep: bool = False) -> int:
         # 🔴 `=` 로 붙인다 — 값이 `--` 로 시작하면 따로 넘길 때 argparse 가 거절한다
         base += [f"--log-file-arg={a.log_file_arg}"]
     base += ["--via", getattr(a, "via", "direct")]
+    if getattr(a, "full", False):
+        base += ["--full"]                 # 🔴 형제도 본 줄 기억을 무시한다(Q-600) — 빠뜨리면 흩은 회차만 증분이 된다
     held = set(getattr(a, "held", None) or [])
     budget = getattr(a, "budget", None)
     start = time.time()
@@ -1388,7 +1397,9 @@ def run_one(root: Path, rel: str, cmd: str | None, timeout: int, dry: bool,
         state, unreadable = {}, str(e)
         print(DL.t("check_surface.state_unreadable_all_new", error=e, rel=rel))
     digest = item_digest(rules, layer)
-    fresh = new_lines(root, rel, state, digest)
+    # 🔴 `--full` 은 본 줄 기억을 보지 않는다(Q-600 · [DD-RM-18]<!--r507957193423-->) — 문서 전체가 «안 본 줄» 이다.
+    #    `--all` 만으로는 문서를 다 넘겨도 문서마다 «안 본 줄» 만 묻는다. 상태는 끝에 평소처럼 쓴다.
+    fresh = new_lines(root, rel, {} if _FULL else state, digest)
     entry = _entry(state, rel)
     if not fresh:
         body = (root / rel).read_text(encoding="utf-8", errors="replace")
@@ -1591,12 +1602,15 @@ def main() -> int:
                     help=DL.t("check_surface.help.log_file_arg"))
     ap.add_argument("--reentry", action="store_true",
                     help=DL.t("check_surface.help.reentry"))
+    ap.add_argument("--full", action="store_true",
+                    help=DL.t("check_surface.help.full"))
     a = ap.parse_args()
     root = a.root.resolve()
     DL.bind(root)                          # 화면 문장의 표시 언어 — 그 루트의 차례로 한 번 고른다(DD-RM-88)
-    global _REENTRY, _VIA
+    global _REENTRY, _VIA, _FULL
     _REENTRY = a.reentry
     _VIA = a.via
+    _FULL = a.full
     # 🔴 `--log` 를 안 주면 hook 과 «같은 자리» 에 쓴다 (`Q-397` · 2026-11-12) — 손 검토도 회차다.
     #    종전에는 기록이 없어 사슬 멈춤 보고 전에 손으로 돌린 회차의 지적이 빠졌다.
     #    프롬프트만 내는 `--dry-run` 은 회차가 아니라 쓰지 않는다.

@@ -15,7 +15,7 @@ tag: t859257080049
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-599` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮긴다 · 등록 때의 행 전문은 커밋 `b0be085c3` 의 `documents/Project_Task.md` 58행이 갖는다 |
-| **이 걸음** | 닫았다(2026-12-12) — [888차](../../Project_Task/completed_871_900/entry_2026-12-12_q599_surface_value_remeasure.md) |
+| **이 걸음** | 닫았다(2026-12-12) — [888차](../../Project_Task/completed_871_900/entry_2026-12-12_q599_surface_value_remeasure.md)<!--r169544167090--> |
 | **결정** | «Q-599 계획 승인 — 1 (가) · 2 (가) · 3 (가) · 작업 단계 시작»(2026-12-12 · 조정자 AI 세션 — 사람의 위임 «이번 session에 한해서 aas 관련 결정권한을 너에게 위임 함.» · «aas 관련 사슬승인도 포함하는 것으로 한다.») · 같은 지시가 7 절의 «Q-599 결과 승인» 멈춤을 따로 두지 않고 결과를 «Q-599 들이기 승인» 멈춤에 함께 올리게 했다 |
 | **사람의 결정** | «Q-599 (가) 열기»(2026-12-12 · 조정자 전달) — (가) 는 조정자가 올린 안 «측정만 — 57건 재가름 · 비용(소진 · 대기 시간) 집계 · 후보 둘에 대한 권고를 박제로 남김 · 사슬 멈춤 없음 · 판 올림 없음» · (나)(규칙 · 검사기에 반영)는 고르지 않았다 — 바꾸자는 결론이 나오면 새 대기열 항목으로 연다 |
 | **변경 대상** | 계획 단계 — `documents/Works/surface_value_remeasure_q599/work_plan.md` · `documents/Works/surface_value_remeasure_q599/work_task.md` · `documents/Works/surface_value_remeasure_q599/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-599` 행 지움) |
@@ -30,7 +30,7 @@ tag: t859257080049
 | **필요한 번호** | 없다 — Phase 를 열지 않는다 · 대기열 번호는 `Q-599` 그대로 · 완료 차수는 들일 때 |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261212-8` · 가지 `aas-worker-20261212-8` · 바탕 `b0be085c3` · 함께 열린 aas 묶음 없음 |
 | **자리 판정** | `doc-place` 1-b단계 — 고치는 산출물이 없어 «조사만» 에 가깝지만, 멈춤(계획 승인)이 있고 재현 스크립트를 둘 자리가 필요해 `Works/` 를 연다 · 결과는 `Analysis/` 한 편(박제) · 선례 [surface_measure_material](../surface_measure_material/work_plan.md)<!--r539046380554--> 도 재는 스크립트를 작업 폴더에 두었다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r859570374312--> · 결과는 [walkthrough](walkthrough.md)<!--r116693382294--> |
 | **작성** | 2026-12-12 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---

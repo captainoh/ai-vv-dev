@@ -9,6 +9,9 @@
 🔴 «켜고 끄는 스위치» 를 두지 않는다 ([SR-44] · 2026-08-25 정정).
    문서를 고칠 때마다 돌아야 하는데 스위치가 있으면 꺼 둔 채로 굳는다.
    **부를 것이 설정되어 있으면 돈다** — 그것이 유일한 조건이다.
+   **예외는 하나다** — 사람이 기간을 정한 실험으로 저장소마다 멈추는 열쇠
+   (`.doccheck.json` 의 `surface_review_pause` · [SR-267] · [ADR-0048]<!--r861764277764--> · 2026-12-12).
+   멈춘 동안에는 매 턴 멈춤 줄을 내고, 끝 날이 지나도 저절로 켜지지 않는다 — 굳지 않게 하는 장치가 그 줄이다.
 
    `<root>/.surface_check.json` 에 검토자를 둔다(`.doccheck.json` 선례).
 
@@ -41,7 +44,7 @@ import json
 import os
 import re
 import subprocess
-from datetime import datetime
+from datetime import date, datetime
 import sys
 from pathlib import Path
 
@@ -68,6 +71,12 @@ def _m(name: str, /, **values: object) -> str:
 NL = chr(10)                   # 줄 잇기 — 소스에 «진짜 개행» 을 넣지 않는다
 
 CONFIG = ".surface_check.json"
+# 매 턴 검토를 한시로 멈추는 열쇠 — 그 저장소 `.doccheck.json` 에 둔다([DD-RM-17]<!--r286005509756--> «저장소가 매 턴 검토를 멈추면»).
+PAUSE_KEY = "surface_review_pause"
+PAUSE_NAME = "surface.paused"     # 멈춘 턴의 건너뜀 행 까닭 이름(DD-RM-93 이름 꼴)
+SKIPPED_KEY = "skipped"           # `check_surface.SKIPPED_KEY` 와 같아야 한다 — 시험이 잰다
+PAUSED = ("before", "period", "due")
+ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # 남의 편집 표시(`H10.foreign`) · 조정자 AI 세션이 저장소 안이라는 알림(`H10.leave_repo`)은 사전에 있다.
 STATE_MARK = "[표면:물었다]"       # `check_surface.STATE_MARK` 와 같아야 한다 — 시험이 잰다
 DOC_MARK = "[표면:문서끝]"         # `check_surface.DOC_MARK` 와 같아야 한다 — 여러 문서 회차의 경계
@@ -314,7 +323,8 @@ def _keep_reentry_failure(root: Path, rel: str, why: str, name: str = "") -> Non
     _keep_hook_failure(root, rel, why, reentry=True, name=name)
 
 
-def _keep_hook_failure(root: Path, rel: str, why: str, reentry: bool = False, name: str = "") -> None:
+def _keep_hook_failure(root: Path, rel: str, why: str, reentry: bool = False, name: str = "",
+                       key: str = "failure") -> None:
     """hook 이 검사기를 거치지 않고 끝낸 회차를 한 행 남긴다 — 검사기의 `keep_failure` 와 같은 꼴이다.
 
     🔴 검토자 명령이 없는 회차도 여기로 온다 (Q-480 `B60` · 2026-11-19) — 종전에는 사람에게만 말하고
@@ -324,8 +334,9 @@ def _keep_hook_failure(root: Path, rel: str, why: str, reentry: bool = False, na
     """
     try:
         orig = harness.original_folder(root)
+        # 🔴 멈춘 턴의 행은 `failure` 가 아니라 `skipped` 다 (Q-600) — 돌지 «못한» 것이 아니라 사람이 멈췄다
         data = {"repo": orig.name if orig else root.name, "judged": rel, "source": rel,
-                "failure": why, "via": "hook",
+                key: why, "via": "hook",
                 "at": datetime.now().isoformat(timespec="seconds")}
         if orig is not None and orig.resolve() != root.resolve():
             data["worktree"] = root.name
@@ -345,6 +356,64 @@ def _keep_hook_failure(root: Path, rel: str, why: str, reentry: bool = False, na
         check_surface.rotate_log(f)
     except Exception:                      # noqa: BLE001 — 막지 않는다([SR-27])
         pass
+
+
+def pause_state(marker_root: Path | None, today: date | None = None) -> tuple[str, str]:
+    """멈춤 열쇠를 읽는다 — `(갈래, 값)`. 갈래는 `""`(열쇠 없음) · `before` · `period` · `due` · `broken`.
+
+    설계: [DD-RM-17]<!--r286005509756--> «저장소가 매 턴 검토를 멈추면» · 요구 [SR-267].
+    🔴 끝 날이 지나도 `due` 로 남는다 — 저절로 켜지지 않는다. 다시 켜는 것은 사람의 재판정이다.
+    🔴 깨진 열쇠는 «멈춤» 으로도 «없음» 으로도 접지 않는다 — `broken` 을 돌려 검토를 돌리고 알린다.
+    🔴 표지 파일 자체를 못 읽으면 «열쇠 없음» 이다 — 그 사실은 `check_docs` 가 말한다.
+    """
+    if marker_root is None:
+        return "", ""
+    try:
+        data = json.loads((marker_root / harness.MARKER).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "", ""
+    if not isinstance(data, dict) or PAUSE_KEY not in data:
+        return "", ""
+    v = data[PAUSE_KEY]
+    if not isinstance(v, dict) or "until" not in v:
+        return "broken", json.dumps(v, ensure_ascii=False)[:80]
+    until = v["until"]
+    if until is None:
+        return "before", ""
+    if not isinstance(until, str) or not ISO_DATE.fullmatch(until):
+        return "broken", json.dumps(until, ensure_ascii=False)[:80]
+    try:
+        end = date.fromisoformat(until)
+    except ValueError:
+        return "broken", until
+    return ("period" if (today or date.today()) <= end else "due"), until
+
+
+def pause_line(kind: str, until: str) -> str:
+    """멈춤 줄 — 갈래마다 사전 이름이 따로다(값 없는 이름에 값을 넘기지 않는다)."""
+    if kind == "before":
+        return _m("H10.paused.before", key=PAUSE_KEY)
+    if kind == "period":
+        return _m("H10.paused.period", until=until)
+    return _m("H10.paused.due", until=until)
+
+
+def _paused(root: Path, kind: str, until: str, reentry: bool, h: str, payload: dict) -> int:
+    """멈춘 저장소의 턴 — 검토자를 부르지 않고, 상태를 쓰지 않고, 줄 하나를 낸다(Q-600).
+
+    🔴 바뀐 사슬 문서가 있으면 문서마다 건너뜀 행을 남긴다 — [SR-45] 는 멈춘 동안에도 선다.
+    🔴 사슬 문서가 바뀐 턴에만 모델에게 되먹인다 — 다른 턴의 줄은 알림이다. 매 턴 되먹이면 턴마다 한 차례 더 돈다.
+    🔴 재진입에서는 말하지 않는다 — 앞 Stop 이 이미 말했다. 행은 재진입 표지를 달아 남긴다(기존 `B60` 과 같다).
+    """
+    docs = changed_chain_docs(root)
+    for rel in docs:
+        _keep_hook_failure(root, rel, _m(PAUSE_NAME), reentry=reentry, name=PAUSE_NAME, key=SKIPPED_KEY)
+    if reentry:
+        return harness.silent(harness=h, payload=payload)
+    line = pause_line(kind, until)
+    if docs:
+        line += NL + _m("H10.paused.skipped", count=len(docs))
+    return harness.feedback(line, block=bool(docs), harness=h, payload=payload)
 
 
 def run_checker(cmd: list[str], timeout: float) -> subprocess.CompletedProcess:
@@ -434,6 +503,11 @@ def _main() -> int:
             DL.bind(root)
     except Exception:                              # noqa: BLE001
         pass
+    # 🔴 멈춤 열쇠는 검토자 설정보다 «먼저» 본다 (Q-600 · [SR-267]) — 멈춘 저장소는 검토자가 없어도 멈춤 줄이다.
+    pause, until = pause_state(harness.doc_system_root(root))
+    if pause in PAUSED:
+        return _paused(root, pause, until, reentry, h, payload)
+    note = _m("H10.pause_broken", key=PAUSE_KEY, value=until) if pause == "broken" else ""
     try:
         cfg = load_config(root)
     except ValueError as e:
@@ -441,6 +515,8 @@ def _main() -> int:
         return harness.feedback(_m("H10.config_broken", config=CONFIG, error=e), block=True, harness=h, payload=payload)
     docs = changed_chain_docs(root)
     if not docs:
+        if note and not reentry:                          # 깨진 멈춤 열쇠는 사슬을 안 고친 턴에도 알린다
+            return harness.feedback(note, block=False, harness=h, payload=payload)
         return harness.silent(harness=h, payload=payload)   # 사슬을 안 고쳤다 — 조용한 것이 맞다
 
     if not cfg.get("cmd"):
@@ -448,7 +524,7 @@ def _main() -> int:
         # 🔴 화면에만 두지 않는다 (Q-480 `B60`) — 문서마다 실패 행을 남겨 «돌지 못한 회차» 로 센다.
         for rel in docs:
             _keep_hook_failure(root, rel, _m("H10.fail.no_reviewer"), reentry=reentry, name="H10.fail.no_reviewer")
-        return harness.feedback(_m("H10.no_reviewer", count=len(docs), config=CONFIG),
+        return harness.feedback(NL.join(x for x in (note, _m("H10.no_reviewer", count=len(docs), config=CONFIG)) if x),
                                 block=True, harness=h, payload=payload)
 
     here = Path(__file__).resolve().parent.parent / "scripts" / "check_surface.py"
@@ -556,6 +632,10 @@ def _main() -> int:
                     judge(rel, got[0], got[1], r.stderr)
 
 
+    if note and said:
+        said.insert(0, note)
+    elif note and not reentry:
+        return harness.feedback(note, block=False, harness=h, payload=payload)
     if said:
         if held:
             said.append(_m("H10.leave_repo"))

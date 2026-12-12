@@ -125,7 +125,9 @@ class TestCheckerFailureIsSaid(unittest.TestCase):
 
         done = subprocess.CompletedProcess([], returncode, stdout, stderr)
         buf = io.StringIO()
+        # 🔴 멈춤 열쇠는 «없음» 으로 묶는다 — 이 시험은 검토자 갈래를 재고, 이 저장소는 매 턴 검토를 멈췄다(Q-600)
         with mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
+             mock.patch.object(H, "pause_state", return_value=("", "")), \
              mock.patch.object(H, "changed_chain_docs", return_value=[self.REL]), \
              mock.patch.object(H.subprocess, "run", return_value=done), mock.patch.object(H, "run_checker", return_value=done), \
              redirect_stderr(buf):
@@ -490,6 +492,7 @@ class TestNoReviewerIsKept(unittest.TestCase):
             err = io.StringIO()
             with mock.patch.object(sys, "stdin", io.StringIO(json.dumps({"cwd": str(here)}))), \
                     mock.patch.object(H, "load_config", lambda root: {}), \
+                    mock.patch.object(H, "pause_state", return_value=("", "")), \
                     mock.patch.object(H, "changed_chain_docs", lambda root: list(self.DOCS)), \
                     mock.patch.object(H, "log_file", lambda root: log), \
                     mock.patch.object(sys, "stderr", err):
@@ -525,6 +528,127 @@ class TestFindRoot(unittest.TestCase):
     def test_finds_repo_root(self):
         here = Path(__file__).resolve().parent
         self.assertEqual(H.find_root(here), here.parent)
+
+
+class TestPauseKey(unittest.TestCase):
+    """매 턴 검토를 한시로 멈춘 저장소 (Q-600 · [SR-267] · [DD-RM-17] «저장소가 매 턴 검토를 멈추면» · 2026-12-12).
+
+    🔴 위 «스위치가 없다» 의 유일한 예외다 — 사람이 기간을 정한 실험으로 저장소마다 멈춘다(ADR-0048).
+       멈춘 동안에는 매 턴 멈춤 줄이 나오고, 끝 날이 지나도 저절로 켜지지 않는다 — 굳지 않게 하는 장치가 그 줄이다.
+    🔴 멈춘 턴에 사슬 문서가 바뀌면 문서마다 건너뜀 행이 남는다 — [SR-45] 는 멈춘 동안에도 선다.
+    🔴 멈춘 턴은 검사기를 부르지 않는다 — 그래서 본 줄 상태도 쓰지 않는다.
+    """
+
+    DOCS = ["documents/SDD/a.md", "documents/SyRS/b.md"]
+
+    def _marker(self, d: str, pause) -> Path:
+        import json
+        root = Path(d) / "repo"
+        (root / "documents").mkdir(parents=True)
+        data = {"doc_system_version": "v8.0"}
+        if pause is not ...:
+            data[H.PAUSE_KEY] = pause
+        (root / H.harness.MARKER).write_text(json.dumps(data), encoding="utf-8")
+        return root
+
+    def _turn(self, pause, docs, *, reentry=False, cfg=None, out="", code=0):
+        """임시 저장소에서 hook 을 한 번 돌린다 — (종료 코드, stdout, stderr, 기록 행, 검사기 호출 수)."""
+        import io, json, sys, tempfile
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            root = self._marker(d, pause)
+            log = Path(d) / H.LOG_NAME
+            done = subprocess.CompletedProcess([], code, out, "")
+            payload = {"cwd": str(root), **({"stop_hook_active": True} if reentry else {})}
+            o, e = io.StringIO(), io.StringIO()
+            with mock.patch.object(sys, "stdin", io.StringIO(json.dumps(payload))), \
+                    mock.patch.object(H, "load_config", lambda r: dict(cfg or {})), \
+                    mock.patch.object(H, "changed_chain_docs", lambda r: list(docs)), \
+                    mock.patch.object(H, "log_file", lambda r: log), \
+                    mock.patch.object(H, "run_checker", return_value=done) as run, \
+                    redirect_stdout(o), redirect_stderr(e):
+                rc = H.main()
+            rows = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+        return rc, o.getvalue(), e.getvalue(), rows, run.call_count
+
+    # ── 열쇠 읽기 ──────────────────────────────────────────────
+    def test_values(self):
+        import tempfile
+        from datetime import date
+        today = date(2026, 12, 12)
+        cases = [
+            (..., ("", "")),                                       # 열쇠 없음 — 지금처럼 돈다
+            ({"until": None}, ("before", "")),                     # 처음 정리 전
+            ({"until": "2026-12-12"}, ("period", "2026-12-12")),   # 그날까지는 기간이다
+            ({"until": "2027-01-09"}, ("period", "2027-01-09")),
+            ({"until": "2026-12-11"}, ("due", "2026-12-11")),      # 지났다 — 저절로 켜지지 않는다
+        ]
+        for pause, want in cases:
+            with tempfile.TemporaryDirectory() as d:
+                self.assertEqual(H.pause_state(self._marker(d, pause), today), want, pause)
+
+    def test_broken_values(self):
+        import tempfile
+        for pause in ("2027-01-09", {"until": "2027-13-40"}, {"until": "12/12/2026"},
+                      {"until": 20270109}, {}, {"till": None}, None, []):
+            with tempfile.TemporaryDirectory() as d:
+                self.assertEqual(H.pause_state(self._marker(d, pause))[0], "broken", pause)
+
+    def test_no_marker_is_no_key(self):
+        self.assertEqual(H.pause_state(None), ("", ""))
+
+    def test_skipped_key_matches_checker(self):
+        import check_surface
+        self.assertEqual(H.SKIPPED_KEY, check_surface.SKIPPED_KEY)
+
+    # ── 턴 ───────────────────────────────────────────────────
+    def test_paused_turn_with_chain_change(self):
+        rc, out, err, rows, calls = self._turn({"until": "2999-01-01"}, self.DOCS, cfg={"cmd": "x"})
+        self.assertEqual(calls, 0, "멈춘 저장소에서 검토자를 불렀다")
+        self.assertEqual(rc, 2)                                  # 사슬 문서가 바뀐 턴 — 모델에게 되먹인다
+        MA.assert_has_message(self, err, "H10.paused.period", until="2999-01-01")
+        MA.assert_has_message(self, err, "H10.paused.skipped", count=len(self.DOCS))
+        self.assertEqual([r["source"] for r in rows], self.DOCS, "문서마다 건너뜀 행이 없다")
+        self.assertTrue(all(r.get("reason") == H.PAUSE_NAME and "skipped" in r and "failure" not in r
+                            and r.get("via") == "hook" for r in rows), rows)
+
+    def test_paused_turn_without_change_still_says(self):
+        """🔴 사슬 문서가 안 바뀐 턴에도 멈춤 줄이 나온다 — 모델에게는 되먹이지 않는다."""
+        rc, out, err, rows, calls = self._turn({"until": None}, [])
+        self.assertEqual((rc, calls, rows), (0, 0, []))
+        MA.assert_has_message(self, out, "H10.paused.before", key=H.PAUSE_KEY)
+
+    def test_due_does_not_resume(self):
+        rc, out, err, rows, calls = self._turn({"until": "2000-01-01"}, self.DOCS, cfg={"cmd": "x"})
+        self.assertEqual(calls, 0, "끝 날이 지났다고 검토가 저절로 켜졌다")
+        MA.assert_has_message(self, err, "H10.paused.due", until="2000-01-01")
+
+    def test_paused_without_reviewer_is_pause_not_no_reviewer(self):
+        rc, out, err, rows, calls = self._turn({"until": None}, self.DOCS)
+        self.assertFalse(MA.has_parts(err, "H10.no_reviewer"), err)
+        self.assertTrue(all(r.get("reason") == H.PAUSE_NAME for r in rows), rows)
+
+    def test_reentry_is_quiet_but_kept(self):
+        rc, out, err, rows, calls = self._turn({"until": None}, self.DOCS, reentry=True)
+        self.assertEqual((rc, out, err, calls), (0, "", "", 0))
+        self.assertTrue(rows and all(r.get("reentry") for r in rows), rows)
+
+    def test_no_key_reviews_as_now(self):
+        rc, out, err, rows, calls = self._turn(..., self.DOCS[:1], cfg={"cmd": "x"})
+        self.assertEqual(calls, 1)
+        self.assertFalse(MA.has_parts(out + err, "H10.paused.before"))
+
+    def test_broken_key_reviews_and_says(self):
+        rc, out, err, rows, calls = self._turn({"until": "soon"}, self.DOCS[:1], cfg={"cmd": "x"},
+                                               out="[표면] 검토했다\n")
+        self.assertEqual(calls, 1, "깨진 열쇠를 «멈춤» 으로 접었다")
+        self.assertTrue(MA.has_parts(err, "H10.pause_broken"), err)
+
+    def test_broken_key_said_without_change(self):
+        rc, out, err, rows, calls = self._turn({"until": "soon"}, [])
+        self.assertEqual((rc, calls), (0, 0))
+        self.assertTrue(MA.has_parts(out, "H10.pause_broken"), out)
 
 
 if __name__ == "__main__":

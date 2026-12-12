@@ -356,10 +356,12 @@ class TestHookReentry(unittest.TestCase):
             return sp.CompletedProcess(cmd, rc, stdout, "boom" if rc else "")
 
         out = io.StringIO()
+        # 🔴 멈춤 열쇠를 «없음» 으로 묶는다 — 이 시험은 검토자 갈래를 재고, 이 저장소는 매 턴 검토를 멈췄다(Q-600)
         with mock.patch.object(sys, "stdin", io.StringIO(json.dumps(payload))), \
              mock.patch.object(H, "changed_chain_docs",
                                lambda root: looked.append(root) or ["documents/SDD/x.md"]), \
              mock.patch.object(H, "load_config", lambda root: {"cmd": "reviewer"}), \
+             mock.patch.object(H, "pause_state", return_value=("", "")), \
              mock.patch.object(H, "session_edits", lambda p: None), \
              mock.patch.object(H, "coordinator_session", lambda p: False), \
              mock.patch.object(H, "_keep_reentry_failure", lambda *a: cmds.append(["kept", *a])), \

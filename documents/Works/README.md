@@ -699,6 +699,7 @@ tag: t489237488650
 | `surface_budget_q445` | [표면 검토 시간 예산 `Q-445`](surface_budget_q445/walkthrough.md)<!--r538644127304--> | 2026-11-16 |
 | `surface_c2_old_lines_q578` | [표면 검토 `C2` 가 묶음이 손대지 않은 사슬 문서의 옛 줄을 거듭 짚는다 `Q-578`](surface_c2_old_lines_q578/walkthrough.md)<!--r392443836474--> | 2026-12-11 |
 | `surface_c2_target` | [표면 항목 `C2` 의 물음을 다시 세운다](surface_c2_target/walkthrough.md)<!--r227965190663--> | 2026-08-28 |
+| `surface_check_retire_q600` | [표면 검토 끄기 또는 줄이기 `Q-600`](surface_check_retire_q600/walkthrough.md)<!--r359375859445--> | 2026-12-12 |
 | `surface_direct_cmd` | [턴 안에서 부른 표면 검토가 검토자 없이 건너뛴다(묶음 `W4-0`)](surface_direct_cmd/walkthrough.md)<!--r345365413333--> | 2026-11-12 |
 | `surface_evidence_gap` | [표면 검사의 대조 두 층을 조였다](surface_evidence_gap/walkthrough.md)<!--r554187979791--> | 2026-08-26 |
 | `surface_finding_log` | [표면 검사의 지적을 요약층으로](surface_finding_log/walkthrough.md)<!--r823104847679--> | 2026-08-27 |

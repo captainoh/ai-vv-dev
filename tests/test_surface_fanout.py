@@ -343,7 +343,9 @@ class TestHookSendsOnce(unittest.TestCase):
                          f"{H.DOC_MARK}\t{FILES[1]}\t0"])
         done = subprocess.CompletedProcess([], 0, out, "")
         buf = io.StringIO()
+        # 🔴 멈춤 열쇠를 «없음» 으로 묶는다 — 이 시험은 검토자 갈래를 재고, 이 저장소는 매 턴 검토를 멈췄다(Q-600)
         with mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
+             mock.patch.object(H, "pause_state", return_value=("", "")), \
              mock.patch.object(H, "changed_chain_docs", return_value=FILES[:2]), \
              mock.patch.object(H.harness, "doc_system_root", return_value=Path(".")), \
              mock.patch.object(H.subprocess, "run", return_value=done), mock.patch.object(H, "run_checker", return_value=done) as run, \
@@ -362,7 +364,9 @@ class TestHookSendsOnce(unittest.TestCase):
         """표지가 없는 문서는 «검사기가 실패했다» 다 — 조용히 통과로 읽지 않는다([SR-45])."""
         done = subprocess.CompletedProcess([], 1, f"{H.DOC_MARK}\t{FILES[0]}\t0", "Traceback…\nBoom")
         buf = io.StringIO()
+        # 🔴 멈춤 열쇠를 «없음» 으로 묶는다 — 이 시험은 검토자 갈래를 재고, 이 저장소는 매 턴 검토를 멈췄다(Q-600)
         with mock.patch.object(H, "load_config", return_value={"cmd": "x"}), \
+             mock.patch.object(H, "pause_state", return_value=("", "")), \
              mock.patch.object(H, "changed_chain_docs", return_value=FILES[:2]), \
              mock.patch.object(H.harness, "doc_system_root", return_value=Path(".")), \
              mock.patch.object(H.subprocess, "run", return_value=done), mock.patch.object(H, "run_checker", return_value=done), \

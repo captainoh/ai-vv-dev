@@ -1,5 +1,5 @@
 {
-  "doc_system_version": "v8.345",
+  "doc_system_version": "v8.346",
   "anchor_extra": [
     "profiles",
     "skills"
@@ -9,5 +9,8 @@
     "hooks",
     "install",
     "obsidian"
-  ]
+  ],
+  "surface_review_pause": {
+    "until": null
+  }
 }

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-12
-status: draft
+status: closed
 tag: t193487894845
 ---
 
@@ -15,7 +15,7 @@ tag: t193487894845
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-595` · `Q-596` — 착수 때(2026-12-12) 예정 행 둘을 지우고 닻을 이 문서 1 절의 두 소제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `891f74bbd` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 작업 단계 — 계획 승인(아래 «승인») · 작업을 마치면 커밋하고 멈춤 «가 들이기 승인» |
+| **이 걸음** | 닫음(2026-12-12) — 결과는 [walkthrough](walkthrough.md)<!--r188312992092--> · 들이기는 멈춤 «가 들이기 승인» 뒤 |
 | **승인** | 2026-12-12 · 사람의 원문 «모두 권고대로»(조정자 전달 — 조정자가 «가 · 나 · 다 계획과 cf v8.340 을 모두 권고대로 할까요?» 로 묻고 «가 계획 승인 — 물음 1~3 권고대로» 로 읽었다고 사람에게 밝힘) — 물음 1 (가) · 2 (가) · 3 (가) |
 | **변경 대상** | 계획 단계 — `documents/Works/plan_lines_link_keys_q595_q596/work_plan.md` · `documents/Works/plan_lines_link_keys_q595_q596/work_task.md` · `documents/Works/plan_lines_link_keys_q595_q596/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 둘 지움).<br>작업 단계(`Q-596`) — `documents/Analysis/aas_series/04_usage_workflow.md` · `documents/Analysis/aas_series/04a_obsidian_plugins.md` · `documents/Works/aas_parallel_token_usage/walkthrough.md` · `documents/Works/aas_parallel_token_usage/work_plan.md` · `documents/Works/aas_series_guide_03_tag_changing_docs/work_plan.md` · `documents/Works/short_form_trace_id_q563/work_task.md`.<br>작업 단계(`Q-595`) — 없다(물음 1 (가) — 두 Feature 계획서는 손대지 않는다).<br>닫기 · 들이기 — 이 폴더 셋 · `documents/Project_Task.md`(«진행 중» 줄 지움 · «예정» 에 `Q-597` 한 행 더함(물음 2 (가)) · «완료» 절은 생성물) · 새 완료 항목 파일 `documents/Project_Task/completed_871_900/entry_<날짜>_q595_q596_<이름>.md` · `documents/Project_Task/completed_871_900.md`(색인) · 생성물 `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md`(완료 생성기가 다시 쓰면).<br>두 닻을 가리키는 곳은 0건(2026-12-12 `gen_tags --context`) — 닫기의 `--sync-refs` 가 남의 파일에 경로를 붙일 자리가 없다 |
 | **제공 · 필요** | 제공 없음 · 필요 — `gen_tags.py --convert-links --file`(있는 도구 그대로) |
@@ -182,6 +182,8 @@ Phase 파일마다 그 Feature 계획서에 `feature_task/phase_NN.md` 를 가�
 - (나) 박제는 두고 도구가 박제를 건너뛰게 고친다 — 판이 오르고 사슬 판정이 다시 든다.
 
 ## 변경이력
+
+- **2026-12-12 (4차)** — 닫았다 — `status: closed` · «이 걸음» 행 · 결과는 walkthrough(Claude Opus 5.5).
 
 - **2026-12-12 (3차)** — 계획 승인을 적었다 — 머리글 «승인» 행 · «이 걸음» · 변경 대상에서 물음 1 (나)의 두 Feature 계획서를 뺌 · 필요한 번호 `Q-597`(조정자 장부) · 사람의 원문 «모두 권고대로»(조정자 전달 · Claude Opus 5.5).
 

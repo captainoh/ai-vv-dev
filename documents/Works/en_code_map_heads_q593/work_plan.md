@@ -178,6 +178,7 @@ tag: t180245800404
 
 - `skills/doc-work/references/tag_generators.md` 의 생성기 차례 아래 «표 머리는 그 루트의 문서 언어로 쓴다» 문단이 발췌 색인 · 완료 표 · 사슬 집계 · Phase 목록 · `Works` 색인의 갈래를 적는다 — 박제 지도 색인만 빠지게 된다.
 - `documents/Guide/system_internals.md` · `documents/Guide/invocation_map.md` · `skills/doc-verify/references/check_all_steps.md` 는 이 생성기를 이름과 단계로만 부른다 — 명령 · 인자가 바뀌지 않아 고치지 않는다.
+- **판단(2026-12-12 · 작업 단계)** — 위 첫 줄은 틀렸다: `tag_generators.md` 에 그 문단이 없다. 그 문단은 `documents/Guide/system_internals/043_generator_deep_dive.md`(계획 밖)에 있고, 그 문서는 이 생성기를 다루지 않는다 — 빠진 자리가 없어 넣지 않았다. 사람의 원문 «판 올림 · 안내 안 넣음»(2026-12-12 · 조정자 전달 «다 안내 넣지 않음 승인»).
 
 ## 5. 시험
 
@@ -224,6 +225,8 @@ tag: t180245800404
 | 5 | 안내 `tag_generators.md` 에 한 줄 더하나 | **넣는다** — 생성기마다 표 머리 언어를 적는 문단에서 이 생성기만 빠진다 | 안 넣는다 — 생성기 차례 줄이 이미 있고, 설계 `DD-RM-91` 이 정본이다 |
 
 ## 변경이력
+
+- **2026-12-12 (6차)** — 4.6 에 물음 5 판단(안내 넣지 않음) — 판 걸음 `v8.344`(Claude Opus 5.5).
 
 - **2026-12-12 (5차)** — 작업 단계 마침 · 이 걸음 · 안내 한 줄을 넣지 않은 까닭은 진척에(Claude Opus 5.5).
 

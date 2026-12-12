@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-12
-status: draft
+status: closed
 tag: t542519463357
 ---
 
@@ -18,7 +18,7 @@ tag: t542519463357
 | **이 걸음** | 작업 — 착수 들이기 뒤 `SyRS`(멈춤 «Q-597 SyRS 승인») → `SDD`(멈춤 «Q-597 SDD 승인») → 코드 · 시험 · `doc-impl` → 멈춤 «Q-597 판 올림» |
 | **사람의 결정** | «Q-597 (다) 둘 다»(2026-12-12 · 조정자 전달) — 대기열의 방안 후보 둘을 함께 |
 | **승인** | 2026-12-12 · 사람의 원문 «Q-597 계획 승인»(조정자 전달 — 조정자가 «답의 예: Q-597 계획 승인 — 넷 다 권고대로 · 바꿀 물음이 있으면 (2) (가) 처럼» 으로 묻고 바꾼 물음이 없어 «넷 다 권고대로» 로 읽었다) — 물음 (1) (가) · (2) (다) · (3) (가) · (4) (가) |
-| **변경 대상** | 계획 단계 — `documents/Works/feature_plan_phase_line_check_q597/work_plan.md` · `documents/Works/feature_plan_phase_line_check_q597/work_task.md` · `documents/Works/feature_plan_phase_line_check_q597/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-597` 행 지움).<br>사슬 층(5 절) — `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md`(요구 하나 신설) · 감시 설계 `documents/SDD/020_SDD_rule_monitoring/` 아래 `검사 W17` 의 설계 항목 [DD-RM-96]<!--r361789063150--> 이 놓인 파일(설계 항목 하나 신설 — `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · 2026-12-12 `--resolve` 로 확인).<br>사슬 층의 짝 파일(2026-12-12 조정 쪽 판단으로 더함 — 선례 `86ea224c2` 가 같은 짝을 함께 바꿨다) — `SyRS`: `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행) · `documents/SyRS/CHANGELOG.md` · 생성물 `documents/Traceability.md` / `SDD`: `documents/SDD/020_SDD_rule_monitoring.md`(진입 파일 지도) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md`(기준일 상수를 문턱 표에 둘 때만) / 신선도 기준선 `documents/.doc_provenance.json`(`SDD` 층 뒤 한 번 · 2026-12-12 조정 쪽 판단으로 더함).<br>작업 단계(나 · 검사) — `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 새 시험 `tests/test_check_feature_plan_phase_line.py` · `documents/documentation_system/050_format.md`(§5.1 의 `v8.316` 문단에 한 구절) · `documents/documentation_system/051_checks.md`(`W18` 행) · `documents/Guide/system_internals.md` · `skills/doc-verify/SKILL.md`(코드 표) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(`implements` 에 새 설계 항목 — 계획서 자신의 고침) · 새 Phase 파일 `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_333.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(생성물 색인).<br>작업 단계(가 · skill) — `skills/doc-impl/SKILL.md`(«Phase 를 닫을 때» 차례 · «자기검사» 표의 `W18` 행) · 새 Phase 파일 `documents/Implementation/skills/doc_procedure/feature_task/phase_321.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(생성물 색인).<br>판 걸음 — `documents/documentation_system/CHANGELOG.md` · 새 변경로그 `documents/documentation_system/Changelog/change_log_<날짜>_v8.345_<이름>.md` · 판 번호를 갖는 파일(`doc_system_version` — 판 걸음 도구가 짚는 자리) · `documents/documentation_system/migration_table.md`(생성물이면 생성기로).<br>닫기 · 들이기 — 이 폴더 셋 · `documents/Project_Task.md` · 새 완료 항목 파일과 구간 색인 · 생성물 Tag 사전 둘(`documents/Tag.md` · `documents/documentation_system/Tag.md` — 작업 층에서도 바뀌면 그 커밋에 함께) · `documents/Traceability.md` · `documents/Works/README.md` · `documents/metrics.md` — 닫기 직전에 `Q-597` 닻(`338490278007`)을 가리키는 곳을 `gen_tags --context` 로 다시 조회한다(2026-12-12: `documents/Project_Task/completed_871_900/entry_2026-12-12_q595_q596_plan_lines_link_keys.md` 한 곳 — `--sync-refs` 가 경로를 붙일 자리) |
+| **변경 대상** | 계획 단계 — `documents/Works/feature_plan_phase_line_check_q597/work_plan.md` · `documents/Works/feature_plan_phase_line_check_q597/work_task.md` · `documents/Works/feature_plan_phase_line_check_q597/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-597` 행 지움).<br>사슬 층(5 절) — `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md`(요구 하나 신설) · 감시 설계 `documents/SDD/020_SDD_rule_monitoring/` 아래 `검사 W17` 의 설계 항목 [DD-RM-96]<!--r361789063150--> 이 놓인 파일(설계 항목 하나 신설 — `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · 2026-12-12 `--resolve` 로 확인).<br>사슬 층의 짝 파일(2026-12-12 조정 쪽 판단으로 더함 — 선례 `86ea224c2` 가 같은 짝을 함께 바꿨다) — `SyRS`: `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행) · `documents/SyRS/CHANGELOG.md` · 생성물 `documents/Traceability.md` / `SDD`: `documents/SDD/020_SDD_rule_monitoring.md`(진입 파일 지도) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md`(기준일 상수를 문턱 표에 둘 때만) / 신선도 기준선 `documents/.doc_provenance.json`(`SDD` 층 뒤 한 번 · 2026-12-12 조정 쪽 판단으로 더함).<br>작업 단계(나 · 검사) — `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · 새 시험 `tests/test_check_feature_plan_phase_line.py` · `documents/documentation_system/050_format.md`(§5.1 의 `v8.316` 문단에 한 구절) · `documents/documentation_system/051_checks.md`(`W18` 행) · `documents/Guide/system_internals.md` · `skills/doc-verify/SKILL.md`(코드 표) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(`implements` 에 새 설계 항목 — 계획서 자신의 고침) · 새 Phase 파일 `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_333.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md`(생성물 색인).<br>작업 단계(가 · skill) — `skills/doc-impl/SKILL.md`(«Phase 를 닫을 때» 차례 · «자기검사» 표의 `W18` 행) · 새 Phase 파일 `documents/Implementation/skills/doc_procedure/feature_task/phase_321.md` · `documents/Implementation/skills/doc_procedure/feature_task.md`(생성물 색인).<br>판 걸음 — `documents/documentation_system/CHANGELOG.md` · 새 변경로그 `documents/documentation_system/Changelog/change_log_<날짜>_v8.345_<이름>.md` · 판 번호를 갖는 파일(`doc_system_version` — 판 걸음 도구가 짚는 자리) · `documents/documentation_system/migration_table.md`(생성물이면 생성기로) · `.doccheck.json` · `documents/documentation_system/Changelog/change_log_2026-12-12_v8.345_feature_plan_phase_line.md` · `documents/documentation_system/980_glossary.md`(2026-12-12 조정 쪽 판단으로 더함 — 판 걸음 파일과 변경 계약 처리).<br>닫기 · 들이기 — 이 폴더 셋 · `documents/Project_Task.md` · 새 완료 항목 파일과 구간 색인 · 생성물 Tag 사전 둘(`documents/Tag.md` · `documents/documentation_system/Tag.md` — 작업 층에서도 바뀌면 그 커밋에 함께) · `documents/Traceability.md` · `documents/Works/README.md` · `documents/metrics.md` — 닫기 직전에 `Q-597` 닻(`338490278007`)을 가리키는 곳을 `gen_tags --context` 로 다시 조회한다(2026-12-12: `documents/Project_Task/completed_871_900/entry_2026-12-12_q595_q596_plan_lines_link_keys.md` 한 곳 — `--sync-refs` 가 경로를 붙일 자리) |
 | **제공 · 필요** | 제공 — 검사 코드 `W18` · 판 거름 열쇠 `W18: v8.345` · 메시지 `W18.*` · 필요 — `Doc.in_changelog`(`검사 W17` 의 구역 판정 그대로) · `gen_work_task_index.py` |
 | **사슬 항목** | 요구 하나 신설(`SR-266`) · 감시 설계 항목 하나 신설(`DD-RM-105`) · `OC` · `IT` 없음(5 절) |
 | **판 올림 예측** | 올림 — `v8.345` · 검사가 새로 운다(6 절) |
@@ -31,7 +31,7 @@ tag: t542519463357
 
 ---
 
-## 1. 대기열 — 무엇을 바라나 [Q-597]<!--t338490278007-->
+## 1. 대기열 — 무엇을 바라나
 
 **대기열 행의 요지**(행 전문은 커밋 `435bdfbe0` 의 `documents/Project_Task.md`):
 
@@ -197,6 +197,10 @@ tag: t542519463357
 **필요한 번호**(조정자 장부): 요구 하나 · 감시 설계 항목 하나 · Phase 둘(`doc_checker` · `doc_procedure`) · 완료 차수 하나(들이기 때).
 
 ## 변경이력
+
+- **2026-12-12 (7차)** — «변경 대상» 판 걸음 칸에 `.doccheck.json` · `v8.345` 변경로그 · `980_glossary.md` 를 경로로 더했다 — 조정 쪽 판단(사람의 원문이 아님) · 곁가지 `Q-598` 은 장부에 이 가지 몫으로 reserve 됨(Claude Opus 5.5).
+
+- **2026-12-12 (6차)** — 닫았다 — 1 절 제목의 `Q-597` 닻을 [886차 완료 항목](../../Project_Task/completed_871_900/entry_2026-12-12_q597_feature_plan_phase_line.md)<!--r338490278007--> 이 이었다(Claude Opus 5.5).
 
 - **2026-12-12 (5차)** — 6 절에 판 판단 — 판 걸음 `v8.345`(Claude Opus 5.5).
 

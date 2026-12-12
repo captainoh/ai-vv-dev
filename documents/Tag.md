@@ -346,7 +346,7 @@ tag: t299259570106
 | DD-RM-102 | `498806328453` | DD-RM-102 |  | 수동 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.14 사슬 문서 본문의 추적 ID 는 참조 Tag 로 … | 44 |
 | DD-RM-103 | `194256215620` | DD-RM-103 |  | 수동 | [250_number_ledger.md](SDD/020_SDD_rule_monitoring/250_number_ledger.md) | 25.9 분류 번호를 켠 project 에서 `reserve… | 8 |
 | DD-RM-104 | `489399932377` | DD-RM-104 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | `검사 D73` — skill 의 설명이 정한 길이를 넘었다… | 13 |
-| DD-RM-105 | `930071486202` | DD-RM-105 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | `검사 W18` — Feature 계획서 변경이력에 Phas… | 10 |
+| DD-RM-105 | `930071486202` | DD-RM-105 |  | 수동 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md) | `검사 W18` — Feature 계획서 변경이력에 Phas… | 12 |
 | DD-RM-11 | `484801294454` | DD-RM-11 |  | 수동 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13. Tag 무결성을 어떻게 재나 — 이행 (DD-RM-1… | 29 |
 | DD-RM-12 | `897430516228` | DD-RM-12 |  | 수동 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.3 판정 범위 — «닻이 사는 모든 자리» 다 — 이행… | 14 |
 | DD-RM-13 | `352846170933` | DD-RM-13 |  | 수동 | [130_tag_integrity.md](SDD/020_SDD_rule_monitoring/130_tag_integrity.md) | 13.4 닻을 거둘 수 없을 때 — 이행 (DD-RM-13) | 11 |
@@ -984,7 +984,8 @@ tag: t299259570106
 | Q-594 | `425932937081` | Q-594 |  | 수동 | [entry_2026-12-12_q594_flaky_surface_fanout.md](Project_Task/completed_871_900/entry_2026-12-12_q594_flaky_surface_fanout.md) | (파일) | 1 |
 | Q-595 | `890830277232` | Q-595 |  | 수동 | [entry_2026-12-12_q595_q596_plan_lines_link_keys.md](Project_Task/completed_871_900/entry_2026-12-12_q595_q596_plan_lines_link_keys.md) | (파일) | 1 |
 | Q-596 | `484721804133` | Q-596 |  | 수동 | [entry_2026-12-12_q595_q596_plan_lines_link_keys.md](Project_Task/completed_871_900/entry_2026-12-12_q595_q596_plan_lines_link_keys.md) | 883차 · 2026-12-12 — Feature 계획서의 … | 0 |
-| Q-597 | `338490278007` | Q-597 |  | 수동 | [work_plan.md](Works/feature_plan_phase_line_check_q597/work_plan.md) | 1. 대기열 — 무엇을 바라나 | 2 |
+| Q-597 | `338490278007` | Q-597 |  | 수동 | [entry_2026-12-12_q597_feature_plan_phase_line.md](Project_Task/completed_871_900/entry_2026-12-12_q597_feature_plan_phase_line.md) | (파일) | 7 |
+| Q-598 | `588691920424` | Q-598 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 3 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 56 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |
@@ -1279,7 +1280,7 @@ tag: t299259570106
 | SR-263 | `663111680590` | SR-263 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-263 · 문서 체계를 들인 project 는 들인 그… | 16 |
 | SR-264 | `986835077039` | SR-264 |  | 수동 | [015_chain_seed.md](SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md) | SR-264 · 경고 기준선이 없는 project 는 그 사… | 17 |
 | SR-265 | `949490439210` | SR-265 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-265 · skill 의 설명이 정한 길이를 넘으면 기… | 14 |
-| SR-266 | `349123054243` | SR-266 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-266 · Feature 계획서 변경이력에 Phase … | 12 |
+| SR-266 | `349123054243` | SR-266 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-266 · Feature 계획서 변경이력에 Phase … | 14 |
 | SR-27 | `239583953602` | SR-27 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-27 · 규칙 위반을 «차단»하지 않는다 | 90 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 243 |
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 14 |
@@ -1380,7 +1381,7 @@ tag: t299259570106
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 41 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 7 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1080 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1081 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1876,7 +1877,7 @@ tag: t299259570106
 | completed_781_810 | `835097036277` |  |  | 수동 | [completed_781_810.md](Project_Task/completed_781_810.md) | (파일) | 31 |
 | completed_811_840 | `633520442928` |  |  | 수동 | [completed_811_840.md](Project_Task/completed_811_840.md) | (파일) | 31 |
 | completed_841_870 | `287439416775` |  |  | 수동 | [completed_841_870.md](Project_Task/completed_841_870.md) | (파일) | 31 |
-| completed_871_900 | `363145219859` |  |  | 수동 | [completed_871_900.md](Project_Task/completed_871_900.md) | (파일) | 16 |
+| completed_871_900 | `363145219859` |  |  | 수동 | [completed_871_900.md](Project_Task/completed_871_900.md) | (파일) | 17 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dd_ds_05_id_home_retired_2026-11-06 | `901208069476` |  |  | 수동 | [dd_ds_05_id_home_retired_2026-11-06.md](Analysis/dd_ds_05_id_home_retired_2026-11-06.md) | (파일) | 2 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
@@ -3773,7 +3774,7 @@ tag: t299259570106
 | walkthrough | `435711442356` |  |  | 수동 | [walkthrough.md](Works/tag_skip_retraction/walkthrough.md) | (파일) | 5 |
 | walkthrough | `439103977117` |  |  | 수동 | [walkthrough.md](Works/crlf_write_fix/walkthrough.md) | (파일) | 8 |
 | walkthrough | `440571186883` |  |  | 수동 | [walkthrough.md](Works/sdd_changelog_backfill/walkthrough.md) | (파일) | 8 |
-| walkthrough | `442254950934` |  |  | 수동 | [walkthrough.md](Works/feature_plan_phase_line_check_q597/walkthrough.md) | (파일) | 1 |
+| walkthrough | `442254950934` |  |  | 수동 | [walkthrough.md](Works/feature_plan_phase_line_check_q597/walkthrough.md) | (파일) | 3 |
 | walkthrough | `442595072704` |  |  | 수동 | [walkthrough.md](Works/surface_settled_sections/walkthrough.md) | (파일) | 6 |
 | walkthrough | `442710504023` |  |  | 수동 | [walkthrough.md](Works/merge_order_q446/walkthrough.md) | (파일) | 6 |
 | walkthrough | `443198703741` |  |  | 수동 | [walkthrough.md](Works/mint_in_procedure/walkthrough.md) | (파일) | 6 |
@@ -4398,7 +4399,7 @@ tag: t299259570106
 | work_plan | `538949610302` |  |  | 수동 | [work_plan.md](Works/table_pipe_repeat/work_plan.md) | (파일) | 2 |
 | work_plan | `539046380554` |  |  | 수동 | [work_plan.md](Works/surface_measure_material/work_plan.md) | (파일) | 0 |
 | work_plan | `542296923509` |  |  | 수동 | [work_plan.md](Works/regression_test_requirement/work_plan.md) | (파일) | 4 |
-| work_plan | `542519463357` |  |  | 수동 | [work_plan.md](Works/feature_plan_phase_line_check_q597/work_plan.md) | (파일) | 8 |
+| work_plan | `542519463357` |  |  | 수동 | [work_plan.md](Works/feature_plan_phase_line_check_q597/work_plan.md) | (파일) | 9 |
 | work_plan | `548091604777` |  |  | 수동 | [work_plan.md](Works/terminology_notation/work_plan.md) | (파일) | 5 |
 | work_plan | `549355537802` |  |  | 수동 | [work_plan.md](Works/section_ref_alerts/work_plan.md) | (파일) | 7 |
 | work_plan | `549450785206` |  |  | 수동 | [work_plan.md](Works/parallel_scheduling_w21/work_plan.md) | (파일) | 14 |

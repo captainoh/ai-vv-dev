@@ -420,6 +420,7 @@ tag: t489237488650
 | `family_table_copies` | [사본을 없애는 것이 언제나 옳지는 않다](family_table_copies/walkthrough.md)<!--r400439845726--> | 2026-08-30 |
 | `feature_plan_changelog_q510` | [Feature 계획서 변경이력의 자리(Q-510)](feature_plan_changelog_q510/walkthrough.md)<!--r198389385008--> | 2026-11-20 |
 | `feature_plan_drift` | [Phase → Feature 계획서 방향](feature_plan_drift/walkthrough.md)<!--r248890724964--> | 2026-08-15 |
+| `feature_plan_phase_line_check_q597` | [Feature 계획서 변경이력에 Phase 줄을 쓰지 않게 하기 `Q-597`](feature_plan_phase_line_check_q597/walkthrough.md)<!--r442254950934--> | 2026-12-12 |
 | `feature_plan_phase_lines_q513` | [Feature 계획서 변경이력의 Phase 줄(Q-513)](feature_plan_phase_lines_q513/walkthrough.md)<!--r123849311354--> | 2026-11-20 |
 | `fence_mask_unification` | [펜스 판정을 함수 하나로 모았다](fence_mask_unification/walkthrough.md)<!--r673028082474--> | 2026-08-22 |
 | `flaky_surface_fanout_q594` | [흔들리는 시험 하나의 원인을 가른다 `Q-594`](flaky_surface_fanout_q594/walkthrough.md)<!--r875684965444--> | 2026-12-12 |

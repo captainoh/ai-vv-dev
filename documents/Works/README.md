@@ -406,6 +406,7 @@ tag: t489237488650
 | `edition_pushback_notice` | [판을 올린 뒤 «단독 저장소로 보냈나» 를 묻게 한다 — 결과](edition_pushback_notice/walkthrough.md)<!--r278100849229--> | 2026-09-12 |
 | `edition_table_backfill` | [이행표 소급 + 도구의 죽은 이름 걷기](edition_table_backfill/walkthrough.md)<!--r520766800233--> | 2026-09-07 |
 | `edition_trigger_generated` | [판 올림 환기의 트리거 좁히기](edition_trigger_generated/walkthrough.md)<!--r334426063042--> | 2026-09-10 |
+| `en_code_map_heads_q593` | [박제 지도 색인 생성기가 en 루트에도 표 머리를 문서 언어로 쓴다 `Q-593`](en_code_map_heads_q593/walkthrough.md)<!--r494035413982--> | 2026-12-12 |
 | `en_generator_words_q590` | [생성기 넷이 en 루트에 한국어 구조 낱말을 쓴다 `Q-590`](en_generator_words_q590/walkthrough.md)<!--r694661762635--> | 2026-12-11 |
 | `en_seed_residue_q579` | [en project seed 의 한국어 · 작성예시 잔재 (`Q-579` · `Q-583` · `Q-584` · `Q-588`)](en_seed_residue_q579/walkthrough.md)<!--r221903671212--> | 2026-12-10 |
 | `en_seed_words_q592` | [심는 도구가 en 루트에 한국어 표 머리 · 절 이름을 남긴다 `Q-592`](en_seed_words_q592/walkthrough.md)<!--r309010869472--> | 2026-12-12 |
@@ -421,6 +422,7 @@ tag: t489237488650
 | `feature_plan_drift` | [Phase → Feature 계획서 방향](feature_plan_drift/walkthrough.md)<!--r248890724964--> | 2026-08-15 |
 | `feature_plan_phase_lines_q513` | [Feature 계획서 변경이력의 Phase 줄(Q-513)](feature_plan_phase_lines_q513/walkthrough.md)<!--r123849311354--> | 2026-11-20 |
 | `fence_mask_unification` | [펜스 판정을 함수 하나로 모았다](fence_mask_unification/walkthrough.md)<!--r673028082474--> | 2026-08-22 |
+| `flaky_surface_fanout_q594` | [흔들리는 시험 하나의 원인을 가른다 `Q-594`](flaky_surface_fanout_q594/walkthrough.md)<!--r875684965444--> | 2026-12-12 |
 | `foldered_doc_spec` | [폴더가 된 문서 규격화](foldered_doc_spec/walkthrough.md)<!--r934678701839--> | 2026-08-06 |
 | `foldered_doc_spec_relocate` | [폴더가 된 문서 규격을 체계 §4 으로 옮긴다](foldered_doc_spec_relocate/walkthrough.md)<!--r903452242635--> | 2026-08-06 |
 | `follower_feedback_w14` | [따르는 저장소 되먹임 넷의 대기열 등록안(묶음 `W14`)](follower_feedback_w14/walkthrough.md)<!--r490084668483--> | 2026-11-13 |
@@ -538,6 +540,7 @@ tag: t489237488650
 | `placement_judgment_gaps` | [「자리 판정」 규칙이 신규 기능을 다루게 한다](placement_judgment_gaps/walkthrough.md)<!--r917113965683--> | 2026-09-22 |
 | `plain_ref_check` | [밖 참조의 «평문형» 을 기계가 짚게 한다 — 결과](plain_ref_check/walkthrough.md)<!--r865220421415--> | 2026-09-12 |
 | `plain_section_key_widening` | [평문 절 참조를 갱신형 본문까지 쟀다](plain_section_key_widening/walkthrough.md)<!--r576540220932--> | 2026-08-25 |
+| `plan_lines_link_keys_q595_q596` | [Feature 계획서의 빠진 Phase 줄과 문서 여섯의 열쇠 없는 링크 `Q-595` · `Q-596`](plan_lines_link_keys_q595_q596/walkthrough.md)<!--r188312992092--> | 2026-12-12 |
 | `plugin_two_line_adoption` | [쉬운 설치 · plugin 두 줄로 채택까지 (묶음 가)](plugin_two_line_adoption/walkthrough.md)<!--r952635811330--> | 2026-12-01 |
 | `plugin_two_line_session_round` | [두 줄 채택의 세션 회차](plugin_two_line_session_round/walkthrough.md)<!--r172701555669--> | 2026-12-02 |
 | `powershell51_parse_failure` | [Q-523 Windows PowerShell 5.1 에서 설치 스크립트 구문 분해 실패](powershell51_parse_failure/walkthrough.md)<!--r180594896487--> | 2026-11-23 |

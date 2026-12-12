@@ -13,7 +13,7 @@ tag: t558383188606
 | **현재 단계** | 구현 — Phase `doc_checker` 320 · `gen_tags` 60 |
 | **다음 작업** | 검사기 · 도구 · 시험 → 이 저장소 사슬 문서 6줄 펼침 → 멈춤 «이 저장소 사슬 문서 펼침» |
 | **차단 요소** | 없음 |
-| **계획** | [work_plan.md](work_plan.md) · 결과는 [walkthrough](walkthrough.md) |
+| **계획** | [work_plan.md](work_plan.md)<!--r503919180717--> · 결과는 [walkthrough](walkthrough.md)<!--r495419968975--> |
 
 ## 조정 기록
 

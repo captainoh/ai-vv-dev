@@ -15,12 +15,13 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-604` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `2204ad3c6` 의 `documents/Project_Task.md` 61행이 갖는다 |
-| **이 걸음** | 설계 층 — 멈춤 «Q-604 SDD 승인» · 계획(`c0caa1f36` · 물음 1 ~ 8 모두 (가)) · 요구 층은 승인됐다(2026-12-12) |
+| **이 걸음** | 시험 계획 — 멈춤 «Q-604 시험 계획 승인» · 계획(`c0caa1f36` · 물음 1 ~ 8 모두 (가)) · 요구 층 · 설계 층은 승인됐다(2026-12-12) |
 | **사람의 결정** | 원문(2026-12-12 · 조정자 전달 · 차례대로) — 1 절이 전문을 갖는다: 등록 → `agy usage` 판별 → 사람 알림 → 한도 대기 보고 지시 → «Q-604 열기 — 새 작업자» |
 | **결정 몫** | 계획 · 사슬 층 · 들이기 승인은 조정자 AI 세션(위임 «이번 session에 한해서 aas 관련 결정권한을 너에게 위임 함.» · «aas 관련 사슬승인도 포함하는 것으로 한다.») |
 | **변경 대상** | 계획 단계 — `documents/Works/surface_quota_429_q604/work_plan.md` · `documents/Works/surface_quota_429_q604/work_task.md` · `documents/Works/surface_quota_429_q604/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-604` 행 지움) |
 | **변경 대상** | 작업 단계(예측 · 물음의 답으로 확정) — `scripts/check_surface.py` · `hooks/surface_check_notice.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_surface.py` · `tests/test_surface_hook.py` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md` · `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md` · `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/Integration_Test/Integration_Test.md` · `skills/doc-coordinate/SKILL.md` · `skills/doc-work/references/worker_side.md` · `documents/Guide/system_internals.md` · `documents/SyRS/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/documentation_system/Changelog/`(새 판 파일) · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` |
 | **변경 대상** | 계획 뒤에 든 것(조정자 AI 세션 승인 «Q-604 SyRS 승인 · 계획 밖 셋 승인») — `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/Traceability.md` · `documents/.doc_provenance.json` |
+| **변경 대상** | 계획 뒤에 든 것(조정자 AI 세션 승인 «Q-604 SDD 승인 · 계획 밖 둘») — `documents/SDD/020_SDD_rule_monitoring.md` · `documents/SDD/030_SDD_skills.md`(진입 파일 `implements:`) |
 | **변경 대상** | 닫기 — 없다 · `Q-604` 닻을 가리키는 곳 0건(2026-12-12 `gen_tags.py --context r740769125735` 조회) — 닫기 직전에 다시 조회한다 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/completed_*`(새 완료 항목 — 차수는 들일 때 · 닻 승계) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `.doc_warnings.json`(바뀌면) |
 | **고치지 않는 것** | 작업공간 `.surface_answers.jsonl` · `%TEMP%\ai_agent_skills_surface` 의 쉼 표지 · git 밖 `.surface_check.json` 일곱(모두 읽기만) · 다른 저장소 · 517차의 «첫 `429` 에서 트리째 끊기» · `.doccheck.json` 의 멈춤 열쇠 |
@@ -168,7 +169,7 @@ Claude and GPT models	Five Hour Limit Remaining	100%
 
 - **계획 · 사슬 층 · 코드는 지금 할 수 있다** — 이 가지에서만 쓴다 · 검토자 호출 0.
 - **들이기는 `Q-601`(md_to_video 처음 정리)이 들어간 뒤** — 그 작업자가 원래 폴더의 검사기를 부른다(지시서 금지선).
-- **장치 설정에 `usage_cmd` 를 넣는 일은 이 일 밖일 수 있다** — git 밖 파일이고 AI 가 쓰지 않아 왔다(물음 6). 넣기 전에는 «Resets in» 유무로 가르므로, 들이는 것만으로도 3 절의 15분 쉼은 «일시 거절 — 물러서기» 로 바뀐다.
+- **장치 설정에 `usage_cmd` 를 넣는 일은 이 일 밖일 수 있다** — git 밖 파일이고 AI 가 쓰지 않아 왔다(물음 6). 넣기 전에는 «가를 수 없음» 으로 종전 길(«Resets in» · 없으면 15분 쉼)을 그대로 간다 — 들이는 것만으로는 3 절의 15분 쉼이 바뀌지 않고, 설정 칸을 넣어야 사라진다(설계 층 [DD-RM-51]<!--r518019415053--> 이 정본 · 2026-12-12 고침).
   - 확신도: 중 — 3 절의 `429` 에 «Resets in» 이 없었다는 것은 쉼 시간이 정확히 15분이었다는 데서 읽었다.
 
 ## 6. 사슬 층 — 무엇이 드나(작업 단계)
@@ -207,7 +208,7 @@ Claude and GPT models	Five Hour Limit Remaining	100%
 | 3 | 물러서는 시간 · 재시도 상한 · 상한 뒤 | **(가) 60초 → 120초 · 재시도 2(모두 세 번 물음) · 상한이면 5분 쉼 표지 + 사람 알림** — 3 절에서 거절과 성공이 1분 안에 갈렸다 · 그 문서의 시간 상한 안에서만 | (나) 30초 → 60초 → 120초 · 재시도 3 · 상한이면 쉼 표지 없이 그 문서만 실패 |
 | 4 | 병렬 수 | **(가) `--full` 일 때 기본 2** · 평소 6 그대로 · `--jobs` 가 이긴다 | (나) 모든 흩기의 기본을 3 으로 — hook 회차의 벽시계가 늘어난다 |
 | 5 | 알림 줄 · 재진입 | **(가) 회차마다 한 줄 · 표지 `[check_surface:quota verdict=… docs=… until=… usage=…]` · hook 재진입에서도 쉼 표지 하나당 한 번** | (나) 재진입에서는 말하지 않고 기록만 — [DD-RM-51]<!--r518019415053--> 5 그대로 · 사람이 그 창을 못 볼 수 있다 |
-| 6 | 장치 설정 일곱에 `usage_cmd` · `usage_group` 을 누가 넣나 | **(가) 들인 뒤 사람이 넣는다** — 이행표 칸과 완료 보고에 넣을 두 줄을 그대로 준다 · 넣기 전에는 «Resets in» 길로 돈다 | (나) 사람이 승인하면 작업자가 aas 장치 설정 하나에 넣는다 — git 밖 파일에 AI 가 쓰는 첫 사례 |
+| 6 | 장치 설정 일곱에 `usage_cmd` · `usage_group` 을 누가 넣나 | **(가) 들인 뒤 사람이 넣는다** — 이행표 칸과 완료 보고에 넣을 두 줄을 그대로 준다 · 넣기 전에는 «Resets in» 길(없으면 15분 쉼)로 돈다 — 동작이 바뀌지 않는다 | (나) 사람이 승인하면 작업자가 aas 장치 설정 하나에 넣는다 — git 밖 파일에 AI 가 쓰는 첫 사례 |
 | 7 | 사슬 층 | **(가) 요구 새 하나 · 설계 셋 · 시험 계획 IT-14 한 줄 · 운용 · ADR 안 엶**(6 절) | (나) 운용도 연다 — 조정 운용 시나리오에 «한도 대기는 곧바로 사람에게» 한 걸음 |
 | 8 | 판 올림 | **(가) 올림 하나** — 이행표 칸 «검토자 설정에 `usage_cmd` · `usage_group` 을 넣으면 `429` 를 사용량으로 가른다 · 안 넣으면 «Resets in» 으로 가른다» · 검사기 동작과 skill 규범이 바뀐다 | (나) 안 올림 — 따르는 저장소가 할 일이 없다고 본다(설정 칸은 선택이다) |
 

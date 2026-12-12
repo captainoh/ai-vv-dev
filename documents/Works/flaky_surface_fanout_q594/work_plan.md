@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-12
-status: draft
+status: closed
 tag: t487736110419
 ---
 
@@ -10,8 +10,8 @@ tag: t487736110419
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-594` — 착수 때(2026-12-12) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `891f74bbd` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 작업 단계(2026-12-12) — 다음 멈춤 «나 들이기 승인» |
+| **대기열** | `Q-594` — 착수 때(2026-12-12) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 들이기 때 그 닻을 완료 884차 항목 파일이 이었다 · 등록 때의 행 전문은 커밋 `891f74bbd` 의 `documents/Project_Task.md` 가 갖는다 |
+| **이 걸음** | 닫음(2026-12-12) — 결과는 [walkthrough](walkthrough.md)<!--r875684965444--> · 들이기 승인 «나 들이기 승인» |
 | **승인** | 2026-12-12 «나 계획 승인» — 사람의 원문 «모두 권고대로»(조정자 전달 · 조정자가 «나 계획 승인 — 물음 1~3 권고대로» 로 읽었다고 사람에게 밝힘) · 물음 1 ~ 3 모두 (가) |
 | **변경 대상** | 계획 단계 — `documents/Works/flaky_surface_fanout_q594/work_plan.md` · `documents/Works/flaky_surface_fanout_q594/work_task.md` · `documents/Works/flaky_surface_fanout_q594/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 기준) — 시험 `tests/test_surface_fanout.py`(`test_held_documents_are_not_written` 하나의 가짜 출력 · 그 시험의 docstring) · 작업 문서 셋(위와 같다) |
 | **들이기 단계에서 고칠 공유 파일** | 완료 항목 파일 하나(`documents/Project_Task/completed_<구간>/entry_<날짜>_q594_flaky_surface_fanout.md` · 구간과 날짜는 완료 차수를 받은 뒤) · `documents/Project_Task.md`(«진행 중» 줄 지움) · 완료 구간 색인 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md`(생성기가 바꾸면) · `documents/.doc_provenance.json`(신선도 기준선 — 근거가 `tests/` 통째인 문서 둘을 쌍마다 판정 뒤 · 작업 단계에서 더함) |
@@ -29,7 +29,7 @@ tag: t487736110419
 
 ---
 
-## 1. 대기열 `Q-594` — 무엇을 바라나 [Q-594]<!--t425932937081-->
+## 1. 대기열 `Q-594` — 무엇을 바라나
 
 **대기열 행의 요지**(행 전문은 커밋 `891f74bbd` 의 `documents/Project_Task.md`):
 
@@ -166,6 +166,8 @@ def out_for(cmd, **_k):
 | 나 | 흔들기를 넣은 시험 하나를 더한다(수십 번 · 1초 안팎) — 같은 꼴이 다시 들어오면 잡는다 |
 
 ## 변경이력
+
+- **2026-12-12 (4차)** — 닫았다 — `status: closed` · «이 걸음» 행 · 1 절 제목의 닻은 완료 884차 항목이 이었다(Claude Opus 5.5).
 
 - **2026-12-12 (3차)** — 승인 행 · 이 걸음을 작업 단계로 · 공유 파일 행에 신선도 기준선을 더했다(작업 단계의 `check_all` 이 근거 `tests/` 통째인 문서 둘을 짚음 · Claude Opus 5.5).
 

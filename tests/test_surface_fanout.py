@@ -248,10 +248,18 @@ class TestFanOutGates(unittest.TestCase):
         self.assertEqual([m.split("\t")[1] for m in marks], FILES, "표지는 건넨 차례다")
 
     def test_held_documents_are_not_written(self):
-        outs = iter([f"{S.STATE_MARK} {f}" for f in FILES])
+        """hook 이 미룬 문서(`--held`)는 상태에 쓰지 않는다 · 쓰는 목록은 건넨 차례다.
+
+        🔴 가짜 출력은 «부른 차례» 가 아니라 «명령의 파일» 에 묶는다 (`Q-594`) —
+           형제는 스레드에서 불려 먼저 닿는 쪽이 바뀐다. 공유 반복자에서 꺼내면
+           한 형제가 남의 표지를 받아 차례가 뒤집히고, 묶음 실행에서만 흔들린다.
+        """
+        def out_for(cmd, **_k):
+            rel = cmd[cmd.index("--file") + 1]
+            return mock.Mock(returncode=0, stdout=f"{S.STATE_MARK} {rel}", stderr="")
+
         with tempfile.TemporaryDirectory() as d:
-            with mock.patch.object(S, "run_tree",
-                                   side_effect=lambda c, **k: mock.Mock(returncode=0, stdout=next(outs), stderr="")), \
+            with mock.patch.object(S, "run_tree", side_effect=out_for), \
                  mock.patch.object(S, "resolve_layer", return_value="SyRS"), \
                  mock.patch.object(S, "item_digest", return_value="d0"), \
                  mock.patch.object(S, "update_state", return_value=None) as up:

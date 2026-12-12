@@ -14,7 +14,7 @@ tag: t487736110419
 | **이 걸음** | 작업 단계(2026-12-12) — 다음 멈춤 «나 들이기 승인» |
 | **승인** | 2026-12-12 «나 계획 승인» — 사람의 원문 «모두 권고대로»(조정자 전달 · 조정자가 «나 계획 승인 — 물음 1~3 권고대로» 로 읽었다고 사람에게 밝힘) · 물음 1 ~ 3 모두 (가) |
 | **변경 대상** | 계획 단계 — `documents/Works/flaky_surface_fanout_q594/work_plan.md` · `documents/Works/flaky_surface_fanout_q594/work_task.md` · `documents/Works/flaky_surface_fanout_q594/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>작업 단계(권고안 기준) — 시험 `tests/test_surface_fanout.py`(`test_held_documents_are_not_written` 하나의 가짜 출력 · 그 시험의 docstring) · 작업 문서 셋(위와 같다) |
-| **들이기 단계에서 고칠 공유 파일** | 완료 항목 파일 하나(`documents/Project_Task/completed_<구간>/entry_<날짜>_q594_flaky_surface_fanout.md` · 구간과 날짜는 완료 차수를 받은 뒤) · `documents/Project_Task.md`(«진행 중» 줄 지움) · 완료 구간 색인 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md`(생성기가 바꾸면) |
+| **들이기 단계에서 고칠 공유 파일** | 완료 항목 파일 하나(`documents/Project_Task/completed_<구간>/entry_<날짜>_q594_flaky_surface_fanout.md` · 구간과 날짜는 완료 차수를 받은 뒤) · `documents/Project_Task.md`(«진행 중» 줄 지움) · 완료 구간 색인 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md`(생성기가 바꾸면) · `documents/.doc_provenance.json`(신선도 기준선 — 근거가 `tests/` 통째인 문서 둘을 쌍마다 판정 뒤 · 작업 단계에서 더함) |
 | **사슬 층** | 없다 — 시험 하나의 가짜(mock) 출력만 바뀐다 · 시스템이 «하는 일» 도 «적고 부르는 법» 도 그대로다(5 절) |
 | **사슬 항목** | 없다 |
 | **제공 · 필요** | 제공 — 없다 · 필요 — `check_surface.fan_out` · `check_surface.STATE_MARK`(이미 있다 · 고치지 않는다) |
@@ -166,6 +166,8 @@ def out_for(cmd, **_k):
 | 나 | 흔들기를 넣은 시험 하나를 더한다(수십 번 · 1초 안팎) — 같은 꼴이 다시 들어오면 잡는다 |
 
 ## 변경이력
+
+- **2026-12-12 (3차)** — 승인 행 · 이 걸음을 작업 단계로 · 공유 파일 행에 신선도 기준선을 더했다(작업 단계의 `check_all` 이 근거 `tests/` 통째인 문서 둘을 짚음 · Claude Opus 5.5).
 
 - **2026-12-12 (2차)** — 계획 본문 — 재현 · 원인 판정(시험의 결함) · 사슬 판정(열지 않음) · 고칠 자리 · 시험 · 판 판정(안 올림) · 물음 셋(Claude Opus 5.5).
 

@@ -14,7 +14,7 @@ tag: t709391254878
 | **조율** | [en_seed_words_q592 계획서](../../../../Works/en_seed_words_q592/work_plan.md)<!--r661898296302--> — 이 묶음 혼자 · 짝 Phase 는 `doc_rules` [218](../../doc_rules/feature_task/phase_218.md)<!--r633680004502--> |
 | **이행** | 구조 낱말 설계 [DD-RM-91]<!--r358318052856--> 의 «심기만 하는 낱말» · «생성기가 쓰고 다시 찾는 표 머리»(Phase 목록) — 대기열 `Q-592` |
 | **변경 대상** | `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/struct_words.py` · `scripts/seed_docs.py`(계획 밖 승인 2026-12-12) · `tests/test_struct_words.py` · `tests/test_seed_language.py` · 이 파일 · 진입점 색인 |
-| **상태** | **닫았다**(2026-12-12) — 판 `v8.343` · 완료 차수는 들이기 단계에서 붙인다 |
+| **상태** | **닫았다**(2026-12-12) — 완료 [882차](../../../../Project_Task/completed_871_900/entry_2026-12-12_q592_en_seed_words.md)<!--r917197921722--> · 판 `v8.343` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261212` |
 
 ### 조정 기록
@@ -46,7 +46,7 @@ tag: t709391254878
 
 ## 변경이력
 
-- **2026-12-12 (닫기)** — 닫았다 — 판 `v8.343`(Claude Opus 5.5).
+- **2026-12-12 (닫기)** — 닫았다 — 판 `v8.343` · 완료 차수는 들이기에서 882차로 붙였다(Claude Opus 5.5).
 
 - **2026-12-12 (2차)** — `seed_docs.py` 의 예정 표 머리 찾기를 두 꼴로 · 시험 하나 — 회귀 시험이 잡은 결함(계획 밖 승인 · Claude Opus 5.5).
 

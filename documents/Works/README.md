@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-11
+updated: 2026-12-12
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -408,6 +408,7 @@ tag: t489237488650
 | `edition_trigger_generated` | [판 올림 환기의 트리거 좁히기](edition_trigger_generated/walkthrough.md)<!--r334426063042--> | 2026-09-10 |
 | `en_generator_words_q590` | [생성기 넷이 en 루트에 한국어 구조 낱말을 쓴다 `Q-590`](en_generator_words_q590/walkthrough.md)<!--r694661762635--> | 2026-12-11 |
 | `en_seed_residue_q579` | [en project seed 의 한국어 · 작성예시 잔재 (`Q-579` · `Q-583` · `Q-584` · `Q-588`)](en_seed_residue_q579/walkthrough.md)<!--r221903671212--> | 2026-12-10 |
+| `en_seed_words_q592` | [심는 도구가 en 루트에 한국어 표 머리 · 절 이름을 남긴다 `Q-592`](en_seed_words_q592/walkthrough.md)<!--r309010869472--> | 2026-12-12 |
 | `entry_prefix_unification` | [`000_` 을 진입점 전용으로](entry_prefix_unification/walkthrough.md)<!--r746502546626--> | 2026-09-06 |
 | `entrypoint_declaration` | [진입점을 «이름» 이 아니라 «선언» 이 말하게 했다](entrypoint_declaration/walkthrough.md)<!--r155645890667--> | 2026-09-06 |
 | `eol_across_languages` | [줄끝 규율이 «언어» 를 건너게 한다](eol_across_languages/walkthrough.md)<!--r414885187171--> | 2026-09-09 |

@@ -67,7 +67,7 @@ source:
 
 ## 변경이력
 
-- **2026-12-12 (2차)** — [Phase 22](feature_task/phase_22.md)<!--r709391254878--> 를 닫았다 — 판 `v8.343` · 완료 차수는 들이기 단계에서 붙인다(Claude Opus 5.5).
+- **2026-12-12 (2차)** — [Phase 22](feature_task/phase_22.md)<!--r709391254878--> 를 닫았다 — 판 `v8.343` · 완료 [882차](../../../Project_Task/completed_871_900/entry_2026-12-12_q592_en_seed_words.md)<!--r917197921722-->(Claude Opus 5.5).
 
 - **2026-12-12** — [Phase 22](feature_task/phase_22.md)<!--r709391254878--> 를 열었다 — en 으로 심은 진입 문서의 표 머리 · 절 «판단» 을 문서 언어로 · 예정 표 머리를 두 꼴로 다시 찾는다 · 대기열 `Q-592` · `implements` 그대로(Claude Opus 5.5).
 

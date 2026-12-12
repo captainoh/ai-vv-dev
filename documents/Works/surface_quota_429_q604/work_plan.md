@@ -15,11 +15,12 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-604` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `2204ad3c6` 의 `documents/Project_Task.md` 61행이 갖는다 |
-| **이 걸음** | 계획 — 멈춤 «Q-604 계획 승인»(계획 커밋 뒤 보고) |
+| **이 걸음** | 설계 층 — 멈춤 «Q-604 SDD 승인» · 계획(`c0caa1f36` · 물음 1 ~ 8 모두 (가)) · 요구 층은 승인됐다(2026-12-12) |
 | **사람의 결정** | 원문(2026-12-12 · 조정자 전달 · 차례대로) — 1 절이 전문을 갖는다: 등록 → `agy usage` 판별 → 사람 알림 → 한도 대기 보고 지시 → «Q-604 열기 — 새 작업자» |
 | **결정 몫** | 계획 · 사슬 층 · 들이기 승인은 조정자 AI 세션(위임 «이번 session에 한해서 aas 관련 결정권한을 너에게 위임 함.» · «aas 관련 사슬승인도 포함하는 것으로 한다.») |
 | **변경 대상** | 계획 단계 — `documents/Works/surface_quota_429_q604/work_plan.md` · `documents/Works/surface_quota_429_q604/work_task.md` · `documents/Works/surface_quota_429_q604/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-604` 행 지움) |
 | **변경 대상** | 작업 단계(예측 · 물음의 답으로 확정) — `scripts/check_surface.py` · `hooks/surface_check_notice.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_surface.py` · `tests/test_surface_hook.py` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md` · `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md` · `documents/SDD/030_SDD_skills/055_coordinate.md` · `documents/Integration_Test/Integration_Test.md` · `skills/doc-coordinate/SKILL.md` · `skills/doc-work/references/worker_side.md` · `documents/Guide/system_internals.md` · `documents/SyRS/CHANGELOG.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/030_SDD_skills/CHANGELOG.md` · `documents/documentation_system/Changelog/`(새 판 파일) · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` |
+| **변경 대상** | 계획 뒤에 든 것(조정자 AI 세션 승인 «Q-604 SyRS 승인 · 계획 밖 셋 승인») — `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/Traceability.md` · `documents/.doc_provenance.json` |
 | **변경 대상** | 닫기 — 없다 · `Q-604` 닻을 가리키는 곳 0건(2026-12-12 `gen_tags.py --context r740769125735` 조회) — 닫기 직전에 다시 조회한다 |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/completed_*`(새 완료 항목 — 차수는 들일 때 · 닻 승계) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `.doc_warnings.json`(바뀌면) |
 | **고치지 않는 것** | 작업공간 `.surface_answers.jsonl` · `%TEMP%\ai_agent_skills_surface` 의 쉼 표지 · git 밖 `.surface_check.json` 일곱(모두 읽기만) · 다른 저장소 · 517차의 «첫 `429` 에서 트리째 끊기» · `.doccheck.json` 의 멈춤 열쇠 |

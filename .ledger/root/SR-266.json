@@ -1,0 +1,9 @@
+{
+  "alias": "SR-266",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261212-5",
+  "issued_at": "2026-12-12T12:14:53",
+  "by": "local_922c374b-5d0f-43ea-858c-9b450fe52754",
+  "purpose": "Q-597 Phase 줄 경고 요구"
+}

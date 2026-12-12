@@ -13,7 +13,7 @@ tag: t180245800404
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-593` — 착수 때(2026-12-12) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `891f74bbd` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 작업 단계 — 설계 층 → 멈춤 «다 SDD 멈춤»(커밋하지 않고 보고) |
+| **이 걸음** | 작업 단계 — 설계 승인(사람의 원문 «다 SDD 승인» · 낱말 권고대로 — 조정자 전달) → 낱말표 · 생성기 · 시험 · Phase → 멈춤 «다 판 올림» |
 | **승인** | 2026-12-12 · 사람의 원문 «모두 권고대로»(조정자 전달 — 조정자가 «가 · 나 · 다 계획과 cf v8.340 을 모두 권고대로 할까요?» 로 묻고 «다 계획 승인 — 물음 1~5 권고대로» 로 읽었다고 사람에게 밝혔다) — 물음 1 칸 값 넣음 · 2 Phase 둘 · 3 영어 낱말 권고안(확정은 «다 SDD 멈춤» 에서 다시 묻는다) · 4 (가) 올림 · 판 거름 표에 안 적음(판 걸음은 «다 판 올림» 멈춤에서 다시 받는다) · 5 안내 한 줄 넣음 |
 | **변경 대상** | 계획 단계 — `documents/Works/en_code_map_heads_q593/work_plan.md` · `documents/Works/en_code_map_heads_q593/work_task.md` · `documents/Works/en_code_map_heads_q593/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움) |
 | **변경 대상** | 작업 단계(2026-12-12 승인 — 물음 1 · 2 · 3 권고) — `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/struct_words.py`(`TABLE_HEADS` 한 행) · `scripts/gen_code_map_index.py` · `tests/test_gen_code_map_index.py` · `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md`(22.5 절 `DD-RM-91` 두 행 · «확인할 자리» 줄) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` |
@@ -224,6 +224,8 @@ tag: t180245800404
 | 5 | 안내 `tag_generators.md` 에 한 줄 더하나 | **넣는다** — 생성기마다 표 머리 언어를 적는 문단에서 이 생성기만 빠진다 | 안 넣는다 — 생성기 차례 줄이 이미 있고, 설계 `DD-RM-91` 이 정본이다 |
 
 ## 변경이력
+
+- **2026-12-12 (4차)** — 설계 승인 «다 SDD 승인»(낱말 권고대로) · 이 걸음(Claude Opus 5.5).
 
 - **2026-12-12 (3차)** — 계획 승인(사람의 원문 «모두 권고대로» · 물음 1 ~ 5 권고) · 장부 번호 Phase 둘 · 겹침 사유 · 판 예측(Claude Opus 5.5).
 

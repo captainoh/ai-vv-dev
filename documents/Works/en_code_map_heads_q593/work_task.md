@@ -44,6 +44,10 @@ tag: t361160872829
   확정 낱말(조정자 전달): `table_head.code_map_index.*` = Unit · Topic · Latest · Earlier · Base commit · Covered files changed since · `value.code_map.unknown` = unknown.
   결과: 설계 층 커밋 `098df41c8` → 작업 단계 — 낱말표 · `TABLE_HEADS` · 생성기 · 시험 · Phase 23 · 332 · 신선도 9 쌍(두 `feature_plan` 은 `DD-RM-08` · `DD-RM-32` 를 받아 고칠 것 없음) → 작업 커밋 → 멈춤 «다 판 올림».
   계획과 달라진 것: 물음 5 의 안내 한 줄은 넣지 않았다 — 계획서 4.6 이 가리킨 문단(«표 머리는 그 루트의 문서 언어로 쓴다»)은 `tag_generators.md` 가 아니라 `documents/Guide/system_internals/043_generator_deep_dive.md`(계획 밖)에 있고, 그 문서는 이 생성기를 다루지 않는다 — 멈춤 보고의 물음으로 올린다.
+- **2026-12-12 (6차)** — 조정자 AI 세션 확인: «가 묶음이 들어갔습니다 … 작업 단계의 알맞은 때에 제 가지에 main 을 합치고 회귀를 돌리세요» · «나 묶음이 들어갔습니다 … 제 가지에 main(1aedf530c)을 다시 합치세요» · «다 겹침 풀이 승인 — 조정 쪽 판단입니다(L1 · 생성 기준선 · 내용 판단 없음 — 사람에게는 알립니다)».
+  결과: 작업 커밋 `86b2110ad` → 합침 `7ab69ca6e`(main `4ebf4d48a` · 겹침 없음) → 합침 `c2f9e3cac`(main `1aedf530c` · `.doc_provenance.json` 의 `tests/` 해시 두 줄 겹침 — 멈춰 보고 뒤 풀이).
+  풀이에서 물린 것: 겹침을 `git checkout --theirs` 로 걷어 파일 «전체» 가 main 값이 되어, 이 가지가 찍은 다른 7 쌍도 사라졌다 — 합침이 그 7 쌍의 근거(`struct_words.py` · `gen_code_map_index.py` · `SDD_RM` 폴더 · 두 계획서)를 건드리지 않았음을 `git diff 86b2110ad HEAD` 로 확인하고 앞 판정으로 다시 찍었다.
+  `tests/` 두 쌍 판정: 나 묶음(`test_surface_fanout.py` — 가짜 출력을 명령의 파일에 묶음)과 이 묶음(`test_gen_code_map_index.py` — en 시험 묶음)의 변경은 두 문서(`Integration_Test.md` · `090_tests.md`)가 적는 것을 바꾸지 않는다 — 두 문서 다 두 시험 파일을 부르지 않는다 · 고칠 것 없음 → 쌍마다 한 명령씩 찍었다.
 
 ### 부딪힘 풀이
 
@@ -52,6 +56,8 @@ tag: t361160872829
 | `documents/Project_Task.md` | `L0` | «진행 중» 가 · 나 두 줄 아래 다 한 줄 · «예정» 두 편의 Q-593 ~ Q-596 행 모두 지움 | 조정자 지시(«진행 중» 은 세 줄 다 · «예정» 은 넷 다 없어야) |
 
 ## 변경이력
+
+- **2026-12-12 (6차)** — main 재합침 둘 · 기준선 겹침 풀이와 물린 것 · `tests/` 두 쌍 판정(Claude Opus 5.5).
 
 - **2026-12-12 (5차)** — 작업 단계 마침 — 단계 표 · 5차 결과 · 계획과 달라진 것(Claude Opus 5.5).
 

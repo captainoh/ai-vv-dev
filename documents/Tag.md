@@ -980,7 +980,7 @@ tag: t299259570106
 | Q-591 | `936345915427` | Q-591 |  | 수동 | [entry_2026-12-11_q591_ledger_check_kickoff_anchor.md](Project_Task/completed_871_900/entry_2026-12-11_q591_ledger_check_kickoff_anchor.md) | (파일) | 5 |
 | Q-592 | `917197921722` | Q-592 |  | 수동 | [entry_2026-12-12_q592_en_seed_words.md](Project_Task/completed_871_900/entry_2026-12-12_q592_en_seed_words.md) | (파일) | 8 |
 | Q-593 | `767495334769` | Q-593 |  | 수동 | [work_plan.md](Works/en_code_map_heads_q593/work_plan.md) | 1. 대기열 `Q-593` — 무엇을 바라나 | 1 |
-| Q-594 | `425932937081` | Q-594 |  | 수동 | [work_plan.md](Works/flaky_surface_fanout_q594/work_plan.md) | 1. 대기열 `Q-594` — 무엇을 바라나 | 0 |
+| Q-594 | `425932937081` | Q-594 |  | 수동 | [entry_2026-12-12_q594_flaky_surface_fanout.md](Project_Task/completed_871_900/entry_2026-12-12_q594_flaky_surface_fanout.md) | (파일) | 1 |
 | Q-595 | `890830277232` | Q-595 |  | 수동 | [entry_2026-12-12_q595_q596_plan_lines_link_keys.md](Project_Task/completed_871_900/entry_2026-12-12_q595_q596_plan_lines_link_keys.md) | (파일) | 3 |
 | Q-596 | `484721804133` | Q-596 |  | 수동 | [entry_2026-12-12_q595_q596_plan_lines_link_keys.md](Project_Task/completed_871_900/entry_2026-12-12_q595_q596_plan_lines_link_keys.md) | 883차 · 2026-12-12 — Feature 계획서의 … | 0 |
 | Q-597 | `338490278007` | Q-597 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
@@ -1378,7 +1378,7 @@ tag: t299259570106
 | WP-18 | `490051484420` | WP-18 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 41 |
 | WP-19 | `687213954525` | WP-19 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 13 |
 | WP-20 | `971675815917` | WP-20 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 7 |
-| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1078 |
+| WP-21 | `476959438020` | WP-21 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 1079 |
 | WP-22 | `502378883474` | WP-22 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 문서 작성 | 10 |
 | WP-23 | `901196516176` | WP-23 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 1 |
 | WP-24 | `138294029931` | WP-24 |  | 수동 | [CLAUDE.template.md](../profiles/workspace/CLAUDE.template.md) | 답변 형식 | 5 |
@@ -1872,7 +1872,7 @@ tag: t299259570106
 | completed_781_810 | `835097036277` |  |  | 수동 | [completed_781_810.md](Project_Task/completed_781_810.md) | (파일) | 31 |
 | completed_811_840 | `633520442928` |  |  | 수동 | [completed_811_840.md](Project_Task/completed_811_840.md) | (파일) | 31 |
 | completed_841_870 | `287439416775` |  |  | 수동 | [completed_841_870.md](Project_Task/completed_841_870.md) | (파일) | 31 |
-| completed_871_900 | `363145219859` |  |  | 수동 | [completed_871_900.md](Project_Task/completed_871_900.md) | (파일) | 14 |
+| completed_871_900 | `363145219859` |  |  | 수동 | [completed_871_900.md](Project_Task/completed_871_900.md) | (파일) | 15 |
 | cross_cutting_work_spec §4 | `649222834262` | cross_cutting_work_spec |  | 자동 | [work_plan.md](Works/cross_cutting_work_spec/work_plan.md) | 4. 조율표 — 이 작업의 자리 셋 | 1 |
 | dd_ds_05_id_home_retired_2026-11-06 | `901208069476` |  |  | 수동 | [dd_ds_05_id_home_retired_2026-11-06.md](Analysis/dd_ds_05_id_home_retired_2026-11-06.md) | (파일) | 2 |
 | dead_key_false_alarm | `418623416421` |  |  | 수동 | [dead_key_false_alarm.md](Analysis/dead_key_false_alarm.md) | (파일) | 4 |
@@ -1961,7 +1961,7 @@ tag: t299259570106
 | doc-work §1.8 | `408603174538` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 1.8 조정자 AI 세션에게 지시를 받았을 때 — 작업자 A… | 32 |
 | doc-work §2 | `333211666110` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 2. 종료 모드 | 5 |
 | doc-work §2.0 | `279194350569` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 2.0 사슬 문서를 «먼저» 본다 🔴 | 8 |
-| doc-work §2.0.1 | `112445614290` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 2.0.1 판을 올릴지 정한다 — 「위층」에는 «규격 자신»… | 12 |
+| doc-work §2.0.1 | `112445614290` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 2.0.1 판을 올릴지 정한다 — 「위층」에는 «규격 자신»… | 13 |
 | doc-work §2.3 | `546520212205` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 2.3 `Project_Task.md` — §1 진행 중 ·… | 25 |
 | doc-work §2.6 | `817155182176` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 2.6 손댄 문서에 기호 정의가 있나 () | 3 |
 | doc-work §2.7 | `633340905776` | doc-work |  | 자동 | [SKILL.md](../skills/doc-work/SKILL.md) | 2.7 검사 실행 — **이 순서로** | 53 |
@@ -4032,7 +4032,7 @@ tag: t299259570106
 | walkthrough | `871811471425` |  |  | 수동 | [walkthrough.md](Works/unitless_numeral/walkthrough.md) | (파일) | 6 |
 | walkthrough | `873044251447` |  |  | 수동 | [walkthrough.md](Works/doc_system_split/walkthrough.md) | (파일) | 6 |
 | walkthrough | `875204187065` |  |  | 수동 | [walkthrough.md](Works/coordination_ops_w17/walkthrough.md) | (파일) | 3 |
-| walkthrough | `875684965444` |  |  | 수동 | [walkthrough.md](Works/flaky_surface_fanout_q594/walkthrough.md) | (파일) | 2 |
+| walkthrough | `875684965444` |  |  | 수동 | [walkthrough.md](Works/flaky_surface_fanout_q594/walkthrough.md) | (파일) | 6 |
 | walkthrough | `875830795591` |  |  | 수동 | [walkthrough.md](Works/validate_exit_code_q479/walkthrough.md) | (파일) | 6 |
 | walkthrough | `877546060618` |  |  | 수동 | [walkthrough.md](Works/changelog_section_h1_q549/walkthrough.md) | (파일) | 4 |
 | walkthrough | `879065789388` |  |  | 수동 | [walkthrough.md](Works/surface_state_lock_q456/walkthrough.md) | (파일) | 4 |
@@ -4363,7 +4363,7 @@ tag: t299259570106
 | work_plan | `483548400271` |  |  | 수동 | [work_plan.md](Works/verification_cell_mapping/work_plan.md) | (파일) | 2 |
 | work_plan | `485802899175` |  |  | 수동 | [work_plan.md](Works/module_task_dual_ownership/work_plan.md) | (파일) | 3 |
 | work_plan | `487308648506` |  |  | 수동 | [work_plan.md](Works/edition_guard_crossrepo/work_plan.md) | (파일) | 3 |
-| work_plan | `487736110419` |  |  | 수동 | [work_plan.md](Works/flaky_surface_fanout_q594/work_plan.md) | (파일) | 2 |
+| work_plan | `487736110419` |  |  | 수동 | [work_plan.md](Works/flaky_surface_fanout_q594/work_plan.md) | (파일) | 3 |
 | work_plan | `491394962067` |  |  | 수동 | [work_plan.md](Works/traceability_judgement/work_plan.md) | (파일) | 2 |
 | work_plan | `491671465137` |  |  | 수동 | [work_plan.md](Works/chain_id_category_q553/work_plan.md) | (파일) | 9 |
 | work_plan | `492765924632` |  |  | 수동 | [work_plan.md](Works/syrs_011_split/work_plan.md) | (파일) | 6 |
@@ -5463,11 +5463,11 @@ tag: t299259570106
 | 파일이름 | `374691477882` | 파일이름 |  | 수동 | [050_format.md](documentation_system/050_format.md) | 5.7.5 파일 (v8.170) | 12 |
 | 판번호 | `453924440080` | 판번호 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.3 번호를 어떻게 매기나 | 8 |
 | 판올림 | `795932179997` | 판올림 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13. 판을 올린다 (이 문서 v8.196) | 8 |
-| 판올림기각 | `270071254259` | 판올림기각 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.5 «안 올린다» 도 판단이다 | 43 |
+| 판올림기각 | `270071254259` | 판올림기각 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.5 «안 올린다» 도 판단이다 | 45 |
 | 판올림절차 | `544098354409` | 판올림절차 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.4 올릴 때 함께 하는 셋 | 14 |
 | 판올림절차skill | `130866439225` | 판올림절차skill |  | 수동 | [050_procedures.md](SDD/030_SDD_skills/050_procedures.md) | 5.3 판을 «내는» 절차도 부를 수 있어야 한다 — | 1 |
 | 판올림주체 | `825640043617` | 판올림주체 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.6 누가 판정하나 | 0 |
-| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.2 언제 올리나 | 396 |
+| 판올림판정 | `822839541044` | 판올림판정 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.2 언제 올리나 | 397 |
 | 판의단위 | `974699764316` | 판의단위 |  | 수동 | [130_edition.md](documentation_system/130_edition.md) | 13.1 판이란 무엇인가 | 1 |
 | 판정두층 | `693817795199` | 판정두층 |  | 수동 | [000_OCD_ai_agent_skills.md](OCD/000_OCD_ai_agent_skills.md) | 판정에는 두 층이 있다 (2026-08-20) | 4 |
 | 판정후삭제 | `612974380513` | 판정후삭제 |  | 수동 | [043_task_layers.md](documentation_system/043_task_layers.md) | 판정이 나면 «예정 줄» 을 지운다 (2026-08-25 ·… | 9 |

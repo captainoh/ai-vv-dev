@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-12-12
-status: draft
+status: closed
+tag: t204245096705
 ---
 
 # `doc_checker` 계획서 변경이력 구역에 다시 쓰인 항목을 짝 `CHANGELOG.md` 로 옮기기 `Q-598` — 계획
@@ -14,7 +15,7 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-598` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮긴다 · 등록 때의 행 전문은 커밋 `4ebfc8041` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 작업 — 3.1 절대로 옮기기 · `check_all` · 가지에 커밋 → 멈춤 «Q-598 들이기 승인» |
+| **이 걸음** | 닫았다(2026-12-12) — [887차](../../Project_Task/completed_871_900/entry_2026-12-12_q598_doc_checker_changelog_move.md)<!--r588691920424--> |
 | **승인** | 2026-12-12 · 조정자 AI 세션 «Q-598 계획 승인 — 셋 다 권고대로((1) Phase 안 엶 · (2) 짝 CHANGELOG 맨 위에 옮김 한 줄 · (3) 안내 두 줄 그대로) · 작업 단계 시작.» — 맡긴 범위의 멈춤 · 사람의 위임 원문 «이번 session에 한해서 aas 관련 결정권한을 너에게 위임 함.» · «aas 관련 사슬승인도 포함하는 것으로 한다.»(2026-12-12) |
 | **사람의 결정** | «Q-598 (가) 열기»(2026-12-12 · 조정자 전달) — (가) 는 조정자가 올린 안 «문서만 바로잡기 — 짝 `CHANGELOG.md` 맨 위로 옮기고 계획서에는 안내 한 줄만 · 사슬 멈춤 없음 · 판 올림 없음» · (나)(기계 검사 추가)는 고르지 않았다 |
 | **변경 대상** | 계획 단계 — `documents/Works/feature_plan_changelog_regrowth_q598/work_plan.md` · `documents/Works/feature_plan_changelog_regrowth_q598/work_task.md` · `documents/Works/feature_plan_changelog_regrowth_q598/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-598` 행 지움) |
@@ -28,12 +29,12 @@ status: draft
 | **필요한 번호** | 없다 — Phase 를 열지 않는다(물음 (1) 권고) · 대기열 번호는 `Q-598` 그대로 · 완료 차수는 들일 때(구간 색인 다음) |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261212-6` · 가지 `aas-worker-20261212-6` · 바탕 `4ebfc8041` · 함께 열린 묶음 없음 |
 | **자리 판정** | `doc-place` 1-b단계 — 이 작업으로 «다시 자란 구역» 이 종료된다 · 작업 문서가 놓이는 자리가 하나라 조율형이 아니다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r710487100523--> · 결과는 [walkthrough](walkthrough.md)<!--r637385207984--> |
 | **작성** | 2026-12-12 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---
 
-## 1. 대기열 — 무엇을 바라나 [Q-598]<!--t588691920424-->
+## 1. 대기열 — 무엇을 바라나
 
 **대기열 행의 요지**(행 전문은 커밋 `4ebfc8041` 의 `documents/Project_Task.md` 58행):
 
@@ -161,6 +162,8 @@ awk 'NR>=642&&NR<=705&&/^- \*\*/{n++; if(/feature_task\/phase_/)p++} END{print n
 **필요한 번호**: 없다 — (1) 이 (나) 면 `doc_checker` Phase 하나를 조정자 장부에 청한다.
 
 ## 변경이력
+
+- **2026-12-12 (3차)** — 닫았다 — 1 절 제목의 `Q-598` 닻을 887차 완료 항목이 이었다 · 들이기 승인 «Q-598 들이기 승인 · 들이기 단계 시작.»(조정자 · 위임)(Claude Opus 5.5).
 
 - **2026-12-12 (2차)** — 계획 승인을 적었다 — 머리글 «승인» 행 · «이 걸음» · 물음 셋 다 (가)(조정자 승인 · 위임 원문은 «승인» 행)(Claude Opus 5.5).
 

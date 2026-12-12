@@ -38,7 +38,7 @@ Phase 의 내용은 판 걸음 · 들이기에서 바뀌지 않으므로 잃은 
 ### 1.4 짝 `CHANGELOG.md` 관행이 갈려 있었다 → `Q-598`
 
 `doc_checker/feature_plan.md` 는 변경이력을 같은 폴더 `CHANGELOG.md` 로 떼었다고 적는데, 최근 줄은 계획서 자신의 구역에 다시 쓰이고 있었다.
-짝 파일이 변경 대상 밖이라 이번 `implements` 줄도 그 관행을 따랐고, 어느 쪽으로 맞출지는 대기열 [Q-598](../../Project_Task.md)<!--r588691920424--> 로 올렸다.
+짝 파일이 변경 대상 밖이라 이번 `implements` 줄도 그 관행을 따랐고, 어느 쪽으로 맞출지는 대기열 [Q-598](../../Project_Task/completed_871_900/entry_2026-12-12_q598_doc_checker_changelog_move.md)<!--r588691920424--> 로 올렸다.
 `검사 W18` 은 두 자리를 다 보므로 어느 쪽이든 Phase 줄은 잡힌다.
 
 ### 1.5 검사기를 고치면 신선도가 40 쌍 깨어난다
@@ -60,7 +60,7 @@ Phase 의 내용은 판 걸음 · 들이기에서 바뀌지 않으므로 잃은 
 
 ## 2. 남은 것
 
-- [Q-598](../../Project_Task.md)<!--r588691920424--> — 짝 `CHANGELOG.md` 를 둔 Feature 계획서의 변경이력 자리.
+- [Q-598](../../Project_Task/completed_871_900/entry_2026-12-12_q598_doc_checker_changelog_move.md)<!--r588691920424--> — 짝 `CHANGELOG.md` 를 둔 Feature 계획서의 변경이력 자리.
 
 ## 변경이력
 

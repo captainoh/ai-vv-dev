@@ -1,0 +1,9 @@
+{
+  "alias": "Q-598",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261212-5",
+  "issued_at": "2026-12-12T13:55:07",
+  "by": "local_922c374b-5d0f-43ea-858c-9b450fe52754",
+  "purpose": "Q-597 곁가지 — 짝 CHANGELOG 를 둔 Feature 계획서에 변경이력이 다시 자라는 것을 정한다"
+}

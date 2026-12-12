@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-12-11
+updated: 2026-12-12
 status: reviewed
 tag: t300343585831
 ---
@@ -398,6 +398,7 @@ tag: t300343585831
 | v8.340 | 이행 있음 — 경고 기준선(`documents/.doc_warnings.json`)이 없는 project 만(2026-12-11). 이 판을 밟으면 `검사 D35` 가 «경고 기준선이 없다» 를 낸다 — 첫 검사 결과를 읽고 고칠 것을 고친 «뒤» `check_docs.py --root <루트> --update-baseline` 으로 굳힌다. 읽기 전에 굳히면 고칠 경고가 기준선에 묻힌다. 문서를 옮기는 중(`doc-migrate`)이면 그 절차를 마친 뒤 굳힌다. 기준선이 있는 project 는 할 일이 없다. |
 | v8.341 | 이행 있음 — 문서 언어(`doc_language`)가 한국어가 아닌 project 만(2026-12-11). 생성기를 한 번 돌린다 — `gen_tags.py` · `gen_traceability.py` · `gen_module_task.py` · `gen_completed_index.py` · `gen_undecided.py`(그 project 에 있는 것만) — 표 머리 · 머리글 열쇠 · 값이 문서 언어로 바뀌고 옛 한국어 머리는 생성기가 찾아 바꾼다. 돌리기 전까지 `check_all` 의 생성물 대조가 운다. 한국어 project(칸이 없으면 한국어)는 할 일이 없다 |
 | v8.342 | 이행 있음 — `skills/` 를 가진 project 만(2026-12-11). `check_docs.py --docs skills` 를 돌려 `검사 D73` 을 본다 — 걸린 skill 은 설명의 첫 문장에 «무엇을 · 언제» 를 남기고 경고 · 근거 · 경위를 본문으로 옮긴다 · 상한을 바꾸려면 `.doccheck.json` 에 `skill_desc_chars` 를 둔다. `skills/` 가 없으면 할 일이 없다 — 검사가 침묵한다 |
+| v8.343 | 이행 있음 — 문서 언어(`doc_language`)가 한국어가 아닌 project 만(2026-12-12). Feature 진척(`feature_task.md`)이 있으면 `gen_work_task_index.py` 를 한 번 돌린다 — Phase 목록 표 머리가 문서 언어로 바뀐다. 돌리기 전까지 `check_all` 5단계가 운다. 이미 심은 진입 문서(`Project_Task.md` · `README.md` · `Traceability.md`)의 한국어 표 머리 · 절 «판단» 은 검사가 읽지 않아 할 일이 없다 — 새로 심는 문서부터 문서 언어다. 한국어 project 는 할 일이 없다 |
 
 ---
 

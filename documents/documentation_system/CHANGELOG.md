@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-12-11
+updated: 2026-12-12
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-12 | `v8.343` | [심는 도구가 진입 문서의 표 머리 · 절 이름을 문서 언어로 심고 Phase 색인이 표 머리를 문서 언어로 쓴다](Changelog/change_log_2026-12-12_v8.343_seed_doc_language.md)<!--r437980295447--> | 구조 낱말표(`scripts/struct_vocab/*.json` — 표 머리 갈래 일곱 `table_head.queue_running` · `queue_planned` · `doc_map_find` · `doc_map_ssot` · `declaration_market` · `declaration_scenario` · `phase_index` · 이름 `section.judgement`) · `struct_words.py`(`TABLE_HEADS`) · 생성기 `gen_work_task_index` · 심는 도구 `seed_docs`(예정 표 머리를 두 꼴로 찾는다) · 설계 `DD-RM-91` · 규격 조각은 고치지 않았다 |
 | 2026-12-11 | `v8.342` | [skill 의 설명이 정한 길이를 넘으면 검사 D73 이 알린다](Changelog/change_log_2026-12-11_v8.342_skill_desc_chars.md)<!--r898090453868--> | `051_checks.md` — [체계 §5.6]<!--r111260224460--> 의 `D73` 행 · `check_docs.py`(`검사 D73` · 설정 열쇠 `skill_desc_chars` · `CODE_SINCE`) |
 | 2026-12-11 | `v8.341` | [생성기가 표 머리 · 머리글 열쇠 · 값을 문서 언어로 쓴다](Changelog/change_log_2026-12-11_v8.341_generator_doc_language.md)<!--r313198677318--> | 구조 낱말표(`scripts/struct_vocab/*.json` — 갈래 `table_head.*` · 이름 `label.covers` · `label.not_covers` · `value.traceability.*`) · `struct_words.py`(표 머리 «행 전체» 가 맞을 때만 바꾼다) · 생성기 `gen_tags` · `gen_traceability` · `gen_module_task` · `gen_completed_index` · `gen_undecided` · 설계 `DD-RM-91` · 규격 조각은 고치지 않았다 |
 | 2026-12-11 | `v8.340` | [경고 기준선이 빠진 것을 검사 D35 가 알린다](Changelog/change_log_2026-12-11_v8.340_seed_warning_baseline.md)<!--r803943678657--> | `051_checks.md` — `D35` 행(다섯째 자리 `documents/.doc_warnings.json` · 그 빠짐은 경고 기준선이 세지 않는다) · 검사기 `check_docs.py`(`REQUIRED_CONFIGS` · 알림 `D35.missing_baseline` · `count_warnings` · `CODE_SINCE`) · 알림 사전 ko · en · skill `doc-seed`(설정 표 다섯째 행 · 실행 순서 9) 걸음) |

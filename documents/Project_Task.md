@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| Feature 계획서 변경이력에 Phase 줄을 쓰지 않게 하기(`Q-597`) | 작업 — 다음 멈춤 «Q-597 판 올림» | [진척](Works/feature_plan_phase_line_check_q597/work_task.md)<!--r647616958378--> |
+| Feature 계획서 변경이력에 Phase 줄을 쓰지 않게 하기(`Q-597`) | 판 걸음 끝(`v8.345`) — 다음 멈춤 «Q-597 들이기 승인» | [진척](Works/feature_plan_phase_line_check_q597/work_task.md)<!--r647616958378--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

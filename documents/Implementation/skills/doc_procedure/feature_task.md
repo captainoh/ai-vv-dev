@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-11
+updated: 2026-12-12
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -205,6 +205,7 @@ tag: t662879854391
 | 318 | [`doc-coordinate` 가 새 묶음마다 새 작업자 AI 세션을 띄우게 하는 걸음 (2026-12-10)](feature_task/phase_318.md)<!--r185521647448--> | 🟢 |
 | 319 | [`doc-seed` 가 첫 검사 결과를 읽은 뒤 경고 기준선을 굳히는 걸음 (2026-12-11)](feature_task/phase_319.md)<!--r340217086494--> | 🟢 |
 | 320 | [skill 설명 20 개를 «무엇을 · 언제» 가 앞에 오는 꼴로 줄인다 (2026-12-11)](feature_task/phase_320.md)<!--r615279884638--> | 🟢 |
+| 321 | [`doc-impl` 의 «Phase 줄을 쓰지 않는다» 를 닫는 차례 안으로 옮긴다 (2026-12-12)](feature_task/phase_321.md)<!--r345010420818--> | 🟢 |
 
 ## 관찰 기록
 

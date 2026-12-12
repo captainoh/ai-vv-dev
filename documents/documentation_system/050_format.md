@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-11-20
+updated: 2026-12-12
 status: reviewed
 tag: t667921356548
 ---
@@ -134,6 +134,7 @@ Part 2~. 본문
 > 계획서의 `## 변경이력` 구역에는 그 파일을 가리키는 한 줄만 남기고, 그 뒤 새 줄은 `CHANGELOG.md` 맨 위에 쓴다.
 > **문턱을 넘기 전에는 옮기지 않는다** — 같은 폴더라 `feature_task/phase_NN.md` 상대 링크가 바뀌지 않아, 미뤄도 치를 값이 없다.
 > Phase 를 닫을 때 Feature 계획서 변경이력(또는 짝 `CHANGELOG.md`)에 Phase 줄을 쓰지 않는다(2026-11-20 · 이 문서 v8.316) — 그 링크는 생성물 Phase 색인(`feature_task.md`)이 갖는다. 이미 있는 Phase 줄은 그때의 사실이라 지우지 않는다.
+> 새로 쓰인 줄은 `검사 W18` 이 항목마다 알린다(2026-12-12 · 이 문서 v8.345 · [DD-RM-105]<!--r930071486202-->) — 그 판의 날짜와 앞 항목은 세지 않는다.
 > 근거와 버린 대안: [ADR-DS-0033](Decisions/ADR-DS-0033_feature_plan_no_phase_lines.md)<!--r683780466469-->
 > 근거와 버린 대안: [ADR-DS-0032](Decisions/ADR-DS-0032_feature_changelog_split.md)<!--r478453053325-->
 >

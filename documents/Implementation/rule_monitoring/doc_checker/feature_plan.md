@@ -3,7 +3,7 @@ type: feature_plan
 updated: 2026-12-12
 status: draft
 tag: t923254708673
-implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76, DD-RM-77, DD-RM-78, DD-RM-79, DD-RM-80, DD-RM-81, DD-RM-82, DD-RM-83, DD-RM-84, DD-RM-86, DD-RM-87, DD-RM-91, DD-RM-96, DD-RM-97, DD-RM-98, DD-RM-99, DD-RM-100, DD-RM-101, DD-RM-102, DD-RM-103, DD-RM-104]
+implements: [DD-RM-01, DD-RM-04, DD-RM-07, DD-RM-11, DD-RM-12, DD-RM-13, DD-RM-14, DD-RM-19, DD-RM-20, DD-RM-21, DD-DS-16, DD-RM-28, DD-RM-29, DD-RM-30, DD-RM-31, DD-RM-09, DD-RM-25, DD-RM-26, DD-RM-27, DD-RM-35, DD-RM-37, DD-RM-39, DD-RM-40, DD-RM-48, DD-RM-49, DD-DS-14, DD-RM-52, DD-RM-54, DD-RM-56, DD-RM-57, DD-RM-58, DD-RM-59, DD-RM-60, DD-RM-61, DD-RM-62, DD-RM-63, DD-DS-31, DD-DS-32, DD-DS-33, DD-DS-34, DD-DS-29, DD-RM-65, DD-RM-66, DD-RM-67, DD-RM-69, DD-RM-71, DD-RM-73, DD-RM-74, DD-RM-75, DD-RM-76, DD-RM-77, DD-RM-78, DD-RM-79, DD-RM-80, DD-RM-81, DD-RM-82, DD-RM-83, DD-RM-84, DD-RM-86, DD-RM-87, DD-RM-91, DD-RM-96, DD-RM-97, DD-RM-98, DD-RM-99, DD-RM-100, DD-RM-101, DD-RM-102, DD-RM-103, DD-RM-104, DD-RM-105]
 source:
   - documents/SDD/020_SDD_rule_monitoring/020_overview.md
   - documents/SDD/020_SDD_rule_monitoring/050_thresholds.md
@@ -640,6 +640,8 @@ git show HEAD~1:.../sdd_rule_monitoring_split/Work_Task.md → status: closed
 ---
 
 ## 변경이력
+
+- **2026-12-12 (2차)** — `implements` 에 감시 설계 [DD-RM-105]<!--r930071486202--> 를 더했다(`검사 W18` · 대기열 `Q-597`)(Claude Opus 5.5).
 
 - **2026-12-12** — [Phase 332](feature_task/phase_332.md)<!--r430056863589--> 를 열고 닫았다 — 박제 지도 색인 생성기가 표 머리 · «알 수 없음» 을 문서 언어로 쓰고 옛 표를 두 꼴로 다시 찾는다(대기열 `Q-593` · 구조 낱말 설계 [DD-RM-91]<!--r358318052856--> · `implements` 그대로)(Claude Opus 5.5).
 

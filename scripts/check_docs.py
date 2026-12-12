@@ -2669,6 +2669,7 @@ def _code_types() -> dict:
         "D12": frozenset(HEADER_ROWS),
         "D13": frozenset({"test"}),
         "D70": frozenset(TRACE_DEF_HEAD),   # 사슬 항목을 «정의» 하는 계열 넷(DD-RM-99)
+        "W18": frozenset({"feature_plan"}),  # Feature 계획서와 그 짝 변경이력 — 층 skill 은 `doc-impl`(DD-RM-105)
         "D71": frozenset({"sdd"}),          # 설계 줄만 — 과녁은 같은 루트의 `SyRS` 다(DD-RM-101)
         "D72": frozenset(CHAIN_TYPES),      # 사슬 문서의 본문만 — 제목은 D54 가 모든 문서에서 본다(DD-RM-102)
         "D61": frozenset({"test"}),     # 한 시험 문서 안 두 선언 — `D13` 과 같은 대상(DD-RM-71)
@@ -7122,6 +7123,52 @@ def check_changelog_entry_date(doc: Doc) -> list[Finding]:
                     v2=", ".join(str(n) for n in bad[:8]) + (" …" if len(bad) > 8 else ""))]
 
 
+# ── W18 Feature 계획서 변경이력에 Phase 줄이 새로 쓰였다 ([DD-RM-105]<!--r930071486202--> · SR-266 · 2026-12-12) ──
+#   🔴 `W17` 과 같은 자리다 — 문서 하나로 판정이 끝나 `run` 과 `run_one` 둘 다 부른다.
+#   🔴 구역은 `Doc.in_changelog` 를 그대로 쓴다 — 짝 `CHANGELOG.md` 는 본문 전체가 변경이력이다(`W17` 과 같다).
+#   🔴 «머리꼴» 로 가른다 — 날짜 머리 바로 뒤 첫 글이 Phase 링크인 항목. 2026-12-12 실측 117 개가 모두 이 꼴이었다.
+#      섞인 항목(머리가 Phase 링크 · 꼬리에 계획서 고침)은 운다 · 머리 «뒤» 에서 Phase 를 가리키는 고침 항목은 침묵한다.
+#   🔴 기준일 «당일» 과 그 앞은 세지 않는다 — 지우지 않는 그때의 사실이고(`ADR-DS-0033`), 판 전후가 섞이는 날이다.
+#      값은 판 `v8.345` 변경로그 날짜다 — 저장소 설정으로 바꾸지 않는다(DD-RM-105).
+#   🔴 «항목 단위» 다 — 문서마다 하나로 모으면 옛 줄이 있는 계획서에 새 줄이 더해져도 기준선이 못 잡는다.
+PHASE_LINE_SINCE = "2026-12-12"
+PHASE_LINE_HEAD = re.compile(
+    r"^[-*]\s+(?:(?:\*\*|__)\s*(\d{4}-\d{2}-\d{2}).*?(?:\*\*|__)|(\d{4}-\d{2}-\d{2})(?:\s*\([^)]*\))?)"
+    r"\s*(?:—|–|-|:)?\s*\[[^\]]*\]\((?:\./)?feature_task/phase_")
+
+
+def _is_feature_plan_log(doc: Doc) -> bool:
+    """Feature 계획서이거나, 같은 폴더에 `feature_plan.md` 를 둔 짝 `CHANGELOG.md` 인가."""
+    t = doc.frontmatter.get("type", "")
+    if t == "feature_plan":
+        return True
+    return (t == "changelog" and doc.name == "CHANGELOG.md"
+            and (doc.path.parent / "feature_plan.md").is_file())
+
+
+def check_feature_plan_phase_line(doc: Doc) -> list[Finding]:
+    """W18 Feature 계획서 변경이력에 기준일 뒤 날짜의 Phase 줄이 있다 — 항목마다 하나씩 알린다."""
+    if doc.lifecycle == FROZEN or "generated_by" in doc.frontmatter:
+        return []
+    if not _is_feature_plan_log(doc):
+        return []
+    whole = doc.frontmatter.get("type", "") == "changelog"
+    out: list[Finding] = []
+    for i, line in enumerate(doc.lines):
+        if i <= doc.fm_end and doc.fm_end:
+            continue
+        if doc.in_fence[i] or not (whole or doc.in_changelog[i]):
+            continue
+        m = PHASE_LINE_HEAD.match(line)
+        if not m:
+            continue
+        day = m.group(1) or m.group(2)
+        if day <= PHASE_LINE_SINCE:
+            continue
+        out.append(finding("W18.phase_line", doc.rel, i + 1, DL.t("W18.phase_line_fix"), v1=day))
+    return out
+
+
 # ── D70 사슬 ID 분류 번호를 켠 project 의 번호 꼴 ([DD-RM-97]<!--r908782207240--> ~ [DD-RM-99]<!--r502980351306--> · SR-254 · 2026-12-03) ──
 #   🔴 열쇠가 없으면 아무것도 읽지 않는다 — 기존 project 는 그대로다(사람 결정 «새 Project에서부터»).
 #   🔴 정의처(닻이 있는 제목)만 잰다 — 정의 판정은 `_trace_definition`(D53) 을 그대로 쓴다.
@@ -9664,6 +9711,7 @@ def _run_one(root: Path, target: Path, th: Thresholds | None = None,
     out += check_skill_desc(doc, th)        # D73 — 같은 자리 · 같은 까닭 (DD-RM-104)
     out += check_doc_size(doc, th)          # D69 — 같은 자리 · 같은 까닭 (DD-RM-86)
     out += check_changelog_entry_date(doc)  # W17 — 같은 자리 · 같은 까닭 (DD-RM-96)
+    out += check_feature_plan_phase_line(doc)  # W18 — 같은 자리 · 같은 까닭 (DD-RM-105)
     out += check_chain_id_scheme(doc, root)  # D70 — 편집 순간에 hook H2 가 되먹인다 (DD-RM-100)
     out += check_requirement_restatement(doc, root)  # D71 — 일괄 검사와 같은 답 (DD-RM-101)
     out += check_references(doc, root)
@@ -9800,6 +9848,7 @@ def _run_docs(root: Path, docs: str, th: Thresholds) -> list[Finding]:
         findings += check_skill_desc(doc, th)        # D73 (DD-RM-104)
         findings += check_doc_size(doc, th)          # D69 (DD-RM-86)
         findings += check_changelog_entry_date(doc)  # W17 (DD-RM-96)
+        findings += check_feature_plan_phase_line(doc)  # W18 (DD-RM-105)
         findings += check_chain_id_scheme(doc, root)  # D70 (DD-RM-99)
         findings += check_requirement_restatement(doc, root)  # D71 (DD-RM-101)
         findings += check_references(doc, root)
@@ -9982,7 +10031,7 @@ def check_spec_examples(root: Path, docs: str = "documents") -> list[Finding]:
 
 CODE_ORDER = ["E1", "E2", "E3", "E4", "E5", "F1", "F2", "F3", "F4", "F5",
               "W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12",
-              "W13", "W14", "W15", "W16", "W17",
+              "W13", "W14", "W15", "W16", "W17", "W18",
               "L1", "L2", "L3", "L4", "R1", "R2", "R3", "R4", "R5", "R6", "D1", "D2", "D3", "D4", "D5", "D6", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D46", "D47", "D48", "D49", "D50", "D51", "D52", "D53", "D54", "D55", "D56", "D57", "D58", "D59", "D60", "D61", "D62", "D63", "D64", "D65", "D66", "D67", "D68", "D69", "D70", "D71", "D72", "D73"]
 CHECK_CODES = CODE_ORDER            # 시험·skill 이 쓰는 이름
 class _CodeDesc(Mapping):
@@ -10151,6 +10200,7 @@ CODE_SINCE: dict[str, str] = {
     "D69": "v8.305",       # 고쳐 나가는 문서가 나눌 만큼 커졌다 ([DD-RM-86]<!--r252669589737-->)
     "W16": "v8.329",       # 이번 변경에서 연 작업이 진행 중에 없다 ([DD-RM-14]<!--r566646774720--> · SR-247)
     "W17": "v8.331",       # 변경이력 항목이 날짜로 시작하지 않는다 ([DD-RM-96]<!--r361789063150--> · SR-251)
+    "W18": "v8.345",       # Feature 계획서 변경이력에 Phase 줄이 새로 쓰였다 ([DD-RM-105]<!--r930071486202--> · SR-266)
     "D70": "v8.333",       # 사슬 ID 분류 번호를 켠 project 의 번호 꼴 ([DD-RM-99]<!--r502980351306--> · SR-254)
     "D71": "v8.334",       # 설계 줄이 가리킨 요구의 문장을 거의 그대로 다시 적었다 ([DD-RM-101]<!--r237092263954--> · SR-258)
     "D35:documents/.doc_warnings.json": "v8.340",  # 경고 기준선이 빠졌다 ([DD-RM-26]<!--r806728040674--> · SR-264)

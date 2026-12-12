@@ -33,5 +33,5 @@ tag: t917197921722
 | 커밋 | `91e05f08`(계획) · `eaf040c3`(설계) · `c2a54385`(작업) · `9a7c75c9`(판) · `77a64e07`(닫기) · 들이기 커밋 |
 | 판 | `v8.343` — `체계 §13.2` 의 «검사가 새로 울 수 있다» 가 «예» 다: 문서 언어가 한국어가 아닌 project 에서 Phase 색인 생성기를 다시 돌리기 전까지 `check_all` 5단계가 운다 · `STEP_SINCE` 는 고치지 않았다(`v8.341` 선례) · 사람의 원문 «Q-592 판 올림 (가)» · [변경로그](../../documentation_system/Changelog/change_log_2026-12-12_v8.343_seed_doc_language.md)<!--r437980295447--> |
 | 검증 | 묶음 시험 113 passed · `test_tag_peek_plugin` 20 passed · 세 유형 en · ko 손 재현 — en 진입 문서의 한국어 표 머리 0 · Phase 목록 표 한 벌 · 한국어 씨앗은 바이트로 그대로([결과 보고](../../Works/en_seed_words_q592/walkthrough.md)<!--r309010869472--> 2 절) |
-| 남은 것 | `gen_code_map_index` 의 표 머리 — 대기열 [Q-593]<!--r767495334769--> |
+| 남은 것 | `gen_code_map_index` 의 표 머리 — 대기열 [Q-593](entry_2026-12-12_q593_en_code_map_heads.md)<!--r767495334769--> |
 | 병렬 | 아니다 — 떼어 낸 작업 폴더의 가지 `aas-worker-20261212` 하나 |

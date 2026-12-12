@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-12
 status: reviewed
+tag: t116693382294
 ---
 
 # 결과 보고 — 표면 검토 효용 재측정 `Q-599`

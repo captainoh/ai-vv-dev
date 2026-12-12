@@ -1,7 +1,8 @@
 ---
 type: analysis
 updated: 2026-12-12
-status: draft
+status: reviewed
+tag: t719093612775
 ---
 
 # 표면 검토는 비용만큼 값을 하나 — 통과 아닌 판정 재가름과 비용 (2026-12-12 스냅샷)
@@ -12,7 +13,7 @@ status: draft
 | **성격** | **박제** — 2026-12-12 의 가름과 집계다. 뒤에 고치지 않는다(작업 원칙 [WP-21]<!--r476959438020-->) |
 | **물음** | 2026-11-26 ~ 12-12 작업공간 기록의 표면 지적이 맞았나 · 그 비용은 얼마였나 · 후보 둘(서식만 건너뛰기 · 한도 운용)을 권고하나 |
 | **답** | 판정 63 가운데 맞음 53 · 오탐 3 · 경계 7 · 보류 0 — 정밀도 94.6%(2026-11-11 은 56%). 몫 소진 대기는 창 안 합 3시간 40분 · 1시간 넘은 날 둘. 서식만 회차 0. 판정 문장은 5 절 — 후보 (1) 권고하지 않음 · 후보 (2) 한도 운용 새 대기열 권고 |
-| **판정 근거** | 측정 «전» 에 적은 판정 — [계획서](../Works/surface_value_remeasure_q599/work_plan.md) 5 절 |
+| **판정 근거** | 측정 «전» 에 적은 판정 — [계획서](../Works/surface_value_remeasure_q599/work_plan.md)<!--r859257080049--> 5 절 |
 | **어떻게** | 2026-11-11 [재판정](surface_answer_recheck.md)<!--r977367766052--> 과 같은 방법 — 재현 스크립트는 [작업 폴더](../Works/surface_value_remeasure_q599/extract_window.py) 셋과 앞선 작업 폴더의 [`recheck_findings.py`](../Works/surface_review_refit/recheck_findings.py) |
 | **검토자 호출** | 0 — 기록과 git 만 읽었다 |
 
@@ -177,6 +178,8 @@ python -X utf8 $W/format_only.py --window <사본>/window.jsonl --workspace <작
 | effort 의 효과 | 기록에 칸이 없다 — 다음 측정은 기록에 그 칸이 생긴 뒤 |
 
 ## 변경이력
+
+- **2026-12-12 (2차)** — `status: reviewed` — 조정자 AI 세션의 «Q-599 들이기 승인»(위임 범위) · 권고 문장은 그대로(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-12** — 최초 작성 — 가름 · 집계 · 판정(Claude Opus 5.5 · 작업자 AI 세션).
 

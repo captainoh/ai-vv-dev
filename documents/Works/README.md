@@ -719,6 +719,7 @@ tag: t489237488650
 | `surface_settled_sections` | [표면 검사의 되풀이와 후보 없는 항목](surface_settled_sections/walkthrough.md)<!--r442595072704--> | 2026-08-27 |
 | `surface_state_lock_q456` | [표면 검토 상태 잠금의 Windows 경합 `Q-456`](surface_state_lock_q456/walkthrough.md)<!--r879065789388--> | 2026-11-17 |
 | `surface_sweep_after_body` | [본문 전달 뒤 첫 전수의 지적 가르기](surface_sweep_after_body/walkthrough.md)<!--r870701817974--> | 2026-09-01 |
+| `surface_value_remeasure_q599` | [표면 검토 효용 재측정 `Q-599`](surface_value_remeasure_q599/walkthrough.md)<!--r116693382294--> | 2026-12-12 |
 | `sweep_leftover_words_q545` | [스윕 밖에 남은 옛 말 둘을 고친다 `Q-545`](sweep_leftover_words_q545/walkthrough.md)<!--r460796899757--> | 2026-12-03 |
 | `sync_refs_edit_order` | [참조 맞추기가 한 줄의 고침 여럿을 «위치 순서» 로 적용하게 한다](sync_refs_edit_order/walkthrough.md)<!--r638380600730--> | 2026-10-23 |
 | `sync_refs_scope_q565` | [참조 맞추기의 범위 `Q-565`](sync_refs_scope_q565/walkthrough.md)<!--r997705376123--> | 2026-12-05 |

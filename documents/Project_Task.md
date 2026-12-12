@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 표면 검토 효용 재측정 — 통과 아닌 판정 재가름 · 비용 집계 · 후보 둘 권고(`Q-599`) | 계획 — 다음 멈춤 «Q-599 계획 승인» | [진척](Works/surface_value_remeasure_q599/work_task.md) |
+| 표면 검토 효용 재측정 — 통과 아닌 판정 재가름 · 비용 집계 · 후보 둘 권고(`Q-599`) | 측정 끝 — 다음 멈춤 «Q-599 들이기 승인» | [진척](Works/surface_value_remeasure_q599/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

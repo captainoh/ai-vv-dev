@@ -14,7 +14,8 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-599` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮긴다 · 등록 때의 행 전문은 커밋 `b0be085c3` 의 `documents/Project_Task.md` 58행이 갖는다 |
-| **이 걸음** | 계획 — 이 문서를 쓰고 멈춤 «Q-599 계획 승인» |
+| **이 걸음** | 측정 — 계획 승인을 받았다(아래 «결정» 행) · 다음 멈춤 «Q-599 들이기 승인» |
+| **결정** | «Q-599 계획 승인 — 1 (가) · 2 (가) · 3 (가) · 작업 단계 시작»(2026-12-12 · 조정자 AI 세션 — 사람의 위임 «이번 session에 한해서 aas 관련 결정권한을 너에게 위임 함.» · «aas 관련 사슬승인도 포함하는 것으로 한다.») · 같은 지시가 7 절의 «Q-599 결과 승인» 멈춤을 따로 두지 않고 결과를 «Q-599 들이기 승인» 멈춤에 함께 올리게 했다 |
 | **사람의 결정** | «Q-599 (가) 열기»(2026-12-12 · 조정자 전달) — (가) 는 조정자가 올린 안 «측정만 — 57건 재가름 · 비용(소진 · 대기 시간) 집계 · 후보 둘에 대한 권고를 박제로 남김 · 사슬 멈춤 없음 · 판 올림 없음» · (나)(규칙 · 검사기에 반영)는 고르지 않았다 — 바꾸자는 결론이 나오면 새 대기열 항목으로 연다 |
 | **변경 대상** | 계획 단계 — `documents/Works/surface_value_remeasure_q599/work_plan.md` · `documents/Works/surface_value_remeasure_q599/work_task.md` · `documents/Works/surface_value_remeasure_q599/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-599` 행 지움) |
 | **변경 대상** | 작업 단계 — `documents/Works/surface_value_remeasure_q599/extract_window.py`(새 파일 · 창 추출) · `documents/Works/surface_value_remeasure_q599/tally_cost.py`(새 파일 · 비용 집계) · `documents/Works/surface_value_remeasure_q599/format_only.py`(새 파일 · 낱말 대조) · `documents/Analysis/surface_value_remeasure_q599.md`(새 파일 · 결과 박제) · 위 작업 문서 셋 |
@@ -171,6 +172,8 @@ status: draft
 | 3 | 판정 문턱(5 절) | **(가) 적은 대로** — 20% · 하루 1시간 · 이틀 · 50% | (나) 사람이 값을 준다 — 결과를 보기 전에만 바꾼다 |
 
 ## 변경이력
+
+- **2026-12-12 (2차)** — 계획 승인(물음 셋 모두 (가))과 멈춤 합침(결과는 «Q-599 들이기 승인» 에)을 머리글 표에 적었다 · 본문(1 ~ 8 절)은 그때의 계획으로 두고, 계획과 다르게 된 것은 `walkthrough` 가 갖는다(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-12** — 최초 작성 — 선례 · 창 · 방법 · 미리 정한 판정 · 물음 셋(Claude Opus 5.5 · 작업자 AI 세션).
 

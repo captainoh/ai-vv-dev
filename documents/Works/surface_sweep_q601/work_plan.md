@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-13
-status: draft
+status: closed
 tag: t335150372897
 ---
 
@@ -13,6 +13,8 @@ tag: t335150372897
 | **무엇** | 사슬 문서 전부를 `check_surface.py --all --full` 로 한 번 묻고, «꼴만» 의 지적은 그 자리에서 고치고, 뜻이 걸리는 것은 이 저장소 대기열에 새 Q 로 올리고, 오탐 · 경계는 까닭과 함께 남긴다 |
 | **왜** | 매 턴 표면 검토를 멈춘 기간(4주)의 측정을 «정리로 깨끗해진 기준선» 에서 시작하기 위해서다 — `ADR-0048` §2.4<!--r861764277764--> |
 | **변경 대상** | 지적이 가리킨 사슬 문서의 그 줄(«꼴만») · `.doccheck.json` 의 `surface_review_pause.until`(승인 뒤) · `documents/Project_Task.md`(진행 중 한 줄 · 새 Q 행) · 이 폴더의 작업 문서 셋 · 생성물(`Tag` 사전 · `Works` 색인 · 그 밖에 생성기가 다시 쓰는 것) |
+| **대기열** | `Q-601` 의 **일부** — `ai_agent_skills` 몫만이다. 남은 저장소(`triangle_game` · `cloudflare_proj` · `energy_tower` · `supabase2` · `firebase_proj`)가 있어 마감 때 줄을 지우지 않고 상태 칸만 고친다 |
+| **이 걸음** | 닫았다(2026-12-13) — [891차](../../Project_Task/completed_871_900/entry_2026-12-13_q601_surface_sweep_aas.md)<!--r869784298166--> |
 | **상위** | **없다** — 개발 절차의 실험 운용이라 `SyRS` · `SDD` 의 무엇을 만족시키는 작업이 아니다. 규범은 `ADR-0048` 과 대기열 `Q-601` 이 갖는다 |
 | **진척** | [work_task.md](work_task.md)<!--r493506408514--> · 결과는 [walkthrough](walkthrough.md)<!--r477174146191--> |
 | **작성자** | Claude Opus 5.5(작업자 AI 세션) · 2026-12-13 |

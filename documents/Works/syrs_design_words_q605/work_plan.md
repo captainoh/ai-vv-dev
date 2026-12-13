@@ -15,7 +15,8 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-605` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `94155b0c9` 의 `documents/Project_Task.md` 61행이 갖는다 |
-| **이 걸음** | 계획 — 멈춤 «aas 묶음 나 계획 승인» |
+| **이 걸음** | 계획 승인됨 — 착수 들이기 · 작업 단계 시작을 기다린다 |
+| **승인** | «aas 묶음 나 계획 승인 — 물음 1 ~ 4 다 권고대로(위임)» — 조정자 AI 세션(2026-12-13 · 위임 원문 «Q-605~608 병렬 열기 — 위임(사슬 승인 포함) · 묶음 셋 권고대로 · 옛 작업자 보관») · 1 내린다 · 2 둔다 · 3 내린다 · 4 쪼개지 않음 · 작업 단계에서 «있음» 칸을 줄마다 열어 보고 뜻이 다르면 멈춤 보고에 따로 올린다 · `SyRS/CHANGELOG.md` 는 묶음 다와 겹친다(장부 `--allow-overlap`) |
 | **결정 몫** | 계획 · `SyRS` · `SDD` 층 승인과 들이기는 조정자 AI 세션(위임 «Q-605~608 병렬 열기 — 위임(사슬 승인 포함) · 묶음 셋 권고대로 · 옛 작업자 보관») · 다른 저장소 · 되돌릴 수 없는 명령 · 공개는 위임 밖 |
 | **변경 대상** | 계획 단계 — `documents/Works/syrs_design_words_q605/work_plan.md` · `documents/Works/syrs_design_words_q605/work_task.md` · `documents/Works/syrs_design_words_q605/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-605` 행 지움 — 착수 커밋 `d560c9819`) |
 | **변경 대상** | 작업 단계 `SyRS` 층 — `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md` · `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/040_review_screen.md` · `documents/SyRS/000_SyRS_ai_agent_skills/013_section_refs.md` · `documents/SyRS/000_SyRS_ai_agent_skills/015_chain_seed.md` · `documents/SyRS/000_SyRS_ai_agent_skills/017_edition_roundtrip.md` · `documents/SyRS/000_SyRS_ai_agent_skills/020_quality.md` · `documents/SyRS/000_SyRS_ai_agent_skills/030_boundary.md` · `documents/SyRS/CHANGELOG.md` · 물음 2 가 «내린다» 면 `documents/SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md` 도 |
@@ -157,6 +158,8 @@ status: draft
 - 표면 검토 직접 회차를 돌리지 않는다(멈춤 중) · 장부 `check` 의 «계획 밖» 이 이 계획서 · 진척을 짚으면 대기열 `Q-606` 의 알려진 경고로 무시한다.
 
 ## 변경이력
+
+- **2026-12-13 (3차)** — 머리글에 «승인» 행 — 물음 1 ~ 4 권고대로(조정자 AI 세션 · 위임)(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-13 (2차)** — 계획 내용을 채웠다 — 가름 후보 표(2 절) · 고치는 꼴 · 사슬 층 차례 · 물음 넷 · 머리글 «변경 대상» 등(Claude Opus 5.5 · 작업자 AI 세션).
 

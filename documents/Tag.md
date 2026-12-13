@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-12-13
+updated: 2026-12-14
 status: reviewed
 tag: t299259570106
 ---
@@ -999,6 +999,7 @@ tag: t299259570106
 | Q-607 | `919889589384` | Q-607 |  | 수동 | [entry_2026-12-13_q606_q607_ledger_false_warnings.md](Project_Task/completed_871_900/entry_2026-12-13_q606_q607_ledger_false_warnings.md) | 892차 · 2026-12-13 — 장부가 등록한 계획서를 … | 0 |
 | Q-608 | `710578576053` | Q-608 |  | 수동 | [entry_2026-12-13_q608_coordinator_report_review.md](Project_Task/completed_871_900/entry_2026-12-13_q608_coordinator_report_review.md) | (파일) | 4 |
 | Q-609 | `726767760241` | Q-609 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 2 |
+| Q-610 | `220027307602` | Q-610 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 56 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |

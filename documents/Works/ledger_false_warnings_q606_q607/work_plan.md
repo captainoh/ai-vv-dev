@@ -16,10 +16,11 @@ tag: t144721744953
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-606` · `Q-607` — 착수 때(2026-12-13) 예정 행 둘을 지우고 닻을 이 문서 1 절의 두 소제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `94155b0c9` 의 `documents/Project_Task.md` 62 · 63행이 갖는다 |
-| **이 걸음** | 계획 — 멈춤 «aas 묶음 가 계획 승인»(계획 커밋 뒤 보고) · 착수 커밋 `b15ca225c` 은 조정자 «착수 들이기 시작» 을 기다린다 |
+| **이 걸음** | 계획 승인됨(2026-12-13) — 다음은 조정자 «착수 들이기 시작»(착수 커밋 `b15ca225c` 만 fast-forward) → «작업 단계 시작» |
+| **승인** | 2026-12-13 · 조정자 AI 세션(위임) «aas 묶음 가 계획 승인 — 1 (가) · 2 (가) · 3 (가) · 4 (가)(위임)» — 위임 원문 «Q-605~608 병렬 열기 — 위임(사슬 승인 포함) · 묶음 셋 권고대로 · 옛 작업자 보관» · 판은 들이기 단계에서(첫 들이기라 `v8.348` 예측 — 조정 쪽 판단) |
 | **결정 몫** | 계획 · 사슬 층 · 들이기 승인은 조정자 AI 세션(위임 «Q-605~608 병렬 열기 — 위임(사슬 승인 포함) · 묶음 셋 권고대로 · 옛 작업자 보관») |
 | **변경 대상** | 계획 단계 — `documents/Works/ledger_false_warnings_q606_q607/work_plan.md` · `documents/Works/ledger_false_warnings_q606_q607/work_task.md` · `documents/Works/ledger_false_warnings_q606_q607/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 둘 지움) |
-| **변경 대상** | 작업 단계(권고안 · 8 절 물음의 답으로 확정) — `scripts/number_ledger.py` · `scripts/check_docs.py` · `tests/test_number_ledger.py` · `tests/test_check_d55.py` · `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md` · `documents/SDD/020_SDD_rule_monitoring/210_queue_number.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/documentation_system/051_checks.md` · `documents/Guide/system_internals.md` |
+| **변경 대상** | 작업 단계(확정 — 8 절 물음 1 ~ 4 모두 (가)) — `scripts/number_ledger.py` · `scripts/check_docs.py` · `tests/test_number_ledger.py` · `tests/test_check_d55.py` · `documents/SDD/020_SDD_rule_monitoring/250_number_ledger.md` · `documents/SDD/020_SDD_rule_monitoring/210_queue_number.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/documentation_system/051_checks.md` · `documents/Guide/system_internals.md` |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/`(새 완료 항목 — 차수는 들일 때 · 닻 승계) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_warnings.json` · `documents/.doc_provenance.json` · 판 올림 넷(물음 4) — `.doccheck.json` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md` · `documents/documentation_system/Changelog/` |
 | **고치지 않는 것** | 다른 저장소(`md_to_video` 는 읽기만 했다) · 장부 기록의 꼴(`plan` 칸은 받은 글자 그대로 둔다 — 5.1 (나)) · 경고 문구(`scripts/messages/ko.json` · `en.json`) · `skills/doc-coordinate/SKILL.md`(`--plan` 의 경로 꼴을 지시하지 않는다 — 고친 뒤 어느 꼴이든 같은 판으로 읽힌다) · `history_closed` 의 판정(장부 `check` 의 발급 대조) |
 | **상위 링크** | 이행 작업이 아니라 **설계 변경**이다(`doc-work §1.5` 차례 1) — 감시 설계 [DD-RM-82]<!--r185256378122--> · [SDD_RM §21.3]<!--r234337271269--> 를 고친다 · 요구는 그대로 받는다(요구 [SR-213]<!--r459211321895--> · [SR-125]<!--r749227337056--> — 6 절) |
@@ -223,6 +224,8 @@ tag: t144721744953
 4. «들이기 단계 시작»(가가 첫째) → 기준 가지 합치기 · 공유 파일 · 판 걸음 · 장부 `land` · 닫기.
 
 ## 변경이력
+
+- **2026-12-13 (3차)** — 계획 승인 기록 — 머리글 «승인» 행 · «이 걸음» · «변경 대상»(작업 단계) 확정(조정자 «aas 묶음 가 계획 승인 — 1 (가) · 2 (가) · 3 (가) · 4 (가)(위임)» · Claude Opus 5.5).
 
 - **2026-12-13 (2차)** — 계획 본문(재현 둘 · 원인 · 바라는 동작 · 고칠 안과 다른 안 · 사슬 판정 · 시험 · 물음 넷 · 차례) · 머리글 행(변경 대상 · 공유 파일 · 사슬 항목 · 판 올림 예측 등)을 채웠다(Claude Opus 5.5).
 

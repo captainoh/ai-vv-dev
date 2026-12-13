@@ -548,6 +548,59 @@ def plan_at(orig: Path, p: str) -> tuple[Path, Path]:
     return (Path(top.strip()) if rc == 0 and top.strip() else orig), pp
 
 
+def worktrees(repo: Path) -> list[tuple[Path, str]]:
+    """이 저장소의 작업 폴더 — (자리, 꺼낸 가지). 가지 없이(detached) 있으면 가지는 빈 글이다."""
+    rc, out = git(repo, "worktree", "list", "--porcelain")
+    if rc:
+        return []
+    found: list[tuple[Path, str]] = []
+    for line in out.splitlines():
+        if line.startswith("worktree "):
+            found.append((Path(line[len("worktree "):].strip()), ""))
+        elif line.startswith("branch refs/heads/") and found:
+            found[-1] = (found[-1][0], line[len("branch refs/heads/"):].strip())
+    return found
+
+
+def branch_plan(orig: Path, branch: str, plan: str) -> tuple[Path, Path]:
+    """등록한 계획서를 «그 가지의 작업 폴더 판» 으로 푼다 — (저장소, 계획서)([DD-RM-82] · [DD-RM-80] · `Q-606`).
+
+    🔴 계획서는 계획 단계부터 가지에서만 자란다 — 원래 작업 폴더에는 착수 들이기의 첫 꼴만 있다.
+       원래 폴더의 절대경로로 등록하면 그 낡은 사본을 읽어, 묶음 자신의 계획서 · 진척과 가지에서 더한 대상이
+       «계획 밖» 이 되었다(2026-12-13 `md_to_video` 묶음 «가» · «나»).
+    등록 글자는 바꾸지 않는다 — 스케줄의 물결이 받은 글자로 맞춘다. 읽을 때만 푼다:
+    절대경로면 그것을 품은 작업 폴더 기준 상대 자리로 바꾸고, 그 가지가 꺼내진 작업 폴더에 그 자리 파일이 있으면 그것을 읽는다.
+    어느 작업 폴더에도 없는 절대경로이거나 가지의 작업 폴더에 파일이 없으면 `plan_at` 그대로다.
+    """
+    trees = worktrees(orig)
+    rel: str | None = plan
+    if Path(plan).is_absolute():
+        rel = None
+        for top, _ in trees:
+            try:
+                rel = Path(plan).resolve().relative_to(top.resolve()).as_posix()
+                break
+            except (ValueError, OSError):
+                continue
+    if rel is not None:
+        here = next((top for top, b in trees if b == branch), None)
+        if here is not None and (here / rel).is_file():
+            return here, here / rel
+    return plan_at(orig, plan)
+
+
+def in_history(root: Path, needle: str, rev: str = "HEAD", paths: tuple[str, ...] = ("documents",)) -> bool | None:
+    """`needle` 글자가 `rev` 까지의 이력 어느 커밋에 들고 나었나(`git log -S`) — git 이 답하지 못하면 None.
+
+    장부의 «닫기인가»(`history_closed`)와 `검사 D55` 의 «이어받은 닻인가» 가 함께 쓴다(`Q-607`).
+    이력 조회는 번호 하나에 수 초가 걸릴 수 있다 — 부르는 쪽이 지적 후보에만 묻는다.
+    """
+    rc, hit = git(root, "log", "-S", needle, "--format=%h", "-1", rev, "--", *paths)
+    if rc:
+        return None
+    return bool(hit.strip())
+
+
 def plan_targets(repo: Path, plan: Path, num_to_path: dict) -> tuple[set[str], set[str]]:
     """계획서 머리글 «변경 대상» 칸 — 계획 겹(중)."""
     if not plan.is_file():
@@ -611,7 +664,7 @@ def open_set(orig: Path, num_to_path: dict, skip: str = "") -> list[tuple[str, s
         files = branch_files(orig, b) or set()
         layer = "실제"                              # 겹의 이름 — 열쇠다 · 화면에는 layer_label 로
         if d.get("plan"):
-            pf, _ = plan_targets(*plan_at(orig, d["plan"]), num_to_path)
+            pf, _ = plan_targets(*branch_plan(orig, b, d["plan"]), num_to_path)
             if pf - files:
                 layer = "실제+계획"
             files |= pf
@@ -1022,7 +1075,7 @@ def planned_feature(orig: Path, branch: str, feature: str) -> bool:
     plan = read_json(pend(orig) / BRANCHES / f"{safe_branch(branch)}.json").get("plan", "")
     if not plan:
         return False
-    repo, path = plan_at(orig, plan)
+    repo, path = branch_plan(orig, branch, plan)   # 가지에서 더한 새 Feature 도 받는다(Q-606)
     targets, _ = plan_targets(repo, path, num_paths(repo))
     home = f"documents/Implementation/{feature}/"
     return any(t.startswith(home) for t in targets)
@@ -1228,8 +1281,7 @@ def history_closed(root: Path, aliases: set[str]) -> set[str]:
         n = nums.get(alias)
         if not n:                                   # 새 Phase 파일 — 사전의 닻이 없다
             continue
-        rc, hit = git(root, "log", "-S", f"t{n}", "--format=%h", "-1", bb, "--", "documents")
-        if rc == 0 and hit.strip():
+        if in_history(root, f"t{n}", bb):
             out.add(alias)
     return out
 
@@ -1307,18 +1359,21 @@ def outside_plan(root: Path, branch: str) -> list[str]:
     """계획서 «변경 대상» 밖 파일 — 알리기만 한다([SDD_RM §25.8]<!--r185256378122-->)."""
     orig = original_root(root) or root
     plan = read_json(pend(orig) / BRANCHES / f"{safe_branch(branch)}.json").get("plan", "")
-    if plan and Path(plan).is_absolute():           # 작업 폴더의 절대경로로 등록했으면 이 작업 폴더 기준으로
-        try:
-            plan = Path(plan).resolve().relative_to(root.resolve()).as_posix()
-        except ValueError:
-            pass                                    # 다른 작업 폴더의 계획서 — 그 경로 그대로 읽는다
-    if not plan or not (root / plan).is_file():
+    if not plan:
+        return []
+    # 🔴 등록 글자가 어느 꼴이든 그 가지의 작업 폴더 판을 읽는다(Q-606) — 원래 작업 폴더의 절대경로로 등록하면
+    #    상대 자리로 못 바꿔 원래 폴더의 낡은 사본을 읽고, «자기 폴더» 견줌도 절대경로 글자라 늘 실패했다.
+    repo, path = branch_plan(orig, branch, plan)
+    if not path.is_file():
         return []
     n2p = num_paths(root)
-    targets, _ = plan_targets(root, root / plan, n2p)
+    targets, _ = plan_targets(repo, path, n2p)
     # 🔴 계획서의 공유 파일 행 «과» 고정 목록 — 행이 고정 목록을 줄이지 않는다(늘 깔린다 · [SDD_RM §25.8]<!--r185256378122-->)
-    shared, shared_dirs = plan_shared(root, root / plan, n2p)
-    home = Path(plan).parent.as_posix() + "/"
+    shared, shared_dirs = plan_shared(repo, path, n2p)
+    try:
+        home = path.resolve().parent.relative_to(repo.resolve()).as_posix() + "/"
+    except ValueError:                              # 어느 작업 폴더에도 없는 계획서 — 세지 않을 자기 폴더가 없다
+        home = "\0"
     folders = tuple(t for t in targets if t.endswith("/"))   # 폴더 대상은 그 아래 파일을 품는다(Q-491)
     out = []
     for f in sorted(changed_files(root)):

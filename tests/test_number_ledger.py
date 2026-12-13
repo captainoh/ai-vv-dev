@@ -887,6 +887,82 @@ class PlanInWorktree(W21Base):
         self.assertNotIn("parallel_scheduling", out)
 
 
+class PlanInBranchWorktree(W21Base):
+    """계획서는 «그 가지의 작업 폴더 판» 으로 읽는다 — 등록 글자가 어느 꼴이든([DD-RM-82] · [DD-RM-80] · `Q-606`).
+
+    2026-12-13 `md_to_video` 묶음 «가» · «나» — 원래 작업 폴더의 절대경로로 등록하자 `check` 가 원래 폴더의
+    낡은 사본을 읽어, 묶음 자신의 계획서 · 진척과 작업 폴더에서 더한 대상이 «계획 밖» 이 되었다.
+    """
+
+    def open_orig_abs(self, targets: str = "`a.md`") -> tuple[Path, str]:
+        rel = self.plan("p", targets)                      # 착수 들이기로 원래 폴더에도 첫 꼴이 있다
+        self.commit_orig()
+        wt = self.repo.worktree("w1")
+        run("--root", self.root(), "claim")
+        rc, out = run("--root", self.root(), "open-branch", "w1", "--plan", str(self.repo.orig / rel),
+                      "--allow-unscheduled", "t")
+        self.assertEqual(rc, 0, out)
+        return wt, rel
+
+    def grow(self, wt: Path, rel: str, targets: str) -> None:
+        """작업 폴더에서만 계획서가 자란다 — 원래 폴더 사본은 첫 꼴 그대로다."""
+        (wt / rel).write_text(PLAN.format(targets=targets, deps="없다", chain="없다", edition="안 올린다"),
+                              encoding="utf-8")
+
+    def test_original_absolute_plan_reads_branch_copy(self):              # 계획서 2.1 재현
+        wt, rel = self.open_orig_abs()
+        self.grow(wt, rel, "`a.md` · `c.md`")
+        (wt / rel).parent.joinpath("work_task.md").write_text("t\n", encoding="utf-8")
+        for f in ("a.md", "b.md", "c.md"):
+            (wt / f).write_text("x\n", encoding="utf-8")
+        out = run("--root", str(wt), "check")[1]
+        for quiet in (rel, "documents/Works/p/work_task.md", "a.md", "c.md"):
+            self.assertNotIn(MA.rendered("ledger.check_outside_plan", path=quiet), out)
+        self.assertIn(MA.rendered("ledger.check_outside_plan", path="b.md"), out)
+
+    def test_overlap_on_open_reads_branch_copy(self):
+        wt, rel = self.open_orig_abs()
+        self.grow(wt, rel, "`a.md` · `x.md`")                # 가지에서 더한 대상도 겹침에 든다
+        b = self.plan("q", "`x.md`")
+        self.commit_orig()
+        self.repo.worktree("w2")
+        rc, out = run("--root", self.root(), "open-branch", "w2", "--plan", b, "--allow-unscheduled", "t")
+        self.assertEqual(rc, L.EXIT_REFUSE, out)
+        self.assertIn("x.md", out)
+
+    def test_relative_plan_reads_branch_copy_on_open(self):
+        rel = self.plan("p", "`a.md`")
+        self.commit_orig()
+        wt = self.repo.worktree("w1")
+        run("--root", self.root(), "claim")
+        self.assertEqual(run("--root", self.root(), "open-branch", "w1", "--plan", rel, "--allow-unscheduled", "t")[0], 0)
+        self.grow(wt, rel, "`a.md` · `x.md`")
+        b = self.plan("q", "`x.md`")
+        self.commit_orig()
+        self.repo.worktree("w2")
+        rc, out = run("--root", self.root(), "open-branch", "w2", "--plan", b, "--allow-unscheduled", "t")
+        self.assertEqual(rc, L.EXIT_REFUSE, out)
+
+    def test_plan_outside_every_worktree_reads_that_path(self):
+        far = self.tmp / "elsewhere" / "work_plan.md"
+        far.parent.mkdir()
+        far.write_text(PLAN.format(targets="`a.md`", deps="없다", chain="없다", edition="안 올린다"), encoding="utf-8")
+        wt = self.repo.worktree("w1")
+        run("--root", self.root(), "claim")
+        self.assertEqual(run("--root", self.root(), "open-branch", "w1", "--plan", str(far), "--allow-unscheduled", "t")[0], 0)
+        for f in ("a.md", "b.md"):
+            (wt / f).write_text("x\n", encoding="utf-8")
+        out = run("--root", str(wt), "check")[1]
+        self.assertIn(MA.rendered("ledger.check_outside_plan", path="b.md"), out)
+        self.assertNotIn(MA.rendered("ledger.check_outside_plan", path="a.md"), out)
+
+    def test_resolver_maps_original_absolute_to_branch_worktree(self):
+        wt, rel = self.open_orig_abs()
+        repo, path = L.branch_plan(self.repo.orig, "w1", str(self.repo.orig / rel))
+        self.assertEqual(repo.resolve(), wt.resolve())
+        self.assertEqual(path.resolve(), (wt / rel).resolve())
+
+
 class CandidatesQuiet(W21Base):
     """추정 겹은 겹침이 있을 때만 · 아직 없는 파일은 «새로 만듦»(DD-RM-80)."""
 
@@ -1363,6 +1439,20 @@ class NewFeature(W21Base):
         rc, out = self.reserve("w2")
         self.assertEqual(rc, 0, out)
         self.assertIn("Phase-U.New-2", out)                        # 커밋 전 장부를 세어 겹치지 않는다
+
+    def test_new_feature_planned_only_in_branch_copy(self):               # Q-606 — 원래 폴더 절대경로 등록
+        rel = self.raw("n7", "| **변경 대상** | `a.md` |\n")
+        self.commit_orig()
+        wt = self.repo.worktree("w1")
+        run("--root", self.root(), "claim")
+        rc, out = run("--root", self.root(), "open-branch", "w1", "--plan", str(self.repo.orig / rel),
+                      "--allow-unscheduled", "t")
+        self.assertEqual(rc, 0, out)
+        (wt / rel).write_text("---\ntype: work_plan\n---\n\n# 계획\n\n| 항목 | 내용 |\n|------|------|\n"
+                              f"| **변경 대상** | `a.md` · `{self.NEW}/feature_task/` |\n", encoding="utf-8")
+        rc, out = self.reserve()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("Phase-U.New-1", out)
 
     def test_reserved_phase_passes_check(self):
         wt = self.open_with(self.raw("n6", f"| **변경 대상** | `{self.NEW}/feature_task/` |\n"))

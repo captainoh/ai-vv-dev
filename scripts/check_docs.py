@@ -1872,6 +1872,7 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     old_lines = {l.strip() for l in olds[0].split("\n") if l.strip()}
     top = max(prev)
     fresh: list[tuple[int, int]] = []          # (줄, 번호) — 새로 쓴 줄에서 거둔 «발급하지 않은» 번호
+    anchor_of: dict[tuple[str, int, int], str] = {}  # (자리, 줄, 번호) → 닻 — 이력 조회(Q-607)가 «번호 · 닻» 짝으로 찾는다
     on_lines: set[str] = set()                 # 새로 쓴 줄의 닻 — 그 사전 행은 «닫은 번호» 가 아니다
     reissued: list[tuple[int, int]] = []       # (줄, 번호) — 이미 발급된 번호에 «새 닻»
     for i, line in enumerate(task.read_text(encoding="utf-8").splitlines(), 1):
@@ -1882,6 +1883,7 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
             n = int(m.group(1))
             if n not in prev:
                 fresh.append((i, n))
+                anchor_of[("줄", i, n)] = m.group(2)
             # 🔴 이미 발급된 번호라도 «닻이 새것» 이면 이 변경에서 발급한 것이다 ([SDD_RM §21.3]<!--r234337271269--> · Q-293).
             #    번호로만 거르면 그 줄이 판정에서 빠져 [SR-125] 의 «같거나 작은 번호» 를 못 지킨다.
             #    닻이 같으면(옛 행을 고쳐 쓴 줄) 새 발급이 아니다 — 종전 거르기는 그대로 두고 «넓힌다».
@@ -1898,6 +1900,7 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
         for i, n, num in _queue_dict_rows(tag.read_text(encoding="utf-8")):
             if num not in known and num not in on_lines:
                 closed.append((i, n))
+                anchor_of[("사전", i, n)] = num
     # 🔴 한 변경에서 여럿을 내면 «이어진 만큼» 받는다 ([SDD_RM §21.3]<!--r234337271269--> · Q-276).
     #    발급 도구(`--next-queue`)는 작업 트리를 읽어 하나씩 답하고 이 검사는 커밋된 판과 견준다 —
     #    «+ 1 하나» 만 받으면 도구가 차례로 답한 둘째 번호가 «건너뛰었다» 로 읽혔다(2026-09-22 실물).
@@ -1916,6 +1919,22 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     #    앞 번호가 뒤 번호보다 늦게 들어오면 발급 최대 이하로 보인다 — «되돌아갔다» 로 울지 않는다.
     #    «이 가지 몫» 인지는 보지 않는다 — 다른 가지 몫은 들이기 검사(`number_ledger.py check`)가 오류로 막는다.
     ledger_low = {n for n in ledger if n <= top and n not in prev}
+    # 🔴 커밋된 판에 없어도 «그 이력» 의 예정 행에 같은 «번호 · 닻» 이 있던 것은 이어받은 것이다 ([SDD_RM §21.3]<!--r234337271269--> · Q-607).
+    #    병렬 묶음의 착수 커밋이 예정 행을 먼저 지우면 닫기 때 그 닻은 이력에만 남는다 — 커밋된 판 한 장만 보면
+    #    닫기가 이어받은 닻을 «되돌아갔다» 로 읽었다(2026-12-13 `md_to_video` `Q-225`). 장부 `history_closed` 와 같은 자리다.
+    #    짝으로 찾으므로 옛 행의 «번호» 를 바꾼 줄은 종전대로다. 울려는 후보에만 묻는다 — 평소 회차는 0 회다.
+    #    git 이 답하지 못하면 그 후보는 그대로 운다.
+    doubt = [(w, i, n) for w, items in (("줄", fresh), ("사전", closed)) for i, n in items
+             if n <= top and n not in ledger_low]
+    if doubt:
+        try:
+            from number_ledger import in_history  # noqa: PLC0415
+        except Exception:                          # noqa: BLE001 — 못 읽으면 종전 판정
+            in_history = None
+        inherited = {(w, i, n) for w, i, n in doubt if in_history and in_history(
+            root, f"[Q-{n}]<!--t{anchor_of[(w, i, n)]}-->", "HEAD", (rels[0],))}
+        fresh = [(i, n) for i, n in fresh if ("줄", i, n) not in inherited]
+        closed = [(i, n) for i, n in closed if ("사전", i, n) not in inherited]
     ok: set[int] = set()
     nxt = top + 1
     for n in sorted({n for _, n in fresh + closed if n > top} | issued_elsewhere):

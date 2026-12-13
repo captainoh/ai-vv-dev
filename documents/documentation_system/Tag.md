@@ -995,6 +995,8 @@ tag: t185390181258
 | Q-603 | `169411816223` | Q-603 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 1 |
 | Q-604 | `740769125735` | Q-604 |  | 수동 | [entry_2026-12-12_q604_surface_quota_429.md](../Project_Task/completed_871_900/entry_2026-12-12_q604_surface_quota_429.md) | (파일) | 4 |
 | Q-605 | `948928521083` | Q-605 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-606 | `399106668564` | Q-606 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-607 | `919889589384` | Q-607 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 56 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |

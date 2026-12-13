@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-13
 status: draft
+tag: t170561417973
 ---
 
 # `SyRS` 요구 · 검증 칸의 «설계 낱말» 가르기 `Q-605` — 계획
@@ -12,7 +13,7 @@ status: draft
 | **대기열** | `Q-605` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `94155b0c9` 의 `documents/Project_Task.md` 61행이 갖는다 |
 | **이 걸음** | 착수 — 계획 내용은 다음 커밋에서 채운다 |
 | **변경 대상** | 계획 단계 — `documents/Works/syrs_design_words_q605/work_plan.md` · `documents/Works/syrs_design_words_q605/work_task.md` · `documents/Works/syrs_design_words_q605/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-605` 행 지움) · 작업 단계는 다음 커밋에서 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r137613734775--> · 결과는 [walkthrough](walkthrough.md)<!--r292172000046--> |
 | **작성** | 2026-12-13 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---

@@ -30,9 +30,8 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 장부 `check` 의 «계획 밖» 거짓 지적과 `검사 D55` 의 이어받은 번호 거짓 warning(`Q-606` · `Q-607`) | 작업 단계 끝 — 다음은 들이기(조정자 «들이기 단계 시작» 뒤) | [진척](Works/ledger_false_warnings_q606_q607/work_task.md)<!--r559160198728--> |
 | 조정자 AI 세션이 작업자 AI 세션의 보고를 더 비판적으로 검토하게 한다(`Q-608`) | 착수 — 다음 멈춤 «aas 묶음 다 계획 승인» | [진척](Works/coordinator_report_review_q608/work_task.md)<!--r406550780990--> |
-| `SyRS` 요구 · 검증 칸의 «설계 낱말» 가르기 — 묶음 나(`Q-605`) | 계획 — 다음 멈춤 «aas 묶음 나 계획 승인» | [진척](Works/syrs_design_words_q605/work_task.md) |
+| `SyRS` 요구 · 검증 칸의 «설계 낱말» 가르기 — 묶음 나(`Q-605`) | 계획 — 다음 멈춤 «aas 묶음 나 계획 승인» | [진척](Works/syrs_design_words_q605/work_task.md)<!--r137613734775--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -72,7 +71,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **871~900차** | 2026-12-10 ~ | 21 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
+| **871~900차** | 2026-12-10 ~ | 22 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
 | 841~870차 | 2026-12-03 ~ 12-10 | 30 — 찼다 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |

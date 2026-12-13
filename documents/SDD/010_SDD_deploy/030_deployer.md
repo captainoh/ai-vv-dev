@@ -210,7 +210,7 @@ MCP 서버 등록의 범위도 요구 [SR-29]<!--r499982228672--> 가 갖는다 
 
 | 자산 | Claude | Antigravity | Codex |
 |---|---|---|---|
-| skills | 플러그인(이 저장소를 directory 원본으로 · 또는 GitHub marketplace 로 깐 사본 — [배포규칙]<!--r662925089628--> «두 줄 채택») | **per-item copy**(`plugins/local-skills` — Go 스캐너 symlink 미추적) | **per-item junction**(`~/.codex/skills` — 심링크 공식 지원) |
+| skills | 플러그인(이 저장소를 directory 원본으로 · 또는 GitHub marketplace 로 깐 사본 — [배포규칙]<!--r662925089628--> «두 줄 채택») | **per-item copy**(`plugins/local-skills` — Go 스캐너 symlink 미추적 · 2026-06-14 기준) | **per-item junction**(`~/.codex/skills` — 심링크 공식 지원 · 2026-06-14 기준) |
 | agents | 플러그인 | — **(동적)** | **transform → `~/.codex/agents/<name>.toml`** |
 | commands / prompts | 플러그인 | — | junction → `~/.codex/prompts` |
 | **directives** | merge-block `~/.claude/CLAUDE.md` | merge-block `~/.gemini/GEMINI.md` | merge-block `~/.codex/AGENTS.md` |

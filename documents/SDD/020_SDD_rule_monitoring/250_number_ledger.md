@@ -116,7 +116,7 @@ source: [scripts/number_ledger.py, scripts/gen_tags.py, scripts/check_all.py, sc
 
 - **장부를 고치는 명령(`claim` 제외)은 부른 세션이 주인 조정자 AI 세션인지 확인하고, 다르면 거부해야 한다** — 거부 문구에 넘겨받는 명령(`claim --takeover`)을 찍는다.
 - **확인 재료는 차례로 — (1) 환경변수 CLAUDE_CODE_HOST_SESSION_ID(코드의 `SESSION_ENV` · 데스크톱 앱 · 값은 `local_` + 세션 id · 2026-11-14 실측) (2) 조정자 AI 세션의 작업 폴더에 둔 표지 파일 한 줄 (3) 둘 다 없으면 쓰지 않고 멈춰 그 사실을 알린다.**
-  - 왜: 데스크톱 앱 밖(CLI · Codex · Antigravity)에 그 변수가 있는지는 재지 않았다 — 없을 때 소리 없이 지나가면 확인이 없는 것과 같다.
+  - 왜: 데스크톱 앱 밖(CLI · Codex · Antigravity)에 그 변수가 있는지는 재지 않았다(2026-11-14 기준) — 없을 때 소리 없이 지나가면 확인이 없는 것과 같다.
   - 어기면: 주인이 아닌 세션이 모르고 번호를 받는다.
 - **`claim --takeover` 는 옛 주인 id 와 넘긴 때를 장부에 남겨야 한다**
   - 왜: AI 세션 무리 교대([DD-SK-08]<!--r908112173309-->) 뒤에 누가 언제 받았나를 되짚는다.

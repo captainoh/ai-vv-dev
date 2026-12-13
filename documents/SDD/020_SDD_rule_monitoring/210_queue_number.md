@@ -57,7 +57,7 @@ source: [scripts/gen_tags.py, scripts/check_docs.py, hooks/doc_check_notice.py]
 
 ### 21.2 조회 입구 — `gen_tags.py` 가 답한다 [SDD_RM §21.2]<!--t470388056360-->
 
-**새 도구를 만들지 않는다.** 사전을 읽는 도구가 이미 하나이고, 그것이 `gen_tags.py` 다(추정).
+**새 도구를 만들지 않는다.** 사전을 읽는 도구가 이미 하나이고, 그것이 `gen_tags.py` 다(2026-09-17 추정).
 
 | 무엇 | 값 |
 |---|---|

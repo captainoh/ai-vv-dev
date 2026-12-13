@@ -15,7 +15,8 @@ tag: t414233994130
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-608` — 착수 때(2026-12-13) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `94155b0c9` 의 `documents/Project_Task.md` 가 갖는다 |
-| **이 걸음** | 계획(2026-12-13 · 착수 커밋 `b2cc6adbf`) — 멈춤 «aas 묶음 다 계획 승인» · 그 뒤 착수 들이기 → `SyRS`(멈춤 «Q-608 SyRS 승인») → `SDD`(멈춤 «Q-608 SDD 승인») → skill 둘 → 들이기(가 다음 차례) |
+| **승인** | 2026-12-13 · 조정자 AI 세션 «aas 묶음 다 계획 승인 — 여섯 다 권고대로(위임)» — 물음 1 (가) · 2 (가) · 3 (가) · 4 (가) · 5 (가) · 6 (가). 위임 원문(사람) «Q-605~608 병렬 열기 — 위임(사슬 승인 포함) · 묶음 셋 권고대로 · 옛 작업자 보관»(2026-12-13) — 이 승인은 그 위임에 따른 조정 쪽 판단이다 · 맡긴 범위: 세 묶음 안의 aas 결정과 사슬 문서 승인 · 다른 저장소 · 되돌릴 수 없는 명령 · 공개는 위임 밖 |
+| **이 걸음** | 계획 승인됨(2026-12-13 · 착수 커밋 `b2cc6adbf` · 계획 커밋 `2ce0eef78`) — 장부 번호와 «착수 들이기 시작» 을 기다린다 · 그 뒤 착수 들이기 → `SyRS`(멈춤 «Q-608 SyRS 승인») → `SDD`(멈춤 «Q-608 SDD 승인») → skill 둘 → 들이기(가 다음 차례) |
 | **변경 대상** | 계획 단계 — `documents/Works/coordinator_report_review_q608/work_plan.md` · `documents/Works/coordinator_report_review_q608/work_task.md` · `documents/Works/coordinator_report_review_q608/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>`SyRS` 층(물음 3 (가)일 때) — `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md`(요구 하나 신설) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행) · `documents/SyRS/CHANGELOG.md` · 생성물 `documents/Traceability.md`.<br>`SDD` 층 — `documents/SDD/030_SDD_skills/055_coordinate.md`(`DD-SK-02` · `DD-SK-03` · `DD-SK-07`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · 신선도 기준선 `documents/.doc_provenance.json`(층 뒤 한 번).<br>skill — `skills/doc-coordinate/SKILL.md`([doc-coordinate §3]<!--r685641054517--> 지시서 꼴 · [doc-coordinate §5]<!--r862927422525--> · [doc-coordinate §6]<!--r261081563959--> · [doc-coordinate §7]<!--r662659247304--> · 함정 표) · `skills/doc-work/references/worker_side.md`(«그 걸음을 마쳤다» · «사슬 문서에서 멈췄다» 행).<br>Phase(물음 5 (가)일 때) — 새 `documents/Implementation/skills/doc_procedure/feature_task/phase_<장부 번호>.md` · 생성물 `documents/Implementation/skills/doc_procedure/feature_task.md`.<br>`OCD`(물음 4 (나)일 때만) — `documents/OCD/000_OCD_ai_agent_skills/070_work_split.md`.<br>닫기 · 들이기 — 이 폴더 셋 · `documents/Project_Task.md`(«진행 중» 지움 · 물음 1 (가)면 새 대기열 행) · 새 완료 항목 `documents/Project_Task/completed_871_900/entry_<날짜>_q608_coordinator_report_review.md` · `documents/Project_Task/completed_871_900.md` · 생성물 `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md` · `documents/Traceability.md` — `Q-608` 닻(`710578576053`)을 가리키는 곳은 2026-12-13 조회에서 0 건이다(`gen_tags --context r710578576053` · 닫기 직전에 다시 조회) |
 | **제공 · 필요** | 제공 — 보고의 줄 머리 `해석:` · `근거:` · 옮김 표지 `작업자 해석 · 미확인` · 필요 — 없다(도구를 고치지 않는다) |
 | **사슬 항목** | 요구 하나 신설(물음 3 (가) · 번호는 장부) · 설계 항목 고침 `DD-SK-02` · `DD-SK-03` · `DD-SK-07` · `OC` 없음(물음 4) · `IT` 없음 |
@@ -146,6 +147,8 @@ tag: t414233994130
 **답의 예**: «aas 묶음 다 계획 승인 — 여섯 다 권고대로» · 바꿀 물음이 있으면 «… — 2 (나) · 나머지 권고대로».
 
 ## 변경이력
+
+- **2026-12-13 (3차)** — 계획 승인을 적었다 — 머리글 «승인» 행 · «이 걸음» · 조정자 AI 세션 «aas 묶음 다 계획 승인 — 여섯 다 권고대로(위임)»(Claude Opus 5.5).
 
 - **2026-12-13 (2차)** — 계획 본문 — 목적과 근거 다시 보기 · 규칙 넷의 초안 · 사슬 판정 · 작업 차례 · 판 예측 · 위험 · 물음 여섯(Claude Opus 5.5).
 

@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 조정자 AI 세션이 작업자 AI 세션의 보고를 더 비판적으로 검토하게 한다(`Q-608`) | 착수 — 다음 멈춤 «aas 묶음 다 계획 승인» | [진척](Works/coordinator_report_review_q608/work_task.md)<!--r406550780990--> |
 | `SyRS` 요구 · 검증 칸의 «설계 낱말» 가르기 — 묶음 나(`Q-605`) | 계획 — 다음 멈춤 «aas 묶음 나 계획 승인» | [진척](Works/syrs_design_words_q605/work_task.md)<!--r137613734775--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
@@ -60,6 +59,7 @@ tag: t589388193006
 | [Q-601]<!--t890352369025--> | **저장소마다 처음 정리를 한다** — 매 턴 표면 검토를 멈춘 저장소마다 새 작업자 AI 세션 하나가 `check_surface.py --full` 로 사슬 문서 전체를 묻고 «꼴만» 그 자리에서 고친다 · 낱말 차이로 뜻이 안 바뀐 것을 보인다 · 저장소마다 멈춤 한 번(`ai_agent_skills` 는 조정자 AI 세션 · 그 밖은 사람) · 들일 때 `surface_review_pause` 의 `until` 을 들인 날 + 28일로 적고 커밋에 `Surface sweep:` 표지 | **트리거: 단계 0([889차](Project_Task/completed_871_900/entry_2026-12-12_q600_surface_review_pause.md)<!--r509762029794-->)이 들어간 뒤 · 그 저장소에 열린 작업 묶음이 없을 때 — 사람이 연다.**<br>**진행: `md_to_video` 끝 · `ai_agent_skills` 끝([891차](Project_Task/completed_871_900/entry_2026-12-13_q601_surface_sweep_aas.md)<!--r869784298166--> · 2026-12-13) — 남은 저장소: `triangle_game` → `cloudflare_proj` → `energy_tower` → `supabase2` · `firebase_proj`.**<br>**처음 정리가 밀리면 사람에게 알린다** — `{"until": null}` 은 끝 날이 없어 «처음 정리 전» 인 채 굳을 수 있다.<br>**차례**: `md_to_video` → `ai_agent_skills` → `triangle_game` → `cloudflare_proj` → `energy_tower` → `supabase2` · `firebase_proj`.<br>**근거**: [ADR-0048](Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764--> |
 | [Q-602]<!--t787584408617--> | **4주 동안 2주마다 주기 검토를 한다** — 처음 정리 뒤 새 작업자 AI 세션 하나가 맥락 없이 «지난 검토 뒤 바뀐 줄» 만 묻고 고친다 · 저장소마다 요일을 엇갈린다(`ai_agent_skills` 는 이틀) · 회차마다 바뀐 줄 수 · 지적 · 고친 수를 적는다 | **트리거: 그 저장소의 처음 정리(`Q-601`)가 들어간 뒤 — 사람이 연다.** `ai_agent_skills` 는 찼다([891차](Project_Task/completed_871_900/entry_2026-12-13_q601_surface_sweep_aas.md)<!--r869784298166--> · 2026-12-13). 그 저장소에 작업 묶음이 열려 있으면 미룬다.<br>**근거**: [ADR-0048](Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764--> |
 | [Q-603]<!--t169411816223--> | **실험 끝에 다시 판정한다** — 주기 검토의 값을 재어 매 턴 검토를 되살릴지 · 주기를 굳힐지 · 바꿀지 사람이 정한다. 문턱 X(바뀐 줄 100 당 지적)는 단계 2 첫 회차 전에 사람이 정하고 잰 뒤 바꾸지 않는다 | **트리거: 그 저장소의 `until` 이 지나 hook 이 «다시 판정할 차례» 를 낼 때 — 사람이 연다.**<br>**근거**: [ADR-0048](Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764--> |
+| [Q-609]<!--t726767760241--> | **조정 회차마다 «짚음 / 놓침 / 지적 없음» 을 남겨 보고 검토 규칙의 값을 잰다** — 멈춤마다 조정자 AI 세션이 내용 지적을 냈나(짚음) · 뒤에 드러난 틀림을 지나쳤나(놓침) · 지적이 없었나를 센다(count — 한 멈춤에 하나) · [893차](Project_Task/completed_871_900/entry_2026-12-13_q608_coordinator_report_review.md)<!--r710578576053--> 의 «해석 · 근거» 꼴과 결론 없는 확인이 놓침을 줄이나를 본다 | **트리거: 사람이 정할 때** — 먼저 «누가 어디에 쓰나» 가 풀려야 한다: 조정자 AI 세션은 저장소에 쓰지 않고, 작업자 AI 세션은 조정자가 무엇을 짚었는지 다 보지 못한다.<br>**근거**: 893차의 [계획서](Works/coordinator_report_review_q608/work_plan.md)<!--r414233994130--> 물음 1 (가) |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 
@@ -71,7 +71,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **871~900차** | 2026-12-10 ~ | 22 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
+| **871~900차** | 2026-12-10 ~ | 23 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
 | 841~870차 | 2026-12-03 ~ 12-10 | 30 — 찼다 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |

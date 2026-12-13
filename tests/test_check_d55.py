@@ -596,3 +596,45 @@ def test_후보가_없으면_이력을_묻지_않는다(tmp_path, monkeypatch):
     _add(task, _row(12, "333333333333"))
     assert _run(tmp_path) == []
     assert calls == []
+
+
+# ── 착수가 맨 위 번호를 걷어 발급 최대가 내려간 경우 — «건너뛰었다» 쪽도 이력을 묻는다 (조정자 지적 · 2026-12-13) ──
+#   맨 위 둘(`Q-11` · `Q-12`)을 걷고 위 하나만 이어받으면 커밋된 판의 발급 최대는 `Q-10` 이라
+#   `Q-12` 가 «건너뛰었다» 로 울었다 — «되돌아갔다» 후보에만 이력을 물었기 때문이다.
+
+def _kickoff_top_two(root: Path) -> Path:
+    """발급 최대 `Q-12` 인 저장소에서 착수 커밋이 `Q-11` · `Q-12` 예정 행을 걷고 사전을 다시 만든다."""
+    task = _seed(root, KICK, LF.join(_dict_row(a, n) for a, n in KICK_DICT))
+    _drop(task, "222222222222")
+    _drop(task, "333333333333")
+    _dict(root, KICK_DICT[0])
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "kickoff")
+    return task
+
+
+def test_맨_위를_걷은_뒤_위_번호만_이어받아_닫아도_조용하다(tmp_path):
+    _kickoff_top_two(tmp_path)
+    _dict(tmp_path, KICK_DICT[0], KICK_DICT[2])
+    assert _run(tmp_path) == []
+
+
+def test_맨_위를_걷은_뒤_위_번호만_같은_닻으로_다시_써도_조용하다(tmp_path):
+    task = _kickoff_top_two(tmp_path)
+    _add(task, _row(12, "333333333333"))
+    assert _run(tmp_path) == []
+
+
+def test_이어받은_번호가_발급_최대를_올려_그_다음_새_번호를_받는다(tmp_path):
+    """이력에 `Q-12` 가 있으면 `Q-12` 까지는 발급된 것이다 — 그 다음 `Q-13` 은 이어진다."""
+    task = _kickoff_top_two(tmp_path)
+    _dict(tmp_path, KICK_DICT[0], KICK_DICT[2])
+    _add(task, _row(13, "444444444444"))
+    assert _run(tmp_path) == []
+
+
+def test_맨_위를_걷은_뒤라도_이력에_없던_닻으로_위_번호를_쓰면_그대로_운다(tmp_path):
+    task = _kickoff_top_two(tmp_path)
+    _add(task, _row(12, "919191919191"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and out[0].name == NOT_NEXT and SKIPPED in out[0].message

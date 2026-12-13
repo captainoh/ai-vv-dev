@@ -1919,13 +1919,27 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     #    앞 번호가 뒤 번호보다 늦게 들어오면 발급 최대 이하로 보인다 — «되돌아갔다» 로 울지 않는다.
     #    «이 가지 몫» 인지는 보지 않는다 — 다른 가지 몫은 들이기 검사(`number_ledger.py check`)가 오류로 막는다.
     ledger_low = {n for n in ledger if n <= top and n not in prev}
-    # 🔴 커밋된 판에 없어도 «그 이력» 의 예정 행에 같은 «번호 · 닻» 이 있던 것은 이어받은 것이다 ([SDD_RM §21.3]<!--r234337271269--> · Q-607).
+    # 🔴 커밋된 판에 없어도 Project_Task.md «이력» 에 같은 «번호 · 닻» 짝 글자가 있던 것은 이어받은 것이다 ([SDD_RM §21.3]<!--r234337271269--> · Q-607).
     #    병렬 묶음의 착수 커밋이 예정 행을 먼저 지우면 닫기 때 그 닻은 이력에만 남는다 — 커밋된 판 한 장만 보면
-    #    닫기가 이어받은 닻을 «되돌아갔다» 로 읽었다(2026-12-13 `md_to_video` `Q-225`). 장부 `history_closed` 와 같은 자리다.
+    #    닫기가 이어받은 닻을 «되돌아갔다» 로 읽었다(2026-12-13 md_to_video 의 `Q-225` · aas 대기열 `Q-607`). 장부 `history_closed` 와 같은 자리다.
     #    짝으로 찾으므로 옛 행의 «번호» 를 바꾼 줄은 종전대로다. 울려는 후보에만 묻는다 — 평소 회차는 0 회다.
     #    git 이 답하지 못하면 그 후보는 그대로 운다.
+    # 🔴 «건너뛰었다» 후보도 묻는다 — 착수가 맨 위 번호를 걷으면 커밋된 판의 발급 최대가 내려가
+    #    이어받은 번호가 그 위로 떨어진다(2026-12-13 조정자 재현). 이어받은 번호는 이력에서 발급된 것이라
+    #    발급 최대를 그 번호까지 올린다 — 발급은 차례로 하므로 그 아래도 이미 발급됐다.
+    def _run_on(base: int, nums: set[int]) -> set[int]:
+        got, nx = set(), base + 1
+        for k in sorted(nums):
+            if k != nx:
+                break
+            got.add(k)
+            nx += 1
+        return got
+
+    ok0 = _run_on(top, {n for _, n in fresh + closed if n > top} | issued_elsewhere)
     doubt = [(w, i, n) for w, items in (("줄", fresh), ("사전", closed)) for i, n in items
-             if n <= top and n not in ledger_low]
+             if (n <= top and n not in ledger_low) or (n > top and n not in ok0)]
+    inherited_top = top
     if doubt:
         try:
             from number_ledger import in_history  # noqa: PLC0415
@@ -1935,13 +1949,12 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
             root, f"[Q-{n}]<!--t{anchor_of[(w, i, n)]}-->", "HEAD", (rels[0],))}
         fresh = [(i, n) for i, n in fresh if ("줄", i, n) not in inherited]
         closed = [(i, n) for i, n in closed if ("사전", i, n) not in inherited]
-    ok: set[int] = set()
-    nxt = top + 1
-    for n in sorted({n for _, n in fresh + closed if n > top} | issued_elsewhere):
-        if n != nxt:
-            break                                  # 첫 빈틈 — 그 뒤는 전부 건너뛴 것이다
-        ok.add(n)
-        nxt += 1
+        inherited_top = max([top] + [n for _, _, n in inherited])
+    # 이어받은 번호가 발급 최대를 올리면 그 위로 다시 잇는다 — 앞서 이어진 번호(ok0)는 그대로 받는다.
+    ok: set[int] = set(ok0)
+    top = inherited_top
+    ok |= _run_on(top, {n for _, n in fresh + closed if n > top} | issued_elsewhere)
+    nxt = max([top, *ok]) + 1                      # 첫 빈틈 — 그 뒤는 전부 건너뛴 것이다
     # 🔴 같은 번호를 두 줄에 쓰면 «둘째 줄부터» 운다 ([SDD_RM §21.3]<!--r234337271269--> · Q-277).
     #    이어짐 판정은 번호를 집합으로 다뤄 중복을 함께 받는다 — 그래서 따로 센다.
     #    처음 줄은 이어짐 판정에 맡긴다. 되돌아간 번호(≤ 발급 최대)는 이미 줄마다 우므로 뗀다.
@@ -1950,7 +1963,7 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
     first: dict[int, tuple[str, int]] = {}     # 번호 → (자리, 줄) — 자리는 "사전" | "줄"
     dup: dict[tuple[str, int], tuple[str, int]] = {}   # 둘째 이후 → 먼저 쓴 곳
     for where, i, n in [("사전", i, n) for i, n in closed] + [("줄", i, n) for i, n in fresh]:
-        if n <= top and n not in ledger_low:      # 장부가 발급한 작은 번호는 중복 셈에 든다
+        if n <= top and n not in ledger_low and n not in ok:   # 장부가 발급한 작은 번호 · 이어진 번호는 중복 셈에 든다
             continue
         if n in first:
             dup[(where, i)] = first[n]

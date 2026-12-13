@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 장부 `check` 의 «계획 밖» 거짓 지적과 `검사 D55` 의 이어받은 번호 거짓 warning(`Q-606` · `Q-607`) | 작업 단계 — SDD 층 미커밋 · 멈춤 «aas 묶음 가 SDD 승인» | [진척](Works/ledger_false_warnings_q606_q607/work_task.md)<!--r559160198728--> |
+| 장부 `check` 의 «계획 밖» 거짓 지적과 `검사 D55` 의 이어받은 번호 거짓 warning(`Q-606` · `Q-607`) | 작업 단계 끝 — 다음은 들이기(조정자 «들이기 단계 시작» 뒤) | [진척](Works/ledger_false_warnings_q606_q607/work_task.md)<!--r559160198728--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

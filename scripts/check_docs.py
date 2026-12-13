@@ -1951,8 +1951,13 @@ def check_queue_issue(root: Path, docs_dir: Path) -> list[Finding]:
         closed = [(i, n) for i, n in closed if ("사전", i, n) not in inherited]
         inherited_top = max([top] + [n for _, _, n in inherited])
     # 이어받은 번호가 발급 최대를 올리면 그 위로 다시 잇는다 — 앞서 이어진 번호(ok0)는 그대로 받는다.
+    #    🔴 장부 번호는 올린 최대로 다시 가른다 — 옛 최대로 가른 채 두면 올린 최대 아래의 장부 번호가
+    #       이어짐을 끊거나(«건너뛰었다») 그 번호를 쓴 줄이 «되돌아갔다» 로 운다(2026-12-13 조정자 지적).
     ok: set[int] = set(ok0)
-    top = inherited_top
+    if inherited_top != top:
+        top = inherited_top
+        issued_elsewhere = {n for n in ledger if n > top}
+        ledger_low = {n for n in ledger if n <= top and n not in prev}
     ok |= _run_on(top, {n for _, n in fresh + closed if n > top} | issued_elsewhere)
     nxt = max([top, *ok]) + 1                      # 첫 빈틈 — 그 뒤는 전부 건너뛴 것이다
     # 🔴 같은 번호를 두 줄에 쓰면 «둘째 줄부터» 운다 ([SDD_RM §21.3]<!--r234337271269--> · Q-277).

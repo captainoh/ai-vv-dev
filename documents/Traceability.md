@@ -1,6 +1,6 @@
 ---
 type: traceability
-updated: 2026-12-12
+updated: 2026-12-13
 status: reviewed
 tag: t180225282494
 ---
@@ -27,7 +27,7 @@ tag: t180225282494
 | 단 | 항목 | 이어짐 | 끊김 |
 |---|---:|---:|---:|
 | OCD | 50 | 50 | 0 |
-| SyRS | 258 | 258 | 0 |
+| SyRS | 259 | 258 | 1 |
 | SDD | 187 | 187 | 0 |
 | Impl | 21 | 13 | 8 |
 | Test | 53 | — | — |
@@ -36,6 +36,7 @@ tag: t180225282494
 
 | 항목 | 어디서 멎나 |
 |---|---|
+| `SR-269` | SyRS — 아래가 받지 않았다 |
 | `Implementation/deploy/adapters` | Impl — 아래가 받지 않았다 |
 | `Implementation/deploy/public_export` | Impl — 아래가 받지 않았다 |
 | `Implementation/documentation_system/doc_rules` | Impl — 아래가 받지 않았다 |

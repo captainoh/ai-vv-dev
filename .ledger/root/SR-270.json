@@ -1,0 +1,9 @@
+{
+  "alias": "SR-270",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261213-4",
+  "issued_at": "2026-12-13T11:32:03",
+  "by": "local_ee049693-0a6a-4b8e-afd5-48f50dd796f8",
+  "purpose": "Q-608 (다) second check without the worker's conclusion for cause claims and delegated approvals"
+}

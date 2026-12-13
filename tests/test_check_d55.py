@@ -529,3 +529,164 @@ def test_이미_들어간_장부_번호에_새_닻은_그대로_운다(tmp_path)
     _add(task, _row(11, "611111111111"))
     out = _run(tmp_path)
     assert len(out) == 1 and out[0].name == ANCHOR and REISSUE in out[0].message
+
+
+# ── Q-607 — 착수 커밋이 먼저 걷은 예정 행의 닻을 닫기가 이어받는다 ([SDD_RM §21.3] · 2026-12-13) ──
+#   병렬 묶음은 착수 커밋에서 예정 행을 지운다 — 닫기 때 커밋된 판에는 그 닻이 없고 이력에만 남는다.
+#   `md_to_video` 묶음 «가» 가 `Q-225` 를 닫을 때 «되돌아갔다» 로 울었다.
+
+KICK = BASE + LF + _row(12, "333333333333")
+KICK_DICT = BASE_DICT + (("Q-12", "333333333333"),)
+CLOSED_NOT_NEXT = "D55.closed_queue_not_next"
+
+
+def _kickoff(root: Path) -> Path:
+    """발급 최대 `Q-12` 인 저장소에서 착수 커밋이 `Q-10` 예정 행을 걷고 사전을 다시 만든다."""
+    task = _seed(root, KICK, LF.join(_dict_row(a, n) for a, n in KICK_DICT))
+    _drop(task, "111111111111")
+    _dict(root, *KICK_DICT[1:])
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "kickoff")
+    return task
+
+
+def test_착수에서_걷은_닻을_닫기가_이어받으면_조용하다(tmp_path):
+    """★ Q-607 재현(계획서 2.2) — 사전에 다시 생긴 `Q-10` 행이 «되돌아갔다» 로 울었다."""
+    _kickoff(tmp_path)
+    _dict(tmp_path, *KICK_DICT)
+    assert _run(tmp_path) == []
+
+
+def test_착수에서_걷은_행을_같은_번호_같은_닻으로_다시_쓰면_조용하다(tmp_path):
+    """부분 완료 — 걷은 예정 행을 닫기에서 갱신해 남기는 길도 같은 원인이다."""
+    task = _kickoff(tmp_path)
+    _add(task, _row(10, "111111111111"))
+    assert _run(tmp_path) == []
+
+
+def test_이력의_닻이라도_번호를_바꾸면_종전대로_운다(tmp_path):
+    """이력은 «번호 · 닻» 짝으로 찾는다 — 옛 행의 번호를 바꾼 줄은 종전 판정이다."""
+    task = _kickoff(tmp_path)
+    _add(task, _row(9, "111111111111"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and out[0].name == NOT_NEXT and BACK in out[0].message
+
+
+def test_이력에_없던_새_닻으로_옛_번호를_닫으면_그대로_운다(tmp_path):
+    _kickoff(tmp_path)
+    _dict(tmp_path, *KICK_DICT[1:], ("Q-10", "919191919191"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and out[0].name == CLOSED_NOT_NEXT
+
+
+def test_git_이_이력을_답하지_못하면_그대로_운다(tmp_path, monkeypatch):
+    import number_ledger as L
+    _kickoff(tmp_path)
+    _dict(tmp_path, *KICK_DICT)
+    monkeypatch.setattr(L, "in_history", lambda *a, **k: None)
+    out = _run(tmp_path)
+    assert len(out) == 1 and out[0].name == CLOSED_NOT_NEXT
+
+
+def test_후보가_없으면_이력을_묻지_않는다(tmp_path, monkeypatch):
+    import number_ledger as L
+    calls = []
+    monkeypatch.setattr(L, "in_history", lambda *a, **k: calls.append(a) or False)
+    task = _seed(tmp_path, BASE)
+    _add(task, _row(12, "333333333333"))
+    assert _run(tmp_path) == []
+    assert calls == []
+
+
+# ── 착수가 맨 위 번호를 걷어 발급 최대가 내려간 경우 — «건너뛰었다» 쪽도 이력을 묻는다 (조정자 지적 · 2026-12-13) ──
+#   맨 위 둘(`Q-11` · `Q-12`)을 걷고 위 하나만 이어받으면 커밋된 판의 발급 최대는 `Q-10` 이라
+#   `Q-12` 가 «건너뛰었다» 로 울었다 — «되돌아갔다» 후보에만 이력을 물었기 때문이다.
+
+def _kickoff_top_two(root: Path) -> Path:
+    """발급 최대 `Q-12` 인 저장소에서 착수 커밋이 `Q-11` · `Q-12` 예정 행을 걷고 사전을 다시 만든다."""
+    task = _seed(root, KICK, LF.join(_dict_row(a, n) for a, n in KICK_DICT))
+    _drop(task, "222222222222")
+    _drop(task, "333333333333")
+    _dict(root, KICK_DICT[0])
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "kickoff")
+    return task
+
+
+def test_맨_위를_걷은_뒤_위_번호만_이어받아_닫아도_조용하다(tmp_path):
+    _kickoff_top_two(tmp_path)
+    _dict(tmp_path, KICK_DICT[0], KICK_DICT[2])
+    assert _run(tmp_path) == []
+
+
+def test_맨_위를_걷은_뒤_위_번호만_같은_닻으로_다시_써도_조용하다(tmp_path):
+    task = _kickoff_top_two(tmp_path)
+    _add(task, _row(12, "333333333333"))
+    assert _run(tmp_path) == []
+
+
+def test_이어받은_번호가_발급_최대를_올려_그_다음_새_번호를_받는다(tmp_path):
+    """이력에 `Q-12` 가 있으면 `Q-12` 까지는 발급된 것이다 — 그 다음 `Q-13` 은 이어진다."""
+    task = _kickoff_top_two(tmp_path)
+    _dict(tmp_path, KICK_DICT[0], KICK_DICT[2])
+    _add(task, _row(13, "444444444444"))
+    assert _run(tmp_path) == []
+
+
+def test_맨_위를_걷은_뒤라도_이력에_없던_닻으로_위_번호를_쓰면_그대로_운다(tmp_path):
+    task = _kickoff_top_two(tmp_path)
+    _add(task, _row(12, "919191919191"))
+    out = _run(tmp_path)
+    assert len(out) == 1 and out[0].name == NOT_NEXT and SKIPPED in out[0].message
+
+
+# ── 발급 최대를 올린 뒤 장부 번호를 다시 가른다 (조정자 지적 · 2026-12-13) ──
+#   옛 최대로 가른 장부 집합이 남으면, 올린 최대 아래의 장부 번호가 이어짐을 끊거나 «되돌아갔다» 로 운다.
+
+TOP4 = KICK + LF + _row(13, "444444444444")
+TOP4_DICT = KICK_DICT + (("Q-13", "444444444444"),)
+
+
+def _kickoff_top_three(root: Path) -> Path:
+    """발급 최대 `Q-13` 인 저장소에서 착수 커밋이 `Q-11` ~ `Q-13` 예정 행을 걷고 사전을 다시 만든다."""
+    task = _seed(root, TOP4, LF.join(_dict_row(a, n) for a, n in TOP4_DICT))
+    for num in ("222222222222", "333333333333", "444444444444"):
+        _drop(task, num)
+    _dict(root, TOP4_DICT[0])
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "kickoff")
+    return task
+
+
+def test_최대를_올린_뒤_그_아래_장부_번호가_새_번호를_막지_않는다(tmp_path):
+    task = _kickoff_top_three(tmp_path)
+    _ledger(tmp_path, 12)
+    _dict(tmp_path, TOP4_DICT[0], TOP4_DICT[3])
+    _add(task, _row(14, "555555555555"))
+    assert _run(tmp_path) == []
+
+
+def test_최대를_올린_뒤_그_아래_장부_번호는_되돌아갔다가_아니다(tmp_path):
+    task = _kickoff_top_three(tmp_path)
+    _ledger(tmp_path, 12)
+    _dict(tmp_path, TOP4_DICT[0], TOP4_DICT[3])
+    _add(task, _row(12, "929292929292"))
+    assert _run(tmp_path) == []
+
+
+def test_건너뛰었다_후보에서_이력이_답하지_못하면_그대로_운다(tmp_path, monkeypatch):
+    import number_ledger as L
+    _kickoff_top_two(tmp_path)
+    _dict(tmp_path, KICK_DICT[0], KICK_DICT[2])
+    monkeypatch.setattr(L, "in_history", lambda *a, **k: None)
+    out = _run(tmp_path)
+    assert len(out) == 1 and out[0].name == CLOSED_NOT_NEXT and SKIPPED in out[0].message
+
+
+def test_최대를_올린_뒤에도_같은_번호_둘째_줄은_운다(tmp_path):
+    task = _kickoff_top_two(tmp_path)
+    _dict(tmp_path, KICK_DICT[0], KICK_DICT[2])
+    _add(task, _row(13, "444444444444"))
+    _add(task, _row(13, "555555555555"))
+    out = _run(tmp_path)
+    assert [f.name for f in out] == [TWICE]

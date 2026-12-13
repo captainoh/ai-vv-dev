@@ -354,6 +354,7 @@ tag: t489237488650
 | `coordination_log_commit_message` | [작업 문서가 없는 조정 지시의 기록](coordination_log_commit_message/walkthrough.md)<!--r733965454448--> | 2026-10-29 |
 | `coordination_log_tool_commit` | [도구가 지은 마지막 커밋의 조정 기록](coordination_log_tool_commit/walkthrough.md)<!--r257068304995--> | 2026-10-30 |
 | `coordination_ops_w17` | [조정 운영 정비 · 일상 기본 가지 · 작업공간 지침 적재 여유(묶음 `W17`)](coordination_ops_w17/walkthrough.md)<!--r875204187065--> | 2026-11-14 |
+| `coordinator_report_review_q608` | [조정자 AI 세션이 작업자 AI 세션의 보고를 더 비판적으로 검토하게 한다 `Q-608`](coordinator_report_review_q608/walkthrough.md)<!--r995795169532--> | 2026-12-13 |
 | `crlf_write_fix` | [치환 도구의 `write_text()` 걷어내기](crlf_write_fix/walkthrough.md)<!--r439103977117--> | 2026-08-09 |
 | `cross_cutting_work_spec` | [「걸치는 작업」 규격](cross_cutting_work_spec/walkthrough.md)<!--r401879944824--> | 2026-08-14 |
 | `cross_repo_queue_ref` | [다른 저장소의 대기열 번호를 가리켜도 `검사 D6` 이 울지 않게 한다](cross_repo_queue_ref/walkthrough.md)<!--r719596096939--> | 2026-09-25 |
@@ -469,6 +470,7 @@ tag: t489237488650
 | `ledger_check_false_positive_q580_q581` | [장부 `check` 가 이미 있던 번호를 발급으로 읽지 않는다 `Q-580` · `Q-581`](ledger_check_false_positive_q580_q581/walkthrough.md)<!--r128912157362--> | 2026-12-10 |
 | `ledger_check_kickoff_anchor_q591` | [장부 check 가 착수 때 닻을 옮기지 않은 예정 행을 새 발급으로 읽는다 `Q-591`](ledger_check_kickoff_anchor_q591/walkthrough.md)<!--r253457002135--> | 2026-12-11 |
 | `ledger_edition_row_push_log_q567_q568` | [장부의 «판 올림 예측» 행 고르기 · 내보내기 알림의 남는 값 `Q-567` · `Q-568`](ledger_edition_row_push_log_q567_q568/walkthrough.md)<!--r399236633967--> | 2026-12-05 |
+| `ledger_false_warnings_q606_q607` | [장부 `check` 의 «계획 밖» 거짓 지적과 `검사 D55` 의 이어받은 번호 거짓 warning `Q-606` · `Q-607`](ledger_false_warnings_q606_q607/walkthrough.md)<!--r104564573448--> | 2026-12-13 |
 | `ledger_form_q476` | [장부 설계의 명령 표 · 장부 나무가 «승인된 꼴» 인지 정한다](ledger_form_q476/walkthrough.md)<!--r811041459573--> | 2026-11-19 |
 | `ledger_new_feature_q518` | [번호 장부가 새 Feature 의 첫 Phase 를 발급한다](ledger_new_feature_q518/walkthrough.md)<!--r120211597685--> | 2026-11-20 |
 | `ledger_phase_folder_q491` | [묶음 계획서 «변경 대상» 에 번호 받을 Phase 를 폴더로 적는다](ledger_phase_folder_q491/walkthrough.md)<!--r308615578366--> | 2026-11-19 |
@@ -728,6 +730,7 @@ tag: t489237488650
 | `sync_refs_scope_q565` | [참조 맞추기의 범위 `Q-565`](sync_refs_scope_q565/walkthrough.md)<!--r997705376123--> | 2026-12-05 |
 | `syrs_011_split` | [SyRS `011_compliance_watch` 나누기](syrs_011_split/walkthrough.md)<!--r523664163663--> | 2026-11-26 |
 | `syrs_changelog_split` | [`SyRS` 변경이력 분리](syrs_changelog_split/walkthrough.md)<!--r243325201963--> | 2026-08-08 |
+| `syrs_design_words_q605` | [`SyRS` 요구 · 검증 칸의 «설계 낱말» 가르기 `Q-605`](syrs_design_words_q605/walkthrough.md)<!--r292172000046--> | 2026-12-13 |
 | `syrs_flat_form_and_template_sync` | [`SyRS` 평면 형식 고정과 작성예시 정비](syrs_flat_form_and_template_sync/walkthrough.md)<!--r666715996646--> | 2026-09-11 |
 | `syrs_item_sections` | [`SyRS` 요구를 «소제목 절» 로 옮긴다](syrs_item_sections/walkthrough.md)<!--r580353892280--> | 2026-09-09 |
 | `syrs_layer_leak` | [요구 §1.1 의 하위층 참조를 걷는다](syrs_layer_leak/walkthrough.md)<!--r545047633186--> | 2026-09-03 |

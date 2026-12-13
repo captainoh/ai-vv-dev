@@ -1,0 +1,9 @@
+{
+  "alias": "Q-609",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261213-4",
+  "issued_at": "2026-12-13T11:11:21",
+  "by": "local_ee049693-0a6a-4b8e-afd5-48f50dd796f8",
+  "purpose": "Q-608 (라) measure review outcomes per stop — new queue row"
+}

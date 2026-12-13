@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-13
 status: draft
+tag: t170561417973
 ---
 
 # `SyRS` 요구 · 검증 칸의 «설계 낱말» 가르기 `Q-605` — 계획
@@ -33,7 +34,7 @@ status: draft
 | **계획 점검 물음 둘** | 바꾸는 진입점 · 명령을 설명하는 안내서 — 없다(문서 문장만) · 바꾸는 함수를 바꿔 끼우는 시험 — 없다 |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261213-3` · 가지 `aas-worker-20261213-3` · 바탕 `94155b0c9` · 함께 열린 aas 묶음 가(`Q-606`+`Q-607` · `number_ledger.py` · `check_docs.py`) · 다(`Q-608` · `skills/doc-coordinate` · `SDD/030_SDD_skills/055_coordinate.md`) — 들이기 차례 가 → 다 → 나 |
 | **자리 판정** | `doc-place` 1-b단계 — «이 작업으로 그것이 종료되는가» 에 예(줄을 한 번 가르고 고치면 닫힌다) → `Works/` · 작업 문서가 놓이는 자리는 하나라 조율형이 아니다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r137613734775--> · 결과는 [walkthrough](walkthrough.md)<!--r292172000046--> |
 | **작성** | 2026-12-13 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---

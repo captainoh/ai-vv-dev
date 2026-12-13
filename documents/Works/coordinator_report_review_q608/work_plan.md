@@ -17,12 +17,12 @@ tag: t414233994130
 | **대기열** | `Q-608` — 착수 때(2026-12-13) 예정 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 등록 때의 행 전문은 커밋 `94155b0c9` 의 `documents/Project_Task.md` 가 갖는다 |
 | **승인** | 2026-12-13 · 조정자 AI 세션 «aas 묶음 다 계획 승인 — 여섯 다 권고대로(위임)» — 물음 1 (가) · 2 (가) · 3 (가) · 4 (가) · 5 (가) · 6 (가). 위임 원문(사람) «Q-605~608 병렬 열기 — 위임(사슬 승인 포함) · 묶음 셋 권고대로 · 옛 작업자 보관»(2026-12-13) — 이 승인은 그 위임에 따른 조정 쪽 판단이다 · 맡긴 범위: 세 묶음 안의 aas 결정과 사슬 문서 승인 · 다른 저장소 · 되돌릴 수 없는 명령 · 공개는 위임 밖 |
 | **이 걸음** | 계획 승인됨(2026-12-13 · 착수 커밋 `b2cc6adbf` · 계획 커밋 `2ce0eef78`) — 장부 번호와 «착수 들이기 시작» 을 기다린다 · 그 뒤 착수 들이기 → `SyRS`(멈춤 «Q-608 SyRS 승인») → `SDD`(멈춤 «Q-608 SDD 승인») → skill 둘 → 들이기(가 다음 차례) |
-| **변경 대상** | 계획 단계 — `documents/Works/coordinator_report_review_q608/work_plan.md` · `documents/Works/coordinator_report_review_q608/work_task.md` · `documents/Works/coordinator_report_review_q608/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>`SyRS` 층 — `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md`(요구 하나 신설) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행) · `documents/SyRS/CHANGELOG.md` · 생성물 `documents/Traceability.md`.<br>`SDD` 층 — `documents/SDD/030_SDD_skills/055_coordinate.md`(`DD-SK-02` · `DD-SK-03` · `DD-SK-07`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · 신선도 기준선 `documents/.doc_provenance.json`(층 뒤 한 번).<br>skill — `skills/doc-coordinate/SKILL.md`([doc-coordinate §3]<!--r685641054517--> 지시서 꼴 · [doc-coordinate §5]<!--r862927422525--> · [doc-coordinate §6]<!--r261081563959--> · [doc-coordinate §7]<!--r662659247304--> · 함정 표) · `skills/doc-work/references/worker_side.md`(«그 걸음을 마쳤다» · «사슬 문서에서 멈췄다» 행).<br>Phase — 새 `documents/Implementation/skills/doc_procedure/feature_task/phase_322.md` · 생성물 `documents/Implementation/skills/doc_procedure/feature_task.md`.<br>닫기 · 들이기 — 이 폴더 셋 · `documents/Project_Task.md`(«진행 중» 지움 · 새 대기열 행 `Q-609`) · 새 완료 항목 `documents/Project_Task/completed_871_900/entry_<날짜>_q608_coordinator_report_review.md` · `documents/Project_Task/completed_871_900.md` · 생성물 `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md` · `documents/Traceability.md` — `Q-608` 닻(`710578576053`)을 가리키는 곳은 2026-12-13 조회에서 0 건이다(`gen_tags --context r710578576053` · 닫기 직전에 다시 조회) |
-| **제공 · 필요** | 제공 — 보고의 줄 머리 `해석:` · `근거:` · 옮김 표지 `작업자 해석 · 미확인` · 필요 — 없다(도구를 고치지 않는다) |
-| **사슬 항목** | 요구 하나 신설 `SR-269` · 설계 항목 고침 `DD-SK-02` · `DD-SK-03` · `DD-SK-07` · `OC` 없음(물음 4 (가)) · `IT` 없음 |
+| **변경 대상** | 계획 단계 — `documents/Works/coordinator_report_review_q608/work_plan.md` · `documents/Works/coordinator_report_review_q608/work_task.md` · `documents/Works/coordinator_report_review_q608/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · 착수 때 예정 행 지움).<br>`SyRS` 층 — `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/030_session_coord.md`(요구 하나 신설) · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(원천 표 한 행) · `documents/SyRS/CHANGELOG.md` · 생성물 `documents/Traceability.md`.<br>`SDD` 층 — `documents/SDD/030_SDD_skills/055_coordinate.md`(`DD-SK-02` · `DD-SK-03` · `DD-SK-07`) · `documents/SDD/030_SDD_skills.md`(진입 파일 `implements:` 에 `SR-269` · 작업 단계에 더함) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · 신선도 기준선 `documents/.doc_provenance.json`(층 뒤 한 번).<br>skill — `skills/doc-coordinate/SKILL.md`([doc-coordinate §3]<!--r685641054517--> 지시서 꼴 · [doc-coordinate §5]<!--r862927422525--> · [doc-coordinate §6]<!--r261081563959--> · [doc-coordinate §7]<!--r662659247304--> · 함정 표) · `skills/doc-work/references/worker_side.md`(«그 걸음을 마쳤다» · «사슬 문서에서 멈췄다» 행).<br>Phase — 새 `documents/Implementation/skills/doc_procedure/feature_task/phase_322.md` · 생성물 `documents/Implementation/skills/doc_procedure/feature_task.md`.<br>닫기 · 들이기 — 이 폴더 셋 · `documents/Project_Task.md`(«진행 중» 지움 · 새 대기열 행 `Q-609`) · 새 완료 항목 `documents/Project_Task/completed_871_900/entry_<날짜>_q608_coordinator_report_review.md` · `documents/Project_Task/completed_871_900.md` · 생성물 `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md` · `documents/Traceability.md` — `Q-608` 닻(`710578576053`)을 가리키는 곳은 2026-12-13 조회에서 0 건이다(`gen_tags --context r710578576053` · 닫기 직전에 다시 조회) |
+| **제공 · 필요** | 제공 — 보고의 줄 머리 `해석:` · `근거:` · 옮김 표지 `작업자 해석 · 미확인` · 옮김 · 승인 글의 줄 `결론 없는 확인:` · 필요 — 없다(도구를 고치지 않는다) |
+| **사슬 항목** | 요구 둘 신설 `SR-269` · `SR-270`(설계 멈춤에서 더함) · 설계 항목 고침 `DD-SK-02` · `DD-SK-03` · `DD-SK-07` · `OC` 없음(물음 4 (가)) · `IT` 없음 |
 | **판 올림 예측** | 안 올린다 — 6 절 |
 | **검사 무게** | 가볍다 — 코드를 고치지 않아 `check_all` 회귀 단계는 건너뛴다 · skill 을 고치므로 들이기에서 배포 대조(`TestDeployMatrix`)를 원래 작업 폴더에서 돈다 |
-| **필요한 번호** | 조정자 장부 발급(2026-12-13 · 가지 `aas-worker-20261213-4` · `reserve`) — 요구 `SR-269` · `skills/doc_procedure` Phase 322 · 대기열 `Q-609`((라) 측정 새 행 · 등록은 들이기 단계) · 완료 차수는 들이기 때 · 손으로 바꾸지 않는다 |
+| **필요한 번호** | 조정자 장부 발급(2026-12-13 · 가지 `aas-worker-20261213-4` · `reserve`) — 요구 `SR-269` · `SR-270`(설계 멈춤 뒤 더 받음) · `skills/doc_procedure` Phase 322 · 대기열 `Q-609`((라) 측정 새 행 · 등록은 들이기 단계) · 완료 차수는 들이기 때 · 손으로 바꾸지 않는다 |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261213-4` · 가지 `aas-worker-20261213-4` · 바탕 `94155b0c9` · 병렬 가지(묶음 다 — 가 `Q-606` · `Q-607` · 나 `Q-605` 와 함께 열림) |
 | **자리 판정** | `doc-place` 1단계 «한 작업의 산물» → `Works/` · 병렬 묶음의 계획 단계는 `Works/<issue>/` 에 둔다(규격 [묶음병렬]<!--r397045887537-->) |
 | **진척** | [work_task.md](work_task.md)<!--r406550780990--> · 결과는 [walkthrough](walkthrough.md)<!--r995795169532--> |
@@ -41,7 +41,7 @@ tag: t414233994130
   (라) 조정 기록에 멈춤마다 «짚음 / 놓침 / 지적 없음» 을 남겨 측정한다 — (가) 뒤에.
 - 조정 쪽 권고(등록 때): (가)+(나) 규칙 · (다)는 원인 주장과 사슬 멈춤에만 · (라)는 나중.
 - 고칠 자리 후보: `skills/doc-coordinate` · 설계 [DD-SK-03]<!--r486446433449-->(보고할 것 칸) · 설계 [DD-SK-07]<!--r810316584678-->(내용 검토).
-- 근거: 2026-12-13 `조정자_2026-12-13` 세션이 받은 작업자 보고 29건을 멈춤마다 갈랐다 — 짚음 4 · 놓침 1(`Q-601` 재회차 원인을 작업자 해석 그대로 옮김) · 작업자가 조정자 사실을 바로잡음 1 · 셈 틀림 2. 내용 지적은 모두 코드 · 기록을 연 자리, 놓침은 근거를 열지 않은 자리였다.
+- 근거: 2026-12-13 `조정자_2026-12-13` 세션이 받은 작업자 보고 29건을 멈춤마다 갈랐다 — 짚음 4 · 놓침 1(`Q-601` 재회차 원인을 작업자 해석 그대로 옮김) · 작업자가 조정자 사실을 바로잡음 1 · 셈 틀림 2(하나는 작업자 AI 세션의 셈 · 하나는 조정자 AI 세션이 지시에 적은 셈 — 2026-12-13 조정자 정정). 내용 지적은 모두 코드 · 기록을 연 자리, 놓침은 근거를 열지 않은 자리였다.
 - 트리거: 사람이 열 때 · (나)는 조정자 AI 세션이 2026-12-13 부터 규칙 없이 이미 지킨다.
 
 **사람의 원문**(2026-12-13 · 조정자 전달): «Q-605~608 병렬 열기 — 위임(사슬 승인 포함) · 묶음 셋 권고대로 · 옛 작업자 보관» · 등록 «비판 검토 Q-608 등록할 것.».
@@ -61,7 +61,7 @@ tag: t414233994130
 | 대기열 행의 주장 | 다시 본 것 | 판정 |
 |---|---|---|
 | 놓침의 실제 원인 하나는 `gen_surface_prompt.py` 87행 «최대 3개» | `scripts/gen_surface_prompt.py:87` — «근거가 여럿이면 최대 3개를 적되 …» | 맞다 |
-| 보고 29건 · 짚음 4 · 놓침 1 · 바로잡음 1 · 셈 틀림 2 | 조정자 AI 세션의 대화 기록 — 이 작업자 AI 세션은 열 수 없다 | 미확인 — 조정자 AI 세션이 센 수로 둔다 |
+| 보고 29건 · 짚음 4 · 놓침 1 · 바로잡음 1 · 셈 틀림 2(하나는 조정자 AI 세션의 셈) | 조정자 AI 세션의 대화 기록 — 이 작업자 AI 세션은 열 수 없다 | 미확인 — 조정자 AI 세션이 센 수로 둔다 |
 
 - 해석: 근거가 «코드를 연 자리에서 지적이 나오고 열지 않은 자리에서 놓쳤다» 는 한 날의 29건이라 규칙의 크기를 정하기엔 작다 — 그래서 (라) 측정을 묻는 물음 1 이 있다.
   근거: 대기열 행의 «근거와 세는 규칙» 칸(커밋 `94155b0c9`) · 확신도: 추정이다.
@@ -147,6 +147,12 @@ tag: t414233994130
 **답의 예**: «aas 묶음 다 계획 승인 — 여섯 다 권고대로» · 바꿀 물음이 있으면 «… — 2 (나) · 나머지 권고대로».
 
 ## 변경이력
+
+- **2026-12-13 (7차)** — §2 근거 줄과 근거 확인 표의 «셈 틀림 2» 에 «하나는 조정자 AI 세션의 셈» 을 밝혔다 — 조정자 정정(«… 하나를 잘못 넣은 수다») · 조정자 AI 세션 «aas 묶음 다 SDD 승인 — … 계획서 §2 의 «셈 틀림 2» 도 이때 함께 고친다»(Claude Opus 5.5).
+
+- **2026-12-13 (6차)** — 머리글 «사슬 항목» · «필요한 번호» · «제공 · 필요» 에 `SR-270` 과 줄 `결론 없는 확인:` — 설계 멈춤에서 결론 없는 하위 agent 검토가 «결론 없는 다시 묻기» 규칙이 `SR-269` 를 넘었다고 짚어 요구를 하나 더 세웠다 · 조정자 AI 세션 «aas 묶음 다 SDD — 아직 승인하지 않는다. …(위임 · 조정 쪽 판단)»(Claude Opus 5.5).
+
+- **2026-12-13 (5차)** — «변경 대상» `SDD` 층 줄에 진입 파일 `documents/SDD/030_SDD_skills.md` 를 더했다 — 이행 선언에 `SR-269` 행을 넣으면 그 `implements:` 와 갈려 `검사 D33` 이 운다 · 조정자 AI 세션 «aas 묶음 다 계획 밖 — 진입 파일 implements 더함 승인(위임 · 조정 쪽 판단)»(Claude Opus 5.5).
 
 - **2026-12-13 (4차)** — 장부 번호를 적었다 — `SR-269` · Phase 322 · `Q-609` · 승인된 답에 따라 «변경 대상» 의 조건 갈래를 걷고 `OCD` 경로를 뺐다(물음 4 (가)) · 조정자 AI 세션 «장부 번호 셋을 준다»(Claude Opus 5.5).
 

@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-12-04
+updated: 2026-12-13
 status: reviewed
 tag: t522656490288
 source:
@@ -287,6 +287,9 @@ hooks/hooks.json  (SoT · Claude 가 그대로 읽는다)
 | 2 | **`Stop`** | 문서 검토·순서·이행 환기. **세 harness 에 다 있다**(2026-09-11 기준) |
 | 3 | `SessionStart` | 값어치가 낮다(2026-09-11 사용자 판정) |
 | 4 | `SessionEnd` | **거의 안 쓰인다.** Antigravity 에는 **없다**(2026-09-11 기준) — `SyRS §4.1` 이 그 사실을 갖는다 |
+
+**값어치는 1 · 2(`PostToolUse` · `Stop`)에 몰려 있고, 세션 경계(3 · 4)는 빠져도 손실이 작다**(2026-09-11 사용자 판정).
+[SR-112]<!--r619101777141--> 는 «이벤트마다 무게가 다르다» 만 갖고, 어느 쪽인지는 이 표가 갖는다(2026-12-13 · `Q-605`).
 
 **Antigravity 에는 `SessionStart` 가 없다(2026-11-10 기준) — `PreInvocation` 첫 호출로 근사한다.**
 

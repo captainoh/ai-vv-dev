@@ -1,6 +1,6 @@
 ---
 type: sdd
-updated: 2026-12-04
+updated: 2026-12-13
 status: draft
 tag: t438441711682
 source:
@@ -97,7 +97,7 @@ source:
 
 #### 다른 harness
 
-**미정**(2026-11-12) — Codex · Antigravity 에서 이 hook 을 세울지. 지금 동작: Claude 에서만 막힌다 — Codex 변환(`adapters/claude_hooks_to_codex`)은 이 항목을 옮기지만 매처 `Bash|PowerShell` 이 그 harness 의 셸 도구 이름과 맞지 않아 걸리지 않고, Antigravity 변환(`adapters/claude_hooks_to_antigravity`)은 `PreToolUse` 를 모르는 이벤트로 버린다.
+**미정**(2026-11-12) — Codex · Antigravity 에서 이 hook 을 세울지 · 세운다면 언제(어느 차례에) 세울지. 지금 동작: Claude 에서만 막힌다 — Codex 변환(`adapters/claude_hooks_to_codex`)은 이 항목을 옮기지만 매처 `Bash|PowerShell` 이 그 harness 의 셸 도구 이름과 맞지 않아 걸리지 않고, Antigravity 변환(`adapters/claude_hooks_to_antigravity`)은 `PreToolUse` 를 모르는 이벤트로 버린다.
 갈림: 의도라면(두 harness 에서도 막는다) 그 harness 의 셸 도구 이름과 «돌기 전에 막기» 꼴에 맞춰 세운다 / 아니면(막을 자리가 없다) [SyRS §4 미작성]<!--r467753448781--> 의 «못 하는 것» 에 적는다 — 두 harness 의 그 꼴은 재지 않았다(2026-11-12).
 
 #### 이름 대응

@@ -15,7 +15,7 @@ status: draft
 |------|------|
 | **대기열** | 없다 — 사람의 지시로 바로 연다(2026-12-14 · 아래 «승인») · 저장소별 행 `Q-611` · `Q-612` 는 이 일이 걷지 않는다(값이 열쇠로 옮겨 간 «뒤» 에 걷는다) |
 | **승인** | 사람(2026-12-14 · 조정자 창) «Q-602·603 걷기 : 가 진행 · A1 거둠 · 나-1과 나-2 를 바로 진행하는 것으로 한다.» · 사슬 층마다 «나-1 <층> 승인» 을 사람이 한다 — `Q-601` 위임 밖이다 |
-| **변경 대상** | `OCD` [OC-0050]<!--r417273418207--> · 감시 설계 [DD-RM-17]<!--r286005509756--> «저장소가 매 턴 검토를 멈추면» 절 · 시험 계획 [IT-14]<!--r758968735371--> · `SyRS` 는 새 요구를 «신설» 한다(4 절 — [SR-267]<!--r948615466271--> 는 고치지 않는다) · 파일 전수는 2 절 표 · 이 폴더 셋 · `documents/Project_Task.md` «진행 중» 한 줄 |
+| **변경 대상** | `OCD` [OC-0050]<!--r417273418207--> · 감시 설계 [DD-RM-17]<!--r286005509756--> «저장소가 매 턴 검토를 멈추면» 절 · 시험 계획 [IT-14]<!--r758968735371--> · `SyRS` 는 새 요구를 «신설» 한다(4 절 — [SR-267]<!--r948615466271--> 는 고치지 않는다) · 파일 전수는 2 절 표 · 이 폴더 셋 · `documents/Project_Task.md` «진행 중» 한 줄 · 구현 층 몫으로 `documents/Guide/invocation_map.md`(Stop hook 두 행) |
 | **상위** | 없다 — 요구 · 설계 문서를 «고치는» 일이라 «변경 대상» 이 받는다([doc-work §1.5]<!--r402430726297--> 차례 1) |
 | **사슬 항목** | `OC-0050`(고침) · 새 요구 `SR-271`(후보) · `DD-RM-17`(고침) · `IT-14`(고침) |
 | **판 올림 예측** | 올린다 — `v8.349` · 이행 있음(7 절) |
@@ -39,15 +39,15 @@ status: draft
 | 차례 | 층 · 파일 | 무엇 | 멈춤 이름 |
 |:-:|---|---|---|
 | 1 | `OCD` — `documents/OCD/000_OCD_ai_agent_skills/010_chain_reading.md` 의 `OC-0050` · `documents/OCD/CHANGELOG.md` | Trigger 를 «정한 주기가 오면 그 저장소에서 일하는 동안 차례가 보이고 사람이 연다» 로 · «어긋날 때» 하나 — 주기 값이 정해지지 않은 채 기간이 흐른다 → «값을 정할 차례» 가 보인다 | «나-1 OCD 승인» |
-| 2 | `SyRS` — `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md` 에 새 요구 · `documents/SyRS/CHANGELOG.md` · 집계 생성물 | 새 요구(4 절) — [SR-267]<!--r948615466271--> 을 넓히지 않는다 | «나-1 SyRS 승인» |
+| 2 | `SyRS` — `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md` 에 새 요구 · `documents/SyRS/CHANGELOG.md` · 원천 표 `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` 한 행 · `documents/Traceability.md` §4.1 의 `OC-0050` 행과 변경이력 · 집계 생성물 | 새 요구(4 절) — [SR-267]<!--r948615466271--> 을 넓히지 않는다 | «나-1 SyRS 승인» |
 | 3 | `SDD` — `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md` 의 `DD-RM-17` «저장소가 매 턴 검토를 멈추면» 절 · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 새 결정 기록 `documents/Decisions/0050_surface_cycle_values_in_key.md`(5 절) | 열쇠 꼴 · 판정 표 · 문구 · 깨진 값 | «나-1 SDD 승인» |
 | 4 | 시험 계획 — `documents/Integration_Test/Integration_Test.md` 의 `IT-14` | 검증 대상에 «주기 회차 차례 · 값을 정할 차례» | «나-1 시험 계획 승인» |
-| 5 | 구현 — `hooks/surface_check_notice.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_surface_hook.py` · 이 저장소 `.doccheck.json`(자리만 · 값 없음) | 8 절 | «나-1 들이기 승인» |
+| 5 | 구현 — `hooks/surface_check_notice.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_surface_hook.py` · 이 저장소 `.doccheck.json`(자리만 · 값 없음) · `documents/Guide/invocation_map.md`(Stop hook 이 «멈춘 저장소는 멈춤 줄만» 으로 적힌 두 행 · 157 · 442 행 무렵) | 8 절 | «나-1 들이기 승인» |
 | 6 | 판 — `documents/documentation_system/Changelog/change_log_2026-12-14_v8.349_surface_cycle_key.md` · `documents/documentation_system/CHANGELOG.md`(색인 · 생성물) · `documents/documentation_system/migration_table.md`(칸) · `.doccheck.json` 의 `doc_system_version` | 7 절 | 5 와 같은 멈춤 |
 
 - 생성물(`documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md` · 사슬 집계)은 생성기가 고친다.
 - 검사기(`scripts/check_docs.py`)는 고치지 않는 것이 권고다 — 물음 6.
-- **미정** — 구현(차례 5)에 `documents/Guide/invocation_map.md`(Stop hook 두 행 · 157 · 442 행 무렵)를 더할지. `OCD` 층 멈춤에서 올렸고(2026-12-14) 사람의 답이 아직 없다 — 조정자 AI 세션이 다시 묻고 구현 층 «전» 에 답을 전한다. 답이 오기 전에는 그 파일을 고치지 않는다.
+- **정함(2026-12-14)** — 구현(차례 5)에 `documents/Guide/invocation_map.md`(Stop hook 두 행)를 더한다. `OCD` 층 멈춤에서 올렸고, 사람의 원문(조정자 전달): «고칠 대상에 Guide/invocation_map.md 를 더한다.»
 
 ## 3. 사람이 정할 것 — 한 번에 모아 올린다
 

@@ -703,7 +703,7 @@ tag: t489237488650
 | `surface_c2_target` | [표면 항목 `C2` 의 물음을 다시 세운다](surface_c2_target/walkthrough.md)<!--r227965190663--> | 2026-08-28 |
 | `surface_check_retire_q600` | [표면 검토 끄기 또는 줄이기 `Q-600`](surface_check_retire_q600/walkthrough.md)<!--r359375859445--> | 2026-12-12 |
 | `surface_common_rows_close_q602` | [실행하지 않는 공통 규칙 행 `Q-602` · `Q-603` 을 대기열에서 걷는다](surface_common_rows_close_q602/walkthrough.md)<!--r768141918812--> | 2026-12-14 |
-| `surface_cycle_key_reminder` | [주기 검토 값을 `.doccheck.json` 열쇠에 두고 hook 이 «주기 회차 차례» 를 알리게 한다](surface_cycle_key_reminder/walkthrough.md) | 2026-12-14 |
+| `surface_cycle_key_reminder` | [주기 검토 값을 `.doccheck.json` 열쇠에 두고 hook 이 «주기 회차 차례» 를 알리게 한다](surface_cycle_key_reminder/walkthrough.md)<!--r127762897624--> | 2026-12-14 |
 | `surface_direct_cmd` | [턴 안에서 부른 표면 검토가 검토자 없이 건너뛴다(묶음 `W4-0`)](surface_direct_cmd/walkthrough.md)<!--r345365413333--> | 2026-11-12 |
 | `surface_evidence_gap` | [표면 검사의 대조 두 층을 조였다](surface_evidence_gap/walkthrough.md)<!--r554187979791--> | 2026-08-26 |
 | `surface_finding_log` | [표면 검사의 지적을 요약층으로](surface_finding_log/walkthrough.md)<!--r823104847679--> | 2026-08-27 |

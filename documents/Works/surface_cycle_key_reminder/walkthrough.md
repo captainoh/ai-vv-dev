@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-14
 status: skeleton
+tag: t127762897624
 ---
 
 # 결과 보고 — 주기 검토 값을 `.doccheck.json` 열쇠에 두고 hook 이 «주기 회차 차례» 를 알리게 한다

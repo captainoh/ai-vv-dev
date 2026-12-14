@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-14
 status: draft
+tag: t533666866692
 ---
 
 # 주기 검토 값을 `.doccheck.json` 열쇠에 두고 hook 이 «주기 회차 차례» 를 알리게 한다 — 계획
@@ -15,14 +16,14 @@ status: draft
 |------|------|
 | **대기열** | 없다 — 사람의 지시로 바로 연다(2026-12-14 · 아래 «승인») · 저장소별 행 `Q-611` · `Q-612` 는 이 일이 걷지 않는다(값이 열쇠로 옮겨 간 «뒤» 에 걷는다) |
 | **승인** | 사람(2026-12-14 · 조정자 창) «Q-602·603 걷기 : 가 진행 · A1 거둠 · 나-1과 나-2 를 바로 진행하는 것으로 한다.» · 사슬 층마다 «나-1 <층> 승인» 을 사람이 한다 — `Q-601` 위임 밖이다 |
-| **변경 대상** | `OCD` [OC-0050]<!--r417273418207--> · 감시 설계 [DD-RM-17]<!--r286005509756--> «저장소가 매 턴 검토를 멈추면» 절 · 시험 계획 [IT-14]<!--r758968735371--> · `SyRS` 는 새 요구를 «신설» 한다(4 절 — [SR-267]<!--r948615466271--> 는 고치지 않는다) · 파일 전수는 2 절 표 · 이 폴더 셋 · `documents/Project_Task.md` «진행 중» 한 줄 · 구현 층 몫으로 `documents/Guide/invocation_map.md`(Stop hook 두 행) |
+| **변경 대상** | `OCD` [OC-0050]<!--r417273418207--> · 감시 설계 [DD-RM-17]<!--r286005509756--> «저장소가 매 턴 검토를 멈추면» 절 · 시험 계획 [IT-14]<!--r758968735371--> · `SyRS` 는 새 요구를 «신설» 한다(4 절 — [SR-267]<!--r948615466271--> 는 고치지 않는다) · 파일 전수는 2 절 표 · 이 폴더 셋 · `documents/Project_Task.md` «진행 중» 한 줄 · 구현 층 몫으로 `documents/Guide/invocation_map.md`(Stop hook 두 행) · 구현 층 몫으로 STALE 판정 — `documents/Implementation/rule_monitoring/{hooks,regression_tests,spec_layer,surface_checker}/feature_plan.md`(읽고 판정 · 대개 기준선만 · 사람의 답 «2 구현 층에서») |
 | **상위** | 없다 — 요구 · 설계 문서를 «고치는» 일이라 «변경 대상» 이 받는다([doc-work §1.5]<!--r402430726297--> 차례 1) |
 | **사슬 항목** | `OC-0050`(고침) · 새 요구 `SR-271`(후보) · `DD-RM-17`(고침) · `IT-14`(고침) |
 | **판 올림 예측** | 올린다 — `v8.349` · 이행 있음(7 절) |
 | **검사 무게** | 회귀 — `tests/test_surface_hook.py` · 메시지 사전 짝 시험 · 끝에 전체 `pytest` 를 뒤에서 |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261214-4` · 가지 `aas-worker-20261214-4` · 바탕 `0d21d27bc`(앞 걸음 (가) 를 들인 `main`) · 판 `v8.348` · 병렬 가지가 아니다 |
 | **자리 판정** | `doc-place` 1-b단계 — 끝나면 이 일은 닫힌다(열쇠와 환기가 서면 더 고칠 것이 없다) → `Works/<issue>/` · 같은 줄기 `Q-600` 도 `Works/` 였다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r571281058355--> · 결과는 [walkthrough](walkthrough.md)<!--r127762897624--> |
 | **작성** | 2026-12-14 · Claude Opus 5.5(작업자 AI 세션 aas-worker-20261214-4) |
 
 ---
@@ -40,7 +41,7 @@ status: draft
 |:-:|---|---|---|
 | 1 | `OCD` — `documents/OCD/000_OCD_ai_agent_skills/010_chain_reading.md` 의 `OC-0050` · `documents/OCD/CHANGELOG.md` | Trigger 를 «정한 주기가 오면 그 저장소에서 일하는 동안 차례가 보이고 사람이 연다» 로 · «어긋날 때» 하나 — 주기 값이 정해지지 않은 채 기간이 흐른다 → «값을 정할 차례» 가 보인다 | «나-1 OCD 승인» |
 | 2 | `SyRS` — `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md` 에 새 요구 · `documents/SyRS/CHANGELOG.md` · 원천 표 `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` 한 행 · `documents/Traceability.md` §4.1 의 `OC-0050` 행과 변경이력 · 집계 생성물 | 새 요구(4 절) — [SR-267]<!--r948615466271--> 을 넓히지 않는다 | «나-1 SyRS 승인» |
-| 3 | `SDD` — `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md` 의 `DD-RM-17` «저장소가 매 턴 검토를 멈추면» 절 · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 새 결정 기록 `documents/Decisions/0050_surface_cycle_values_in_key.md`(5 절) | 열쇠 꼴 · 판정 표 · 문구 · 깨진 값 | «나-1 SDD 승인» |
+| 3 | `SDD` — `documents/SDD/020_SDD_rule_monitoring/031_hook_doc.md` 의 `DD-RM-17` «저장소가 매 턴 검토를 멈추면» 절 · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · 새 결정 기록 `documents/Decisions/0050_surface_cycle_values_in_key.md`(5 절) · 진입 파일 `documents/SDD/020_SDD_rule_monitoring.md` 의 `implements` · `documents/Traceability.md` §4.2 한 행과 변경이력 | 열쇠 꼴 · 판정 표 · 문구 · 깨진 값 | «나-1 SDD 승인» |
 | 4 | 시험 계획 — `documents/Integration_Test/Integration_Test.md` 의 `IT-14` | 검증 대상에 «주기 회차 차례 · 값을 정할 차례» | «나-1 시험 계획 승인» |
 | 5 | 구현 — `hooks/surface_check_notice.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_surface_hook.py` · 이 저장소 `.doccheck.json`(자리만 · 값 없음) · `documents/Guide/invocation_map.md`(Stop hook 이 «멈춘 저장소는 멈춤 줄만» 으로 적힌 두 행 · 157 · 442 행 무렵) | 8 절 | «나-1 들이기 승인» |
 | 6 | 판 — `documents/documentation_system/Changelog/change_log_2026-12-14_v8.349_surface_cycle_key.md` · `documents/documentation_system/CHANGELOG.md`(색인 · 생성물) · `documents/documentation_system/migration_table.md`(칸) · `.doccheck.json` 의 `doc_system_version` | 7 절 | 5 와 같은 멈춤 |
@@ -105,7 +106,7 @@ status: draft
 ## 7. 판 올림 — 올린다 · `v8.349`
 
 - [판올림판정]<!--r822839541044--> — 따르는 저장소에서 달라지는 것: hook 이 새 줄을 낸다 · 열쇠에 자리가 생긴다.
-- 이행표 칸 후보: «이행 있음 — `surface_review_pause` 를 둔 저장소 전부(2026-12-14). 그 열쇠 안에 `"cycle_days": null, "cycle_start": null, "threshold_x": null, "min_lines_n": null, "last_cycle": null` 의 «자리만» 넣는다 — 값은 넣지 않는다(값은 사람이 그 저장소의 첫 주기 회차 «전» 에 정한다 · `ADR-0049` 2.2 절). 그 저장소의 주기 검토 · 재판정 대기열 행은 이 판을 밟는 커밋에서 걷지 않는다 — 값이 열쇠로 옮겨 간 «뒤» 에 걷는다. 흡수 module 루트(`backend/` · `hosting/`)도 각자 밟는다.»
+- 이행표 칸 후보(2026-12-14 `SDD` 층에서 `last_cycle` 을 걷고 커밋 머리를 더했다): «이행 있음 — `surface_review_pause` 를 둔 저장소 전부(2026-12-14). 그 열쇠 안에 `"cycle_days": null, "cycle_start": null, "threshold_x": null, "min_lines_n": null` 의 «자리만» 넣는다 — 값은 넣지 않는다(값은 사람이 그 저장소의 첫 주기 회차 «전» 에 정한다 · `ADR-0049` 2.2 절 · `ADR-0050`). 주기 회차는 머리가 `Surface cycle:` 인 커밋으로 마친다 — 고칠 줄이 없어도 마친 문서 루트 안의 파일을 하나 이상 바꾸는 커밋 하나(빈 커밋 아님). 아래에 다른 문서 루트를 품은 루트(`triangle_game` 의 맨 위)의 회차는 머리에 `.` 를 든다(`Surface cycle: . …`). 그 저장소의 주기 검토 · 재판정 대기열 행은 이 판을 밟는 커밋에서 걷지 않는다 — 값이 열쇠로 옮겨 간 «뒤» 에 걷는다. 흡수 module 루트(`backend/` · `hosting/`)도 각자 밟는다.»
 - 검사가 새로 울지 않는다 — `STEP_SINCE` · `CODE_SINCE` 에 적을 것이 없다(함정 6) · hook 줄은 검사가 아니다.
 
 ## 8. 구현 범위와 회귀

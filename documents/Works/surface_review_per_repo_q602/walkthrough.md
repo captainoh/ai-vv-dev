@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-14
 status: closed
+tag: t832376842414
 ---
 
 # 결과 보고 — 주기 검토(`Q-602`)와 재판정(`Q-603`)을 저장소별 예정 행으로 나눈다

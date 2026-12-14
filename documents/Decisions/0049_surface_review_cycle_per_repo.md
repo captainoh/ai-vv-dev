@@ -3,6 +3,7 @@ type: decision
 id: ADR-0049
 updated: 2026-12-14
 status: accepted
+tag: t145442941320
 relates: [SR-267]
 ---
 

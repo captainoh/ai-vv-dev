@@ -59,7 +59,7 @@ tag: t374590986977
 4. «다음부터는 한도 초기화를 대기하는 경우에는 나에게 상황을 꼭 보고할 것.»
 5. «Q-604 열기 — 새 작업자»
 
-**근거** — [ADR-0048](../../Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764--> · [889차](../../Project_Task/completed_871_900/entry_2026-12-12_q600_surface_review_pause.md)<!--r509762029794--> · 처음 정리 [Q-601]<!--r890352369025-->.
+**근거** — [ADR-0048](../../Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764--> · [889차](../../Project_Task/completed_871_900/entry_2026-12-12_q600_surface_review_pause.md)<!--r509762029794--> · 처음 정리 [Q-601](../../Project_Task/completed_871_900/entry_2026-12-14_q601_first_sweep_close.md)<!--r890352369025-->.
 
 ## 2. 지금 코드 — 무엇이 어떻게 도나(2026-12-12 · 이 가지 `2204ad3c6`)
 

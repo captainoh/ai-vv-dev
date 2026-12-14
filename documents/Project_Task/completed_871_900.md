@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-12-13
+updated: 2026-12-14
 status: reviewed
 tag: t363145219859
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 896 | 2026-12-14 | [매 턴 표면 검토를 멈춘 일곱 저장소의 처음 정리가 모두 들어가 `Q-601` 을 닫았다 · subtree 를 독립 루트로 보는 검사 · hook 어긋남을 `Q-613` 으로 올렸다 · 판 그대로](completed_871_900/entry_2026-12-14_q601_first_sweep_close.md) | — |
 | 895 | 2026-12-14 | [주기 검토와 재판정의 주기 · 문턱 X 를 저장소마다 정하기로 하고(`ADR-0049`) `Q-602` · `Q-603` 을 공통 규칙 행으로 바꾸고 `ai_agent_skills` 몫 `Q-611` · `Q-612` 를 두었다 · 판 그대로](completed_871_900/entry_2026-12-14_q602_q603_per_repo_rows.md) | — |
 | 894 | 2026-12-13 | [`SyRS` 요구 · 검증 · 근거 칸에서 수단 낱말을 걷어 설계로 내리고, 받을 줄이 없던 셋은 `SDD` 에 더했다(`Q-605` 닫음) · 판 그대로](completed_871_900/entry_2026-12-13_q605_syrs_design_words.md) | — |
 | 892 | 2026-12-13 | [장부가 등록한 계획서를 그 가지의 작업 폴더 판으로 읽고 `검사 D55` 가 이어받은 대기열 번호를 이력으로 알아본다(`Q-606` · `Q-607` 닫음) · 판 `v8.348`](completed_871_900/entry_2026-12-13_q606_q607_ledger_false_warnings.md) | — |

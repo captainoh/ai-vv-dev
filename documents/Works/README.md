@@ -715,7 +715,7 @@ tag: t489237488650
 | `surface_quota_429_q604` | [표면 검토자의 429 가르기 · 사람 알림 · 병렬 줄이기 `Q-604`](surface_quota_429_q604/walkthrough.md)<!--r391411783691--> | 2026-12-12 |
 | `surface_repeat_verdict` | [되풀이 「후보 밖·Yes」를 어떻게 할까](surface_repeat_verdict/walkthrough.md)<!--r539641987866--> | 2026-08-26 |
 | `surface_reproducibility` | [표면 검사의 흔들림은 «외부 모델» 이다](surface_reproducibility/walkthrough.md)<!--r665588908215--> | 2026-08-28 |
-| `surface_review_per_repo_q602` | [주기 검토(`Q-602`)와 재판정(`Q-603`)을 저장소별 예정 행으로 나눈다](surface_review_per_repo_q602/walkthrough.md) | 2026-12-14 |
+| `surface_review_per_repo_q602` | [주기 검토(`Q-602`)와 재판정(`Q-603`)을 저장소별 예정 행으로 나눈다](surface_review_per_repo_q602/walkthrough.md)<!--r832376842414--> | 2026-12-14 |
 | `surface_review_refit` | [표면 검토를 재정비한다](surface_review_refit/walkthrough.md)<!--r368499344729--> | 2026-11-11 |
 | `surface_review_timeout` | [사슬 문서의 표면 검토가 시간 초과로 건너뛰지 않게 한다 — 결과](surface_review_timeout/walkthrough.md)<!--r915952297444--> | 2026-09-13 |
 | `surface_reviewing_marker_pileup` | [표면 검토 «검토 중» 표지 쌓임](surface_reviewing_marker_pileup/walkthrough.md)<!--r329132423464--> | 2026-11-27 |
@@ -725,6 +725,7 @@ tag: t489237488650
 | `surface_state_lock_q456` | [표면 검토 상태 잠금의 Windows 경합 `Q-456`](surface_state_lock_q456/walkthrough.md)<!--r879065789388--> | 2026-11-17 |
 | `surface_sweep_after_body` | [본문 전달 뒤 첫 전수의 지적 가르기](surface_sweep_after_body/walkthrough.md)<!--r870701817974--> | 2026-09-01 |
 | `surface_sweep_q601` | [결과 — 표면 검토 처음 정리(`Q-601` 의 `ai_agent_skills` 몫)](surface_sweep_q601/walkthrough.md)<!--r477174146191--> | 2026-12-13 |
+| `surface_sweep_q601_close` | [표면 검토 처음 정리(`Q-601`)를 닫고 subtree 루트 어긋남을 대기열에 올린다](surface_sweep_q601_close/walkthrough.md)<!--r932206810570--> | 2026-12-14 |
 | `surface_value_remeasure_q599` | [표면 검토 효용 재측정 `Q-599`](surface_value_remeasure_q599/walkthrough.md)<!--r116693382294--> | 2026-12-12 |
 | `sweep_leftover_words_q545` | [스윕 밖에 남은 옛 말 둘을 고친다 `Q-545`](sweep_leftover_words_q545/walkthrough.md)<!--r460796899757--> | 2026-12-03 |
 | `sync_refs_edit_order` | [참조 맞추기가 한 줄의 고침 여럿을 «위치 순서» 로 적용하게 한다](sync_refs_edit_order/walkthrough.md)<!--r638380600730--> | 2026-10-23 |

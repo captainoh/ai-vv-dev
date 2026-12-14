@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-14
-status: draft
+status: closed
 ---
 
 # 주기 검토(`Q-602`)와 재판정(`Q-603`)을 저장소별 예정 행으로 나눈다 — 계획
@@ -15,8 +15,8 @@ status: draft
 |------|------|
 | **대기열** | `Q-602` · `Q-603` — **일부**(행 나누기만 · 실행은 하지 않는다) · 두 행은 남고 꼴만 바뀐다 · 고치기 전 행 전문은 커밋 `ec438cee0` 의 `documents/Project_Task.md` 가 갖는다 |
 | **승인** | 사람(2026-12-14 · 조정자 창) «Q-602 · 603 저장소별 — 권고 구조대로 · 새 ADR» — 조정자 AI 세션이 올린 «권고 구조»(1 절)를 받은 답이다 |
-| **이 걸음** | 멈춤 «aas Q-602·603 저장소별 검토» — ADR · 대기열 행 · 따르는 셋 초안을 미커밋으로 두고 보고한다 |
-| **변경 대상** | 새 `documents/Decisions/0049_surface_review_cycle_per_repo.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · `Q-602` · `Q-603` 행 고침 · 새 행 `Q-611` · `Q-612`) · 이 폴더 셋 `documents/Works/surface_review_per_repo_q602/work_plan.md` · `documents/Works/surface_review_per_repo_q602/work_task.md` · `documents/Works/surface_review_per_repo_q602/walkthrough.md` · 생성물 `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Decisions/README.md`(ADR 색인이 있으면) |
+| **이 걸음** | 닫았다(2026-12-14) — [895차](../../Project_Task/completed_871_900/entry_2026-12-14_q602_q603_per_repo_rows.md) · 판 그대로(`v8.348` — 4 절 예측대로 · [결과 보고](walkthrough.md) 2 절) |
+| **변경 대상** | 새 `documents/Decisions/0049_surface_review_cycle_per_repo.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · `Q-602` · `Q-603` 행 고침 · 새 행 `Q-611` · `Q-612`) · 이 폴더 셋 `documents/Works/surface_review_per_repo_q602/work_plan.md` · `documents/Works/surface_review_per_repo_q602/work_task.md` · `documents/Works/surface_review_per_repo_q602/walkthrough.md` · 생성물 `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Decisions/README.md`(ADR 색인이 있으면 — 없었다).<br>닫기 — 새 완료 항목 `documents/Project_Task/completed_871_900/entry_2026-12-14_q602_q603_per_repo_rows.md` · `documents/Project_Task/completed_871_900.md` · 생성물 `documents/Works/README.md` · `documents/metrics.md`(바뀌면) — 착수 때 빠뜨려 닫을 때 더했다 |
 | **상위** | 없다 — 요구 · 설계 문서를 고치지 않는다(2 절). 결정의 근거는 [ADR-0048](../../Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764--> 이다 |
 | **사슬 항목** | 없다 — [SR-267]<!--r948615466271--> · 운용 `OC-0050` · 감시 설계 `DD-RM-17` 은 이미 «저장소마다» 로 적혀 있고 주기 · X 값을 갖지 않는다(2 절) |
 | **판 올림 예측** | 안 올린다 — 4 절 |
@@ -73,6 +73,8 @@ status: draft
 - 따르는 저장소에 알릴 것은 판이 아니라 그 저장소 대기열 행이다 — 다음 걸음에 그 저장소 작업자가 올린다.
 
 ## 변경이력
+
+- **2026-12-14 (2차)** — 닫음 · «변경 대상» 에 닫기 파일을 더함(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-14** — 착수 · 본문(Claude Opus 5.5 · 작업자 AI 세션).
 

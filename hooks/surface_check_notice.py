@@ -509,9 +509,11 @@ def cycle_state(marker_root: Path | None, today: date | None = None) -> tuple[st
     if today < start:
         return "next", {"date": start.isoformat()}
     due = start + timedelta(days=((today - start).days // days) * days)
-    last = last_cycle(marker_root, start)
-    if last is not None and last >= due:
+    # 찾기는 차례 날 이후로 묶는다 — 매 턴 드는 값은 git 을 한 번 더 띄우는 값이다(설계 잰 값).
+    # «마지막 회차» 날이 필요한 차례 턴에만 시작일까지 한 번 더 찾는다.
+    if last_cycle(marker_root, due) is not None:
         return "next", {"date": (due + timedelta(days=days)).isoformat()}
+    last = last_cycle(marker_root, start)
     return "due", {"date": due.isoformat(), "days": days,
                    "last": last.isoformat() if last else _m("H10.cycle.last_none")}
 

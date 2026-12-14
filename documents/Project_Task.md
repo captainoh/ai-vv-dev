@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 주기 검토 값을 `.doccheck.json` 열쇠에 두고 hook 이 «주기 회차 차례» 를 알리게 한다(판 올림 · 나-1) | 구현 · 판 `v8.349` 마침(가지) — «나-1 들이기 승인» 기다림 | [work_task](Works/surface_cycle_key_reminder/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -72,7 +71,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **871~900차** | 2026-12-10 ~ | 27 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
+| **871~900차** | 2026-12-10 ~ | 28 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
 | 841~870차 | 2026-12-03 ~ 12-10 | 30 — 찼다 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |

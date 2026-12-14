@@ -63,7 +63,7 @@
     "hooks/session_close_notice.py": "c39eec29da2d4fe7962ef55e880ce2c5e8be1d3bde582369331bca510b8c87ec",
     "hooks/session_handoff_notice.py": "dd3fe752ad0102050712c953276f0c4bad6ec58325f903775f72b3a4de7481ca",
     "hooks/stdin_python_guard.py": "05d03ff5268470b5ed012b86dde2542c96ee4b0d81aebc72d16657b54f9c25d2",
-    "hooks/surface_check_notice.py": "fc6d9935505e2fdb77c6dd043beca6bbf6ed26bb8b521535aa5f5d88da572052",
+    "hooks/surface_check_notice.py": "124e44e56d79e7a19e9b152917bd837546ef38fde7e6c352be8fd1f38a3915fb",
     "scripts/check_all.py": "8b8447026ae128fa38eae4de5bb677b1144d4db7612a7723668f726a9abf815a",
     "scripts/check_answer.py": "c1bb56d2d94e8a4e7a513a9e0b5dd0ae96f8e4f987824d993a08cf6fd79e7f6d",
     "scripts/check_change_contract.py": "0e7aecb9e75d43c98d6925f67180f44ffdaf3599b404d38c92f7c709d8c82651",
@@ -299,7 +299,7 @@
   "documents/SDD/020_SDD_rule_monitoring/010_categories.md": {
     "hooks/doc_check_notice.py": "4f18ce6d4ea47c2a56e7057ab418843bb5a8779b3f67c097b45c42d54836a4ac",
     "hooks/hooks.json": "656e1ee1dfe625dbfc1fc5e19164bd9bdeedfdca354a3ea959187a243df7bbab",
-    "hooks/surface_check_notice.py": "082bb485772fb6ad969bcdbb8eaeb6af8d540be9c8cb0c9025deda1e408b5f84",
+    "hooks/surface_check_notice.py": "124e44e56d79e7a19e9b152917bd837546ef38fde7e6c352be8fd1f38a3915fb",
     "scripts/check_surface.py": "fc1840616189eb1d2f9738a149d34d5bf6b54a8dbfe4b5df95f2b6b52a3c5fac",
     "scripts/measure/count_c2_volume.py": "332e73f3909938bbe923decbf12d75d532d98ef83b6af1edb8514942c7af47ed",
     "scripts/surface_candidates.py": "9f4d1b158fb500cf05f4b7e97997cd6363449443293983ca3de952505b1fca85"
@@ -320,7 +320,7 @@
     "hooks/hooks.json": "656e1ee1dfe625dbfc1fc5e19164bd9bdeedfdca354a3ea959187a243df7bbab",
     "hooks/session_close_notice.py": "c39eec29da2d4fe7962ef55e880ce2c5e8be1d3bde582369331bca510b8c87ec",
     "hooks/session_handoff_notice.py": "dd3fe752ad0102050712c953276f0c4bad6ec58325f903775f72b3a4de7481ca",
-    "hooks/surface_check_notice.py": "082bb485772fb6ad969bcdbb8eaeb6af8d540be9c8cb0c9025deda1e408b5f84",
+    "hooks/surface_check_notice.py": "124e44e56d79e7a19e9b152917bd837546ef38fde7e6c352be8fd1f38a3915fb",
     "scripts/check_all.py": "8b8447026ae128fa38eae4de5bb677b1144d4db7612a7723668f726a9abf815a",
     "scripts/check_answer.py": "c1bb56d2d94e8a4e7a513a9e0b5dd0ae96f8e4f987824d993a08cf6fd79e7f6d",
     "scripts/check_change_contract.py": "0e7aecb9e75d43c98d6925f67180f44ffdaf3599b404d38c92f7c709d8c82651",

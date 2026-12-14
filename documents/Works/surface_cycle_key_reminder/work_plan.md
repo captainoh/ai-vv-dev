@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-14
-status: draft
+status: closed
 tag: t533666866692
 ---
 
@@ -14,9 +14,9 @@ tag: t533666866692
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | 없다 — 사람의 지시로 바로 연다(2026-12-14 · 아래 «승인») · 저장소별 행 `Q-611` · `Q-612` 는 이 일이 걷지 않는다(값이 열쇠로 옮겨 간 «뒤» 에 걷는다) |
+| **대기열** | 없다 — 사람의 지시로 바로 연다(2026-12-14 · 아래 «승인») · 이 저장소의 주기 검토 · 재판정 대기열 행은 이 일이 걷지 않는다(값이 열쇠로 옮겨 간 «뒤» 에 걷는다 · 번호는 완료 898차가 적는다) |
 | **승인** | 사람(2026-12-14 · 조정자 창) «Q-602·603 걷기 : 가 진행 · A1 거둠 · 나-1과 나-2 를 바로 진행하는 것으로 한다.» · 사슬 층마다 «나-1 <층> 승인» 을 사람이 한다 — `Q-601` 위임 밖이다 |
-| **변경 대상** | `OCD` [OC-0050]<!--r417273418207--> · 감시 설계 [DD-RM-17]<!--r286005509756--> «저장소가 매 턴 검토를 멈추면» 절 · 시험 계획 [IT-14]<!--r758968735371--> · `SyRS` 는 새 요구를 «신설» 한다(4 절 — [SR-267]<!--r948615466271--> 는 고치지 않는다) · 파일 전수는 2 절 표 · 이 폴더 셋 · `documents/Project_Task.md` «진행 중» 한 줄 · 구현 층 몫으로 `documents/Guide/invocation_map.md`(Stop hook 두 행) · 구현 층 몫으로 STALE 판정 — `documents/Implementation/rule_monitoring/{hooks,regression_tests,spec_layer,surface_checker}/feature_plan.md`(읽고 판정 · 대개 기준선만 · 사람의 답 «2 구현 층에서») |
+| **변경 대상** | `OCD` [OC-0050]<!--r417273418207--> · 감시 설계 [DD-RM-17]<!--r286005509756--> «저장소가 매 턴 검토를 멈추면» 절 · 시험 계획 [IT-14]<!--r758968735371--> · `SyRS` 는 새 요구를 «신설» 한다(4 절 — [SR-267]<!--r948615466271--> 는 고치지 않는다) · 파일 전수는 2 절 표 · 이 폴더 셋 · `documents/Project_Task.md` «진행 중» 한 줄 · 구현 층 몫으로 `documents/Guide/invocation_map.md`(Stop hook 두 행) · 구현 층 몫으로 `documents/Guide/system_internals.md`(«발화 조건» 표 `H10` 행 — 계획 밖에서 짚혀 물었고 사람이 더했다: «나-1 들이기 승인 · system_internals 더함») · 구현 층 몫으로 STALE 판정 — `documents/Implementation/rule_monitoring/{hooks,regression_tests,spec_layer,surface_checker}/feature_plan.md`(읽고 판정 · 대개 기준선만 · 사람의 답 «2 구현 층에서») |
 | **상위** | 없다 — 요구 · 설계 문서를 «고치는» 일이라 «변경 대상» 이 받는다([doc-work §1.5]<!--r402430726297--> 차례 1) |
 | **사슬 항목** | `OC-0050`(고침) · 새 요구 `SR-271`(후보) · `DD-RM-17`(고침) · `IT-14`(고침) |
 | **판 올림 예측** | 올린다 — `v8.349` · 이행 있음(7 절) |

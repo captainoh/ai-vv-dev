@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-12-13
+updated: 2026-12-14
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-14 | `v8.349` | [주기 검토의 값을 멈춤 열쇠 안 네 칸에 두고, hook 이 «값을 정할 차례» 와 «주기 회차 차례» 를 매 턴 알린다](Changelog/change_log_2026-12-14_v8.349_surface_cycle_key.md)<!--r744482619811--> | `hook H10`(`surface_check_notice.py` — 주기 칸 읽기 · 회차 커밋 찾기 · 주기 줄) · 표시 언어 사전(`H10.cycle.*`) · 회귀 시험 · 이 저장소 `.doccheck.json` 의 네 칸 · 요구 [SR-271]<!--r824629122399--> · 감시 설계 [DD-RM-17]<!--r286005509756--> |
 | 2026-12-13 | `v8.348` | [장부가 가지의 작업 폴더 판 계획서를 읽고, `검사 D55` 가 이어받은 대기열 번호에서 울지 않는다](Changelog/change_log_2026-12-13_v8.348_ledger_false_warnings.md)<!--r620891421846--> | 규격 [체계 §5.6]<!--r111260224460--> `검사 D55` 행 · 검사기 `check_docs.py`(`검사 D55`) · 장부 `number_ledger.py`(`check` · `open-branch` 겹침 · `reserve Phase --feature` 의 계획서 읽기 · 이력 조회 함수 하나) |
 | 2026-12-12 | `v8.347` | [표면 검토자의 429 를 사용량으로 가르고 몫 때문에 못 돈 검토를 한 줄로 알린다](Changelog/change_log_2026-12-12_v8.347_surface_quota_429.md)<!--r977833537939--> | 검사기 `check_surface.py`(설정 열쇠 `usage_cmd` · `usage_group` · 물러섬 · 쉼 표지 · 몫 소진 행의 `verdict` · `usage` · `tries` · `raw` · 알림 줄 `[check_surface:quota …]` · `--full` 의 기본 동시 수) · hook `H10`(재진입에서도 알림 줄 · 여러 문서 회차의 꼬리) · 알림 사전(ko · en) · skill `doc-coordinate` · `doc-work`(곁 문서 `worker_side.md`) — 규격 조각은 고치지 않았다 |
 | 2026-12-12 | `v8.346` | [매 턴 표면 검토를 저장소마다 한시로 멈추는 열쇠와 본 줄 기억을 무시하는 회차](Changelog/change_log_2026-12-12_v8.346_surface_review_pause.md)<!--r951324605602--> | hook `H10`(`hooks/surface_check_notice.py` — `.doccheck.json` 의 `surface_review_pause` 열쇠 · 멈춤 줄 · 건너뜀 행) · 검사기 `check_surface.py`(`--full` · 기록 행 `mode`) · 알림 사전(ko · en) · skill `doc-work`(곁 문서 `worker_side.md`) · `doc-coordinate` — 규격 조각은 고치지 않았다 |

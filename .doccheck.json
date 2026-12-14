@@ -1,5 +1,5 @@
 {
-  "doc_system_version": "v8.348",
+  "doc_system_version": "v8.349",
   "anchor_extra": [
     "profiles",
     "skills"
@@ -11,6 +11,10 @@
     "obsidian"
   ],
   "surface_review_pause": {
-    "until": "2027-01-10"
+    "until": "2027-01-10",
+    "cycle_days": null,
+    "cycle_start": null,
+    "threshold_x": null,
+    "min_lines_n": null
   }
 }

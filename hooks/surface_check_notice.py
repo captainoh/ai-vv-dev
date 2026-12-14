@@ -44,7 +44,7 @@ import json
 import os
 import re
 import subprocess
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import sys
 from pathlib import Path
 
@@ -77,6 +77,10 @@ PAUSE_NAME = "surface.paused"     # 멈춘 턴의 건너뜀 행 까닭 이름(DD
 SKIPPED_KEY = "skipped"           # `check_surface.SKIPPED_KEY` 와 같아야 한다 — 시험이 잰다
 PAUSED = ("before", "period", "due")
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+# 주기 검토의 네 칸 — 멈춤 열쇠 «안» 에 둔다([DD-RM-17]<!--r286005509756--> «멈춘 기간 안에서 주기 회차의 차례와 값의 빈칸을 알린다» · [SR-271]).
+CYCLE_KEYS = ("cycle_days", "cycle_start", "threshold_x", "min_lines_n")
+CYCLE_HEAD = "Surface cycle:"     # 회차를 마친 커밋의 머리 — 처음 정리의 `Surface sweep:` 과 같은 꼴
+GIT_TIMEOUT = 10.0
 # 남의 편집 표시(`H10.foreign`) · 조정자 AI 세션이 저장소 안이라는 알림(`H10.leave_repo`)은 사전에 있다.
 STATE_MARK = "[표면:물었다]"       # `check_surface.STATE_MARK` 와 같아야 한다 — 시험이 잰다
 DOC_MARK = "[표면:문서끝]"         # `check_surface.DOC_MARK` 와 같아야 한다 — 여러 문서 회차의 경계
@@ -399,6 +403,132 @@ def pause_line(kind: str, until: str) -> str:
     return _m("H10.paused.due", until=until)
 
 
+def _cycle_value_ok(name: str, v: object) -> bool:
+    """칸 하나의 꼴 — 수는 `bool` 을 받지 않는다(JSON 의 true 가 1 로 읽히지 않게)."""
+    if name == "cycle_start":
+        if not isinstance(v, str) or not ISO_DATE.fullmatch(v):
+            return False
+        try:
+            date.fromisoformat(v)
+        except ValueError:
+            return False
+        return True
+    if isinstance(v, bool):
+        return False
+    if name == "threshold_x":
+        return isinstance(v, (int, float)) and v >= 0
+    return isinstance(v, int) and v > 0                  # cycle_days · min_lines_n
+
+
+def _git(root: Path, *args: str) -> str | None:
+    """git 한 번 — 못 읽으면 `None`(얕은 clone · git 없음 · 저장소 밖)."""
+    try:
+        r = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=GIT_TIMEOUT)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+def _inside(rel: str, nested: list[str]) -> bool:
+    return any(rel == n or rel.startswith(n + "/") for n in nested)
+
+
+def _names_root(subject: str, name: str) -> bool:
+    """머리가 이 루트를 이름으로 드나 — 낱말을 «글자 그대로» 맞춘다(`.` 이 아무 글자나 맞지 않게)."""
+    rest = subject[len(CYCLE_HEAD):]
+    return name in re.split(r"[\s,;]+", rest.strip())
+
+
+def last_cycle(root: Path, since: date) -> date | None:
+    """`since` 이후 이 문서 루트의 회차를 마친 마지막 커밋 날 — 없거나 못 읽으면 `None`.
+
+    설계: [DD-RM-17]<!--r286005509756--> «한 저장소에 문서 루트가 여럿이면 …».
+    🔴 범위는 이 루트 폴더다 — 아래에 다른 문서 루트를 품었으면 그 루트들 «안» 만 바꾼 커밋은 세지 않고,
+       머리가 이 루트를 이름(git 맨 위에서 본 경로 · 맨 위는 `.`)으로 들어야 센다.
+       module 회차도 품은 루트의 완료 이력을 함께 고치기 때문이다(2026-12-14 `triangle_game` `943e220b`).
+    🔴 빈 커밋은 세지 않는다 — 바꾼 파일이 이 루트에 없으면 마친 것이 아니다.
+    """
+    out = _git(root, "log", f"--since={since.isoformat()} 00:00:00", f"--grep=^{CYCLE_HEAD}",
+               "--format=%x1e%cs%x1f%s", "--name-only", "--relative", "--", ".")
+    if not out:
+        return None
+    commits = []
+    for block in out.split("\x1e")[1:]:
+        lines = [x.strip() for x in block.splitlines()]
+        head, files = lines[0], [x for x in lines[1:] if x]
+        day, _, subject = head.partition("\x1f")
+        if subject.startswith(CYCLE_HEAD) and files:
+            commits.append((day, subject, files))
+    if not commits:
+        return None
+    listed = _git(root, "ls-files", "--", ":(glob)**/" + harness.MARKER)
+    nested = sorted({str(Path(x).parent.as_posix()) for x in (listed or "").splitlines()
+                     if "/" in x.strip()})
+    name = "."
+    if nested:
+        prefix = (_git(root, "rev-parse", "--show-prefix") or "").strip().rstrip("/")
+        name = prefix or "."
+    for day, subject, files in commits:                  # 새 것부터 온다
+        mine = [f for f in files if not _inside(f, nested)]
+        if not mine or (nested and not _names_root(subject, name)):
+            continue
+        try:
+            return date.fromisoformat(day)
+        except ValueError:
+            continue
+    return None
+
+
+def cycle_state(marker_root: Path | None, today: date | None = None) -> tuple[str, dict]:
+    """멈춘 기간 안의 주기 갈래 — `(갈래, 값)`. 갈래는 `""` · `unset` · `broken` · `next` · `due`.
+
+    설계: [DD-RM-17]<!--r286005509756--> «멈춘 기간 안에서 주기 회차의 차례와 값의 빈칸을 알린다» · 요구 [SR-271].
+    🔴 기간 안(`period`)에서만 부른다 — 처음 정리 전 · 끝 날 뒤 · 깨진 멈춤 열쇠에서는 주기 줄이 없다.
+    🔴 칸이 없는 것은 `null` 과 같다. 꼴이 틀린 칸은 «읽지 못했다» 로 알리고 멈춤은 그대로다.
+    🔴 밀린 차례는 마지막 차례 날 하나로 접는다 · git 을 못 읽으면 회차가 없는 것으로 본다.
+    """
+    if marker_root is None:
+        return "", {}
+    try:
+        data = json.loads((marker_root / harness.MARKER).read_text(encoding="utf-8"))
+        pause = data[PAUSE_KEY]
+    except (OSError, ValueError, KeyError, TypeError):
+        return "", {}
+    if not isinstance(pause, dict):
+        return "", {}
+    for k in CYCLE_KEYS:
+        v = pause.get(k)
+        if v is not None and not _cycle_value_ok(k, v):
+            return "broken", {"field": k, "value": json.dumps(v, ensure_ascii=False)[:80]}
+    empty = [k for k in CYCLE_KEYS if pause.get(k) is None]
+    if empty:
+        return "unset", {"names": ", ".join(f"`{k}`" for k in empty)}
+    today = today or date.today()
+    start, days = date.fromisoformat(pause["cycle_start"]), pause["cycle_days"]
+    if today < start:
+        return "next", {"date": start.isoformat()}
+    due = start + timedelta(days=((today - start).days // days) * days)
+    last = last_cycle(marker_root, start)
+    if last is not None and last >= due:
+        return "next", {"date": (due + timedelta(days=days)).isoformat()}
+    return "due", {"date": due.isoformat(), "days": days,
+                   "last": last.isoformat() if last else _m("H10.cycle.last_none")}
+
+
+def cycle_lines(kind: str, value: dict) -> tuple[str, str]:
+    """주기 갈래를 `(멈춤 줄 끝에 붙일 것, 따로 낼 줄)` 로 — 다음 차례 날은 줄을 늘리지 않는다."""
+    if kind == "next":
+        return _m("H10.cycle.next", **value), ""
+    if kind == "unset":
+        return "", _m("H10.cycle.unset", key=PAUSE_KEY, **value)
+    if kind == "broken":
+        return "", _m("H10.cycle.broken", **value)
+    if kind == "due":
+        return "", _m("H10.cycle.due", **value)
+    return "", ""
+
+
 def _paused(root: Path, kind: str, until: str, reentry: bool, h: str, payload: dict) -> int:
     """멈춘 저장소의 턴 — 검토자를 부르지 않고, 상태를 쓰지 않고, 줄 하나를 낸다(Q-600).
 
@@ -412,6 +542,11 @@ def _paused(root: Path, kind: str, until: str, reentry: bool, h: str, payload: d
     if reentry:
         return harness.silent(harness=h, payload=payload)
     line = pause_line(kind, until)
+    if kind == "period":                   # 주기 줄은 기간 안에서만([SR-271])
+        tail, own = cycle_lines(*cycle_state(harness.doc_system_root(root)))
+        line += tail
+        if own:
+            line += NL + own
     if docs:
         line += NL + _m("H10.paused.skipped", count=len(docs))
     return harness.feedback(line, block=bool(docs), harness=h, payload=payload)

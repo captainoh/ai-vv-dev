@@ -720,3 +720,220 @@ class TestQuotaNotice(unittest.TestCase):
     def test_tail_helper(self):
         out = f"x\n{H.DOC_MARK}\ta\t0\ny\n\n{H.DOC_MARK}\tb\t0\n{self.LINE}\n"
         self.assertEqual(H.tail_after_marks(out), [self.LINE])
+
+
+class TestCycleReminder(unittest.TestCase):
+    """멈춘 기간 안의 주기 회차 환기 (나-1 · [SR-271] · [DD-RM-17] «멈춘 기간 안에서 주기 회차의 차례와 값의 빈칸을 알린다» · 2026-12-14).
+
+    시험 계획 `IT-14` 의 «주기 회차 환기» 재현 절차 열다섯을 받는다 — 가짜 git 저장소를 세우고 검토자는 부르지 않는다.
+    🔴 회차를 마친 기록은 머리가 `Surface cycle:` 인 커밋이다 — 범위는 그 문서 루트 폴더이고,
+       아래에 다른 문서 루트를 품은 루트만 머리의 이름(`.`)을 «글자 그대로» 더 묻는다.
+    """
+
+    START, DAYS = "2026-12-01", 7
+    TODAY = __import__("datetime").date(2026, 12, 20)      # 차례 날 2026-12-15 · 다음 2026-12-22
+    FULL = {"cycle_days": 7, "cycle_start": "2026-12-01", "threshold_x": 0.5, "min_lines_n": 200}
+
+    # ── 세우기 ───────────────────────────────────────────────
+    @staticmethod
+    def _git(root: Path, *args: str, day: str = "2026-11-01") -> None:
+        import os
+        env = {**os.environ, "GIT_AUTHOR_DATE": f"{day}T12:00:00", "GIT_COMMITTER_DATE": f"{day}T12:00:00"}
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                        "-c", "commit.gpgsign=false", "-c", "core.hooksPath=", "-C", str(root), *args],
+                       check=True, capture_output=True, env=env)
+
+    def _marker(self, where: Path, cycle: dict | None, until="2999-01-01") -> None:
+        import json
+        pause = {"until": until, **(cycle or {})}
+        where.mkdir(parents=True, exist_ok=True)
+        (where / "documents").mkdir(exist_ok=True)
+        (where / "documents" / "a.md").write_text("a\n", encoding="utf-8")
+        (where / H.harness.MARKER).write_text(json.dumps({H.PAUSE_KEY: pause}), encoding="utf-8")
+
+    def _repo(self, d: str, cycle=None, *, modules=(), until="2999-01-01") -> Path:
+        root = Path(d) / "repo"
+        self._marker(root, cycle if cycle is not None else self.FULL, until)
+        for m in modules:
+            self._marker(root / m, self.FULL)
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        self._git(root, "add", "-A")
+        self._git(root, "commit", "-q", "-m", "init")
+        return root
+
+    def _round(self, root: Path, msg: str, files=("documents/a.md",), day="2026-12-16") -> None:
+        for rel in files:
+            f = root / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(f.read_text(encoding="utf-8") + "x\n" if f.exists() else "x\n", encoding="utf-8")
+            self._git(root, "add", rel)
+        self._git(root, "commit", "-q", "-m", msg, *(() if files else ("--allow-empty",)), day=day)
+
+    def _state(self, root: Path):
+        return H.cycle_state(root, self.TODAY)
+
+    def _turn(self, pause: dict, docs=()):
+        """git 없는 임시 저장소에서 hook 한 턴 — (종료 코드, stdout, stderr, 검사기 호출 수)."""
+        import io, json, sys, tempfile
+        from contextlib import redirect_stderr, redirect_stdout
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "repo"
+            (root / "documents").mkdir(parents=True)
+            (root / H.harness.MARKER).write_text(json.dumps({H.PAUSE_KEY: pause}), encoding="utf-8")
+            payload = {"cwd": str(root)}
+            o, e = io.StringIO(), io.StringIO()
+            done = subprocess.CompletedProcess([], 0, "", "")
+            with mock.patch.object(sys, "stdin", io.StringIO(json.dumps(payload))), \
+                    mock.patch.object(H, "load_config", lambda r: {"cmd": "x"}), \
+                    mock.patch.object(H, "changed_chain_docs", lambda r: list(docs)), \
+                    mock.patch.object(H, "log_file", lambda r: Path(d) / H.LOG_NAME), \
+                    mock.patch.object(H, "run_checker", return_value=done) as run, \
+                    mock.patch.object(H, "date") as fake_date, \
+                    redirect_stdout(o), redirect_stderr(e):
+                from datetime import date as real_date
+                fake_date.today.return_value = self.TODAY
+                fake_date.fromisoformat = real_date.fromisoformat
+                rc = H.main()
+        return rc, o.getvalue(), e.getvalue(), run.call_count
+
+    # ── SR-271 검증 (절차 1 ~ 7) ─────────────────────────────
+    def test_1_unset_names_the_empty_keys(self):
+        """칸이 없는 것도 비어 있는 것과 같다."""
+        rc, out, err, calls = self._turn({"until": "2999-01-01", "cycle_days": 7, "threshold_x": None})
+        MA.assert_has_message(self, out, "H10.cycle.unset", key=H.PAUSE_KEY,
+                              names="`cycle_start`, `threshold_x`, `min_lines_n`")
+        MA.assert_has_message(self, out, "H10.paused.period", until="2999-01-01")
+        self.assertEqual((rc, calls), (0, 0))
+
+    def test_2_due_with_its_date(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            kind, v = self._state(self._repo(d))
+        self.assertEqual(kind, "due")
+        self.assertEqual((v["date"], v["days"]), ("2026-12-15", 7))
+        rendered = H.cycle_lines(kind, v)[1]
+        MA.assert_has_message(self, rendered, "H10.cycle.due", date="2026-12-15", days=7,
+                              last=H._m("H10.cycle.last_none"))
+
+    def test_3_before_start_only_next_date_on_the_pause_line(self):
+        rc, out, err, calls = self._turn({"until": "2999-01-01", **self.FULL, "cycle_start": "2026-12-25"})
+        MA.assert_has_message(self, out, "H10.cycle.next", date="2026-12-25")
+        self.assertEqual(len(out.strip().splitlines()), 1, "다음 차례 날이 줄을 늘렸다")
+        self.assertFalse(MA.has_parts(out, "H10.cycle.due"))
+
+    def test_4_round_commit_after_due_moves_on(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d)
+            self._round(root, "Surface cycle: round 1")
+            self.assertEqual(self._state(root), ("next", {"date": "2026-12-22"}))
+
+    def test_5_dates_alone_leave_it_due(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d)
+            self._round(root, "Surface cycle: round 0", day="2026-12-10")    # 앞 차례의 회차 — 이번 차례는 아니다
+            kind, v = self._state(root)
+        self.assertEqual((kind, v["date"], v["last"]), ("due", "2026-12-15", "2026-12-10"))
+
+    def test_6_broken_value_is_said_and_pause_stands(self):
+        rc, out, err, calls = self._turn({"until": "2999-01-01", **self.FULL, "cycle_days": "two"})
+        MA.assert_has_message(self, out, "H10.cycle.broken", field="cycle_days", value='"two"')
+        MA.assert_has_message(self, out, "H10.paused.period", until="2999-01-01")
+        self.assertEqual(calls, 0, "깨진 주기 칸이 검토를 돌렸다")
+
+    def test_6_broken_values(self):
+        for k, v in (("cycle_days", 0), ("cycle_days", True), ("cycle_days", 1.5), ("cycle_start", "12/01"),
+                     ("cycle_start", "2026-13-01"), ("threshold_x", -1), ("threshold_x", "0.5"),
+                     ("min_lines_n", 0)):
+            self.assertFalse(H._cycle_value_ok(k, v), (k, v))
+        for k, v in (("threshold_x", 0), ("threshold_x", 0.25), ("min_lines_n", 1), ("cycle_start", "2026-12-01")):
+            self.assertTrue(H._cycle_value_ok(k, v), (k, v))
+
+    def test_7_no_cycle_line_outside_the_period(self):
+        for pause in ({"until": None, **self.FULL}, {"until": "2000-01-01", **self.FULL}):
+            rc, out, err, calls = self._turn(pause)
+            self.assertNotIn("H10.cycle", out)
+            for name in ("H10.cycle.unset", "H10.cycle.due", "H10.cycle.broken"):
+                self.assertFalse(MA.has_parts(out, name), (pause, name))
+        rc, out, err, calls = self._turn({"until": "soon", "cycle_days": None})      # 멈춤 열쇠가 깨졌다
+        self.assertFalse(MA.has_parts(out + err, "H10.cycle.unset"))
+
+    # ── 설계 규범 (절차 8 ~ 10) ──────────────────────────────
+    def test_8_overdue_rounds_fold_to_the_last(self):
+        import tempfile
+        from datetime import date
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d)
+            kind, v = H.cycle_state(root, date(2027, 1, 7))       # 차례 날 12-15 · 12-22 · 12-29 · 01-05 가 밀렸다
+        self.assertEqual((kind, v["date"]), ("due", "2027-01-05"))
+
+    def test_9_sweep_and_empty_commits_do_not_count(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d)
+            self._round(root, "Surface sweep: again")
+            self._round(root, "Surface cycle: empty", files=())
+            self.assertEqual(self._state(root)[0], "due")
+
+    def test_10_unreadable_history_leaves_it_due(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "plain"                              # git 이 아니다
+            self._marker(root, self.FULL)
+            self.assertEqual(self._state(root)[0], "due")
+
+    # ── 문서 루트가 여럿일 때 (절차 11 ~ 15) ─────────────────
+    def test_11_single_root_by_folder_scope(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d)
+            self._round(root, "Surface cycle: no name needed", files=("documents/a.md",))
+            self.assertEqual(self._state(root)[0], "next")
+
+    def test_12_module_round_passes_only_that_module(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d, modules=("backend", "hosting"))
+            self._round(root, "Surface cycle: backend", files=("backend/documents/a.md",))
+            self.assertEqual(self._state(root / "backend")[0], "next")
+            self.assertEqual(self._state(root / "hosting")[0], "due", "형제 module 의 차례를 넘겼다")
+            self.assertEqual(self._state(root)[0], "due", "품은 루트의 차례를 넘겼다")
+
+    def test_13_holder_round_needs_the_dot(self):
+        """module 회차가 맨 위의 완료 이력도 고친다 — 머리에 `.` 이 없으면 맨 위는 남는다."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d, modules=("backend",))
+            self._round(root, "Surface cycle: backend", files=("backend/documents/a.md", "documents/a.md"))
+            self.assertEqual(self._state(root / "backend")[0], "next")
+            self.assertEqual(self._state(root)[0], "due")
+            self._round(root, "Surface cycle: . backend", files=("documents/a.md",), day="2026-12-17")
+            self.assertEqual(self._state(root)[0], "next")
+
+    def test_14_dot_matches_literally(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d, modules=("backend",))
+            self._round(root, "Surface cycle: x top", files=("documents/a.md",))
+            self.assertEqual(self._state(root)[0], "due", "«.» 이 아무 글자나 맞았다")
+        self.assertTrue(H._names_root("Surface cycle: ., backend done", "."))
+        self.assertFalse(H._names_root("Surface cycle: x done", "."))
+        self.assertFalse(H._names_root("Surface cycle: ./ done", "."))
+
+    def test_15_standalone_after_subtree_split(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = self._repo(d, modules=("backend",))
+            self._round(root, "Surface cycle: backend", files=("backend/documents/a.md",))
+            r = subprocess.run(["git", "-C", str(root), "subtree", "split", "-q", "--prefix=backend"],
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                self.skipTest("git subtree 가 없다")
+            sha = r.stdout.strip()
+            alone = Path(d) / "alone"
+            subprocess.run(["git", "init", "-q", str(alone)], check=True)
+            subprocess.run(["git", "-C", str(alone), "fetch", "-q", str(root), sha], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(alone), "checkout", "-q", "FETCH_HEAD"], check=True, capture_output=True)
+            self.assertEqual(self._state(alone)[0], "next", "단독 저장소에서 옮겨진 회차 커밋을 못 찾았다")

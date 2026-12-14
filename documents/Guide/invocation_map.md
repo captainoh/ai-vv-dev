@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-12
+updated: 2026-12-14
 status: reviewed
 tag: t888072314972
 source:
@@ -154,7 +154,7 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 | ------------------- | --------------------------- | ------------------- |
 | `SessionStart`      | `session_handoff_notice.py` | 이어갈 작업이 있나 · **끊긴 링크가 있나**          |
 | `PostToolUse`       | `doc_check_notice.py`       | 방금 고친 문서가 규격에 맞나    |
-| `Stop`              | `surface_check_notice.py`   | 고친 **문장**을 검토기에 묻는다 · 멈춘 저장소는 묻지 않고 멈춤 줄만 |
+| `Stop`              | `surface_check_notice.py`   | 고친 **문장**을 검토기에 묻는다 · 멈춘 저장소는 묻지 않고 멈춤 줄과 주기 회차 차례만 |
 | `Stop`              | `check_answer.py`           | **이 답변**이 형식 규약에 맞나 |
 | `Stop`·`SessionEnd` | `session_close_notice.py`   | 남긴 것이 있나            |
 
@@ -439,7 +439,7 @@ gen_module_task · gen_tags · gen_works_index · gen_traceability
 |---|---|---|
 | `SessionStart` | `session_handoff_notice.py` | 이어갈 작업이 있나 · **끊긴 링크가 있나** |
 | `PostToolUse` | `doc_check_notice.py` | 방금 고친 문서가 규격에 맞나 |
-| `Stop` | `surface_check_notice.py` | 고친 **문장**을 검토기에 묻는다 — 그 저장소 `.doccheck.json` 에 `surface_review_pause` 가 있으면 묻지 않고 매 턴 멈춤 줄만 낸다(2026-12-12 · [ADR-0048](../Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764-->) |
+| `Stop` | `surface_check_notice.py` | 고친 **문장**을 검토기에 묻는다 — 그 저장소 `.doccheck.json` 에 `surface_review_pause` 가 있으면 묻지 않고 매 턴 멈춤 줄만 낸다(2026-12-12 · [ADR-0048](../Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764-->) · 멈춘 기간 안에서는 그 열쇠의 주기 칸이 비면 «값을 정할 차례», 차례가 왔는데 `Surface cycle:` 회차 커밋이 없으면 «주기 회차 차례» 를 함께 낸다(2026-12-14 · [ADR-0050](../Decisions/0050_surface_cycle_values_in_key.md)<!--r321261802603-->) |
 | `Stop` | `check_answer.py` | **이 답변**이 형식 규약에 맞나 |
 | `Stop`·`SessionEnd` | `session_close_notice.py` | 남긴 것이 있나 |
 
@@ -548,6 +548,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-14** — `Stop` 의 `surface_check_notice.py` 두 행 — 멈춘 기간 안의 «값을 정할 차례» · «주기 회차 차례» 를 더했다(나-1 · 사람의 원문 «고칠 대상에 Guide/invocation_map.md 를 더한다.» · Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-12** — `Stop` 의 `surface_check_notice.py` 두 행 — 매 턴 검토를 멈춘 저장소는 검토기에 묻지 않고 멈춤 줄만 낸다(대기열 `Q-600` · Claude Opus 5.5 · 작업자 AI 세션).
 

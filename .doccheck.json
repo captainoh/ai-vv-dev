@@ -12,9 +12,9 @@
   ],
   "surface_review_pause": {
     "until": "2027-01-10",
-    "cycle_days": null,
-    "cycle_start": null,
-    "threshold_x": null,
-    "min_lines_n": null
+    "cycle_days": 14,
+    "cycle_start": "2026-12-24",
+    "threshold_x": 0.5,
+    "min_lines_n": 1000
   }
 }

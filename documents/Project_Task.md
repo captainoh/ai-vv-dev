@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 주기 검토 값을 `.doccheck.json` 열쇠에 두고 hook 이 «주기 회차 차례» 를 알리게 한다(판 올림 · 나-1) | `SDD` 층 승인 · 가지에 커밋 — 시험 계획 층 고치는 중 | [work_task](Works/surface_cycle_key_reminder/work_task.md) |
+| 주기 검토 값을 `.doccheck.json` 열쇠에 두고 hook 이 «주기 회차 차례» 를 알리게 한다(판 올림 · 나-1) | 시험 계획 층 승인 · 가지에 커밋 — 구현 층 하는 중 | [work_task](Works/surface_cycle_key_reminder/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

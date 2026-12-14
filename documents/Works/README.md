@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-13
+updated: 2026-12-14
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -715,6 +715,7 @@ tag: t489237488650
 | `surface_quota_429_q604` | [표면 검토자의 429 가르기 · 사람 알림 · 병렬 줄이기 `Q-604`](surface_quota_429_q604/walkthrough.md)<!--r391411783691--> | 2026-12-12 |
 | `surface_repeat_verdict` | [되풀이 「후보 밖·Yes」를 어떻게 할까](surface_repeat_verdict/walkthrough.md)<!--r539641987866--> | 2026-08-26 |
 | `surface_reproducibility` | [표면 검사의 흔들림은 «외부 모델» 이다](surface_reproducibility/walkthrough.md)<!--r665588908215--> | 2026-08-28 |
+| `surface_review_per_repo_q602` | [주기 검토(`Q-602`)와 재판정(`Q-603`)을 저장소별 예정 행으로 나눈다](surface_review_per_repo_q602/walkthrough.md) | 2026-12-14 |
 | `surface_review_refit` | [표면 검토를 재정비한다](surface_review_refit/walkthrough.md)<!--r368499344729--> | 2026-11-11 |
 | `surface_review_timeout` | [사슬 문서의 표면 검토가 시간 초과로 건너뛰지 않게 한다 — 결과](surface_review_timeout/walkthrough.md)<!--r915952297444--> | 2026-09-13 |
 | `surface_reviewing_marker_pileup` | [표면 검토 «검토 중» 표지 쌓임](surface_reviewing_marker_pileup/walkthrough.md)<!--r329132423464--> | 2026-11-27 |

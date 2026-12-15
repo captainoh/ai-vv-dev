@@ -217,5 +217,64 @@ class TestLinkedPath(unittest.TestCase):
                     os.rmdir(link) if os.name == "nt" else link.unlink()
 
 
+MOD = "backend"
+MOD_PHASE = f"{MOD}/{PHASE}"
+UP = f"../{MOD}/documents/Implementation/u/f/feature_task/phase_01.md"
+
+
+class TestAbsorbedModule(unittest.TestCase):
+    """흡수한 module 루트 — 품은 상위의 «진행 중» 표도 본다 (SR-272 · DD-RM-106 · IT-15).
+
+    🔴 맨 위는 떼어 낸 작업 폴더(`.git` 이 파일)다 — 상위를 찾는 길이 그 꼴에서도 멈추는지를 함께 잰다.
+    """
+
+    def _module(self, r: "_Repo", module_task: str = "") -> Path:
+        write(r.wt, f"{MOD}/documents/Project_Task.md", module_task or task_text())
+        write(r.wt, MOD_PHASE, phase_text())
+        return r.wt / MOD
+
+    def test_top_table_silences(self):
+        with _Repo() as r:
+            write(r.wt, "documents/Project_Task.md", task_text(UP))
+            self.assertEqual(run(self._module(r))[0], [])
+
+    def test_module_table_silences(self):
+        with _Repo() as r:
+            root = self._module(r, task_text("Implementation/u/f/feature_task/phase_01.md"))
+            self.assertEqual(run(root)[0], [])
+
+    def test_neither_table_reports(self):
+        with _Repo() as r:
+            self.assertEqual(run(self._module(r))[0], ["W16.not_in_progress"])
+
+    def test_top_same_name_does_not_cover_module(self):
+        with _Repo() as r:
+            write(r.wt, "documents/Project_Task.md", task_text("Implementation/u/f/feature_task/phase_01.md"))
+            self.assertEqual(run(self._module(r))[0], ["W16.not_in_progress"])
+
+    def test_module_line_does_not_cover_top_same_name(self):
+        with _Repo() as r:
+            self._module(r)
+            write(r.wt, PHASE, phase_text())
+            write(r.wt, "documents/Project_Task.md", task_text(UP))
+            names, _ = run(r.wt)
+            self.assertEqual(names, ["W16.not_in_progress"])
+
+    def test_section_and_absolute_links_resolve_by_place(self):
+        with _Repo() as r:
+            root = self._module(r)
+            write(r.wt, "documents/Project_Task.md", task_text(UP + "#2"))
+            self.assertEqual(run(root)[0], [])
+            write(r.wt, "documents/Project_Task.md", task_text((r.wt / MOD_PHASE).as_posix()))
+            self.assertEqual(run(root)[0], [])
+
+    def test_module_with_own_git_ignores_top(self):
+        with _Repo() as r:
+            root = self._module(r)
+            git(root, "init", "-q", "-b", "main")
+            write(r.wt, "documents/Project_Task.md", task_text(UP))
+            self.assertEqual(run(root)[0], ["W16.not_in_progress"])
+
+
 if __name__ == "__main__":
     unittest.main()

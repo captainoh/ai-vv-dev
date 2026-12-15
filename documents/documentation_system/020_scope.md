@@ -1,6 +1,6 @@
 ---
 type: rule_file
-updated: 2026-11-14
+updated: 2026-12-15
 status: reviewed
 tag: t885277681207
 ---
@@ -246,6 +246,7 @@ push-back 된 하위 저장소에서는 **위로 향하는 링크가 깨진다**
 
 **흡수 상태에서는 top 만 쓴다.** module 의 `Project_Task.md` 는
 **단독 저장소 세션 전용**이며, 흡수된 채로 작업한 것은 top 에 적고 발췌가 따라온다.
+**검사 · hook 도 흡수된 module 의 등록 · 등재를 top 에서 읽는다**(이 문서 v8.351) — module 의 `Project_Task.md` 만 보면 top 에 바르게 적은 작업이 «없다» 로 짚힌다.
 
 ##### 그 «뒤에» 벌어지는 일 — 운영 규칙 넷 (이 문서 v8.166)
 

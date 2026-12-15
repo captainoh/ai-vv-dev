@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-10
+updated: 2026-12-15
 status: draft
 entrypoint: directory
 tag: t680742804093
@@ -88,6 +88,7 @@ tag: t680742804093
 | 175 | [Phase 175 ✅ — 표면 검토 hook 이 검사기를 끊을 때 트리째 끊는다 (2026-11-27)](feature_task/phase_175.md)<!--r674336327635--> | 🟢 |
 | 176 | [Phase 176 ✅ — `hook H7` 이 폴더로 묶어 센다 (2026-11-27)](feature_task/phase_176.md)<!--r758047247780--> | 🟢 |
 | 177 | [hook 이 검사를 부를 때 그 루트의 문서 언어로 묶는다 (2026-12-10)](feature_task/phase_177.md)<!--r669893976529--> | 🟢 |
+| 178 | [흡수한 module 의 닫힘을 품은 상위 기록으로도 판정한다 · `hook H11` (2026-12-15)](feature_task/phase_178.md)<!--r257505798693--> | 🟢 |
 
 ## 변경이력
 

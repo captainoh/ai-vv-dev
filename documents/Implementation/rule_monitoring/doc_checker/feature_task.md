@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-12
+updated: 2026-12-15
 status: draft
 entrypoint: directory
 tag: t344324237103
@@ -263,6 +263,7 @@ tag: t344324237103
 | 331 | [`검사 D73` 이 skill 설명의 길이를 잰다 (2026-12-11)](feature_task/phase_331.md)<!--r315482627443--> | 🟢 |
 | 332 | [박제 지도 색인 생성기가 표 머리를 문서 언어로 쓰고 두 꼴로 다시 찾는다 (2026-12-12)](feature_task/phase_332.md)<!--r430056863589--> | 🟢 |
 | 333 | [Feature 계획서 변경이력에 새로 쓰인 Phase 줄을 알린다 · `검사 W18` (2026-12-12)](feature_task/phase_333.md)<!--r341298890662--> | 🟢 |
+| 334 | [흡수한 module 루트에서 품은 상위의 «진행 중» 표도 본다 · `검사 W16` (2026-12-15)](feature_task/phase_334.md)<!--r443016959126--> | 🟢 |
 
 ## 변경이력
 

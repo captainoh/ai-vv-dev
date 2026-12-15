@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-15
 status: skeleton
+tag: t598384982914
 ---
 
 # 결과 보고 — 흡수된 module(subtree)을 독립 루트로 보는 검사 · hook 맞추기 `Q-613`
@@ -14,7 +15,7 @@ status: skeleton
 |------|------|
 | 무엇을 했나 | (마감 때 채운다) |
 | 결과 | (마감 때 채운다) |
-| 계획 | [work_plan.md](work_plan.md) · 진척 [work_task.md](work_task.md) |
+| 계획 | [work_plan.md](work_plan.md)<!--r542761361716--> · 진척 [work_task.md](work_task.md)<!--r581670325999--> |
 
 ## 변경이력
 

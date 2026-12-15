@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-15 | `v8.351` | [검사 · hook 이 흡수한 module 의 등록 · 등재를 top 에서 읽는다](Changelog/change_log_2026-12-15_v8.351_absorbed_module_checks.md)<!--r731646248828--> | `020_scope.md` [체계 §2.3]<!--r639647583761--> «두 `Task` 가 한 저장소에 있을 때» 한 문장 · `검사 W16` · `hook H11` |
 | 2026-12-15 | `v8.350` | [설계가 비워 둔 값 칸 채우기는 작은 지시가 아니다](Changelog/change_log_2026-12-15_v8.350_small_instruction_value_slots.md)<!--r914660585615--> | `042_non_chain.md` [작은지시]<!--r330907604190--> — 조건 1 · 3 의 «어긋나는 보기» 칸 · 경위 한 줄 |
 | 2026-12-14 | `v8.349` | [주기 검토의 값을 멈춤 열쇠 안 네 칸에 두고, hook 이 «값을 정할 차례» 와 «주기 회차 차례» 를 매 턴 알린다](Changelog/change_log_2026-12-14_v8.349_surface_cycle_key.md)<!--r744482619811--> | `hook H10`(`surface_check_notice.py` — 주기 칸 읽기 · 회차 커밋 찾기 · 주기 줄) · 표시 언어 사전(`H10.cycle.*`) · 회귀 시험 · 이 저장소 `.doccheck.json` 의 네 칸 · 요구 [SR-271]<!--r824629122399--> · 감시 설계 [DD-RM-17]<!--r286005509756--> |
 | 2026-12-13 | `v8.348` | [장부가 가지의 작업 폴더 판 계획서를 읽고, `검사 D55` 가 이어받은 대기열 번호에서 울지 않는다](Changelog/change_log_2026-12-13_v8.348_ledger_false_warnings.md)<!--r620891421846--> | 규격 [체계 §5.6]<!--r111260224460--> `검사 D55` 행 · 검사기 `check_docs.py`(`검사 D55`) · 장부 `number_ledger.py`(`check` · `open-branch` 겹침 · `reserve Phase --feature` 의 계획서 읽기 · 이력 조회 함수 하나) |

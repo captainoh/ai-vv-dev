@@ -38,7 +38,7 @@ def _write(root: Path, rel: str, body: str) -> str:
 
 
 def _task(root: Path, running: str = "", entry: str = "") -> None:
-    (root / "documents").mkdir(exist_ok=True)
+    (root / "documents").mkdir(parents=True, exist_ok=True)
     (root / "documents" / "Project_Task.md").write_text(
         RUNNING + running + "\n## 3. 완료\n", encoding="utf-8")
     if entry:
@@ -187,6 +187,192 @@ class TestNoRefire(unittest.TestCase):
                  "input": {"new_string": H.H11_HEAD}}]}}, ensure_ascii=False)
             t = self._transcript(r.root, writing)
             self.assertFalse(H._said_before(t, H.H11_HEAD))
+
+
+MOD_UNIT = "backend/documents/Works/x/work_task.md"
+MOD_PHASE = "backend/documents/Implementation/F/feature_task/phase_01.md"
+PHASE_CLOSED = CLOSED.replace("work_task", "phase")
+
+
+def _absorbed(r: TempRepo, module_task: bool = True) -> Path:
+    """맨 위(`.git` 폴더) + 흡수한 module `backend/documents/` — 판정 루트를 준다(hook 이 고르는 그대로)."""
+    (r.root / ".git").mkdir()
+    _task(r.root)
+    if module_task:
+        _task(r.root / "backend")
+        return r.root / "backend"
+    (r.root / "backend" / "documents").mkdir(parents=True)
+    return r.root
+
+
+def _entry_at(root: Path, line: str) -> None:
+    d = root / "documents" / "Project_Task" / "completed_001_030"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "entry_y.md").write_text(line, encoding="utf-8")
+
+
+class TestAbsorbedModule(unittest.TestCase):
+    """흡수한 module 의 닫힘 — 품은 상위가 정본이다 (SR-272 · DD-RM-106 · IT-14)."""
+
+    # ── module 에 제 Project_Task 가 있을 때 ──────────────────────────
+    def test_top_in_progress_silences(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = _write(r.root, MOD_UNIT, CLOSED)
+            _task(r.root, running="| 일 | 진행 | [x](../backend/documents/Works/x/work_task.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), [])
+
+    def test_top_registered_silences(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = _write(r.root, MOD_UNIT, CLOSED)
+            _entry_at(r.root, "| **경위** | [x](../../../backend/documents/Works/x/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), [])
+
+    def test_neither_place_reports(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = _write(r.root, MOD_UNIT, CLOSED)
+            self.assertEqual(H.unregistered_closures(root, [p]), ["Works/x/work_task.md"])
+
+    def test_module_own_records_still_silence(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = _write(r.root, MOD_UNIT, CLOSED)
+            _task(root, running="| 일 | 진행 | [x](Works/x/work_task.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), [])
+            _task(root, entry="| **경위** | [x](../../Works/x/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), [])
+
+    # ── 같은 이름 두 방향 ────────────────────────────────────────────
+    def test_top_same_name_does_not_cover_module(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = _write(r.root, MOD_UNIT, CLOSED)
+            _task(r.root, running="| 일 | 진행 | [x](Works/x/work_task.md) |\n")
+            _entry_at(r.root, "| **경위** | [x](../../Works/x/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), ["Works/x/work_task.md"])
+
+    def test_module_link_does_not_cover_top_same_name(self):
+        with TempRepo() as r:
+            _absorbed(r)
+            p = _write(r.root, "documents/Works/x/work_task.md", CLOSED)
+            _task(r.root, running="| 일 | 진행 | [x](../backend/documents/Works/x/work_task.md) |\n")
+            _entry_at(r.root, "| **경위** | [x](../../../backend/documents/Works/x/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(r.root, [p]), ["Works/x/work_task.md"])
+
+    # ── module 에 제 Project_Task 가 없을 때(흡수 상태 (2)) ─────────
+    def test_no_module_task_top_same_name_reports(self):
+        with TempRepo() as r:
+            root = _absorbed(r, module_task=False)
+            p = _write(r.root, MOD_UNIT, CLOSED)
+            _entry_at(r.root, "| **경위** | [x](../../Works/x/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), [MOD_UNIT])
+
+    def test_no_module_task_module_folder_registered_silences(self):
+        with TempRepo() as r:
+            root = _absorbed(r, module_task=False)
+            p = _write(r.root, MOD_UNIT, CLOSED)
+            _entry_at(r.root, "| **경위** | [x](../../../backend/documents/Works/x/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), [])
+
+    # ── 상위 조건 ───────────────────────────────────────────────────
+    def _feature(self, r: TempRepo, head: str) -> str:
+        _write(r.root, "backend/documents/Implementation/F/feature_task.md", "# F\n")
+        return _write(r.root, MOD_PHASE, PHASE_CLOSED + head)
+
+    def test_one_level_feature_in_progress_silences(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = self._feature(r, "| **상위** | [F](../feature_plan.md) |\n")
+            _task(r.root, running="| 일 | 진행 | [F](../backend/documents/Implementation/F/feature_task.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), [])
+
+    def test_other_phase_of_same_feature_registered_does_not_silence(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = self._feature(r, "| **상위** | [F](../feature_plan.md) |\n")
+            _entry_at(r.root, "| **경위** | [p](../../../backend/documents/Implementation/F/feature_task/phase_02.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]),
+                             ["Implementation/F/feature_task/phase_01.md"])
+
+    def test_registered_coordination_silences(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = self._feature(r, "| **조율** | [c](../../../Works/coord/work_plan.md) |\n")
+            _entry_at(r.root, "| **경위** | [c](../../../backend/documents/Works/coord/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), [])
+
+    def test_same_name_coordination_at_top_reports(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = self._feature(r, "| **조율** | [c](../../../Works/coord/work_plan.md) |\n")
+            _entry_at(r.root, "| **경위** | [c](../../Works/coord/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]),
+                             ["Implementation/F/feature_task/phase_01.md"])
+
+    def test_coordination_in_progress_silences(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = self._feature(r, "| **조율** | [c](../../../Works/coord/work_plan.md) |\n")
+            _task(r.root, running="| 일 | 진행 | [c](../backend/documents/Works/coord/work_task.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), [])
+
+    def test_readme_and_task_links_are_not_parents(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = self._feature(r, "| **상위** | [r](../../../Works/README.md) · [t](../../../Project_Task.md) |\n")
+            _task(r.root, running="| 일 | 진행 | [o](../backend/documents/Works/other/work_task.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]),
+                             ["Implementation/F/feature_task/phase_01.md"])
+
+    def test_other_document_of_same_folder_does_not_silence(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = _write(r.root, MOD_UNIT, CLOSED)
+            _task(r.root, running="| 일 | 진행 | [x](../backend/documents/Works/x/work_plan.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), ["Works/x/work_task.md"])
+
+    # ── git 경계 ────────────────────────────────────────────────────
+    def test_module_with_own_git_ignores_top(self):
+        for make in (lambda q: q.mkdir(), lambda q: q.write_text("gitdir: x\n", encoding="utf-8")):
+            with TempRepo() as r:
+                root = _absorbed(r)
+                make(root / ".git")
+                p = _write(r.root, MOD_UNIT, CLOSED)
+                _entry_at(r.root, "| **경위** | [x](../../../backend/documents/Works/x/walkthrough.md) |\n")
+                self.assertEqual(H.unregistered_closures(root, [p]), ["Works/x/work_task.md"])
+
+    # ── 경로 꼴 ─────────────────────────────────────────────────────
+    def test_relative_path_from_module_cwd(self):
+        import os
+        with TempRepo() as r:
+            root = _absorbed(r)
+            _write(r.root, MOD_UNIT, CLOSED)
+            _entry_at(r.root, "| **경위** | [x](../../../backend/documents/Works/x/walkthrough.md) |\n")
+            old = os.getcwd()
+            try:
+                os.chdir(root)
+                self.assertEqual(H.unregistered_closures(root, ["documents/Works/x/work_task.md"]), [])
+            finally:
+                os.chdir(old)
+
+    @unittest.skipUnless(__import__("sys").platform in ("win32", "darwin"), "대소문자를 구별하지 않는 파일 시스템만")
+    def test_case_differences_judge_the_same(self):
+        with TempRepo() as r:
+            root = _absorbed(r)
+            p = _write(r.root, MOD_UNIT, CLOSED)
+            _entry_at(r.root, "| **경위** | [x](../../../BACKEND/documents/Works/X/walkthrough.md) |\n")
+            self.assertEqual(H.unregistered_closures(root, [p]), [])
+
+    # ── 지름길 ──────────────────────────────────────────────────────
+    def test_no_absorption_never_resolves(self):
+        from unittest import mock
+        with TempRepo() as r:
+            p = _write(r.root, UNIT, CLOSED)
+            _task(r.root, running="| 일 | 진행 | [o](Works/other/work_task.md) |\n")
+            with mock.patch.object(H.ER, "norm", side_effect=AssertionError("norm")):
+                self.assertEqual(H.unregistered_closures(r.root, [p]), ["Works/gone/work_task.md"])
 
 
 if __name__ == "__main__":

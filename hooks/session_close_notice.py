@@ -51,6 +51,12 @@ try:
     import display_language as DL  # noqa: E402
 except Exception:
     DL = None
+# 흡수한 module 의 작업을 품은 상위에서도 찾는다([DD-RM-106]<!--r830442507092-->) — 표준 라이브러리만 쓰는 가벼운 모듈이다.
+# 🔴 못 읽으면 흡수 상태를 모르는 것이라 제 맞추기로 물러선다 — hook 은 멈추지 않는다.
+try:
+    import enclosing_root as ER  # noqa: E402
+except Exception:
+    ER = None
 
 
 def _m(name: str, /, **values: object) -> str:
@@ -602,6 +608,8 @@ def _registered(root: Path, unit: str) -> bool:
             text = f.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
+        if ER is not None:
+            text = ER.strip_module_links(text, f, root)   # 흡수 상태 (2) — module 로 풀리는 링크는 글자로 맞추지 않는다(DD-RM-106)
         if key in text:
             return True
         texts.append(text)
@@ -671,6 +679,9 @@ def unregistered_closures(root: Path, paths: list[str]) -> list[str]:
         running = pt.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return []                                  # 진입점이 없으면 판정하지 않는다
+    top = ER.enclosing_task_root(root) if ER is not None else None
+    text = ER.strip_module_links(running, pt, root) if ER is not None else running
+    places: list | None = None
     out: list[str] = []
     seen: set[str] = set()
     for p in paths:
@@ -678,14 +689,100 @@ def unregistered_closures(root: Path, paths: list[str]) -> list[str]:
         if rel in seen or not _closed_unit(p):
             continue
         seen.add(rel)
-        key = rel.split("documents/", 1)[-1]
-        if key in running:                         # 아직 진행 중에 있다 — W11 의 몫이다
+        if ER is not None and (top is not None or ER.in_absorbed_module(root, rel)):
+            # 🔴 흡수한 module 안의 단위 — 넷 모두 자리로만, 품은 상위 먼저 그 루트 자신 다음(DD-RM-106)
+            if places is None:
+                places = _places(root, top)
+            if not _absorbed_silent(rel, places):
+                out.append(_absorbed_key(root, rel))
             continue
-        if _covered_by_parent(rel, running):       # 상위(조율형·Feature)가 진행 중이다
+        key = rel.split("documents/", 1)[-1]
+        if key in text:                            # 아직 진행 중에 있다 — W11 의 몫이다
+            continue
+        if _covered_by_parent(rel, text):          # 상위(조율형·Feature)가 진행 중이다
             continue
         if not _registered(root, rel):
             out.append(key)
     return out
+
+
+def _places(root: Path, top: Path | None) -> list[tuple[Path, str, list[tuple[Path, str]]]]:
+    """재는 자리 — (진입점, 그 글, [(완료 아카이브 파일, 그 글)]) · 품은 상위 먼저, 그 루트 자신 다음([DD-RM-106]<!--r830442507092-->)."""
+    out = []
+    for r in ([top] if top is not None else []) + [root]:
+        pt = r / "documents" / "Project_Task.md"
+        try:
+            running = pt.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        arch = []
+        a = r / "documents" / "Project_Task"
+        if a.is_dir():
+            for f in a.rglob("*.md"):
+                try:
+                    arch.append((f, f.read_text(encoding="utf-8", errors="replace")))
+                except OSError:
+                    continue
+        out.append((pt, running, arch))
+    return out
+
+
+def _absorbed_parents(rel: str) -> tuple[list[str], list[str]]:
+    """그 단위 머리(앞 2,000자)의 링크가 풀리는 폴더 — (진행 중 상위, 등재 상위).
+
+    🔴 진행 중 상위는 조율형 `Works/<이름>/` 과 Feature 진입점(`feature_task.md`)을 바로 아래에 가진 폴더만 —
+       `Works/README.md` · `Project_Task.md` 를 가리키면 `Works/` · `documents/` 전체가 되어 아무 줄에나 걸린다.
+    🔴 등재 상위는 조율형 `Works/<이름>/` 만 — Feature 를 넣으면 같은 Feature 의 다른 Phase 등재로 침묵한다.
+    """
+    try:
+        head = Path(rel).read_text(encoding="utf-8", errors="replace")[:2000]
+    except OSError:
+        return [], []
+    prog: list[str] = []
+    reg: list[str] = []
+    for link in ER.md_links(head):
+        folder = os.path.dirname(ER.join_link(link, rel))
+        works = os.path.basename(os.path.dirname(folder)) == "Works"
+        feature = os.path.isfile(os.path.join(folder, "feature_task.md"))
+        f = ER.norm(folder)
+        if (works or feature) and f not in prog:
+            prog.append(f)
+        if works and f not in reg:
+            reg.append(f)
+    return prog, reg
+
+
+def _absorbed_silent(rel: str, places: list) -> bool:
+    """흡수한 module 안의 단위 — 침묵 조건 넷을 자리로 잰다([DD-RM-106]<!--r830442507092--> · [DD-RM-22]<!--r768867648912-->).
+
+    진행 중은 그 단위 파일 · 등재는 작업 폴더면 그 폴더(`walkthrough.md` 를 건다), Phase 면 그 파일.
+    한 조건이 두 자리 중 한쪽에서라도 서면 선 것이고, 넷 중 하나라도 서면 침묵한다.
+    """
+    unit = ER.norm(rel)
+    folder_unit = ER.norm(os.path.dirname(rel)) if rel.endswith("work_task.md") else None
+    prog, reg = _absorbed_parents(rel)
+    for pt, running, arch in places:
+        for link in ER.md_links(running):
+            t = ER.resolves_to(link, pt)
+            if t == unit or any(ER.inside(t, d) for d in prog):
+                return True
+        for f, text in arch:
+            for link in ER.md_links(text):
+                t = ER.resolves_to(link, f)
+                if (ER.inside(t, folder_unit) if folder_unit else t == unit):
+                    return True
+                if any(ER.inside(t, d) for d in reg):
+                    return True
+    return False
+
+
+def _absorbed_key(root: Path, rel: str) -> str:
+    """알림에 낼 이름 — 그 루트의 문서 폴더 안이면 종전 꼴, 흡수한 module 안이면 루트 기준 경로(같은 이름이 갈리게)."""
+    try:
+        r = Path(os.path.abspath(rel)).relative_to(Path(os.path.abspath(root))).as_posix()
+    except ValueError:
+        return rel.split("documents/", 1)[-1]
+    return r.split("documents/", 1)[-1] if r.startswith("documents/") else r
 
 
 TASK_PREFIX = "documents/Project_Task"     # 진입점 + 완료 아카이브

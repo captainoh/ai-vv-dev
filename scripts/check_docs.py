@@ -2299,6 +2299,12 @@ def check_unregistered_units(root: Path, docs_dir: Path) -> list[Finding]:
     if not units:
         return []
     linked = {resolved(p) for p in _in_progress_targets(task, docs_dir)}
+    # 🔴 흡수한 module 의 루트이면 품은 상위의 «진행 중» 표도 본다 — 어느 한쪽에라도 있으면 등록된 것이다([DD-RM-106]<!--r830442507092--> · [SR-272]<!--r170968611060-->).
+    #    맞대기는 이미 «자리» 다(링크를 풀어 실경로로) — 같은 이름 폴더가 섞이지 않는다. 흡수가 없으면 이 줄은 아무것도 더하지 않는다.
+    from enclosing_root import enclosing_task_root  # noqa: PLC0415 — 표준 라이브러리만 쓰는 공용 함수(hook H11 과 한 벌)
+    top = enclosing_task_root(root)
+    if top is not None:
+        linked |= {resolved(p) for p in _in_progress_targets(top / docs_dir.name / TASK_FILE, top / docs_dir.name)}
     out: list[Finding] = []
     for f in sorted(units):
         if not f.is_file():

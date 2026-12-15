@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-15
 status: draft
+tag: t542761361716
 ---
 
 # 흡수된 module(subtree)을 독립 루트로 보는 검사 · hook 맞추기 `Q-613` — 계획
@@ -22,7 +23,7 @@ status: draft
 | **변경 대상** | 작업 단계 시험 계획 층 — `documents/Integration_Test/Integration_Test.md` |
 | **변경 대상** | 작업 단계 구현 층 — `scripts/check_docs.py` · `hooks/session_close_notice.py` · `tests/test_check_docs_w16.py` · `tests/test_hook_h11_closure.py` · `tests/test_hook_repo_root.py` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_334.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` · `documents/Implementation/rule_monitoring/hooks/feature_task/phase_178.md` · `documents/Implementation/rule_monitoring/hooks/feature_task.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Implementation/rule_monitoring/hooks/feature_plan.md`(둘 다 `implements` 의 `DD-RM-106` 한 값 · `updated` 만 · 그 항목을 실제로 구현하는 쪽만) · `documents/Guide/system_internals.md` · `scripts/enclosing_root.py` · `tests/test_enclosing_root.py`(새 파일 둘) |
 | **변경 대상** | 작업 단계 판 올림 — `documents/documentation_system/020_scope.md` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/Changelog/` 아래 새 판 파일 하나 · `documents/documentation_system/migration_table.md` · `.doccheck.json` |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r581670325999--> · 결과는 [walkthrough](walkthrough.md)<!--r598384982914--> |
 | **작성** | 2026-12-15 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---

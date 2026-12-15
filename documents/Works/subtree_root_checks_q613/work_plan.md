@@ -10,10 +10,18 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-613` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `92f26abe1` 의 `documents/Project_Task.md` 62행이 갖는다 |
-| **이 걸음** | 계획 — 멈춤 «aas 묶음 나 계획 승인»(사람이 이름으로 · 위임 없음) |
-| **변경 대상** | 계획 단계 — `documents/Works/subtree_root_checks_q613/work_plan.md` · `documents/Works/subtree_root_checks_q613/work_task.md` · `documents/Works/subtree_root_checks_q613/walkthrough.md` · `documents/Project_Task.md`(착수 때 «진행 중» 한 줄 · «예정» 의 `Q-613` 행 지움)<br>작업 단계(권고 안 기준 · 승인 뒤 확정) — «고칠 파일» 절의 표 |
-| **필요한 번호** | 받지 않았다 — «필요한 번호» 절에 계열과 개수만 적었다 · 조정자 AI 세션이 장부로 준다 |
-| **판** | 올린다(한 판) — «판 올림» 절 |
+| **이 걸음** | 작업 단계 — `SyRS` 층부터 · 층마다 멈춤(«aas 묶음 나 SyRS 승인» · «… SDD 승인» · «… 시험 계획 승인») |
+| **승인** | 사람의 원문 «aas 묶음 나 계획 승인.»(2026-12-15 · 조정자 창 · 조정자 AI 세션 전달 «작업 단계 시작») · 물음 다섯에는 따로 답이 없었다 — 조정자 AI 세션이 올린 권고 한 줄(«된다 · 방안 (1) · 세부 셋 그대로 · 덮지 않는 둘은 대기열 · 판 올림»)로 읽었다(조정 쪽 판단 · 사람의 원문 아님)<br>변경 대상 둘(`070_sources.md` · `Traceability.md`) 더함 — 조정자 AI 세션 결정 «묶음 나 변경 대상 둘 더함»(2026-12-15 · 위임 원문 «aas 관련해서 결정권한을 너에게 위임하니 다음단계를 진행할 것. 결정시 비판적인 관점에서 먼저 검토하고 결정할 것.») · 조건: `Traceability.md` 는 손으로 쓰는 행만 · `070_sources.md` 는 `SR-272` 한 행만 |
+| **판 올림 예측** | 올림 — 한 판 · `검사 W16` 의 판정이 바뀌고 규격 [체계 §2.3]<!--r639647583761--> 에 한 문장이 든다 · 판 자리 `v8.351`(묶음 가가 `v8.350` 을 올렸다 · 들이기 때 기준 가지의 판을 다시 본다) |
+| **필요한 번호** | 장부 발급(2026-12-15 · 가지 `aas-worker-20261215-5`) — `SR-272` · `DD-RM-106`(새 설계 항목이 필요할 때만 — 안 쓰면 보고에 «안 씀») · `Phase-rule_monitoring.doc_checker-334` · `Phase-rule_monitoring.hooks-178` · `Q-616`(`검사 W4` 같은 이름 폴더) · `Q-617`(`Project_Task.md` 없는 subtree 의 `검사 W16` 사각) — 대기열 두 행은 들이기 단계에서 넣는다 |
+| **사슬 항목** | `SR-272`(새) · `DD-RM-14` · `DD-RM-22` · `DD-RM-55` · `DD-RM-106`(새로 둘 때만) · `IT-15` · `IT-14` |
+| **제공 · 필요** | 제공 없음 · 필요 없음 — 묶음 가(`Q-615`)와 주고받을 것이 없다 |
+| **변경 대상** | 계획 단계 — `documents/Works/subtree_root_checks_q613/work_plan.md` · `documents/Works/subtree_root_checks_q613/work_task.md` · `documents/Works/subtree_root_checks_q613/walkthrough.md` · `documents/Project_Task.md`(착수 때 «진행 중» 한 줄 · «예정» 의 `Q-613` 행 지움 — 착수 커밋 `834212128`) |
+| **변경 대상** | 작업 단계 `SyRS` 층 — `documents/SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md` · `documents/SyRS/CHANGELOG.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(`SR-272` 한 행만) · `documents/Traceability.md`([Traceability §4.1]<!--r439845527745--> 손으로 쓰는 행만 · 단별 현황 · 끊긴 자리 두 절은 생성기로만) |
+| **변경 대상** | 작업 단계 `SDD` 층 — `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/033_hook_code.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Traceability.md`([Traceability §4.2]<!--r770347958625--> 손으로 쓰는 행만 · 단별 현황 · 끊긴 자리 두 절은 생성기로만) |
+| **변경 대상** | 작업 단계 시험 계획 층 — `documents/Integration_Test/Integration_Test.md` |
+| **변경 대상** | 작업 단계 구현 층 — `scripts/check_docs.py` · `hooks/session_close_notice.py` · `tests/test_check_docs_w16.py` · `tests/test_hook_h11_closure.py` · `tests/test_hook_repo_root.py` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_334.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_task.md` · `documents/Implementation/rule_monitoring/hooks/feature_task/phase_178.md` · `documents/Implementation/rule_monitoring/hooks/feature_task.md` · `documents/Guide/system_internals.md` |
+| **변경 대상** | 작업 단계 판 올림 — `documents/documentation_system/020_scope.md` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/Changelog/` 아래 새 판 파일 하나 · `documents/documentation_system/migration_table.md` · `.doccheck.json` |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
 | **작성** | 2026-12-15 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
@@ -65,7 +73,7 @@ status: draft
 
 - 상위 루트를 어떻게 찾나 — **권고: 같은 git 작업 트리 안에서 위로 올라가 `documents/Project_Task.md` 를 가진 «가장 바깥» 조상.**
   - 근거: 흡수 상태에서는 module 과 top 이 한 git 작업 트리에 있고, push-back 한 단독 저장소에서는 module 루트가 곧 git 맨 위라 바깥 조상이 없다 — 단독 세션의 판정은 지금과 같다.
-  - 다른 안: `check_docs.subtree_prefixes`(커밋 메시지의 `git-subtree-dir`)로 흡수 경계를 읽는다 — 더 정확하나 `git log` 를 매 Stop 마다 부르게 된다(`hook H11` 은 턴마다 돈다 · [SDD_RM §3.14]<!--r988452663054--> «무게»).
+  - 다른 안: `check_docs.subtree_prefixes`(커밋 메시지의 `git-subtree-dir`)로 흡수 경계를 읽는다 — 더 정확하나 `git log` 를 매 Stop 마다 부르게 된다(`hook H11` 은 턴마다 돈다 · [DD-RM-55]<!--r988452663054--> «무게»).
   - 확신도: «git 작업 트리 맨 위 = 흡수 경계» 는 지금 따르는 저장소 하나(`triangle_game`)에서만 맞춰 본 추정이다.
 - 등재 열쇠 — **권고: subtree 단위는 «top 루트 기준 경로»(`backend/documents/Works/<issue>/`)로 맞춘다.**
   - 근거: `_registered` 는 지금 `documents/` 뒤만 떼어 `Works/<issue>/` 로 찾는다. top 에 같은 이름의 폴더가 있으면(`triangle_game` 의 `surface_sweep_q601` 이 그렇다) 남의 등재를 제 것으로 읽는다.

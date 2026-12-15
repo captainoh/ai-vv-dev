@@ -10,10 +10,11 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-615` — 착수 때(2026-12-15 · 커밋 `d29ec00b3`) «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `92f26abe1` 의 `documents/Project_Task.md` 64행이 갖는다 |
-| **이 걸음** | 계획 — 멈춤 «aas 묶음 가 계획 승인» |
+| **이 걸음** | 작업 — 규격 문장을 쓰고 멈춤 «aas 묶음 가 규격 문장 승인» |
+| **승인** | 2026-12-15 · 사람 «aas 묶음 가 계획 승인 — 안 가 · 판 올림 · 문장 멈춤 둠»(조정자 창 · 조정자 AI 세션 전달) — 7 절 물음 1 안 가 · 물음 2 올림(이행 없음) · 물음 3 멈춤 하나 |
 | **결정 몫** | 사람 — 위임 없음(조정자 AI 세션 지시서 2026-12-15) · 계획 승인 · 규격 문장 승인 · 들이기 승인을 사람이 이름으로 한다 |
 | **변경 대상** | 계획 단계 — `documents/Works/small_instruction_value_slots_q615/work_plan.md` · `documents/Works/small_instruction_value_slots_q615/work_task.md` · `documents/Works/small_instruction_value_slots_q615/walkthrough.md` · `documents/Project_Task.md`(착수 때 «진행 중» 한 줄 · «예정» 의 `Q-615` 행 지움 — 끝) |
-| **변경 대상** | 작업 단계(권고 안 가 · 4 절) — `documents/documentation_system/042_non_chain.md`([작은지시]<!--r330907604190--> 표의 조건 1 · 3 «어긋나는 보기» 칸 · 경위 한 줄 · 절 머리의 판 표지) · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_<번호>.md`(새 Phase) · 이 폴더의 작업 문서 셋. 안 나면 `documents/documentation_system/980_glossary.md` 의 «작은 지시» 행을 더한다 |
+| **변경 대상** | 작업 단계(확정 — 안 가 · 4 절) — `documents/documentation_system/042_non_chain.md`([작은지시]<!--r330907604190--> 표의 조건 1 · 3 «어긋나는 보기» 칸 · 경위 한 줄 · 판 표지는 들이기 차례) · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_219.md`(새 Phase · 장부 발급) · 이 폴더의 작업 문서 셋 |
 | **들이기 단계에서 고칠 공유 파일** | 판 — `documents/documentation_system/Changelog/`(새 변경로그 파일) · `documents/documentation_system/CHANGELOG.md`(색인 · 생성기) · `documents/documentation_system/migration_table.md`(이행 칸 «이행 없음») · `.doccheck.json`(`spec_edition`) · 닫기 — `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/`(새 완료 항목 · 구간 색인 · 닻 승계) · `documents/Implementation/documentation_system/doc_rules/feature_task.md`(Phase 색인 · 생성기) · `documents/Tag.md` 등 Tag 사전(생성기) · 경고 · 신선도 기준선 |
 | **고치지 않는 것** | 다른 저장소(넷은 읽기만 했다) · 지난 커밋의 기록(`06ea26bab` 와 네 저장소의 완료 항목은 그때의 사실이다) · `skills/doc-coordinate` · `skills/doc-work/references/worker_side.md`(둘 다 [작은지시]<!--r330907604190--> 를 가리키기만 한다 — 2 절) |
 | **사슬 층** | 없다 — 바뀌는 것은 규격(`documentation_system/`)의 경계 문장이고 `MRS` · `OCD` · `SyRS` · `SDD` · 시험 계획에 닿지 않는다(선례: 대기열 등록 예외 `Q-540` · Phase 213 · `v8.330` 도 규격 · 용어집만 고쳤다) |
@@ -141,6 +142,8 @@ status: draft
 들이기 차례 권고는 이 묶음이 먼저(조정자 권고 Q-615 → Q-613) · 목표는 12-23(tg) · 12-24(aas) 주기 회차 전.
 
 ## 변경이력
+
+- **2026-12-15 (3차)** — 승인을 적었다(안 가 · 판 올림 · 문장 멈춤) · 작업 단계 «변경 대상» 을 확정했다(Phase 219 · `980_glossary.md` 뺌)(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-15 (2차)** — 계획을 채웠다 — 다섯 저장소의 사실 · 세 안의 분석 · 권고 안 가 · 변경 대상 · 번호 · 판 · 묶음 나와의 겹침 · 물음 셋(Claude Opus 5.5 · 작업자 AI 세션).
 

@@ -26,7 +26,7 @@ source:
 
 <!-- 생성물 — 공용 함수 gen_common.undecided_section 이 짓는다. 고치지 않는다 — 설계 문서의 «미정» 표지를 고치면 다음 실행에 따라온다 -->
 
-**미정 67건 · 가장 오래된 것 185일** (기준일 2026-12-15)
+**미정 69건 · 가장 오래된 것 185일** (기준일 2026-12-15)
 
 | 자리 | 날짜 | 지난 날수 |
 |---|---|---:|
@@ -97,6 +97,8 @@ source:
 | [060_helper.md](SDD/020_SDD_rule_monitoring/060_helper.md)<!--r562316895776--> · 여기 없는 것 — 두 Unit 에 걸치는 것 | 2026-11-19 | 26 |
 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드마다 — 왜 그 층인가 | 2026-12-01 | 14 |
 | [280_requirement_restatement.md](SDD/020_SDD_rule_monitoring/280_requirement_restatement.md)<!--r409316220473--> · DD-RM-101 | 2026-12-04 | 11 |
+| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 3.14.1 흡수한 module 의 작업은 품은 상위 저장소에서도 찾는다 ( · DD-RM-106) | 2026-12-15 | 0 |
+| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 3.14.1 흡수한 module 의 작업은 품은 상위 저장소에서도 찾는다 ( · DD-RM-106) | 2026-12-15 | 0 |
 
 ## 용어 요약표
 

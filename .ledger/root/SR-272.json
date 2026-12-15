@@ -1,0 +1,9 @@
+{
+  "alias": "SR-272",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261215-5",
+  "issued_at": "2026-12-15T09:14:18",
+  "by": "local_5f43ff8d-7d36-4ec4-b326-b053e01f17da",
+  "purpose": "Q-613 subtree checks read the enclosing doc root"
+}

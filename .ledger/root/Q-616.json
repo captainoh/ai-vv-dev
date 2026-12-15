@@ -1,0 +1,9 @@
+{
+  "alias": "Q-616",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261215-5",
+  "issued_at": "2026-12-15T09:14:31",
+  "by": "local_5f43ff8d-7d36-4ec4-b326-b053e01f17da",
+  "purpose": "Q-613 uncovered: W4 same-name folder"
+}

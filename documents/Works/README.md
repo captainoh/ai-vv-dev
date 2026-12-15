@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-14
+updated: 2026-12-15
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -665,6 +665,7 @@ tag: t489237488650
 | `skills_axis_cleanup` | [`skills/` 축 경고 정리](skills_axis_cleanup/walkthrough.md)<!--r417737377135--> | 2026-08-14 |
 | `skills_bundle_q482_q487_q490` | [묶음 (3) skills 설계 · Chain Review(Q-482 · Q-487 · Q-490)](skills_bundle_q482_q487_q490/walkthrough.md)<!--r613244616409--> | 2026-11-19 |
 | `small_instruction_boundary` | [«작은 지시» 경계 바로잡기](small_instruction_boundary/walkthrough.md)<!--r972261058090--> | 2026-11-26 |
+| `small_instruction_value_slots_q615` | [비워 둔 값 칸 채우기와 작은 지시의 경계 `Q-615`](small_instruction_value_slots_q615/walkthrough.md)<!--r276272369915--> | 2026-12-15 |
 | `source_excludes_progress` | [진행 상태를 근거에서 뺀다](source_excludes_progress/walkthrough.md)<!--r318702495743--> | 2026-08-25 |
 | `source_key_resolution` | [소스 숨은번호 해소 알림 · 파일 단위 닻 자리](source_key_resolution/walkthrough.md)<!--r954932310576--> | 2026-09-15 |
 | `source_ref_false_positives` | [소스 주석의 «숨은번호 없음» 알림에 남은 사례를 갈라 없앤다 — 결과](source_ref_false_positives/walkthrough.md)<!--r423446414874--> | 2026-09-14 |
@@ -694,6 +695,7 @@ tag: t489237488650
 | `stop_repo_regressions` | [저장소 단위 검사를 Stop 에서도 보게 했다](stop_repo_regressions/walkthrough.md)<!--r506748511373--> | 2026-08-22 |
 | `stop_report_after_surface_q455` | [멈춤 보고는 표면 검토 «뒤» `Q-455`](stop_report_after_surface_q455/walkthrough.md)<!--r129779941883--> | 2026-11-17 |
 | `subtree_anchor_conflict` | [합류에서 갈린 «절 닻» — 경위](subtree_anchor_conflict/walkthrough.md)<!--r999895436484--> | 2026-09-05 |
+| `subtree_root_checks_q613` | [흡수된 module(subtree)을 독립 루트로 보는 검사 · hook 맞추기 `Q-613`](subtree_root_checks_q613/walkthrough.md) | 2026-12-15 |
 | `subtree_split_fallback` | [계획대로 되지 않은 것 — `subtree split` 대체 경로](subtree_split_fallback/walkthrough.md)<!--r611514891188--> | 2026-09-17 |
 | `subtree_split_skip` | [subtree 를 둘 이상 품은 저장소에서 split 을 부르지 않는다](subtree_split_skip/walkthrough.md)<!--r757766502670--> | 2026-10-30 |
 | `summary_rows_stale` | [요약 자리 넷을 실물에 맞춘다](summary_rows_stale/walkthrough.md)<!--r958340960889--> | 2026-08-24 |

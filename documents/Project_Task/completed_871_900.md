@@ -1,6 +1,6 @@
 ---
 type: completed
-updated: 2026-12-14
+updated: 2026-12-15
 status: reviewed
 tag: t363145219859
 entrypoint: directory
@@ -18,6 +18,7 @@ entrypoint: directory
 
 | 차수 | 날짜 | 항목 | module |
 |---:|---|---|---|
+| 899 | 2026-12-15 | [설계가 비워 둔 값 칸 채우기는 작은 지시가 아니다 — 조건 1 · 3 의 보기 칸에 적었다(`Q-615` 닫음) · 판 `v8.350`](completed_871_900/entry_2026-12-15_q615_small_instruction_value_slots.md) |  |
 | 898 | 2026-12-14 | [주기 검토의 값을 멈춤 열쇠 안 네 칸에 두고, hook H10 이 «값을 정할 차례» 와 «주기 회차 차례» 를 매 턴 알린다 · 판 `v8.349`](completed_871_900/entry_2026-12-14_surface_cycle_key_reminder.md) |  |
 | 897 | 2026-12-14 | [실행하지 않는 공통 규칙 행 `Q-602` · `Q-603` 을 대기열에서 걷고, `ADR-0049` 의 «저장소별 행이 모두 닫히면 닫는다»(A1)를 사람이 거뒀다 · 판 그대로](completed_871_900/entry_2026-12-14_q602_q603_common_rows_close.md) | — |
 | 896 | 2026-12-14 | [매 턴 표면 검토를 멈춘 일곱 저장소의 처음 정리가 모두 들어가 `Q-601` 을 닫았다 · subtree 를 독립 루트로 보는 검사 · hook 어긋남을 `Q-613` 으로 올렸다 · 판 그대로](completed_871_900/entry_2026-12-14_q601_first_sweep_close.md) | — |

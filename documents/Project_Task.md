@@ -1,6 +1,6 @@
 ---
 type: project_task
-updated: 2026-12-14
+updated: 2026-12-15
 status: reviewed
 entrypoint: directory
 tag: t589388193006
@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 비워 둔 값 칸 채우기와 작은 지시의 경계 — 묶음 가(`Q-615`) | 계획 — 다음 멈춤 «aas 묶음 가 계획 승인» | [진척](Works/small_instruction_value_slots_q615/work_task.md) |
 | 흡수된 module(subtree)을 독립 루트로 보는 검사 · hook 맞추기 — 묶음 나(`Q-613`) | 계획 — 다음 멈춤 «aas 묶음 나 계획 승인» | [진척](Works/subtree_root_checks_q613/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
@@ -73,7 +72,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **871~900차** | 2026-12-10 ~ | 28 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
+| **871~900차** | 2026-12-10 ~ | 29 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
 | 841~870차 | 2026-12-03 ~ 12-10 | 30 — 찼다 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |
 | 781~810차 | 2026-11-19 ~ 11-24 | 30 — 찼다 | [completed_781_810](Project_Task/completed_781_810.md)<!--r835097036277--> |

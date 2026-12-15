@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-12-15
-status: draft
+status: closed
+tag: t984845942542
 ---
 
 # 비워 둔 값 칸 채우기와 작은 지시의 경계 `Q-615` — 계획
@@ -10,12 +11,12 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-615` — 착수 때(2026-12-15 · 커밋 `d29ec00b3`) «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `92f26abe1` 의 `documents/Project_Task.md` 64행이 갖는다 |
-| **이 걸음** | 작업 — 규격 문장을 쓰고 멈춤 «aas 묶음 가 규격 문장 승인» |
+| **이 걸음** | 닫았다(2026-12-15) — [899차](../../Project_Task/completed_871_900/entry_2026-12-15_q615_small_instruction_value_slots.md)<!--r610446572971--> · 판 `v8.350` · 결과는 [walkthrough](walkthrough.md)<!--r276272369915--> |
 | **승인** | 2026-12-15 · 사람 «aas 묶음 가 계획 승인 — 안 가 · 판 올림 · 문장 멈춤 둠»(조정자 창 · 조정자 AI 세션 전달) — 7 절 물음 1 안 가 · 물음 2 올림(이행 없음) · 물음 3 멈춤 하나 |
 | **결정 몫** | 사람 — 위임 없음(조정자 AI 세션 지시서 2026-12-15) · 계획 승인 · 규격 문장 승인 · 들이기 승인을 사람이 이름으로 한다 |
 | **변경 대상** | 계획 단계 — `documents/Works/small_instruction_value_slots_q615/work_plan.md` · `documents/Works/small_instruction_value_slots_q615/work_task.md` · `documents/Works/small_instruction_value_slots_q615/walkthrough.md` · `documents/Project_Task.md`(착수 때 «진행 중» 한 줄 · «예정» 의 `Q-615` 행 지움 — 끝) |
 | **변경 대상** | 작업 단계(확정 — 안 가 · 4 절) — `documents/documentation_system/042_non_chain.md`([작은지시]<!--r330907604190--> 표의 조건 1 · 3 «어긋나는 보기» 칸 · 경위 한 줄 · 판 표지는 들이기 차례) · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_219.md`(새 Phase · 장부 발급) · 이 폴더의 작업 문서 셋 |
-| **들이기 단계에서 고칠 공유 파일** | 판 — `documents/documentation_system/Changelog/`(새 변경로그 파일) · `documents/documentation_system/CHANGELOG.md`(색인 · 생성기) · `documents/documentation_system/migration_table.md`(이행 칸 «이행 없음») · `.doccheck.json`(`spec_edition`) · 닫기 — `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/`(새 완료 항목 · 구간 색인 · 닻 승계) · `documents/Implementation/documentation_system/doc_rules/feature_task.md`(Phase 색인 · 생성기) · `documents/Tag.md` 등 Tag 사전(생성기) · 경고 · 신선도 기준선 |
+| **들이기 단계에서 고칠 공유 파일** | 판 — `documents/documentation_system/Changelog/`(새 변경로그 파일) · `documents/documentation_system/CHANGELOG.md`(색인 · 생성기) · `documents/documentation_system/migration_table.md`(이행 칸 «이행 없음») · `.doccheck.json`(`spec_edition`) · 닫기 — `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/`(새 완료 항목 · 구간 색인 · 닻 승계) · `documents/Implementation/documentation_system/doc_rules/feature_task.md`(Phase 색인 · 생성기) · `documents/Tag.md` 등 Tag 사전(생성기) · 경고 · 신선도 기준선 · `documents/Implementation/documentation_system/doc_rules/feature_plan.md`(`updated` · 변경이력 — 들이기 때 더함 · 조정자 AI 세션 «권고 한 줄로 읽어 들이기 범위에 더한다») |
 | **고치지 않는 것** | 다른 저장소(넷은 읽기만 했다) · 지난 커밋의 기록(`06ea26bab` 와 네 저장소의 완료 항목은 그때의 사실이다) · `skills/doc-coordinate` · `skills/doc-work/references/worker_side.md`(둘 다 [작은지시]<!--r330907604190--> 를 가리키기만 한다 — 2 절) |
 | **사슬 층** | 없다 — 바뀌는 것은 규격(`documentation_system/`)의 경계 문장이고 `MRS` · `OCD` · `SyRS` · `SDD` · 시험 계획에 닿지 않는다(선례: 대기열 등록 예외 `Q-540` · Phase 213 · `v8.330` 도 규격 · 용어집만 고쳤다) |
 | **사슬 항목** | 고치지 않는다 — 작은 지시를 드는 사슬 자리 둘을 읽었다: 요구 `030_session_coord.md` 136행(작업 문서가 없는 일의 기록 자리 — 경계를 정하지 않는다) · 설계 [DD-SK-04]<!--r425165600321--> 의 «작은 지시인지는 규격의 경계로 가른다»(`055_coordinate.md` 135행 — 가리키기만 한다) · `doc-syrs §0` 을 연 뒤 «상위 요구가 없다» 로 닫지 않았다 — 위 요구 아래의 규격 문장이다 |
@@ -26,12 +27,12 @@ status: draft
 | **묶음 나와 겹칠 수 있는 파일** | 6 절 |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261215-4` · 가지 `aas-worker-20261215-4` · 바탕 `92f26abe1` |
 | **자리 판정** | `doc-place` 1단계 «한 작업의 산물» → 병렬 묶음의 계획 단계라 `Works/<issue>/`([묶음병렬]<!--r397045887537-->) · 규격 문장의 경위는 Phase 가 갖는다(선례 Phase 213) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r604769315761--> · 결과는 [walkthrough](walkthrough.md)<!--r276272369915--> |
 | **작성** | 2026-12-15 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---
 
-## 1. 대기열 — 무엇을 바라나 [Q-615]<!--t610446572971-->
+## 1. 대기열 — 무엇을 바라나
 
 «설계가 비워 둔 값 칸을 사람의 결정으로 채우는 일» 이 작은 지시인지 정하고, 그 경계를 규격 `042_non_chain.md` 의 [작은지시]<!--r330907604190--> 에 적을지 정한다.
 2026-12-15 주기 값 넣기에서 같은 일이 저장소마다 다른 길로 갔다 — 기록의 꼴이 갈렸다.
@@ -142,6 +143,8 @@ status: draft
 들이기 차례 권고는 이 묶음이 먼저(조정자 권고 Q-615 → Q-613) · 목표는 12-23(tg) · 12-24(aas) 주기 회차 전.
 
 ## 변경이력
+
+- **2026-12-15 (4차)** — 닫았다 — 899차 · 판 `v8.350` · 1 절 제목의 `Q-615` 닻을 완료 항목으로 넘김 · 들이기 공유 파일에 `feature_plan.md` 를 더함(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-15 (3차)** — 승인을 적었다(안 가 · 판 올림 · 문장 멈춤) · 작업 단계 «변경 대상» 을 확정했다(Phase 219 · `980_glossary.md` 뺌)(Claude Opus 5.5 · 작업자 AI 세션).
 

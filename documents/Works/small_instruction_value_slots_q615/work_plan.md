@@ -17,7 +17,9 @@ status: draft
 | **들이기 단계에서 고칠 공유 파일** | 판 — `documents/documentation_system/Changelog/`(새 변경로그 파일) · `documents/documentation_system/CHANGELOG.md`(색인 · 생성기) · `documents/documentation_system/migration_table.md`(이행 칸 «이행 없음») · `.doccheck.json`(`spec_edition`) · 닫기 — `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/`(새 완료 항목 · 구간 색인 · 닻 승계) · `documents/Implementation/documentation_system/doc_rules/feature_task.md`(Phase 색인 · 생성기) · `documents/Tag.md` 등 Tag 사전(생성기) · 경고 · 신선도 기준선 |
 | **고치지 않는 것** | 다른 저장소(넷은 읽기만 했다) · 지난 커밋의 기록(`06ea26bab` 와 네 저장소의 완료 항목은 그때의 사실이다) · `skills/doc-coordinate` · `skills/doc-work/references/worker_side.md`(둘 다 [작은지시]<!--r330907604190--> 를 가리키기만 한다 — 2 절) |
 | **사슬 층** | 없다 — 바뀌는 것은 규격(`documentation_system/`)의 경계 문장이고 `MRS` · `OCD` · `SyRS` · `SDD` · 시험 계획에 닿지 않는다(선례: 대기열 등록 예외 `Q-540` · Phase 213 · `v8.330` 도 규격 · 용어집만 고쳤다) |
+| **사슬 항목** | 고치지 않는다 — 작은 지시를 드는 사슬 자리 둘을 읽었다: 요구 `030_session_coord.md` 136행(작업 문서가 없는 일의 기록 자리 — 경계를 정하지 않는다) · 설계 [DD-SK-04]<!--r425165600321--> 의 «작은 지시인지는 규격의 경계로 가른다»(`055_coordinate.md` 135행 — 가리키기만 한다) · `doc-syrs §0` 을 연 뒤 «상위 요구가 없다» 로 닫지 않았다 — 위 요구 아래의 규격 문장이다 |
 | **판 올림 예측** | 올림 하나 · «이행 없음» — 따르는 저장소의 작업자 AI 세션이 작은 지시를 가르는 경계가 달라진다(안 가 · 안 나) · 번호는 들이기 차례가 정한다(앞선 들이기가 먼저 판을 쓰면 그 다음 번호) · 안 다는 올리지 않는다 |
+| **검사 무게** | 가벼움 — `check_all` 만 · 코드 · 시험 · 검사기를 고치지 않아 회귀 시험은 건너뛴다 · 진입점 · 명령을 설명하는 안내서와 바꿔 끼우는 시험은 해당 없다 · 닻 조회(`gen_tags.py --context r610446572971`)는 «가리키는 곳 0건» 이라 닫기가 더할 파일이 없다(닫기 직전 다시 본다) |
 | **필요한 번호** | Phase 하나 — `Implementation/documentation_system/doc_rules`(안 가 · 안 나) · 요구 · 시나리오 · 설계 항목 · 시험 항목은 없다 · 안 다는 번호가 없다 |
 | **제공 · 필요** | 제공 — 없다(규격 문장 하나 · 코드 · 검사기를 고치지 않는다) · 필요 — 없다 |
 | **묶음 나와 겹칠 수 있는 파일** | 6 절 |

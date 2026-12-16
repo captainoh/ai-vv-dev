@@ -28,6 +28,7 @@
   4) gen_changelog_index    «생성물» 이 원본과 맞나    체계 변경이력 색인 (--check)
   15) gen_migration_table   이행표의 «빈 칸» 과 «끊김»    규격버전 이행표 (--check)
   10) gen_tags              Tag 사전이 실물과 맞나     documents/Tag.md (--check)
+                            + 생성기가 고칠 몫이 남았나  파일 닻 · 링크 열쇠 (DD-TT-15)
   11) gen_works_index       Works 색인이 issue 와 맞나 documents/Works/README.md (--check)
   12) gen_traceability      사슬 집계가 사슬과 맞나  documents/Traceability.md (--check)
   17) gen_code_map_index    박제 지도 색인이 지도·코드와 맞나  Analysis/code_map/README.md (--check)

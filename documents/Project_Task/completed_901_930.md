@@ -20,3 +20,4 @@ entrypoint: directory
 |---:|---|---|---|
 | 901 | 2026-12-16 | [닫기 커밋이 건너뛴 생성기의 남은 몫(파일 닻 · 링크 열쇠)을 «Tag 사전» 단계가 짚어 실패시키고, 심기를 고른 파일로 좁힌다(`Q-614` 닫음) · 판 `v8.352`](completed_901_930/entry_2026-12-16_q614_generator_leftovers.md) | |
 | 902 | 2026-12-16 | [시험 계획 `Integration_Test.md` 의 변경이력을 같은 폴더 `CHANGELOG.md` 로 그대로 옮긴다(`Q-618` 닫음) · 판 그대로](completed_901_930/entry_2026-12-16_q618_integration_test_changelog.md) | |
+| 903 | 2026-12-16 | [감시 설계가 박제 · 누적 문서의 기계 몫을 «Tag 사전» 단계로 가리키고, `check_all` 의 10단계 설명이 생성기의 남은 몫까지 말한다(`Q-619` · `Q-620` 닫음) · 판 그대로](completed_901_930/entry_2026-12-16_q619_q620_tag_step_wording.md) | |

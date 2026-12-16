@@ -1361,6 +1361,7 @@
   "gen_tags.left_held": "[gen_tags] held by edition — the {count} leftovers above fail from {since} · this repository {have} · not counted as failures this time (not a pass)",
   "gen_tags.left_hint": "  the generators still have work left — file anchors {anchors} · keys {keys}. To fix: `gen_tags.py --plant-anchors` → `--convert-links` → no arguments (work bound to a plan narrows with `--file <path>`)",
   "gen_tags.plant_done": "[gen_tags] file anchors: planted {count}",
+  "gen_tags.plant_would": "[gen_tags] file anchors: {count} would be planted — preview, nothing written",
   "gen_tags.plant_none": "[gen_tags] file anchors: nothing to plant — all are already in place",
   "gen_tags.queue_anchor": "  that anchor {file} · section {section}",
   "gen_tags.queue_count": "  {count} anchors collected — bare numbers in body text are not counted",

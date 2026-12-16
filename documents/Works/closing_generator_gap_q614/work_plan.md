@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-16
-status: draft
+status: closed
 tag: t449578182771
 ---
 
@@ -11,7 +11,7 @@ tag: t449578182771
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-614` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `6fe4f45cf` 의 `documents/Project_Task.md` 62행이 갖는다 |
-| **이 걸음** | 작업 단계 — 구현(Phase 65) 끝 · 들이기 앞에서 멈춤 · 사슬 층(`SyRS` · `SDD` · 시험 계획)은 조정자 승인(위임)으로 가지에 커밋 |
+| **이 걸음** | 닫았다(2026-12-16) — [901차](../../Project_Task/completed_901_930/entry_2026-12-16_q614_generator_leftovers.md)<!--r163678126130--> · 판 `v8.352` · 결과는 [walkthrough](walkthrough.md)<!--r622026201413--> |
 | **승인** | 2026-12-16 · 사람 «Q-614 계획 승인 — 보완 넷»(조정자 전달 · 위임 범위에서 갈린 두 곳을 조정자가 사람에게 올렸다) — 안 (3)+(1) 에 보완 넷(4.1 절) |
 | **권고** | 안 (3)+(1) — `check_all` 10단계(`gen_tags --check`)가 «생성기가 남긴 몫» 도 묻고, 판 올림의 이행 한 걸음으로 따르는 쪽이 제 밀린 몫을 한 번 걷는다(4 절 · 보완은 4.1 절) |
 | **변경 대상** | 계획 단계 — `documents/Works/closing_generator_gap_q614/work_plan.md` · `documents/Works/closing_generator_gap_q614/work_task.md` · `documents/Works/closing_generator_gap_q614/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-614` 행 지움)<br>작업 단계 — `documents/SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/Traceability.md` · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md` · `documents/SDD/050_SDD_tag_tool.md` · `documents/Integration_Test/Integration_Test.md` · `scripts/gen_tags.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_gen_tags.py` · `documents/Implementation/tag_tool/gen_tags/` · `scripts/check_docs.py` · `scripts/check_all.py`(판 거름 표지 읽기) · `documents/SDD/020_SDD_rule_monitoring/050_thresholds.md`(«돌리되 세지 않는다» 소절) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `skills/doc-work/references/tag_generators.md` · `skills/doc-verify/references/check_all_steps.md` · `documents/Guide/invocation_map.md` · `documents/documentation_system/Changelog/` · `documents/documentation_system/migration_table.md` · `.doccheck.json`(판 값) · 밀린 몫 걷기 — `documents/Project_Task/completed_871_900/entry_2026-12-14_q602_q603_per_repo_rows.md` · `documents/SDD/010_SDD_deploy/CHANGELOG.md` · `documents/Works/surface_review_per_repo_q602/walkthrough.md` · `documents/Works/surface_review_per_repo_q602/work_plan.md` · `documents/Works/surface_review_per_repo_q602/work_task.md` · 안내 — `documents/Guide/system_internals.md` · `documents/Guide/system_internals/043_generator_deep_dive.md` · `documents/Project_Task/`(각 층 `CHANGELOG.md` 포함 · 무엇은 5 절 표) |
@@ -24,7 +24,7 @@ tag: t449578182771
 
 ---
 
-## 1. 대기열 — 무엇을 바라나 [Q-614]<!--t163678126130-->
+## 1. 대기열 — 무엇을 바라나
 
 닫기 커밋이 Tag 생성기(`gen_tags --plant-anchors` · `--convert-links`)를 빠뜨려 링크 열쇠 · 닻이 밀리는 빈틈을 막는다.
 밀린 몫이 남으면 뒤에 저장소 전체로 생성기를 돌리는 작업마다 계획 밖 파일이 섞인다.
@@ -208,6 +208,8 @@ tag: t449578182771
 진척 `work_task.md` 의 «최종 평가 목록» 절 — 사슬 층이 조정자 AI 세션의 승인으로 들어갈 때마다 한 행을 더한다.
 
 ## 변경이력
+
+- **2026-12-16 (11차)** — 닫았다 — `status: closed` · «이 걸음» · `Q-614` 닻을 901차 완료 항목으로 넘겼다(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-16 (10차)** — «변경 대상» 에 `050_thresholds.md` · 설계 이력 — 조정자 «Q-614 050_thresholds — (가)»(Claude Opus 5.5 · 작업자 AI 세션).
 

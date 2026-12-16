@@ -1,11 +1,11 @@
 ---
 type: phase
 updated: 2026-12-16
-status: draft
+status: closed
 tag: t375315324418
 ---
 
-## Phase 65 — 물음이 생성기의 남은 몫을 재고 · 심기를 고른 파일로 좁힌다 (2026-12-16)
+## Phase 65 — 물음이 생성기의 남은 몫을 재고 · 심기를 고른 파일로 좁힌다 ✅ (2026-12-16)
 
 <!--tag:head_table-->
 | 항목 | 내용 |
@@ -14,7 +14,7 @@ tag: t375315324418
 | **조율** | [closing_generator_gap_q614 계획서](../../../../Works/closing_generator_gap_q614/work_plan.md)<!--r449578182771--> — 대기열 `Q-614` |
 | **이행** | Tag 도구 설계 [DD-TT-15]<!--r780546173969-->(물음의 남은 몫) · [DD-TT-04]<!--r525482671308--> 의 두 문단(심기 `--file` · 심기 미리 보기) |
 | **변경 대상** | `scripts/gen_tags.py` · `scripts/check_docs.py`(`검사 D15` 면제 주석) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_gen_tags.py` · 이 파일 · 계획서 `implements` · 진입점 색인 |
-| **상태** | 열었다 — 들이기 앞 |
+| **상태** | 닫았다 — 901차 · 판 `v8.352` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션(aas-worker-20261216) |
 
 ### 조정 기록
@@ -51,5 +51,6 @@ tag: t375315324418
 
 ## 변경이력
 
+- **2026-12-16 (3차)** — 닫았다 — 들이기. 들이기에서 심기 미리 보기가 끝 줄에 «심었다» 를 찍는 것을 보고 «심을 것이다 — 아무것도 쓰지 않았다»(`plant_would`)로 고쳤다 · 시험이 그 줄을 본다(Claude Opus 5.5).
 - **2026-12-16 (2차)** — 판 거름을 «돌리되 세지 않게» 고쳤다 · `check_all` 표지 읽기 · 시험 둘(Claude Opus 5.5).
 - **2026-12-16** — 열었다 · 코드 · 시험 — 번호는 장부(`Phase-tag_tool.gen_tags-65` · 조정자 전달)(Claude Opus 5.5).

@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-15
+updated: 2026-12-16
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -330,6 +330,7 @@ tag: t489237488650
 | `closed_queue_row_widened` | [`검사 D23` 을 이행 완료 축까지 넓혔다](closed_queue_row_widened/walkthrough.md)<!--r249458649260--> | 2026-08-25 |
 | `closing_anchor_plan_targets_q569` | [닫기의 닻 옮김이 건드릴 파일을 계획 «변경 대상» 에 미리 넣는다 `Q-569`](closing_anchor_plan_targets_q569/walkthrough.md)<!--r703494338244--> | 2026-12-05 |
 | `closing_enforcement` | [마감 이행 감시](closing_enforcement/walkthrough.md)<!--r562391860545--> | 2026-08-14 |
+| `closing_generator_gap_q614` | [닫기 커밋의 생성기 빈틈 `Q-614`](closing_generator_gap_q614/walkthrough.md)<!--r622026201413--> | 2026-12-16 |
 | `code_map_checks` | [박제 지도의 새 검사 후보 셋](code_map_checks/walkthrough.md)<!--r129256786973--> | 2026-11-08 |
 | `codex_hook_port` | [감시 hook 을 Codex 로 넓힌다](codex_hook_port/walkthrough.md)<!--r299567057134--> | 2026-09-11 |
 | `codex_subagent_visibility` | [Codex 커스텀 에이전트 «목록 미표시»](codex_subagent_visibility/walkthrough.md)<!--r644703585724--> | 2026-09-16 |

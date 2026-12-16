@@ -1605,6 +1605,8 @@ def test_plant_check_previews_and_writes_nothing(tmp_path: Path) -> None:
     assert r.returncode == 0, r.stdout + r.stderr
     assert "documents/a.md" in r.stdout and "documents/b.md" in r.stdout
     assert "plain.md" not in r.stdout
+    assert MA.has_parts(r.stdout, "gen_tags.plant_would")
+    assert not MA.has_parts(r.stdout, "gen_tags.plant_done")
     assert _all_bytes(root) == before
     r = _run(root, "--plant-anchors", "--check", "--file", "documents/a.md")
     assert r.returncode == 0, r.stdout + r.stderr

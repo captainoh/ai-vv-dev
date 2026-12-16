@@ -2106,7 +2106,9 @@ def plant_chosen(root: Path, chosen: list[str], dry: bool) -> int:
         if dry:
             for rel in planted:
                 print(DL.t("gen_tags.plant_at", path=prefix + rel))
-    print(DL.t("gen_tags.plant_done", count=total) if total else DL.t("gen_tags.plant_none"))
+    # 미리 보기는 «심었다» 를 쓰지 않는다 — 아무것도 안 썼다.
+    done = "gen_tags.plant_would" if dry else "gen_tags.plant_done"
+    print(DL.t(done, count=total) if total else DL.t("gen_tags.plant_none"))
     return 0
 
 
@@ -2425,7 +2427,7 @@ def run_root_body(root: Path, a, siblings: list[Path] | None = None) -> int:
             planned = plant_all(base, root, taken, dry=True)
             for rel in planned:
                 print(DL.t("gen_tags.plant_at", path=rel))
-            print(DL.t("gen_tags.plant_done", count=len(planned))
+            print(DL.t("gen_tags.plant_would", count=len(planned))
                   if planned else DL.t("gen_tags.plant_none"))
             return 0
         planted = plant_all(base, root, taken)

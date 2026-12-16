@@ -1017,6 +1017,9 @@ tag: t185390181258
 | Q-619 | `148361401181` | Q-619 |  | 수동 | [entry_2026-12-16_q619_q620_tag_step_wording.md](../Project_Task/completed_901_930/entry_2026-12-16_q619_q620_tag_step_wording.md) | (파일) | 2 |
 | Q-620 | `899663762741` | Q-620 |  | 수동 | [entry_2026-12-16_q619_q620_tag_step_wording.md](../Project_Task/completed_901_930/entry_2026-12-16_q619_q620_tag_step_wording.md) | 903차 · 2026-12-16 — 감시 설계가 박제 · 누… | 0 |
 | Q-621 | `105551071714` | Q-621 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 4 |
+| Q-622 | `389938708923` | Q-622 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-623 | `663807317767` | Q-623 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
+| Q-624 | `955407937162` | Q-624 |  | 수동 | [Project_Task.md](../Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](../README.md) | (파일) | 56 |
 | README | `489237488650` |  |  | 수동 | [README.md](../Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](../Analysis/code_map/README.md) | (파일) | 12 |

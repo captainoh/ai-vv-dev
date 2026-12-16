@@ -96,7 +96,7 @@ status: draft
 
 ## 4. 검증 — 무엇으로 재나
 
-- 시험(`tests/test_check_docs.py` 의 `W4` 갈래 · `tests/test_check_docs_w16.py` · `tests/test_enclosing_root.py`)에 사례를 더한다 — 위 표의 E · F, 진입점 없는 module 의 등록 있음 · 없음, 진입점 있는 module 에서 두 번 울지 않음.
+- 시험(`tests/test_check_docs.py` 의 `W4` 갈래 · `tests/test_check_docs_w16.py` · `tests/test_enclosing_root.py`)에 사례를 더한다 — 위 표의 E · F, 진입점 없는 module 의 등록 있음 · 없음, 진입점 있는 module 에서 두 번 울지 않음, 품은 상위에서 아직 열린 module 일(10 절 (6) 두 사례).
 - 따르는 저장소 넷과 aas 에 고친 검사기를 돌려 `W4` · `W16` 수가 바뀌는지 잰다 — 바뀌면 멈춰 보고한다. 원본에는 쓰지 않는다(scratchpad clone).
 - 전체 `pytest` 는 뒤에서 돌려 파일로 받고 종료 코드를 따로 남긴다.
 
@@ -122,7 +122,7 @@ status: draft
 | `documents/SDD/020_SDD_rule_monitoring/033_hook_code.md` | `DD-RM-106` «미정» 한 줄을 규칙으로 |
 | `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` | 변경이력 — **묶음 나도 쓴다**(들이기 때 맨 위 줄 부딪힘 · `L1` 로 풀 것) |
 | `documents/Integration_Test/…`(묶음 다가 나눈 뒤의 자리 — 경로는 합친 뒤 확정) | 시험 항목에 사례 |
-| `scripts/check_docs.py` | `check_closed_issues` · `_open_issues` 자리 맞대기 · `check_unregistered_units` 가 진입점 없는 module 단위도 거둔다 · `check_tags`(`D15`) 함수 설명 한 줄 — `Q-620` 짝(10 절 (5)) |
+| `scripts/check_docs.py` | `check_closed_issues` · `_open_issues` 자리 맞대기(품은 상위의 «진행 중» 도 읽는다 — 10 절 (6)) · `check_unregistered_units` 가 진입점 없는 module 단위도 거둔다 · `check_tags`(`D15`) 함수 설명 한 줄 — `Q-620` 짝(10 절 (5)) |
 | `scripts/enclosing_root.py` | 진입점 없는 module 을 가르는 함수 하나 |
 | `tests/test_check_docs.py` · `tests/test_check_docs_w16.py` · `tests/test_enclosing_root.py` | 사례 |
 | `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_335.md`(새 파일) · `feature_task.md`(색인 생성) · `feature_plan.md`(`implements` 를 볼 뿐 — 요구 신설이 없어 안 바뀔 수 있다) | 구현 Phase |
@@ -190,7 +190,8 @@ status: draft
   - 근거: 갈림 (1) 의 승인 · `Q-617` 과 같은 문장.
 - **`normpath` 면 족하다**고 판단했다.
   - 근거: 견주는 두 쪽(풀린 링크 · 그 루트의 `Works/`)이 같은 루트 문자열에서 나와 앞머리가 같다 · 실경로가 필요한 것은 git 이 낸 경로와 견주는 `W16` 이다(`DD-RM-106` 경로 절).
-  - 근거: 대소문자나 심볼릭 링크가 어긋난 링크는 «안 거둠» 쪽(침묵)으로 가는데, 그 링크는 `검사 E3`(깨진 링크)가 먼저 운다.
+  - 근거: 심볼릭 링크가 어긋난 링크는 «안 거둠» 쪽(침묵)으로 간다.
+  - 고침(같은 날 · 조정자 보완): 대소문자만 어긋난 링크는 `검사 E3` 이 울지 않는다 — `E3` 은 `dest.exists()` 로 판정해 대소문자를 가리지 않는 파일 시스템에서 통과한다(`check_docs.py` 약 890행). 그래서 그 링크는 거두지 않고 침묵하며, 설계 `DD-RM-14` 소절에 그렇게 밝혔다 · module 판정은 `DD-RM-106` 공용 함수 꼴(대소문자 접기 포함)을 받는다.
   - 확신도: 추정이다 — `Works/` 아래 심볼릭 링크는 지금 저장소에 없다고 보았을 뿐 세지 않았다.
 - 실측(2026-12-16 · 이름 대 자리로 거둔 issue 수 · 측정 스크립트는 scratchpad):
 
@@ -217,7 +218,18 @@ status: draft
   - 대응: 낱말은 묶음 나가 들어간 뒤 그 단계 설명과 맞춘다 — 그 전에는 쓰지 않는다(구현 층).
   - 확신도: 한 줄짜리라 계획 밖 위험은 낮다고 본다(추정).
 
+### (6) `SDD` 보완으로 는 몫 — 품은 상위의 «진행 중» 도 뺀다 (조정자 보완 5(a))
+
+- 판정 루트에 품은 상위가 있으면 `검사 W4` 가 그 상위의 «진행 중» 표가 가리키는 자리도 뺀다 · module 루트는 제 task 파일의 완료 구역만 거둔다(5(b)).
+  - 근거: 상위에서 아직 열린 module 일이 발췌의 완료 행 링크로 «종료» 로 읽히면 `Q-566` 과 같은 꼴의 거짓 warning 이 난다 · `검사 W16` 이 두 자리를 보는 것과 같다.
+- 결과: 구현 — `_open_issues` 가 품은 상위의 `Project_Task.md` «진행 중» 도 읽는다(품은 상위 찾기는 `DD-RM-106` 공용 함수를 다시 쓴다) · 시험 사례 +2 쯤(상위에서 열린 module 일은 빠짐 · 닫힌 것은 그대로 거둠).
+  - 근거: 파일은 6 절 «변경 대상» 안이다(`scripts/check_docs.py` · `tests/`) — 계획 밖 파일은 없다.
+  - 확신도: 사례 수는 추정이다 — 시험 계획 층에서 정한다.
+
 ## 변경이력
+
+- **2026-12-16 (3차)** — `SDD` 보완 반영 — 4 · 6 절에 품은 상위의 «진행 중» 몫 · 10 절 (3) 의 `검사 E3` 문장을 고침 · 10 절 (6) 신설(Claude Opus 5.5 · 작업자 AI 세션).
+
 
 - **2026-12-16 (2차)** — 계획 승인 뒤 보완 — 10 절 신설 · 머리글 «상위» · «사슬 항목» · «필요한 번호» · 5 ~ 8 절에서 요구 신설을 걷었다(Claude Opus 5.5 · 작업자 AI 세션).
 

@@ -1,0 +1,9 @@
+{
+  "alias": "Q-618",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261216",
+  "issued_at": "2026-12-16T10:57:43",
+  "by": "local_b42d3595-c906-4fec-9428-94ffab06650e",
+  "purpose": "Q-614 follow-up: split Integration_Test.md (D69)"
+}

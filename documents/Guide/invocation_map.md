@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-14
+updated: 2026-12-16
 status: reviewed
 tag: t888072314972
 source:
@@ -203,8 +203,8 @@ skill 은 **이름으로 부르거나** **AI 가 말에서 라우팅**한다.
 |OC|무엇|진입점|
 |---|---|---|
 |`OC-0005`|다중 `Tag.md`|`gen_tags`(사전)|
-|`OC-0006`|참조를 새로 붙인다|`gen_tags --convert-links` · `--suggest-refs` · `--apply-refs` · `검사 D54` · `D72`|
-|`OC-0007`|닻을 심고 별명을 정한다|`gen_tags --plant-anchors` · `--sync-refs` · `검사 D53`|
+|`OC-0006`|참조를 새로 붙인다|`gen_tags --convert-links` · `--suggest-refs` · `--apply-refs` · `--check`(남은 열쇠) · `검사 D54` · `D72`|
+|`OC-0007`|닻을 심고 별명을 정한다|`gen_tags --plant-anchors`(`--file` · `--check`) · `--sync-refs` · `--check`(남은 닻) · `검사 D53`|
 |`OC-0009`|별명 없는 표기를 만난다|`gen_tags --resolve` · `검사 D15`|
 |`OC-0031`|별명에 절 이름이 아닌 말(꼬리)을 붙인다|`Tag.md` 의 `Tail_Nickname` 칸 → `gen_tags --sync-refs`|
 |`OC-0034`|인용을 따라가 원문을 확인한다|`gen_tags --context`(AI · 셸) · 편집기 plugin «Tag Peek»(사람 · 읽는 화면 — `install/deploy_obsidian_plugin.ps1` 이 놓는다)|
@@ -548,6 +548,8 @@ $oc | Where-Object { $map -notmatch ('\|`' + $_ + '`') }
 ---
 
 ## 변경이력
+
+- **2026-12-16** — 묶음 2 표의 `OC-0006` · `OC-0007` 행에 물음(`--check`)의 남은 열쇠 · 닻과 심기의 `--file` · `--check` — 요구 `SR-273` · `SR-274` 가 두 운용을 받는다(대기열 `Q-614` · Claude Opus 5.5).
 
 - **2026-12-14** — `Stop` 의 `surface_check_notice.py` 두 행 — 멈춘 기간 안의 «값을 정할 차례» · «주기 회차 차례» 를 더했다(나-1 · 사람의 원문 «고칠 대상에 Guide/invocation_map.md 를 더한다.» · Claude Opus 5.5 · 작업자 AI 세션).
 

@@ -2,6 +2,7 @@
 type: work_plan
 updated: 2026-12-16
 status: draft
+tag: t449578182771
 ---
 
 # 닫기 커밋의 생성기 빈틈 — 밀린 링크 열쇠 · 닻을 막는 법 `Q-614` — 계획
@@ -10,15 +11,15 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-614` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `6fe4f45cf` 의 `documents/Project_Task.md` 62행이 갖는다 |
-| **이 걸음** | 작업 단계 — 구현(Phase 65) · 들이기 앞에서 멈춤 · 사슬 층(`SyRS` · `SDD` · 시험 계획)은 조정자 승인(위임)으로 가지에 커밋 |
+| **이 걸음** | 작업 단계 — 구현(Phase 65) 끝 · 들이기 앞에서 멈춤 · 사슬 층(`SyRS` · `SDD` · 시험 계획)은 조정자 승인(위임)으로 가지에 커밋 |
 | **승인** | 2026-12-16 · 사람 «Q-614 계획 승인 — 보완 넷»(조정자 전달 · 위임 범위에서 갈린 두 곳을 조정자가 사람에게 올렸다) — 안 (3)+(1) 에 보완 넷(4.1 절) |
 | **권고** | 안 (3)+(1) — `check_all` 10단계(`gen_tags --check`)가 «생성기가 남긴 몫» 도 묻고, 판 올림의 이행 한 걸음으로 따르는 쪽이 제 밀린 몫을 한 번 걷는다(4 절 · 보완은 4.1 절) |
-| **변경 대상** | 계획 단계 — `documents/Works/closing_generator_gap_q614/work_plan.md` · `documents/Works/closing_generator_gap_q614/work_task.md` · `documents/Works/closing_generator_gap_q614/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-614` 행 지움)<br>작업 단계 — `documents/SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/Traceability.md` · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md` · `documents/SDD/050_SDD_tag_tool.md` · `documents/Integration_Test/Integration_Test.md` · `scripts/gen_tags.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_gen_tags.py` · `documents/Implementation/tag_tool/gen_tags/` · `scripts/check_docs.py` · `skills/doc-work/references/tag_generators.md` · `skills/doc-verify/references/check_all_steps.md` · `documents/Guide/invocation_map.md` · `documents/documentation_system/Changelog/` · `documents/documentation_system/migration_table.md` · `documents/Project_Task/`(각 층 `CHANGELOG.md` 포함 · 무엇은 5 절 표) |
+| **변경 대상** | 계획 단계 — `documents/Works/closing_generator_gap_q614/work_plan.md` · `documents/Works/closing_generator_gap_q614/work_task.md` · `documents/Works/closing_generator_gap_q614/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-614` 행 지움)<br>작업 단계 — `documents/SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/Traceability.md` · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md` · `documents/SDD/050_SDD_tag_tool.md` · `documents/Integration_Test/Integration_Test.md` · `scripts/gen_tags.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_gen_tags.py` · `documents/Implementation/tag_tool/gen_tags/` · `scripts/check_docs.py` · `skills/doc-work/references/tag_generators.md` · `skills/doc-verify/references/check_all_steps.md` · `documents/Guide/invocation_map.md` · `documents/documentation_system/Changelog/` · `documents/documentation_system/migration_table.md` · `.doccheck.json`(판 값) · `documents/Project_Task/`(각 층 `CHANGELOG.md` 포함 · 무엇은 5 절 표) |
 | **제공 · 필요** | 제공: `gen_tags.py --check` 의 «남은 몫» 알림(파일 닻 · 링크 열쇠) · 필요: `gen_tags.plant_anchor` · `gen_tags.convert_links(dry=True)` · `check_all` 10단계 |
 | **사슬 항목** | 요구 `SR-273` · `SR-274`(신설) · 설계 `DD-TT-04` 한 문단 또는 `DD-TT-15`(신설 — 안 쓰면 조정자가 거둔다) · 시험 `IT-54` · Phase `tag_tool/gen_tags` 65 — 장부 발급 · 6 절 |
 | **판 올림 예측** | 올림 1(이행 있음 — 따르는 쪽이 생성기 둘을 한 번 돌려 한 커밋) — 7 절 |
 | **검사 무게** | 중 — `check_all` 10단계의 판정이 넓어진다 · 회귀 시험(`tests/` 의 `gen_tags` 시험) |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r105027433654--> · 결과는 [walkthrough](walkthrough.md)<!--r622026201413--> |
 | **작성** | 2026-12-16 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
 ---
@@ -178,6 +179,8 @@ status: draft
 - `triangle_game` 은 흡수한 module 둘에도 같은 몫이 있다 — 저장소 루트에서 한 번 부르면 루트 셋을 다 돈다(`gen_tags` 가 `_doc_roots` 로 돈다).
 - 해석: 판 따라가기 이행 칸에 밀린 몫 걷기를 넣으면 «누가 걷나» 가 따로 서지 않는다 — 판을 따라가는 작업자가 걷는다.
   근거: `migration_table.md` 의 `v8.250` 행이 이미 같은 꼴(«`--convert-links` 를 한 번 돌린다»)을 쓴다.
+- **판정(2026-12-16 · 구현)** — 올린다 · `v8.352`. 검사가 새로 울 수 있어 판 거름을 둔다 — `gen_tags.LEFTOVER_SINCE`(그 판 앞의 따르는 저장소는 남은 몫을 재지 않고 한 줄 알린다).
+  `check_all.STEP_SINCE` 에 10단계를 적지 않았다 — 단계 통째를 거르면 종전 사전 대조까지 숨는다.
 
 ## 8. 물을 것
 
@@ -204,6 +207,8 @@ status: draft
 진척 `work_task.md` 의 «최종 평가 목록» 절 — 사슬 층이 조정자 AI 세션의 승인으로 들어갈 때마다 한 행을 더한다.
 
 ## 변경이력
+
+- **2026-12-16 (7차)** — 구현 — 7 절에 판 올림 판정(`v8.352` · 판 거름)(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-16 (6차)** — 시험 계획 승인 반영 — 남긴 것에 시험 계획 나누기(사람 «(가) 후속으로») · «이 걸음» 을 구현으로(Claude Opus 5.5 · 작업자 AI 세션).
 

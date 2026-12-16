@@ -46,6 +46,14 @@ def _dict_of(root: Path) -> Path:
     return root / "documents" / "Tag.md"
 
 
+def _plant(root: Path) -> None:
+    """생성기가 고칠 파일 닻을 먼저 심는다 — 물음은 남은 몫으로도 실패한다(DD-TT-15 · SR-273).
+
+    사전 대조만 재는 시험이 «조용하다» 를 보려면 갓 만든 사전(닻 없음)부터 심어 둔다.
+    """
+    assert _run(root, "--plant-anchors").returncode == 0
+
+
 def test_repo_without_tags_gets_no_dictionary(tmp_path: Path) -> None:
     """Tag 를 안 쓰는 저장소에 사전을 «만들어 주지» 않는다 — 빈 골격이 된다."""
     root = _repo(tmp_path, {"a.md": "# 없다\n"})
@@ -89,6 +97,7 @@ def test_reference_count(tmp_path: Path) -> None:
 def test_check_is_quiet_when_current(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"a.md": "# 문서\n\n## 절 " + ANCHOR + "\n"})
     _run(root)
+    _plant(root)
     assert _run(root, "--check").returncode == 0
 
 
@@ -256,6 +265,7 @@ def test_check_fails_when_one_dictionary_is_broken(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"sub/a.md": "# 문서\n\n## 절 " + ANCHOR + "\n"})
     second = _second(root, "sub/Tag.md")
     _run(root)
+    _plant(root)
     assert _run(root, "--check").returncode == 0
     second.write_bytes(second.read_text(encoding="utf-8").replace("구성", "틀림").encode("utf-8"))
     assert _run(root, "--check").returncode == 1
@@ -305,6 +315,7 @@ def test_sync_is_idempotent(tmp_path: Path) -> None:
                        "규모를 재지 않는다 ([구성]<!--r478213905566-->)" + NL)
     r = _run(root, "--sync-skills", "--auto-key")
     assert MA.rendered("gen_tags.refs_current") in r.stdout
+    _plant(root)
     assert _run(root, "--check").returncode == 0
 
 
@@ -1139,6 +1150,7 @@ def test_check_reports_a_stale_traceability_link(tmp_path: Path) -> None:
     assert _run(root, "--check").returncode == 1
     _run(root, "--sync-refs")
     _run(root)
+    _plant(root)
     assert _run(root, "--check").returncode == 0
 
 
@@ -1170,6 +1182,7 @@ def test_traceability_alias_is_neither_synced_nor_reported(tmp_path: Path) -> No
     line = "보기 [SR-01 받는 절](SDD/tool.md)<!--r478213905566--> 끝"
     root = _trace_repo(tmp_path, line)
     _run(root)
+    _plant(root)
     assert _run(root, "--check").returncode == 0
     _run(root, "--sync-refs")
     assert line in _trace(root), _trace(root)
@@ -1428,9 +1441,12 @@ def test_narrowed_conversion_leaves_the_dictionary_for_the_next_full_run(tmp_pat
     assert stale.returncode == 1, stale.stdout + stale.stderr
     docs = {p: p.read_bytes() for p in (root / "documents").rglob("*.md") if p.name != "Tag.md"}
     assert _run(root).returncode == 0
-    assert _run(root, "--check").returncode == 0
     # 🔴 인자 없는 실행은 사전 «만» 쓴다 — 문서 본문 · 참조 경로는 그대로다(안내가 기대는 성질)
     assert {p: p.read_bytes() for p in docs} == docs
+    # 고르지 않은 b.md 의 열쇠 없는 링크와 닻 없는 문서 · 사전은 물음이 남은 몫으로 짚는다(DD-TT-15) — 심기 → 전환 → 물음
+    _plant(root)
+    assert _run(root, "--convert-links").returncode == 0
+    assert _run(root, "--check").returncode == 0
 
 
 def test_en_root_writes_the_head_row_in_english(tmp_path: Path) -> None:
@@ -1440,6 +1456,7 @@ def test_en_root_writes_the_head_row_in_english(tmp_path: Path) -> None:
     assert _run(root).returncode == 0
     text = _dict_of(root).read_text(encoding="utf-8")
     assert "| Item | Content |" in text and "| 항목 | 내용 |" not in text
+    _plant(root)
     assert _run(root, "--check").returncode == 0
 
 
@@ -1447,3 +1464,170 @@ def test_ko_root_keeps_the_korean_head_row(tmp_path: Path) -> None:
     root = _repo(tmp_path, {"a.md": "# 문서\n\n## 어떤 절 " + ANCHOR + "\n\n본문.\n"})
     assert _run(root).returncode == 0
     assert "| 항목 | 내용 |" in _dict_of(root).read_text(encoding="utf-8")
+
+
+# ── 물음이 생성기의 남은 몫을 잰다 · 심기를 고른 파일로 좁힌다 (Q-614 · DD-TT-15 · DD-TT-04 · SR-273 · SR-274 · IT-54) ──
+#   🔴 닫기 커밋이 두 생성기를 건너뛰어 닻 · 열쇠가 소리 없이 쌓였다(2026-12-15 · 16 따르는 저장소 셋).
+#      물음은 심기 · 전환이 «쓰지 않는 길» 로 낸 것을 그대로 짚고, 아무 파일도 쓰지 않아야 한다.
+_FM = "---\ntype: {type}\nupdated: 2026-12-16\nstatus: {status}\n{tag}---\n\n"
+_TOP = _FM.format(type="readme", status="reviewed", tag="tag: t111111111111\n") + "# 문서 지도\n"
+
+
+def _doc(type_: str = "reference", status: str = "draft", tag: str = "", body: str = "# 문서\n") -> str:
+    return _FM.format(type=type_, status=status, tag=f"tag: {tag}\n" if tag else "") + body
+
+
+def _all_bytes(root: Path) -> dict:
+    """저장소의 모든 파일 바이트 — 물음 «앞뒤» 를 맞댄다(물음은 쓰지 않는다)."""
+    return {q.relative_to(root).as_posix(): q.read_bytes() for q in root.rglob("*") if q.is_file()}
+
+
+def _left_repo(tmp: Path, files: dict[str, str]) -> Path:
+    """닻을 쓰는 저장소 — 사전을 만들고 사전에도 닻을 심어 «남은 몫» 을 고른 문서만으로 둔다."""
+    root = _repo(tmp, {"README.md": _TOP, **files})
+    assert _run(root).returncode == 0
+    assert _run(root, "--plant-anchors", "--file", "documents/Tag.md").returncode == 0
+    assert _run(root).returncode == 0          # 좁힌 심기는 사전을 안 쓴다 — 다음 전체 생성이 맞춘다
+    return root
+
+
+_CLOSED = _doc("walkthrough", "closed", "t222222222222", "# 보고\n\n[지도](README.md) 를 본다.\n")
+
+
+def test_question_fails_on_anchors_and_keys_left_and_writes_nothing(tmp_path: Path) -> None:
+    """★ IT-54 (1) 닻 없는 누적 문서 · 박제 문서의 열쇠 없는 링크 → exit 1 · «파일» · «파일:줄» · 쓰지 않는다."""
+    root = _left_repo(tmp_path, {"work_task.md": _doc("work_task"), "closed.md": _CLOSED})
+    before = _all_bytes(root)
+    r = _run(root, "--check")
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert MA.has_parts(r.stdout, "gen_tags.left_anchor") and "documents/work_task.md" in r.stdout
+    # 🔴 박제 문서가 대조군이다 — `검사 D15` 는 그 링크를 건너뛴다
+    assert "documents/closed.md:10" in r.stdout, r.stdout
+    assert MA.has_parts(r.stdout, "gen_tags.left_hint")
+    assert _all_bytes(root) == before
+
+
+def test_check_all_tag_step_fails_on_the_leftovers(tmp_path: Path) -> None:
+    """★ IT-54 (1) 같은 저장소에서 `check_all` 의 «Tag 사전» 단계가 실패로 나온다 — 커밋 전 검사가 실패한다."""
+    root = _left_repo(tmp_path, {"work_task.md": _doc("work_task"), "closed.md": _CLOSED})
+    p = subprocess.run([sys.executable, str(REPO / "scripts" / "check_all.py"), "--root", str(root), "--quiet"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    step = MA.rendered("check_all.step_tags")
+    rows = [ln for ln in (p.stdout + p.stderr).splitlines() if step in ln]
+    assert rows and any("exit 1" in ln for ln in rows), p.stdout + p.stderr
+
+
+def test_question_is_quiet_after_plant_and_convert(tmp_path: Path) -> None:
+    """★ IT-54 (2) 심기 → 전환 → 물음 — 두 자리가 나오지 않고 exit 0."""
+    root = _left_repo(tmp_path, {"work_task.md": _doc("work_task"), "closed.md": _CLOSED})
+    assert _run(root, "--plant-anchors").returncode == 0
+    assert _run(root, "--convert-links").returncode == 0
+    assert _run(root).returncode == 0
+    r = _run(root, "--check")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "documents/work_task.md" not in r.stdout and "documents/closed.md" not in r.stdout
+
+
+def test_section_text_link_is_a_notice_not_a_failure(tmp_path: Path) -> None:
+    """★ IT-54 (3) 표시 글자가 절을 말하는 열쇠 없는 링크만 → 출력되고 exit 0(사람 판단)."""
+    body = "# 보고\n\n[§1 지도](README.md) 를 본다.\n"
+    root = _left_repo(tmp_path, {"closed.md": _doc("walkthrough", "closed", "t222222222222", body)})
+    r = _run(root, "--check")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert MA.has_parts(r.stderr, "gen_tags.convert_ask") and "documents/closed.md:10" in r.stderr
+
+
+def test_floor_places_are_not_reported_and_planting_leaves_them(tmp_path: Path) -> None:
+    """★ IT-54 (4) 심기가 빼는 자리(발췌 사본 · frontmatter 없음)와 그리로 가는 열쇠 없는 링크 — 알림으로도 안 나온다."""
+    body = "# 보고\n\n[평문](plain.md) · [발췌](Project_Task/module_task/x.md)\n"
+    root = _left_repo(tmp_path, {"plain.md": "# 평문\n",
+                                 "Project_Task/module_task/x.md": _doc("module_task"),
+                                 "closed.md": _doc("walkthrough", "closed", "t222222222222", body)})
+    floor = {k: v for k, v in _all_bytes(root).items()
+             if k in ("documents/plain.md", "documents/Project_Task/module_task/x.md")}
+    r = _run(root, "--check")
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "plain.md" not in out and "module_task" not in out and "closed.md" not in out
+    assert _run(root, "--plant-anchors").returncode == 0
+    assert {k: (root / k).read_bytes() for k in floor} == floor
+    assert _run(root, "--check").returncode == 0
+
+
+def _two_repo(tmp: Path) -> Path:
+    return _left_repo(tmp, {"a.md": _doc(), "b.md": _doc(), "plain.md": "# 평문\n"})
+
+
+def _ab(root: Path) -> dict:
+    return {k: (root / k).read_bytes() for k in ("documents/a.md", "documents/b.md", "documents/Tag.md")}
+
+
+def test_plant_file_plants_only_the_chosen_file(tmp_path: Path) -> None:
+    """★ IT-54 (5) 둘 중 하나만 고르면 그것만 · 다른 문서와 Tag 사전은 바이트 그대로."""
+    root = _two_repo(tmp_path)
+    before = _ab(root)
+    r = _run(root, "--plant-anchors", "--file", "documents/a.md")
+    assert r.returncode == 0, r.stdout + r.stderr
+    after = _ab(root)
+    assert re.search(r"^tag: t\d{12}$", after["documents/a.md"].decode("utf-8"), re.M)
+    assert after["documents/b.md"] == before["documents/b.md"]
+    assert after["documents/Tag.md"] == before["documents/Tag.md"]
+
+
+def test_plant_file_with_a_bad_path_writes_nothing(tmp_path: Path) -> None:
+    """★ IT-54 (6) 맞는 경로와 함께 없는 경로 · 대상 밖 경로 → 맞는 문서까지 안 바뀌고 exit 1 · 잘못된 경로가 나온다."""
+    root = _two_repo(tmp_path)
+    for bad, key in (("documents/nope.md", "gen_tags.file_missing"),
+                     ("documents/plain.md", "gen_tags.file_out_of_scope")):
+        before = _all_bytes(root)
+        r = _run(root, "--plant-anchors", "--file", "documents/a.md", "--file", bad)
+        assert r.returncode == 1, r.stdout + r.stderr
+        assert MA.has_parts(r.stderr, key) and bad in r.stderr
+        assert MA.has_parts(r.stderr, "gen_tags.file_nothing_written")
+        assert _all_bytes(root) == before
+
+
+def test_plant_without_file_plants_the_whole_repository(tmp_path: Path) -> None:
+    """★ IT-54 (7) 고르지 않으면 두 문서가 함께 바뀐다."""
+    root = _two_repo(tmp_path)
+    before = _ab(root)
+    assert _run(root, "--plant-anchors").returncode == 0
+    after = _ab(root)
+    assert after["documents/a.md"] != before["documents/a.md"]
+    assert after["documents/b.md"] != before["documents/b.md"]
+
+
+def test_plant_check_previews_and_writes_nothing(tmp_path: Path) -> None:
+    """★ IT-54 (8) `--plant-anchors --check` — 심을 파일만 찍는다 · `--file` 이면 그 하나만 · 바이트 그대로."""
+    root = _two_repo(tmp_path)
+    before = _all_bytes(root)
+    r = _run(root, "--plant-anchors", "--check")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "documents/a.md" in r.stdout and "documents/b.md" in r.stdout
+    assert "plain.md" not in r.stdout
+    assert _all_bytes(root) == before
+    r = _run(root, "--plant-anchors", "--check", "--file", "documents/a.md")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "documents/a.md" in r.stdout and "documents/b.md" not in r.stdout
+    assert _all_bytes(root) == before
+
+
+def test_file_with_plant_and_convert_fails(tmp_path: Path) -> None:
+    """★ IT-54 (9) `--file` 에 쓰는 모드 둘 — 아무것도 안 바뀌고 exit 1."""
+    root = _two_repo(tmp_path)
+    before = _all_bytes(root)
+    r = _run(root, "--plant-anchors", "--convert-links", "--file", "documents/a.md")
+    assert r.returncode == 1
+    assert MA.has_parts(r.stderr, "gen_tags.file_needs_mode")
+    assert _all_bytes(root) == before
+
+
+def test_leftovers_are_held_before_the_edition(tmp_path: Path) -> None:
+    """판 거름 — 그 판 앞의 따르는 저장소에서는 남은 몫으로 실패하지 않고 한 줄 알린다(DD-RM-65)."""
+    root = _left_repo(tmp_path, {"work_task.md": _doc("work_task"), "closed.md": _CLOSED})
+    (root / ".doccheck.json").write_text('{"doc_system_version": "v8.351"}', encoding="utf-8")
+    r = _run(root, "--check")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert MA.has_parts(r.stderr, "gen_tags.left_held")
+    (root / ".doccheck.json").write_text('{"doc_system_version": "v8.352"}', encoding="utf-8")
+    assert _run(root, "--check").returncode == 1

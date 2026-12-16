@@ -2,6 +2,7 @@
 type: walkthrough
 updated: 2026-12-16
 status: skeleton
+tag: t622026201413
 ---
 
 # 결과 보고 — 닫기 커밋의 생성기 빈틈 `Q-614`
@@ -14,7 +15,7 @@ status: skeleton
 |------|------|
 | 무엇을 했나 | (마감 때 채운다) |
 | 결과 | (마감 때 채운다) |
-| 계획 | [work_plan.md](work_plan.md) · 진척 [work_task.md](work_task.md) |
+| 계획 | [work_plan.md](work_plan.md)<!--r449578182771--> · 진척 [work_task.md](work_task.md)<!--r105027433654--> |
 
 ## 변경이력
 

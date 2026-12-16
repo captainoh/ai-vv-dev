@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-11
+updated: 2026-12-16
 status: draft
 entrypoint: directory
 tag: t767435030204
@@ -90,6 +90,7 @@ tag: t767435030204
 | 62 | [`--sync-refs` 를 고른 파일로 좁힌다(`--file`) (2026-12-05)](feature_task/phase_62.md)<!--r527012648618--> | 🟢 |
 | 63 | [문서 언어가 영어인 루트에서도 기록 행을 알아본다 ✅ (2026-12-10)](feature_task/phase_63.md)<!--r317537767994--> | 🟢 |
 | 64 | [사전 머리글 표 머리와 사슬 집계 표 머리를 문서 언어로 쓴다 ✅ (2026-12-11)](feature_task/phase_64.md)<!--r121539271493--> | 🟢 |
+| 65 | [물음이 생성기의 남은 몫을 재고 · 심기를 고른 파일로 좁힌다 (2026-12-16)](feature_task/phase_65.md)<!--r375315324418--> | 🟡 |
 
 ## Phase 목록
 

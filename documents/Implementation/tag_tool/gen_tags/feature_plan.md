@@ -1,9 +1,9 @@
 ---
 type: feature_plan
-updated: 2026-12-11
+updated: 2026-12-16
 status: draft
 tag: t532428285252
-implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28, DD-TT-13, DD-RM-91]
+implements: [DD-TT-01, DD-TT-02, DD-TT-03, DD-TT-04, DD-TT-05, DD-TT-06, DD-TT-07, DD-TT-08, DD-TT-09, DD-TT-10, DD-DS-08, DD-DS-09, DD-DS-10, DD-DS-11, DD-TT-11, DD-TT-12, DD-RM-57, DD-DS-28, DD-TT-13, DD-RM-91, DD-TT-15]
 source:
   - documents/SDD/050_SDD_tag_tool/010_core.md
   - documents/SDD/050_SDD_tag_tool/030_scope_modes.md
@@ -60,6 +60,8 @@ source:
 **접두 제거는 끝났다** — [Phase 19](feature_task/phase_19.md)<!--r811432933846-->(2026-08-22).
 
 ## 변경이력
+
+- **2026-12-16** — `implements` 에 [DD-TT-15]<!--r780546173969-->(물음이 생성기의 남은 몫을 잰다) — 대기열 `Q-614`(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-11** — [Phase 64](feature_task/phase_64.md)<!--r121539271493--> 를 열고 닫았다 — Tag 사전 머리글 표 머리와 사슬 집계(`gen_traceability`) 표 머리 · 값을 문서 언어로 쓰고 다시 찾을 때는 모든 언어 꼴을 받는다 · `implements` 에 `DD-RM-91`(완료 880차 · 대기열 `Q-590` 닫음 · 판 `v8.341` · Claude Opus 5.5).
 

@@ -1505,18 +1505,44 @@ def plant_anchor(text: str, num: str) -> str | None:
     return text[:at] + "\ntag: " + num + text[at:]
 
 
-def plant_all(base: Path, root: Path, taken: set) -> list[str]:
-    """`documents/` 아래 모든 `.md` 에 닻을 심는다 — 이미 있으면 건드리지 않는다.
+def plant_targets(base: Path, root: Path):
+    """심기가 훑는 파일 — `(파일, 루트 상대 경로)` 를 낸다.
 
     🔴 «발췌 사본» 은 뺀다 — `module_task/` 는 상위 항목에서 만들어지는 사본이라
        닻을 지니면 한 번호가 여러 자리를 준다([체계 §5.3.1]<!--r813540782699--> 「배포본은 닻을 갖지 않는다」).
     🔴 밖 이름 캐시도 뺀다 — git 밖 생성물이라 닻 자리가 아니다([SDD_tag_tool §11.7]<!--r756746961095-->).
+    🔴 «고른 파일» 이 대상 안인지 가르는 것도 이 목록이다 — 사본을 두면 훑는 자리와 맞대는 자리가 갈린다([DD-TT-04]<!--r525482671308-->).
     """
-    import secrets
-    done = []
     for f in iter_docs(base):
         rel = f.relative_to(root).as_posix()
         if "/module_task/" in rel or f.name == EXT_INDEX:
+            continue
+        yield f, rel
+
+
+def plantable(text: str) -> bool:
+    """심기가 닻을 둘 수 있는 문서인가 — 이미 닻이 있거나, 지금 심으면 심어진다.
+
+    🔴 판정을 따로 세우지 않는다 — 심기 함수에 물어 같은 답을 낸다([DD-TT-15]<!--r780546173969-->).
+       frontmatter 가 없는 파일은 대상 밖이다 — `--plant-anchors --file` 이 그 경로를 거부한다([SR-274]<!--r571418383840-->).
+    """
+    span = _fm_span(text)
+    if span is None:
+        return False
+    return bool(FM_TAG.search(text[span[0]:span[1]])) or plant_anchor(text, "t" + "0" * 12) is not None
+
+
+def plant_all(base: Path, root: Path, taken: set, dry: bool = False,
+              only: set | None = None) -> list[str]:
+    """`documents/` 아래 모든 `.md` 에 닻을 심는다 — 이미 있으면 건드리지 않는다.
+
+    🔴 `dry` 면 «심을 파일» 만 내고 쓰지 않는다 — 미리 보기([DD-TT-04]<!--r525482671308-->)와 물음의 남은 몫([DD-TT-15]<!--r780546173969-->)이 이 길을 쓴다.
+    🔴 `only` 가 있으면 그 루트 상대 경로만 심는다 — 고른 파일 밖은 바이트가 그대로다([SR-274]<!--r571418383840-->).
+    """
+    import secrets
+    done = []
+    for f, rel in plant_targets(base, root):
+        if only is not None and rel not in only:
             continue
         text = read_doc(f)
         while True:
@@ -1527,7 +1553,8 @@ def plant_all(base: Path, root: Path, taken: set) -> list[str]:
         if new is None:
             continue
         taken.add(num[1:])
-        f.write_bytes(new.encode("utf-8"))
+        if not dry:
+            f.write_bytes(new.encode("utf-8"))
         done.append(rel)
     return done
 
@@ -2048,6 +2075,41 @@ def convert_chosen(root: Path, chosen: list[str], dry: bool) -> int:
     return 0
 
 
+def plant_chosen(root: Path, chosen: list[str], dry: bool) -> int:
+    """고른 파일에만 파일 닻을 심는다 — 사전은 쓰지 않는다([DD-TT-04]<!--r525482671308--> · [SR-274]<!--r571418383840-->).
+
+    🔴 맞대는 대상은 심기가 훑는 목록 가운데 닻을 둘 수 있는 문서다 — frontmatter 가 없으면 «대상 밖» 이다.
+    🔴 번호는 모든 루트에서 쓰인 것을 피한다 — 번호는 저장소 전체에서 겹치면 안 된다.
+    """
+    roots = _doc_roots(root)
+
+    def _targets(r: Path):
+        for f, rel in plant_targets(r / DOCS, r):
+            if plantable(read_doc(f)):
+                yield rel
+
+    plan = match_chosen(root, roots, chosen, _targets)
+    if plan is None:
+        return 1
+    taken: set = set()
+    for r in roots:
+        anchors, refs = scan(r)
+        taken |= {x["num"] for x in anchors} | {x["num"] for x in refs}
+    total = 0
+    for r, mine in plan:
+        if not mine:
+            continue
+        prefix = r.relative_to(root).as_posix()
+        prefix = "" if prefix == "." else prefix + "/"
+        planted = plant_all(r / DOCS, r, taken, dry=dry, only=mine)
+        total += len(planted)
+        if dry:
+            for rel in planted:
+                print(DL.t("gen_tags.plant_at", path=prefix + rel))
+    print(DL.t("gen_tags.plant_done", count=total) if total else DL.t("gen_tags.plant_none"))
+    return 0
+
+
 def sync_chosen(root: Path, a) -> int:
     """고른 파일 안의 열쇠 있는 참조만 사전에 맞춘다 — 사전은 쓰지 않는다([DD-TT-04]<!--r525482671308--> · [SR-261]<!--r179329797215-->).
 
@@ -2131,12 +2193,15 @@ def main() -> int:
     if a.apply_refs:                                 # 🔴 쓰는 모드는 이것 하나만 한다 — 사전 · 참조 동기화를 함께 돌리지 않는다
         return apply_refs(root, Path(a.apply_refs))
     if a.only_files:                                 # 🔴 좁힌 부름도 그것 하나만 한다 — 사전을 쓰지 않는다(DD-TT-04)
-        if bool(a.convert) == bool(a.sync_refs or a.refs_only):   # 둘 다이거나 둘 다 없다 — 쓰는 모드는 하나다
+        # 쓰는 모드는 하나다 — 둘 이상이거나 셋 다 없으면 아무것도 쓰지 않는다(DD-TT-04)
+        if [bool(a.plant), bool(a.convert), bool(a.sync_refs or a.refs_only)].count(True) != 1:
             print(DL.t("gen_tags.file_needs_mode"), file=sys.stderr)
             return 1
         if a.auto_key or a.suggest:                  # 추론 · 후보는 저장소 전체의 판별 일이다(Q-565)
             print(DL.t("gen_tags.file_with_inference"), file=sys.stderr)
             return 1
+        if a.plant:
+            return plant_chosen(root, a.only_files, dry=a.check)
         if a.convert:
             return convert_chosen(root, a.only_files, dry=a.check)
         return sync_chosen(root, a)
@@ -2160,7 +2225,78 @@ def main() -> int:
     return rc
 
 
+# 남은 몫을 재기 시작한 판 — 판 거름의 값이다(`check_docs.CODE_SINCE` 와 같은 규칙 · DD-RM-65)
+LEFTOVER_SINCE = "v8.352"
+
+# 물음이 아닌 모드 — 하나라도 켜지면 «인자 없는 물음» 이 아니다(DD-TT-15)
+_MODE_FLAGS = ("plant", "plant_head", "convert", "fuse", "sync_refs", "refs_only", "suggest",
+               "mint", "resolve", "context", "external", "next_queue", "apply_refs", "rename")
+
+
+def is_question(a) -> bool:
+    """인자 없는 `--check` 인가 — `check_all` 의 «Tag 사전» 단계가 부르는 꼴이다.
+
+    🔴 `getattr` 다 — `run_root` 를 바로 부르는 쪽(시험 · 다른 도구)은 인자 묶음을 손으로 만든다.
+    """
+    return bool(getattr(a, "check", False)) and not any(getattr(a, k, False) for k in _MODE_FLAGS)
+
+
+def report_leftovers(root: Path, siblings: list[Path] | None = None) -> bool:
+    """생성기가 고칠 몫이 남았나 — 심을 파일 닻은 «파일» 로, 붙일 열쇠는 «파일:줄» 로 찍는다([DD-TT-15]<!--r780546173969-->).
+
+    🔴 판정은 생성기 자신의 함수를 쓰지 않는 길(`dry`)로 부른다 — 검사가 짚는 것과 도구가 고치는 것이 같다([SR-273]<!--r796313385395-->).
+    🔴 아무 파일도 쓰지 않는다 — 커밋 전 검사가 쓰면 검사한 것과 커밋하는 것이 갈린다.
+    🔴 사람 판단 링크(표시 글자가 절을 말한다)는 알림이다 — 명령으로 못 푸는 실패는 경보 피로다.
+    🔴 Tag 를 안 쓰는 저장소(닻 0 · 사전 없음)에서는 재지 않는다 — 해당 없는 것에 우는 경보가 된다.
+    """
+    base = root / DOCS
+    if not base.is_dir():
+        return False
+    anchors, refs = scan(root)
+    if not anchors and not any(d.exists() for d in find_dicts(base)):
+        return False
+    # 🔴 판 거름 — 이 판을 밟기 전의 따르는 저장소에서는 재지 않는다([DD-RM-65]<!--r731524318750-->).
+    #    안 거르면 판을 따라가기도 전에 `check_all` 10단계가 깬다. 규격 저장소 · 판을 모르는 루트는 거르지 않는다.
+    have = CD.root_edition(root)
+    if have is not None and not CD._is_spec_root(root) and have < CD.edition_num(LEFTOVER_SINCE):
+        print(DL.t("gen_tags.left_held", since=LEFTOVER_SINCE), file=sys.stderr)
+        return False
+    taken = {x["num"] for x in anchors} | {x["num"] for x in refs}
+    plants = plant_all(base, root, taken, dry=True)
+    keys, asks = convert_links(base, root, convert_anchor_map(root, siblings), dry=True)
+    for rel in plants:
+        print(DL.t("gen_tags.left_anchor", path=rel))
+    files: list[str] = []
+    for k in keys:
+        rel = k.rsplit(":", 1)[0]
+        if rel not in files:
+            files.append(rel)
+    for rel in files:
+        mine = [k for k in keys if k.rsplit(":", 1)[0] == rel]
+        print(DL.t("gen_tags.left_keys", path=rel, count=len(mine)))
+        for k in mine[:DIFF_SHOW]:
+            print(f"  {k}")
+        if len(mine) > DIFF_SHOW:
+            print(DL.t("gen_tags.diff_more", count=len(mine) - DIFF_SHOW))
+    for item in asks:
+        print(DL.t("gen_tags.convert_ask", item=item), file=sys.stderr)
+    if plants or keys:
+        print(DL.t("gen_tags.left_hint", anchors=len(plants), keys=len(keys)))
+        return True
+    return False
+
+
 def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
+    """루트 «하나» 의 일 — 물음이면 생성기가 고칠 몫을 먼저 재고, 그 다음 본래 일을 한다.
+
+    🔴 남은 몫은 사전 대조와 «함께» 잰다 — 남았으면 사전이 맞아도 1 이다([DD-TT-15]<!--r780546173969-->).
+    """
+    left = report_leftovers(root, siblings) if is_question(a) else False
+    rc = run_root_body(root, a, siblings)
+    return 1 if left else rc
+
+
+def run_root_body(root: Path, a, siblings: list[Path] | None = None) -> int:
     """루트 «하나» 의 일 — 훑고 맞추고 사전을 쓴다.
 
     🔴 «루트마다 독립적으로» 돈다 ([SR-53] · 2026-08-26).
@@ -2275,6 +2411,15 @@ def run_root(root: Path, a, siblings: list[Path] | None = None) -> int:
     #    이미 쓰인 번호를 알아야 겹치지 않고, 심은 뒤에는 사전이 그것을 담아야 한다.
     if a.plant:
         taken = {x["num"] for x in anchors} | {x["num"] for x in refs}
+        # 🔴 `--check` 면 심을 파일만 찍고 아무것도 쓰지 않는다 — 미리 보기다([DD-TT-04]<!--r525482671308--> · [SR-58]<!--r415299667129-->).
+        #    2026-12-16 실측에서 미리 보려고 부른 물음이 그대로 심었다.
+        if a.check:
+            planned = plant_all(base, root, taken, dry=True)
+            for rel in planned:
+                print(DL.t("gen_tags.plant_at", path=rel))
+            print(DL.t("gen_tags.plant_done", count=len(planned))
+                  if planned else DL.t("gen_tags.plant_none"))
+            return 0
         planted = plant_all(base, root, taken)
         print(DL.t("gen_tags.plant_done", count=len(planted))
               if planted else DL.t("gen_tags.plant_none"))

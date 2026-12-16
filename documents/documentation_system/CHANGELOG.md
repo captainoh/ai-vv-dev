@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-12-15
+updated: 2026-12-16
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-16 | `v8.352` | [물음이 생성기의 남은 몫(파일 닻 · 열쇠)으로 실패한다 · 심기를 고른 파일로 좁힌다](Changelog/change_log_2026-12-16_v8.352_generator_leftovers.md)<!--r877974590292--> | `gen_tags --check`(`check_all` 10단계) · `gen_tags --plant-anchors --file` · `--plant-anchors --check` |
 | 2026-12-15 | `v8.351` | [검사 · hook 이 흡수한 module 의 등록 · 등재를 top 에서 읽는다](Changelog/change_log_2026-12-15_v8.351_absorbed_module_checks.md)<!--r731646248828--> | `020_scope.md` [체계 §2.3]<!--r639647583761--> «두 `Task` 가 한 저장소에 있을 때» 한 문장 · `검사 W16` · `hook H11` |
 | 2026-12-15 | `v8.350` | [설계가 비워 둔 값 칸 채우기는 작은 지시가 아니다](Changelog/change_log_2026-12-15_v8.350_small_instruction_value_slots.md)<!--r914660585615--> | `042_non_chain.md` [작은지시]<!--r330907604190--> — 조건 1 · 3 의 «어긋나는 보기» 칸 · 경위 한 줄 |
 | 2026-12-14 | `v8.349` | [주기 검토의 값을 멈춤 열쇠 안 네 칸에 두고, hook 이 «값을 정할 차례» 와 «주기 회차 차례» 를 매 턴 알린다](Changelog/change_log_2026-12-14_v8.349_surface_cycle_key.md)<!--r744482619811--> | `hook H10`(`surface_check_notice.py` — 주기 칸 읽기 · 회차 커밋 찾기 · 주기 줄) · 표시 언어 사전(`H10.cycle.*`) · 회귀 시험 · 이 저장소 `.doccheck.json` 의 네 칸 · 요구 [SR-271]<!--r824629122399--> · 감시 설계 [DD-RM-17]<!--r286005509756--> |

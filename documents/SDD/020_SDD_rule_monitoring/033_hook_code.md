@@ -915,7 +915,7 @@ Codex 의 `apply_patch` 는 **cwd 기준 상대경로**를 남긴다([SDD_RM §1
 - 어기면: 진입점 없는 module 에서 연 작업이 «진행 중» 줄 없이 지나가고 닫힌 작업의 종료 표시도 묻지 않는다(거짓 침묵) · 같은 단위의 지적이 두 루트에서 두 번 난다.
 - `module_task.md` 만 가진 module 에서는 두 검사의 판정 루트가 갈린다 — `검사 W16` · `hook H11` 은 맨 위 · `검사 W4` 는 그 module. 의도다 — 진입점이 그 검사가 읽는 파일이라, 읽을 파일이 있는 루트가 판정한다.
 - `hook H11` 은 이미 이렇게 한다 — 맨 위 루트에서 module 안 단위를 흡수 상태 (2) 로 자리로만 맞댄다(위 절). 이 규칙으로 바뀌는 것은 `검사 W16` 과 `검사 W4` 다.
-확인할 자리: `scripts/enclosing_root.py`(진입점 없는 module 을 가르는 함수 — 이름은 구현 층에서) · `scripts/check_docs.py` 의 `check_unregistered_units` · `check_closed_issues`
+확인할 자리: `scripts/enclosing_root.py` 의 `absorbed_module_root` · `scripts/check_docs.py` 의 `check_unregistered_units` · `check_closed_issues`
 
 **미정**(2026-12-15) — 흡수 상태 (2) 루트의 글자 맞추기가 링크가 아닌 글자(백틱 경로 · 맨 글자)에 든 module 경로에도 맨 위 자기 단위의 열쇠를 거는 것. 지금 동작(2026-12-15 · 이 절 기준): 빼는 것은 module 안으로 풀리는 «링크» 뿐이라 걸린다 — 거짓 침묵 쪽이다(`Project_Task` 에서 링크가 아닌 module 경로 언급은 드물다 · 추정). 같은 틈: 폴더 링크(`](…/)`) · `<…>` 로 감싼 링크는 링크 꼴에 들지 않아 글자로만 맞춰진다. 갈림: 의도라면 둔다, 아니면 흡수 상태 (2) 루트는 맨 위 자기 단위도 자리로만 맞대고 두 꼴도 링크로 받는다 — 이때 그 루트에서 [DD-RM-22]<!--r768867648912--> 의 거칠게 맞추기가 사라진다.
 

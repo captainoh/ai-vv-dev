@@ -631,6 +631,39 @@ class TestW4ByPlace(unittest.TestCase):
             r.doc("documents/Project_Task.md", "## 3. 완료\n")
             self.assertEqual(codes(self._w4(r.root / self.MOD)), ["W4"])
 
+    def test_in_progress_module_same_name_does_not_hide_top(self):
+        """맨 위 «진행 중» 행이 module 의 같은 이름 `x` 를 가리켜도 맨 위 자기 완료 `x` 는 운다 — 이름으로 빼면 침묵한다."""
+        with TempRepo() as r:
+            self._plan(r, "documents/Works/x/work_plan.md")
+            self._plan(r, f"{self.MOD}/documents/Works/x/work_plan.md")
+            r.doc("documents/Project_Task.md",
+                  self.OPEN.format(link="../backend/documents/Works/x/work_task.md") + self._done("Works/x/work_plan.md"))
+            self.assertEqual([f.path for f in self._w4(r.root)], ["documents/Works/x/work_plan.md"])
+
+    def test_archive_entry_depth_resolves_to_same_place(self):
+        """완료 아카이브 깊이 — `completed_*/entry_*.md` 의 `../../` 링크가 같은 자리로 풀린다."""
+        with TempRepo() as r:
+            self._plan(r, "documents/Works/x/work_plan.md")
+            r.doc("documents/Project_Task.md", "## 3. 완료\n")
+            r.doc("documents/Project_Task/completed_001_030/entry_2026-12-16_x.md",
+                  "- 끝 → [계획](../../Works/x/work_plan.md)\n", type_="log")
+            self.assertEqual(codes(self._w4(r.root)), ["W4"])
+
+    def test_section_and_angle_links_are_collected(self):
+        """`#절` 을 단 링크와 `<…>` 꼴 링크도 같은 자리로 거둔다."""
+        for link in ("Works/x/work_plan.md#2", "<Works/x/work_plan.md>"):
+            with self.subTest(link=link), TempRepo() as r:
+                self._plan(r, "documents/Works/x/work_plan.md")
+                r.doc("documents/Project_Task.md", self._done(link))
+                self.assertEqual(codes(self._w4(r.root)), ["W4"])
+
+    def test_case_mismatched_link_is_silent(self):
+        """대소문자가 어긋난 링크는 거두지 않는다(침묵) — 견주는 두 쪽은 접지 않는다."""
+        with TempRepo() as r:
+            self._plan(r, "documents/Works/x/work_plan.md")
+            r.doc("documents/Project_Task.md", self._done("works/X/work_plan.md"))
+            self.assertEqual(self._w4(r.root), [])
+
     def test_module_root_does_not_collect_parent_completed(self):
         """5(b) — module 루트는 제 task 파일의 완료 구역만 거둔다 · 상위에만 등재된 module 일은 거두지 않는다."""
         with TempRepo() as r:

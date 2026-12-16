@@ -121,7 +121,7 @@ status: draft
 | `documents/SDD/020_SDD_rule_monitoring/020_overview.md` | `검사 W4` 절 · `검사 W16` 절 |
 | `documents/SDD/020_SDD_rule_monitoring/033_hook_code.md` | `DD-RM-106` «미정» 한 줄을 규칙으로 |
 | `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` | 변경이력 — **묶음 나도 쓴다**(들이기 때 맨 위 줄 부딪힘 · `L1` 로 풀 것) |
-| `documents/Integration_Test/…`(묶음 다가 나눈 뒤의 자리 — 경로는 합친 뒤 확정) | 시험 항목에 사례 |
+| `documents/Integration_Test/Integration_Test.md` · `documents/Integration_Test/CHANGELOG.md`(묶음 다가 나눈 뒤의 자리 — 합친 뒤 확정 · 2026-12-16) | 시험 항목에 사례 · 변경이력 |
 | `scripts/check_docs.py` | `check_closed_issues` · `_open_issues` 자리 맞대기(품은 상위의 «진행 중» 도 읽는다 — 10 절 (6)) · `check_unregistered_units` 가 진입점 없는 module 단위도 거둔다 · `check_tags`(`D15`) 함수 설명 한 줄 — `Q-620` 짝(10 절 (5)) |
 | `scripts/enclosing_root.py` | 진입점 없는 module 을 가르는 함수 하나 |
 | `tests/test_check_docs.py` · `tests/test_check_docs_w16.py` · `tests/test_enclosing_root.py` | 사례 |

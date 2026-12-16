@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-16
-status: draft
+status: closed
 tag: t130104759777
 ---
 
@@ -10,8 +10,8 @@ tag: t130104759777
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-619` · `Q-620` — 착수 때 «예정» 두 행을 지우고 닻을 이 문서 1 절 · 2 절 제목으로 옮겼다 · 행 전문은 커밋 `dd67b7419` 의 `documents/Project_Task.md` 65 · 66행이 갖는다 |
-| **이 걸음** | 작업 — 다음 멈춤 «나 SDD 승인» |
+| **대기열** | `Q-619` · `Q-620` — 착수 때 «예정» 두 행을 지우고 닻을 이 문서 1 절 · 2 절 제목으로 옮겼다(닫을 때 완료 903차로 옮겼다) · 행 전문은 커밋 `dd67b7419` 의 `documents/Project_Task.md` 65 · 66행이 갖는다 |
+| **이 걸음** | 닫았다(2026-12-16) — [903차](../../Project_Task/completed_901_930/entry_2026-12-16_q619_q620_tag_step_wording.md)<!--r148361401181--> · 판 그대로 · 결과는 [walkthrough](walkthrough.md)<!--r851652127116--> |
 | **승인** | 2026-12-16 · 조정자 «나 계획 승인 — 한 곳 바꿔서»(위임 · 사람의 원문 «위임(사슬 승인 포함)») — 바꾼 한 곳: `DD-RM-11` 의 자리를 13.9 절 «하지 않는 것» 표의 한 행으로(4.1 절) |
 | **권고** | 받은 안 — 감시 설계 `DD-RM-11` 13.9 절 표에 한 행(정본 [DD-TT-15]<!--r780546173969--> 를 가리킴) · `check_all.py` 머리 설명의 10단계에 둘째 줄 하나(4 절) |
 | **변경 대상** | 계획 단계 — `documents/Works/tag_step_wording_q619_q620/work_plan.md` · `documents/Works/tag_step_wording_q619_q620/work_task.md` · `documents/Works/tag_step_wording_q619_q620/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-619` · `Q-620` 행 지움)<br>작업 단계 — `documents/SDD/020_SDD_rule_monitoring/130_tag_integrity.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `scripts/check_all.py` · `documents/.doc_provenance.json`<br>닫기 — `documents/Project_Task.md` · `documents/Project_Task/completed_901_930.md` · `documents/Project_Task/completed_901_930/entry_2026-12-16_q619_q620_tag_step_wording.md`(신설) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` |
@@ -24,13 +24,13 @@ tag: t130104759777
 
 ---
 
-## 1. 대기열 `Q-619` — 무엇을 바라나 [Q-619]<!--t148361401181-->
+## 1. 대기열 `Q-619` — 무엇을 바라나
 
 `검사 D15` 설계(감시 설계 [DD-RM-11]<!--r484801294454-->)에 «박제 · 누적 문서의 기계 몫은 Tag 사전 단계가 잰다» 를 가리키는 한 줄을 둔다.
 감시 설계가 Tag 도구 설계 [DD-TT-15]<!--r780546173969--> 를 모르고, 지금은 `check_docs.py` 의 주석만 그것을 말한다.
 배경은 [901차](../../Project_Task/completed_901_930/entry_2026-12-16_q614_generator_leftovers.md)<!--r163678126130-->(`Q-614` · 2026-12-16)다.
 
-## 2. 대기열 `Q-620` — 무엇을 바라나 [Q-620]<!--t899663762741-->
+## 2. 대기열 `Q-620` — 무엇을 바라나
 
 `check_all.py` 의 «Tag 사전» 단계 설명을 생성기의 남은 몫(파일 닻 · 링크 열쇠)까지 넓힌다.
 단계 설명이 «사전이 실물과 맞나» 만 말한다.
@@ -148,6 +148,8 @@ tag: t130104759777
   - 닫을 때 대기열로 올릴지는 그때의 대기열 문턱으로 정한다.
 
 ## 변경이력
+
+- **2026-12-16 (3차)** — 닫음 — `status: closed` · 1 · 2 절 제목의 닻을 완료 903차로 옮겼다(Claude Opus 5.5).
 
 - **2026-12-16 (2차)** — 승인 반영: `DD-RM-11` 의 자리를 13.9 절 표 한 행으로(4.1 절) · 물음 답(9 절) · 남긴 것(10 절). 조정자 «나 계획 승인 — 한 곳 바꿔서»(위임 · 사람의 원문 «위임(사슬 승인 포함)»)(Claude Opus 5.5).
 

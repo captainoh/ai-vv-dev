@@ -1,6 +1,6 @@
 ---
 type: project_task
-updated: 2026-12-16
+updated: 2026-12-17
 status: reviewed
 entrypoint: directory
 tag: t589388193006
@@ -30,7 +30,6 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| `modules:` 없는 상위 완료 항목이 module 작업 폴더를 가리킬 때의 갈래를 정한다(`Q-621` · 묶음 나) | 계획 — 다음 멈춤 «Q-621 계획 승인» | [진척](Works/module_entry_gap_q621/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -74,7 +73,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **901~930차** | 2026-12-16 ~ | 4 | [completed_901_930](Project_Task/completed_901_930.md)<!--r101260398196--> |
+| **901~930차** | 2026-12-16 ~ | 5 | [completed_901_930](Project_Task/completed_901_930.md)<!--r101260398196--> |
 | 871~900차 | 2026-12-10 ~ 12-15 | 30 — 찼다 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
 | 841~870차 | 2026-12-03 ~ 12-10 | 30 — 찼다 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |

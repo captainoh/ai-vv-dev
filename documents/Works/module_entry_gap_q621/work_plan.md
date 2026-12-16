@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-17
-status: draft
+status: closed
 tag: t997329446289
 ---
 
@@ -10,8 +10,8 @@ tag: t997329446289
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-621` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `d1a762b06` 의 `documents/Project_Task.md` 62행이 갖는다 |
-| **이 걸음** | 작업 단계 — `SDD` 층 · 다음 멈춤 «Q-621 SDD 멈춤» |
+| **대기열** | `Q-621` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다가 닫을 때 완료 905차 항목으로 넘겼다 · 행 전문은 커밋 `d1a762b06` 의 `documents/Project_Task.md` 62행이 갖는다 |
+| **이 걸음** | 닫음 — 완료 905차 · 들이기는 조정자 AI 세션의 «들이기 단계 시작» 뒤 |
 | **승인** | 위임 — 사람의 원문(2026-12-17 · 조정자 창) «Q-621~Q-623 결정권한 위임(사슬 승인 포함).» · 멈춤 «Q-621 계획 승인» 과 사슬 층마다의 멈춤은 조정자 AI 세션이 승인하고 방안 (가) · (나)도 조정자 AI 세션이 고른다(3 절) · 맡긴 범위 밖(다른 저장소 · 되돌릴 수 없는 명령 · 가지 삭제 · 공개)은 사람 몫 · 계획 — 조정자 AI 세션 «Q-621 계획 승인 — (가)»(2026-12-17 · 위임 안 · 결론 없는 확인 일치) |
 | **권고** | 안 (가) — 의도로 닫는다. 감시 설계 `DD-RM-14` 의 «미정» 을 «쓰는 쪽 몫 — 규격 [체계 §4.14.2]<!--r183608548257--> 규칙 1» 규범 한 단락으로 바꾸고, 시험 계획 `IT-15` 의 «미정이라 기대값으로 박지 않는다» 한 구절을 맞춘다(4 절) |
 | **변경 대상** | 계획 단계 — `documents/Works/module_entry_gap_q621/work_plan.md` · `documents/Works/module_entry_gap_q621/work_task.md` · `documents/Works/module_entry_gap_q621/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-621` 행 지움)<br>작업 단계(안 (가)) — `documents/SDD/020_SDD_rule_monitoring/020_overview.md` · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/Integration_Test/Integration_Test.md` · `documents/Integration_Test/CHANGELOG.md`<br>닫기 — `documents/Project_Task.md` · `documents/Project_Task/completed_901_930.md` · `documents/Project_Task/completed_901_930/entry_2026-12-17_q621_module_entry_gap.md`(신설 · 이름은 닫을 때 정한다) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md`(«미정» 목록 생성물) · `documents/.doc_provenance.json`(신선도 짝 넷 — `Implementation/rule_monitoring/` 의 `doc_checker` · `regression_tests` · `spec_layer` 계획서와 `metrics.md` · 2026-12-17 `SDD` 층에서 읽어 판정 «본문 고칠 것 없음» · 기준선은 닫기에서 한 짝씩) · 닻 `Q-621` 을 가리키는 곳 — `documents/Project_Task/completed_901_930/entry_2026-12-16_q616_q617_w4_by_place.md` · `documents/Works/absorbed_w4_w16_q616/walkthrough.md`(위 설계 두 파일과 함께 넷 · 2026-12-17 `gen_tags.py --context r105551071714`)<br>안 (나)를 고르면 이 행을 다시 쓴다 — 3 절 표의 «고칠 파일» 이 더해진다 |
@@ -24,7 +24,7 @@ tag: t997329446289
 
 ---
 
-## 1. 대기열 `Q-621` — 무엇을 바라나 [Q-621]<!--t105551071714-->
+## 1. 대기열 `Q-621` — 무엇을 바라나
 
 상위 완료 항목이 `modules:` 없이 진입점 있는 module 의 작업 폴더를 가리키면 아무도 짚지 않는 갈래를 정한다.
 `검사 W4` 의 맨 위 루트는 그 module 에 진입점이 있어 거두지 않고, module 루트는 제 task 파일에 없어 거두지 않는다.
@@ -116,7 +116,16 @@ tag: t997329446289
 - 묶음 가(`Q-622` · `Q-623`)는 `scripts/gen_tags.py` · `documents/SDD/050_SDD_tag_tool/` 를 고친다 — 안 (가)의 파일과 겹치지 않는다.
   닫기의 공유 파일(`Project_Task.md` · 완료 구간 · Tag 사전 · Works 색인 · `metrics.md`)은 들이기 차례(나 → 가)로 푼다.
 
+## 9. 결과
+
+- 고른 안: (가) — 조정자 AI 세션 «Q-621 계획 승인 — (가)»(위임 안).
+- `SDD` 층: `DD-RM-14` «미정» → 의도한 침묵 규범 단락(규칙 1 을 가리킴) · 사람의 «둘 다 수정 요청» 으로 문장 다섯 자리를 고친 뒤 승인 — 커밋 `0220914e3`.
+- 시험 계획 층: `IT-15` 한 구절 · 사례 없음 — 커밋 `65b1d03de`.
+- 판: 그대로 · 완료 905차 · 계획과 다른 것은 [walkthrough](walkthrough.md)<!--r897447023479--> 가 갖는다.
+
 ## 변경이력
+
+- **2026-12-17 (3차)** — 닫기 — 9 절 «결과» · 1 절 닻을 완료 905차로 넘김 · `status: closed`(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-17 (2차)** — 계획을 채웠다 — 사실 8 · 방안 비교 · 권고 (가) · 층과 멈춤 · 번호 · 판 판정 · 계획 밖 후보(Claude Opus 5.5 · 작업자 AI 세션).
 

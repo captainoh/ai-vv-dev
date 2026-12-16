@@ -11,18 +11,18 @@ tag: t500842691177
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-610` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `82961ad01` 의 `documents/Project_Task.md` 61행이 갖는다 |
-| **이 걸음** | 계획 — 다음 멈춤 «Q-610 계획 승인» |
-| **승인** | (기다림) |
+| **이 걸음** | 작업 — 다음 멈춤 «Q-610 구현 멈춤» |
+| **승인** | 계획 승인(2026-12-17) — 사람의 원문 «둘 다 권고대로»(조정자 물음 «Q-610 과 Q-609 계획을 둘 다 권고대로 승인할까요» 의 답 · 조정자 전달) — 물음 1 안 가 · 물음 2 올림(이행 없음) · 물음 3 «넘겨줌» |
 | **변경 대상** | 계획 단계 — `documents/Works/d23_handed_queue_q610/work_plan.md` · `documents/Works/d23_handed_queue_q610/work_task.md` · `documents/Works/d23_handed_queue_q610/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-610` 행 지움 — 착수 커밋 `d32d40282`) |
 | **변경 대상** | 작업 단계(안 가 · 4 절) 규격 — `documents/documentation_system/043_task_layers.md`([판정후삭제]<!--r612974380513--> 의 D23 근거 표 아래 한 문단 · 경위 한 줄) · `documents/documentation_system/051_checks.md`(`D23` 행 한 마디) |
-| **변경 대상** | 작업 단계(안 가) 검사 문구 · 시험 · 안내 — `scripts/messages/ko.json` · `scripts/messages/en.json`(`D23.closed_work_item_fix` 한 값씩) · `tests/test_check_d23.py`(사례 둘) · `skills/doc-verify/SKILL.md`(`D23` 행 한 마디) · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_NNN.md`(새 Phase · 장부 발급) · `documents/Implementation/documentation_system/doc_rules/feature_task.md`(색인 — 생성기로만) |
+| **변경 대상** | 작업 단계(안 가) 검사 문구 · 시험 · 안내 — `scripts/messages/ko.json` · `scripts/messages/en.json`(`D23.closed_work_item_fix` 한 값씩) · `tests/test_check_d23.py`(사례 둘) · `skills/doc-verify/SKILL.md`(`D23` 행 한 마디) · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_220.md`(새 Phase · 장부 발급) · `documents/Implementation/documentation_system/doc_rules/feature_task.md`(색인 — 생성기로만) |
 | **변경 대상** | 작업 단계 판 올림 — `documents/documentation_system/020_scope.md` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/Changelog/` 아래 새 판 파일 하나 · `documents/documentation_system/migration_table.md` · `.doccheck.json` |
 | **변경 대상** | 닫기 · 들이기 — `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/completed_901_930.md` · `documents/Project_Task/completed_901_930/` 아래 새 완료 항목 하나 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` · 이 폴더의 작업 문서 셋 — `Q-610` 닻을 가리키는 곳은 2026-12-17 조회에서 0건 |
 | **제공 · 필요** | 제공 — 계획서 머리글 «넘겨줌» 행(이름만 · 검사기는 읽지 않는다) · 필요 — `check_closed_queue_rows` 의 지금 판정(고치지 않는다) · `_sibling_repo_names`(뜻을 바꾸지 않는다 · 묶음 가가 docstring 을 고친다) |
 | **사슬 항목** | 없음 — 검사기의 판정을 바꾸지 않고 «적는 법» 과 검사 문구만 바꾼다([doc-work §1.3]<!--r194771593753--> 마지막 줄) · `SyRS` 에 `D23` 판정을 정한 요구가 없다(2026-12-17 grep · `판정후삭제` · `D23` 0건) · 안 나 · 안 다를 고르면 감시 설계 `020_overview.md` 218행 `D23` 줄을 다시 본다 |
 | **판 올림 예측** | 올림 — 한 판 · «이행 없음»(`검사 D23` 이 울 때만 그 번호를 «넘겨줌» 행으로 옮긴다) · 규격 [판정후삭제]<!--r612974380513--> 에 문단이 들고 검사 문구가 바뀐다 · 판 자리는 들이기 때 기준 가지의 판을 다시 본다(묶음 나 · 가가 먼저 들어간다) |
 | **검사 무게** | 가벼움 — `tests/test_check_d23.py` · `check_all` · 고친 문서의 서식 검사 |
-| **필요한 번호** | Phase 1(`doc_rules`) · 완료 항목 차수 1 · 그 밖 0 |
+| **필요한 번호** | Phase 1(`doc_rules`) · 완료 항목 차수 1 · 그 밖 0 — 받음: `Phase-documentation_system.doc_rules-220`(장부 · 물결 2) · 완료 차수는 닫기 때 |
 | **진척** | [work_task.md](work_task.md)<!--r681663312402--> · 결과는 [walkthrough](walkthrough.md)<!--r655942213358--> |
 | **작성** | 2026-12-17 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더 · 묶음 다) |
 
@@ -100,6 +100,8 @@ D23 은 닫힌 계획서 머리글 «대기열» 칸에 넘겨줌으로 적힌 �
 규격 문단 · 문구 · 시험 사례를 지우면 원래대로다 — 검사 판정은 바꾸지 않는다.
 
 ## 변경이력
+
+- **2026-12-17 (3차)** — 계획 승인 «둘 다 권고대로»(조정자 전달) — 머리글 «이 걸음» · «승인» · Phase 220 (Claude Opus 5.5).
 
 - **2026-12-17 (2차)** — 계획 — 재현(2 절) · 같은 꼴 조사(3 절) · 안 셋과 권고(4 절) · 차례(5 절) · 정할 것(6 절) · 머리글 «변경 대상» 다섯 행과 묶음 행 넷(Claude Opus 5.5).
 

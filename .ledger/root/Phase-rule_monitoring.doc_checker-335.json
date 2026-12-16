@@ -1,0 +1,9 @@
+{
+  "alias": "Phase-rule_monitoring.doc_checker-335",
+  "kind": "Phase",
+  "space": "root",
+  "branch": "aas-worker-20261216-4",
+  "issued_at": "2026-12-16T12:39:35",
+  "by": "local_b42d3595-c906-4fec-9428-94ffab06650e",
+  "purpose": "Q-616 W4 location matching + Q-617 W16 module units"
+}

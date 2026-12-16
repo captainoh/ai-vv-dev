@@ -1,0 +1,9 @@
+{
+  "alias": "Q-621",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261216-4",
+  "issued_at": "2026-12-16T14:17:49",
+  "by": "local_b42d3595-c906-4fec-9428-94ffab06650e",
+  "purpose": "W4: parent completed entry without modules: pointing to a module-with-entry folder is flagged by no one — intent (writer's duty) or top judges places outside the excerpt"
+}

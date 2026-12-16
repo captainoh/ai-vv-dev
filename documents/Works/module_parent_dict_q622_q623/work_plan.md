@@ -12,7 +12,7 @@ tag: t332483123270
 |------|------|
 | **대기열** | `Q-622` · `Q-623` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 · 2 절 제목으로 옮겼다 · 행 전문은 커밋 `d1a762b06` 의 `documents/Project_Task.md` 63 · 64행이 갖는다 · 마감에서 `Q-624` 를 판정한다(구현하지 않는다) |
 | **이 가지** | `aas-worker-20261217` — 착수 들이기 뒤 바탕 `82961ad01`(= 원래 작업 폴더 `main` = `origin/main` · 2026-12-17) |
-| **이 걸음** | 계획 — 이 계획서를 제 가지에 커밋하고 멈춘다 «Q-622·623 계획 승인» · push 없음 |
+| **이 걸음** | 작업 — 코드 · 단위 시험 · `Phase 66` · `Phase 336` · 다음 멈춤 «Q-622·623 구현 멈춤»(가지에만 커밋 · push 없음) · 계획은 2026-12-17 승인(물음 1 (나) · 물음 2 (가) · 물음 3 (가) · 물음 5 `SDD` 만) · `SDD` 층도 같은 날 승인 — [진척](work_task.md)<!--r706152170198--> 최종 평가 목록 1 · 2행 |
 | **승인** | 멈춤 승인은 조정자 AI 세션이 한다(맡긴 범위) — 사람의 원문(2026-12-17 · 조정자 전달) «Q-621~Q-623 결정권한 위임(사슬 승인 포함).» · `Q-624` 는 위임 밖 — 닫을지는 사람이 정한다 |
 | **변경 대상** | 작업 단계에서 고칠 파일 — 권고(물음 1 (나) · 물음 2 (가) · 물음 3 (가))대로일 때다. 안마다의 목록은 6 절<br>`scripts/gen_tags.py`(`workspace_dicts` · `_relink` · `sync_refs` · `main` 의 죽은 열쇠 갈래) · `scripts/check_docs.py`(`_worktree_layout` 만 — 물음 1 (나)) · `scripts/messages/ko.json` · `scripts/messages/en.json`(새 알림 낱말) · `tests/test_worktree_workspace.py` · `tests/test_gen_tags.py` · `documents/SDD/050_SDD_tag_tool/110_external.md`([SDD_tag_tool §11.5]<!--r877519856652--> · [SDD_tag_tool §11.12]<!--r952962551694--> · [SDD_tag_tool §11.13]<!--r311048614776-->) · `documents/SDD/050_SDD_tag_tool/060_file_refs.md`(«갱신도 같은 형제를 본다» 문단) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/Implementation/tag_tool/gen_tags/feature_task/`(새 Phase 파일 · 번호는 장부) · `documents/Implementation/tag_tool/gen_tags/feature_plan.md`(날짜) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/`(새 Phase 파일 — 물음 1 (나) · 번호는 장부) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(날짜 — 물음 1 (나))<br>계획 단계 — `documents/Works/module_parent_dict_q622_q623/work_plan.md` · `documents/Works/module_parent_dict_q622_q623/work_task.md` · `documents/Works/module_parent_dict_q622_q623/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-622` · `Q-623` 행 지움 — 착수 들이기에서 끝남) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 줄 지움 · `Q-624` 칸 — 사람의 판정을 따른다 · 대기열 새 행 — 물음 1 (가)를 고를 때만) · 완료 이력 새 항목과 색인 · Phase 색인 · `documents/Works/README.md` · Tag 사전 두 벌 · 신선도 기준선 · 판 올림 파일(체계 변경이력 · 이행표 · `.doccheck.json` 판 값) · `documents/Analysis/metrics.md` 의 «미정» 목록(생성물) |
@@ -175,8 +175,8 @@ tag: t332483123270
 ## 5. 권고대로일 때의 걸음
 
 1. 설계 — `110_external.md` 의 [SDD_tag_tool §11.13]<!--r311048614776--> 에 «루트가 worktree 의 맨 위일 때만» 과 «내 루트의 조상은 빼지 않는다», [SDD_tag_tool §11.12]<!--r952962551694--> 에 «캐시 · 규격 층에서 풀리면 죽은 열쇠가 아니다 · 캐시가 없으면 보류», `060_file_refs.md` 의 «갱신도 같은 형제를 본다» 문단에 한 줄, `CHANGELOG.md`. → 멈춤 «Q-622·623 SDD 멈춤»
-2. 코드 — `check_docs._worktree_layout` · `gen_tags.workspace_dicts` · `gen_tags._relink` 와 그 부르는 자리 · 알림 낱말 두 언어.
-3. 단위 시험 — 원래 폴더의 module 루트 · 떼어 낸 worktree 안의 module 루트 · 맨 위 루트(대조군)의 사전 · 캐시 층에서 풀리는 파일 열쇠 · 캐시 없음 · 정말 끊긴 열쇠(대조군). 고치기 전 코드에서 실패하는 것을 먼저 본다.
+2. 코드 — `check_docs._worktree_layout` · `gen_tags.workspace_dicts` · `gen_tags._relink` 와 그 부르는 자리 · 알림 낱말 두 언어(«경로를 못 고쳤다 — 그 원본이 이 실행의 루트 밖에 있다») · `check_docs._sibling_repo_names` docstring 의 낡은 «`검사 D6` 밖 번호용»(지금 부르는 곳은 `검사 D23` · 공개본).
+3. 단위 시험 — `tests/test_worktree_workspace.py` 에 넷(조정자 2026-12-17 수정 요청 — [SDD_tag_tool §11.13]<!--r311048614776--> 의 계약 줄이 참이 되게): (i) 떼어 낸 worktree 안 module 루트의 `workspace_of` 가 그 worktree 맨 위 (ii) 그 module 루트의 `workspace_dicts` 가 맨 위 · 형제 module 사전을 담고 원래 폴더 · 다른 worktree 사전은 뺀다 (iii) 원래 폴더 안 module 루트에서 맨 위(조상) 사전이 남는다 (iv) module 루트의 `same_repo_trees` 가 바뀌지 않는다 · 기존 계약 여섯은 그대로 통과. 그 밖에 원래 폴더의 module 루트 · 떼어 낸 worktree 안의 module 루트 · 맨 위 루트(대조군)의 사전 · 캐시 층에서 풀리는 파일 열쇠 · 캐시 없음 · 정말 끊긴 열쇠(대조군). 고치기 전 코드에서 실패하는 것을 먼저 본다.
 4. Phase 둘 · `feature_plan` 날짜 · 회귀 시험 전부 · scratch clone 에서 3 절 실측을 다시 돈다.
 5. 들이기 — 장부 `land` · 제 가지에 `main` 합침 · 회귀 · 판 올림 · 완료 등재 · `Q-624` 칸 · 생성기 · 원래 작업 폴더 fast-forward · `sync_all` · push.
 
@@ -232,6 +232,8 @@ tag: t332483123270
 (마감 때 채운다)
 
 ## 변경이력
+
+- **2026-12-17 (3차)** — 5 절 걸음 2 · 3 — SDD 수정 요청에 따라 알림 낱말 · docstring 한 곳 · 단위 시험 넷을 적었다(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-17 (2차)** — 계획 — 실측(3 절) · 계획 물음 다섯 · 걸음 · 안마다 고칠 파일 · 사슬 층 판정 · 판 판정 · 검증 · 되돌리기 · 머리글 행(Claude Opus 5.5 · 작업자 AI 세션).
 

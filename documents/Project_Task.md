@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 닫기 커밋의 생성기 빈틈 — 밀린 링크 열쇠 · 닻을 막는 법(`Q-614`) | 작업 — 시험 계획 · 다음 멈춤 «Q-614 시험 계획 승인» | [진척](Works/closing_generator_gap_q614/work_task.md) |
+| 닫기 커밋의 생성기 빈틈 — 밀린 링크 열쇠 · 닻을 막는 법(`Q-614`) | 작업 — 구현(Phase 65) · 다음 멈춤 들이기 앞 | [진척](Works/closing_generator_gap_q614/work_task.md) |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

@@ -10,7 +10,7 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-614` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `6fe4f45cf` 의 `documents/Project_Task.md` 62행이 갖는다 |
-| **이 걸음** | 작업 단계 — 시험 계획 층(`IT-54`) · 멈춤 «Q-614 시험 계획 승인» · `SyRS` · `SDD` 층은 조정자 승인(위임)으로 가지에 커밋 |
+| **이 걸음** | 작업 단계 — 구현(Phase 65) · 들이기 앞에서 멈춤 · 사슬 층(`SyRS` · `SDD` · 시험 계획)은 조정자 승인(위임)으로 가지에 커밋 |
 | **승인** | 2026-12-16 · 사람 «Q-614 계획 승인 — 보완 넷»(조정자 전달 · 위임 범위에서 갈린 두 곳을 조정자가 사람에게 올렸다) — 안 (3)+(1) 에 보완 넷(4.1 절) |
 | **권고** | 안 (3)+(1) — `check_all` 10단계(`gen_tags --check`)가 «생성기가 남긴 몫» 도 묻고, 판 올림의 이행 한 걸음으로 따르는 쪽이 제 밀린 몫을 한 번 걷는다(4 절 · 보완은 4.1 절) |
 | **변경 대상** | 계획 단계 — `documents/Works/closing_generator_gap_q614/work_plan.md` · `documents/Works/closing_generator_gap_q614/work_task.md` · `documents/Works/closing_generator_gap_q614/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-614` 행 지움)<br>작업 단계 — `documents/SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/Traceability.md` · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md` · `documents/SDD/050_SDD_tag_tool.md` · `documents/Integration_Test/Integration_Test.md` · `scripts/gen_tags.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_gen_tags.py` · `documents/Implementation/tag_tool/gen_tags/` · `scripts/check_docs.py` · `skills/doc-work/references/tag_generators.md` · `skills/doc-verify/references/check_all_steps.md` · `documents/Guide/invocation_map.md` · `documents/documentation_system/Changelog/` · `documents/documentation_system/migration_table.md` · `documents/Project_Task/`(각 층 `CHANGELOG.md` 포함 · 무엇은 5 절 표) |
@@ -156,6 +156,7 @@ status: draft
 - 파일 이름은 계획 단계의 추정이다 — 층마다 열어 맞춘다 · 늘면 그 층에서 멈춘다.
 - 구현 메모(설계 규범이 아니다 · 2026-12-16 조정자): 물음의 실패 문구에 남은 파일 이름과 고치는 명령(`--plant-anchors --file` · `--convert-links --file`)을 함께 낼지는 구현 층에서 정한다.
 - 남긴 것(후속 후보 · 계획 밖 파일이라 이번에 넣지 않는다 — 조정 쪽 판단): `검사 D15` 설계 [DD-RM-11]<!--r484801294454-->(`130_tag_integrity.md`)에 [DD-TT-15]<!--r780546173969--> 를 가리키는 한 줄 · `scripts/check_all.py` 의 «Tag 사전» 단계 설명을 «남은 몫» 까지 넓히기.
+- 남긴 것(대기열 후속 후보 · 사람의 원문(2026-12-16 · 조정자 전달) «(가) 후속으로»): `documents/Integration_Test/Integration_Test.md` 나누기 — `검사 D69` · 105,631 바이트 · 문턱 103,000.
 - `Q-614` 닻을 가리키는 곳은 이 계획서 밖에 0건이다(`gen_tags --context r163678126130`) — 닫기가 더 건드릴 파일은 지금 없다.
 
 ## 6. 번호 — 장부 발급(2026-12-16 · 조정자 AI 세션)
@@ -203,6 +204,8 @@ status: draft
 진척 `work_task.md` 의 «최종 평가 목록» 절 — 사슬 층이 조정자 AI 세션의 승인으로 들어갈 때마다 한 행을 더한다.
 
 ## 변경이력
+
+- **2026-12-16 (6차)** — 시험 계획 승인 반영 — 남긴 것에 시험 계획 나누기(사람 «(가) 후속으로») · «이 걸음» 을 구현으로(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-16 (5차)** — `SDD` 층 — 5 절에 구현 메모 · 남긴 것(후속 후보 둘) · «이 걸음» 을 시험 계획으로. 조정자 «Q-614 SDD 승인»(Claude Opus 5.5 · 작업자 AI 세션).
 

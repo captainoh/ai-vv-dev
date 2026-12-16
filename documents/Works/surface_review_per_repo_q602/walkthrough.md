@@ -10,9 +10,9 @@ tag: t832376842414
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| 무엇을 했나 | 새 결정 기록 [ADR-0049](../../Decisions/0049_surface_review_cycle_per_repo.md) · `Q-602` · `Q-603` 을 공통 규칙 행으로 · `ai_agent_skills` 몫 `Q-611` · `Q-612` · 따르는 저장소 셋의 행 초안([진척](work_task.md)) |
+| 무엇을 했나 | 새 결정 기록 [ADR-0049](../../Decisions/0049_surface_review_cycle_per_repo.md)<!--r145442941320--> · `Q-602` · `Q-603` 을 공통 규칙 행으로 · `ai_agent_skills` 몫 `Q-611` · `Q-612` · 따르는 저장소 셋의 행 초안([진척](work_task.md)<!--r526314183554-->) |
 | 결과 | 895차로 닫았다(2026-12-14) · 판 그대로(`v8.348`) · 값(주기 · 요일 · X · N)은 비워 두었다 |
-| 계획 | [work_plan.md](work_plan.md) |
+| 계획 | [work_plan.md](work_plan.md)<!--r737408432454--> |
 
 ---
 

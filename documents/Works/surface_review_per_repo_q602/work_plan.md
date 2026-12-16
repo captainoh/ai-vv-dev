@@ -7,16 +7,16 @@ tag: t737408432454
 
 # 주기 검토(`Q-602`)와 재판정(`Q-603`)을 저장소별 예정 행으로 나눈다 — 계획
 
-> **한 줄 요약** — `ADR-0048` 이 한 묶음으로 둔 주기 검토 · 문턱 X 를 저장소마다 정하게 하는 새 결정 기록 [ADR-0049](../../Decisions/0049_surface_review_cycle_per_repo.md) 를 쓴다.
+> **한 줄 요약** — `ADR-0048` 이 한 묶음으로 둔 주기 검토 · 문턱 X 를 저장소마다 정하게 하는 새 결정 기록 [ADR-0049](../../Decisions/0049_surface_review_cycle_per_repo.md)<!--r145442941320--> 를 쓴다.
 > `ai_agent_skills` 의 `Q-602` · `Q-603` 은 공통 규칙과 저장소별 행 링크만 남기고, `ai_agent_skills` 자신의 몫은 새 행 둘(`Q-611` · `Q-612`)로 둔다.
-> 따르는 저장소 셋의 행은 초안만 이 폴더 [진척](work_task.md) 에 둔다 — 그 저장소들에는 쓰지 않는다. 값(주기 · 요일 · X · N)은 정하지 않는다.
+> 따르는 저장소 셋의 행은 초안만 이 폴더 [진척](work_task.md)<!--r526314183554--> 에 둔다 — 그 저장소들에는 쓰지 않는다. 값(주기 · 요일 · X · N)은 정하지 않는다.
 
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-602` · `Q-603` — **일부**(행 나누기만 · 실행은 하지 않는다) · 두 행은 남고 꼴만 바뀐다 · 고치기 전 행 전문은 커밋 `ec438cee0` 의 `documents/Project_Task.md` 가 갖는다 |
 | **승인** | 사람(2026-12-14 · 조정자 창) «Q-602 · 603 저장소별 — 권고 구조대로 · 새 ADR» — 조정자 AI 세션이 올린 «권고 구조»(1 절)를 받은 답이다 |
-| **이 걸음** | 닫았다(2026-12-14) — [895차](../../Project_Task/completed_871_900/entry_2026-12-14_q602_q603_per_repo_rows.md) · 판 그대로(`v8.348` — 4 절 예측대로 · [결과 보고](walkthrough.md) 2 절) |
+| **이 걸음** | 닫았다(2026-12-14) — [895차](../../Project_Task/completed_871_900/entry_2026-12-14_q602_q603_per_repo_rows.md)<!--r686318489859--> · 판 그대로(`v8.348` — 4 절 예측대로 · [결과 보고](walkthrough.md)<!--r832376842414--> 2 절) |
 | **변경 대상** | 새 `documents/Decisions/0049_surface_review_cycle_per_repo.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · `Q-602` · `Q-603` 행 고침 · 새 행 `Q-611` · `Q-612`) · 이 폴더 셋 `documents/Works/surface_review_per_repo_q602/work_plan.md` · `documents/Works/surface_review_per_repo_q602/work_task.md` · `documents/Works/surface_review_per_repo_q602/walkthrough.md` · 생성물 `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Decisions/README.md`(ADR 색인이 있으면 — 없었다).<br>닫기 — 새 완료 항목 `documents/Project_Task/completed_871_900/entry_2026-12-14_q602_q603_per_repo_rows.md` · `documents/Project_Task/completed_871_900.md` · 생성물 `documents/Works/README.md` · `documents/metrics.md`(바뀌면) — 착수 때 빠뜨려 닫을 때 더했다 |
 | **상위** | 없다 — 요구 · 설계 문서를 고치지 않는다(2 절). 결정의 근거는 [ADR-0048](../../Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764--> 이다 |
 | **사슬 항목** | 없다 — [SR-267]<!--r948615466271--> · 운용 `OC-0050` · 감시 설계 `DD-RM-17` 은 이미 «저장소마다» 로 적혀 있고 주기 · X 값을 갖지 않는다(2 절) |
@@ -24,7 +24,7 @@ tag: t737408432454
 | **필요한 번호** | `ADR-0049` · 대기열 `Q-611` · `Q-612` — 병렬 가지가 아니라(세션 시작 hook «이 가지는 병렬 가지가 아니다») 손으로 골랐다 · `Q-610` 다음이다 |
 | **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261214-2` · 가지 `aas-worker-20261214-2` · 바탕 `ec438cee0` · 판 `v8.348` |
 | **자리 판정** | `doc-place` 1단계 — 결정은 «왜 그렇게 정했나» → `Decisions/` · 작업 산물은 끝나면 더 고칠 것이 없다 → `Works/<issue>/` |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r526314183554--> · 결과는 [walkthrough](walkthrough.md)<!--r832376842414--> |
 | **작성** | 2026-12-14 · Claude Opus 5.5(작업자 AI 세션 aas-worker-20261214-2) |
 
 ---
@@ -60,7 +60,7 @@ tag: t737408432454
 |:-:|---|---|
 | 1 | 새 ADR — 결정 · 까닭 · 버린 대안 · 위험과 대응 | `Decisions/0049_surface_review_cycle_per_repo.md` |
 | 2 | `Q-602` · `Q-603` 을 «공통 규칙 + 저장소별 행 링크» 꼴로 · `ai_agent_skills` 몫 새 행 `Q-611` · `Q-612` | `Project_Task.md` «예정» |
-| 3 | 따르는 저장소 셋의 행 문장 초안 | [진척](work_task.md) «따르는 저장소 행 초안» 절 |
+| 3 | 따르는 저장소 셋의 행 문장 초안 | [진척](work_task.md)<!--r526314183554--> «따르는 저장소 행 초안» 절 |
 | 4 | 판 올림 판정 | 4 절 |
 
 ## 4. 판 올림 — 안 올린다

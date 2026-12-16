@@ -560,7 +560,8 @@
     "scripts/gen_tags.py": "4d0ce4e8d292e41fa2f1638d00e008fd2316e5ae82b4db2ea2a58c7c60f60bb4"
   },
   "documents/SDD/050_SDD_tag_tool/030_scope_modes.md": {
-    "scripts/gen_tags.py": "4d0ce4e8d292e41fa2f1638d00e008fd2316e5ae82b4db2ea2a58c7c60f60bb4"
+    "scripts/gen_tags.py": "4d0ce4e8d292e41fa2f1638d00e008fd2316e5ae82b4db2ea2a58c7c60f60bb4",
+    "scripts/check_docs.py": "c4c1c0089ae2e5636d8f36d17a55d8a042047f9bf17e70d47a5db6868d9667e0"
   },
   "documents/SDD/050_SDD_tag_tool/060_file_refs.md": {
     "scripts/gen_tags.py": "4d0ce4e8d292e41fa2f1638d00e008fd2316e5ae82b4db2ea2a58c7c60f60bb4"

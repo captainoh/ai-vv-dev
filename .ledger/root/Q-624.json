@@ -1,0 +1,9 @@
+{
+  "alias": "Q-624",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261216-5",
+  "issued_at": "2026-12-16T16:06:03",
+  "by": "local_b42d3595-c906-4fec-9428-94ffab06650e",
+  "purpose": "rule for hand-written absorbed-module docs linking outside the module: generator does not key them; check advises plain text or no_check (extends module_task plain-text demotion)"
+}

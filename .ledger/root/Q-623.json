@@ -1,0 +1,9 @@
+{
+  "alias": "Q-623",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261216-5",
+  "issued_at": "2026-12-16T16:06:00",
+  "by": "local_b42d3595-c906-4fec-9428-94ffab06650e",
+  "purpose": "gen_tags workspace_dicts: same_repo_trees exclusion drops the containing top root's dictionary from the absorbed module's cache (Q-373 regression suspected); D37 rises"
+}

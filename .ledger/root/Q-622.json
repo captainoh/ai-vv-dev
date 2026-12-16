@@ -1,0 +1,9 @@
+{
+  "alias": "Q-622",
+  "kind": "Q",
+  "space": "root",
+  "branch": "aas-worker-20261216-5",
+  "issued_at": "2026-12-16T16:05:55",
+  "by": "local_b42d3595-c906-4fec-9428-94ffab06650e",
+  "purpose": "gen_tags _relink: path-bearing file key resolved only in by_file; module-alone run calls a top key dead instead of falling to cache/spec layers"
+}

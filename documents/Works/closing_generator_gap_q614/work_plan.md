@@ -10,12 +10,12 @@ status: draft
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-614` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절로 옮겼다 · 행 전문은 커밋 `6fe4f45cf` 의 `documents/Project_Task.md` 62행이 갖는다 |
-| **이 걸음** | 작업 단계 — `SyRS` 층(`SR-273`) · 멈춤 «Q-614 SyRS 승인» |
+| **이 걸음** | 작업 단계 — `SDD` 층(`DD-TT-04` 한 문단 또는 `DD-TT-15`) · 멈춤 «Q-614 SDD 승인» · `SyRS` 층은 조정자 승인 «Q-614 SyRS 승인 — 한 줄 고쳐서» 로 가지에 커밋 |
 | **승인** | 2026-12-16 · 사람 «Q-614 계획 승인 — 보완 넷»(조정자 전달 · 위임 범위에서 갈린 두 곳을 조정자가 사람에게 올렸다) — 안 (3)+(1) 에 보완 넷(4.1 절) |
 | **권고** | 안 (3)+(1) — `check_all` 10단계(`gen_tags --check`)가 «생성기가 남긴 몫» 도 묻고, 판 올림의 이행 한 걸음으로 따르는 쪽이 제 밀린 몫을 한 번 걷는다(4 절 · 보완은 4.1 절) |
-| **변경 대상** | 계획 단계 — `documents/Works/closing_generator_gap_q614/work_plan.md` · `documents/Works/closing_generator_gap_q614/work_task.md` · `documents/Works/closing_generator_gap_q614/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-614` 행 지움)<br>작업 단계(권고안 · 승인 뒤 확정) — 5 절 표 |
+| **변경 대상** | 계획 단계 — `documents/Works/closing_generator_gap_q614/work_plan.md` · `documents/Works/closing_generator_gap_q614/work_task.md` · `documents/Works/closing_generator_gap_q614/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-614` 행 지움)<br>작업 단계 — `documents/SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md` · `documents/Traceability.md` · `documents/SDD/050_SDD_tag_tool/030_scope_modes.md` · `documents/SDD/050_SDD_tag_tool.md` · `documents/Integration_Test/Integration_Test.md` · `scripts/gen_tags.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_gen_tags.py` · `documents/Implementation/tag_tool/gen_tags/` · `scripts/check_docs.py` · `skills/doc-work/references/tag_generators.md` · `skills/doc-verify/references/check_all_steps.md` · `documents/Guide/invocation_map.md` · `documents/documentation_system/Changelog/` · `documents/documentation_system/migration_table.md` · `documents/Project_Task/`(각 층 `CHANGELOG.md` 포함 · 무엇은 5 절 표) |
 | **제공 · 필요** | 제공: `gen_tags.py --check` 의 «남은 몫» 알림(파일 닻 · 링크 열쇠) · 필요: `gen_tags.plant_anchor` · `gen_tags.convert_links(dry=True)` · `check_all` 10단계 |
-| **사슬 항목** | 요구 `SR-273`(신설) · 설계 `DD-TT-04` 한 문단 또는 `DD-TT-15`(신설 — 안 쓰면 조정자가 거둔다) · 시험 `IT-54` · Phase `tag_tool/gen_tags` 65 — 장부 발급 · 6 절 |
+| **사슬 항목** | 요구 `SR-273` · `SR-274`(신설) · 설계 `DD-TT-04` 한 문단 또는 `DD-TT-15`(신설 — 안 쓰면 조정자가 거둔다) · 시험 `IT-54` · Phase `tag_tool/gen_tags` 65 — 장부 발급 · 6 절 |
 | **판 올림 예측** | 올림 1(이행 있음 — 따르는 쪽이 생성기 둘을 한 번 돌려 한 커밋) — 7 절 |
 | **검사 무게** | 중 — `check_all` 10단계의 판정이 넓어진다 · 회귀 시험(`tests/` 의 `gen_tags` 시험) |
 | **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
@@ -160,7 +160,7 @@ status: draft
 
 | 계열 | 받은 번호 | 쓰는 층 |
 |---|---|---|
-| `SR` | `SR-273` | `SyRS` |
+| `SR` | `SR-273` · `SR-274`(2026-12-16 추가 발급) | `SyRS` |
 | `DD-TT` | `DD-TT-15` — `DD-TT-04` 한 문단으로 되면 쓰지 않고 보고한다(조정자가 거둔다) | `SDD` |
 | 시험 항목(`IT`) | `IT-54` | 시험 계획 |
 | Phase(`tag_tool/gen_tags`) | 65 | 구현 |
@@ -201,6 +201,8 @@ status: draft
 진척 `work_task.md` 의 «최종 평가 목록» 절 — 사슬 층이 조정자 AI 세션의 승인으로 들어갈 때마다 한 행을 더한다.
 
 ## 변경이력
+
+- **2026-12-16 (4차)** — `SyRS` 승인 반영 — 머리글 «변경 대상» 에 작업 단계 경로를 백틱으로 옮김(장부 «계획 밖» 셋 풀기) · «사슬 항목» 과 6 절에 `SR-274` · «이 걸음» 을 `SDD` 로. 조정자 «Q-614 SyRS 승인 — 한 줄 고쳐서»(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-16 (3차)** — 승인 반영 — 머리글 «이 걸음» · «승인» · «사슬 항목» · 4.1 절 보완 넷 · 5 절 구현 행 · 6 절 받은 번호 · 7 절 이행 순서 · 8 절 답. 사람의 원문(조정자 전달) «Q-614 계획 승인 — 보완 넷»(Claude Opus 5.5 · 작업자 AI 세션).
 

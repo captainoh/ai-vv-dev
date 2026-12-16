@@ -2227,6 +2227,8 @@ def main() -> int:
 
 # 남은 몫을 재기 시작한 판 — 판 거름의 값이다(`check_docs.CODE_SINCE` 와 같은 규칙 · DD-RM-65)
 LEFTOVER_SINCE = "v8.352"
+# 거른 남은 몫의 표지 — `check_all.HELD_LINE` 이 다시 읽는다. 꼴을 바꾸면 함께 고친다.
+HELD_TAG = "[gen_tags:held count={count} have={have} early={early}]"
 
 # 물음이 아닌 모드 — 하나라도 켜지면 «인자 없는 물음» 이 아니다(DD-TT-15)
 _MODE_FLAGS = ("plant", "plant_head", "convert", "fuse", "sync_refs", "refs_only", "suggest",
@@ -2255,12 +2257,11 @@ def report_leftovers(root: Path, siblings: list[Path] | None = None) -> bool:
     anchors, refs = scan(root)
     if not anchors and not any(d.exists() for d in find_dicts(base)):
         return False
-    # 🔴 판 거름 — 이 판을 밟기 전의 따르는 저장소에서는 재지 않는다([DD-RM-65]<!--r731524318750-->).
-    #    안 거르면 판을 따라가기도 전에 `check_all` 10단계가 깬다. 규격 저장소 · 판을 모르는 루트는 거르지 않는다.
+    # 🔴 판 거름 — 이 판을 밟기 전의 따르는 저장소에서는 «돌리되 세지 않는다»([DD-RM-65]<!--r731524318750--> · [SR-189]<!--r928319159156-->).
+    #    안 거르면 판을 따라가기도 전에 `check_all` 10단계가 깬다. 재지 않고 거르면 밟을 일이 통과로 보인다.
+    #    규격 저장소 · 판을 모르는 루트는 거르지 않는다.
     have = CD.root_edition(root)
-    if have is not None and not CD._is_spec_root(root) and have < CD.edition_num(LEFTOVER_SINCE):
-        print(DL.t("gen_tags.left_held", since=LEFTOVER_SINCE), file=sys.stderr)
-        return False
+    held = have is not None and not CD._is_spec_root(root) and have < CD.edition_num(LEFTOVER_SINCE)
     taken = {x["num"] for x in anchors} | {x["num"] for x in refs}
     plants = plant_all(base, root, taken, dry=True)
     keys, asks = convert_links(base, root, convert_anchor_map(root, siblings), dry=True)
@@ -2282,6 +2283,13 @@ def report_leftovers(root: Path, siblings: list[Path] | None = None) -> bool:
         print(DL.t("gen_tags.convert_ask", item=item), file=sys.stderr)
     if plants or keys:
         print(DL.t("gen_tags.left_hint", anchors=len(plants), keys=len(keys)))
+        if held:
+            # 🔴 사람이 읽는 문장과 기계가 읽는 표지를 함께 낸다 — `check_all` 이 표지로 «통과» 와 가른다
+            #    (`check_all.HELD_LINE` · `check_docs.HELD_TAG` 와 같은 꼴 · 언어와 무관하다).
+            have_s = "v%d.%d" % have
+            print(DL.t("gen_tags.left_held", count=len(plants) + len(keys), have=have_s, since=LEFTOVER_SINCE))
+            print(HELD_TAG.format(count=len(plants) + len(keys), have=have_s, early=LEFTOVER_SINCE))
+            return False
         return True
     return False
 

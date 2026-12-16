@@ -1623,11 +1623,32 @@ def test_file_with_plant_and_convert_fails(tmp_path: Path) -> None:
 
 
 def test_leftovers_are_held_before_the_edition(tmp_path: Path) -> None:
-    """판 거름 — 그 판 앞의 따르는 저장소에서는 남은 몫으로 실패하지 않고 한 줄 알린다(DD-RM-65)."""
+    """판 거름 — 그 판 앞의 따르는 저장소는 «돌리되 세지 않는다»(DD-RM-65 · SR-189).
+
+    남은 자리가 그대로 찍히고 · exit 0 · 통과와 다른 표지와 그 판이 함께 나온다.
+    """
     root = _left_repo(tmp_path, {"work_task.md": _doc("work_task"), "closed.md": _CLOSED})
     (root / ".doccheck.json").write_text('{"doc_system_version": "v8.351"}', encoding="utf-8")
+    before = _all_bytes(root)
     r = _run(root, "--check")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert MA.has_parts(r.stderr, "gen_tags.left_held")
+    assert "documents/work_task.md" in r.stdout and "documents/closed.md:10" in r.stdout
+    assert MA.has_parts(r.stdout, "gen_tags.left_held") and "v8.352" in r.stdout
+    assert "[gen_tags:held count=2 have=v8.351 early=v8.352]" in r.stdout
+    assert _all_bytes(root) == before
     (root / ".doccheck.json").write_text('{"doc_system_version": "v8.352"}', encoding="utf-8")
-    assert _run(root, "--check").returncode == 1
+    r = _run(root, "--check")
+    assert r.returncode == 1
+    assert "[gen_tags:held" not in r.stdout
+
+
+def test_check_all_marks_the_held_tag_step_apart_from_a_pass(tmp_path: Path) -> None:
+    """거른 남은 몫이 있으면 `check_all` 의 «Tag 사전» 줄이 «통과» 가 아니라 판 거름 표지다(SR-189)."""
+    root = _left_repo(tmp_path, {"work_task.md": _doc("work_task"), "closed.md": _CLOSED})
+    (root / ".doccheck.json").write_text('{"doc_system_version": "v8.351"}', encoding="utf-8")
+    p = subprocess.run([sys.executable, str(REPO / "scripts" / "check_all.py"), "--root", str(root), "--quiet"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    step = MA.rendered("check_all.step_tags")
+    rows = [ln for ln in p.stdout.splitlines() if step in ln and "v8.352" in ln]
+    assert rows, p.stdout
+    assert all(MA.rendered("check_all.pass") not in ln for ln in rows), rows

@@ -39,13 +39,17 @@ tag: t375315324418
 - `--plant-anchors --check` — 심을 파일만 찍고 0. `--file` 과 함께면 고른 범위만.
 - `main` — `--file` 은 쓰는 모드 셋(`--plant-anchors` · `--convert-links` · `--sync-refs`) 가운데 하나와만.
 - `check_docs.check_tags` — `검사 D15` 의 박제 · 누적 면제 자리에 «기계 몫은 Tag 사전 단계가 잰다» 주석.
+- 판 거름 — `LEFTOVER_SINCE` 앞의 따르는 저장소는 남은 몫을 그대로 찍되 실패로 세지 않는다(exit 0) · 사람용 한 줄(`left_held`)과 표지 `HELD_TAG`(`[gen_tags:held count= have= early=]`)를 낸다.
+  `check_all.HELD_LINE` 이 그 표지도 읽어 요약을 «통과» 가 아니라 판 거름으로 낸다. 첫 구현은 재지 않고 돌아와 [SR-189]<!--r928319159156--> 를 어겼다 — 사람 «(가) 돌리되 세지 않게».
 - 알림 사전 — `plant_at` · `left_anchor` · `left_keys` · `left_hint` 신설, `file_needs_mode` · `help.file` · `help.check` · `help.plant_anchors` 문구.
 
 ### 시험
 
 - `tests/test_gen_tags.py` — 시험 계획 [IT-54]<!--r733504262491--> 의 사례 아홉을 단위로 옮겼다(물음 · `check_all` 10단계 · 고친 뒤 조용함 · 사람 판단 알림 · 바닥 · 심기 `--file` 셋 · 미리 보기 · 모드 둘).
 - 사전 대조만 재던 시험 일곱은 «조용하다» 앞에 심기(한 곳은 심기 → 전환)를 더했다 — 갓 만든 사전에는 닻이 없어 새 물음이 짚는다.
+- 판 거름 시험은 «찍히고 · exit 0 · 표지와 판이 나오고 · 판을 밟으면 실패» 로, `check_all` 의 판 거름 줄이 «통과» 가 아님을 보는 시험 하나를 더했다.
 
 ## 변경이력
 
+- **2026-12-16 (2차)** — 판 거름을 «돌리되 세지 않게» 고쳤다 · `check_all` 표지 읽기 · 시험 둘(Claude Opus 5.5).
 - **2026-12-16** — 열었다 · 코드 · 시험 — 번호는 장부(`Phase-tag_tool.gen_tags-65` · 조정자 전달)(Claude Opus 5.5).

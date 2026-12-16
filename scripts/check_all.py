@@ -335,7 +335,8 @@ CRASH_MARK = "Traceback (most recent call last)"
 # 🔴 `check_docs` 의 판 거름 줄은 언어와 무관한 표지로 찾는다 — 문장은 표시 언어를 따라 바뀐다
 #    ([DD-RM-89]<!--r100471352443--> «다시 찾는 표지» · `check_docs.HELD_TAG`). 못 찾으면 거른 지적이 요약에서 빠져
 #    통과로 보인다. 표지를 달기 전의 한국어 줄도 받는다(`HELD_LINE_OLD`).
-HELD_LINE = re.compile(r"\[check_docs:held count=(\d+) have=(v\d+\.\d+) early=(v\d+\.\d+)\]")
+# 🔴 `gen_tags` 의 거른 남은 몫도 같은 꼴로 읽는다(`gen_tags.HELD_TAG` · DD-TT-15) — 못 읽으면 그 단계가 «통과» 로 보인다.
+HELD_LINE = re.compile(r"\[(?:check_docs|gen_tags):held count=(\d+) have=(v\d+\.\d+) early=(v\d+\.\d+)\]")
 HELD_LINE_OLD = re.compile(r"\[판 거름\] 거른 지적 (\d+)건 · 이 저장소 (v\d+\.\d+) · 가장 이른 판 (v\d+\.\d+) 부터")
 
 

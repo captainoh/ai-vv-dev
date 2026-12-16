@@ -1358,7 +1358,7 @@
   "gen_tags.plant_at": "[gen_tags] file to plant: {path}",
   "gen_tags.left_anchor": "[gen_tags] no file anchor (planting adds it): {path}",
   "gen_tags.left_keys": "[gen_tags] links without a key (conversion adds them): {path} — {count} places",
-  "gen_tags.left_held": "[gen_tags] held by edition — what the generators would fix (file anchors · keys) is measured from {since} · this repository is not there yet",
+  "gen_tags.left_held": "[gen_tags] held by edition — the {count} leftovers above fail from {since} · this repository {have} · not counted as failures this time (not a pass)",
   "gen_tags.left_hint": "  the generators still have work left — file anchors {anchors} · keys {keys}. To fix: `gen_tags.py --plant-anchors` → `--convert-links` → no arguments (work bound to a plan narrows with `--file <path>`)",
   "gen_tags.plant_done": "[gen_tags] file anchors: planted {count}",
   "gen_tags.plant_none": "[gen_tags] file anchors: nothing to plant — all are already in place",

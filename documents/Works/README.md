@@ -255,6 +255,7 @@ tag: t489237488650
 | `aas_series_guide_05_doc_system_operation` | [aas 세부 주제 5편 guide «문서시스템 동작방식»](aas_series_guide_05_doc_system_operation/walkthrough.md)<!--r398736683919--> | 2026-12-09 |
 | `aas_series_guide_06_parallel_jobs` | [aas 세부 주제 6편 guide «예정 항목(Job)을 병렬로 진행하는 mechanism»](aas_series_guide_06_parallel_jobs/walkthrough.md)<!--r662309168587--> | 2026-12-09 |
 | `absence_declaration_spec` | [「안 만들었다」 선언 규격](absence_declaration_spec/walkthrough.md)<!--r952925789406--> | 2026-09-01 |
+| `absorbed_w4_w16_q616` | [흡수한 module 의 같은 이름 작업 폴더를 `검사 W4` 가 가르고, 진입점 없는 module 을 `검사 W16` 이 묻기 `Q-616` · `Q-617`](absorbed_w4_w16_q616/walkthrough.md) | 2026-12-16 |
 | `adapters_feature` | [어댑터 계열에 구현 문서 자리를 연다 — 결과](adapters_feature/walkthrough.md)<!--r486090819429--> | 2026-09-12 |
 | `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |
 | `adr_section_marker` | [`ADR` 표지 + `검사 R2` 를 skills 축으로](adr_section_marker/walkthrough.md)<!--r775299488357--> | 2026-08-18 |
@@ -464,6 +465,7 @@ tag: t489237488650
 | `indented_definition_anchor` | [들여쓴 정의처를 예외로 받는다](indented_definition_anchor/walkthrough.md)<!--r737382640130--> | 2026-09-02 |
 | `indented_zone_anchors` | [들여쓴 제목·표를 읽는 앵커를 «짝으로» 넓힌다](indented_zone_anchors/walkthrough.md)<!--r648065102527--> | 2026-09-02 |
 | `index_doc_type` | [`type: index` 신설](index_doc_type/walkthrough.md)<!--r243457135410--> | 2026-08-06 |
+| `integration_test_split_q618` | [묶음 다 시험 계획 나누기(Q-618)](integration_test_split_q618/walkthrough.md)<!--r779255465655--> | 2026-12-16 |
 | `invocation_map_resync` | [계획대로 되지 않은 것 — 진입점 지도 전수 재대조](invocation_map_resync/walkthrough.md)<!--r268815122327--> | 2026-09-26 |
 | `landing_words_q514_q516` | [들이기 낱말 정리 셋(`Q-514` · `Q-515` · `Q-516`)](landing_words_q514_q516/walkthrough.md)<!--r778935818186--> | 2026-11-20 |
 | `ledger_category_number_q554` | [번호 장부가 분류 안 다음 번호를 낸다 `Q-554`](ledger_category_number_q554/walkthrough.md)<!--r208790474929--> | 2026-12-10 |
@@ -770,6 +772,7 @@ tag: t489237488650
 | `tag_regex_path_blind` | [Tag 정규식 경로형 대응](tag_regex_path_blind/walkthrough.md)<!--r819789941618--> | 2026-08-22 |
 | `tag_skip_marking` | [남은 28건에 제외 표시](tag_skip_marking/walkthrough.md)<!--r723841559817--> | 2026-08-22 |
 | `tag_skip_retraction` | [기계 지시의 옛 이름 `tag:skip` 회수](tag_skip_retraction/walkthrough.md)<!--r435711442356--> | 2026-09-03 |
+| `tag_step_wording_q619_q620` | [«Tag 사전» 단계 뒷정리 `Q-619` · `Q-620`](tag_step_wording_q619_q620/walkthrough.md)<!--r851652127116--> | 2026-12-16 |
 | `task_item_length_metric` | [`검사 W8` 항목 길이 계측](task_item_length_metric/walkthrough.md)<!--r476011999261--> | 2026-08-15 |
 | `task_staleness_check` | [진행 중 항목의 경과 일수](task_staleness_check/walkthrough.md)<!--r905003033854--> | 2026-08-30 |
 | `term_ff_landing_q511` | [fast-forward 와 들이기 표기(`Q-511`)](term_ff_landing_q511/walkthrough.md)<!--r814351541712--> | 2026-11-20 |

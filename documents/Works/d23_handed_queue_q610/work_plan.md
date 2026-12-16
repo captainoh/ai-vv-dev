@@ -13,7 +13,16 @@ tag: t500842691177
 | **대기열** | `Q-610` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `82961ad01` 의 `documents/Project_Task.md` 61행이 갖는다 |
 | **이 걸음** | 계획 — 다음 멈춤 «Q-610 계획 승인» |
 | **승인** | (기다림) |
-| **변경 대상** | 계획 단계 — `documents/Works/d23_handed_queue_q610/work_plan.md` · `documents/Works/d23_handed_queue_q610/work_task.md` · `documents/Works/d23_handed_queue_q610/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-610` 행 지움)<br>작업 단계 · 닫기 — 방안을 고른 뒤 계획 단계에서 채운다 |
+| **변경 대상** | 계획 단계 — `documents/Works/d23_handed_queue_q610/work_plan.md` · `documents/Works/d23_handed_queue_q610/work_task.md` · `documents/Works/d23_handed_queue_q610/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-610` 행 지움 — 착수 커밋 `d32d40282`) |
+| **변경 대상** | 작업 단계(안 가 · 4 절) 규격 — `documents/documentation_system/043_task_layers.md`([판정후삭제]<!--r612974380513--> 의 D23 근거 표 아래 한 문단 · 경위 한 줄) · `documents/documentation_system/051_checks.md`(`D23` 행 한 마디) |
+| **변경 대상** | 작업 단계(안 가) 검사 문구 · 시험 · 안내 — `scripts/messages/ko.json` · `scripts/messages/en.json`(`D23.closed_work_item_fix` 한 값씩) · `tests/test_check_d23.py`(사례 둘) · `skills/doc-verify/SKILL.md`(`D23` 행 한 마디) · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_NNN.md`(새 Phase · 장부 발급) · `documents/Implementation/documentation_system/doc_rules/feature_task.md`(색인 — 생성기로만) |
+| **변경 대상** | 작업 단계 판 올림 — `documents/documentation_system/020_scope.md` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/Changelog/` 아래 새 판 파일 하나 · `documents/documentation_system/migration_table.md` · `.doccheck.json` |
+| **변경 대상** | 닫기 · 들이기 — `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/completed_901_930.md` · `documents/Project_Task/completed_901_930/` 아래 새 완료 항목 하나 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` · 이 폴더의 작업 문서 셋 — `Q-610` 닻을 가리키는 곳은 2026-12-17 조회에서 0건 |
+| **제공 · 필요** | 제공 — 계획서 머리글 «넘겨줌» 행(이름만 · 검사기는 읽지 않는다) · 필요 — `check_closed_queue_rows` 의 지금 판정(고치지 않는다) · `_sibling_repo_names`(뜻을 바꾸지 않는다 · 묶음 가가 docstring 을 고친다) |
+| **사슬 항목** | 없음 — 검사기의 판정을 바꾸지 않고 «적는 법» 과 검사 문구만 바꾼다([doc-work §1.3]<!--r194771593753--> 마지막 줄) · `SyRS` 에 `D23` 판정을 정한 요구가 없다(2026-12-17 grep · `판정후삭제` · `D23` 0건) · 안 나 · 안 다를 고르면 감시 설계 `020_overview.md` 218행 `D23` 줄을 다시 본다 |
+| **판 올림 예측** | 올림 — 한 판 · «이행 없음»(`검사 D23` 이 울 때만 그 번호를 «넘겨줌» 행으로 옮긴다) · 규격 [판정후삭제]<!--r612974380513--> 에 문단이 들고 검사 문구가 바뀐다 · 판 자리는 들이기 때 기준 가지의 판을 다시 본다(묶음 나 · 가가 먼저 들어간다) |
+| **검사 무게** | 가벼움 — `tests/test_check_d23.py` · `check_all` · 고친 문서의 서식 검사 |
+| **필요한 번호** | Phase 1(`doc_rules`) · 완료 항목 차수 1 · 그 밖 0 |
 | **진척** | [work_task.md](work_task.md)<!--r681663312402--> · 결과는 [walkthrough](walkthrough.md)<!--r655942213358--> |
 | **작성** | 2026-12-17 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더 · 묶음 다) |
 
@@ -29,9 +38,71 @@ D23 은 닫힌 계획서 머리글 «대기열» 칸에 넘겨줌으로 적힌 �
 
 깨지는 것: 넘겨준 대기열을 지우라는 거짓 경고 — 따르는 저장소가 그대로 지우면 할 일이 사라진다.
 
-재현 · 방안 비교와 권고 · 판 판정은 계획 단계에서 이 문서에 채운다.
+## 2. 재현 — 2026-12-17 스냅샷
+
+저장소 밖 scratch 에서 `energy_tower` 를 커밋째로 풀고(`git archive` · 그 저장소는 읽기만 했다) 지금 검사기(이 가지 `scripts/check_docs.py`)로 돌렸다.
+
+| `energy_tower` 커밋 | 무엇 | `검사 D23` |
+|---|---|---|
+| `1253158` | `capture_mode` 를 닫은 커밋 — «대기열» 칸이 «… 사슬 문서까지로 닫고, 구현은 예정 `Q-27` 이 받는다» | **1건** — `Project_Task.md:33` «닫힌 작업이 남긴 항목이 예정에 있다 — Q-27 (capture_mode) ← 이 줄을 지운다» |
+| `9a973a5` | 그 문장을 새 «넘겨줌» 행으로 옮긴 커밋 | 0건 |
+
+해석: 검사기는 닫힌 계획서의 «대기열» 칸에서 `Q-n` 을 모두 «이 작업이 닫은 번호» 로 읽는다 — 칸 안의 말이 «받는다» 여도 가르지 않는다.
+근거: `scripts/check_docs.py` `check_closed_queue_rows` 의 둘째 근거 — `QUEUE_REF.findall(...)` 이 칸 전체를 훑고, 건너뛰는 것은 `PARTIAL`(«선행 · 부분 · 일부») 과 밖 저장소 번호뿐이다 · 재현 명령 `python scripts/check_docs.py --root <scratch>/et_1253158`.
+
+## 3. 같은 꼴이 얼마나 있나 — 2026-12-17 스냅샷
+
+저장소 넷의 닫힌 `Works/*/work_plan.md` «대기열» 칸 가운데 번호가 둘 이상이고 «일부» 갈래가 아닌 칸을 모았다(scratch 스크립트 · 규칙은 검사기와 같은 정규식).
+
+| 저장소 | «대기열» 칸 | 번호 둘 이상 | 닫지 않는 번호를 적은 칸 |
+|---|---|---|---|
+| `ai_agent_skills` | 400 | 48 | 2 — `chain_review_layout_i18n`(«새 대기열 `Q-526`») · `Q-546` 계획서(«예정 행은 `Q-542` 들이기 커밋 … 이 넣었다») |
+| `triangle_game` | 112 | 10 | 0 |
+| `md_to_video` | 71 | 7 | 1 — `series_en_rules_video`(«처음 `Q-192` 로 발급됐으나 … 옮겼다») |
+| `energy_tower`(`1253158`) | 14 | 5 | 1 — `capture_mode`(«구현은 예정 `Q-27` 이 받는다») |
+
+해석: 닫지 않는 번호를 «대기열» 칸에 적는 일은 드물지만 실례 밖에도 세 칸 있다 — 그 번호가 그때 살아 있지 않아 조용했을 뿐이다.
+근거: 위 표의 칸 문장 · 세 번호가 지금 `Project_Task.md` 예정 · 진행 중에 없다(2026-12-17 grep) · 셋이 그 계획서가 닫힐 때 살아 있었는지는 재지 않았다(추정).
+
+해석: 낱말로는 «넘겨줌» 과 «닫음» 이 갈리지 않는다 — 같은 «받는다» 가 양쪽에 쓰인다.
+근거: «구현은 예정 `Q-27` 이 받는다»(넘겨줌 · `energy_tower`) 와 «셋 다 이어받는다»(이 작업이 닫음 · `ai_agent_skills` 의 `Q-539` · `Q-530` 계획서 두 칸).
+
+## 4. 안 · 근거
+
+| 안 | 무엇 | 잃는 것 |
+|---|---|---|
+| **가(권고)** — 칸은 «닫는 번호» 만 · 넘겨준 번호는 «넘겨줌» 행 | 규격 [판정후삭제]<!--r612974380513--> 에 «닫힌 계획서의 «대기열» 칸에는 이 작업이 닫는(또는 일부를 다룬) 번호만 적는다 · 다음 일에 넘긴 번호 · 새로 낸 번호 · 경위로 든 번호는 다른 행(예: «넘겨줌»)에 적는다» 한 문단 · `D23.closed_work_item_fix` 문구에 «이 작업이 닫지 않은 번호면 줄을 지우지 말고 계획서의 그 번호를 «대기열» 칸 밖의 행으로 옮긴다» · 검사 판정은 그대로 | 이미 닫힌 계획서의 칸은 울 때만 고친다(소급 없음) — 박제 계획서 머리글을 고치게 된다(`energy_tower` 선례 · 뜻은 그대로) |
+| 나 — 낱말로 거른다 | 칸에서 «받는다 · 넘긴다 · 새 대기열 …» 근처 번호를 뺀다 | 3 절의 «이어받는다» 처럼 같은 낱말이 «닫음» 에도 쓰여 진짜 닫힘을 놓친다 · 대리 지표가 넓어진다(`검사 D23` 머리 주석 «낱말을 넓히면 … 삼킨다») |
+| 다 — 가 + 검사기가 «넘겨줌» 행의 번호를 명시적으로 뺀다 | 같은 계획서에서 «대기열» 칸과 «넘겨줌» 행에 같은 번호가 함께 있으면 뺀다 — ADR 의 «닫지 않음» 선언(`_adr_not_closing`)과 같은 결 | 검사 로직 · 구조 낱말(`struct_vocab` 의 `label.*` 하나 · 영어 값)이 늘고 감시 설계 `D23` 줄을 고친다 — 그 꼴(한 번호를 두 행에 적기)은 실측 0건 |
+
+권고는 **가** 다.
+해석: 칸이 무엇을 담는지 규격이 밝히면 검사기는 지금 그대로 맞다 — 고칠 것은 «적는 법» 과 경고가 가리키는 길이다.
+근거: 판정 표(머리글 행)가 낱말보다 먼저라는 결이 이미 ADR 쪽에 있다(`_adr_not_closing` docstring «표가 밝힌 관계가 … 판정 낱말보다 먼저다») · 지금 경고 문구는 «이 줄을 지운다» 만 말해 따르는 저장소가 할 일을 지울 길이 열려 있다(대기열 `Q-610` 의 «깨지는 것») · `energy_tower` 가 이미 «넘겨줌» 행으로 풀었다(`9a973a5`).
+
+## 5. 차례 · 커밋 단위 · 멈춤
+
+사슬 층이 없어 멈춤은 계획 승인 하나다(위임 없음 · 사람의 승인을 조정자 AI 세션이 원문으로 전한다).
+
+1. 계획 승인 «Q-610 계획 승인» 뒤 장부에서 Phase 번호를 받는다.
+2. 작업 단계 커밋 하나 — 규격 문단 · `051_checks.md` · 검사 문구 둘 · 시험 사례 둘(«넘겨줌» 행의 번호는 울지 않는다 · «대기열» 칸에 남긴 넘겨준 번호는 여전히 운다 — 문구가 새 길을 말한다) · `doc-verify` 행 · Phase 파일.
+3. 들이기 단계 — 앞 묶음(나 · 가)이 들어간 기준 가지를 합치고 회귀 · 판 올림 커밋 · 닫기(완료 항목이 `Q-610` 닻을 잇는다) · `land` · 원래 작업 폴더 fast-forward · `sync_all`(`skills/` 를 고친다) · push.
+
+열린 묶음과 같은 파일은 없다 — `scripts/check_docs.py` 는 안 가에서 고치지 않는다(묶음 가의 `_worktree_layout` · `_sibling_repo_names` 와 떨어져 있다) · 감시 설계 `020_overview.md` 도 안 가에서는 고치지 않는다(묶음 나의 `DD-RM-14`).
+
+## 6. 정할 것
+
+- 물음 1 — 안: **가(권고)** · 나 · 다.
+- 물음 2 — 판 올림: **올림 · 이행 없음(권고)** / 안 올림. 규격 문장이 바뀌어 따르는 쪽이 경고를 읽는 법이 달라진다 — 안 올리면 `검사 D46` 이 침묵해 따르는 쪽이 새 문구의 뜻을 판 기록에서 찾지 못한다.
+- 물음 3 — 행 이름: **«넘겨줌»(권고 · `energy_tower` 선례)** / 다른 이름. 안 가에서는 검사기가 읽지 않으므로 «예» 로만 적는다.
+
+## 7. 되돌리기
+
+규격 문단 · 문구 · 시험 사례를 지우면 원래대로다 — 검사 판정은 바꾸지 않는다.
 
 ## 변경이력
+
+- **2026-12-17 (2차)** — 계획 — 재현(2 절) · 같은 꼴 조사(3 절) · 안 셋과 권고(4 절) · 차례(5 절) · 정할 것(6 절) · 머리글 «변경 대상» 다섯 행과 묶음 행 넷(Claude Opus 5.5).
+
 
 - **2026-12-17** — 신설(착수 · Claude Opus 5.5 · 작업자 AI 세션).
 

@@ -21,7 +21,7 @@ status: draft
 | 1. 목적 재기 | 끝 — `293280dde` 에 듦 | `triangle_game` 을 scratchpad 에 `git clone --local` 로 떠서 `check_docs.py --root <clone> --all-roots` · 사례 A · B · E · F 를 심고 `git checkout` 으로 되돌리며 쟀다 · 흡수 module 셈은 저장소마다 `git -C <저장소> ls-files` — 결과는 [계획서 2 절](work_plan.md) |
 | 2. 착수 · 계획 | 끝 — `293280dde` 가지에만 커밋 · 원래 작업 폴더에는 «착수 들이기 시작» 을 기다림 | `Project_Task.md` «진행 중» 한 줄 · «예정» 의 `Q-616` · `Q-617` 행 지움(닻은 계획서 1.1 · 1.2 절로) · 작업 문서 셋 · 계획 승인 뒤 보완([계획서 10 절](work_plan.md)) |
 | 3. `SDD` | 끝 — 승인(조정 기록 5차) · 가지에 커밋 | `020_overview.md` 의 `검사 W4` 절(«이름이 아니라 «자리» 로 거둔다» 소절 · 표 세 행) · `검사 W16` 절 한 문단 · `033_hook_code.md` 의 `DD-RM-106` «미정» → 규칙 · `source:` 에 `scripts/enclosing_root.py` · 설계 변경이력 · 조정자 보완 일곱(4차 조정 기록) · 신선도 짝 다섯(`feature_plan` 넷 · `metrics.md`)과 Tag 사전은 들이기 몫 |
-| 4. 구현 · 시험 계획 | 구현 진행 중 · 시험 계획은 기다림 | 구현 · 회귀를 먼저(조정 기록 5차) · 묶음 다가 들어간 뒤 원래 작업 폴더 main 을 합치고 시험 계획 → 멈춤 «가 시험 계획 승인» — 5(b) 의 «9단계가 잡는지는 추정» 을 사례로 확인 · 구현(`Phase-rule_monitoring.doc_checker-335` · 품은 상위의 «진행 중» 빼기 — [계획서 10 절](work_plan.md) (6) · 닫을 때 `033_hook_code.md` `DD-RM-106` 진입점 문단의 «확인할 자리» 를 실제 함수 이름으로) |
+| 4. 구현 · 시험 계획 | 구현 · 회귀 끝(가지에 커밋) · 시험 계획은 기다림 | 구현 · 회귀를 먼저(조정 기록 5차) — [Phase 335](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_335.md) · 따르는 저장소 넷과 aas 에서 `W4` · `W16` 지적 수 변화 없음(2026-12-16 · scratchpad 사본 · 고치기 전 검사기는 원래 작업 폴더 `30b69d741`) · `D15` 함수 설명 한 줄은 묶음 나가 들어간 뒤(계획서 10 절 (5)) · 묶음 다가 들어간 뒤 원래 작업 폴더 main 을 합치고 시험 계획 → 멈춤 «가 시험 계획 승인» — 5(b) 의 «9단계가 잡는지는 추정» 을 사례로 확인 · 구현(`Phase-rule_monitoring.doc_checker-335` · 품은 상위의 «진행 중» 빼기 — [계획서 10 절](work_plan.md) (6) · 닫을 때 `033_hook_code.md` `DD-RM-106` 진입점 문단의 «확인할 자리» 를 실제 함수 이름으로) |
 | 5. 닫기 · 들이기 | 기다림 | 묶음 다 → 나 다음 맨 끝 — «들이기 단계 시작» 뒤 · 기준 가지를 먼저 합친다 |
 
 ## 조정 기록

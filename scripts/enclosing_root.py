@@ -3,6 +3,7 @@
 
 🔴 표준 라이브러리만 쓴다 — Stop hook 이 턴마다 부른다([DD-RM-55]<!--r988452663054-->). git 도 부르지 않는다.
 🔴 «흡수 상태» 에서만 쓴다 — 흡수가 없는 저장소에서 두 판정은 제 맞추기를 그대로 쓴다(2026-12-15 범위 결정).
+   `검사 W4` 는 예외다 — 자리 거두기를 모든 저장소에서 쓰고 module 판정만 여기서 받는다([DD-RM-14]<!--r566646774720-->).
    흡수 상태는 둘이다: (1) 판정 루트에 품은 상위가 있다 · (2) 판정 루트가 흡수한 module 을 품고,
    판정할 단위가 그 module 안에 있거나 맞댈 링크가 그 module 안으로 풀린다.
 
@@ -78,15 +79,24 @@ def _rel_parts(root: Path, path: str) -> list[str] | None:
     return a[len(b) + 1:].split("/")
 
 
-def in_absorbed_module(root: str | os.PathLike, path: str) -> bool:
-    """그 경로가 판정 루트가 품은 흡수 module 안인가 — 루트의 문서 폴더 밖 · 더 아래에 `documents` 마디가 있다 · `fixtures` 아래가 아니다."""
+def absorbed_module_root(root: str | os.PathLike, path: str) -> Path | None:
+    """그 경로를 품은 흡수 module 의 루트 — 루트의 문서 폴더 밖 · 더 아래 첫 `documents` 마디의 부모 · `fixtures` 아래가 아니다.
+
+    🔴 돌려주는 경로는 받은 루트의 글자에 경로의 마디를 그대로 붙인다 — 대소문자를 접는 것은 «안에 드나» 판정뿐이다.
+    🔴 그 module 에 진입점이 있는지는 묻지 않는다 — 진입점은 검사마다 «그 검사가 읽는 파일» 로 가린다([DD-RM-106]<!--r830442507092-->).
+    """
     parts = _rel_parts(Path(root), path)
-    if not parts or parts[0] == DOCS:
-        return False
-    if DOCS not in parts[1:]:
-        return False
+    if not parts or parts[0] == DOCS or DOCS not in parts[1:]:
+        return None
     i = parts.index(DOCS, 1)
-    return FIXTURE not in parts[:i]
+    if FIXTURE in parts[:i]:
+        return None
+    return Path(os.fspath(root)).joinpath(*parts[:i])
+
+
+def in_absorbed_module(root: str | os.PathLike, path: str) -> bool:
+    """그 경로가 판정 루트가 품은 흡수 module 안인가 — `absorbed_module_root` 가 있나."""
+    return absorbed_module_root(root, path) is not None
 
 
 def join_link(link: str, src_file: str | os.PathLike) -> str:

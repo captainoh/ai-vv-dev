@@ -276,5 +276,41 @@ class TestAbsorbedModule(unittest.TestCase):
             self.assertEqual(run(root)[0], ["W16.not_in_progress"])
 
 
+TOP_TO_MOD = f"../{MOD}/documents/Implementation/u/f/feature_task/phase_01.md"
+
+
+class TestModuleWithoutTask(unittest.TestCase):
+    """자기 `Project_Task.md` 가 없는 흡수 module 안의 단위는 맨 위 루트가 묻는다 (Q-617 · DD-RM-106 · Phase 335).
+
+    🔴 종전에는 맨 위가 문서 폴더 밖을 건너뛰고 module 루트는 `Project_Task.md` 가 없어 돌아서 — 어느 루트도 묻지 않았다.
+    """
+
+    def test_top_reports_unregistered_module_unit(self):
+        with _Repo() as r:
+            write(r.wt, MOD_PHASE, phase_text())
+            self.assertEqual(run(r.wt)[0], ["W16.not_in_progress"])
+
+    def test_top_table_silences_module_unit(self):
+        with _Repo() as r:
+            write(r.wt, MOD_PHASE, phase_text())
+            write(r.wt, "documents/Project_Task.md", task_text(TOP_TO_MOD))
+            self.assertEqual(run(r.wt)[0], [])
+
+    def test_module_task_only_is_still_asked_by_top(self):
+        """`module_task.md` 는 «진행 중» 표가 없다 — 그것만 가진 module 도 맨 위가 묻는다."""
+        with _Repo() as r:
+            write(r.wt, MOD_PHASE, phase_text())
+            write(r.wt, f"{MOD}/documents/module_task.md", "---\ntype: project_task\nstatus: reviewed\n---\n## 완료\n")
+            self.assertEqual(run(r.wt)[0], ["W16.not_in_progress"])
+
+    def test_module_with_own_task_is_left_to_module(self):
+        """자기 `Project_Task.md` 가 있으면 맨 위는 묻지 않는다 — 두 루트가 함께 묻지 않는다."""
+        with _Repo() as r:
+            write(r.wt, MOD_PHASE, phase_text())
+            write(r.wt, f"{MOD}/documents/Project_Task.md", task_text())
+            self.assertEqual(run(r.wt)[0], [])
+            self.assertEqual(run(r.wt / MOD)[0], ["W16.not_in_progress"])
+
+
 if __name__ == "__main__":
     unittest.main()

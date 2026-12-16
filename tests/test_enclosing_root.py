@@ -120,6 +120,13 @@ class TestInAbsorbedModule(unittest.TestCase):
         with _Tmp() as t:
             self.assertFalse(ER.in_absorbed_module(t, str(t / "tests/fixtures/r/documents/x.md")))
 
+    def test_module_root_keeps_the_given_root_letters(self):
+        """module 루트는 받은 루트의 글자에 경로의 마디를 붙인다 — 대소문자를 접는 것은 «안에 드나» 판정뿐이다(Q-616)."""
+        root = Path(os.path.abspath("Top"))
+        got = ER.absorbed_module_root(root, str(root / "Backend" / "documents" / "Works" / "x" / "a.md"))
+        self.assertEqual(got, root / "Backend")
+        self.assertIsNone(ER.absorbed_module_root(root, str(root / "documents" / "Works" / "x" / "a.md")))
+
     def test_dotdot_is_folded_before_judging(self):
         with _Tmp() as t:
             p = str(t / "documents/Works/../../backend/documents/Works/x/work_task.md")

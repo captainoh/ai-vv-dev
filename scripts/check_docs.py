@@ -1482,11 +1482,14 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
     🔴 완료 구역은 «여러 파일에» 있을 수 있다 (2026-08-08) — project_task_files() 를 본다.
     🔴 «진행 중» 표가 가리키는 묶음은 뺀다 (Q-566 · 2026-12-05) — 완료 링크가 열린 묶음의
        폴더를 가리킬 수 있다(착수 때 닻이 옮겨 경로가 따라 바뀐다). 그 침묵은 W11 · W15 가 받는다.
+    🔴 완료 링크는 «자리» 로 거둔다 (Q-616 · 2026-12-16) — 흡수가 없는 저장소에서도 같다 · 자기 진입점이 없는
+       흡수 module 의 폴더는 이 루트가 판정한다(`_works_folder`).
     """
     files = project_task_files(docs_dir)
     if not files:
         return []
-    issues: set[str] = set()
+    from enclosing_root import join_link  # noqa: PLC0415 — 표준 라이브러리만 쓰는 공용 함수(W11 의 풀이와 같은 꼴)
+    found: dict[str, Path] = {}
     for task in files:
         done, level = False, 0
         for line in task.read_text(encoding="utf-8").splitlines():
@@ -1500,15 +1503,21 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
             # 🔴 아카이브 파일은 «전체가» 완료 구역이다 — 진입점만 절 머리를 갖는다
             if not done and not in_completed_archive(task):
                 continue
+            # 🔴 이름이 아니라 «자리» 로 거둔다 (Q-616 · 2026-12-16) — 링크를 적힌 파일 기준으로 잇고 `..` 를 접는다.
+            #    이름만 뽑으면 흡수한 module · 다른 저장소의 같은 이름 폴더가 이 루트의 판정으로 읽혔다.
             for target in LINK.findall(line):
-                m = re.search(r"Works/([^/)]+)/", target)
-                if m:
-                    issues.add(m.group(1))
-    issues -= _open_issues(docs_dir)
+                link = target.split("#")[0].strip().strip("<>")
+                if not link or "://" in link:
+                    continue
+                folder = _works_folder(root, docs_dir, join_link(link, task))
+                if folder is not None:
+                    found.setdefault(_place_key(folder), folder)
+    for key in _open_issues(root, docs_dir):
+        found.pop(key, None)
 
     out: list[Finding] = []
-    for issue in sorted(issues):
-        for path in sorted((docs_dir / "Works" / issue).glob("*.md")):
+    for key in sorted(found):
+        for path in sorted(found[key].glob("*.md")):
             fm = load(path, root).frontmatter
             # 수명주기가 status 로 갈리는 계열만 본다 ([체계 §5.2.2]<!--r724679467044-->) —
             #   그 밖은 type 만으로 박제가 확정되어 closed 가 필요 없다.
@@ -1521,16 +1530,53 @@ def check_closed_issues(root: Path, docs_dir: Path) -> list[Finding]:
     return out
 
 
-def _open_issues(docs_dir: Path) -> set[str]:
-    """`Project_Task.md` «진행 중» 표가 가리키는 `Works/<issue>/` 이름 — W4 가 종료로 읽지 않는다([DD-RM-14]<!--r566646774720-->).
+def _place_key(folder: Path) -> str:
+    """작업 폴더를 견줄 꼴 — 받은 루트의 글자 그대로 `..` 만 접는다.
+
+    🔴 견주는 두 쪽은 접지 않는다(대소문자 · 실경로) — 둘 다 같은 루트 글자에서 나온다([DD-RM-14]<!--r566646774720-->).
+       대소문자를 접는 것은 «module 안인가» 판정(공용 함수)뿐이다 — 둘을 섞지 않는다.
+    """
+    return os.path.normpath(os.path.abspath(folder))
+
+
+def _works_folder(root: Path, docs_dir: Path, place: str) -> Path | None:
+    """풀린 자리가 거둘 작업 폴더 — 이 루트의 `Works/<이름>/` 안이거나, 자기 진입점이 없는 흡수 module 의 `Works/<이름>/` 안([DD-RM-14]<!--r566646774720-->).
+
+    🔴 진입점이 있는 module 안이면 거두지 않는다 — 그 module 루트가 판정한다(두 번 울지 않는다 · [DD-RM-106]<!--r830442507092-->).
+    🔴 `Works/` 바로 아래 마디를 폴더 이름으로 쓴다 — 그 마디가 파일(`Works/README.md`)이면 거두지 않는다 · 꼬리 `/` 없는 폴더 링크도 거둔다.
+    """
+    from enclosing_root import absorbed_module_root  # noqa: PLC0415 — 표준 라이브러리만 쓰는 공용 함수
+    base = docs_dir
+    module = absorbed_module_root(root, place)
+    if module is not None:
+        base = module / docs_dir.name
+        if project_task_files(base):
+            return None
+    works = _place_key(base / "Works")
+    p = os.path.normpath(place)
+    if not p.startswith(works + os.sep):
+        return None
+    folder = base / "Works" / p[len(works) + 1:].split(os.sep)[0]
+    return None if folder.is_file() else folder
+
+
+def _open_issues(root: Path, docs_dir: Path) -> set[str]:
+    """«진행 중» 표가 가리키는 작업 폴더(자리 · `_place_key` 꼴) — W4 가 종료로 읽지 않는다([DD-RM-14]<!--r566646774720-->).
 
     🔴 `module_task.md` 는 보지 않는다 — 완료 행만 담는 발췌본이다(체계 §4.14.2 · W16 과 같은 자리).
+    🔴 판정 루트에 품은 상위가 있으면 그 상위의 «진행 중» 표도 본다 — 흡수된 채로 연 일의 행은 상위에만 있다(W16 과 같다).
     """
-    works = Path(os.path.normpath(docs_dir / "Works"))
+    from enclosing_root import enclosing_task_root  # noqa: PLC0415 — 표준 라이브러리만 쓰는 공용 함수
+    tables = [docs_dir]
+    top = enclosing_task_root(root)
+    if top is not None:
+        tables.append(top / docs_dir.name)
     out: set[str] = set()
-    for target in _in_progress_targets(docs_dir / TASK_FILE, docs_dir):
-        if target.parent.parent == works:
-            out.add(target.parent.name)
+    for docs in tables:
+        for target in _in_progress_targets(docs / TASK_FILE, docs):
+            folder = _works_folder(root, docs_dir, os.path.abspath(target))
+            if folder is not None:
+                out.add(_place_key(folder))
     return out
 
 
@@ -2263,6 +2309,23 @@ def _in_progress_targets(task: Path, docs_dir: Path) -> set[Path]:
     return out
 
 
+def _module_unit_without_task(root: Path, root_real: Path, p: Path) -> Path | None:
+    """이 루트가 묻는 흡수 module 의 파일 — 그 module 에 자기 `Project_Task.md` 가 없을 때만 (Q-617 · [DD-RM-106]<!--r830442507092-->).
+
+    🔴 진입점은 «이 검사가 읽는 파일» 로 가린다 — `module_task.md` 만 있는 module 도 맨 위가 묻는다(«진행 중» 표가 없다).
+    🔴 자기 `Project_Task.md` 가 있으면 그 module 루트가 묻는다 — 두 루트가 함께 묻지 않는다.
+    """
+    from enclosing_root import absorbed_module_root  # noqa: PLC0415 — 표준 라이브러리만 쓰는 공용 함수
+    try:
+        f = root / p.relative_to(root_real)
+    except ValueError:
+        return None
+    module = absorbed_module_root(root, str(f))
+    if module is None or (module / "documents" / TASK_FILE).is_file():
+        return None
+    return f
+
+
 def check_unregistered_units(root: Path, docs_dir: Path) -> list[Finding]:
     """W16 이번 변경에서 연 작업이 «진행 중» 에 없다 ([SR-247]<!--r139490310639--> · [DD-RM-14]<!--r566646774720-->).
 
@@ -2271,6 +2334,7 @@ def check_unregistered_units(root: Path, docs_dir: Path) -> list[Finding]:
     🔴 기준 가지를 못 찾으면 커밋하지 않은 변경만 보고, 그 사실을 정보 한 줄로 알린다 — 지적이 아니라 기준선에 들지 않는다.
        출력은 stderr 다 — 검사가 여러 프로세스로 흩어져 돌고 기계용 출력(JSON)은 stdout 을 쓴다.
     🔴 닫힌 단위 · Feature 진입점 · 골격 Phase 는 침묵한다 — 닫힌 것은 `W11` 의 몫이다.
+    🔴 자기 `Project_Task.md` 가 없는 흡수 module 안의 단위도 이 루트가 묻는다 (Q-617 · `_module_unit_without_task`).
     """
     task = docs_dir / TASK_FILE
     if not task.is_file():
@@ -2285,12 +2349,16 @@ def check_unregistered_units(root: Path, docs_dir: Path) -> list[Finding]:
     #    모든 파일이 «문서 폴더 밖» 이 된다(2026-11-30 Mac 회차). 실경로끼리 맞대고, 이어지는 판정 · 지적은 받은 루트 기준으로 낸다.
     repo_top = resolved(Path(top[0]) if top else root)
     docs_real = resolved(docs_dir)
+    root_real = resolved(root)
     units: set[Path] = set()
     for rel in changed:
+        p = Path(os.path.normpath(repo_top / rel))
         try:
-            f = docs_dir / Path(os.path.normpath(repo_top / rel)).relative_to(docs_real)
+            f = docs_dir / p.relative_to(docs_real)
         except ValueError:
-            continue
+            f = _module_unit_without_task(root, root_real, p)
+            if f is None:
+                continue
         if f.name == "work_plan.md" and f.parent.parent.name == "Works":
             f = f.parent / "work_task.md"           # 계획서만 손대도 그 폴더를 본다
         if not CLOSING_UNIT.search(f.as_posix()) or f.name == "feature_task.md":

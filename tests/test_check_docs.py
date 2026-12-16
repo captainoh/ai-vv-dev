@@ -546,6 +546,101 @@ class TestW4OpenBundle(unittest.TestCase):
             self.assertIn("W4", self._w4(r))
 
 
+class TestW4ByPlace(unittest.TestCase):
+    """`W4` 는 완료 링크를 이름이 아니라 «자리» 로 거둔다 (Q-616 · Q-617 · [DD-RM-14]<!--r566646774720--> · Phase 335).
+
+    🔴 이름으로 거두면 흡수한 module · 다른 저장소의 같은 이름 폴더가 이 루트의 판정으로 읽힌다 —
+       2026-12-16 `triangle_game` 사본에서 거짓 warning(사례 F)과 거짓 침묵(사례 E)을 재현했다.
+    🔴 자리가 흡수 module 안이면 그 module 에 진입점(`project_task_files`)이 있을 때 그 module 이, 없을 때 이 루트가 판정한다.
+    """
+
+    MOD = "backend"
+    UP = "../backend/documents/Works/x/work_plan.md"    # 맨 위 `documents/` 에서 module 폴더로
+    OPEN = "## 1. 진행 중\n\n| 작업 | 상태 | 링크 |\n|------|------|------|\n| 열린 일 | 하는 중 | [진척]({link}) |\n\n"
+
+    def _w4(self, root: Path) -> list:
+        return C.check_closed_issues(root, root / "documents")
+
+    def _plan(self, r, rel: str) -> None:
+        r.doc(rel, "본문\n", type_="work_plan", status="draft")
+
+    def _done(self, link: str) -> str:
+        return f"## 3. 완료\n\n- **2026-12-16** 끝 → [계획]({link})\n"
+
+    def test_module_same_name_is_not_read_as_top(self):
+        """사례 F — 맨 위 완료 링크가 module 의 `x` 를 가리킨다 · 맨 위 자기 `x` 는 열려 있다 → 맨 위 `x` 를 짚지 않는다."""
+        with TempRepo() as r:
+            self._plan(r, "documents/Works/x/work_plan.md")
+            self._plan(r, f"{self.MOD}/documents/Works/x/work_plan.md")
+            r.doc(f"{self.MOD}/documents/Project_Task.md", "## 3. 완료\n")
+            r.doc("documents/Project_Task.md", self._done(self.UP))
+            self.assertEqual(self._w4(r.root), [])
+
+    def test_module_without_entry_is_judged_by_top(self):
+        """사례 E — 자기 진입점이 없는 module 의 폴더는 맨 위가 판정한다(종전에는 맨 위 `Works/x` 만 찾아 침묵했다)."""
+        with TempRepo() as r:
+            self._plan(r, f"{self.MOD}/documents/Works/x/work_plan.md")
+            r.doc("documents/Project_Task.md", self._done(self.UP))
+            found = self._w4(r.root)
+            self.assertEqual([f.path for f in found], [f"{self.MOD}/documents/Works/x/work_plan.md"])
+
+    def test_module_with_entry_is_judged_once_by_module(self):
+        """진입점이 있는 module 은 그 module 루트만 판정한다 — 같은 계획서가 두 루트에서 두 번 울지 않는다."""
+        with TempRepo() as r:
+            self._plan(r, f"{self.MOD}/documents/Works/x/work_plan.md")
+            r.doc(f"{self.MOD}/documents/module_task.md", "## 완료\n\n- **2026-12-16** 끝 → [계획](Works/x/work_plan.md)\n",
+                  type_="project_task")
+            r.doc("documents/Project_Task.md", self._done(self.UP))
+            self.assertEqual(self._w4(r.root), [])
+            self.assertEqual(codes(self._w4(r.root / self.MOD)), ["W4"])
+
+    def test_other_repo_and_url_links_are_not_collected(self):
+        """다른 저장소 · URL 의 `Works/x/` 는 이 루트의 `x` 가 아니다."""
+        with TempRepo() as r:
+            self._plan(r, "documents/Works/x/work_plan.md")
+            r.doc("documents/Project_Task.md",
+                  "## 3. 완료\n\n- 밖 → [계획](../../other/documents/Works/x/work_plan.md)"
+                  " · [웹](https://example.com/documents/Works/x/work_plan.md)\n")
+            self.assertEqual(self._w4(r.root), [])
+
+    def test_folder_link_without_slash_is_collected_and_file_is_not(self):
+        """꼬리 `/` 없는 폴더 링크도 거둔다 · `Works/` 바로 아래가 파일이면 거두지 않는다."""
+        with TempRepo() as r:
+            self._plan(r, "documents/Works/x/work_plan.md")
+            r.doc("documents/Works/README.md", "색인\n", type_="reference")
+            r.doc("documents/Project_Task.md", "## 3. 완료\n\n- [폴더](Works/x) · [색인](Works/README.md)\n")
+            self.assertEqual(codes(self._w4(r.root)), ["W4"])
+
+    def test_enclosing_parent_in_progress_is_excluded(self):
+        """5(a) — module 루트의 판정에서 품은 상위의 «진행 중» 표가 가리키는 자리도 뺀다."""
+        with TempRepo() as r:
+            (r.root / ".git").mkdir()
+            self._plan(r, f"{self.MOD}/documents/Works/x/work_plan.md")
+            r.doc(f"{self.MOD}/documents/module_task.md", "## 완료\n\n- **2026-12-16** 끝 → [계획](Works/x/work_plan.md)\n",
+                  type_="project_task")
+            r.doc("documents/Project_Task.md", self.OPEN.format(link="../backend/documents/Works/x/work_task.md"))
+            self.assertEqual(self._w4(r.root / self.MOD), [])
+
+    def test_without_parent_row_module_still_fires(self):
+        """돌연변이 — 상위의 진행 행만 빼면 module 루트가 종전대로 운다."""
+        with TempRepo() as r:
+            (r.root / ".git").mkdir()
+            self._plan(r, f"{self.MOD}/documents/Works/x/work_plan.md")
+            r.doc(f"{self.MOD}/documents/module_task.md", "## 완료\n\n- **2026-12-16** 끝 → [계획](Works/x/work_plan.md)\n",
+                  type_="project_task")
+            r.doc("documents/Project_Task.md", "## 3. 완료\n")
+            self.assertEqual(codes(self._w4(r.root / self.MOD)), ["W4"])
+
+    def test_module_root_does_not_collect_parent_completed(self):
+        """5(b) — module 루트는 제 task 파일의 완료 구역만 거둔다 · 상위에만 등재된 module 일은 거두지 않는다."""
+        with TempRepo() as r:
+            (r.root / ".git").mkdir()
+            self._plan(r, f"{self.MOD}/documents/Works/x/work_plan.md")
+            r.doc(f"{self.MOD}/documents/module_task.md", "## 완료\n", type_="project_task")
+            r.doc("documents/Project_Task.md", self._done(self.UP))
+            self.assertEqual(self._w4(r.root / self.MOD), [])
+
+
 class TestUnitTaskAxis(unittest.TestCase):
     """`module_task` 는 `Project_Task` 와 «같은 규격» 을 받는다 (체계 §4.13.2 · v8.51).
 

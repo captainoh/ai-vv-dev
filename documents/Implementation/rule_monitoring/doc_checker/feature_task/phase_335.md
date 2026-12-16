@@ -10,16 +10,16 @@ tag: t690904517522
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [334](phase_334.md)<!--r443016959126--> · 경위: [묶음 가 계획서](../../../../Works/absorbed_w4_w16_q616/work_plan.md) |
+| **상위** | [계획서](../feature_plan.md)<!--r923254708673--> · 앞 Phase [334](phase_334.md)<!--r443016959126--> · 경위: [묶음 가 계획서](../../../../Works/absorbed_w4_w16_q616/work_plan.md)<!--r639811992960--> |
 | **대기열** | `Q-616` · `Q-617` |
 | **이행** | 감시 설계 [DD-RM-14]<!--r566646774720-->(`검사 W4` 를 자리로 · `검사 W16` 진입점 없는 module) · [DD-RM-106]<!--r830442507092-->(판정 루트의 진입점) — 요구 [SR-32]<!--r561898453301--> · [SR-272]<!--r170968611060--> |
 | **변경 대상** | `scripts/check_docs.py`(`check_closed_issues` · `_open_issues` · 새 `_works_folder` · `_place_key` · `check_unregistered_units` · 새 `_module_unit_without_task`) · `scripts/enclosing_root.py`(새 `absorbed_module_root`) · `tests/test_check_docs.py` · `tests/test_check_docs_w16.py` · `tests/test_enclosing_root.py` |
-| **상태** | 닫았다(2026-12-16 · 구현 · 회귀 마침) — 시험 계획 층 · 판 걸음 · 들이기는 [진척](../../../../Works/absorbed_w4_w16_q616/work_task.md) 이 잇는다 |
+| **상태** | 닫았다(2026-12-16 · 구현 · 회귀 마침) — 시험 계획 층 · 판 걸음 · 들이기는 [진척](../../../../Works/absorbed_w4_w16_q616/work_task.md)<!--r922515862622--> 이 잇는다 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261216-4` |
 
 ### 조정 기록
 
-조정 기록은 [진척](../../../../Works/absorbed_w4_w16_q616/work_task.md) 이 갖는다.
+조정 기록은 [진척](../../../../Works/absorbed_w4_w16_q616/work_task.md)<!--r922515862622--> 이 갖는다.
 
 ### 1. 무엇을 했나
 

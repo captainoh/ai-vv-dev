@@ -98,7 +98,7 @@ source:
 | [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 코드마다 — 왜 그 층인가 | 2026-12-01 | 15 |
 | [280_requirement_restatement.md](SDD/020_SDD_rule_monitoring/280_requirement_restatement.md)<!--r409316220473--> · DD-RM-101 | 2026-12-04 | 12 |
 | [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 3.14.1 흡수한 module 의 작업은 품은 상위 저장소에서도 찾는다 ( · DD-RM-106) | 2026-12-15 | 1 |
-| [033_hook_code.md](SDD/020_SDD_rule_monitoring/033_hook_code.md)<!--r640646983620--> · 3.14.1 흡수한 module 의 작업은 품은 상위 저장소에서도 찾는다 ( · DD-RM-106) | 2026-12-15 | 1 |
+| [020_overview.md](SDD/020_SDD_rule_monitoring/020_overview.md)<!--r341432359681--> · 이름이 아니라 «자리» 로 거둔다 | 2026-12-16 | 0 |
 
 ## 용어 요약표
 

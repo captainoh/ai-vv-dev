@@ -255,7 +255,7 @@ tag: t489237488650
 | `aas_series_guide_05_doc_system_operation` | [aas 세부 주제 5편 guide «문서시스템 동작방식»](aas_series_guide_05_doc_system_operation/walkthrough.md)<!--r398736683919--> | 2026-12-09 |
 | `aas_series_guide_06_parallel_jobs` | [aas 세부 주제 6편 guide «예정 항목(Job)을 병렬로 진행하는 mechanism»](aas_series_guide_06_parallel_jobs/walkthrough.md)<!--r662309168587--> | 2026-12-09 |
 | `absence_declaration_spec` | [「안 만들었다」 선언 규격](absence_declaration_spec/walkthrough.md)<!--r952925789406--> | 2026-09-01 |
-| `absorbed_w4_w16_q616` | [흡수한 module 의 같은 이름 작업 폴더를 `검사 W4` 가 가르고, 진입점 없는 module 을 `검사 W16` 이 묻기 `Q-616` · `Q-617`](absorbed_w4_w16_q616/walkthrough.md) | 2026-12-16 |
+| `absorbed_w4_w16_q616` | [흡수한 module 의 같은 이름 작업 폴더를 `검사 W4` 가 가르고, 진입점 없는 module 을 `검사 W16` 이 묻기 `Q-616` · `Q-617`](absorbed_w4_w16_q616/walkthrough.md)<!--r500919907935--> | 2026-12-16 |
 | `adapters_feature` | [어댑터 계열에 구현 문서 자리를 연다 — 결과](adapters_feature/walkthrough.md)<!--r486090819429--> | 2026-09-12 |
 | `adr_closed_queue_row` | [판정이 난 예정 항목을 §2 에서 지웠다](adr_closed_queue_row/walkthrough.md)<!--r804981219022--> | 2026-08-25 |
 | `adr_section_marker` | [`ADR` 표지 + `검사 R2` 를 skills 축으로](adr_section_marker/walkthrough.md)<!--r775299488357--> | 2026-08-18 |

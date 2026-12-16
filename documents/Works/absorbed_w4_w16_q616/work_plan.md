@@ -1,7 +1,8 @@
 ---
 type: work_plan
 updated: 2026-12-16
-status: draft
+status: closed
+tag: t639811992960
 ---
 
 # 흡수한 module 의 같은 이름 작업 폴더를 `검사 W4` 가 가르고, 진입점 없는 module 을 `검사 W16` 이 묻기 `Q-616` · `Q-617` — 계획
@@ -12,6 +13,8 @@ status: draft
 | **대기열** | `Q-616` · `Q-617` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1.1 · 1.2 절로 옮겼다 · 행 전문은 커밋 `dd67b7419` 의 `documents/Project_Task.md` 62 · 63행이 갖는다 |
 | **이 걸음** | `SDD` — 멈춤 «가 SDD 승인» · 계획은 승인됐다(2026-12-16 · 10 절) |
 | **변경 대상** | 계획 단계 — `documents/Works/absorbed_w4_w16_q616/work_plan.md` · `documents/Works/absorbed_w4_w16_q616/work_task.md` · `documents/Works/absorbed_w4_w16_q616/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-616` · `Q-617` 행 지움)<br>작업 단계(승인됐다 · 2026-12-16) — 6 절의 표 |
+| **변경 대상** | 작업 단계 — `scripts/check_docs.py` · `scripts/enclosing_root.py` · `tests/test_check_docs.py` · `tests/test_check_docs_w16.py` · `tests/test_enclosing_root.py` · `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_335.md` · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md` · `documents/Integration_Test/Integration_Test.md` · `documents/Integration_Test/CHANGELOG.md`(마감 때 6 절의 표에서 경로로 옮겨 적었다 — 장부가 머리글 행만 읽는다) |
+| **들이기 단계에서 고칠 공유 파일** | `.doccheck.json` · `documents/documentation_system/Changelog/change_log_2026-12-16_v8.353_w4_by_place.md` · `documents/documentation_system/migration_table.md` |
 | **상위** | `Q-616` — 요구 [SR-32]<!--r561898453301-->(문서 규격 이탈을 기계가 검출한다) · [체계 §5.6]<!--r111260224460--> 의 `W4` 행 · `Q-617` — 요구 [SR-272]<!--r170968611060--> 의 검증 문장을 지키게 하는 구현 · `SR-272` 은 `W4` 를 덮지 않는다 |
 | **변경 대상(설계)** | 감시 설계 [DD-RM-14]<!--r566646774720-->(`검사 W4` · `W16` 절) · [DD-RM-106]<!--r830442507092-->(자리 맞대기 공용 함수 · «미정» 한 줄) |
 | **사슬 항목** | 요구는 신설하지 않는다(사람 «설계만(신설 없음)») · 설계는 `DD-RM-14` · `DD-RM-106` 을 고친다 · 시험 계획은 기존 시험 항목에 사례를 더한다 — 사슬 층은 `SDD` · 시험 계획 둘 |
@@ -19,20 +22,20 @@ status: draft
 | **판 올림 예측** | 올린다(한 판) — 검사기의 판정이 바뀐다 · 번호는 들이기 때 앞 묶음(다 · 나) 뒤로 |
 | **검사 무게** | 회귀 시험 13단계가 든다(`scripts/` · `tests/` 를 고친다) · 따르는 저장소의 지적 변화는 `triangle_game` 하나에서 잰다(4 절) |
 | **필요한 번호** | 받았다(2026-12-16 장부) — `Phase-rule_monitoring.doc_checker-335` · `DD-RM` · `IT` 는 필요해지면 조정자 AI 세션에게 청한다 |
-| **진척** | [work_task.md](work_task.md) · 결과는 [walkthrough](walkthrough.md) |
+| **진척** | [work_task.md](work_task.md)<!--r922515862622--> · 결과는 [walkthrough](walkthrough.md)<!--r500919907935--> |
 | **작성** | 2026-12-16 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더 `aas-worker-20261216-4`) |
 
 ---
 
 ## 1. 대기열 — 무엇을 바라나
 
-### 1.1 `검사 W4` 가 같은 이름 작업 폴더를 흡수한 module 과 top 사이에서 가르게 한다 [Q-616]<!--t971749599121-->
+### 1.1 `검사 W4` 가 같은 이름 작업 폴더를 흡수한 module 과 top 사이에서 가르게 한다
 
 `검사 W4`(종료된 issue 인데 계획서가 `closed` 가 아니다)는 완료 구역 링크에서 `Works/<이름>/` 의 «이름» 만 뽑아, 판정 루트 자기 `documents/Works/<이름>/` 을 본다.
 흡수한 module 과 top 에 같은 이름 폴더가 있으면 한쪽의 완료 등재가 다른 쪽 폴더의 판정으로 읽힌다.
 `Q-613`(900차)은 `검사 W16` · `hook H11` 만 «자리» 로 고쳤고 `검사 W4` 를 남겼다.
 
-### 1.2 `Project_Task.md` 없는 흡수 module 의 단위를 `검사 W16` 이 물을지 정한다 [Q-617]<!--t327704910591-->
+### 1.2 `Project_Task.md` 없는 흡수 module 의 단위를 `검사 W16` 이 물을지 정한다
 
 자기 `Project_Task.md` 가 없는 흡수 module 의 작업 단위는 지금 어느 루트의 `검사 W16` 도 묻지 않는다.
 설계 [DD-RM-106]<!--r830442507092--> 의 «미정»(`033_hook_code.md` 911행 · 2026-12-15)이 이 갈림을 받는다 —
@@ -157,7 +160,7 @@ status: draft
 ## 10. 승인과 보완 (2026-12-16)
 
 **정해진 것** — `Q-617` (나) · `Q-616` (ㄱ) 모든 저장소 · 갈림 (1) · 판 올림은 권고대로 · **`SyRS` 는 열지 않는다**.
-사람의 원문 «설계만(신설 없음)» · 위임 «위임(사슬 승인 포함)» — 경위는 [진척 조정 기록](work_task.md).
+사람의 원문 «설계만(신설 없음)» · 위임 «위임(사슬 승인 포함)» — 경위는 [진척 조정 기록](work_task.md)<!--r922515862622-->.
 
 ### (1) `SyRS` 층이 없는 까닭
 
@@ -227,6 +230,8 @@ status: draft
   - 확신도: 사례 수는 추정이다 — 시험 계획 층에서 정한다.
 
 ## 변경이력
+
+- **2026-12-16 (4차)** — 마감 — 1.1 · 1.2 절 제목의 대기열 닻을 완료 904차로 넘기고 `status: closed`(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-16 (3차)** — `SDD` 보완 반영 — 4 · 6 절에 품은 상위의 «진행 중» 몫 · 10 절 (3) 의 `검사 E3` 문장을 고침 · 10 절 (6) 신설(Claude Opus 5.5 · 작업자 AI 세션).
 

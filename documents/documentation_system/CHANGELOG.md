@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-12-16
+updated: 2026-12-17
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-17 | `v8.354` | [흡수한 module 만 루트로 돌려도 맨 위 루트의 사전과 번호를 잃지 않는다](Changelog/change_log_2026-12-17_v8.354_module_root_dicts.md)<!--r476541601407--> | `gen_tags.py`(사전 발견 · 경로를 못 고친 파일 열쇠) · `check_docs.py`(떼어 낸 작업 폴더의 작업공간) — 규격 조각은 고치지 않았다 |
 | 2026-12-16 | `v8.353` | [검사 W4 가 종료한 작업 폴더를 «자리» 로 거둔다](Changelog/change_log_2026-12-16_v8.353_w4_by_place.md)<!--r799835615009--> | `검사 W4` · `검사 W16` — 규격 조각은 고치지 않았다 |
 | 2026-12-16 | `v8.352` | [물음이 생성기의 남은 몫(파일 닻 · 열쇠)으로 실패한다 · 심기를 고른 파일로 좁힌다](Changelog/change_log_2026-12-16_v8.352_generator_leftovers.md)<!--r877974590292--> | `gen_tags --check`(`check_all` 10단계) · `gen_tags --plant-anchors --file` · `--plant-anchors --check` |
 | 2026-12-15 | `v8.351` | [검사 · hook 이 흡수한 module 의 등록 · 등재를 top 에서 읽는다](Changelog/change_log_2026-12-15_v8.351_absorbed_module_checks.md)<!--r731646248828--> | `020_scope.md` [체계 §2.3]<!--r639647583761--> «두 `Task` 가 한 저장소에 있을 때» 한 문장 · `검사 W16` · `hook H11` |

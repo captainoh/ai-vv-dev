@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-17
-status: draft
+status: closed
 tag: t816049618449
 ---
 
@@ -14,7 +14,7 @@ tag: t816049618449
 | **조율** | [module_parent_dict_q622_q623 계획서](../../../../Works/module_parent_dict_q622_q623/work_plan.md)<!--r332483123270--> — 대기열 `Q-622` · `Q-623` · 짝 Phase [doc_checker 336](../../../rule_monitoring/doc_checker/feature_task/phase_336.md)<!--r808302866872--> |
 | **이행** | Tag 도구 설계 [DD-TT-09]<!--r672172461866--> 의 [SDD_tag_tool §11.12]<!--r952962551694-->(경로를 못 고친 파일 열쇠) · [SDD_tag_tool §11.13]<!--r311048614776-->(조상 사전은 빼지 않는다) |
 | **변경 대상** | `scripts/gen_tags.py`(`workspace_dicts` · 새 `_leaves_root` · 새 `unfixed_file_keys` · `_relink` · `sync_refs` · `main` 의 죽은 열쇠 갈래) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_gen_tags.py` · `tests/test_worktree_workspace.py` · 이 파일 |
-| **상태** | 구현 · 단위 시험 마침(2026-12-17) — 멈춤 «Q-622·623 구현 멈춤» · 들이기는 [진척](../../../../Works/module_parent_dict_q622_q623/work_task.md)<!--r706152170198--> 이 잇는다 |
+| **상태** | 닫았다 — 906차 · 판 `v8.354` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션(aas-worker-20261217) |
 
 ### 조정 기록
@@ -44,5 +44,6 @@ tag: t816049618449
 
 ## 변경이력
 
+- **2026-12-17 (3차)** — 닫았다 — 906차 · 판 `v8.354`(Claude Opus 5.5).
 - **2026-12-17 (2차)** — 조정자 수정 요청 셋: 조상 판정을 내 worktree 맨 위로 좁힘 · 두 층을 한 번씩만 읽음 · 시험 하나(Claude Opus 5.5).
 - **2026-12-17** — 열었다 · 코드 · 시험 — 번호는 장부(`Phase-tag_tool.gen_tags-66` · 조정자 전달)(Claude Opus 5.5).

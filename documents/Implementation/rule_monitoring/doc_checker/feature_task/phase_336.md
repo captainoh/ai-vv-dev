@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-17
-status: draft
+status: closed
 tag: t808302866872
 ---
 
@@ -14,7 +14,7 @@ tag: t808302866872
 | **대기열** | `Q-623` |
 | **이행** | Tag 도구 설계 [DD-TT-09]<!--r672172461866--> 의 [SDD_tag_tool §11.13]<!--r311048614776-->(작업공간 값만 가른다 · 같은 저장소 집합은 그대로) |
 | **변경 대상** | `scripts/check_docs.py`(`_worktree_layout` · `workspace_of` · `_sibling_repo_names` 의 docstring) · `tests/test_worktree_workspace.py` · 이 파일 |
-| **상태** | 구현 · 단위 시험 마침(2026-12-17) — 멈춤 «Q-622·623 구현 멈춤» · 들이기는 [진척](../../../../Works/module_parent_dict_q622_q623/work_task.md)<!--r706152170198--> 이 잇는다 · 짝 Phase [gen_tags 66](../../../tag_tool/gen_tags/feature_task/phase_66.md)<!--r816049618449--> |
+| **상태** | 닫았다 — 906차 · 판 `v8.354` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261217` |
 
 ### 조정 기록
@@ -39,5 +39,6 @@ tag: t808302866872
 
 ## 변경이력
 
+- **2026-12-17 (3차)** — 닫았다 — 906차 · 판 `v8.354`(Claude Opus 5.5).
 - **2026-12-17 (2차)** — `worktree_top` 을 더했다 — 조정자 수정 요청(Claude Opus 5.5).
 - **2026-12-17** — 열었다 · 코드 · 시험 — 번호는 장부(`Phase-rule_monitoring.doc_checker-336` · 조정자 전달)(Claude Opus 5.5).

@@ -25,6 +25,7 @@ tag: t808302866872
 
 - **`_worktree_layout`** — `git rev-parse` 에 `--show-toplevel` 을 더해, 딸린 worktree 규칙(작업공간 = 원래 작업 폴더의 부모)을 루트가 그 worktree 의 «맨 위» 일 때만 쓴다.
   그 안의 흡수한 module 루트는 부모 한 겹(그 worktree 의 맨 위)이다 — 원래 폴더의 부모로 잡으면 내 worktree 의 맨 위가 작업공간 밖에 놓여 사전 발견에서 빠졌다(계획서 3.1 넷째 줄).
+- **`worktree_top`** — 같은 `rev-parse` 가 이미 읽는 맨 위(`--show-toplevel`)를 세 번째 값으로 내고 그것을 돌려준다. `gen_tags.workspace_dicts` 가 «나» 를 가를 때 쓴다(조정자 수정 요청 · 2026-12-17). git 이 답하지 못하면 루트 자신이다.
 - **같은 저장소 집합은 바꾸지 않았다** — `same` 은 종전대로 자기 · 원래 폴더 · 다른 worktree 다. 그래서 `검사 D6` 의 자기 이름(`_own_repo_names`)에서 품은 저장소가 빠지지 않는다.
 - **docstring 둘** — `workspace_of` · `_sibling_repo_names` 가 «`D6` 밖 이름» 으로 적혀 있던 것을 지금 부르는 곳(`검사 D23` · 공개본)으로 고쳤다. `D6` 은 2026-12-01 부터 자기 이름만 본다.
 
@@ -38,4 +39,5 @@ tag: t808302866872
 
 ## 변경이력
 
+- **2026-12-17 (2차)** — `worktree_top` 을 더했다 — 조정자 수정 요청(Claude Opus 5.5).
 - **2026-12-17** — 열었다 · 코드 · 시험 — 번호는 장부(`Phase-rule_monitoring.doc_checker-336` · 조정자 전달)(Claude Opus 5.5).

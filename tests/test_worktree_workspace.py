@@ -151,6 +151,35 @@ class TestModuleRootKeepsTheTop(unittest.TestCase):
             self.assertIn("prod", C._own_repo_names(root))
 
 
+class TestWorktreeInsideTheRepo(unittest.TestCase):
+    """저장소 «안» 에 떼어 낸 worktree — 원래 저장소는 조상이어도 «다른 작업 트리» 다 (`Q-623` 수정 · 2026-12-17).
+
+    설계: [SDD_tag_tool §11.13]<!--r311048614776--> — «나» 는 내 worktree 의 맨 위와 그 안쪽뿐이다.
+    조상이라고 다 남기면 원래 저장소의 사본 사전이 되살아나 번호가 겹친다.
+    """
+
+    def setUp(self):
+        self._td = tempfile.TemporaryDirectory()
+        base = Path(self._td.name).resolve()
+        self.ws = base / "ws"
+        self.main = _repo(self.ws / "spec")
+        _repo(self.ws / "follower")
+        self.wt = self.main / ".claude" / "worktrees" / "x"
+        subprocess.run(["git", "-C", str(self.main), "worktree", "add", "-q", "-b", "w",
+                        str(self.wt), "HEAD"], check=True)
+        C._worktree_layout.cache_clear()
+
+    def tearDown(self):
+        subprocess.run(["git", "-C", str(self.main), "worktree", "remove", "--force", str(self.wt)])
+        C._worktree_layout.cache_clear()
+        self._td.cleanup()
+
+    def test_original_repo_above_the_worktree_stays_another_tree(self):
+        got = {p.resolve() for p in G.workspace_dicts(self.wt)}
+        self.assertNotIn((self.main / "documents" / "Tag.md").resolve(), got)
+        self.assertEqual({p.parts[-3] for p in got}, {"follower"})
+
+
 class TestSurfaceRowNamesTheWorktree(unittest.TestCase):
     """표면 검토 기록이 떼어 낸 작업 폴더의 회차를 가른다 (Q-484 · [DD-RM-72] · 2026-11-19).
 

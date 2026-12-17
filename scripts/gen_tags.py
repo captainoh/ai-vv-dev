@@ -39,7 +39,7 @@ from check_docs import (anchor_dirs as check_anchor_dirs, anchor_spot_files,
                         link_text_spans, mask_spans, strip_code_spans,
                         load as cd_load, _number_space as cd_number_space,
                         section_marks as cd_section_marks,
-                        workspace_of, same_repo_trees,
+                        workspace_of, same_repo_trees, worktree_top,
                         SECTION_NUM_PAT as cd_section_num_pat,
                         trace_body_hits as cd_trace_body_hits,
                         _id_anchor_numbers as cd_id_anchor_numbers)
@@ -424,22 +424,30 @@ def workspace_dicts(root: Path) -> list[Path]:
        품은 저장소 자신의 사전은 빠져, 설계가 «캐시로 내려간다» 고 적은 길이 비었다([SDD_tag_tool §11.5]<!--r877519856652-->).
     🔴 작업공간은 `workspace_of()` 가 푼다 — 떼어 낸 작업 폴더이면 원래 폴더의 부모다([SDD_tag_tool §11.13]<!--r311048614776--> · `Q-373`).
        같은 저장소의 다른 worktree(원래 폴더 포함)의 사전은 뺀다 — 같은 사전이 한 벌 더 잡혀 번호가 겹친다.
-    🔴 다만 내 루트의 «조상» 은 빼지 않는다 (`Q-623` · 2026-12-17) — 흡수한 module 만 루트로 돌리면
-       품은 저장소도 «같은 저장소» 라, 빼면 맨 위와 형제 module 의 사전이 통째로 빠진다.
-       그 사전은 다른 worktree 의 사본이 아니라 내 작업 트리의 원본이다.
+    🔴 다만 «나» 는 내 worktree 의 맨 위(`--show-toplevel`)와 그 안쪽이다 (`Q-623` · 2026-12-17) — 흡수한 module 만
+       루트로 돌리면 품은 저장소도 «같은 저장소» 라, 빼면 맨 위와 형제 module 의 사전이 통째로 빠진다.
+       맨 위보다 «위» 의 작업 트리는 조상이어도 남이다 — 저장소 안에 떼어 낸 worktree(`<repo>/.claude/worktrees/x`)면
+       원래 저장소가 조상인데, 남기면 그 사본 사전이 되살아난다.
+       사전 하나는 그것을 품은 가장 안쪽 작업 트리로 가른다 — 내 맨 위 안에 다른 worktree 가 있어도 그쪽은 남이다.
     """
     mine = root.resolve()
     ws = workspace_of(root)
     if not ws.is_dir():
         return []
-    others = [t for t in same_repo_trees(root) if t != mine and t not in mine.parents]
+    top = worktree_top(root)
+    me = {mine} | {t for t in mine.parents if t == top or top in t.parents}   # 경로 꼴이 어긋나도 나는 빠지지 않는다
+    trees = set(same_repo_trees(root)) | me
+
+    def home(p: Path):
+        inner = [t for t in trees if t in p.parents]
+        return max(inner, key=lambda t: len(t.parts)) if inner else None
     seen: dict = {}
     for p in ws.glob("*/" + DOCS + "/**/" + INDEX):
         seen[p.resolve()] = None
     if (ws / DOCS).is_dir():
         for p in ws.glob(DOCS + "/**/" + INDEX):
             seen[p.resolve()] = None
-    return sorted(p for p in seen if not any(t == p or t in p.parents for t in others))
+    return sorted(p for p in seen if home(p) is None or home(p) in me)
 
 
 def external_entries(root: Path) -> list[dict]:
@@ -1113,16 +1121,19 @@ def unfixed_file_keys(root: Path, dead: list, away: set) -> tuple[list, list]:
        이 루트 · 형제 층은 묻지 않는다 — 경로 맞추기의 재료(`by_file`)가 이미 그 둘이다.
     🔴 내가 규격 저장소면 규격 층으로 풀지 않는다 — 제 사전이 낡았으면 진짜 죽은 열쇠가 숨는다.
     🔴 캐시 파일이 «없으면» 루트 밖으로 나가는 열쇠만 보류한다 — 루트 안은 이 루트의 닻으로 판정된다.
+    🔴 두 층은 한 번씩만 읽는다 — 차례는 `resolve_one` 과 같다(규격이 캐시 앞).
     """
     try:
         spec_dict().resolve().relative_to(root.resolve())
-        layers = ("캐시",)                 # 내가 규격 저장소다
+        spec_ok = False                    # 내가 규격 저장소다
     except ValueError:
-        layers = ("규격 저장소", "캐시")
+        spec_ok = True
+    spec = {r["num"] for r in dict_rows(spec_dict())}
+    cache = read_external(root)
     unfixed: list = []
     for x in dead:
         m = re.search(r"파일 열쇠 (\d{12})$", x)
-        if m and resolve_one(root, m.group(1), [])[0] in layers:
+        if m and (spec_ok if m.group(1) in spec else m.group(1) in cache):
             unfixed.append(x)
     pending: list = []
     if not (root / DOCS / EXT_INDEX).is_file():

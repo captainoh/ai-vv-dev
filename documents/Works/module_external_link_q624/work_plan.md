@@ -13,12 +13,13 @@ tag: t972486778473
 | **대기열** | `Q-624` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `86576e125` 의 `documents/Project_Task.md` 60행이 갖는다 |
 | **이 가지** | `aas-worker-20261217-5` — 착수 들이기 `210f10d3a`(= 원래 작업 폴더 `main` = `origin/main` · 2026-12-17) |
 | **이 걸음** | 계획 — 다음 멈춤 «Q-624 계획 승인»(가지에만 커밋 · push 없음) |
-| **승인** | (기다림) — 위임 없음 · 모든 멈춤은 사람이 승인하고 조정자 AI 세션이 원문으로 전한다 |
+| **승인** | (기다림) — 멈춤 승인은 조정자 AI 세션이 한다(맡긴 범위 · 결론 없는 확인을 거친 뒤) — 사람의 원문(2026-12-17 · 조정자 전달) «Q-624, Q-626 결정권한 위임(사슬 승인 포함)» · 확인과 결론 없는 확인이 어긋나면 사람에게 올라간다 |
 | **변경 대상** | 작업 단계에서 고칠 파일 — 권고(4 절의 물음마다 (가))대로일 때다. 안마다 달라지는 것은 6 절<br>`scripts/check_docs.py`(`check_links` · `_external_index` 곁 출처 조회 · 보류 · 알림 갈래 · 출력) · `scripts/messages/ko.json` · `scripts/messages/en.json`(새 알림 · 보류 낱말) · `hooks/doc_check_notice.py`(알림을 «손볼 것» 으로 내지 않기) · `tests/test_check_e3_external.py`(새 시험 파일) · `documents/SyRS/000_SyRS_ai_agent_skills/016_anchor_resolve.md`(새 요구 하나 — 물음 5 (가)) · `documents/SyRS/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool/110_external.md`([SDD_tag_tool §11.5]<!--r877519856652--> 문단 하나) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/documentation_system/051_checks.md`(`E3` 행) · `documents/documentation_system/052_reference.md`(798~799행 단독 성립 문단 · [밖참조]<!--r339827672678--> 의 형제 루트 문단) · `skills/doc-verify/SKILL.md`(`E3` 행) · `skills/doc-verify/references/audit_by_hand.md`(85행 옛 예) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/`(새 Phase 파일 · 번호는 장부) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(날짜)<br>계획 단계 — `documents/Works/module_external_link_q624/work_plan.md` · `documents/Works/module_external_link_q624/work_task.md` · `documents/Works/module_external_link_q624/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-624` 행 지움 — 착수 들이기에서 끝남) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 줄 지움) · 완료 이력 새 항목과 색인 · Phase 색인 · `documents/Works/README.md` · Tag 사전 두 벌 · 신선도 기준선 · 판 올림 파일(체계 변경이력 · 이행표 · `.doccheck.json` 판 값) · 사슬 집계 생성물 · `documents/Analysis/metrics.md`(생성물) — `Q-624` 닻을 가리키는 곳은 2026-12-17 조회에서 0건(`gen_tags --context r955407937162`) · 닫기 직전에 한 번 더 조회한다 |
-| **손대지 않는 것** | `triangle_game` · `supabase2`(읽기만 — 실측은 작업공간 루트의 버릴 복사본 _q624_backend) · `scripts/gen_tags.py`(경로 맞추기는 v8.354 로 이미 조용하다 — 3.2 절) · 검사 `D37` · `R3` 의 판정 · 운용 [OC-0022]<!--r114099798263--> |
+| **손대지 않는 것** | `tests/test_check_surface.py`(묶음 `Q-626` 몫) · `triangle_game` · `supabase2`(읽기만 — 실측은 작업공간 루트의 버릴 복사본 _q624_backend) · `scripts/gen_tags.py`(경로 맞추기는 v8.354 로 이미 조용하다 — 3.2 절) · 검사 `D37` · `R3` 의 판정 · 운용 [OC-0022]<!--r114099798263--> |
 | **제공 · 필요** | 제공 — `check_docs._external_sources`(가칭 · 번호 → 출처) · 낱말 `E3.other_repo` · `E3.pending_no_cache`(가칭 · 아직 없다) · 필요 — `check_docs._external_index` · `check_docs._has_external_cache` · `check_docs.split_pending` · `check_docs.report_pending` · `check_docs._sibling_numbers` · `check_docs._local_anchor_numbers` · `check_docs.resolved` |
 | **필요한 번호** | 요구 1(물음 5 (가)일 때 · (나)면 0) · Phase 1(Feature `rule_monitoring/doc_checker`) · 대기열 0 · 설계 항목 0 · 시험 0 |
+| **들이기 순서** | `Q-626` → `Q-624` — `Q-626`(시험 하나 고침 · 작업자 `aas_worker_20261217_6`)이 먼저 들어간다 · 그 착수 들이기로 `main` 이 움직이므로 이 묶음은 들이기 때 기준 가지를 합친다(사람의 원문 «Q-626 (가) 병렬 열기» · 조정자 알림 2026-12-17) |
 | **사슬 항목** | 신설 — 요구 하나(번호는 장부) · 고침 — 설계 [DD-TT-09]<!--r672172461866--> 안의 [SDD_tag_tool §11.5]<!--r877519856652--> 문장 · 그대로 — 요구 [SR-90]<!--r285873312318--> · [SR-131]<!--r504035265959--> · 운용 [OC-0022]<!--r114099798263--> |
 | **사슬 층 · 멈출 자리** | (`OCD` — 열지 않는다 · 근거 7 절) → 멈춤 «Q-624 SyRS 멈춤» → 멈춤 «Q-624 SDD 멈춤» → (시험 계획 — 열지 않는다 · 근거 7 절) → 규격 · 코드 · 단위 시험 · Phase → 들이기 전 보고 |
 | **판 올림 예측** | 올림 · 이행 없음 — 따르는 저장소의 단독 clone 에서 `검사 E3` 결과가 달라진다(오류 → 알림 · 보류) · 근거 8 절 |
@@ -192,7 +193,7 @@ push-back 뒤 단독 저장소에서 그 경로에 파일이 없을 때, 링크�
 |---|---|---|
 | V1 | 고치기 전 실패 | 새 시험(캐시에서 풀리는 열쇠 → 알림 · 캐시 없음 → 보류)이 바탕 코드에서 실패한다 |
 | V2 | 단위 시험 | 새 시험 파일 — 갈래 일곱(캐시로 풀림 · 1층으로 풀림 · 캐시 없음 보류 · 이 루트 열쇠 · 형제 루트 열쇠 · 열쇠 없음 · 어디서도 안 풀림)과 hook 거름 · 기존 `tests/test_check_docs.py` 의 `E3` 시험 · `tests/test_check_d15.py` · `tests/test_check_r3.py` 통과 |
-| V3 | 회귀 | `check_all` 13단계(시험 전부) 통과 — 시각에 기대는 시험 하나(`Q-626`)는 알려진 실패로 따로 적는다 |
+| V3 | 회귀 | `check_all` 13단계(시험 전부) 통과 — 시각에 기대는 시험 하나는 `Q-626` 이 먼저 들어가 고친다 · 이 가지에 그것을 합치기 전의 회귀에서는 알려진 실패로 따로 적는다 |
 | V4 | 실측 재현 | _q624_backend 에서 3.2 절 표를 다시 돌려 캐시 있음 → `E3` 0 · 알림 1(출처 `triangle_game`) · 캐시 없음 → `E3` 0 · 보류 1 |
 | V5 | 대조군 | 같은 자리에서 열쇠를 지우면 `E3` 오류 1 · 원래 폴더의 `triangle_game` 맨 위 루트와 이 저장소의 답이 바뀌지 않는다 |
 | V6 | 이 저장소 | `check_all` 이 늘어난 경고 없이 통과한다 |
@@ -209,6 +210,8 @@ push-back 뒤 단독 저장소에서 그 경로에 파일이 없을 때, 링크�
 (마감 때 채운다)
 
 ## 변경이력
+
+- **2026-12-17 (3차)** — 조정자 알림 둘을 반영했다 — «승인» 행에 위임 원문 · «들이기 순서» 행(`Q-626` → `Q-624`) · «손대지 않는 것» 에 `tests/test_check_surface.py` · 검증 V3(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-17 (2차)** — 계획을 채웠다 — 실측 둘(3.1 · 3.2) · 물음 다섯 · 층 · 판 · 검증 · 되돌리기(Claude Opus 5.5 · 작업자 AI 세션).
 

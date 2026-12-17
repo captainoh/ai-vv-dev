@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-17
-status: draft
+status: closed
 tag: t362650287451
 ---
 
@@ -10,12 +10,13 @@ tag: t362650287451
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-626` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `86576e125` 의 `documents/Project_Task.md` 62행이 갖는다 |
-| **이 걸음** | 작업 — 다음 멈춤은 들이기 단계 직전(조정자 AI 세션의 «들이기 단계 시작») |
+| **대기열** | `Q-626` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다가 닫을 때 완료 909차 항목으로 넘겼다 · 행 전문은 커밋 `86576e125` 의 `documents/Project_Task.md` 62행이 갖는다 |
+| **이 걸음** | 닫음 — 완료 909차 · 들이기는 조정자 AI 세션의 «들이기 단계 시작» 뒤 |
 | **승인** | «Q-626 계획 승인»(2026-12-17) — 물음 1 은 사람 «Q-626 물음 1 (나)» · 나머지는 조정자 AI 세션이 위임 안에서 · 결정 몫은 조정자 AI 세션(위임 · 사람의 원문 2026-12-17 «Q-624, Q-626 결정권한 위임(사슬 승인 포함)» · 조정자 전달) · 조정자의 확인과 결론 없는 확인이 어긋나면 사람에게 올라간다 |
 | **변경 대상** | 계획 단계 — `documents/Works/time_free_quota_test_q626/work_plan.md` · `documents/Works/time_free_quota_test_q626/work_task.md` · `documents/Works/time_free_quota_test_q626/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-626` 행 지움) |
 | **변경 대상** | 작업 단계 — `tests/test_check_surface.py`(시험 한 개의 몸통 넷째 줄까지 · 3 절) |
 | **변경 대상** | 닫기 — 이 폴더의 작업 문서 셋 · `Q-626` 닻을 가리키는 곳 0건(2026-12-17 `gen_tags.py --context r357195324575` 조회) — 닫기 직전에 다시 조회한다 |
+| **변경 대상** | 닫기에서 든 것 — `documents/.doc_provenance.json`(신선도 짝 둘: `Integration_Test/Integration_Test.md` · `SDD/020_SDD_rule_monitoring/090_tests.md` ← `tests/` — 본문을 읽고 고칠 것 없음으로 판정한 뒤 한 짝씩 찍었다) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/completed_*`(새 완료 항목 — 차수는 들일 때 · 닻 승계) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `.doc_warnings.json`(바뀌면) |
 | **고치지 않는 것** | `scripts/check_surface.py`(`classify_quota` 는 이미 `now=` 를 받는다) · 공유 본보기 `USAGE_OUT` · 같은 파일의 다른 시험 · 다른 시험 파일 · 다른 묶음 `Q-624` 의 작업 폴더 |
 | **제공 · 필요** | 제공 없음 · 필요 — `S.classify_quota(..., now=)` · `S._parse_ts` (둘 다 있는 것을 쓴다) |
@@ -30,7 +31,7 @@ tag: t362650287451
 
 ---
 
-## 1. 대기열 `Q-626` — 무엇을 바라나 [Q-626]<!--t357195324575-->
+## 1. 대기열 `Q-626` — 무엇을 바라나
 
 `tests/test_check_surface.py` 의 시험 `TestClassify::test_zero_left_is_exhausted_until_the_later_reset` 이 늘 실패한다.
 본보기 출력 `USAGE_OUT` 의 초기화 시각 «2026-12-16T23:03:08Z» 를 기대값에도 박아 두고, 비교 기준으로는 실제 지금 시각을 쓰기 때문이다.
@@ -102,7 +103,16 @@ tag: t362650287451
 2. 기대값 비교를 `assertEqual` 로 좁히는 것(권고)을 함께 넣을까.
    - 답: **넣는다** — 조정자 AI 세션 승인(위임 «Q-624, Q-626 결정권한 위임(사슬 승인 포함)» 안).
 
+## 7. 결과
+
+- 시험 한 개만 고쳤다 — `now = later - 3600` · `assertEqual(rest, 3600)`(작업 커밋 `fee57abde`) · 계획 밖 파일 없음.
+- 그 파일 56건 · 전체 회귀 통과 3679 · 건너뜀 3 · 예상 실패 1 · 종료 코드 0(2026-12-17).
+- 판 그대로 · 사슬 층 없음 · Phase 없음 · 완료 909차.
+- 계획대로 되지 않은 것은 [결과 보고](walkthrough.md)<!--r623313333542--> 가 갖는다.
+
 ## 변경이력
+
+- **2026-12-17 (4차)** — 닫기 — 7 절 «결과» · 1 절 닻을 완료 909차로 넘김 · `status: closed`(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-17 (3차)** — 계획 승인을 반영했다 — 머리글 «이 걸음» · «승인» · 3 절을 물음 1 의 답 (나)로 고쳐 씀 · 6 절에 답(Claude Opus 5.5 · 작업자 AI 세션).
 

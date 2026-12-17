@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-17 | `v8.355` | [닫힌 계획서의 «대기열» 칸은 그 작업이 닫는 번호만 갖는다](Changelog/change_log_2026-12-17_v8.355_d23_handed_queue.md)<!--r449432240951--> | 규격 `043_task_layers.md`([판정후삭제]<!--r612974380513--> 한 문단) · `050_format.md`(묶음 계획서 «대기열» 칸 한 줄) · `051_checks.md`(`검사 D23` 행) · `D23.closed_work_item_fix` 문구(ko · en) — 검사 로직은 고치지 않았다 |
 | 2026-12-17 | `v8.354` | [흡수한 module 만 루트로 돌려도 맨 위 루트의 사전과 번호를 잃지 않는다](Changelog/change_log_2026-12-17_v8.354_module_root_dicts.md)<!--r476541601407--> | `gen_tags.py`(사전 발견 · 경로를 못 고친 파일 열쇠) · `check_docs.py`(떼어 낸 작업 폴더의 작업공간) — 규격 조각은 고치지 않았다 |
 | 2026-12-16 | `v8.353` | [검사 W4 가 종료한 작업 폴더를 «자리» 로 거둔다](Changelog/change_log_2026-12-16_v8.353_w4_by_place.md)<!--r799835615009--> | `검사 W4` · `검사 W16` — 규격 조각은 고치지 않았다 |
 | 2026-12-16 | `v8.352` | [물음이 생성기의 남은 몫(파일 닻 · 열쇠)으로 실패한다 · 심기를 고른 파일로 좁힌다](Changelog/change_log_2026-12-16_v8.352_generator_leftovers.md)<!--r877974590292--> | `gen_tags --check`(`check_all` 10단계) · `gen_tags --plant-anchors --file` · `--plant-anchors --check` |

@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-17
-status: draft
+status: closed
 tag: t275075052018
 ---
 
@@ -14,8 +14,8 @@ tag: t275075052018
 | **대기열** | `Q-610` |
 | **이행** | 체계 [판정후삭제]<!--r612974380513--> |
 | **변경 대상** | `documents/documentation_system/043_task_layers.md` · `documents/documentation_system/051_checks.md` · `documents/documentation_system/050_format.md`(조정자 결정으로 더함) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_d23.py` · `skills/doc-verify/SKILL.md` · 판 — 변경로그 새 파일 · `.doccheck.json`(들이기 차례) |
-| **판** | (들이기 차례 — 묶음 가 다음) · 이행표 «이행 없음» |
-| **상태** | 작업 끝 — 구현 멈춤 승인(조정자 · 위임) · 들이기 기다림 |
+| **판** | `v8.355` · 이행표 «이행 없음» |
+| **상태** | 닫았다 — 907차 · 판 `v8.355` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261217-3` |
 
 ### 조정 기록
@@ -42,8 +42,11 @@ tag: t275075052018
 | 1 | `043_task_layers.md` [판정후삭제]<!--r612974380513--> «부분 완료» 문단 아래 한 문단(본문 표기 판은 들이기 차례) · `051_checks.md` `D23` 행 · 보완(조정자 승인) — 새 문단의 «검사는 칸 안의 말을 «선행 · 부분 · 일부» 말고는 가르지 않는다» · `050_format.md` 묶음 계획서 «대기열» 칸 문단 끝 한 줄 |
 | 2 | `scripts/messages/ko.json` · `en.json` 의 `D23.closed_work_item_fix` · `skills/doc-verify/SKILL.md` `D23` 행 |
 | 3 | `tests/test_check_d23.py` 사례 둘 — `D23` 시험 · 메시지를 읽는 시험 통과 |
+| 4 | 판 `v8.355` — 변경로그 · `.doccheck.json` · 본문 판 표기 둘 · 이행표 «이행 없음» · 생성기(변경로그 색인 · 이행표) |
 
 ## 변경이력
+
+- **2026-12-17 (3차)** — 닫았다 — 907차 · 판 `v8.355` · 본문 판 표기(`043_task_layers.md` 새 문단 · `doc-verify` `D23` 행)(Claude Opus 5.5).
 
 - **2026-12-17 (2차)** — 구현 멈춤 승인(조정자 · 위임)의 보완 둘을 반영했다(Claude Opus 5.5).
 

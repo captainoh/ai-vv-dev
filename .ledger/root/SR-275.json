@@ -1,0 +1,9 @@
+{
+  "alias": "SR-275",
+  "kind": "SR",
+  "space": "root",
+  "branch": "aas-worker-20261217-5",
+  "issued_at": "2026-12-17T18:08:34",
+  "by": "local_3fdff64c-5042-4db5-953c-8472b8ec631b",
+  "purpose": "Q-624 E3 다른 저장소 문서 판정(016_anchor_resolve · SR-131 곁)"
+}

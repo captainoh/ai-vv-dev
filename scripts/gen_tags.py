@@ -424,12 +424,15 @@ def workspace_dicts(root: Path) -> list[Path]:
        품은 저장소 자신의 사전은 빠져, 설계가 «캐시로 내려간다» 고 적은 길이 비었다([SDD_tag_tool §11.5]<!--r877519856652-->).
     🔴 작업공간은 `workspace_of()` 가 푼다 — 떼어 낸 작업 폴더이면 원래 폴더의 부모다([SDD_tag_tool §11.13]<!--r311048614776--> · `Q-373`).
        같은 저장소의 다른 worktree(원래 폴더 포함)의 사전은 뺀다 — 같은 사전이 한 벌 더 잡혀 번호가 겹친다.
+    🔴 다만 내 루트의 «조상» 은 빼지 않는다 (`Q-623` · 2026-12-17) — 흡수한 module 만 루트로 돌리면
+       품은 저장소도 «같은 저장소» 라, 빼면 맨 위와 형제 module 의 사전이 통째로 빠진다.
+       그 사전은 다른 worktree 의 사본이 아니라 내 작업 트리의 원본이다.
     """
     mine = root.resolve()
     ws = workspace_of(root)
     if not ws.is_dir():
         return []
-    others = [t for t in same_repo_trees(root) if t != mine]
+    others = [t for t in same_repo_trees(root) if t != mine and t not in mine.parents]
     seen: dict = {}
     for p in ws.glob("*/" + DOCS + "/**/" + INDEX):
         seen[p.resolve()] = None
@@ -1096,14 +1099,47 @@ def _at(want: str, here: str, prefix: str) -> str:
         posixpath.relpath(want, here) if here else want)
 
 
+def _leaves_root(rel: str, link: str) -> bool:
+    """참조하는 파일(루트 상대 `rel`)에서 본 링크가 루트 «밖» 으로 나가나 — 경로 정규화 하나다(캐시 항목을 가르는 판정과 같은 꼴 · [SDD_tag_tool §11.6]<!--r247762912599-->)."""
+    norm = posixpath.normpath(posixpath.join(posixpath.dirname(rel), link.split("#", 1)[0]))
+    return norm == ".." or norm.startswith("../")
+
+
+def unfixed_file_keys(root: Path, dead: list, away: set) -> tuple[list, list]:
+    """죽은 열쇠 후보에서 «경로를 못 고쳤을 뿐» 인 것과 «판정 보류» 를 가른다 (`Q-622` · [SDD_tag_tool §11.12]<!--r952962551694-->).
+
+    반환은 (알림 · 보류). 나머지는 그대로 죽은 열쇠다.
+    🔴 규격 저장소 사전이나 밖 캐시에서 풀리면 끊긴 것이 아니다 — 형제가 없는 실행(module 만 루트)이 경로를 못 고쳤을 뿐이다.
+       이 루트 · 형제 층은 묻지 않는다 — 경로 맞추기의 재료(`by_file`)가 이미 그 둘이다.
+    🔴 내가 규격 저장소면 규격 층으로 풀지 않는다 — 제 사전이 낡았으면 진짜 죽은 열쇠가 숨는다.
+    🔴 캐시 파일이 «없으면» 루트 밖으로 나가는 열쇠만 보류한다 — 루트 안은 이 루트의 닻으로 판정된다.
+    """
+    try:
+        spec_dict().resolve().relative_to(root.resolve())
+        layers = ("캐시",)                 # 내가 규격 저장소다
+    except ValueError:
+        layers = ("규격 저장소", "캐시")
+    unfixed: list = []
+    for x in dead:
+        m = re.search(r"파일 열쇠 (\d{12})$", x)
+        if m and resolve_one(root, m.group(1), [])[0] in layers:
+            unfixed.append(x)
+    pending: list = []
+    if not (root / DOCS / EXT_INDEX).is_file():
+        pending = [x for x in dead if x in away and x not in unfixed]
+    return unfixed, pending
+
+
 def _relink(line: str, by_file: dict, here: str, dead: list, rel: str,
             by_attach: dict | None = None, attach: bool = False,
-            prefix: str = "") -> list:
+            prefix: str = "", away: set | None = None) -> list:
     """한 줄의 «파일 참조» 경로를 사전에서 다시 채운다. 반환은 edits.
 
     표기는 `[별명](경로)<!--r번호-->` 다 — 경로는 링크 «안», 열쇠는 링크 «밖».
     열쇠가 정본이고 경로는 파생값이다.
     🔴 열쇠를 링크 «안» 에 넣지 않는다 — 넣으면 링크가 깨진다.
+    🔴 못 찾은 열쇠의 링크가 루트 «밖» 으로 나가면 `away` 에 적는다 (`Q-622` · [SDD_tag_tool §11.12]<!--r952962551694-->) —
+       캐시가 없을 때 보류하는 것은 그것뿐이다. 루트 안을 가리키면 이 루트의 닻만으로 판정된다.
     """
     edits = []
     for m in TAG.finditer(line):
@@ -1127,6 +1163,8 @@ def _relink(line: str, by_file: dict, here: str, dead: list, rel: str,
             what = f"{rel}: 파일 열쇠 {m['num']}"
             if what not in dead:
                 dead.append(what)
+            if away is not None and _leaves_root(rel, m["path"]):
+                away.add(what)
             continue
         # 🔴 두 기준을 잇는다 — 사전은 «사전 자리», 링크는 «참조하는 파일 자리» 다.
         new = _at(want, here, prefix)
@@ -1254,7 +1292,8 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
               by_self: dict | None = None,
               diffs: list | None = None,
               only: set | None = None,
-              left: list | None = None) -> tuple[list[str], list[str]]:
+              left: list | None = None,
+              away: set | None = None) -> tuple[list[str], list[str]]:
     """`SYNC_DIRS` 의 절 참조를 사전에 맞춘다. 반환은 (바뀐 파일, 못 찾은 참조).
 
     `diffs` 를 넘기면 참조마다 (파일, 줄, 지금 표기, 맞출 표기)를 모은다 — 물음이 «어디를 어떻게» 를 찍는다
@@ -1322,7 +1361,7 @@ def sync_refs(root: Path, by_sec: dict, by_num: dict,
                   prefix = posixpath.join(*([".."] * up + [DOCS])) if up else DOCS
               # 🔴 부착은 `documents/` 에서만 돈다 — 배포 자산은 제외다(SR-63)
               path_edits = _relink(line, by_file or {}, here, dead, rel,
-                                   by_attach, rel.startswith(DOCS + "/"), prefix)
+                                   by_attach, rel.startswith(DOCS + "/"), prefix, away)
               edits += path_edits
               code = _code_spans(line)
               # 🔴 코드 span 안의 «절 번호» 는 고치되 열쇠는 넣지 않는다(v8.96).
@@ -2521,7 +2560,8 @@ def run_root_body(root: Path, a, siblings: list[Path] | None = None) -> int:
                                 by_self=self_alias_index(root, anchors),
                                 diffs=diffs,
                                 only=getattr(a, "only_sync", None),   # `getattr` — 아래 `refs_only` 와 같은 까닭
-                                left=(left := []))
+                                left=(left := []),
+                                away=(away := set()))
         if a.suggest:
             # 🔴 기계가 읽을 수 있는 형식이다 — AI 가 골라 되돌릴 수 있어야 한다(`DD-DS-11`).
             cands += trace_candidates(root)
@@ -2542,6 +2582,16 @@ def run_root_body(root: Path, a, siblings: list[Path] | None = None) -> int:
         dead = [x for x in dead if x not in held]
         for item in held:
             print(DL.t("gen_tags.held_dup", item=item), file=sys.stderr)
+        # 🔴 «경로를 못 고친» 파일 열쇠는 죽은 열쇠가 아니다 (`Q-622` · [SDD_tag_tool §11.12]<!--r952962551694-->) —
+        #    module 만 루트로 돌리면 형제가 없어 맨 위를 가리키는 열쇠의 경로를 못 고친다.
+        #    규격 · 캐시 층에서 풀리면 알림 · 캐시가 없으면 루트 밖으로 나가는 것만 한 줄로 보류한다.
+        unfixed, pending = unfixed_file_keys(root, dead, away)
+        dead = [x for x in dead if x not in unfixed and x not in pending]
+        for item in unfixed:
+            print(DL.t("gen_tags.unfixed_outside", item=item), file=sys.stderr)
+        if pending:
+            print(DL.t("gen_tags.pending_no_cache", count=len(pending),
+                       cache=f"{DOCS}/{EXT_INDEX}"), file=sys.stderr)
         for item in soft:
             print(DL.t("gen_tags.notice", item=item), file=sys.stderr)
         for item in nested:

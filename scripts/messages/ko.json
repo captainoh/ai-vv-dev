@@ -1303,6 +1303,8 @@
   "gen_tags.counts": "  닻 {anchors} · ID {ids} · 참조 {refs} · 사전 {dicts}",
   "gen_tags.dead": "[gen_tags] 사전에서 못 찾았다: {item}",
   "gen_tags.dead_hint": "  그 절이 사라졌거나 열쇠가 죽었다 — 참조가 가리킬 곳이 없다",
+  "gen_tags.unfixed_outside": "[gen_tags] 경로를 못 고쳤다 — 그 원본이 이 실행의 루트 밖에 있다: {item}",
+  "gen_tags.pending_no_cache": "[gen_tags] 판정 보류 {count}건 — 밖 캐시({cache})가 없어 루트 밖으로 나가는 파일 열쇠가 밖 번호인지 끊긴 것인지 가르지 못한다 · 세지 않는다 — 캐시를 지으면(gen_tags.py --external) 열쇠마다 판정한다",
   "gen_tags.dict_current": "[gen_tags] 이미 최신 (닻 {anchors} · ID {ids} · 참조 {refs} · 사전 {dicts})",
   "gen_tags.dict_stale": "[gen_tags] 사전이 실물과 어긋난다: {path}",
   "gen_tags.dict_updated": "[gen_tags] 사전 갱신: {path}",

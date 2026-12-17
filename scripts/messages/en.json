@@ -1303,6 +1303,8 @@
   "gen_tags.counts": "  anchors {anchors} · IDs {ids} · references {refs} · dictionaries {dicts}",
   "gen_tags.dead": "[gen_tags] not found in the dictionary: {item}",
   "gen_tags.dead_hint": "  that section is gone or the key is dead — the reference has nowhere to point",
+  "gen_tags.unfixed_outside": "[gen_tags] path not fixed — its source is outside this run's roots: {item}",
+  "gen_tags.pending_no_cache": "[gen_tags] {count} pending — no outside cache ({cache}), so file keys leading outside the root cannot be told apart as outside numbers or broken ones · not counted — build the cache (gen_tags.py --external) to judge each key",
   "gen_tags.dict_current": "[gen_tags] already current (anchors {anchors} · IDs {ids} · references {refs} · dictionaries {dicts})",
   "gen_tags.dict_stale": "[gen_tags] dictionary is out of step with the documents: {path}",
   "gen_tags.dict_updated": "[gen_tags] dictionary updated: {path}",

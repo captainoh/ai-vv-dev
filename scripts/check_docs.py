@@ -637,6 +637,7 @@ def _reset_run_caches(on: bool) -> None:
     _RESOLVE_CACHE.clear()
     _WALK_CACHE.clear()
     _D71_REQ_CACHE.clear()
+    _LAYER_CACHE.clear()
     # 🔴 이 모듈의 `lru_cache` 도 함께 비운다 — 그 기억도 문서 내용에서 나온다(`_node_folders` 는
     #    `section_node_dirs` 의 결과를 다시 기억한다). 셋만 비우면 다음 실행이 여전히 낡은 판정을 받는다.
     for v in list(globals().values()):
@@ -852,6 +853,8 @@ def check_unclosed_links(doc: Doc) -> list[Finding]:
 
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+# 링크와 그 바로 뒤의 숨은 열쇠 — 열쇠는 링크 바로 뒤의 `<!--r…-->` 로만 짝짓는다([SDD_tag_tool §11.5]<!--r877519856652-->)
+LINK_KEYED = re.compile(r"\[[^\]]*\]\(([^)]+)\)(?:<!--r(\d{12,})-->)?")
 
 
 def _secret_dest(doc: Doc, href: str, root: Path, docs_dir: Path | None = None) -> Path | None:
@@ -877,7 +880,8 @@ def check_links(doc: Doc, root: Path) -> list[Finding]:
             continue
         # 인라인 코드 안의 링크 예시는 링크가 아니다
         bare = re.sub(r"`[^`]*`", "", line)
-        for target in LINK.findall(bare):
+        for m in LINK_KEYED.finditer(bare):
+            target, key = m.group(1), m.group(2)
             head, sep, frag = target.partition("#")
             t = head.strip()
             if re.match(r"^(https?|mailto|file):", t):
@@ -887,23 +891,61 @@ def check_links(doc: Doc, root: Path) -> list[Finding]:
                                    v1=target.strip()))
             if not t:
                 continue                   # 같은 파일 안 앵커 — 위에서 이미 알렸다
-            dest = resolved(doc.path.parent / t)
-            if dest.exists():
+            kind, src = judge_link(doc, t, key, root)
+            if kind == LINK_OK:
                 continue
-            if _secret_dest(doc, t, root):
-                continue                   # 비밀 참조 — 대상이 없는 것은 «의도된 부재» 다(DD-RM-62)
-            try:
-                dest.relative_to(resolved(root))
-                note = ""
-            except ValueError:
-                # 🔴 종전 단서(«sub repo 단독이면 정상»)를 걷었다 (2026-08-25 · 예정 117).
-                #    목적지가 실재하면 위에서 이미 넘어가므로, 이 자리는 정의상
-                #    «어디에도 없는 경로» 다 — 실측에서 오탐이 10/10 이었고
-                #    그 문구 때문에 진짜 깨진 링크가 묵살됐다.
-                #    대신 «상위에서 같은 꼬리가 사는가» 를 실제로 찾아 근거를 준다.
-                note = _depth_hint(root, t)
+            if kind == LINK_OUTSIDE:
+                out.append(finding(NOTICE_E3, doc.rel, i, t=t, src=src))
+                continue
+            if kind == LINK_PENDING:
+                out.append(finding(PENDING_E3, doc.rel, i, t=t))
+                continue
+            # 🔴 종전 단서(«sub repo 단독이면 정상»)를 걷었다 (2026-08-25 · 예정 117).
+            #    목적지가 실재하면 위에서 이미 넘어가므로, 이 자리는 정의상
+            #    «어디에도 없는 경로» 다 — 실측에서 오탐이 10/10 이었고
+            #    그 문구 때문에 진짜 깨진 링크가 묵살됐다.
+            #    대신 «상위에서 같은 꼬리가 사는가» 를 실제로 찾아 근거를 준다.
+            note = _depth_hint(root, t) if kind == LINK_BROKEN_OUT else ""
             out.append(finding("E3.broken_link", doc.rel, i, note, t=t))
     return out
+
+
+# ── 링크 하나의 갈래 — `E3` 와 `D65` 가 함께 쓴다 ([SR-275]<!--r797912766133--> · [SDD_tag_tool §11.5]<!--r877519856652--> · DD-RM-76) ──
+#   🔴 경로가 루트 «밖» 이고 파일이 없을 때만 열쇠를 해소 흐름에 넣는다 — 루트 안의 끊긴 링크는
+#      열쇠가 어디서 풀리든 깨진 링크다(그 파일은 이 저장소의 것이다).
+#   🔴 층을 합친 집합으로 판정하지 않는다 — 어느 층에서 풀렸는지가 갈래를 정한다([SDD_tag_tool §11.4]<!--r425251845748-->).
+LINK_OK = "ok"                     # 파일이 있다 · 비밀 참조
+LINK_BROKEN_IN = "broken_in"       # 루트 안의 끊긴 링크
+LINK_BROKEN_OUT = "broken_out"     # 루트 밖 — 열쇠가 없거나 (1) · (1b)에서 풀리거나 어디서도 안 풀린다
+LINK_OUTSIDE = "outside"           # 루트 밖 — 열쇠가 (2) 규격 사전 · (3) 밖 캐시에서 풀린다
+LINK_PENDING = "pending"           # 루트 밖 — (1) · (1b) · (2)에서 안 풀리고 밖 캐시 파일이 없다
+
+
+def judge_link(doc: "Doc", t: str, key: str | None, root: Path) -> tuple[str, str]:
+    """링크 경로 하나를 판정한다 — (갈래, 출처). 출처는 `LINK_OUTSIDE` 일 때만 찬다."""
+    dest = resolved(doc.path.parent / t)
+    if dest.exists():
+        return LINK_OK, ""
+    if _secret_dest(doc, t, root):
+        return LINK_OK, ""             # 비밀 참조 — 대상이 없는 것은 «의도된 부재» 다(DD-RM-62)
+    try:
+        dest.relative_to(resolved(root))
+        return LINK_BROKEN_IN, ""
+    except ValueError:
+        pass
+    if not key:
+        return LINK_BROKEN_OUT, ""
+    rs = str(resolved(root))
+    if key in (_local_anchor_numbers(rs) or ()) or key in _sibling_numbers(rs):
+        return LINK_BROKEN_OUT, ""     # (1) · (1b) — 원본이 곁에 있으니 경로를 고칠 수 있다
+    spec, cache = _external_layers(rs)
+    if key in spec:
+        return LINK_OUTSIDE, DL.t("E3.spec_source")
+    if key in cache:
+        return LINK_OUTSIDE, cache[key]
+    if not _has_external_cache(Path(rs)):
+        return LINK_PENDING, ""
+    return LINK_BROKEN_OUT, ""
 
 
 def _depth_hint(root: Path, target: str) -> str:
@@ -4713,7 +4755,14 @@ _DICT_NUM = re.compile(r"^\|\s*[^|]+?\s*\|\s*`(\d{12,})`\s*\|")
 EXTERNAL_CACHE_REL = ("documents", "Tag_external.md")   # 밖 이름 캐시 — `_external_index` 가 읽는 자리
 PENDING_D37 = "D37.pending_no_cache"
 PENDING_R3 = "R3.pending_no_cache"
-PENDING_NAMES = frozenset({PENDING_D37, PENDING_R3})
+PENDING_E3 = "E3.pending_no_cache"      # 경로가 끊긴 루트 밖 링크 — 밖 캐시가 없다([SR-275]<!--r797912766133-->)
+PENDING_D65 = "D65.pending_no_cache"    # 같은 갈래를 `CLAUDE.md` 에서(DD-RM-76)
+PENDING_NAMES = frozenset({PENDING_D37, PENDING_R3, PENDING_E3, PENDING_D65})
+# 🔴 알림 — 세지 않는다 · 링크마다 한 줄 · hook 은 되먹이지 않는다([SDD_tag_tool §11.5]<!--r877519856652-->)
+NOTICE_E3 = "E3.outside_repo"
+NOTICE_D65 = "D65.outside_repo"
+NOTICE_NAMES = frozenset({NOTICE_E3, NOTICE_D65})
+QUIET_NAMES = PENDING_NAMES | NOTICE_NAMES
 
 
 def _has_external_cache(root: Path) -> bool:
@@ -4722,29 +4771,56 @@ def _has_external_cache(root: Path) -> bool:
 
 
 def split_pending(findings: list[Finding]) -> tuple[list[Finding], list[Finding]]:
-    """(세는 지적, 판정 보류) — 보류는 실패에도 기준선에도 안 든다. 부르는 쪽이 `report_pending` 으로 한 줄씩 낸다."""
-    live = [f for f in findings if f.name not in PENDING_NAMES]
-    return live, [f for f in findings if f.name in PENDING_NAMES]
+    """(세는 지적, 판정 보류와 알림) — 둘 다 실패에도 기준선에도 안 든다. 부르는 쪽이 `report_pending` 으로 낸다.
+
+    🔴 모든 입구가 이것으로 거른다 — 전체 · `--file` · `--all-roots` · hook `H2` 의 한 파일 검사([SDD_tag_tool §11.5]<!--r877519856652-->).
+    """
+    live = [f for f in findings if f.name not in QUIET_NAMES]
+    return live, [f for f in findings if f.name in QUIET_NAMES]
 
 
-def report_pending(pending: list[Finding]) -> None:
-    """검사 코드마다 «판정 보류 N 건» 한 줄 — 번호마다 짚지 않는다."""
+def report_pending(pending: list[Finding], file=None) -> None:
+    """알림은 링크마다 한 줄 · 보류는 검사 코드마다 «판정 보류 N 건» 한 줄 — 번호마다 짚지 않는다.
+
+    `file` — `--json` 이면 stderr 로 낸다(기계용 출력의 꼴을 바꾸지 않는다).
+    """
+    out = file or sys.stdout
+    for f in pending:
+        if f.name in NOTICE_NAMES:
+            print(DL.t("check_docs.outside_repo_notice", path=f.path, line=f.line, message=f.message), file=out)
     by_code: dict[str, int] = {}
     for f in pending:
-        by_code[f.code] = by_code.get(f.code, 0) + 1
+        if f.name in PENDING_NAMES:
+            by_code[f.code] = by_code.get(f.code, 0) + 1
     for code, n in sorted(by_code.items()):
-        print(DL.t("check_docs.pending_no_cache", code=code, count=n, cache="/".join(EXTERNAL_CACHE_REL)))
+        print(DL.t("check_docs.pending_no_cache", code=code, count=n, cache="/".join(EXTERNAL_CACHE_REL)), file=out)
 
 
 def _external_index(root: Path) -> set:
-    """밖에서 풀리는 번호 — 1층 규격 사전 + 2층 캐시.
+    """밖에서 풀리는 번호 — 1층 규격 사전 + 2층 캐시(층을 합친 집합 — «풀리나» 만 묻는 자리가 쓴다).
+
+    🔴 «어느 층에서» 풀렸나가 갈래를 정하는 자리(`judge_link`)는 이것을 쓰지 않는다 — `_external_layers` 를 쓴다.
+    """
+    spec, cache = _external_layers(str(root))
+    return set(spec) | set(cache)
+
+
+_LAYER_CACHE: dict = {}
+
+
+def _external_layers(root_str: str) -> tuple[frozenset, dict]:
+    """(1층 규격 사전 번호, 2층 캐시 번호 → 출처) — 실행 안에서는 루트마다 한 번 짓는다([SDD_tag_tool §11.5]<!--r877519856652-->).
 
     🔴 1층은 «도구 자기 자리» 에서 얻는다 — 설정을 두지 않는다([SR-84]).
        그 저장소가 없으면 이 파일 자체가 없으므로 «없을 때» 를 다루지 않는다.
+    🔴 실행 밖(시험이 함수를 바로 부를 때)에서는 매번 읽는다 — 그 사이 캐시 파일이 생길 수 있다.
     """
-    nums: set = set()
+    if _CACHE_ON and root_str in _LAYER_CACHE:
+        return _LAYER_CACHE[root_str]
+    spec_nums: set = set()
+    cache: dict = {}
     spec = Path(__file__).resolve().parent.parent / "documents" / "Tag.md"
-    for src in (spec, root / "documents" / "Tag_external.md"):
+    for src, is_spec in ((spec, True), (Path(root_str).joinpath(*EXTERNAL_CACHE_REL), False)):
         if not src.is_file():
             continue
         try:
@@ -4753,9 +4829,17 @@ def _external_index(root: Path) -> set:
             continue
         for line in text.replace(chr(13) + chr(10), chr(10)).split(chr(10)):
             m = _DICT_NUM.match(line)
-            if m:
-                nums.add(m.group(1))
-    return nums
+            if not m:
+                continue
+            if is_spec:
+                spec_nums.add(m.group(1))
+            else:
+                cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                cache[m.group(1)] = cells[2] if len(cells) > 2 else ""   # 별명 | 번호 | 출처 | 파일 | 절
+    got = (frozenset(spec_nums), cache)
+    if _CACHE_ON:
+        _LAYER_CACHE[root_str] = got
+    return got
 
 
 SECRET_REF = re.compile(r"\]\(([^)\s]+)\)<!--r(\d{12,})-->")   # 경로가 붙은 참조 — 경로로 비밀을 가른다
@@ -9239,11 +9323,17 @@ def check_root_instruction(root: Path, docs: str = "documents") -> list[Finding]
         if doc.in_fence[i - 1]:
             continue
         bare = re.sub(r"`[^`]*`", "", line)
-        for target in LINK.findall(bare):
-            t = target.partition("#")[0].strip()
+        for m in LINK_KEYED.finditer(bare):
+            t = m.group(1).partition("#")[0].strip()
             if not t or re.match(r"^(https?|mailto|file):", t):
                 continue                # 같은 파일 안 · 바깥 주소 — 이 검사 밖이다
-            if not resolved(path.parent / t).exists():
+            # 🔴 `E3` 와 같은 갈래다 — 루트 밖이라 열리지 않는 링크의 알림 · 보류도 같다(DD-RM-76 · [SR-275]<!--r797912766133-->)
+            kind, src = judge_link(doc, t, m.group(2), root)
+            if kind == LINK_OUTSIDE:
+                out.append(finding(NOTICE_D65, doc.rel, i, t=t, src=src))
+            elif kind == LINK_PENDING:
+                out.append(finding(PENDING_D65, doc.rel, i, t=t))
+            elif kind != LINK_OK:
                 out.append(finding("D65.target_missing", doc.rel, i, DL.t("D65.target_missing_why"), t=t))
         for m in re.finditer(r"<!--r(\d{12,})-->", bare):
             if known is None:
@@ -10652,6 +10742,7 @@ def main() -> int:
             print(json.dumps({"roots": [
                 {"base": str(b), "findings": _json_rows(fs, hs)} for b, fs, hs in rows]},
                 ensure_ascii=False, indent=2))
+            report_pending(pend, file=sys.stderr)
         else:
             report_roots(root, args.docs, [(b, fs) for b, fs, _ in rows], subtrees)
             for base, fs, hs in rows:
@@ -10675,6 +10766,7 @@ def main() -> int:
     findings, held = split_held(held_root, findings)
     if args.json:
         print(json.dumps(_json_rows(findings, held), ensure_ascii=False, indent=2))
+        report_pending(pending, file=sys.stderr)     # 🔴 알림 · 보류 줄은 stderr 로 — json 꼴은 그대로([SDD_tag_tool §11.5]<!--r877519856652-->)
     else:
         report(findings, root, args.docs, len(held))
         report_held(held, held_root)

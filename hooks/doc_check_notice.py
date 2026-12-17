@@ -63,7 +63,7 @@ def _m(name: str, /, **values: object) -> str:
 
 try:
     from check_docs import (LANG_EXTS, Thresholds, bind_languages, load, run_one,  # noqa: E402
-                            source_file_keys, source_file_refs, split_held, src_dirs,
+                            source_file_keys, source_file_refs, split_held, split_pending, src_dirs,
                             testing_dirs)
 except Exception as e:                                        # 검사기를 못 찾으면 관여하지 않는다
     print(_m("H2.engine_load_failed", error=e), file=sys.stderr)
@@ -521,6 +521,9 @@ def main() -> int:
         findings = run_one(root, target, Thresholds.load(root, {}), is_new=is_new)
         # 🔴 안 밟은 판의 규칙을 편집마다 조르지 않는다([SDD_RM §5.9]<!--r731524318750-->). 표지는 `check_all` · `check_docs` 가 낸다.
         findings = split_held(root, findings)[0]
+        # 🔴 알림 · 판정 보류는 되먹이지 않는다 — 세는 지적이 아니다(`E3` 의 밖 갈래 · [SDD_tag_tool §11.5]<!--r877519856652-->).
+        #    `FEEDBACK_PREFIX` 가 «E» 를 담아 거르지 않으면 «다른 저장소의 문서» 알림이 «손볼 것» 으로 나간다.
+        findings = split_pending(findings)[0]
     except Exception as e:
         print(_m("H2.check_failed", error=e), file=sys.stderr)
         findings = []                              # 🔴 환기는 검사와 «따로» 선다(SR-40)

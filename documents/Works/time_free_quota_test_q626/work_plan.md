@@ -12,7 +12,7 @@ tag: t362650287451
 |------|------|
 | **대기열** | `Q-626` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `86576e125` 의 `documents/Project_Task.md` 62행이 갖는다 |
 | **이 걸음** | 계획 — 다음 멈춤 «Q-626 계획 승인» |
-| **승인** | (기다림) |
+| **승인** | (기다림) — 결정 몫은 조정자 AI 세션(위임 · 사람의 원문 2026-12-17 «Q-624, Q-626 결정권한 위임(사슬 승인 포함)» · 조정자 전달) · 조정자의 확인과 결론 없는 확인이 어긋나면 사람에게 올라간다 |
 | **변경 대상** | 계획 단계 — `documents/Works/time_free_quota_test_q626/work_plan.md` · `documents/Works/time_free_quota_test_q626/work_task.md` · `documents/Works/time_free_quota_test_q626/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-626` 행 지움) |
 | **변경 대상** | 작업 단계 — `tests/test_check_surface.py`(시험 한 개의 몸통 넷째 줄까지 · 3 절) |
 | **변경 대상** | 닫기 — 이 폴더의 작업 문서 셋 · `Q-626` 닻을 가리키는 곳 0건(2026-12-17 `gen_tags.py --context r357195324575` 조회) — 닫기 직전에 다시 조회한다 |

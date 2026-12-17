@@ -11,7 +11,7 @@ tag: t463413089305
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-627` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `11259042e` 의 `documents/Project_Task.md` 61행이 갖는다 |
-| **이 걸음** | 사슬 층 — 다음 멈춤 «Q-627 SDD 멈춤»(`OCD` · `SyRS` 는 고칠 것 없음) |
+| **이 걸음** | 작업 단계 끝 — 다음 멈춤 들이기 단계 직전 · `SDD` 는 사람 답 «Q-627 SDD 둘 다 (A)» 로 커밋(`22b310c93`) |
 | **승인** | 계획 — 조정자 AI 세션이 위임으로 승인(2026-12-18 · 보완 여섯 반영 · 10 절) |
 | **변경 대상** | 계획 단계 — `documents/Works/d65_key_side_q627/work_plan.md` · `documents/Works/d65_key_side_q627/work_task.md` · `documents/Works/d65_key_side_q627/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-627` 행 지움)<br>작업 단계 · 닫기 — 9 절이 갖는다 |
 | **진척** | [work_task.md](work_task.md)<!--r113885971937--> · 결과는 [walkthrough](walkthrough.md)<!--r419455724462--> |
@@ -186,7 +186,7 @@ tag: t463413089305
 - 규격(사슬 밖): `documents/documentation_system/051_checks.md`(D65 행)
 - Feature: `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_338.md` · 그 `feature_plan.md`(날짜 · Phase 줄) · Phase 색인(생성기)
 - 작업 문서: 이 폴더의 셋
-- 메시지: 새 이름을 만들지 않는다 — `D65.pending_no_cache` 는 이미 있다. 문구가 열쇠에 맞지 않으면 `scripts/messages/ko.json` · `en.json` 을 더한다(그때 계획을 먼저 고친다)
+- 메시지: `scripts/messages/ko.json` · `en.json` — SDD 멈춤의 사람 답 «Q-627 SDD 둘 다 (A)» 로 새 하위 이름 `D65.private_anchor_missing` 이 생겨 그 문구를 더한다(2026-12-18 · 작업 단계 전에 이 줄을 고쳤다) · 보류는 있는 이름 `D65.pending_no_cache` 를 쓴다
 
 **닫기 · 들이기 변경 대상** — `documents/Project_Task.md`(«진행 중» 줄 지움) · 완료 이력 항목과 그 범위 색인 · 판을 올리면 체계 변경이력 파일 · 색인 · 이행표 · 생성기 산출(Tag 사전 · Phase 색인 · 추적표) · 신선도 기준선(사람이 읽고 한 짝씩)
 
@@ -207,6 +207,8 @@ tag: t463413089305
 보완 여섯 (가) ~ (바)를 5 · 6 · 9 절에 넣었다 — (가) 5 절 5 · (나) 5 절 4 · (다) 5 절 3(그대로) · (라) 5 절 시험 · (마) 6 절 · (바) 5 절 6.
 
 ## 변경이력
+
+- **2026-12-18 (4차)** — 9 절 메시지 줄 — SDD 사람 답으로 새 하위 이름이 생겨 `ko.json` · `en.json` 을 변경 대상에 넣었다(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-18 (3차)** — 계획 승인(조정자 · 위임)과 보완 여섯 (가) ~ (바)를 넣었다 — 5 절 4 ~ 6 · 시험 표 · 6 · 8 · 9 · 10 절 · 머리글 표(Claude Opus 5.5 · 작업자 AI 세션).
 

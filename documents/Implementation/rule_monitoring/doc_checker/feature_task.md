@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-17
+updated: 2026-12-18
 status: draft
 entrypoint: directory
 tag: t344324237103
@@ -267,6 +267,7 @@ tag: t344324237103
 | 335 | [`검사 W4` 를 «자리» 로 · 진입점 없는 흡수 module 의 단위를 `검사 W16` 이 맨 위에서 묻는다 (2026-12-16)](feature_task/phase_335.md)<!--r690904517522--> | 🟢 |
 | 336 | [딸린 worktree 규칙은 그 «맨 위» 에만 · 안의 module 루트는 부모 한 겹 (2026-12-17)](feature_task/phase_336.md)<!--r808302866872--> | 🟢 |
 | 337 | [루트 밖이라 열리지 않는 링크를 숨은 열쇠로 가른다 (`E3` · `D65`) (2026-12-17)](feature_task/phase_337.md)<!--r366197533435--> | 🟢 |
+| 338 | [`CLAUDE.md` 의 열쇠를 문서 쪽 참조와 같은 층으로 푼다 (`D65`) (2026-12-18)](feature_task/phase_338.md)<!--r991302757555--> | 🟡 |
 
 ## 변경이력
 

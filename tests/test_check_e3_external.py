@@ -145,12 +145,81 @@ def test_D65_루트_밖_링크가_다른_저장소로_풀리면_알림이다(tmp
 
 
 def test_D65_캐시가_없으면_링크는_보류다(tmp_path: Path) -> None:
-    """링크 쪽만 잰다 — 열쇠 쪽(`D65.section_key_unresolved` · 캐시 없을 때 보류 없음)은 이 요구 밖이라 그대로다."""
+    """링크 쪽이 해소 흐름에 넣은 열쇠는 열쇠 쪽이 다시 재지 않는다 — 보류 하나뿐이다(`Q-627` · DD-RM-76)."""
     root = _repo(tmp_path, cache=False)
     names = _names(_d65(root, f"[x](../other/documents/x.md)<!--r{UNKNOWN_KEY}-->"))
-    assert C.PENDING_D65 in names and "D65.target_missing" not in names
+    assert names == [C.PENDING_D65]
 
 
 def test_D65_대조군_열쇠가_없으면_끊긴_길이다(tmp_path: Path) -> None:
     root = _repo(tmp_path, cache=True)
     assert _names(_d65(root, "[x](../other/documents/x.md)")) == ["D65.target_missing"]
+
+
+# ── 검사 D65 의 열쇠 쪽 — 문서 쪽 참조와 같은 층 (`Q-627` · DD-RM-76 · SDD_tag_tool §11.5) ──
+
+SIB_KEY = "246824682468"          # 형제 루트에만 심긴 파일 닻
+
+
+def test_D65_형제_루트에서만_풀리는_맨_열쇠는_조용하다(tmp_path: Path) -> None:
+    root = _repo(tmp_path, cache=True)
+    sib = tmp_path / "sib"
+    _w(sib / "documents" / "s.md", "---" + LF + "type: reference" + LF + "updated: 2026-12-18" + LF
+       + "status: draft" + LF + f"tag: t{SIB_KEY}" + LF + "---" + LF + LF + "# 형제" + LF)
+    C.set_run_roots([root, sib])
+    assert _d65(root, f"[형제 문서]<!--r{SIB_KEY}--> 를 본다") == []
+
+
+def test_D65_캐시가_없으면_맨_열쇠는_보류다(tmp_path: Path) -> None:
+    root = _repo(tmp_path, cache=False)
+    assert _names(_d65(root, f"[어느 절]<!--r{UNKNOWN_KEY}--> 을 본다")) == [C.PENDING_D65]
+
+
+def test_D65_대조군_캐시가_있으면_맨_열쇠는_운다(tmp_path: Path) -> None:
+    root = _repo(tmp_path, cache=True)
+    assert _names(_d65(root, f"[어느 절]<!--r{UNKNOWN_KEY}--> 을 본다")) == ["D65.section_key_unresolved"]
+
+
+def test_D65_대조군_루트_안_링크의_틀린_열쇠는_운다(tmp_path: Path) -> None:
+    """루트 안의 링크는 링크 쪽이 열쇠를 쓰지 않았으므로 열쇠 쪽이 그대로 잰다."""
+    root = _repo(tmp_path, cache=True)
+    assert _names(_d65(root, f"[b](documents/b.md)<!--r{UNKNOWN_KEY}-->")) == ["D65.section_key_unresolved"]
+
+
+def test_D65_대조군_루트_안_끊긴_링크의_열쇠도_잰다(tmp_path: Path) -> None:
+    root = _repo(tmp_path, cache=True)
+    names = _names(_d65(root, f"[없음](documents/none.md)<!--r{UNKNOWN_KEY}-->"))
+    assert names == ["D65.target_missing", "D65.section_key_unresolved"]
+
+
+def test_D65_자기_문서의_파일_닻_열쇠는_풀린다(tmp_path: Path) -> None:
+    root = _repo(tmp_path, cache=True)
+    assert _d65(root, f"[b](documents/b.md)<!--r{LOCAL_KEY}-->") == []
+
+
+SECRET = "documents/secret/level_1/s.md"
+SECRET_KEY = "135713571357"
+
+
+def test_D65_대상이_없는_비밀_참조는_조용하다(tmp_path: Path) -> None:
+    root = _repo(tmp_path, cache=True)
+    assert _d65(root, f"[비밀]({SECRET})<!--r{SECRET_KEY}--> · [비밀]({SECRET})") == []
+
+
+def test_D65_비밀_대상에_닻이_없으면_D65_코드로_운다(tmp_path: Path) -> None:
+    root = _repo(tmp_path, cache=True)
+    _w(root / SECRET, FM)
+    got = _d65(root, f"[비밀]({SECRET})<!--r{SECRET_KEY}-->")
+    assert _names(got) == ["D65.private_anchor_missing"] and SECRET_KEY in got[0].message
+
+
+def test_D65_비밀_대상에_닻이_있으면_조용하다(tmp_path: Path) -> None:
+    root = _repo(tmp_path, cache=True)
+    _w(root / SECRET, FM.replace("status: draft", f"status: draft{LF}tag: t{SECRET_KEY}"))
+    assert _d65(root, f"[비밀]({SECRET})<!--r{SECRET_KEY}-->") == []
+
+
+def test_E3_문서_안_비밀_링크는_그대로다(tmp_path: Path) -> None:
+    """`judge_link` 에 기준 폴더 인자를 더했어도 `E3` 는 넘기지 않는다 — 대상 없는 비밀 참조는 전과 같이 조용하다."""
+    root = _repo(tmp_path, cache=True)
+    assert _links(root, f"[비밀](../secret/level_1/s.md)<!--r{SECRET_KEY}-->") == []

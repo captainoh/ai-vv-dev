@@ -51,7 +51,9 @@ def test_D65_없는_문서를_가리키면_그_줄이_뜬다(tmp_path: Path):
 
 
 def test_D65_풀리지_않는_열쇠가_뜬다(tmp_path: Path):
+    """밖 캐시 파일이 있어야(비어 있어도) 번호마다 운다 — 없으면 보류다(`Q-627` · DD-RM-76)."""
     root = _adopted(tmp_path)
+    _w(root / "documents" / "Tag_external.md", ["| 별명 | 번호 |", "|---|---|"])
     _w(root / "CLAUDE.md", ["# 지침", "", "[어느 절]<!--r999999999999--> 을 본다"])
     got = _d65(root)
     assert len(got) == 1 and "r999999999999" in got[0].message

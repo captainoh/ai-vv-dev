@@ -921,12 +921,17 @@ LINK_OUTSIDE = "outside"           # 루트 밖 — 열쇠가 (2) 규격 사전 
 LINK_PENDING = "pending"           # 루트 밖 — (1) · (1b) · (2)에서 안 풀리고 밖 캐시 파일이 없다
 
 
-def judge_link(doc: "Doc", t: str, key: str | None, root: Path) -> tuple[str, str]:
-    """링크 경로 하나를 판정한다 — (갈래, 출처). 출처는 `LINK_OUTSIDE` 일 때만 찬다."""
+def judge_link(doc: "Doc", t: str, key: str | None, root: Path,
+               docs_dir: Path | None = None) -> tuple[str, str]:
+    """링크 경로 하나를 판정한다 — (갈래, 출처). 출처는 `LINK_OUTSIDE` 일 때만 찬다.
+
+    `docs_dir` — 비밀 참조를 알아볼 문서 루트. 안 주면 그 문서가 든 첫 폴더다(`_secret_dest`).
+    🔴 저장소 루트의 파일(`CLAUDE.md`)은 든 폴더가 없어 꼭 준다 — 안 주면 비밀 판정이 늘 서지 않는다(DD-RM-76).
+    """
     dest = resolved(doc.path.parent / t)
     if dest.exists():
         return LINK_OK, ""
-    if _secret_dest(doc, t, root):
+    if _secret_dest(doc, t, root, docs_dir):
         return LINK_OK, ""             # 비밀 참조 — 대상이 없는 것은 «의도된 부재» 다(DD-RM-62)
     try:
         dest.relative_to(resolved(root))
@@ -9317,31 +9322,53 @@ def check_root_instruction(root: Path, docs: str = "documents") -> list[Finding]
     if not path.is_file():
         return [finding("D65.no_session_file", ROOT_INSTRUCTION, 0, DL.t("D65.no_session_file_why"))]
     doc = load(path, root)
-    known = None
+    docs_dir = root / docs              # 비밀 참조는 그 루트의 `documents/` 를 기준으로 경로로 알아본다(DD-RM-76)
+    rs = str(resolved(root))
+    known: frozenset | None = None
+    looked = False
     out: list[Finding] = []
     for i, line in enumerate(doc.lines, 1):
         if doc.in_fence[i - 1]:
             continue
         bare = re.sub(r"`[^`]*`", "", line)
+        held: set[int] = set()          # 링크 쪽이 해소 흐름에 넣은 열쇠의 자리 — 열쇠 쪽은 다시 재지 않는다
+        secret: dict[int, Path] = {}    # 비밀 참조 링크의 열쇠 자리 → 대상
         for m in LINK_KEYED.finditer(bare):
             t = m.group(1).partition("#")[0].strip()
             if not t or re.match(r"^(https?|mailto|file):", t):
                 continue                # 같은 파일 안 · 바깥 주소 — 이 검사 밖이다
+            key = m.group(2)
+            if key and (sd := _secret_dest(doc, t, root, docs_dir)):
+                secret[m.start(2)] = sd
             # 🔴 `E3` 와 같은 갈래다 — 루트 밖이라 열리지 않는 링크의 알림 · 보류도 같다(DD-RM-76 · [SR-275]<!--r797912766133-->)
-            kind, src = judge_link(doc, t, m.group(2), root)
+            kind, src = judge_link(doc, t, key, root, docs_dir)
+            if key and kind in (LINK_OUTSIDE, LINK_PENDING, LINK_BROKEN_OUT):
+                held.add(m.start(2))    # 경로가 루트 밖이고 파일이 없어 열쇠를 이미 봤다
             if kind == LINK_OUTSIDE:
                 out.append(finding(NOTICE_D65, doc.rel, i, t=t, src=src))
             elif kind == LINK_PENDING:
                 out.append(finding(PENDING_D65, doc.rel, i, t=t))
             elif kind != LINK_OK:
                 out.append(finding("D65.target_missing", doc.rel, i, DL.t("D65.target_missing_why"), t=t))
+        # 🔴 열쇠는 문서 쪽 참조와 같은 층으로 푼다 — 닻 자리 · 형제 루트 · 규격 사전 · 밖 캐시(DD-RM-76 · [SDD_tag_tool §11.5]<!--r877519856652-->)
         for m in re.finditer(r"<!--r(\d{12,})-->", bare):
-            if known is None:
-                known = set(_anchor_numbers(root)) | _external_index(root)
-            if m.group(1) not in known:
+            num = m.group(1)
+            if m.start(1) in held:
+                continue
+            if m.start(1) in secret:    # 사전을 쓰지 않고 그 파일 하나에서 닻을 찾는다 — 대상이 없으면 침묵(DD-RM-62)
+                if _secret_ref_anchor(doc.rel, i, num, secret[m.start(1)]):
+                    out.append(finding("D65.private_anchor_missing", doc.rel, i,
+                                       DL.t("D65.private_anchor_missing_why"), v1=num))
+                continue
+            if not looked:
+                known, looked = _resolvable_numbers(rs), True
+            if known is None or num in known:
+                continue                # 닻 자리가 없으면 판정하지 않는다(`R3` 와 같다)
+            if _has_external_cache(Path(rs)):
                 out.append(finding("D65.section_key_unresolved", doc.rel, i,
-                                   DL.t("D65.section_key_unresolved_why"),
-                                   v1=m.group(1)))
+                                   DL.t("D65.section_key_unresolved_why"), v1=num))
+            else:
+                out.append(finding(PENDING_D65, doc.rel, i, t=f"r{num}"))
     return out
 
 

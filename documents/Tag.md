@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-12-17
+updated: 2026-12-18
 status: reviewed
 tag: t299259570106
 ---
@@ -1019,9 +1019,10 @@ tag: t299259570106
 | Q-621 | `105551071714` | Q-621 |  | 수동 | [entry_2026-12-17_q621_module_entry_gap.md](Project_Task/completed_901_930/entry_2026-12-17_q621_module_entry_gap.md) | (파일) | 3 |
 | Q-622 | `389938708923` | Q-622 |  | 수동 | [entry_2026-12-17_q622_q623_module_root_dicts.md](Project_Task/completed_901_930/entry_2026-12-17_q622_q623_module_root_dicts.md) | (파일) | 0 |
 | Q-623 | `663807317767` | Q-623 |  | 수동 | [entry_2026-12-17_q622_q623_module_root_dicts.md](Project_Task/completed_901_930/entry_2026-12-17_q622_q623_module_root_dicts.md) | 906차 · 2026-12-17 — 흡수한 module 만 … | 0 |
-| Q-624 | `955407937162` | Q-624 |  | 수동 | [entry_2026-12-17_q624_module_external_link.md](Project_Task/completed_901_930/entry_2026-12-17_q624_module_external_link.md) | (파일) | 2 |
+| Q-624 | `955407937162` | Q-624 |  | 수동 | [entry_2026-12-17_q624_module_external_link.md](Project_Task/completed_901_930/entry_2026-12-17_q624_module_external_link.md) | (파일) | 3 |
 | Q-625 | `883456230350` | Q-625 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | Q-626 | `357195324575` | Q-626 |  | 수동 | [entry_2026-12-17_q626_time_free_quota_test.md](Project_Task/completed_901_930/entry_2026-12-17_q626_time_free_quota_test.md) | (파일) | 0 |
+| Q-627 | `482065043781` | Q-627 |  | 수동 | [Project_Task.md](Project_Task.md) | 2. 예정 | 0 |
 | README | `230848911510` |  |  | 수동 | [README.md](README.md) | (파일) | 56 |
 | README | `489237488650` |  |  | 수동 | [README.md](Works/README.md) | (파일) | 0 |
 | README | `616108860493` |  |  | 수동 | [README.md](Analysis/code_map/README.md) | (파일) | 12 |
@@ -1327,7 +1328,7 @@ tag: t299259570106
 | SR-272 | `170968611060` | SR-272 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-272 · 흡수한 module 안에 둔 작업은 그 mo… | 28 |
 | SR-273 | `796313385395` | SR-273 |  | 수동 | [012_tag_dictionary.md](SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md) | SR-273 · 도구가 고칠 닻과 열쇠가 남아 있으면 커밋 … | 19 |
 | SR-274 | `571418383840` | SR-274 |  | 수동 | [012_tag_dictionary.md](SyRS/000_SyRS_ai_agent_skills/012_tag_dictionary.md) | SR-274 · 파일 닻을 심는 일을 사람이 고른 파일 안으… | 17 |
-| SR-275 | `797912766133` | SR-275 |  | 수동 | [016_anchor_resolve.md](SyRS/000_SyRS_ai_agent_skills/016_anchor_resolve.md) | SR-275 · 열리지 않는 링크의 열쇠가 «다른 저장소» … | 21 |
+| SR-275 | `797912766133` | SR-275 |  | 수동 | [016_anchor_resolve.md](SyRS/000_SyRS_ai_agent_skills/016_anchor_resolve.md) | SR-275 · 열리지 않는 링크의 열쇠가 «다른 저장소» … | 22 |
 | SR-28 | `760533883870` | SR-28 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-28 · 판단이 필요한 위반을 기계가 «판정»하지 않는다 | 243 |
 | SR-29 | `499982228672` | SR-29 |  | 수동 | [030_boundary.md](SyRS/000_SyRS_ai_agent_skills/030_boundary.md) | SR-29 · MCP 서버 등록을 Claude 밖 CLI 로… | 17 |
 | SR-30 | `880583194675` | SR-30 |  | 수동 | [010_watch_alarms.md](SyRS/000_SyRS_ai_agent_skills/011_compliance_watch/010_watch_alarms.md) | SR-30 · 문서 사이의 연쇄 갱신 누락을 알린다 | 94 |
@@ -3380,7 +3381,7 @@ tag: t299259570106
 | phase_334 | `443016959126` |  |  | 수동 | [phase_334.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_334.md) | (파일) | 5 |
 | phase_335 | `690904517522` |  |  | 수동 | [phase_335.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_335.md) | (파일) | 5 |
 | phase_336 | `808302866872` |  |  | 수동 | [phase_336.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_336.md) | (파일) | 6 |
-| phase_337 | `366197533435` |  |  | 수동 | [phase_337.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_337.md) | (파일) | 8 |
+| phase_337 | `366197533435` |  |  | 수동 | [phase_337.md](Implementation/rule_monitoring/doc_checker/feature_task/phase_337.md) | (파일) | 9 |
 | phase_34 | `547221986898` |  |  | 수동 | [phase_34.md](Implementation/rule_monitoring/spec_layer/feature_task/phase_34.md) | (파일) | 2 |
 | phase_34 | `724702229824` |  |  | 수동 | [phase_34.md](Implementation/tag_tool/gen_tags/feature_task/phase_34.md) | (파일) | 2 |
 | phase_35 | `859660139813` |  |  | 수동 | [phase_35.md](Implementation/tag_tool/gen_tags/feature_task/phase_35.md) | (파일) | 4 |

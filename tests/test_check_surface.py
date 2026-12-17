@@ -551,11 +551,12 @@ class TestClassify(_QuotaBase):
         self.assertIn("Weekly=73%", usage)
 
     def test_zero_left_is_exhausted_until_the_later_reset(self):
-        now = _time.time()
+        # 실제 지금 시각을 쓰지 않는다 — 늦은 초기화보다 한 시간 앞에 고정한다(Q-626)
+        later = S._parse_ts("2026-12-16T23:03:08Z")
+        now = later - 3600
         v, rest, _ = S.classify_quota(self.usage_cmd(0, 0), "Gemini Models", self.hit(), now=now)
         self.assertEqual(v, "exhausted")
-        later = S._parse_ts("2026-12-16T23:03:08Z")
-        self.assertAlmostEqual(rest, int(later - now), delta=2)
+        self.assertEqual(rest, 3600)
 
     def test_no_config_cannot_tell_and_keeps_the_old_path(self):
         """🔴 설정이 없으면 종전 길 — «Resets in», 없으면 기본 쉼 시간(설정 전 장치의 동작이 안 바뀐다)."""

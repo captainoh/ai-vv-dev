@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-11
+updated: 2026-12-17
 status: draft
 tag: t682138365086
 source:
@@ -170,6 +170,8 @@ skills/
 ---
 
 ## 변경이력
+
+- **2026-12-17** — Phase 323 닫음(`Q-609`) — `doc-coordinate` · `worker_side.md` 에 «조정자 판정:» 줄과 «놓침:» 줄(설계 [DD-SK-02]<!--r519361379610--> · [DD-SK-07]<!--r810316584678--> — `implements` 에 이미 있다) · 판 그대로 · 완료 908차(Claude Opus 5.5).
 
 - **2026-12-11** — [Phase 319](feature_task/phase_319.md)<!--r340217086494--> 를 열고 닫았다 — `doc-seed` 가 첫 검사 결과를 읽은 뒤 경고 기준선을 굳히는 걸음(대기열 `Q-589` · 설계 [심기절차]<!--r230790445721-->) · 완료 878차(Claude Opus 5.5).
 

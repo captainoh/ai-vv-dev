@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-17
-status: draft
+status: closed
 tag: t346970040768
 ---
 
@@ -15,9 +15,9 @@ tag: t346970040768
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-609` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `82961ad01` 의 `documents/Project_Task.md` 60행이 갖는다 |
-| **이 걸음** | 작업 단계 끝(`SDD` 층 `80e9dbbf9` · skill 층 Phase 323) — 다음은 들이기 단계 |
+| **이 걸음** | 닫았다 — 908차 · 판 그대로(`v8.355` · 안 올림) · 결과는 11 절 |
 | **승인** | 2026-12-17 · 사람 «둘 다 권고대로»(조정자 전달 — 조정자 물음 «Q-610 과 Q-609 계획을 둘 다 권고대로 승인할까요» 의 답 · Q-609 권고는 «다섯 다 권고대로» 와 보완 두 줄) — 물음 1 (가) · 2 (가) · 3 (가) · 4 (가) · 5 (가).<br>그 뒤 위임(2026-12-17 · 조정자 전달) — 사람 «Q-610, Q-609 의 권한위임(사슬문서 검토 포함) 함.» · 맡긴 범위: 이 묶음의 멈춤과 사슬 문서 승인(«Q-609 SDD 멈춤» 포함 — 조정자 AI 세션이 결론 없는 확인을 거쳐 승인하고, 어긋나면 사람에게 올린다) · 위임 밖: 되돌릴 수 없는 명령 · 가지 삭제 · 다른 저장소 · 대기열 `Q-624` |
-| **변경 대상** | 계획 단계 — `documents/Works/coordinator_review_measure_q609/work_plan.md` · `documents/Works/coordinator_review_measure_q609/work_task.md` · `documents/Works/coordinator_review_measure_q609/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-609` 행 지움).<br>`SDD` 층 — `documents/SDD/030_SDD_skills/055_coordinate.md`(`DD-SK-02` · `DD-SK-07`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · 신선도 기준선 `documents/.doc_provenance.json`(층 뒤 한 번).<br>skill — `skills/doc-coordinate/SKILL.md`([doc-coordinate §5]<!--r862927422525--> · [doc-coordinate §6]<!--r261081563959-->) · `skills/doc-work/references/worker_side.md`(«지시를 받았다» 행 · 새 행 «놓침을 찾았다»).<br>Phase(물음 4 (가)) — 새 `documents/Implementation/skills/doc_procedure/feature_task/phase_323.md` · 생성물 `documents/Implementation/skills/doc_procedure/feature_task.md`.<br>닫기 · 들이기 — 이 폴더 셋 · `documents/Project_Task.md`(«진행 중» 지움 · 측정 회차 새 대기열 행 `Q-625` — 물음 5) · 새 완료 항목 `documents/Project_Task/completed_<구간>/entry_<날짜>_q609_coordinator_review_measure.md` · 그 구간 색인 · 생성물 `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md` — 완료 항목의 자리와 구간은 들이기 때 생성기가 정한다 · `Q-609` 닻(`726767760241`)을 가리키는 곳 `documents/Project_Task/completed_871_900/entry_2026-12-13_q608_coordinator_report_review.md` · `documents/Works/coordinator_report_review_q608/walkthrough.md`(닫기에서 닻이 파일 닻이 되면 `--sync-refs` 가 경로를 붙인다 — 2026-12-17 `gen_tags --context r726767760241` 2건 · 닫기 직전에 다시 조회) |
+| **변경 대상** | 계획 단계 — `documents/Works/coordinator_review_measure_q609/work_plan.md` · `documents/Works/coordinator_review_measure_q609/work_task.md` · `documents/Works/coordinator_review_measure_q609/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-609` 행 지움).<br>`SDD` 층 — `documents/SDD/030_SDD_skills/055_coordinate.md`(`DD-SK-02` · `DD-SK-07`) · `documents/SDD/030_SDD_skills/CHANGELOG.md` · 신선도 기준선 `documents/.doc_provenance.json`(층 뒤 한 번).<br>skill — `skills/doc-coordinate/SKILL.md`([doc-coordinate §5]<!--r862927422525--> · [doc-coordinate §6]<!--r261081563959-->) · `skills/doc-work/references/worker_side.md`(«지시를 받았다» 행 · 새 행 «놓침을 찾았다»).<br>Phase(물음 4 (가)) — 새 `documents/Implementation/skills/doc_procedure/feature_task/phase_323.md` · 생성물 `documents/Implementation/skills/doc_procedure/feature_task.md` · `documents/Implementation/skills/doc_procedure/feature_plan.md`(`updated` 와 변경이력 한 줄 — 닫기에서 더함 · 조정자 결정(위임) 2026-12-17).<br>닫기 · 들이기 — 이 폴더 셋 · `documents/Project_Task.md`(«진행 중» 지움 · 측정 회차 새 대기열 행 `Q-625` — 물음 5) · 새 완료 항목 `documents/Project_Task/completed_<구간>/entry_<날짜>_q609_coordinator_review_measure.md` · 그 구간 색인 · 생성물 `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/metrics.md` — 완료 항목의 자리와 구간은 들이기 때 생성기가 정한다 · `Q-609` 닻(`726767760241`)을 가리키는 곳 `documents/Project_Task/completed_871_900/entry_2026-12-13_q608_coordinator_report_review.md` · `documents/Works/coordinator_report_review_q608/walkthrough.md`(닫기에서 닻이 파일 닻이 되면 `--sync-refs` 가 경로를 붙인다 — 2026-12-17 `gen_tags --context r726767760241` 2건 · 닫기 직전에 다시 조회) |
 | **제공 · 필요** | 제공 — 메시지 줄 머리 `조정자 판정:` · 조정 기록 줄 머리 `놓침:` · 필요 — 없다(도구를 고치지 않는다 · 세기는 `grep`) |
 | **사슬 항목** | 설계 항목 고침 `DD-SK-02` · `DD-SK-07` · 요구 없음(물음 2 (가)) · `OC` 없음 · `IT` 없음 |
 | **판 올림 예측** | 안 올림 — 8 절 |
@@ -30,7 +30,7 @@ tag: t346970040768
 
 ---
 
-## 1. 대기열 `Q-609` — 무엇을 바라나 [Q-609]<!--t726767760241-->
+## 1. 대기열 `Q-609` — 무엇을 바라나
 
 조정 회차마다 «짚음 / 놓침 / 지적 없음» 을 남겨 보고 검토 규칙의 값을 잰다.
 멈춤마다 조정자 AI 세션이 내용 지적을 냈나(짚음) · 뒤에 드러난 틀림을 지나쳤나(놓침) · 지적이 없었나를 센다(count — 한 멈춤에 하나).
@@ -176,7 +176,15 @@ tag: t346970040768
 
 **답의 예**: «Q-609 계획 승인 — 다섯 다 권고대로» · 바꿀 물음이 있으면 «Q-609 계획 승인 — 4 (나) · 나머지 권고대로».
 
+## 11. 결과 — 2026-12-17
+
+- 판정 줄 · 짚음의 뜻 · 한 사슬 멈춤 · 놓침 줄이 설계 `DD-SK-02` · `DD-SK-07` 과 skill 둘(`doc-coordinate` · `worker_side.md`)에 섰다 — 요구는 새로 두지 않았다 · 판 그대로.
+- 계획과 달라진 것: 판정 줄의 범위를 사람 결정으로 사슬 멈춤만으로 좁혔다(«세물음을 권고대로 진행») · 놓침 줄의 커밋 메시지 갈래를 지웠다 · 닫기에서 `documents/Implementation/skills/doc_procedure/feature_plan.md` 의 `updated` 와 변경이력 한 줄을 더 고쳤다(조정자 결정 · 위임) — 경위는 [walkthrough.md](walkthrough.md)<!--r722205415955-->.
+- 측정은 대기열 `Q-625` 가 갖는다 — 트리거는 판정 줄이 30 사슬 멈춤 쌓일 때 또는 2027-01-10 중 먼저 오는 때(물음 5 (가)).
+
 ## 변경이력
+
+- **2026-12-17 (5차)** — 닫기 — `status: closed` · 1 절 제목의 닻을 완료 908차로 넘김 · «이 걸음» · 11 절 결과 · «변경 대상» 에 `feature_plan.md` 한 줄(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-17 (4차)** — 위임 · `SDD` 수정 요청 — 머리글 «승인» 에 위임 원문 · 3 절 «판정 줄» 행의 범위를 사슬 멈춤으로 좁힘(사람 «세물음을 권고대로 진행») · 방안 표 «놓침» 칸에 커밋 메시지 갈래를 지운 사실(Claude Opus 5.5 · 작업자 AI 세션).
 

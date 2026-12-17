@@ -1,6 +1,6 @@
 ---
 type: reference
-updated: 2026-11-07
+updated: 2026-12-17
 status: draft
 ---
 
@@ -82,10 +82,15 @@ B형 : 용어표의 «/» 나 «·» 로 묶인 행을 뽑아 → 본문에서 �
 **검사기는 애매한 이유를 함께 보고한다.** 그 문구가 붙어 있으면 **먼저 읽는다.**
 
 ```text
-E3  깨진 링크: ../../documents/OCD/000_OCD_<project>.md   ← root 밖 — sub repo 단독이면 정상
+E3  깨진 링크: ../../documents/OCD/000_OCD_<project>.md   ← root 밖 — 상위 한 단계에 같은 꼬리가 있다
 ```
 
+**루트 밖 링크가 다른 저장소의 문서이면 `E3` 가 아니라 알림 한 줄이 나온다** — 링크 뒤 열쇠가 밖 층에서 풀릴 때다.
+그 알림은 세지 않는다. 열쇠가 없으면 여전히 `E3` 다.
+
 ## 변경이력
+
+- **2026-12-17** — `E3` 옛 예의 단서(«sub repo 단독이면 정상»)를 지금 검사기의 단서로 고치고, 루트 밖 링크가 열쇠로 «다른 저장소의 문서» 알림이 되는 갈래를 한 문단 더했다(Claude Opus 5.5). 경위: [Q-624 계획서](../../../documents/Works/module_external_link_q624/work_plan.md)<!--r972486778473-->
 
 - **2026-11-07** — `SKILL.md` 에서 옮겼다 — 분량 상한 때문이다 · 문장은 그대로이고 표기만 맞췄다(Claude Opus 5.5). 경위: [doc_procedure Phase 244](../../../documents/Implementation/skills/doc_procedure/feature_task/phase_244.md)<!--r266770940690-->.
 

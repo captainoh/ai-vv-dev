@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-13
+updated: 2026-12-17
 status: draft
 entrypoint: directory
 tag: t662879854391
@@ -207,6 +207,7 @@ tag: t662879854391
 | 320 | [skill 설명 20 개를 «무엇을 · 언제» 가 앞에 오는 꼴로 줄인다 (2026-12-11)](feature_task/phase_320.md)<!--r615279884638--> | 🟢 |
 | 321 | [`doc-impl` 의 «Phase 줄을 쓰지 않는다» 를 닫는 차례 안으로 옮긴다 (2026-12-12)](feature_task/phase_321.md)<!--r345010420818--> | 🟢 |
 | 322 | [조정 skill 에 해석 · 근거 꼴 · 옮김 꼴 · 결론 없는 확인 · 수 다시 세기를 싣는다 (2026-12-13)](feature_task/phase_322.md)<!--r108699873980--> | 🟢 |
+| 323 | [조정 skill 에 «조정자 판정:» 줄과 «놓침:» 줄을 싣는다 (2026-12-17)](feature_task/phase_323.md)<!--r578098651649--> | 🟢 |
 
 ## 관찰 기록
 

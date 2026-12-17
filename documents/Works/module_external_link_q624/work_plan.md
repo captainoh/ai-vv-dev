@@ -12,19 +12,19 @@ tag: t972486778473
 |------|------|
 | **대기열** | `Q-624` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `86576e125` 의 `documents/Project_Task.md` 60행이 갖는다 |
 | **이 가지** | `aas-worker-20261217-5` — 착수 들이기 `210f10d3a`(= 원래 작업 폴더 `main` = `origin/main` · 2026-12-17) |
-| **이 걸음** | 계획 — 다음 멈춤 «Q-624 계획 승인»(가지에만 커밋 · push 없음) |
-| **승인** | (기다림) — 멈춤 승인은 조정자 AI 세션이 한다(맡긴 범위 · 결론 없는 확인을 거친 뒤) — 사람의 원문(2026-12-17 · 조정자 전달) «Q-624, Q-626 결정권한 위임(사슬 승인 포함)» · 확인과 결론 없는 확인이 어긋나면 사람에게 올라간다 |
-| **변경 대상** | 작업 단계에서 고칠 파일 — 권고(4 절의 물음마다 (가))대로일 때다. 안마다 달라지는 것은 6 절<br>`scripts/check_docs.py`(`check_links` · `_external_index` 곁 출처 조회 · 보류 · 알림 갈래 · 출력) · `scripts/messages/ko.json` · `scripts/messages/en.json`(새 알림 · 보류 낱말) · `hooks/doc_check_notice.py`(알림을 «손볼 것» 으로 내지 않기) · `tests/test_check_e3_external.py`(새 시험 파일) · `documents/SyRS/000_SyRS_ai_agent_skills/016_anchor_resolve.md`(새 요구 하나 — 물음 5 (가)) · `documents/SyRS/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool/110_external.md`([SDD_tag_tool §11.5]<!--r877519856652--> 문단 하나) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/documentation_system/051_checks.md`(`E3` 행) · `documents/documentation_system/052_reference.md`(798~799행 단독 성립 문단 · [밖참조]<!--r339827672678--> 의 형제 루트 문단) · `skills/doc-verify/SKILL.md`(`E3` 행) · `skills/doc-verify/references/audit_by_hand.md`(85행 옛 예) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/`(새 Phase 파일 · 번호는 장부) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(날짜)<br>계획 단계 — `documents/Works/module_external_link_q624/work_plan.md` · `documents/Works/module_external_link_q624/work_task.md` · `documents/Works/module_external_link_q624/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-624` 행 지움 — 착수 들이기에서 끝남) |
+| **이 걸음** | 작업 — `OCD` 층 · 다음 멈춤 «Q-624 OCD 멈춤»(커밋하지 않고 보고) · 계획은 2026-12-17 승인(보완 넣음 — 4.6 절) |
+| **승인** | 계획 — 2026-12-17 조정자 AI 세션 «Q-624 계획 승인 — 보완 넣음 · Q-624 작업 단계 시작(OCD 층부터)» · 결론 없는 확인이 작업자 판정(`OCD` 안 엶 · 변경 대상)과 어긋나 사람에게 올렸고 사람의 원문 «보완 넣고 승인» · 물음 1~5 (가) · 층 · 판은 위임 안에서 조정자가 승인 — [진척](work_task.md)<!--r121594131468--> 최종 평가 목록 1행<br>멈춤 승인은 조정자 AI 세션이 한다(맡긴 범위 · 결론 없는 확인을 거친 뒤) — 사람의 원문(2026-12-17 · 조정자 전달) «Q-624, Q-626 결정권한 위임(사슬 승인 포함)» · 확인과 결론 없는 확인이 어긋나면 사람에게 올라간다 |
+| **변경 대상** | 작업 단계에서 고칠 파일 — 승인된 물음 1~5 (가)와 보완(4.6 절)대로다<br>`documents/OCD/000_OCD_ai_agent_skills/040_many_repos.md`(운용 [OC-0019]<!--r488470910633--> 의 «어긋날 때» 와 «전제» 한 줄씩) · `documents/OCD/CHANGELOG.md` · `scripts/check_docs.py`(`check_links` · `_external_index` 곁 출처 조회 · 보류 · 알림 갈래 · 출력 · `--json` · `check_root_instruction` 의 `D65` 는 `SDD` 층의 판정대로) · `scripts/messages/ko.json` · `scripts/messages/en.json`(새 알림 · 보류 낱말) · `hooks/doc_check_notice.py`(알림과 판정 보류를 «손볼 것» 으로 내지 않기 — 105 · 527~528행) · `tests/test_check_e3_external.py`(새 시험 파일) · `documents/SyRS/000_SyRS_ai_agent_skills/016_anchor_resolve.md`(새 요구 하나 — 물음 5 (가)) · `documents/SyRS/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool/110_external.md`([SDD_tag_tool §11.5]<!--r877519856652--> 문단 하나) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/documentation_system/051_checks.md`(`E3` 행) · `documents/documentation_system/052_reference.md`(798~799행 단독 성립 문단 · [밖참조]<!--r339827672678--> 의 형제 루트 문단 · 886행 «판정 보류» 문장에 `E3`) · `documents/documentation_system/050_format.md`(942~967행 «push-back 되는 module형의 상위 링크» 소절 — 경로 기준 예외 → 열쇠 기준 규칙 · 표기 예에 열쇠) · `documents/documentation_system/020_scope.md`(198행 «표기» 행) · `skills/doc-verify/SKILL.md`(114행 `E3` 행) · `skills/doc-verify/references/audit_by_hand.md`(85행 옛 예) · `skills/subtree-absorb/SKILL.md`(함정 8 · 357 · 395행) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/`(새 Phase 파일 · 번호는 장부) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(날짜)<br>계획 단계 — `documents/Works/module_external_link_q624/work_plan.md` · `documents/Works/module_external_link_q624/work_task.md` · `documents/Works/module_external_link_q624/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-624` 행 지움 — 착수 들이기에서 끝남) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 줄 지움) · 완료 이력 새 항목과 색인 · Phase 색인 · `documents/Works/README.md` · Tag 사전 두 벌 · 신선도 기준선 · 판 올림 파일(체계 변경이력 · 이행표 · `.doccheck.json` 판 값) · 사슬 집계 생성물 · `documents/Analysis/metrics.md`(생성물) — `Q-624` 닻을 가리키는 곳은 2026-12-17 조회에서 0건(`gen_tags --context r955407937162`) · 닫기 직전에 한 번 더 조회한다 |
-| **손대지 않는 것** | `tests/test_check_surface.py`(묶음 `Q-626` 몫) · `triangle_game` · `supabase2`(읽기만 — 실측은 작업공간 루트의 버릴 복사본 _q624_backend) · `scripts/gen_tags.py`(경로 맞추기는 v8.354 로 이미 조용하다 — 3.2 절) · 검사 `D37` · `R3` 의 판정 · 운용 [OC-0022]<!--r114099798263--> |
+| **손대지 않는 것** | `tests/test_check_surface.py`(묶음 `Q-626` 몫) · `triangle_game` · `supabase2`(읽기만 — 실측은 작업공간 루트의 버릴 복사본 _q624_backend) · `scripts/gen_tags.py`(경로 맞추기는 v8.354 로 이미 조용하다 — 3.2 절) · 검사 `D37` · `R3` 의 판정 · 운용 [OC-0022]<!--r114099798263--> · 시험 계획 `Integration_Test.md`(시험 [IT-21]<!--r948858664638--> 과 범위만 닿는다 — 7 절) |
 | **제공 · 필요** | 제공 — `check_docs._external_sources`(가칭 · 번호 → 출처) · 낱말 `E3.other_repo` · `E3.pending_no_cache`(가칭 · 아직 없다) · 필요 — `check_docs._external_index` · `check_docs._has_external_cache` · `check_docs.split_pending` · `check_docs.report_pending` · `check_docs._sibling_numbers` · `check_docs._local_anchor_numbers` · `check_docs.resolved` |
 | **필요한 번호** | 요구 1(물음 5 (가)일 때 · (나)면 0) · Phase 1(Feature `rule_monitoring/doc_checker`) · 대기열 0 · 설계 항목 0 · 시험 0 |
 | **들이기 순서** | `Q-626` → `Q-624` — `Q-626`(시험 하나 고침 · 작업자 `aas_worker_20261217_6`)이 먼저 들어간다 · 그 착수 들이기로 `main` 이 움직이므로 이 묶음은 들이기 때 기준 가지를 합친다(사람의 원문 «Q-626 (가) 병렬 열기» · 조정자 알림 2026-12-17) |
-| **사슬 항목** | 신설 — 요구 하나(번호는 장부) · 고침 — 설계 [DD-TT-09]<!--r672172461866--> 안의 [SDD_tag_tool §11.5]<!--r877519856652--> 문장 · 그대로 — 요구 [SR-90]<!--r285873312318--> · [SR-131]<!--r504035265959--> · 운용 [OC-0022]<!--r114099798263--> |
-| **사슬 층 · 멈출 자리** | (`OCD` — 열지 않는다 · 근거 7 절) → 멈춤 «Q-624 SyRS 멈춤» → 멈춤 «Q-624 SDD 멈춤» → (시험 계획 — 열지 않는다 · 근거 7 절) → 규격 · 코드 · 단위 시험 · Phase → 들이기 전 보고 |
+| **사슬 항목** | 신설 — 요구 하나(번호는 장부) · 고침 — 운용 [OC-0019]<!--r488470910633--> · 설계 [DD-TT-09]<!--r672172461866--> 안의 [SDD_tag_tool §11.5]<!--r877519856652--> 문장 · 그대로 — 요구 [SR-90]<!--r285873312318--> · [SR-131]<!--r504035265959--> · 운용 [OC-0022]<!--r114099798263--> |
+| **사슬 층 · 멈출 자리** | 멈춤 «Q-624 OCD 멈춤» → 멈춤 «Q-624 SyRS 멈춤» → 멈춤 «Q-624 SDD 멈춤» → (시험 계획 — 열지 않는다 · 근거 7 절) → 규격 · 코드 · 단위 시험 · Phase → 들이기 전 보고 |
 | **판 올림 예측** | 올림 · 이행 없음 — 따르는 저장소의 단독 clone 에서 `검사 E3` 결과가 달라진다(오류 → 알림 · 보류) · 근거 8 절 |
 | **검사 무게** | 보통 — 검사기 · hook 을 고치므로 회귀 시험(13단계)이 돈다 · 표면 검토는 멈춤 중(`.doccheck.json` · 2027-01-10 까지) |
-| **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 요구 · 설계 두 층과 Feature `rule_monitoring/doc_checker` 에 Phase 하나 |
+| **성격** | 조율형 `Works` — 계획 단계는 이 폴더 · 작업 단계에서 운용 · 요구 · 설계 세 층과 Feature `rule_monitoring/doc_checker` 에 Phase 하나 |
 | **자리 판정** | `doc-place` 1-b단계 — 병렬 묶음의 계획 단계는 `Works/<issue>/` · 고치는 검사기는 계속 사는 Feature 라 Phase 는 `Implementation/` 쪽 |
 | **진척** | [work_task.md](work_task.md)<!--r121594131468--> · 결과는 [walkthrough](walkthrough.md)<!--r360157414742--> |
 | **작성** | 2026-12-17 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
@@ -150,13 +150,32 @@ push-back 뒤 단독 저장소에서 그 경로에 파일이 없을 때, 링크�
 - (가)를 권하는 까닭: 끝나면 시스템이 «전에 없던 것» 을 보장한다 — 경로가 끊긴 링크를 열쇠로 갈라 세지 않는다. 지금 그것을 받는 요구가 없다(3.3 절). `doc-syrs` 는 넓히지 않고 신설하라 한다 — [SR-90]<!--r285873312318--> 은 «조회에만 쓴다» 라 판정을 낮추는 쓰임까지 넓히면 뜻이 바뀐다.
 - 새 요구의 줄기(초안 · `SyRS` 층에서 다듬는다): 단독 저장소에서 링크 경로에 파일이 없어도 그 열쇠가 밖 층에서 다른 저장소로 풀리면 깨진 링크로 세지 않고 «다른 저장소의 문서» 로 알린다 · 밖 캐시가 없으면 판정을 보류한다 · 어느 층에서도 안 풀리면 깨진 링크로 센다.
 
-## 5. 권고대로일 때의 걸음
+### 4.6 승인 때 더한 보완 (2026-12-17 · 사람의 원문 «보완 넣고 승인»)
 
-1. 멈춤 «Q-624 계획 승인».
-2. `SyRS` — 요구 하나 신설(번호는 장부) · 변경이력 → 멈춤 «Q-624 SyRS 멈춤»(커밋하지 않고 보고).
-3. `SDD` — [SDD_tag_tool §11.5]<!--r877519856652--> 에 `E3` 문단 하나(왜 · 어기면 · 확인할 자리) · 변경이력 → 멈춤 «Q-624 SDD 멈춤».
-4. 작업 — 바탕 코드에서 실패하는 시험 먼저 → `check_docs` · 낱말 · hook → 체계 `051` · `052` → `doc-verify` 두 자리 → Phase 하나(번호는 장부) · `feature_plan` 날짜.
-5. 들이기 — 기준 가지 합치기 · 회귀 · 판 올림 · 생성기 · 장부 `land` · fast-forward · `sync_all` · push.
+조정자 AI 세션의 결론 없는 확인이 짚은 자리다. 작업자 AI 세션이 2026-12-17 에 자리마다 직접 열어 그 줄이 있음을 확인했다.
+
+| # | 보완 | 언제 정하나 |
+|:-:|---|---|
+| 1 | `OCD` 를 연다 — 운용 [OC-0019]<!--r488470910633--> 의 «어긋날 때» 줄 «2단계에서 경로까지 붙이면 단독 저장소에서 그 링크가 깨진다»(`040_many_repos.md` 238행)를 이 일 뒤의 결과로 고친다 · «Top 에서 열쇠를 붙여 둔다(`--convert-links`)» 전제를 적는다 · 멈춤 «Q-624 OCD 멈춤» 을 `SyRS` 앞에 둔다 | 지금 — `OCD` 층 |
+| 2 | 체계 `050_format.md` 942~967행 «push-back 되는 module형의 상위 링크» 소절 — 규격은 아직 «sub repo 단독 검사에서 `E3` 예외로 뺀다 · 경로 기준» 을 말한다(검사기는 2026-08-25 에 그 예외를 걷었다) → 열쇠 기준 규칙 · 표기 예에 열쇠 · `020_scope.md` 198행 · `052_reference.md` 886행 «판정 보류» 문장에 `E3` · `skills/subtree-absorb/SKILL.md` 함정 8(178~184행) · 357 · 395행 · `skills/doc-verify/SKILL.md` 114행 | 작업 단계 |
+| 3 | hook 은 알림만이 아니라 판정 보류 이름도 «손볼 것» 으로 내지 않게 거른다 — `D37` · `R3` 보류가 조용한 것은 접두가 `D` · `R` 이라서이고(`hooks/doc_check_notice.py` 105 · 527~528행) `E3` 보류는 접두가 `E` 라 걸린다 | 작업 단계 |
+| 4 | 검사 `D65` — `check_root_instruction` 이 «링크는 `check_links`(E3)와 같은 풀이» 를 쓴다(`scripts/check_docs.py` 9225행) · 함께 바꿀지 일부러 남길지 | `SDD` 층 — «Q-624 SDD 멈춤» 보고에 적는다 |
+| 5 | `--json` 출력이 지금 보류를 버린다(`scripts/check_docs.py` 10674~10677행) — 알림을 담을지 · 캐시 읽기를 실행마다 한 번으로(성능) | 작업 단계 — 정해 진척에 적는다 |
+| 6 | 시험 계획은 열지 않는다 — 시험 [IT-21]<!--r948858664638-->(hook 되먹임 등급)과 범위가 닿는 것만 7 절에 적는다 | 지금 — 7 절 |
+
+- 해석: 계획 3.3 절 · 7 절의 `OCD` 판정은 운용 [OC-0022]<!--r114099798263--> 만 보고 «안 고친다» 로 닫았다. 정작 «경로까지 붙이면 깨진다» 를 적은 자리는 운용 [OC-0019]<!--r488470910633--> 였다 — 그 시나리오가 이 일로 거짓이 된다.
+  근거: `040_many_repos.md` 238행 · 조정자 판정 «짚음».
+- 해석: 체계 `050_format.md` 의 «E3 예외» 는 검사기가 걷은 뒤에도 규격에 남은 옛 규칙이다 — 이 일이 «경로» 대신 «열쇠» 로 같은 자리를 다시 세운다.
+  근거: `050_format.md` 953~959행 · `scripts/check_docs.py` 895~900행 주석(2026-08-25 · 예정 117).
+
+## 5. 승인대로의 걸음
+
+1. 멈춤 «Q-624 계획 승인» — 2026-12-17 승인(보완 넣음).
+2. `OCD` — 운용 [OC-0019]<!--r488470910633--> 고침 · 변경이력 → 멈춤 «Q-624 OCD 멈춤»(커밋하지 않고 보고).
+3. `SyRS` — 요구 하나 신설(번호는 장부 · 물결 2 — `Q-626` 이 들어간 뒤) · 변경이력 → 멈춤 «Q-624 SyRS 멈춤»(커밋하지 않고 보고).
+4. `SDD` — [SDD_tag_tool §11.5]<!--r877519856652--> 에 `E3` 문단 하나(왜 · 어기면 · 확인할 자리) · 검사 `D65` 판정(보완 4) · 변경이력 → 멈춤 «Q-624 SDD 멈춤».
+5. 작업 — 바탕 코드에서 실패하는 시험 먼저 → `check_docs`(`--json` · 캐시 한 번 읽기 — 보완 5) · 낱말 · hook(보완 3) → 체계 `051` · `052` · `050` · `020`(보완 2) → `doc-verify` · `subtree-absorb` → Phase 하나(번호는 장부) · `feature_plan` 날짜.
+6. 들이기 — 기준 가지 합치기 · 회귀 · 판 올림 · 생성기 · 장부 `land` · fast-forward · `sync_all` · push.
 
 ## 6. 안마다 고칠 파일
 
@@ -171,12 +190,12 @@ push-back 뒤 단독 저장소에서 그 경로에 파일이 없을 때, 링크�
 
 | 층 | 여나 | 근거 |
 |---|---|---|
-| `OCD` | 열지 않는다 | 누가 어떤 흐름으로 쓰나는 그대로다 — push-back 흐름은 운용 [OC-0022]<!--r114099798263--> 가 갖고, 그 9단계 «단독 저장소에서 할 일이 없다» 가 이 일로 파일 링크에도 맞게 된다(3.3 절) |
+| `OCD` | 연다(승인 때 보완 1) | 운용 [OC-0019]<!--r488470910633--> 의 «어긋날 때» 가 «경로까지 붙이면 단독 저장소에서 그 링크가 깨진다» 를 적는다 — 이 일 뒤 그 문장이 거짓이 된다 · 운용 [OC-0022]<!--r114099798263--> 는 그대로다(절 참조만 다룬다 · 9단계가 파일 링크에도 맞게 될 뿐이다) · 계획 단계의 «열지 않는다» 는 [OC-0022]<!--r114099798263--> 만 보고 내린 판정이었다(4.6 절) |
 | `SyRS` | 연다(물음 5 (가)) | 시스템이 보장하는 것이 생긴다 — 물음 5 |
 | `SDD` | 연다 | [SDD_tag_tool §11.5]<!--r877519856652--> 가 밖 층을 쓰는 검사(`D37` · `R3`)와 그 보류를 적는 자리다 — `E3` 가 같은 층을 쓰게 되면 그 문장이 바뀐다 · `E3` 를 따로 받는 설계 항목은 없다(`SDD/020_SDD_rule_monitoring` 은 `E3` 를 곁말로만 쓴다) |
-| 시험 계획 | 열지 않는다 | 되풀이되는 접점 시험이 새로 생기거나 바뀌지 않는다 — `Integration_Test.md` 에 `E3` 를 재는 항목이 없다 · 바뀌는 것은 단위 시험이다 |
+| 시험 계획 | 열지 않는다 | 되풀이되는 접점 시험이 새로 생기거나 바뀌지 않는다 — `Integration_Test.md` 에 `E3` 를 재는 항목이 없다 · 바뀌는 것은 단위 시험이다 · 시험 [IT-21]<!--r948858664638-->(hook 관문과 되먹임 등급)과 범위가 닿는다 — hook 이 알림 · 보류를 «손볼 것» 으로 안 내게 되므로 그 시험이 재는 «되먹임 등급» 의 한 갈래가 바뀐다 · 항목의 물음(무엇이 되먹여지고 무엇이 삼켜지나)은 그대로라 고치지 않는다 |
 
-- 확신도: `OCD` · 시험 계획을 열지 않는다는 판정은 운용 문단과 시험 표를 읽고 내린 것이다. 사람의 검토에서 뒤집힐 수 있다.
+- 확신도: 시험 계획을 열지 않는다는 판정은 시험 표를 읽고 내린 것이다 — 조정자 AI 세션의 결론 없는 확인도 같은 답이었다. `OCD` 는 계획 단계에서 «열지 않는다» 로 틀렸다(4.6 절).
 
 ## 8. 판 판정
 
@@ -207,9 +226,12 @@ push-back 뒤 단독 저장소에서 그 경로에 파일이 없을 때, 링크�
 
 ## 11. 결과
 
-(마감 때 채운다)
+- 계획: 2026-12-17 승인 — 물음 1~5 (가) · 보완 여섯(4.6 절) · 사람의 원문 «보완 넣고 승인» · 위임 «Q-624, Q-626 결정권한 위임(사슬 승인 포함)».
+- 나머지는 마감 때 채운다.
 
 ## 변경이력
+
+- **2026-12-17 (4차)** — 계획 승인(보완 넣음)을 반영했다 — 머리글(이 걸음 · 승인 · 변경 대상 · 사슬 항목 · 멈출 자리) · 4.6 절 보완 여섯 · 5 · 7 · 11 절(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-17 (3차)** — 조정자 알림 둘을 반영했다 — «승인» 행에 위임 원문 · «들이기 순서» 행(`Q-626` → `Q-624`) · «손대지 않는 것» 에 `tests/test_check_surface.py` · 검증 V3(Claude Opus 5.5 · 작업자 AI 세션).
 

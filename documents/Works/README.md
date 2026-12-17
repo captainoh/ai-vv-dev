@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-16
+updated: 2026-12-17
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -357,9 +357,11 @@ tag: t489237488650
 | `coordination_log_tool_commit` | [도구가 지은 마지막 커밋의 조정 기록](coordination_log_tool_commit/walkthrough.md)<!--r257068304995--> | 2026-10-30 |
 | `coordination_ops_w17` | [조정 운영 정비 · 일상 기본 가지 · 작업공간 지침 적재 여유(묶음 `W17`)](coordination_ops_w17/walkthrough.md)<!--r875204187065--> | 2026-11-14 |
 | `coordinator_report_review_q608` | [조정자 AI 세션이 작업자 AI 세션의 보고를 더 비판적으로 검토하게 한다 `Q-608`](coordinator_report_review_q608/walkthrough.md)<!--r995795169532--> | 2026-12-13 |
+| `coordinator_review_measure_q609` | [조정 회차의 «짚음 / 놓침 / 지적 없음» 측정 `Q-609`](coordinator_review_measure_q609/walkthrough.md)<!--r722205415955--> | 2026-12-17 |
 | `crlf_write_fix` | [치환 도구의 `write_text()` 걷어내기](crlf_write_fix/walkthrough.md)<!--r439103977117--> | 2026-08-09 |
 | `cross_cutting_work_spec` | [「걸치는 작업」 규격](cross_cutting_work_spec/walkthrough.md)<!--r401879944824--> | 2026-08-14 |
 | `cross_repo_queue_ref` | [다른 저장소의 대기열 번호를 가리켜도 `검사 D6` 이 울지 않게 한다](cross_repo_queue_ref/walkthrough.md)<!--r719596096939--> | 2026-09-25 |
+| `d23_handed_queue_q610` | [검사 D23 의 «넘겨준» 대기열 번호 오탐 `Q-610`](d23_handed_queue_q610/walkthrough.md)<!--r655942213358--> | 2026-12-17 |
 | `d71_cleanup_edition` | [판을 밟을 때 설계의 요구 되풀이(`검사 D71`)를 «그때» 정리하게 이행을 바꾼다](d71_cleanup_edition/walkthrough.md)<!--r951004998810--> | 2026-12-04 |
 | `decl_heading_check_q443` | [설계의 이행 선언과 제목을 기계가 맞댄다(대기열 `Q-443`)](decl_heading_check_q443/walkthrough.md)<!--r792485071457--> | 2026-11-16 |
 | `declaration_kind_split` | [「받나」로 갈랐다](declaration_kind_split/walkthrough.md)<!--r950149107789--> | 2026-08-28 |
@@ -494,7 +496,9 @@ tag: t489237488650
 | `migration_table_size_q551` | [이행표를 나눌지 판정한다 `Q-551`](migration_table_size_q551/walkthrough.md)<!--r846997157918--> | 2026-12-05 |
 | `mint_in_procedure` | [새 «절 닻» 을 뽑는 길을 절차에 적는다](mint_in_procedure/walkthrough.md)<!--r443198703741--> | 2026-08-26 |
 | `module_chain_gaps` | [품은 module 사슬의 두 결손 — 경위](module_chain_gaps/walkthrough.md)<!--r447517062898--> | 2026-09-05 |
+| `module_entry_gap_q621` | [`modules:` 없는 상위 완료 항목의 갈래 `Q-621`](module_entry_gap_q621/walkthrough.md)<!--r897447023479--> | 2026-12-17 |
 | `module_field_spec` | [`modules:` frontmatter 규격 등재](module_field_spec/walkthrough.md)<!--r621662618731--> | 2026-09-02 |
+| `module_parent_dict_q622_q623` | [module 만 루트로 돌릴 때의 맨 위 루트 번호와 사전 `Q-622` · `Q-623`](module_parent_dict_q622_q623/walkthrough.md)<!--r429603065833--> | 2026-12-17 |
 | `module_task_dual_ownership` | [module 이 «자기» `Project_Task` 를 가질 때의 운영 규칙](module_task_dual_ownership/walkthrough.md)<!--r169439783479--> | 2026-09-02 |
 | `module_task_head_table` | [생성물 머리글 표 선언](module_task_head_table/walkthrough.md)<!--r955087399316--> | 2026-09-10 |
 | `monitoring_category_d` | [감시 층 설계의 범주 표에 범주 `D` 를 올린다](monitoring_category_d/walkthrough.md)<!--r933884974013--> | 2026-10-15 |

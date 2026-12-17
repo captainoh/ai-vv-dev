@@ -1654,3 +1654,71 @@ def test_check_all_marks_the_held_tag_step_apart_from_a_pass(tmp_path: Path) -> 
     rows = [ln for ln in p.stdout.splitlines() if step in ln and "v8.352" in ln]
     assert rows, p.stdout
     assert all(MA.rendered("check_all.pass") not in ln for ln in rows), rows
+
+
+# ── 경로를 못 고친 파일 열쇠 — 풀리면 «죽은 열쇠» 가 아니다 (`Q-622` · [SDD_tag_tool §11.12]<!--r952962551694-->) ──
+#   module 만 루트로 돌리면 형제가 없어, 맨 위를 가리키는 파일 열쇠의 경로를 못 고친다.
+#   규격 · 캐시 층에서 풀리면 알림 · 캐시 파일이 없으면 루트 «밖» 으로 나가는 것만 보류 · 루트 안은 그대로 결함.
+
+OUT_NUM = "111111111111"            # 이 루트 밖(맨 위)의 파일 닻이라 치는 번호
+OUT_LINK = f"[done](../../documents/done.md)<!--r{OUT_NUM}-->"     # documents/ 에서 두 겹 올라가 루트 밖으로
+SPEC_LINK = "[README](../../documents/README.md)<!--r788597774391-->"   # 규격 저장소 사전에 있는 파일 닻
+IN_LINK = "[gone](gone.md)<!--r222222222222-->"                       # 루트 안 — 어느 층에도 없다
+
+
+def _module_root(tmp: Path, body: str, cache_rows: list[str] | None) -> Path:
+    root = _repo(tmp / "m", {"plan.md": f"# 계획{NL}{NL}{body}{NL}"})
+    if cache_rows is not None:
+        rows = NL.join(cache_rows)
+        (root / "documents" / "Tag_external.md").write_bytes(
+            f"# Tag — 밖 이름 캐시{NL}{NL}| 별명 | 번호 | 출처 | 파일 | 절 |{NL}|---|---|---|---|---|{NL}{rows}{NL}".encode("utf-8"))
+    _plant(root)
+    assert _run(root).returncode == 0
+    return root
+
+
+def _out(r: subprocess.CompletedProcess) -> str:
+    return r.stdout + r.stderr
+
+
+def test_unfixed_file_key_resolved_by_cache_is_a_notice(tmp_path: Path) -> None:
+    """캐시에서 풀리는 루트 밖 파일 열쇠 — 죽은 열쇠가 아니라 «경로를 못 고쳤다» 알림 · exit 0."""
+    root = _module_root(tmp_path, OUT_LINK,
+                        [f"| done | `{OUT_NUM}` | top | documents/done.md | (파일) |"])
+    r = _run(root, "--check")
+    assert r.returncode == 0, _out(r)
+    assert MA.message_head("gen_tags.unfixed_outside") in _out(r), _out(r)
+    assert MA.message_head("gen_tags.dead") not in _out(r), _out(r)
+
+
+def test_unfixed_file_key_resolved_by_spec_dict_is_a_notice(tmp_path: Path) -> None:
+    """규격 저장소 사전에서 풀리는 파일 열쇠도 같다 — 캐시가 있어도 없어도."""
+    root = _module_root(tmp_path, SPEC_LINK, None)
+    r = _run(root, "--check")
+    assert r.returncode == 0, _out(r)
+    assert MA.message_head("gen_tags.unfixed_outside") in _out(r), _out(r)
+
+
+def test_no_cache_holds_only_keys_leading_outside(tmp_path: Path) -> None:
+    """캐시 파일이 없으면 루트 밖으로 나가는 파일 열쇠는 «판정 보류 N 건» 한 줄 · 세지 않는다 · exit 0."""
+    root = _module_root(tmp_path, OUT_LINK, None)
+    r = _run(root, "--check")
+    assert r.returncode == 0, _out(r)
+    assert MA.rendered("gen_tags.pending_no_cache", count=1, cache="documents/Tag_external.md") in _out(r), _out(r)
+    assert MA.message_head("gen_tags.dead") not in _out(r), _out(r)
+
+
+def test_no_cache_still_counts_a_dead_key_inside_the_root(tmp_path: Path) -> None:
+    """대조군 — 루트 «안» 을 가리키는데 못 푼 열쇠는 캐시가 없어도 죽은 열쇠다."""
+    root = _module_root(tmp_path, IN_LINK, None)
+    r = _run(root, "--check")
+    assert r.returncode == 1, _out(r)
+    assert MA.message_head("gen_tags.dead") in _out(r), _out(r)
+
+
+def test_cache_present_but_silent_is_still_dead(tmp_path: Path) -> None:
+    """대조군 — 캐시 파일이 있는데(비어 있어도) 어느 층에서도 안 풀리면 루트 밖이어도 죽은 열쇠다."""
+    root = _module_root(tmp_path, OUT_LINK, [])
+    r = _run(root, "--check")
+    assert r.returncode == 1, _out(r)
+    assert MA.message_head("gen_tags.dead") in _out(r), _out(r)

@@ -1,6 +1,6 @@
 ---
 type: feature_task
-updated: 2026-12-16
+updated: 2026-12-17
 status: draft
 entrypoint: directory
 tag: t344324237103
@@ -265,6 +265,7 @@ tag: t344324237103
 | 333 | [Feature 계획서 변경이력에 새로 쓰인 Phase 줄을 알린다 · `검사 W18` (2026-12-12)](feature_task/phase_333.md)<!--r341298890662--> | 🟢 |
 | 334 | [흡수한 module 루트에서 품은 상위의 «진행 중» 표도 본다 · `검사 W16` (2026-12-15)](feature_task/phase_334.md)<!--r443016959126--> | 🟢 |
 | 335 | [`검사 W4` 를 «자리» 로 · 진입점 없는 흡수 module 의 단위를 `검사 W16` 이 맨 위에서 묻는다 (2026-12-16)](feature_task/phase_335.md)<!--r690904517522--> | 🟢 |
+| 336 | [딸린 worktree 규칙은 그 «맨 위» 에만 · 안의 module 루트는 부모 한 겹 (2026-12-17)](feature_task/phase_336.md)<!--r808302866872--> | 🟢 |
 
 ## 변경이력
 

@@ -74,6 +74,112 @@ class TestWorktreeWorkspace(unittest.TestCase):
         self.assertEqual(C.workspace_of(plain), plain.parent)
 
 
+def _module(top: Path, name: str) -> Path:
+    """흡수한 module — 맨 위 저장소 안의 하위 폴더가 제 `documents/` 를 갖는다."""
+    m = top / name
+    (m / "documents").mkdir(parents=True)
+    (m / "documents" / "Tag.md").write_bytes(b"# Tag\n")
+    return m
+
+
+class TestModuleRootKeepsTheTop(unittest.TestCase):
+    """흡수한 module 만 루트로 돌려도 맨 위 · 형제 module 의 사전을 잃지 않는다 (`Q-623`).
+
+    설계: [SDD_tag_tool §11.13]<!--r311048614776--> — 조상인 같은 저장소 worktree 는 빼지 않는다 ·
+    딸린 worktree 규칙은 그 «맨 위» 에만 · 같은 저장소 집합은 바꾸지 않는다.
+    """
+
+    def setUp(self):
+        self._td = tempfile.TemporaryDirectory()
+        base = Path(self._td.name).resolve()
+        self.ws = base / "ws"
+        top = self.ws / "prod"
+        (top / "documents").mkdir(parents=True)
+        (top / "documents" / "Tag.md").write_bytes(b"# Tag\n")
+        _module(top, "backend")
+        _module(top, "hosting")
+        subprocess.run(["git", "init", "-q"], cwd=str(top), check=True)
+        subprocess.run(["git", "add", "-A"], cwd=str(top), check=True)
+        subprocess.run([*GIT, "commit", "-qm", "x"], cwd=str(top), check=True)
+        self.top = top
+        _repo(self.ws / "follower")
+        self.wt = base / "outside" / "prod-wt"
+        self.wt2 = base / "outside" / "prod-wt2"
+        self.wt.parent.mkdir()
+        for i, w in enumerate((self.wt, self.wt2)):
+            subprocess.run(["git", "-C", str(top), "worktree", "add", "-q", "-b", f"w{i}",
+                            str(w), "HEAD"], check=True)
+        C._worktree_layout.cache_clear()
+
+    def tearDown(self):
+        for w in (self.wt, self.wt2):
+            subprocess.run(["git", "-C", str(self.top), "worktree", "remove", "--force", str(w)])
+        C._worktree_layout.cache_clear()
+        self._td.cleanup()
+
+    @staticmethod
+    def _dicts(root: Path) -> set[Path]:
+        return {p.resolve() for p in G.workspace_dicts(root)}
+
+    @staticmethod
+    def _three(top: Path) -> set[Path]:
+        return {(top / s / "Tag.md").resolve()
+                for s in ("documents", "backend/documents", "hosting/documents")}
+
+    def test_i_module_in_worktree_sees_the_worktree_top(self):
+        """(i) 떼어 낸 worktree 안 module 루트의 작업공간은 그 worktree 의 맨 위다 — 원래 폴더의 부모가 아니다."""
+        self.assertEqual(C.workspace_of(self.wt / "backend"), self.wt)
+        self.assertEqual(C.workspace_of(self.wt), self.ws)        # 맨 위는 종전 그대로
+
+    def test_ii_module_in_worktree_keeps_top_and_sibling_dicts(self):
+        """(ii) 그 module 루트의 사전 — 맨 위 · 형제 module 을 담고 원래 폴더 · 다른 worktree 는 뺀다."""
+        got = self._dicts(self.wt / "backend")
+        self.assertEqual(got, self._three(self.wt))
+        for other in (self.top, self.wt2):
+            self.assertFalse(any(other in p.parents for p in got), other)
+
+    def test_iii_module_in_original_folder_keeps_the_ancestor(self):
+        """(iii) 원래 폴더 안 module 루트 — 맨 위(조상) 사전이 남는다 · 떼어 낸 폴더의 사본은 없다."""
+        got = self._dicts(self.top / "backend")
+        self.assertEqual(got, self._three(self.top))
+
+    def test_iv_module_same_repo_set_is_unchanged(self):
+        """(iv) module 루트의 같은 저장소 집합은 바꾸지 않는다 — `D6` 자기 이름이 품은 저장소를 잃지 않는다."""
+        for root in (self.top / "backend", self.wt / "backend"):
+            self.assertEqual(set(C.same_repo_trees(root)),
+                             {root.resolve(), self.top, self.wt, self.wt2}, root)
+            self.assertIn("prod", C._own_repo_names(root))
+
+
+class TestWorktreeInsideTheRepo(unittest.TestCase):
+    """저장소 «안» 에 떼어 낸 worktree — 원래 저장소는 조상이어도 «다른 작업 트리» 다 (`Q-623` 수정 · 2026-12-17).
+
+    설계: [SDD_tag_tool §11.13]<!--r311048614776--> — «나» 는 내 worktree 의 맨 위와 그 안쪽뿐이다.
+    조상이라고 다 남기면 원래 저장소의 사본 사전이 되살아나 번호가 겹친다.
+    """
+
+    def setUp(self):
+        self._td = tempfile.TemporaryDirectory()
+        base = Path(self._td.name).resolve()
+        self.ws = base / "ws"
+        self.main = _repo(self.ws / "spec")
+        _repo(self.ws / "follower")
+        self.wt = self.main / ".claude" / "worktrees" / "x"
+        subprocess.run(["git", "-C", str(self.main), "worktree", "add", "-q", "-b", "w",
+                        str(self.wt), "HEAD"], check=True)
+        C._worktree_layout.cache_clear()
+
+    def tearDown(self):
+        subprocess.run(["git", "-C", str(self.main), "worktree", "remove", "--force", str(self.wt)])
+        C._worktree_layout.cache_clear()
+        self._td.cleanup()
+
+    def test_original_repo_above_the_worktree_stays_another_tree(self):
+        got = {p.resolve() for p in G.workspace_dicts(self.wt)}
+        self.assertNotIn((self.main / "documents" / "Tag.md").resolve(), got)
+        self.assertEqual({p.parts[-3] for p in got}, {"follower"})
+
+
 class TestSurfaceRowNamesTheWorktree(unittest.TestCase):
     """표면 검토 기록이 떼어 낸 작업 폴더의 회차를 가른다 (Q-484 · [DD-RM-72] · 2026-11-19).
 

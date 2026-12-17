@@ -13,7 +13,18 @@ tag: t362650287451
 | **대기열** | `Q-626` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `86576e125` 의 `documents/Project_Task.md` 62행이 갖는다 |
 | **이 걸음** | 계획 — 다음 멈춤 «Q-626 계획 승인» |
 | **승인** | (기다림) |
-| **변경 대상** | 계획 단계 — `documents/Works/time_free_quota_test_q626/work_plan.md` · `documents/Works/time_free_quota_test_q626/work_task.md` · `documents/Works/time_free_quota_test_q626/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-626` 행 지움)<br>작업 단계 · 닫기 — 계획 단계에서 채운다 |
+| **변경 대상** | 계획 단계 — `documents/Works/time_free_quota_test_q626/work_plan.md` · `documents/Works/time_free_quota_test_q626/work_task.md` · `documents/Works/time_free_quota_test_q626/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-626` 행 지움) |
+| **변경 대상** | 작업 단계 — `tests/test_check_surface.py`(시험 한 개의 몸통 넷째 줄까지 · 3 절) |
+| **변경 대상** | 닫기 — 이 폴더의 작업 문서 셋 · `Q-626` 닻을 가리키는 곳 0건(2026-12-17 `gen_tags.py --context r357195324575` 조회) — 닫기 직전에 다시 조회한다 |
+| **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/completed_*`(새 완료 항목 — 차수는 들일 때 · 닻 승계) · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `.doc_warnings.json`(바뀌면) |
+| **고치지 않는 것** | `scripts/check_surface.py`(`classify_quota` 는 이미 `now=` 를 받는다) · 공유 본보기 `USAGE_OUT` · 같은 파일의 다른 시험 · 다른 시험 파일 · 다른 묶음 `Q-624` 의 작업 폴더 |
+| **제공 · 필요** | 제공 없음 · 필요 — `S.classify_quota(..., now=)` · `S._parse_ts` (둘 다 있는 것을 쓴다) |
+| **상위 링크** | 없다 — 시험이 재는 동작(설계 [DD-RM-51]<!--r518019415053--> 3 의 판별)은 바뀌지 않고, 시험이 실제 시각에 기대던 것만 걷는다(`doc-work §1.5` 셋 다 «아니다») |
+| **사슬 항목** | 없음 — 4 절 |
+| **판 올림 예측** | 안 올림 — 규격도 검사기도 안 고치고 시험 하나만 고친다(4 절) |
+| **검사 무게** | 가볍다 — `check_all` · 회귀는 `tests/` 를 고쳐 13단계가 돈다(전체 `pytest` 는 뒤에서 돌려 파일로 받는다) · 검토자 호출 0 |
+| **필요한 번호** | 0 — Phase 를 열지 않는다(4 절) · 새 대기열 · 요구 · 설계 항목 없음 |
+| **작업 폴더** | 떼어 낸 작업 폴더 `<data>\0.spec_worktrees\aas-worker-20261217-6` · 가지 `aas-worker-20261217-6` · 바탕 `210f10d3a`(v8.355) · 함께 열린 묶음 `Q-624`(들이기는 이 묶음이 먼저) |
 | **진척** | [work_task.md](work_task.md)<!--r608103868805--> · 결과는 [walkthrough](walkthrough.md)<!--r623313333542--> |
 | **작성** | 2026-12-17 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
 
@@ -29,9 +40,68 @@ tag: t362650287451
 시험 안에서 `now` 를 박은 시각보다 앞의 고정 시각으로 넣어 준다.
 코드(`classify_quota`)는 이미 `now=` 를 받으므로 고치지 않는다 — 시험만 고친다.
 
-방안의 세부 · 같은 꼴의 시험 · 사슬 판정 · 판 판정은 계획 단계에서 이 문서에 채운다.
+## 2. 지금 코드 — 무엇이 어떻게 도나(2026-12-17 · 이 가지 `c3a59adc2`)
+
+`classify_quota` 는 `now` 를 받고, 안 주면 `time.time()` 을 쓴다(`scripts/check_surface.py` 1158행).
+두 한도 줄이 다 문턱 이하면 두 초기화 시각 중 «늦은» 것까지 쉰다 — `rest = int(max(ends) - now)` 이고, 0 이하면 `hit.reset` 이나 `QUOTA_DEFAULT`(900초)로 떨어진다(같은 파일 1176~1178행).
+
+시험(`tests/test_check_surface.py` 553~558행)은 `now = _time.time()` 를 넘긴다.
+본보기 `USAGE_OUT`(490~491행)의 두 시각은 주간 «2026-12-16T23:03:08Z» · 5시간 «2026-12-12T15:52:22Z» 다.
+시험이 들어온 커밋은 `3a95a9406`(2026-12-12 · `Q-604` 구현)이라, 그때는 두 시각이 다 앞에 있었고 시험은 «둘 다 앞이면 늦은 쪽» 을 쟀다.
+지금은 둘 다 지나 `rest` 가 음수 → 900 으로 떨어지고, 기대값 «늦은 시각 − 지금» 은 음수다.
+
+## 3. 방안 (가)의 세부 — 시험 몸통만 고친다
+
+`now` 를 «이른 초기화 시각 − 3600초» 로 고정한다.
+그러면 두 시각이 다 `now` 뒤에 있어 시험이 처음 잰 것(«둘 다 앞이면 늦은 쪽까지») 그대로를 잰다.
+
+```python
+    def test_zero_left_is_exhausted_until_the_later_reset(self):
+        # 실제 지금 시각을 쓰지 않는다 — 본보기의 두 초기화 시각보다 앞에 고정한다(Q-626)
+        earlier = S._parse_ts("2026-12-12T15:52:22Z")
+        later = S._parse_ts("2026-12-16T23:03:08Z")
+        now = earlier - 3600
+        v, rest, _ = S.classify_quota(self.usage_cmd(0, 0), "Gemini Models", self.hit(), now=now)
+        self.assertEqual(v, "exhausted")
+        self.assertEqual(rest, int(later - now))
+```
+
+- `assertAlmostEqual(..., delta=2)` 를 `assertEqual` 로 좁힌다.
+  - 근거: `now` 가 고정이라 값이 하나로 정해진다 — 실제 시각과 부르는 데 걸린 시간 때문에 둔 여유가 필요 없어진다.
+  - 확신도: 확인했다 — `_parse_ts` 는 두 시각을 `1797090742.0` · `1797462188.0` 으로 내고, 기대값은 `375046` 하나다(2026-12-17 `python -c` 로 `check_surface` 를 불러 읽음). 시험 통과는 작업 단계 회귀로 확인한다.
+- 다른 길(물음 1의 갈래): `now = later - 3600` 으로 두면 이른 시각은 이미 지나 «지난 초기화는 안 본다» 도 함께 잰다. 다만 이름 «늦은 초기화까지» 가 재던 «둘 다 앞» 은 안 잰다.
+
+## 4. 판정 — 같은 꼴 · 사슬 · 판 · Phase
+
+| 물음 | 판정 | 근거 |
+|---|---|---|
+| 같은 파일에 같은 꼴(지금 시각 + 박은 시각)이 더 있나 | **없다** — 이 하나뿐 | `grep -n "_time.time()" tests/test_check_surface.py` → 554 · 607 · 633 · 645 · 651행. 607행은 «물러섬 뒤 쉼 − 지금» 을 `TRANSIENT_REST` 와 견주고, 633 · 645 · 651행은 «지금 + N초» 를 만들어 넘긴다 — 박은 시각과 섞지 않는다. 박은 시각은 490 · 491 · 557행뿐이고, 491행(이미 지난 5시간 시각)을 쓰는 `TestUsageParse` 는 시각을 읽기만 하고 지금과 견주지 않는다 |
+| 이 시험을 이름으로 가리키는 시험 계획 · 사슬 문서 | **없다** | `grep -rln "test_zero_left_is_exhausted\|TestClassify" documents skills` → `Works/d23_handed_queue_q610/work_task.md`(박제 · 회귀 실패 기록) 와 이 계획서뿐 · `Integration_Test/` 에 `test_check_surface` 를 이름으로 가리키는 곳 없음 |
+| 사슬 층을 여나(`doc-work §1.3`) | **안 연다** — 시스템이 하는 일도 그것을 적고 부르는 법도 안 바뀐다 | 고치는 것은 회귀 시험 한 개의 입력 시각뿐 |
+| 판 올림 | **안 올림** | 규격(`documents/documentation_system/`) · 검사기(`scripts/` · `hooks/`)를 안 고친다 |
+| Phase 를 여나 | **안 연다** — `Works/` 로 닫는다 | 이 시험을 낳은 `Q-604` 도 `Works/surface_quota_429_q604/` 로 닫았다 · 고친 뒤 `surface_checker` Feature 의 동작이 바뀌지 않는다(`doc-place §1` 1-b «종료된다») |
+
+다른 시험 파일에도 «지금 시각» 과 날짜 글이 함께 나오는 곳이 일곱 파일 있다(`grep -rln "time\.time()\|datetime\.now\|date\.today" tests/*.py | xargs grep -ln "202[6-9]-..."`).
+이 묶음의 범위가 아니다 — 2026-12-17 회귀에서 시각 때문에 실패한 것은 이 하나뿐이었다(`Works/d23_handed_queue_q610/work_task.md` 36행).
+
+## 5. 차례와 멈춤
+
+| 차례 | 무엇 | 멈춤 |
+|---|---|---|
+| 1 | 이 계획서 | «Q-626 계획 승인» — 사람 |
+| 2 | 시험 몸통 고침 → 그 시험 하나 · 그 파일 · 전체 회귀(뒤에서) | 없음 — 사슬 층이 없다 |
+| 3 | 들이기 — 조정자 AI 세션의 차례를 받아 기준 가지 합치기 · 완료 등재 · 생성기 · `check_all` · fast-forward · `sync_all` · push | 들이기 차례(조정자 AI 세션) |
+
+표면 검토는 멈춤 중이다(`.doccheck.json` `surface_review_pause` · until 2027-01-10) — 직접 회차를 돌리지 않는다.
+
+## 6. 물음 — 조정자 AI 세션에게
+
+1. 고정할 `now` 를 «이른 초기화 − 3600»(권고 · 처음 잰 것 그대로)로 둘까, «늦은 초기화 − 3600»(지난 초기화도 함께 잼)으로 둘까.
+2. 기대값 비교를 `assertEqual` 로 좁히는 것(권고)을 함께 넣을까.
 
 ## 변경이력
+
+- **2026-12-17 (2차)** — 계획을 채웠다 — 2 ~ 6 절 · 머리글의 작업 단계 · 닫기 행(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-17** — 신설(착수 · Claude Opus 5.5 · 작업자 AI 세션).
 

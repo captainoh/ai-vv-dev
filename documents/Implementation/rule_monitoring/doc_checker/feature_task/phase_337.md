@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-17
-status: draft
+status: closed
 tag: t366197533435
 ---
 
@@ -14,7 +14,7 @@ tag: t366197533435
 | **대기열** | `Q-624` |
 | **이행** | 요구 [SR-275]<!--r797912766133--> · Tag 도구 설계 [SDD_tag_tool §11.5]<!--r877519856652--> · 감시 설계 [DD-RM-76]<!--r718028165068-->(`D65` 도 같은 갈래) |
 | **변경 대상** | `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `hooks/doc_check_notice.py` · `tests/test_check_e3_external.py` · 이 파일 |
-| **상태** | 열림 — 코드 · 시험 끝 · 들이기를 기다린다 |
+| **상태** | 닫았다 — 910차 · 판 `v8.356` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261217-5` |
 
 ### 조정 기록
@@ -49,4 +49,5 @@ tag: t366197533435
 
 ## 변경이력
 
+- **2026-12-17 (2차)** — 닫았다 — 910차 · 판 `v8.356`(Claude Opus 5.5).
 - **2026-12-17** — 열었다 · 코드 · 시험 — 번호는 장부(`Phase-rule_monitoring.doc_checker-337` · 조정자 전달)(Claude Opus 5.5).

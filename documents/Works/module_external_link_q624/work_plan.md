@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-17
-status: draft
+status: closed
 tag: t972486778473
 ---
 
@@ -10,9 +10,9 @@ tag: t972486778473
 <!--tag:head_table-->
 | 항목 | 내용 |
 |------|------|
-| **대기열** | `Q-624` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `86576e125` 의 `documents/Project_Task.md` 60행이 갖는다 |
+| **대기열** | `Q-624` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `86576e125` 의 `documents/Project_Task.md` 60행이 갖는다 · 마감에서 그 닻을 [910차](../../Project_Task/completed_901_930/entry_2026-12-17_q624_module_external_link.md)<!--r955407937162--> 완료 항목으로 넘겼다 |
 | **이 가지** | `aas-worker-20261217-5` — 착수 들이기 `210f10d3a`(= 원래 작업 폴더 `main` = `origin/main` · 2026-12-17) |
-| **이 걸음** | 작업 — `OCD` 층 · 다음 멈춤 «Q-624 OCD 멈춤»(커밋하지 않고 보고) · 계획은 2026-12-17 승인(보완 넣음 — 4.6 절) |
+| **이 걸음** | 닫았다 — 910차 · 판 `v8.356`(이행 없음) · 결과는 11 절 |
 | **승인** | 계획 — 2026-12-17 조정자 AI 세션 «Q-624 계획 승인 — 보완 넣음 · Q-624 작업 단계 시작(OCD 층부터)» · 결론 없는 확인이 작업자 판정(`OCD` 안 엶 · 변경 대상)과 어긋나 사람에게 올렸고 사람의 원문 «보완 넣고 승인» · 물음 1~5 (가) · 층 · 판은 위임 안에서 조정자가 승인 — [진척](work_task.md)<!--r121594131468--> 최종 평가 목록 1행<br>멈춤 승인은 조정자 AI 세션이 한다(맡긴 범위 · 결론 없는 확인을 거친 뒤) — 사람의 원문(2026-12-17 · 조정자 전달) «Q-624, Q-626 결정권한 위임(사슬 승인 포함)» · 확인과 결론 없는 확인이 어긋나면 사람에게 올라간다 |
 | **변경 대상** | 작업 단계에서 고칠 파일 — 승인된 물음 1~5 (가)와 보완(4.6 절)대로다<br>`documents/OCD/000_OCD_ai_agent_skills/040_many_repos.md`(운용 [OC-0019]<!--r488470910633--> 의 «어긋날 때» 와 «전제» 한 줄씩) · `documents/OCD/CHANGELOG.md` · `scripts/check_docs.py`(`check_links` · `_external_index` 곁 출처 조회 · 보류 · 알림 갈래 · 출력 · `--json` · `check_root_instruction` 의 `D65` 는 `SDD` 층의 판정대로) · `scripts/messages/ko.json` · `scripts/messages/en.json`(새 알림 · 보류 낱말) · `hooks/doc_check_notice.py`(알림과 판정 보류를 «손볼 것» 으로 내지 않기 — 105 · 527~528행) · `tests/test_check_e3_external.py`(새 시험 파일) · `documents/SyRS/000_SyRS_ai_agent_skills/016_anchor_resolve.md`(새 요구 하나 — 물음 5 (가)) · `documents/SyRS/CHANGELOG.md` · `documents/SyRS/000_SyRS_ai_agent_skills/070_sources.md`(출처 행 하나 — `SyRS` 승인 때 더함) · `documents/SDD/050_SDD_tag_tool/110_external.md`([SDD_tag_tool §11.5]<!--r877519856652--> 문단 하나) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool.md`(`implements` 에 `SR-275` — `SDD` 승인 때 더함) · `documents/Traceability.md`(§4.1 [OC-0019]<!--r488470910633--> 행 · §4.2 한 행 · 변경이력 — `SDD` 승인 때 더함) · `documents/SDD/020_SDD_rule_monitoring/020_overview.md`([DD-RM-76]<!--r718028165068--> 한 줄 — `SDD` 승인 때 더함) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/documentation_system/051_checks.md`(`E3` 행) · `documents/documentation_system/052_reference.md`(798~799행 단독 성립 문단 · [밖참조]<!--r339827672678--> 의 형제 루트 문단 · 886행 «판정 보류» 문장에 `E3`) · `documents/documentation_system/050_format.md`(942~967행 «push-back 되는 module형의 상위 링크» 소절 — 경로 기준 예외 → 열쇠 기준 규칙 · 표기 예에 열쇠) · `documents/documentation_system/020_scope.md`(198행 «표기» 행) · `skills/doc-verify/SKILL.md`(114행 `E3` 행) · `skills/doc-verify/references/audit_by_hand.md`(85행 옛 예) · `skills/subtree-absorb/SKILL.md`(함정 8 · 357 · 395행) · `documents/Implementation/rule_monitoring/doc_checker/feature_task/`(새 Phase 파일 · 번호는 장부) · `documents/Implementation/rule_monitoring/doc_checker/feature_plan.md`(날짜)<br>계획 단계 — `documents/Works/module_external_link_q624/work_plan.md` · `documents/Works/module_external_link_q624/work_task.md` · `documents/Works/module_external_link_q624/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-624` 행 지움 — 착수 들이기에서 끝남) |
 | **들이기 단계에서 고칠 공유 파일** | `documents/Project_Task.md`(진행 줄 지움) · 완료 이력 새 항목과 색인 · Phase 색인 · `documents/Works/README.md` · Tag 사전 두 벌 · 신선도 기준선 · 판 올림 파일(체계 변경이력 · 이행표 · `.doccheck.json` 판 값) · 사슬 집계 생성물 · `documents/Analysis/metrics.md`(생성물) — `Q-624` 닻을 가리키는 곳은 2026-12-17 조회에서 0건(`gen_tags --context r955407937162`) · 닫기 직전에 한 번 더 조회한다 |
@@ -31,7 +31,7 @@ tag: t972486778473
 
 ---
 
-## 1. 대기열 `Q-624` — 무엇을 바라나 [Q-624]<!--t955407937162-->
+## 1. 대기열 `Q-624` — 무엇을 바라나
 
 손으로 쓴 흡수 module 문서가 module 밖 `.md` 를 가리킬 때의 규칙을 정한다.
 Top 저장소 안에서는 그 링크가 열리지만, module 을 원래 저장소로 push-back 하면 그 경로에 파일이 없어 검사 E3(깨진 상대 링크)가 오류를 낸다.
@@ -227,9 +227,14 @@ push-back 뒤 단독 저장소에서 그 경로에 파일이 없을 때, 링크�
 ## 11. 결과
 
 - 계획: 2026-12-17 승인 — 물음 1~5 (가) · 보완 여섯(4.6 절) · 사람의 원문 «보완 넣고 승인» · 위임 «Q-624, Q-626 결정권한 위임(사슬 승인 포함)».
-- 나머지는 마감 때 채운다.
+- 승인대로 했다 — 운용 [OC-0019]<!--r488470910633--> 두 줄 · 요구 [SR-275]<!--r797912766133--> · 설계 [SDD_tag_tool §11.5]<!--r877519856652--> 문단과 [DD-RM-76]<!--r718028165068--> 한 줄 · `check_docs` 공용 링크 판정(`E3` · `D65`) · 낱말 · `hook H2` 거름 · 새 시험 13 · 규격 본문 넷 · skill 둘 · `doc_checker` [Phase 337](../../Implementation/rule_monitoring/doc_checker/feature_task/phase_337.md)<!--r366197533435-->.
+- 판 `v8.356` · 이행 없음 · 완료 910차 — 본문 판 표기는 `050_format.md` · `051_checks.md` · `052_reference.md` · `020_scope.md` 의 새 문장에 넣었다.
+- 검증 — V1 은 새 시험을 코드보다 먼저 돌리지 않아 따로 남지 않았다 · V2 · V4 · V5(대조군 시험) 통과 · V3 · V6 은 진척의 «들이기 단계 검사» 표가 갖는다.
+- 계획대로 되지 않은 것은 [walkthrough](walkthrough.md)<!--r360157414742--> 가 갖는다.
 
 ## 변경이력
+
+- **2026-12-17 (7차)** — 마감 — 11 절 결과 · 머리글 «이 걸음» · 닻을 910차 완료 항목으로 넘겼다(1 절 제목에서 걷음) · `status: closed` (Claude Opus 5.5).
 
 - **2026-12-17 (6차)** — `SDD` 승인(물음 1 (가) · 물음 2 (가)) — «변경 대상» 에 `050_SDD_tag_tool.md` · `Traceability.md` · `020_overview.md` · 그 변경이력(Claude Opus 5.5 · 작업자 AI 세션).
 

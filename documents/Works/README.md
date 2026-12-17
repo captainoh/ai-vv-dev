@@ -497,6 +497,7 @@ tag: t489237488650
 | `mint_in_procedure` | [새 «절 닻» 을 뽑는 길을 절차에 적는다](mint_in_procedure/walkthrough.md)<!--r443198703741--> | 2026-08-26 |
 | `module_chain_gaps` | [품은 module 사슬의 두 결손 — 경위](module_chain_gaps/walkthrough.md)<!--r447517062898--> | 2026-09-05 |
 | `module_entry_gap_q621` | [`modules:` 없는 상위 완료 항목의 갈래 `Q-621`](module_entry_gap_q621/walkthrough.md)<!--r897447023479--> | 2026-12-17 |
+| `module_external_link_q624` | [push-back 뒤 module 밖 링크의 검사 E3 판정 `Q-624`](module_external_link_q624/walkthrough.md)<!--r360157414742--> | 2026-12-17 |
 | `module_field_spec` | [`modules:` frontmatter 규격 등재](module_field_spec/walkthrough.md)<!--r621662618731--> | 2026-09-02 |
 | `module_parent_dict_q622_q623` | [module 만 루트로 돌릴 때의 맨 위 루트 번호와 사전 `Q-622` · `Q-623`](module_parent_dict_q622_q623/walkthrough.md)<!--r429603065833--> | 2026-12-17 |
 | `module_task_dual_ownership` | [module 이 «자기» `Project_Task` 를 가질 때의 운영 규칙](module_task_dual_ownership/walkthrough.md)<!--r169439783479--> | 2026-09-02 |
@@ -786,6 +787,7 @@ tag: t489237488650
 | `test_runner_of_record` | [정본 실행기를 실물에 맞췄다](test_runner_of_record/walkthrough.md)<!--r593827407642--> | 2026-08-25 |
 | `tg_chain_entry_rename` | [`triangle_game` 사슬 진입점 개명](tg_chain_entry_rename/walkthrough.md)<!--r498327510185--> | 2026-09-07 |
 | `third_party_readability` | [「제3자가 읽고 파악하게」를 문서 일반 규칙으로 — 경위](third_party_readability/walkthrough.md)<!--r279014996370--> | 2026-09-05 |
+| `time_free_quota_test_q626` | [시각에 기대는 시험을 시각과 무관하게 `Q-626`](time_free_quota_test_q626/walkthrough.md)<!--r623313333542--> | 2026-12-17 |
 | `time_wording_scope` | [시점 낱말을 어디까지 고치나](time_wording_scope/walkthrough.md)<!--r302558217588--> | 2026-09-02 |
 | `tool_parser_fixes_q452_q453` | [도구 결함 묶음(대기열 `Q-452` · `Q-453`)](tool_parser_fixes_q452_q453/walkthrough.md)<!--r583493771503--> | 2026-11-16 |
 | `toolchain_portability` | [다른 장치·새 작업공간에서 도구와 skill 을 그대로 쓴다](toolchain_portability/walkthrough.md)<!--r801604968102--> | 2026-08-29 |

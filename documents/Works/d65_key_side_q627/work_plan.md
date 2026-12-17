@@ -11,8 +11,8 @@ tag: t463413089305
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-627` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `11259042e` 의 `documents/Project_Task.md` 61행이 갖는다 |
-| **이 걸음** | 계획 — 다음 멈춤 «Q-627 계획 승인» |
-| **승인** | (기다림) |
+| **이 걸음** | 사슬 층 — 다음 멈춤 «Q-627 SDD 멈춤»(`OCD` · `SyRS` 는 고칠 것 없음) |
+| **승인** | 계획 — 조정자 AI 세션이 위임으로 승인(2026-12-18 · 보완 여섯 반영 · 10 절) |
 | **변경 대상** | 계획 단계 — `documents/Works/d65_key_side_q627/work_plan.md` · `documents/Works/d65_key_side_q627/work_task.md` · `documents/Works/d65_key_side_q627/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-627` 행 지움)<br>작업 단계 · 닫기 — 9 절이 갖는다 |
 | **진척** | [work_task.md](work_task.md)<!--r113885971937--> · 결과는 [walkthrough](walkthrough.md)<!--r419455724462--> |
 | **작성** | 2026-12-18 · Claude Opus 5.5(작업자 AI 세션 · 떼어 낸 작업 폴더) |
@@ -102,7 +102,20 @@ tag: t463413089305
    있으면 종전대로 `D65.section_key_unresolved` 경고다.
 3. **링크가 이미 본 열쇠는 다시 재지 않는다** — 그 줄의 링크가 루트 밖 갈래에서 열쇠로 «보류» 를 받았으면 열쇠 쪽은 그 열쇠를 건너뛴다.
    한 열쇠가 보류 둘을 받거나 보류와 경고를 함께 받지 않게 한다(2 절 둘째 표 첫 행).
-4. **비밀 참조 링크의 열쇠** — 사전으로 풀지 않는다. 대상 파일이 있으면 그 파일에 그 닻이 있나만 보고(없으면 `D65.section_key_unresolved`), 대상이 없으면 침묵한다 — 문서 쪽 `_secret_ref_anchor` 와 같은 판정이다.
+4. **비밀 참조 링크의 열쇠** — 사전으로 풀지 않는다. 대상 파일이 있으면 그 파일에 그 닻이 있나만 보고, 대상이 없으면 침묵한다 — 문서 쪽 `_secret_ref_anchor` 와 같은 판정이다.
+   닻이 없을 때 그 함수가 내는 `D15.private_anchor_missing` 을 그대로 섞지 않고 **`D65.section_key_unresolved` 로 바꿔 낸다**(조정자 보완 (나)).
+   - 근거: `CLAUDE.md` 의 링크 결함은 이미 D65 코드로 낸다(`E3` 의 깨진 링크 → `D65.target_missing`) · 한 파일의 결함이 두 검사 코드로 갈리면 기준선과 `--file` 거르기가 둘로 나뉜다.
+   - 대안(버림): 침묵 — 대상이 있는 장치에서 닻 오타를 놓친다. 규격 [비밀참조]<!--r425452391688--> 의 표(`052_reference.md` 1180행 근처)가 «있다 · 열쇠가 있다 → 닻을 찾는다» 를 요구한다.
+5. **링크 쪽 비밀 면제가 `CLAUDE.md` 에서 서지 않는다 — 고친다**(조정자 보완 (가)).
+   `_secret_dest` 는 기준 폴더를 «문서가 든 첫 폴더» 로 잡는다. 루트의 `CLAUDE.md` 는 첫 폴더가 없어 그 값이 파일 자신이 되고, 비밀 판정이 늘 `None` 이다.
+   - 실측(스크래치 `demo_secret.py`): 없는 `documents/secret/level_1/a.md` 로 가는 열쇠 있는 링크가 `D65.target_missing` + `D65.section_key_unresolved`, 열쇠 없는 링크가 `D65.target_missing` 을 받는다 — 규격 비밀 참조 표의 «없다 → 울지 않는다» 와 어긋난다.
+     같은 함수에 기준 폴더로 `<루트>/documents` 를 주면 비밀 대상으로 읽는다.
+   - 고치는 길: `judge_link` 에 기준 폴더 인자를 더하고(기본값은 지금과 같다) D65 만 `<루트>/<docs>` 를 넘긴다 — `E3` 는 인자를 넘기지 않아 그대로다.
+   - 확신도: 기준 폴더가 원인이라는 것은 실측으로 확인했다. `E3` 영향 없음은 시험으로 지킨다(아래 표).
+6. **덤 — 파일 닻 열쇠도 함께 풀린다**(조정자 보완 (바)). 지금 열쇠 쪽이 쓰는 `_anchor_numbers` 는 절 닻(`<!--t…-->`)만 담고 파일 닻(frontmatter `tag:`)은 빠뜨린다.
+   - 실측(스크래치 `demo_fileanchor.py`): 따르는 저장소 꼴의 임시 저장소에서 `CLAUDE.md` 의 `[g](documents/Guide/g.md)<!--r<g 의 파일 닻>-->` 가 `D65.section_key_unresolved` 를 받는다 · 그 번호는 `_anchor_numbers` 에 없고 `_resolvable_numbers` 에 있다.
+   - 결과: 1 의 `_resolvable_numbers` 로 함께 풀린다 — 따로 고칠 것이 없다. 이 저장소에서 안 보였던 것은 규격 사전(자기 `Tag.md`)이 파일 닻까지 담아서다.
+   - 확신도: 높다 — 코드(`_anchor_files` 는 `<!--t…-->` 만 훑음 · `_local_anchor_numbers` 가 frontmatter `tag:` 를 더함)와 실측이 맞는다.
 
 **시험** — `tests/test_check_e3_external.py` 의 D65 절에 더한다.
 
@@ -111,9 +124,17 @@ tag: t463413089305
 | 형제 루트에서만 풀리는 맨 열쇠 | 침묵 |
 | 캐시 파일 없음 · 어디서도 안 풀리는 맨 열쇠 | `D65.pending_no_cache` 하나 · 경고 없음 |
 | 캐시 없음 · 루트 밖 링크 + 안 풀리는 열쇠 | `D65.pending_no_cache` 하나뿐(지금은 둘) — 기존 시험 `test_D65_캐시가_없으면_링크는_보류다` 의 «열쇠 쪽은 그대로» 문장을 고친다 |
-| 비밀 폴더 링크 · 대상 없음 | 침묵 |
-| 비밀 폴더 링크 · 대상 있고 닻 없음 | `D65.section_key_unresolved` |
+| 비밀 폴더 링크 · 대상 없음 · 열쇠 있음 / 없음 | 침묵 — 지금은 `D65.target_missing` (+ 열쇠 경고) |
+| 비밀 폴더 링크 · 대상 있고 닻 없음 | `D65.section_key_unresolved` 하나 · `D15` 코드 없음 |
+| 비밀 폴더 링크 · 대상 있고 닻 있음 | 침묵 |
+| `documents/` 안 문서의 같은 비밀 링크 — `E3` | 지금과 같다(기준 폴더 인자를 넘기지 않는다) |
+| 파일 닻 열쇠 — `CLAUDE.md` 가 자기 문서의 파일 닻을 가리킴 | 침묵 — 지금은 경고 |
 | 대조군 — 캐시 있음 · 어디서도 안 풀리는 맨 열쇠 | `D65.section_key_unresolved`(지금과 같다) |
+| 대조군 — 루트 안 링크 · 파일 있음 · 틀린 열쇠 · 캐시 있음 | `D65.section_key_unresolved`(지금과 같다) |
+
+**깨질 기존 시험** — `tests/test_check_d65.py` 의 `test_D65_풀리지_않는_열쇠가_뜬다`(53 ~ 57행)는 캐시 파일 없이 경고를 기대한다.
+고친 뒤에는 보류가 되므로 그 시험에 빈 캐시 파일을 두어 «캐시 있음 → 경고» 를 지키고, «캐시 없음 → 보류» 는 위 표의 둘째 행이 따로 맡는다(조정자 보완 (라)).
+`tests/test_check_e3_external.py` 148행 근처 docstring 의 «열쇠 쪽은 이 요구 밖이라 그대로다» 도 고친다.
 
 - 회귀: `pytest tests/test_check_e3_external.py` 와 D65 · `R3` 가 든 시험 파일 → 들이기 전 전체 회귀(배경 · 종료 코드 따로)
 - 실측: 2 절 일곱 저장소를 다시 재 D65 출력이 그대로 «없음» 인지 본다.
@@ -124,13 +145,14 @@ tag: t463413089305
 |---|---|---|
 | `OCD` | 아니다 | 운용 흐름이 바뀌지 않는다 — 세션이 `CLAUDE.md` 를 읽는 흐름은 운용 OC-0046 그대로다 |
 | `SyRS` | 아니다 | 요구 SR-131 · SR-203 이 이미 «풀린다 · 풀리지 않으면 보인다» 를 검사를 가리지 않고 말한다 · 보류는 설계 [SDD_tag_tool §11.5]<!--r877519856652--> 의 몫이다 |
-| `SDD` | **예 — 한 문단** | 설계 DD-RM-76(`documents/SDD/020_SDD_rule_monitoring/020_overview.md`)의 «같은 풀이» 문단에 열쇠 쪽 셋(네 층 · 보류 · 링크가 본 열쇠와 비밀 참조)을 적는다 · 그 SDD 의 `CHANGELOG.md` 한 줄 |
+| `SDD` | **예 — 두 자리** | (ㄱ) 설계 DD-RM-76(`documents/SDD/020_SDD_rule_monitoring/020_overview.md`)의 «같은 풀이» 문단에 열쇠 쪽(네 층 · 보류 · 링크가 본 열쇠 · 비밀 참조와 그 코드 · 링크 쪽 비밀 판정의 기준 폴더)을 적는다 (ㄴ) 설계 [SDD_tag_tool §11.5]<!--r877519856652-->(`documents/SDD/050_SDD_tag_tool/110_external.md` 117 ~ 118행 «소스의 절 참조(`검사 R3`)도 같은 층을 쓰므로 같다»)에 D65 열쇠를 더한다 · 두 SDD 의 `CHANGELOG.md` 한 줄씩(조정자 보완 (마)) |
 | 시험 계획 | 아니다 | 이 저장소의 시험은 단위 시험이 정본이다 — 5 절 표 |
 
 - 해석: «같은 풀이» 한 문장만으로는 셋째 · 넷째(링크가 본 열쇠 · 비밀 참조)가 어떻게 되는지 읽히지 않아 설계에 적는다.
   - 근거: 설계 DD-RM-76 본문(020_overview.md 842 ~ 866행)에 열쇠와 비밀 참조를 함께 다룬 문장이 없다.
   - 확신도: 조정자가 «같은 풀이로 충분하다» 로 보면 `SDD` 멈춤도 없어진다 — 그 판정은 조정자의 몫이다.
-- 멈춤: «Q-627 OCD 멈춤» · «Q-627 SyRS 멈춤» 은 «고칠 것 없음» 확인으로 지나가고, «Q-627 SDD 멈춤» 에서 한 문단을 보이고 멈춘다.
+- 멈춤: «Q-627 OCD 멈춤» · «Q-627 SyRS 멈춤» 은 «고칠 것 없음» 확인으로 지나가고, «Q-627 SDD 멈춤» 에서 두 자리를 보이고 멈춘다.
+- 사슬 밖 — 규격 `documents/documentation_system/051_checks.md` 의 D65 행에 열쇠 쪽 한 구절을 더한다 · 작업 단계에서 판 표기(`v8.357`)와 함께 고친다(조정자 보완 (마)).
 
 ## 7. 판 판정 — 올린다(`v8.356` → `v8.357` · 이행 없음) 권고
 
@@ -153,15 +175,16 @@ tag: t463413089305
 |---|---|---|
 | 요구 SR | 없음 | 6 절 |
 | 설계 항목 DD | 없음 | DD-RM-76 을 고친다 |
-| Phase | **하나** — Feature `rule_monitoring/doc_checker` | 앞 Phase 는 337 · 번호는 조정자가 정한다(지시서 «번호») |
+| Phase | **338** — Feature `rule_monitoring/doc_checker` | 조정자가 정했다(2026-12-18 · 앞 Phase 337 · 장부 예약 없음 — 겹치면 멈춰 알린다) |
 
 ## 9. 변경 대상 · 검증 · 되돌리기
 
 **작업 단계 변경 대상**
 
-- 코드 · 시험: `scripts/check_docs.py`(`check_root_instruction` 열쇠 갈래) · `tests/test_check_e3_external.py`(D65 절)
-- 사슬: `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(DD-RM-76 한 문단) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`
-- Feature: `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_<번호>.md` · 그 `feature_plan.md`(날짜 · Phase 줄) · Phase 색인(생성기)
+- 코드 · 시험: `scripts/check_docs.py`(`check_root_instruction` 열쇠 갈래 · `judge_link` 기준 폴더 인자) · `tests/test_check_e3_external.py`(D65 절 · docstring) · `tests/test_check_d65.py`(53 ~ 57행 시험)
+- 사슬: `documents/SDD/020_SDD_rule_monitoring/020_overview.md`(DD-RM-76 한 문단) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md` · `documents/SDD/050_SDD_tag_tool/110_external.md`([SDD_tag_tool §11.5]<!--r877519856652--> 한 구절) · `documents/SDD/050_SDD_tag_tool/CHANGELOG.md`
+- 규격(사슬 밖): `documents/documentation_system/051_checks.md`(D65 행)
+- Feature: `documents/Implementation/rule_monitoring/doc_checker/feature_task/phase_338.md` · 그 `feature_plan.md`(날짜 · Phase 줄) · Phase 색인(생성기)
 - 작업 문서: 이 폴더의 셋
 - 메시지: 새 이름을 만들지 않는다 — `D65.pending_no_cache` 는 이미 있다. 문구가 열쇠에 맞지 않으면 `scripts/messages/ko.json` · `en.json` 을 더한다(그때 계획을 먼저 고친다)
 
@@ -179,7 +202,13 @@ tag: t463413089305
 | 3 | 판 | `v8.357` 로 올린다 · 이행 없음 — 들이기 때 재판정 |
 | 4 | Phase 번호 | Feature `rule_monitoring/doc_checker` 의 다음 번호 하나 — 조정자가 정한다 |
 
+**답 — 조정자 AI 세션이 위임으로 승인했다**(2026-12-18 · 위임 «위임(사슬 승인 포함)»).
+1 방안 (1) · 2 `OCD` · `SyRS` · 시험 계획 없음, `SDD` 있음(보완 포함) · 3 `v8.357` 이행 없음(들이기 때 재판정 · D65 판 거름 `v8.296` 그대로) · 4 Phase 338.
+보완 여섯 (가) ~ (바)를 5 · 6 · 9 절에 넣었다 — (가) 5 절 5 · (나) 5 절 4 · (다) 5 절 3(그대로) · (라) 5 절 시험 · (마) 6 절 · (바) 5 절 6.
+
 ## 변경이력
+
+- **2026-12-18 (3차)** — 계획 승인(조정자 · 위임)과 보완 여섯 (가) ~ (바)를 넣었다 — 5 절 4 ~ 6 · 시험 표 · 6 · 8 · 9 · 10 절 · 머리글 표(Claude Opus 5.5 · 작업자 AI 세션).
 
 - **2026-12-18 (2차)** — 계획을 채웠다 — 2 ~ 10 절(실측 · 빈틈의 자리 · 방안과 권고 · 요지 · 사슬 · 판 · 번호 · 변경 대상 · 정할 것)(Claude Opus 5.5 · 작업자 AI 세션).
 

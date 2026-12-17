@@ -1,6 +1,6 @@
 ---
 type: project_task
-updated: 2026-12-16
+updated: 2026-12-17
 status: reviewed
 entrypoint: directory
 tag: t589388193006
@@ -30,10 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| `modules:` 없는 상위 완료 항목이 module 작업 폴더를 가리킬 때의 갈래를 정한다(`Q-621` · 묶음 나) | 계획 — 다음 멈춤 «Q-621 계획 승인» | [진척](Works/module_entry_gap_q621/work_task.md) |
-| 흡수한 module 만 루트로 돌릴 때 맨 위 루트의 번호와 사전을 잃지 않게 한다(`Q-622` · `Q-623` · 묶음 가) | 계획 — 다음 멈춤 «Q-622·623 계획 승인» | [진척](Works/module_parent_dict_q622_q623/work_task.md) |
-| 검사 D23 이 «넘겨준» 대기열 번호를 «판정 난 것» 으로 읽지 않게 한다(`Q-610` · 묶음 다) | 계획 — 다음 멈춤 «Q-610 계획 승인» | [진척](Works/d23_handed_queue_q610/work_task.md) |
-| 조정 회차마다 «짚음 / 놓침 / 지적 없음» 을 남겨 보고 검토 규칙의 값을 잰다(`Q-609` · 묶음 라) | 계획 — 다음 멈춤 «Q-609 계획 승인» | [진척](Works/coordinator_review_measure_q609/work_task.md) |
+| 조정 회차마다 «짚음 / 놓침 / 지적 없음» 을 남겨 보고 검토 규칙의 값을 잰다(`Q-609` · 묶음 라) | 계획 — 다음 멈춤 «Q-609 계획 승인» | [진척](Works/coordinator_review_measure_q609/work_task.md)<!--r314888476367--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.
@@ -61,7 +58,7 @@ tag: t589388193006
 | [Q-544]<!--t518918776985--> | **주석·문서 정합성 스윕** — 주석과 코드·문서가 어긋난 채 남은 것을 한 회차 훑는다. 한 번 훑어도 다시 낡기 시작하는데 아무도 세지 않는다 | **트리거: 2026-12-16 이후**(앞 회차 2026-12-02 + 14일 · 2주 1회 시리즈 · [되풀이회차]<!--r467557148354-->).<br>**주기**: 2주 — 7회차가 진짜 4건이라 그대로 뒀다(2026-10-31 사용자 결정은 «0 이면 4주»).<br>**앞 회차**: 1·2회차 → [578차](Project_Task/completed_571_600/entry_2026-09-27_comment_sweep_series.md)<!--r890879545197--> · 3회차 → [593차](Project_Task/completed_571_600/entry_2026-10-10_comment_sweep_r3.md)<!--r150576415120--> · 4회차 → [654차](Project_Task/completed_631_660/entry_2026-10-31_comment_sweep_r4.md)<!--r586127633359--> · 5회차 → [707차](Project_Task/completed_691_720/entry_2026-11-14_comment_sweep_r5.md)<!--r935327092121--> · 6회차 → [758차](Project_Task/completed_751_780/entry_2026-11-18_comment_sweep_r6.md)<!--r661724210896--> · 7회차 → [836차](Project_Task/completed_811_840/entry_2026-12-02_comment_sweep_r7.md)<!--r188470288791-->.<br>**도구**: `python scripts/sweep_candidates.py --root . --base <앞 회차를 닫은 커밋> --words <낱말 표>` — 세 갈래와 세는 규칙은 도구와 [7회차 분석](Analysis/comment_sweep_2026-12_r7.md)<!--r194295576232--> 이 갖는다 · 7회차 낱말 표 원본은 `Works/comment_sweep_2026-12_r7/words_r7.tsv`.<br>**넘길 것**: 낱말 표는 그 사이 오른 판과 닫힌 결정으로 기준 커밋 뒤 «지워진 줄» 에서 새로 짓고, 행 머리 셋(날짜 단 이력 · `assertNotIn` · «종전»)과 몸통 `(?:…)` 감싸기를 이어 쓴다 · 규격 파일을 나누거나 옮긴 판이 있으면 그 파일을 «가리키는 자리» 를 대상 폴더 전체에서 한 번 맞대 본다(7회차 진짜 넷 중 둘이 기준 뒤 안 바뀐 파일이라 도구 밖이었다) · 사슬 문서와 규격 본문은 스윕 밖이다 |
 | [Q-611]<!--t884516742997--> | **`ai_agent_skills` 의 주기 검토를 한다** — 공통 규칙은 [ADR-0048](Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764--> 2.5 절 · [ADR-0049](Decisions/0049_surface_review_cycle_per_repo.md)<!--r145442941320--> 2.2 절(닫힌 공통 규칙 행의 글은 [897차](Project_Task/completed_871_900/entry_2026-12-14_q602_q603_common_rows_close.md)<!--r787584408617-->) · 주기 · 요일 · 시작일은 첫 주기 회차 «전» 에 사람이 정하고 정한 날을 이 행에 적는다(2026-12-15 정함 — 주기 14일 · 시작일 2026-12-24(목) · 회차는 [ADR-0048](Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764--> 2.5 절의 이틀에 따라 12-24 ~ 25 · 사람의 원문 «여섯 주기 값 — 권고안 · m2v X 3.0») | **트리거: 사람이 주기 · 요일 · 시작일을 정한 뒤 — 사람이 연다.** 처음 정리는 들어갔다([891차](Project_Task/completed_871_900/entry_2026-12-13_q601_surface_sweep_aas.md)<!--r869784298166--> · 2026-12-13 · `until` 2027-01-10). [Q-612]<!--r409039115066--> 의 X · N 이 비어 있으면 첫 회차를 열지 않는다 · 작업 묶음이 열려 있으면 미루고 미룬 날을 적는다.<br>**근거**: [ADR-0049](Decisions/0049_surface_review_cycle_per_repo.md)<!--r145442941320--> |
 | [Q-612]<!--t409039115066--> | **`ai_agent_skills` 의 실험 끝에 다시 판정한다** — 공통 규칙은 [ADR-0048](Decisions/0048_surface_review_pause_experiment.md)<!--r861764277764--> 2.6 절 · [ADR-0049](Decisions/0049_surface_review_cycle_per_repo.md)<!--r145442941320--> 2.2 절(닫힌 공통 규칙 행의 글은 [897차](Project_Task/completed_871_900/entry_2026-12-14_q602_q603_common_rows_close.md)<!--r787584408617-->) · 문턱 X · 최소 줄 수 N 은 [Q-611]<!--r884516742997--> 첫 회차 «전» 에 사람이 정하고 정한 날을 이 행에 적는다(2026-12-15 정함 — X 0.5 · N 1000 · 사람의 원문 «여섯 주기 값 — 권고안 · m2v X 3.0») — 다른 저장소의 결과를 본 뒤 정하지 않는다 | **트리거: `until`(2027-01-10) 이 지나 hook 이 «다시 판정할 차례» 를 낼 때 — 사람이 연다.**<br>**근거**: [ADR-0049](Decisions/0049_surface_review_cycle_per_repo.md)<!--r145442941320--> |
-| [Q-624]<!--t955407937162--> | **손으로 쓴 흡수 module 문서가 module 밖 `.md` 를 가리킬 때의 규칙을 정한다** — 규격은 `.md` 목적지에 열쇠를 요구하고(`052_reference.md:1098-1101` · `110_external.md:107` · `SR-131`) 단독 성립 판정(`052_reference.md:798-799`)은 끊김이 보이기를 바란다. 평문 강등은 발췌본(`module_task`)에만 있다(`043_task_layers.md:768` · `777` · `783`) · `Analysis/tag_cross_repo_reference_appendix.md:106` 이 이 빈자리를 이미 적었다 | **트리거: 사람이 정할 때**<br>**방안**: (가) 생성기는 열쇠를 달지 않고 검사는 평문 또는 `no_check` 를 권한다 · (나) `Q-622` · `Q-623` 으로 풀리면 규칙이 필요 없다.<br>**이번 사례**: `triangle_game` 의 링크 4곳(`backend` · `hosting` 의 `surface_sweep_q601`)은 사람의 결정 «(나) 평문»(2026-12-16)으로 평문으로 낮췄다(`b7e874af`).<br>**출처**: 2026-12-16 `triangle_game` v8.352 따라가기 · 조정자 AI 세션의 결론 없는 확인 |
+| [Q-624]<!--t955407937162--> | **손으로 쓴 흡수 module 문서가 module 밖 `.md` 를 가리킬 때의 규칙을 정한다** — 규격은 `.md` 목적지에 열쇠를 요구하고(`052_reference.md:1098-1101` · `110_external.md:107` · `SR-131`) 단독 성립 판정(`052_reference.md:798-799`)은 끊김이 보이기를 바란다. 평문 강등은 발췌본(`module_task`)에만 있다(`043_task_layers.md:768` · `777` · `783`) · `Analysis/tag_cross_repo_reference_appendix.md:106` 이 이 빈자리를 이미 적었다 | **트리거: 사람이 정할 때**<br>**방안**: (가) 생성기는 열쇠를 달지 않고 검사는 평문 또는 `no_check` 를 권한다 · (나) [906차](Project_Task/completed_901_930/entry_2026-12-17_q622_q623_module_root_dicts.md)<!--r389938708923--> 로 풀리면 규칙이 필요 없다 — **906차로 안 풀림 — 단독 저장소에서는 E3 깨진 링크가 남는다(가 계획 §3.3)**.<br>**이번 사례**: `triangle_game` 의 링크 4곳(`backend` · `hosting` 의 `surface_sweep_q601`)은 사람의 결정 «(나) 평문»(2026-12-16)으로 평문으로 낮췄다(`bbace219`).<br>**출처**: 2026-12-16 `triangle_game` v8.352 따라가기 · 조정자 AI 세션의 결론 없는 확인 |
 
 > **작업공간 차원의 예정**은 이 표에 없다 — 이 문서는 **이 프로젝트**의 것이다.
 
@@ -73,7 +70,7 @@ tag: t589388193006
 
 | 구간 | 기간 | 항목 | 파일 |
 |---|---|---:|---|
-| **901~930차** | 2026-12-16 ~ | 4 | [completed_901_930](Project_Task/completed_901_930.md)<!--r101260398196--> |
+| **901~930차** | 2026-12-16 ~ | 7 | [completed_901_930](Project_Task/completed_901_930.md)<!--r101260398196--> |
 | 871~900차 | 2026-12-10 ~ 12-15 | 30 — 찼다 | [completed_871_900](Project_Task/completed_871_900.md)<!--r363145219859--> |
 | 841~870차 | 2026-12-03 ~ 12-10 | 30 — 찼다 | [completed_841_870](Project_Task/completed_841_870.md)<!--r287439416775--> |
 | 811~840차 | 2026-11-25 ~ 12-03 | 30 — 찼다 | [completed_811_840](Project_Task/completed_811_840.md)<!--r633520442928--> |

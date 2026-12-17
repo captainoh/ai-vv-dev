@@ -126,6 +126,26 @@ def test_plan_without_a_queue_row_is_silent(tmp_path: Path) -> None:
     assert _plan(tmp_path, "없다 — 사용자 지시(2026-08-25)") == []
 
 
+# ── 넘겨준 번호는 「대기열」 칸 밖 행에 적는다 (Q-610 · 2026-12-17) ──────────────
+#   실물: `energy_tower` 의 닫힌 계획서 «대기열» 칸 *«… 사슬 문서까지로 닫고, 구현은 예정 `Q-27` 이 받는다»* 가
+#   앞으로 할 `Q-27` 을 지우라는 경고를 받았다(2026-12-14) — 그 문장을 「넘겨줌」 행으로 옮겨 풀었다.
+def test_handed_number_in_its_own_row_is_silent(tmp_path: Path) -> None:
+    """칸 밖 행의 번호는 재지 않는다 — 닫은 번호(98)만 운다."""
+    out = _plan(tmp_path, "`예정 98` — 사슬 문서까지로 닫는다 |\n| **넘겨줌** | 구현은 `예정 99` 가 받는다")
+    assert [f.name for f in out] == ["D23.closed_work_item_left"], out
+    assert out[0].line == _line_of(TASK, "| **98**")
+
+
+def test_handed_number_left_in_the_cell_still_counts(tmp_path: Path) -> None:
+    """🔴 칸 안의 말은 가르지 않는다 — 규칙은 «칸은 닫는 번호만 갖는다» 이고 길은 경고 문구가 알린다.
+
+    낱말로 거르면 «셋 다 이어받는다»(이 작업이 닫음 · 실물 둘)까지 놓친다 — 같은 «받는다» 다.
+    """
+    out = _plan(tmp_path, "`예정 98` — 사슬 문서까지로 닫고, 구현은 `예정 99` 가 받는다")
+    assert sorted(f.line for f in out) == [_line_of(TASK, "| **98**"), _line_of(TASK, "| **99**")], out
+    assert {f.name for f in out} == {"D23.closed_work_item_left"}
+
+
 # ── ADR 갈래의 창을 frontmatter «뒤» 부터 센다 (Q-226 · 2026-09-08) ──
 LONG_FM = "---\n" + "".join(f"k{i}: v\n" for i in range(24)) + "---\n\n"
 

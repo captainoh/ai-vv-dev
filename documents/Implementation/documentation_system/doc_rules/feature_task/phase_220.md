@@ -13,9 +13,9 @@ tag: t275075052018
 | **상위** | [계획서](../feature_plan.md)<!--r836007015662--> · 조율 [묶음 다 계획서](../../../../Works/d23_handed_queue_q610/work_plan.md)<!--r500842691177--> — 대기열 `Q-610` |
 | **대기열** | `Q-610` |
 | **이행** | 체계 [판정후삭제]<!--r612974380513--> |
-| **변경 대상** | `documents/documentation_system/043_task_layers.md` · `documents/documentation_system/051_checks.md` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_d23.py` · `skills/doc-verify/SKILL.md` · 판 — 변경로그 새 파일 · `.doccheck.json`(들이기 차례) |
+| **변경 대상** | `documents/documentation_system/043_task_layers.md` · `documents/documentation_system/051_checks.md` · `documents/documentation_system/050_format.md`(조정자 결정으로 더함) · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_d23.py` · `skills/doc-verify/SKILL.md` · 판 — 변경로그 새 파일 · `.doccheck.json`(들이기 차례) |
 | **판** | (들이기 차례 — 묶음 가 다음) · 이행표 «이행 없음» |
-| **상태** | 작업 — 다음 멈춤 «Q-610 구현 멈춤» |
+| **상태** | 작업 끝 — 구현 멈춤 승인(조정자 · 위임) · 들이기 기다림 |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261217-3` |
 
 ### 조정 기록
@@ -39,10 +39,12 @@ tag: t275075052018
 
 | 할 것 | 무엇을 했나 |
 |---|---|
-| 1 | `043_task_layers.md` [판정후삭제]<!--r612974380513--> «부분 완료» 문단 아래 한 문단(본문 표기 판은 들이기 차례) · `051_checks.md` `D23` 행 |
+| 1 | `043_task_layers.md` [판정후삭제]<!--r612974380513--> «부분 완료» 문단 아래 한 문단(본문 표기 판은 들이기 차례) · `051_checks.md` `D23` 행 · 보완(조정자 승인) — 새 문단의 «검사는 칸 안의 말을 «선행 · 부분 · 일부» 말고는 가르지 않는다» · `050_format.md` 묶음 계획서 «대기열» 칸 문단 끝 한 줄 |
 | 2 | `scripts/messages/ko.json` · `en.json` 의 `D23.closed_work_item_fix` · `skills/doc-verify/SKILL.md` `D23` 행 |
 | 3 | `tests/test_check_d23.py` 사례 둘 — `D23` 시험 · 메시지를 읽는 시험 통과 |
 
 ## 변경이력
+
+- **2026-12-17 (2차)** — 구현 멈춤 승인(조정자 · 위임)의 보완 둘을 반영했다(Claude Opus 5.5).
 
 - **2026-12-17** — 열었다 — 번호는 장부(조정자 AI 세션 · 물결 2)(Claude Opus 5.5).

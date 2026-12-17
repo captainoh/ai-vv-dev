@@ -11,13 +11,13 @@ tag: t500842691177
 | 항목 | 내용 |
 |------|------|
 | **대기열** | `Q-610` — 착수 때 «예정» 행을 지우고 닻을 이 문서 1 절 제목으로 옮겼다 · 행 전문은 커밋 `82961ad01` 의 `documents/Project_Task.md` 61행이 갖는다 |
-| **이 걸음** | 작업 — 다음 멈춤 «Q-610 구현 멈춤» |
-| **승인** | 계획 승인(2026-12-17) — 사람의 원문 «둘 다 권고대로»(조정자 물음 «Q-610 과 Q-609 계획을 둘 다 권고대로 승인할까요» 의 답 · 조정자 전달) — 물음 1 안 가 · 물음 2 올림(이행 없음) · 물음 3 «넘겨줌» |
+| **이 걸음** | 들이기 기다림 — 묶음 가가 들어간 뒤 기준 가지 합치기 · 회귀 · 판 올림 · 닫기 |
+| **승인** | 계획 승인(2026-12-17) — 사람의 원문 «둘 다 권고대로»(조정자 물음 «Q-610 과 Q-609 계획을 둘 다 권고대로 승인할까요» 의 답 · 조정자 전달) — 물음 1 안 가 · 물음 2 올림(이행 없음) · 물음 3 «넘겨줌» · 구현 멈춤 승인(2026-12-17 · 조정자 · 위임 «Q-610, Q-609 의 권한위임(사슬문서 검토 포함) 함.») — 보완 셋(043 문장 하나 · `050_format.md` 한 줄 · 판 표기)을 고친 뒤 다시 멈추지 않는다 · 물음 둘 결정(`doc_rules/feature_plan.md` 는 닫기에 넣는다 · `980_glossary.md` 는 넣지 않는다) |
 | **변경 대상** | 계획 단계 — `documents/Works/d23_handed_queue_q610/work_plan.md` · `documents/Works/d23_handed_queue_q610/work_task.md` · `documents/Works/d23_handed_queue_q610/walkthrough.md` · `documents/Project_Task.md`(«진행 중» 한 줄 · «예정» 의 `Q-610` 행 지움 — 착수 커밋 `d32d40282`) |
-| **변경 대상** | 작업 단계(안 가 · 4 절) 규격 — `documents/documentation_system/043_task_layers.md`([판정후삭제]<!--r612974380513--> 의 D23 근거 표 아래 한 문단 · 경위 한 줄) · `documents/documentation_system/051_checks.md`(`D23` 행 한 마디) |
+| **변경 대상** | 작업 단계(안 가 · 4 절) 규격 — `documents/documentation_system/043_task_layers.md`([판정후삭제]<!--r612974380513--> 의 D23 근거 표 아래 한 문단 · 경위 한 줄) · `documents/documentation_system/051_checks.md`(`D23` 행 한 마디) · `documents/documentation_system/050_format.md`(묶음 계획서 «대기열» 칸 문단 끝 한 줄 — 계획 밖 파일 추가 · 조정자 결정(위임) 2026-12-17) |
 | **변경 대상** | 작업 단계(안 가) 검사 문구 · 시험 · 안내 — `scripts/messages/ko.json` · `scripts/messages/en.json`(`D23.closed_work_item_fix` 한 값씩) · `tests/test_check_d23.py`(사례 둘) · `skills/doc-verify/SKILL.md`(`D23` 행 한 마디) · `documents/Implementation/documentation_system/doc_rules/feature_task/phase_220.md`(새 Phase · 장부 발급) · `documents/Implementation/documentation_system/doc_rules/feature_task.md`(색인 — 생성기로만) |
 | **변경 대상** | 작업 단계 판 올림 — `documents/documentation_system/020_scope.md` · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/Changelog/` 아래 새 판 파일 하나 · `documents/documentation_system/migration_table.md` · `.doccheck.json` |
-| **변경 대상** | 닫기 · 들이기 — `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/completed_901_930.md` · `documents/Project_Task/completed_901_930/` 아래 새 완료 항목 하나 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` · 이 폴더의 작업 문서 셋 — `Q-610` 닻을 가리키는 곳은 2026-12-17 조회에서 0건 |
+| **변경 대상** | 닫기 · 들이기 — `documents/Implementation/documentation_system/doc_rules/feature_plan.md`(`updated` · 지금 상태 — 조정자 결정(위임) 2026-12-17) · `documents/Project_Task.md`(«진행 중» 줄 지움) · `documents/Project_Task/completed_901_930.md` · `documents/Project_Task/completed_901_930/` 아래 새 완료 항목 하나 · `documents/Tag.md` · `documents/documentation_system/Tag.md` · `documents/Works/README.md` · `documents/.doc_provenance.json` · 이 폴더의 작업 문서 셋 — `Q-610` 닻을 가리키는 곳은 2026-12-17 조회에서 0건 |
 | **제공 · 필요** | 제공 — 계획서 머리글 «넘겨줌» 행(이름만 · 검사기는 읽지 않는다) · 필요 — `check_closed_queue_rows` 의 지금 판정(고치지 않는다) · `_sibling_repo_names`(뜻을 바꾸지 않는다 · 묶음 가가 docstring 을 고친다) |
 | **사슬 항목** | 없음 — 검사기의 판정을 바꾸지 않고 «적는 법» 과 검사 문구만 바꾼다([doc-work §1.3]<!--r194771593753--> 마지막 줄) · `SyRS` 에 `D23` 판정을 정한 요구가 없다(2026-12-17 grep · `판정후삭제` · `D23` 0건) · 안 나 · 안 다를 고르면 감시 설계 `020_overview.md` 218행 `D23` 줄을 다시 본다 |
 | **판 올림 예측** | 올림 — 한 판 · «이행 없음»(`검사 D23` 이 울 때만 그 번호를 «넘겨줌» 행으로 옮긴다) · 규격 [판정후삭제]<!--r612974380513--> 에 문단이 들고 검사 문구가 바뀐다 · 판 자리는 들이기 때 기준 가지의 판을 다시 본다(묶음 나 · 가가 먼저 들어간다) |
@@ -85,7 +85,7 @@ D23 은 닫힌 계획서 머리글 «대기열» 칸에 넘겨줌으로 적힌 �
 
 1. 계획 승인 «Q-610 계획 승인» 뒤 장부에서 Phase 번호를 받는다.
 2. 작업 단계 커밋 하나 — 규격 문단 · `051_checks.md` · 검사 문구 둘 · 시험 사례 둘(«넘겨줌» 행의 번호는 울지 않는다 · «대기열» 칸에 남긴 넘겨준 번호는 여전히 운다 — 문구가 새 길을 말한다) · `doc-verify` 행 · Phase 파일.
-3. 들이기 단계 — 앞 묶음(나 · 가)이 들어간 기준 가지를 합치고 회귀 · 판 올림 커밋 · 닫기(완료 항목이 `Q-610` 닻을 잇는다) · `land` · 원래 작업 폴더 fast-forward · `sync_all`(`skills/` 를 고친다) · push.
+3. 들이기 단계 — 앞 묶음(나 · 가)이 들어간 기준 가지를 합치고 회귀 · 판 올림 커밋(판이 정해지면 `043_task_layers.md` 새 문단 꼬리표 «(2026-12-17 · `Q-610`)» 에 «· 이 문서 v8.xxx» 를, `doc-verify` `D23` 행의 «(`Q-610`)» 에 «v8.xxx» 를 이웃 꼴대로 넣는다) · 닫기(완료 항목이 `Q-610` 닻을 잇는다) · `land` · 원래 작업 폴더 fast-forward · `sync_all`(`skills/` 를 고친다) · push.
 
 열린 묶음과 같은 파일은 없다 — `scripts/check_docs.py` 는 안 가에서 고치지 않는다(묶음 가의 `_worktree_layout` · `_sibling_repo_names` 와 떨어져 있다) · 감시 설계 `020_overview.md` 도 안 가에서는 고치지 않는다(묶음 나의 `DD-RM-14`).
 
@@ -100,6 +100,8 @@ D23 은 닫힌 계획서 머리글 «대기열» 칸에 넘겨줌으로 적힌 �
 규격 문단 · 문구 · 시험 사례를 지우면 원래대로다 — 검사 판정은 바꾸지 않는다.
 
 ## 변경이력
+
+- **2026-12-17 (4차)** — 구현 멈춤 승인(조정자 · 위임)의 보완 — «변경 대상» 에 `050_format.md` · 닫기의 `doc_rules/feature_plan.md` · 들이기 걸음에 판 표기 한 줄 (Claude Opus 5.5).
 
 - **2026-12-17 (3차)** — 계획 승인 «둘 다 권고대로»(조정자 전달) — 머리글 «이 걸음» · «승인» · Phase 220 (Claude Opus 5.5).
 

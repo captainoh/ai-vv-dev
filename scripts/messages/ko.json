@@ -93,7 +93,7 @@
   "D22.plant_section_anchor": "그 절 제목에 닻을 심고 붙인다 — 번호는 `gen_tags.py --mint` 로 받는다. 맞는 절인지 먼저 읽는다 (체계 §5.3.1)",
   "D23.adr_closed_item_fix": "{act} — 판정은 그 ADR 과 완료 항목이 갖는다 (체계 §6.2). 그 ADR 이 항목을 닫지 않았으면 머리글 표에 관계를 밝힌다 — 「{@label.origin}」·「{@label.background}」 행, 또는 「{@label.queue}」 행에 「일부」 (체계 §4.13.1)",
   "D23.adr_closed_item_left": "ADR 이 닫은 항목이 {where}에 남았다 — Q-{n} ({name})",
-  "D23.closed_work_item_fix": "{act} — 판정은 완료 항목이 갖는다 (체계 §6.2)",
+  "D23.closed_work_item_fix": "{act} — 판정은 완료 항목이 갖는다 (체계 §6.2). 그 작업이 이 항목을 닫지 않고 넘겼으면 줄을 지우지 않고 계획서의 번호를 「{@label.queue}」 칸 밖 행(예: 「넘겨줌」)으로 옮긴다 (체계 §4.13.1)",
   "D23.closed_work_item_left": "닫힌 작업이 남긴 항목이 {where}에 있다 — Q-{n} ({name})",
   "D23.desc": "판정이 난 대기열 항목이 예정·진행 중에 남았다",
   "D23.zone_queue_fix": "이 줄을 지운다",

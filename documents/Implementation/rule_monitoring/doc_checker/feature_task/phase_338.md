@@ -1,7 +1,7 @@
 ---
 type: phase
 updated: 2026-12-18
-status: draft
+status: closed
 tag: t991302757555
 ---
 
@@ -14,7 +14,7 @@ tag: t991302757555
 | **대기열** | `Q-627` |
 | **이행** | 감시 설계 [DD-RM-76]<!--r718028165068--> · Tag 도구 설계 [SDD_tag_tool §11.5]<!--r877519856652--> · 요구 [SR-131]<!--r504035265959--> · [SR-203]<!--r263556561443--> |
 | **변경 대상** | `scripts/check_docs.py` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_check_e3_external.py` · `tests/test_check_d65.py` · `documents/documentation_system/051_checks.md` · `../feature_plan.md` · 이 파일 |
-| **상태** | 진행 — 작업 단계 · 다음 멈춤 들이기 단계 직전 |
+| **상태** | 닫았다 — 911차 · 판 `v8.357` |
 | **작성자** | Claude (Opus 5.5) · 작업자 AI 세션 `aas-worker-20261218-2` |
 
 ### 조정 기록
@@ -46,6 +46,8 @@ tag: t991302757555
 - 고칠 것은 남지 않았다 — 판 판정(`v8.357` · 이행 없음 권고)과 판 표기는 들이기 단계에서 한다.
 
 ## 변경이력
+
+- **2026-12-18 (3차)** — 닫았다 — 911차 · 판 `v8.357`(Claude Opus 5.5).
 
 - **2026-12-18 (2차)** — 코드 · 시험 · 규격 본문(Claude Opus 5.5).
 

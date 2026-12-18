@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-17
+updated: 2026-12-18
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -362,6 +362,7 @@ tag: t489237488650
 | `cross_cutting_work_spec` | [「걸치는 작업」 규격](cross_cutting_work_spec/walkthrough.md)<!--r401879944824--> | 2026-08-14 |
 | `cross_repo_queue_ref` | [다른 저장소의 대기열 번호를 가리켜도 `검사 D6` 이 울지 않게 한다](cross_repo_queue_ref/walkthrough.md)<!--r719596096939--> | 2026-09-25 |
 | `d23_handed_queue_q610` | [검사 D23 의 «넘겨준» 대기열 번호 오탐 `Q-610`](d23_handed_queue_q610/walkthrough.md)<!--r655942213358--> | 2026-12-17 |
+| `d65_key_side_q627` | [검사 D65 의 열쇠 쪽 빈틈 셋 `Q-627`](d65_key_side_q627/walkthrough.md)<!--r419455724462--> | 2026-12-18 |
 | `d71_cleanup_edition` | [판을 밟을 때 설계의 요구 되풀이(`검사 D71`)를 «그때» 정리하게 이행을 바꾼다](d71_cleanup_edition/walkthrough.md)<!--r951004998810--> | 2026-12-04 |
 | `decl_heading_check_q443` | [설계의 이행 선언과 제목을 기계가 맞댄다(대기열 `Q-443`)](decl_heading_check_q443/walkthrough.md)<!--r792485071457--> | 2026-11-16 |
 | `declaration_kind_split` | [「받나」로 갈랐다](declaration_kind_split/walkthrough.md)<!--r950149107789--> | 2026-08-28 |

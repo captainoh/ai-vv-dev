@@ -1,6 +1,6 @@
 ---
 type: changelog_index
-updated: 2026-12-17
+updated: 2026-12-18
 status: reviewed
 entrypoint: directory
 tag: t562333878984
@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-18 | `v8.357` | [`CLAUDE.md` 의 절 참조 열쇠를 문서 쪽 참조와 같은 층으로 푼다](Changelog/change_log_2026-12-18_v8.357_d65_key_side.md)<!--r331444422341--> | 규격 `051_checks.md`(`검사 D65` 행) · 검사기 `check_docs.py`(`D65` 열쇠 갈래 · 링크 판정의 비밀 참조 기준 폴더) · 문구(ko · en) |
 | 2026-12-17 | `v8.356` | [루트 밖이라 열리지 않는 링크는 숨은 열쇠로 가른다](Changelog/change_log_2026-12-17_v8.356_module_external_link.md)<!--r729861761299--> | 규격 `050_format.md`(push-back 되는 module형의 상위 링크 소절) · `051_checks.md`(`검사 E3` · `D65` 행) · `052_reference.md`([밖참조]<!--r339827672678--> 한 문단) · `020_scope.md`(«표기» 행) · 검사기 `check_docs.py`(`E3` · `D65` 공용 링크 판정) · 문구(ko · en) · `hook H2` 거름 |
 | 2026-12-17 | `v8.355` | [닫힌 계획서의 «대기열» 칸은 그 작업이 닫는 번호만 갖는다](Changelog/change_log_2026-12-17_v8.355_d23_handed_queue.md)<!--r449432240951--> | 규격 `043_task_layers.md`([판정후삭제]<!--r612974380513--> 한 문단) · `050_format.md`(묶음 계획서 «대기열» 칸 한 줄) · `051_checks.md`(`검사 D23` 행) · `D23.closed_work_item_fix` 문구(ko · en) — 검사 로직은 고치지 않았다 |
 | 2026-12-17 | `v8.354` | [흡수한 module 만 루트로 돌려도 맨 위 루트의 사전과 번호를 잃지 않는다](Changelog/change_log_2026-12-17_v8.354_module_root_dicts.md)<!--r476541601407--> | `gen_tags.py`(사전 발견 · 경로를 못 고친 파일 열쇠) · `check_docs.py`(떼어 낸 작업 폴더의 작업공간) — 규격 조각은 고치지 않았다 |

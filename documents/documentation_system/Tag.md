@@ -3998,7 +3998,7 @@ tag: t185390181258
 | walkthrough | `637385207984` |  |  | 수동 | [walkthrough.md](../Works/feature_plan_changelog_regrowth_q598/walkthrough.md) | (파일) | 4 |
 | walkthrough | `637689442589` |  |  | 수동 | [walkthrough.md](../Works/sdd_design_principles/walkthrough.md) | (파일) | 8 |
 | walkthrough | `638380600730` |  |  | 수동 | [walkthrough.md](../Works/sync_refs_edit_order/walkthrough.md) | (파일) | 5 |
-| walkthrough | `641206027724` |  |  | 수동 | [walkthrough.md](../Works/mac_round_20261219_fixes/walkthrough.md) | (파일) | 3 |
+| walkthrough | `641206027724` |  |  | 수동 | [walkthrough.md](../Works/mac_round_20261219_fixes/walkthrough.md) | (파일) | 4 |
 | walkthrough | `643500208612` |  |  | 수동 | [walkthrough.md](../Works/stale_banner_scope/walkthrough.md) | (파일) | 2 |
 | walkthrough | `644703585724` |  |  | 수동 | [walkthrough.md](../Works/codex_subagent_visibility/walkthrough.md) | (파일) | 2 |
 | walkthrough | `646648774486` |  |  | 수동 | [walkthrough.md](../Works/aas_parallel_speedup_remeasure/walkthrough.md) | (파일) | 4 |
@@ -4624,7 +4624,7 @@ tag: t185390181258
 | work_plan | `680562597098` |  |  | 수동 | [work_plan.md](../Works/id_width_to_project/work_plan.md) | (파일) | 2 |
 | work_plan | `682825868377` |  |  | 수동 | [work_plan.md](../Works/skills_bundle_q482_q487_q490/work_plan.md) | (파일) | 12 |
 | work_plan | `682908139818` |  |  | 수동 | [work_plan.md](../Works/requirement_origin_placement/work_plan.md) | (파일) | 0 |
-| work_plan | `684088327100` |  |  | 수동 | [work_plan.md](../Works/mac_round_20261219_fixes/work_plan.md) | (파일) | 10 |
+| work_plan | `684088327100` |  |  | 수동 | [work_plan.md](../Works/mac_round_20261219_fixes/work_plan.md) | (파일) | 11 |
 | work_plan | `688739931394` |  |  | 수동 | [work_plan.md](../Works/module_task_head_table/work_plan.md) | (파일) | 3 |
 | work_plan | `689049128367` |  |  | 수동 | [work_plan.md](../Works/aas_series_guide_04_workflow_redefine/work_plan.md) | (파일) | 5 |
 | work_plan | `692001806294` |  |  | 수동 | [work_plan.md](../Works/rules_first_and_ref_sync/work_plan.md) | (파일) | 5 |

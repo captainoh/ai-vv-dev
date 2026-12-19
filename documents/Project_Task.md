@@ -30,7 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
-| 공개본 갱신 `v8.358` — 내보내기 승인 앞까지 준비 | Mac 회차 지적을 고쳤다 — 새 `main` 에서 다시 내보낸다 | [진척](Works/public_release_v8357/work_task.md)<!--r269106927731--> |
+| 공개본 갱신 `v8.358` — 내보내기 승인 앞까지 준비 | 다시 준비 끝 — 사람의 회차와 «ai-vv-dev 공개 내보내기 승인» 을 기다린다 | [진척](Works/public_release_v8357/work_task.md)<!--r269106927731--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

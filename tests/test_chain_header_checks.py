@@ -4,6 +4,7 @@
 """
 import sys
 import tempfile
+import json
 import unittest
 from pathlib import Path
 
@@ -144,6 +145,69 @@ class HeaderEmptyCell(unittest.TestCase):
         doc = _load("documents/SDD/000_SDD_ai_agent_skills.md",
                     HEAD.format(t="sdd", rows="| **상위** | [SyRS](../SyRS/000_SyRS_ai_agent_skills.md) |\n| **형태** | — |"))
         self.assertEqual([f for f in check_docs.check_header_rows(doc) if f.code == "D12"], [])
+
+
+class FormValue(unittest.TestCase):
+    """진입점 «형태» 칸의 값과 «서술 지도» 열쇠 — 문서 언어로 써도 읽고, 못 읽으면 말한다 (DD-RM-91 · SR-231).
+
+    🔴 결함의 꼴(2026-12-19 Mac 회차): 영어 저장소에서 «사슬형» 을 옮기자 `검사 D10` 이 1 건에서 0 건이 되었다.
+    """
+
+    def tearDown(self):
+        check_docs.bind_languages(Path(__file__).resolve().parent.parent)
+
+    def _root(self, lang: str) -> Path:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        (root / ".doccheck.json").write_text(json.dumps({"doc_language": lang}), encoding="utf-8")
+        check_docs.bind_languages(root)
+        return root
+
+    def _d10(self, lang: str, row: str, fm: str = "") -> list[str]:
+        root = self._root(lang)
+        path = root / "documents" / "SDD" / "000_SDD_x.md"
+        path.parent.mkdir(parents=True)
+        path.write_text("---\ntype: sdd\nentrypoint: file\nupdated: 2026-12-19\nstatus: draft\n" + fm + "---\n\n# x\n\n"
+                        "<!--tag:head_table-->\n| a | b |\n|---|---|\n" + row + "\n", encoding="utf-8")
+        self.path = path
+        return [f.name for f in check_docs.check_chain(check_docs.load(path, root)) if f.code == "D10"]
+
+    def test_chain_value_is_read_in_the_document_language(self):
+        for lang, row in (("ko", "| **형태** | **사슬형** — 쪼갰다 |"), ("en", "| **Form** | **Chain-type** — split |"),
+                          ("en", "| **Form** | 사슬형 (Chain-type) |"), ("en", "| **Form (형태)** | 사슬형 |"),
+                          ("ko", "| **형태 (Form)** | 사슬형 |")):
+            with self.subTest(lang=lang, row=row):
+                self.assertEqual(self._d10(lang, row), ["D10.chain_top_without_implements"])
+
+    def test_map_value_is_quiet_even_when_the_note_names_the_other(self):
+        for lang, row in (("ko", "| **형태** | **지도형** — 사슬형이 아니다 |"), ("en", "| **Form** | **Map-type** — not chain-type |")):
+            with self.subTest(lang=lang):
+                self.assertEqual(self._d10(lang, row), [])
+
+    def test_value_outside_the_table_is_said_to_be_unread(self):
+        """뜻을 짐작하지 않고 «읽지 못했다» 고 말한다 — «—» 도 든다. 문구는 그 루트의 두 낱말을 싣는다."""
+        for lang, row in (("en", "| **Form** | Chain type |"), ("en", "| **Form** | — |"), ("ko", "| **형태** | 연쇄형 |")):
+            with self.subTest(lang=lang, row=row):
+                self.assertEqual(self._d10(lang, row), ["D10.form_value_unread"])
+        self._d10("en", "| **Form** | Linked |")
+        got = check_docs.check_chain(check_docs.load(self.path, self.path.parents[2]))[0]
+        self.assertIn("Linked", got.message)
+        self.assertIn("Chain-type", got.note)
+        self.assertIn("Map-type", got.note)
+
+    def test_empty_cell_missing_row_and_declared_parent_are_quiet(self):
+        """빈 칸과 없는 행은 `검사 D12` 의 몫이다 — 한 일을 두 번 말하지 않는다."""
+        self.assertEqual(self._d10("en", "| **Form** | |"), [])
+        self.assertEqual(self._d10("en", "| **Parent** | x |"), [])
+        self.assertNotIn("D10.form_value_unread", self._d10("en", "| **Form** | Linked |", "implements: [SR-01]\n"))
+
+    def test_narrative_map_row_is_read_in_the_document_language(self):
+        for lang, key, want in (("ko", "서술 지도", True), ("en", "Narrative Map", True), ("en", "서술 지도", True),
+                                ("en", "Narrative Map (서술 지도)", True), ("en", "Story map", False)):
+            with self.subTest(lang=lang, key=key):
+                self._d10(lang, f"| **{key}** | none |")
+                self.assertEqual(check_docs._round_done(str(self.path)), want)
 
 
 if __name__ == "__main__":

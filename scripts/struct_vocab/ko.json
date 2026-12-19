@@ -30,6 +30,7 @@
   "label.granularity": "입도",
   "label.id_prefix": "ID 접두",
   "label.index": "색인",
+  "label.narrative_map": "서술 지도",
   "label.nature": "성격",
   "label.needs": "필요",
   "label.next_task": "다음 작업",
@@ -119,6 +120,8 @@
   "value.exclusion.by_scope": "범위상",
   "value.exclusion.conditional": "조건부",
   "value.exclusion.trigger": ["트리거", "조건이 차", "조건이 찬"],
+  "value.form.chain": "사슬형",
+  "value.form.map": "지도형",
   "value.traceability.no_breaks": "끊긴 자리가 없다",
   "value.traceability.not_taken": "아래가 받지 않았다"
 }

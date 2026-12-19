@@ -27,6 +27,7 @@ tag: t562333878984
 
 | 날짜 | 판 | 제목 | 대상 |
 |---|---|---|---|
+| 2026-12-19 | `v8.359` | [설계의 «형태» 칸을 문서 언어의 낱말로 읽고, 못 읽은 값은 알린다](Changelog/change_log_2026-12-19_v8.359_form_value_language.md)<!--r607903274141--> | [체계 §5.6]<!--r111260224460--> 의 `D10` 행 · `check_docs.py` · 구조 낱말표 · skill `doc-seed` 5 절 · `doc-adopt` · `doc-place` · `doc-language` |
 | 2026-12-19 | `v8.358` | [한 번 되짚은 뒤에 연 폴더도 `hook H7` 이 되짚고, 표면 검토 상태 파일을 무시 규칙에 넣는다](Changelog/change_log_2026-12-19_v8.358_h7_own_notice.md)<!--r470848423327--> | `hook H7`(`session_close_notice.py`) · skill `doc-seed` 5 절 · 안내 `adopt_in_new_workspace.md` 4-2 · `public_export.md` · 한국어 문구 둘 — 규격 본문은 고치지 않았다 |
 | 2026-12-18 | `v8.357` | [`CLAUDE.md` 의 절 참조 열쇠를 문서 쪽 참조와 같은 층으로 푼다](Changelog/change_log_2026-12-18_v8.357_d65_key_side.md)<!--r331444422341--> | 규격 `051_checks.md`(`검사 D65` 행) · 검사기 `check_docs.py`(`D65` 열쇠 갈래 · 링크 판정의 비밀 참조 기준 폴더) · 문구(ko · en) |
 | 2026-12-17 | `v8.356` | [루트 밖이라 열리지 않는 링크는 숨은 열쇠로 가른다](Changelog/change_log_2026-12-17_v8.356_module_external_link.md)<!--r729861761299--> | 규격 `050_format.md`(push-back 되는 module형의 상위 링크 소절) · `051_checks.md`(`검사 E3` · `D65` 행) · `052_reference.md`([밖참조]<!--r339827672678--> 한 문단) · `020_scope.md`(«표기» 행) · 검사기 `check_docs.py`(`E3` · `D65` 공용 링크 판정) · 문구(ko · en) · `hook H2` 거름 |

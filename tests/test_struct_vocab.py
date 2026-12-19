@@ -42,6 +42,14 @@ class RealTables(unittest.TestCase):
                     words = [value] if isinstance(value, str) else value
                     self.assertTrue(words and all(isinstance(w, str) and w.strip() for w in words))
 
+    def test_칸에서_먼저_나온_값을_고른다(self):
+        """DD-RM-91 ««형태» 칸을 읽는 법» — 뒤에 붙은 설명은 판정을 바꾸지 않는다."""
+        names = ("value.form.chain", "value.form.map")
+        for cell, want in (("**지도형** — 사슬형이 아니다", "value.form.map"), ("사슬형 (Chain-type)", "value.form.chain"),
+                           ("chain-type — split", "value.form.chain"), ("Chain type", None), ("—", None), ("", None)):
+            with self.subTest(cell=cell):
+                self.assertEqual(W.first_named(cell, *names, lang="en"), want)
+
     def test_영어를_고를_수_있다(self):
         self.assertIn("en", W.available())
 

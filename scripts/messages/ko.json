@@ -4,6 +4,8 @@
   "D10.align_both": "둘은 같은 사실을 두 형태로 적은 것이다 — 한쪽을 맞춘다 (체계 §4.4.2 · v8.145)",
   "D10.chain_top_without_implements": "사슬형 `SDD_Top` 인데 implements 가 없다",
   "D10.desc": "implements 가 사슬 규격과 어긋난다",
+  "D10.form_value_unread": "머리글 「{@label.form}」 칸의 값을 읽지 못했다 — {v1}",
+  "D10.form_value_unread_fix": "「{@value.form.chain}」·「{@value.form.map}」 가운데 하나로 적는다 — 옮긴 말은 짐작해 읽지 않으므로 그대로 두면 상위 대조가 돌지 않는다 (체계 §4.4.1)",
   "D10.implements_declaration_mismatch": "`implements` 와 이행 선언이 다르다 — {v1}",
   "D10.implements_off_lineage": "implements {v1} 가 계열 밖 — `{kind}` 는 {what} 을 가리킨다",
   "D10.link_one_step": "한 칸씩 잇는다 — 건너 가리키면 방사형이 된다 (체계 §5.2.5)",

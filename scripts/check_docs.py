@@ -6305,7 +6305,7 @@ def check_upstream(doc: Doc, root: Path | None = None) -> list[Finding]:
     return [finding("L2.missing_upstream_link", doc.rel, 1, DL.t("L2.three_forms"))]
 
 
-FORM_ROW = re.compile(r"^\|\s*\**형태\**\s*\|(.*)\|")      # `SDD_Top` 머리글의 「형태」 행
+FORM_ROW = re.compile(rf"^\|\s*\**형태{GLOSS}\**\s*\|(.*)\|")      # `SDD_Top` 머리글의 「형태」 행
 
 # type → `implements` 가 가리켜야 할 «계열» ([체계 §5.2.5]<!--r619387331328-->). 🔴 «있으면 대조» 다 —
 #   「없으면 지적」은 오탐이 확실하다: 도구형 `SyRS` 는 꼭대기라 위가 없고,
@@ -6398,9 +6398,15 @@ def check_chain(doc: Doc, root: Path = None,
     # 🔴 「형태」 판정은 «진입점 선언» 이 연다 (v8.184) — 종전에는 `type: sdd_top` 이었다.
     if kind == "sdd" and _is_entry(doc) and not items:
         form = next((m for m in (FORM_ROW.match(l) for l in _head_window(doc)) if m), None)
-        if form and "사슬형" in form.group(1):
+        cell = form.group(1).strip() if form else ""          # 빈 칸 · 없는 행은 `D12` 의 몫이다
+        value = SW.first_named(cell, *SW.FORM_VALUES)
+        if value == "value.form.chain":
             out.append(finding("D10.chain_top_without_implements", doc.rel, 1,
                                DL.t("D10.state_received_requirement")))
+        elif cell and value is None:
+            # 🔴 뜻을 짐작하지 않는다 — 조용하면 이 대조가 꺼진 것을 «통과» 로 읽는다([DD-RM-91]<!--r358318052856-->).
+            out.append(finding("D10.form_value_unread", doc.rel, 1,
+                               DL.t("D10.form_value_unread_fix"), v1=cell.replace("**", "")))
     return out
 
 
@@ -8361,7 +8367,7 @@ def _resolvable_numbers(root_str: str) -> frozenset | None:
 #   🔴 범위는 형제 루트 풀이와 같은 자다 — 그 실행의 루트 목록(`_RUN_ROOTS`).
 CODE_MAP_PARTS = ("documents", "Analysis", "code_map")
 CODE_MAP_INDEX = "README.md"
-NARRATIVE_MAP_ROW = re.compile(r"^\|\s*\**\s*서술 지도\s*\**\s*\|")
+NARRATIVE_MAP_ROW = re.compile(rf"^\|\s*\**\s*서술 지도{GLOSS}\s*\**\s*\|")
 MAP_REF = re.compile(r"<!--r(\d{12,})-->")
 MAP_REF_FIX = "D60.map_ref_fix"           # 알림 이름 — 쓰는 자리에서 DL.t 로 꺼낸다
 
@@ -10654,6 +10660,7 @@ def _build_struct_patterns() -> None:
     """그 루트의 문서 언어로 구조 낱말 정규식을 다시 짓는다 — `SW.bind_root` «뒤» 에 부른다."""
     global CHANGELOG_HEADING, GLOSSARY_HEADING, STRICT_CHANGELOG, COMPLETED_SECTION, COMPLETED_HEAD
     global TRACE_ROW, DOWN_ROW, RECORD_ROW, RECORD_HEAD, UPSTREAM_LABEL, FORM_ROW, QUEUE_CELL, ADR_ORIGIN_CELL
+    global NARRATIVE_MAP_ROW
     CHANGELOG_HEADING = re.compile(   # 여는 쪽은 «##» 이하 — 위 상수의 주석(Q-549)
         rf"^ {{0,3}}(#{{2,6}})\s*({SW.alt_any('section.changelog')}|{_WRONG_CHANGELOG_NAMES})", re.I)
     GLOSSARY_HEADING = re.compile(rf"^ {{0,3}}#{{1,6}}\s*(?:📖\s*)?{SW.alt('section.glossary')}", re.I)
@@ -10667,7 +10674,8 @@ def _build_struct_patterns() -> None:
         rf"\*{{0,2}}\s*\|", re.I)
     RECORD_HEAD = RECORD_ROW
     UPSTREAM_LABEL = re.compile(rf"^[|>].*\*\*({SW.alt('label.parent', 'label.change_target')}){GLOSS}\*\*", re.I)
-    FORM_ROW = re.compile(rf"^\|\s*\**{SW.alt('label.form')}\**\s*\|(.*)\|", re.I)
+    FORM_ROW = re.compile(rf"^\|\s*\**{SW.alt('label.form')}{GLOSS}\**\s*\|(.*)\|", re.I)
+    NARRATIVE_MAP_ROW = re.compile(rf"^\|\s*\**\s*{SW.alt('label.narrative_map')}{GLOSS}\s*\**\s*\|", re.I)
     QUEUE_CELL = re.compile(rf"^\|\s*\*{{0,2}}{SW.alt('label.queue')}\*{{0,2}}\s*\|", re.I)
     ADR_ORIGIN_CELL = re.compile(rf"^\|\s*\*{{0,2}}{SW.alt('label.origin', 'label.background')}\*{{0,2}}\s*\|", re.I)
 

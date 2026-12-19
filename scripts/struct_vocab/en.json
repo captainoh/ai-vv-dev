@@ -30,6 +30,7 @@
   "label.granularity": "Granularity",
   "label.id_prefix": "ID Prefix",
   "label.index": "Index",
+  "label.narrative_map": "Narrative Map",
   "label.nature": "Nature",
   "label.needs": "Needs",
   "label.next_task": "Next Task",
@@ -119,6 +120,8 @@
   "value.exclusion.by_scope": "by scope",
   "value.exclusion.conditional": "conditional",
   "value.exclusion.trigger": "trigger",
+  "value.form.chain": "Chain-type",
+  "value.form.map": "Map-type",
   "value.traceability.no_breaks": "no breaks",
   "value.traceability.not_taken": "not taken by the layer below"
 }

@@ -4,6 +4,8 @@
   "D10.align_both": "Both state the same fact in two forms — align one side (system §4.4.2 · v8.145)",
   "D10.chain_top_without_implements": "Chain-type `SDD_Top` has no implements",
   "D10.desc": "implements disagrees with the chain spec",
+  "D10.form_value_unread": "The value in the header “{@label.form}” cell could not be read — {v1}",
+  "D10.form_value_unread_fix": "Write one of “{@value.form.chain}” or “{@value.form.map}” — translated words are not guessed, so the parent check does not run as it stands (system §4.4.1)",
   "D10.implements_declaration_mismatch": "`implements` and the fulfilment declaration differ — {v1}",
   "D10.implements_off_lineage": "implements {v1} is outside the lineage — `{kind}` points to {what}",
   "D10.link_one_step": "Link one step at a time — skipping steps makes it radial (system §5.2.5)",

@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-19
-status: draft
+status: closed
 tag: t169682245822
 ---
 
@@ -11,8 +11,8 @@ tag: t169682245822
 | 항목 | 내용 |
 |------|------|
 | **목적** | 공개 사본 `d694361a` 의 Windows · Mac 회차에서 새로 나온 지적 11건을 «지금 고침 · 대기열 · 고치지 않음» 으로 가르고, 지금 고칠 것을 고친 뒤 다시 내보낸다 |
-| **이 걸음** | 계획 보고까지 — 멈춤 «공개 앞 고침 둘째 계획». 코드 · skill · 사슬 문서는 아직 고치지 않았다 |
-| **변경 대상** | 설계 — `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md`(`§22.5` 의 «정의 밖 낱말의 범위» 행 · 정의 밖 낱말을 읽는 자리) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`.<br>skill — `skills/doc-seed/SKILL.md` · `skills/doc-adopt/SKILL.md` · `skills/doc-place/SKILL.md`.<br>코드 · 시험 — `scripts/check_docs.py` · `scripts/struct_words.py` · `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_chain_header_checks.py` · `tests/test_struct_vocab.py` · `tests/test_seed_language.py` · `tests/test_doc_seed_sequence.py`(새 파일).<br>규격 — `documents/documentation_system/051_checks.md`(`검사 D10` 행) |
+| **이 걸음** | 계획은 조정자가 승인했다(2026-12-19 · 위임). 설계는 사람이 «구조 낱말 설계 승인» 으로 승인했다(조정자 전달). 작업 단계를 마쳤다 |
+| **변경 대상** | 설계 — `documents/SDD/020_SDD_rule_monitoring/220_structural_words.md`(`§22.5` 의 «정의 밖 낱말의 범위» 행 · 정의 밖 낱말을 읽는 자리) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`.<br>skill — `skills/doc-seed/SKILL.md` · `skills/doc-adopt/SKILL.md` · `skills/doc-place/SKILL.md` · `skills/doc-language/SKILL.md`(아직 꺼져 있는 검사를 알리는 글 — 조정자 지시).<br>안내 — `documents/Guide/adopt_in_new_workspace.md`(2-3 절 — 빠진 걸음 · 조정자 지시).<br>코드 · 시험 — `scripts/check_docs.py` · `scripts/struct_words.py` · `scripts/struct_vocab/ko.json` · `scripts/struct_vocab/en.json` · `scripts/messages/ko.json` · `scripts/messages/en.json` · `tests/test_chain_header_checks.py` · `tests/test_struct_vocab.py` · `tests/test_seed_language.py` · `tests/test_doc_seed_sequence.py`(새 파일) · `tests/README.md`.<br>규격 — `documents/documentation_system/051_checks.md`(`검사 D10` 행) |
 | **사슬 층** | 설계 한 층(지적 2) — 그 층에서 커밋하지 않고 멈춘다. 요구 · 운용 · 시험 계획은 고치지 않는다 |
 | **들이기 단계에서 고칠 공유 파일** | 이행표 · 규격 변경이력 · `documents/Project_Task.md` · 완료 구간 파일 · 생성물(Tag 사전 · `Works` 색인 · metrics) · 자리 둘의 Phase 파일과 색인 |
 | **판 올림 예측** | 올린다 — `v8.359`(5 절) |
@@ -54,6 +54,8 @@ tag: t169682245822
 - 원인 나: `Tag.md` 는 닻 심기 «뒤» 에 태어나 자기 닻이 없다. 그래서 10단계도 실패한다.
 - 원인 다: 루트 `CLAUDE.md` 는 `doc-seed` 4 절 본문에만 있고 5 절 명령 차례에 없다. 빠지면 `검사 D65` 경고가 난다.
 - 고칠 안: 4) 에 `gen_undecided.py` 를 넣는다. 5) 의 사전 짓기 뒤에 `--plant-anchors` 를 한 번 더 넣는다. 루트 `CLAUDE.md` 를 두는 걸음을 8) 앞에 넣는다.
+- 루트 `CLAUDE.md` 를 쓰는 줄에는 `-Encoding utf8` 을 붙인다 — 없으면 Windows PowerShell 5.1 에서 한글이 깨진다(2026-12-19 재현 · 7 에서는 멀쩡했다).
+- 안내서 2-3 절은 명령을 걷고 이 차례를 따르라고만 적는다 — 한 줄을 더해 돌려 봐도 10 · 16단계가 실패했다.
 - 8) 옆에 한 줄을 더한다 — 첫 커밋 «전» 의 1단계 exit 1 은 심은 파일이 미커밋이라 나는 알림이고, 커밋하면 사라진다.
 
 **실측(2026-12-19 · 스냅샷 · 빈 저장소에 세 유형 × 두 언어)**
@@ -77,7 +79,7 @@ tag: t169682245822
 - 고칠 안 (2): `implements` 가 빈 진입 문서의 형태 값이 둘 중 어느 것도 아니면 «형태 값을 읽지 못했다» 고 알린다. 까닭: 낱말표에 없는 말로 옮긴 사람에게는 (1) 만으로 여전히 조용하다.
 - 고칠 안 (3): 라벨 «서술 지도» 도 낱말표에 넣는다. 설계가 바퀴를 마쳤나를 가르는 행이라 영어로 옮기면 같은 식으로 꺼진다.
 
-**같은 꼴을 센 결과** — `check_docs.py` 의 한글 글자열을 모두 모아 낱말표를 안 거치는 자리만 갈랐다. `D10` 말고는 코드로만 판정했다.
+**같은 꼴을 센 결과** — `check_docs.py` 의 한글 글자열을 모두 모아 낱말표를 안 거치는 자리만 갈랐다. 계획 때는 `D10` 만 실행으로 확인했고, 2026-12-19 에 나머지도 합성 문서로 확인했다 — 한국어에서 1, 영어에서 0.
 
 | 영어로 쓰면 | 자리 | 몫 |
 |---|---|---|
@@ -136,7 +138,7 @@ tag: t169682245822
 
 ## 5. 규격버전 · 시험 · 다시 돌 회차
 
-- 규격버전: 올린다 — `v8.359`. `검사 D10` 이 따르는 저장소에서 새로 울 수 있다. 형제 저장소의 진입 설계를 읽어 보니 형태 값은 모두 사슬형이나 지도형으로 시작한다 — 새로 울 곳은 못 찾았다.
+- 규격버전: 올렸다 — `v8.359`. `검사 D10` 이 따르는 저장소에서 새로 울 수 있다. 형제 저장소의 진입 설계를 읽어 보니 형태 값은 모두 사슬형이나 지도형으로 시작한다 — 새로 울 곳은 못 찾았다.
 - tag 이름도 `v8.359` 로 바뀐다. 사람이 다시 확인한다.
 
 **먼저 실패하게 할 시험**
@@ -162,22 +164,26 @@ tag: t169682245822
 
 | Phase | 무엇 | 자리 |
 |---|---|---|
-| 조정자가 준다 | 지적 2 — 형태 값과 라벨 | `documents/Implementation/rule_monitoring/doc_checker` |
-| 조정자가 준다 | 지적 1 · 5 · 6 · 10 — skill 셋 | `documents/Implementation/skills/doc_procedure` |
+| Phase 339 | 지적 2 — 형태 값과 라벨 | `documents/Implementation/rule_monitoring/doc_checker` |
+| Phase 325 | 지적 1 · 5 · 6 · 10 — skill 셋 · 꺼져 있는 검사를 알리는 글(`doc-language`) | `documents/Implementation/skills/doc_procedure` |
 
-받을 번호: Phase 둘 · 완료 차수 하나 · 규격버전 · 대기열 후보 가 ~ 라. 요구와 설계 항목의 새 번호는 없다.
+받은 번호(2026-12-19): 위 Phase 둘 · 완료 913차 · 규격버전 `v8.359` · 대기열은 후보 가 ~ 라의 차례로 628 ~ 631 번. 요구와 설계 항목의 새 번호는 없다.
 
 **차례**: 계획 승인 → 설계 고침 · 멈춤 «구조 낱말 설계 승인» → 시험 → 코드 · skill → 규격버전 → `check_all` 과 전체 시험 → 들이기 → 내보내기 · 1겹 → 회차 묶음 → 멈춤 «ai-vv-dev 공개 내보내기 승인».
 
 들일 때 주의: 가지에는 아직 `main` 에 없는 공개 준비 기록(`f80ef2ddd`)이 있다. 다시 내보내면 그 내용이 낡으므로 새 기록으로 고쳐 함께 넣는다.
 
-## 7. 물음
+## 7. 물음 — 셋 다 권고대로(2026-12-19 조정자 위임 결정)
 
 1. 문장 속 낱말을 읽는 검사 여섯을 대기열로 미룰까? 권고: 미룬다 — 길이 «미정» 이라 설계부터 정해야 한다. 지금 다 고치면 설계 멈춤이 커지고 공개가 늦어진다.
 2. `hook H7` 의 «다음 차례» 갈래를 고치지 않을까? 권고: 고치지 않는다 — 기록에서 얻는 것이 없다.
 3. 회차를 5 절 표대로 줄일까? 권고: 줄인다.
 
 ## 변경이력
+
+- **2026-12-19 (3차)** — 닫았다 — 안내서 2-3 절과 파일 인코딩을 더하고 913차로 마쳤다(Claude Opus 5.5).
+
+- **2026-12-19 (2차)** — 계획 승인 · 받은 번호 · `doc-language` 글을 변경 대상에 더함 · 꺼지는 검사를 실행으로 확인한 결과(Claude Opus 5.5).
 
 - **2026-12-19** — 처음 씀(Claude Opus 5.5).
 

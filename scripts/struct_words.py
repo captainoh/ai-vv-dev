@@ -252,6 +252,10 @@ def localize(block: str, lang: str | None = None) -> str:
                         for n in _EXCLUSION_VALUES:
                             for w in base.get(n, []):
                                 rest = rest.replace(w, written(n, lang))
+                    elif name == "label.form":              # 형태 칸의 값 — 먼저 나온 하나만, 뒤의 설명은 본문이다
+                        value = first_named(rest, *FORM_VALUES, lang=BASE_LANGUAGE)
+                        if value:
+                            rest = rest.replace(written(value, BASE_LANGUAGE), written(value, lang), 1)
                     line = f"{m.group(1)}{written(name, lang)}{m.group(3)}{rest}"
             line = _localize_out_of_definition(line, lines[i + 1] if i + 1 < len(lines) else "", base, lang)
         out.append(line)
@@ -263,6 +267,7 @@ def localize(block: str, lang: str | None = None) -> str:
 #      문장 안의 같은 낱말은 본문이라 건드리지 않는다(구조 낱말과 같은 규율).
 _EXCLUSION_VALUES = ("value.exclusion.by_definition", "value.exclusion.by_scope",
                      "value.exclusion.conditional", "value.exclusion.trigger")
+FORM_VALUES = ("value.form.chain", "value.form.map")       # 설계 진입점 «형태» 칸의 두 값
 _LOC_LINE = re.compile(r"^(>?[ \t]*\*\*)([^*]+?)(\.?\*\*)")
 _LOC_SEP = re.compile(r"^\|?[ \t]*:?-{3,}")
 _LOC_BLOCKER = (("value.blocker.none", ""), ("value.blocker.blocked", ":"), ("value.blocker.trigger", ":"))
@@ -314,6 +319,13 @@ def has(text: str, *names: str, lang: str | None = None) -> bool:
     """칸의 낱말이 그 이름들의 낱말을 «포함» 하나 — 머리글 행 판정의 «낱말 포함» 규칙."""
     low = strip_gloss(text).casefold()
     return any(w.casefold() in low for n in names for w in words(n, lang))
+
+
+def first_named(text: str, *names: str, lang: str | None = None) -> str | None:
+    """칸에서 «먼저 나온» 낱말의 이름 — 하나도 없으면 None(DD-RM-91 ««형태» 칸을 읽는 법»)."""
+    low = text.casefold()
+    hits = [(low.find(w.casefold()), n) for n in names for w in words(n, lang) if w.casefold() in low]
+    return min(hits)[1] if hits else None
 
 
 def lookup(word: str) -> list[str]:

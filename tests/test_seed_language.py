@@ -156,6 +156,11 @@ class SeedLanguage(unittest.TestCase):
         self.assertIn("| 번호 | 목적 | 차단 요소 |", again)
         self.assertIn(trigger, again)
 
+    def test_형태_칸의_값도_영어로_심긴다(self):
+        row = "| **형태** | **사슬형** — 큰 설계를 여러 파일로 쪼갰다 |"
+        self.assertEqual(W.localize(row, "en"), "| **Form** | **Chain-type** — 큰 설계를 여러 파일로 쪼갰다 |")
+        self.assertEqual(W.localize("사슬형은 본문이다", "en"), "사슬형은 본문이다")
+
     def test_본문은_한국어_작성예시_그대로(self):
         """구조 낱말만 바뀐다 — 한국어 본문 글자가 남아 있어야 한다(옮기는 것은 AI 몫)."""
         text = "\n".join(p.read_text(encoding="utf-8") for p in (self.en / "documents").rglob("*.md"))

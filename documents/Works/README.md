@@ -1,6 +1,6 @@
 ---
 type: works_index
-updated: 2026-12-18
+updated: 2026-12-19
 status: reviewed
 entrypoint: file
 tag: t489237488650
@@ -568,6 +568,7 @@ tag: t489237488650
 | `project_task_split` | [`Project_Task.md` cap 초과 분할](project_task_split/walkthrough.md)<!--r775007572991--> | 2026-08-08 |
 | `public_export_guide_q585_q587` | [공개 내보내기 안내 보완(Q-585 · Q-586 · Q-587)](public_export_guide_q585_q587/walkthrough.md)<!--r129400742242--> | 2026-12-10 |
 | `public_release` | [새 public 저장소로 공개한다](public_release/walkthrough.md)<!--r380748053393--> | 2026-12-01 |
+| `public_release_v8357` | [공개본 갱신 `v8.357`](public_release_v8357/walkthrough.md)<!--r938130260143--> | 2026-12-19 |
 | `quality_req_upstream` | [품질 절에 갇힌 요구 셋에 상위를 잇는다](quality_req_upstream/walkthrough.md)<!--r454983437130--> | 2026-09-02 |
 | `question_check_overlap` | [사람 물음과 기계 검사가 겹치나](question_check_overlap/walkthrough.md)<!--r685740255341--> | 2026-08-26 |
 | `queue_block_cell_form` | [차단 요소 칸의 값을 셋으로 정했다](queue_block_cell_form/walkthrough.md)<!--r394964442348--> | 2026-08-25 |

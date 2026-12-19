@@ -1,6 +1,6 @@
 ---
 type: tag_index
-updated: 2026-12-18
+updated: 2026-12-19
 status: reviewed
 tag: t185390181258
 ---
@@ -3548,7 +3548,7 @@ tag: t185390181258
 | phase_plan_link 계획서 §4 | `235419730597` | phase_plan_link 계획서 |  | 자동 | [work_plan.md](../Works/phase_plan_link/work_plan.md) | 4. 절차 — 층마다 멈추고 검토를 받는다 | 0 |
 | policy | `462408492451` |  |  | 수동 | [policy.md](../secret/policy.md) | (파일) | 0 |
 | prior_work_lookup_tradeoff | `907825541602` |  |  | 수동 | [prior_work_lookup_tradeoff.md](../Analysis/prior_work_lookup_tradeoff.md) | (파일) | 3 |
-| public_export | `172115493465` |  |  | 수동 | [public_export.md](../Guide/public_export.md) | (파일) | 21 |
+| public_export | `172115493465` |  |  | 수동 | [public_export.md](../Guide/public_export.md) | (파일) | 22 |
 | public_history_ai_context | `861168370646` |  |  | 수동 | [public_history_ai_context.md](../Analysis/public_history_ai_context.md) | (파일) | 6 |
 | public_release_portability | `928698838273` |  |  | 수동 | [public_release_portability.md](../Analysis/public_release_portability.md) | (파일) | 8 |
 | queue_number_issuance_scope | `532204134775` |  |  | 수동 | [queue_number_issuance_scope.md](../Analysis/queue_number_issuance_scope.md) | (파일) | 5 |
@@ -4182,6 +4182,7 @@ tag: t185390181258
 | walkthrough | `934678701839` |  |  | 수동 | [walkthrough.md](../Works/foldered_doc_spec/walkthrough.md) | (파일) | 8 |
 | walkthrough | `935111442651` |  |  | 수동 | [walkthrough.md](../Works/skeleton_walkthrough_check/walkthrough.md) | (파일) | 4 |
 | walkthrough | `936186881824` |  |  | 수동 | [walkthrough.md](../Works/check_parallelism/walkthrough.md) | (파일) | 6 |
+| walkthrough | `938130260143` |  |  | 수동 | [walkthrough.md](../Works/public_release_v8357/walkthrough.md) | (파일) | 2 |
 | walkthrough | `939975754516` |  |  | 수동 | [walkthrough.md](../Works/worktree_principles_followup/walkthrough.md) | (파일) | 4 |
 | walkthrough | `949890548543` |  |  | 수동 | [walkthrough.md](../Works/chain_doc_scope/walkthrough.md) | (파일) | 7 |
 | walkthrough | `950149107789` |  |  | 수동 | [walkthrough.md](../Works/declaration_kind_split/walkthrough.md) | (파일) | 5 |
@@ -4307,7 +4308,7 @@ tag: t185390181258
 | work_plan | `207000702618` |  |  | 수동 | [work_plan.md](../Works/scenario_flow_and_sibling_alias/work_plan.md) | (파일) | 10 |
 | work_plan | `208957558778` |  |  | 수동 | [work_plan.md](../Works/doc_system_relocate/work_plan.md) | (파일) | 3 |
 | work_plan | `208970626981` |  |  | 수동 | [work_plan.md](../Works/head_table_declaration/work_plan.md) | (파일) | 7 |
-| work_plan | `213213563302` |  |  | 수동 | [work_plan.md](../Works/public_release/work_plan.md) | (파일) | 38 |
+| work_plan | `213213563302` |  |  | 수동 | [work_plan.md](../Works/public_release/work_plan.md) | (파일) | 39 |
 | work_plan | `216745567149` |  |  | 수동 | [work_plan.md](../Works/answer_measure_by_language/work_plan.md) | (파일) | 6 |
 | work_plan | `218628221406` |  |  | 수동 | [work_plan.md](../Works/skill_layer_fill/work_plan.md) | (파일) | 11 |
 | work_plan | `221500495826` |  |  | 수동 | [work_plan.md](../Works/chain_review_newtab/work_plan.md) | (파일) | 6 |
@@ -4342,6 +4343,7 @@ tag: t185390181258
 | work_plan | `261064129284` |  |  | 수동 | [work_plan.md](../Works/type_status_enforcement/work_plan.md) | (파일) | 8 |
 | work_plan | `266458547918` |  |  | 수동 | [work_plan.md](../Works/register_antigravity_skill/work_plan.md) | (파일) | 4 |
 | work_plan | `267721784041` |  |  | 수동 | [work_plan.md](../Works/skill_tag_layer/work_plan.md) | (파일) | 6 |
+| work_plan | `268299624189` |  |  | 수동 | [work_plan.md](../Works/public_release_v8357/work_plan.md) | (파일) | 2 |
 | work_plan | `269014180164` |  |  | 수동 | [work_plan.md](../Works/multilingual_surface_notices/work_plan.md) | (파일) | 8 |
 | work_plan | `269553403061` |  |  | 수동 | [work_plan.md](../Works/multi_session_coordination/work_plan.md) | (파일) | 13 |
 | work_plan | `272078336211` |  |  | 수동 | [work_plan.md](../Works/surface_settled_sections/work_plan.md) | (파일) | 0 |
@@ -4505,7 +4507,7 @@ tag: t185390181258
 | work_plan | `516618478316` |  |  | 수동 | [work_plan.md](../Works/oc0016_requirements/work_plan.md) | (파일) | 4 |
 | work_plan | `520264300355` |  |  | 수동 | [work_plan.md](../Works/surface_sweep_q601_close/work_plan.md) | (파일) | 3 |
 | work_plan | `520977292207` |  |  | 수동 | [work_plan.md](../Works/header_row_check/work_plan.md) | (파일) | 6 |
-| work_plan | `522437342963` |  |  | 수동 | [work_plan.md](../Works/mac_round_20261210_fixes/work_plan.md) | (파일) | 9 |
+| work_plan | `522437342963` |  |  | 수동 | [work_plan.md](../Works/mac_round_20261210_fixes/work_plan.md) | (파일) | 10 |
 | work_plan | `523980812411` |  |  | 수동 | [work_plan.md](../Works/anchor_lookup_timing/work_plan.md) | (파일) | 0 |
 | work_plan | `525235130077` |  |  | 수동 | [work_plan.md](../Works/repo_session_entry_q378/work_plan.md) | (파일) | 13 |
 | work_plan | `533105971361` |  |  | 수동 | [work_plan.md](../Works/guide_extraction/work_plan.md) | (파일) | 5 |
@@ -4919,6 +4921,7 @@ tag: t185390181258
 | work_task | `266612812373` |  |  | 수동 | [work_task.md](../Works/multilingual_tool_notices/work_task.md) | (파일) | 2 |
 | work_task | `266676653948` |  |  | 수동 | [work_task.md](../Works/doc_split_skill/work_task.md) | (파일) | 3 |
 | work_task | `269042396250` |  |  | 수동 | [work_task.md](../Works/scenario_context_required/work_task.md) | (파일) | 2 |
+| work_task | `269106927731` |  |  | 수동 | [work_task.md](../Works/public_release_v8357/work_task.md) | (파일) | 2 |
 | work_task | `269497028730` |  |  | 수동 | [work_task.md](../Works/plugin_two_line_adoption/work_task.md) | (파일) | 6 |
 | work_task | `271180753582` |  |  | 수동 | [work_task.md](../Works/head_table_declaration/work_task.md) | (파일) | 1 |
 | work_task | `274376867304` |  |  | 수동 | [work_task.md](../Works/hook_log_home/work_task.md) | (파일) | 7 |

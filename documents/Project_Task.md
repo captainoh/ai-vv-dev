@@ -1,6 +1,6 @@
 ---
 type: project_task
-updated: 2026-12-18
+updated: 2026-12-19
 status: reviewed
 entrypoint: directory
 tag: t589388193006
@@ -30,6 +30,7 @@ tag: t589388193006
 
 | 작업 | 상태 | 링크 |
 |------|------|------|
+| 공개본 갱신 `v8.357` — 내보내기 승인 앞까지 준비 | 준비 중 — 보내기 · tag 는 사람이 승인한다 | [진척](Works/public_release_v8357/work_task.md)<!--r269106927731--> |
 
 > **여기 거는 링크는 «닫히는 단위» 다**([체계 §4.13.1]<!--r498091526149-->) —
 > `Works/<issue>/work_task.md` 이거나 `Implementation/…/feature_task/phase_NN.md`.

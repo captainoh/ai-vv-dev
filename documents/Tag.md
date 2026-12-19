@@ -4093,7 +4093,7 @@ tag: t299259570106
 | walkthrough | `777515044092` |  |  | 수동 | [walkthrough.md](Works/ocd_chain_checks/walkthrough.md) | (파일) | 10 |
 | walkthrough | `778935818186` |  |  | 수동 | [walkthrough.md](Works/landing_words_q514_q516/walkthrough.md) | (파일) | 5 |
 | walkthrough | `779255465655` |  |  | 수동 | [walkthrough.md](Works/integration_test_split_q618/walkthrough.md) | (파일) | 4 |
-| walkthrough | `780996101422` |  |  | 수동 | [walkthrough.md](Works/release_round_20261219_fixes/walkthrough.md) | (파일) | 3 |
+| walkthrough | `780996101422` |  |  | 수동 | [walkthrough.md](Works/release_round_20261219_fixes/walkthrough.md) | (파일) | 4 |
 | walkthrough | `784065687805` |  |  | 수동 | [walkthrough.md](Works/completed_entry_checks/walkthrough.md) | (파일) | 5 |
 | walkthrough | `784388288558` |  |  | 수동 | [walkthrough.md](Works/skillization/walkthrough.md) | (파일) | 4 |
 | walkthrough | `787488177022` |  |  | 수동 | [walkthrough.md](Works/aas_series_guide_03_tag_changing_docs/walkthrough.md) | (파일) | 4 |

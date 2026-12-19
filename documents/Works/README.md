@@ -485,6 +485,7 @@ tag: t489237488650
 | `ledger_worktree_ops_q458_q460` | [장부 · 떼어 낸 작업 폴더 운용(aas `Q-458` · `Q-459` · `Q-460`)](ledger_worktree_ops_q458_q460/walkthrough.md)<!--r336030423297--> | 2026-11-17 |
 | `link_text_trace_id_q562` | [링크 표시 글자 안의 추적 ID(Q-562)](link_text_trace_id_q562/walkthrough.md)<!--r221383422326--> | 2026-12-04 |
 | `mac_round_20261210_fixes` | [Mac 회차(2026-12-10) 지적 고침 · 다시 내보내기 · Mac 재측정](mac_round_20261210_fixes/walkthrough.md)<!--r987148891220--> | 2026-12-10 |
+| `mac_round_20261219_fixes` | [Mac 회차(2026-12-19) 지적 넷 고침](mac_round_20261219_fixes/walkthrough.md)<!--r641206027724--> | 2026-12-19 |
 | `mapping_table_parse` | [이행표를 기계가 읽는다](mapping_table_parse/walkthrough.md)<!--r610697760920--> | 2026-08-17 |
 | `markdownlint_table_style` | [markdownlint 표 스타일 고정](markdownlint_table_style/walkthrough.md)<!--r325958388662--> | 2026-08-10 |
 | `marker_notation` | [숨을 수 없는 자리의 표기를 정했다](marker_notation/walkthrough.md)<!--r791524608395--> | 2026-08-22 |

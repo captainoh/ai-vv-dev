@@ -17,7 +17,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from helpers import (hook_attachment_turn, new_dir_notice_turn, skill_turn,
+from helpers import (hook_attachment_turn, new_dir_notice_turn, relayed_turn,
+                     request_copy_turn, skill_turn, stop_feedback_turns,
                      tool_result_turn, user_turn, write_transcript)
 
 import session_close_notice as H
@@ -238,7 +239,7 @@ class TestNoRefire(_Base):
     def test_own_output_clears(self):
         err = self._fire(new_dir_notice_turn(REL))
         self.assertIn("[H7:unfollowed_placement]", err)                      # 발화는 했다
-        with self.transcript(new_dir_notice_turn(REL), tool_result_turn(err)) as tp:
+        with self.transcript(new_dir_notice_turn(REL), *stop_feedback_turns(err)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])
 
     def test_head_says_first_document_and_still_clears(self):
@@ -250,14 +251,14 @@ class TestNoRefire(_Base):
         err = self._fire(new_dir_notice_turn(REL))
         self.assertIn("폴더의 첫 문서", err)
         self.assertNotIn("폴더를 새로 만들고", err)
-        with self.transcript(new_dir_notice_turn(REL), tool_result_turn(err)) as tp:
+        with self.transcript(new_dir_notice_turn(REL), *stop_feedback_turns(err)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [])
 
     def test_notice_after_own_output_fires_again(self):
         """이미 말한 «뒤» 새 폴더를 또 만들면 다시 말한다."""
         err = self._fire(new_dir_notice_turn(REL))
         b = "documents/Works/second/work_plan.md"
-        with self.transcript(new_dir_notice_turn(REL), tool_result_turn(err),
+        with self.transcript(new_dir_notice_turn(REL), *stop_feedback_turns(err),
                              new_dir_notice_turn(b)) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [b])
 
@@ -270,6 +271,111 @@ class TestNoRefire(_Base):
         mention = user_turn("[H7] 이 뭐야? H7 판정을 설명해줘")
         with self.transcript(new_dir_notice_turn(REL), mention) as tp:
             self.assertEqual(H.unfollowed_placement(tp), [REL])
+
+
+class TestNewFolderAfterOwnNotice(_Base):
+    """한 번 되짚은 뒤에 연 폴더가 앞 호출 · 답한 호출로 면제되지 않는다 (2026-12-19 · Mac 회차 지적 F3).
+
+    차례마다 «무엇이 되짚이나» 를 적는다. 실재하는 문서는 `A2` · `B` · `C2` 뿐이고
+    `GONE` 은 알린 뒤 지운 문서, `FAKE` 는 시험 출력에만 있는 경로다.
+    """
+    W = "documents/Works/"
+    A2, B, C2 = W + "a2/plan.md", W + "b/plan.md", W + "c2/plan.md"
+    GONE, FAKE = W + "gone/plan.md", W + "fake/plan.md"
+
+    def setUp(self):
+        td = TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        self.root = Path(td.name)
+        for rel in (self.A2, self.B, self.C2):
+            (self.root / rel).parent.mkdir(parents=True)
+            (self.root / rel).write_text("x", encoding="utf-8")
+        # 자기 출력은 실제로 내 보고 쓴다 — 리터럴을 베끼지 않는다
+        with self.transcript(new_dir_notice_turn(REL)) as tp:
+            self.own = self.stop(tp)[1]
+        self.said = stop_feedback_turns(self.own)
+
+    def note(self, rel: str) -> dict:
+        return {**hook_attachment_turn(rel), "cwd": str(self.root)}
+
+    def output(self, rel: str) -> dict:
+        return {**new_dir_notice_turn(rel), "cwd": str(self.root)}
+
+    def check(self, want: list[str], *entries: dict):
+        with self.transcript(*entries) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), want)
+
+    # ── Mac 시험 세션의 실제 차례 ────────────────────────────────────
+    def mac_run(self, *after_answer: dict) -> tuple[list[dict], list[str]]:
+        docs = [self.W + "running_checks_guide/work_plan.md",
+                "documents/Guide/running_checks.md", "documents/Project_Task/completed_001_030.md"]
+        for rel in (*docs, self.W + "round_test/work_plan.md"):
+            (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / rel).write_text("x", encoding="utf-8")
+        first = [user_turn(), self.note(docs[0]), skill_turn(), self.note(docs[1]), self.note(docs[2])]
+        with self.transcript(*first) as tp:
+            self.assertEqual(H.unfollowed_placement(tp), docs[1:])      # 첫 되짚기 — 뒤의 둘
+            said = stop_feedback_turns(self.stop(tp)[1])
+        return [*first, *said, skill_turn(), *after_answer], [self.W + "round_test/work_plan.md"]
+
+    def test_mac_sequence_recalls_the_later_folder(self):
+        run, later = self.mac_run()
+        self.check([], *run)                                            # 그 말에 답한 뒤 — 조용하다
+        run += [user_turn("확인"), user_turn("계속")]
+        self.check([], *run)                                            # 새 폴더 없는 턴 둘
+        self.check(later, *run, user_turn("새 작업"), self.note(later[0]))
+
+    def test_mac_sequence_with_request_copies(self):
+        """요청 사본이 앞의 환기와 자기 출력을 다시 담아도 이미 말한 폴더가 돌아오지 않는다."""
+        run, later = self.mac_run()
+        copy = request_copy_turn(*run)
+        self.check([], *run, copy, user_turn("확인"), copy)
+        self.check(later, *run, copy, user_turn("새 작업"), self.note(later[0]), copy)
+
+    # ── 되짚어야 하는 차례 ───────────────────────────────────────────
+    def test_recalls_the_later_folder(self):
+        call, turn = skill_turn(), user_turn("다음")
+        cases = {
+            "앞 호출이 남아 있다": (self.note(self.A2), call, self.note(self.C2), *self.said, turn, self.note(self.B)),
+            "답한 호출이 있다": (self.note(self.A2), *self.said, call, turn, self.note(self.B)),
+            "답하지 않았다": (self.note(self.A2), *self.said, turn, self.note(self.B)),
+            "되먹임 줄이 답한 뒤 되풀이된다": (self.note(self.A2), *self.said, call, turn, *self.said, self.note(self.B)),
+            "알린 뒤 첫 폴더를 지웠다": (self.note(self.GONE), *self.said, call, turn, self.note(self.B)),
+        }
+        for name, entries in cases.items():
+            with self.subTest(name):
+                self.check([self.B], *entries)
+
+    # ── 조용해야 하는 차례 ───────────────────────────────────────────
+    def test_followed_procedure_stays_silent(self):
+        call, turn = skill_turn(), user_turn("다음")
+        quoted = tool_result_turn(self.own)
+        pasted = {"type": "attachment", "attachment": {"content": self.own}}
+        cases = {
+            "시험 출력의 가짜 경로 · 문구 인용 · 호출": (self.output(self.FAKE), quoted, call, self.note(self.B)),
+            "지운 폴더 · 문구 인용 · 호출": (self.note(self.GONE), quoted, call, self.note(self.B)),
+            "지운 폴더 · 첨부 인용 · 호출": (self.note(self.GONE), turn, pasted, turn, call, self.note(self.B)),
+            "남은 호출 · 첨부 인용": (self.note(self.GONE), call, turn, pasted, self.note(self.B)),
+            "되먹임이 되풀이된 뒤 정석": (self.note(self.A2), *self.said, call, turn, *self.said, call, self.note(self.B)),
+            "다른 세션의 메시지가 문구를 인용": (self.note(self.A2), call, relayed_turn("peer", self.own), call,
+                                     self.note(self.B)),
+            "부모 세션의 새 지시 뒤 정석": (self.note(self.A2), *self.said, relayed_turn("coordinator"), call,
+                                  self.note(self.B)),
+            "다른 세션의 새 지시 뒤 정석": (self.note(self.A2), *self.said, relayed_turn("peer"), call,
+                                  self.note(self.B)),
+            "지운 폴더 뒤 새 폴더도 정석": (self.note(self.GONE), *self.said, call, turn, call, self.note(self.B)),
+            "시험 출력의 가짜 경로 · 호출": (self.output(self.FAKE), call, self.note(self.B)),
+            "부르기 전에 지운 탐침 · 호출": (self.note(self.GONE), turn, call, self.note(self.B)),
+            "지운 폴더뿐이다": (self.note(self.GONE),),
+            "다음 차례의 정석 호출": (self.note(self.A2), *self.said, turn, call, self.note(self.B)),
+        }
+        for name, entries in cases.items():
+            with self.subTest(name):
+                self.check([], *entries)
+
+    def test_call_for_a_removed_folder_still_covers_the_next(self):
+        """아는 한계 — 부른 뒤 지운 폴더의 호출은 남아 다음 폴더 하나를 넘긴다(설계 «판정»)."""
+        self.check([], self.note(self.GONE), skill_turn(), user_turn("다음"), self.note(self.B))
 
 
 class TestIndependentOfH3(_Base):

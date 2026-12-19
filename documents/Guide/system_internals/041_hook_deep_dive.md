@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-10
+updated: 2026-12-19
 status: reviewed
 tag: t728719028696
 source:
@@ -66,7 +66,10 @@ mode_stop(g, payload, all_paths, transcript)
   │        ├─ 표지 [H2:new_dir] 가 «줄 머리» 인 덩어리를 찾고(옛 한국어 문구도 받는다)
   │        ├─ 그 덩어리 «안»의 경로가 놓인 «폴더» 를 pending 에(이미 든 폴더의 하위 폴더는 그 몫 · 2026-11-27)
   │        ├─ doc-place 호출은 «횟수» 만 센다   (비우지 않는다 · 2026-08-14)
-  │        ├─ 우리 자신의 H7 출력(표지 [H7:unfollowed_placement])을 만나면 pending 을 비운다
+  │        ├─ 우리 자신의 H7 출력(표지 [H7:unfollowed_placement])을 만나면 pending 을 비우고
+  │        │    호출 횟수도 0 으로 되돌린다 · 그 말에 답한 첫 호출은 안 센다(다음 차례 전까지 · 2026-12-19)
+  │        │    자기 출력 = Stop 되먹임 줄의 꼴 «그리고» 알린 폴더가 호출보다 많을 때 — 인용과 되풀이를 거른다
+  │        ├─ 요청 사본 줄(api-request-blob)은 읽지 않는다
   │        └─ 남은 pending 에서 호출 횟수만큼 덜어 낸다
   │
   ├─ [H13] unfollowed_work_start(transcript)   ← «세션 전체» 범위 (2026-11-27 · DD-RM-95)

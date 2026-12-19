@@ -1,6 +1,6 @@
 ---
 type: feature_plan
-updated: 2026-12-15
+updated: 2026-12-19
 status: draft
 tag: t281039382772
 implements: [DD-RM-02, DD-RM-15, DD-RM-22, DD-RM-33, DD-RM-41, DD-RM-42, DD-RM-43, DD-RM-44, DD-RM-45, DD-RM-46, DD-RM-47, DD-RM-50, DD-RM-53, DD-RM-55, DD-RM-68, DD-RM-70, DD-RM-72, DD-RM-85, DD-RM-91, DD-RM-95, DD-RM-106]
@@ -68,6 +68,8 @@ source:
     **호출 ≠ 이행**) → [ADR-0012](../../../Decisions/0012_reject_h7_generalization.md)<!--r829770068011-->
   - 2026-11-12: 머리를 **«폴더의 첫 문서를 두고»** 로 바꿨다 — 판정이 «첫 `.md`» 라 하위 폴더만 있던 자리(`Works/` 등)도 든다.
     «폴더를 새로 만들고» 는 새 폴더가 없는 자리에서 거짓이었다([Phase 166](feature_task/phase_166.md)<!--r439638226189--> · `Q-401`)
+  - 2026-12-19: **자기 출력이 그 앞의 호출과 답한 첫 호출도 닫는다**([Phase 179](feature_task/phase_179.md)<!--r684112738964-->) —
+    남겨 두면 한 번 되짚은 세션에서 다음 폴더부터 조용했다. 개수로 견주는 판정은 그대로다
 - **2026-09-11 (5차)** — **변환 handler 를 만들고 Codex 에 심었다**(Phase 88).
   `hooks/hooks.json` → `~/.codex/hooks.json` 을 `mode: transform` 으로 배포한다.
   심고 나서 `WATCHED_TOOLS` 가 Claude 이름이라 Codex 에서 침묵할 것을 찾아 `harness.tool_paths()` 로 받았다.
@@ -245,6 +247,8 @@ source:
 ---
 
 ## 변경이력
+
+- **2026-12-19** — 1 절 `H7` 항목에 «자기 출력이 앞 호출 · 답한 호출도 닫는다» 한 줄을 더했다(Mac 회차 지적 F3 · Claude Opus 5.5).
 
 - **2026-12-10** — [Phase 177](feature_task/phase_177.md)<!--r669893976529--> — hook 이 검사 전에 그 루트의 문서 언어를 묶는다 · `implements` 에 `DD-RM-91`(Claude Opus 5.5).
 

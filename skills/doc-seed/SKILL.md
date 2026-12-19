@@ -201,7 +201,7 @@ python <ai_agent_skills>/scripts/edition_step.py --root <project> --done <현재
 
 # 7) 표면 검토 — 사슬 문서를 심었을 때만 · 장치별이라 git 에서 뺀다 (검토기가 agy 면 §4 의 열쇠를 더한다)
 Set-Content -Path <project>/.surface_check.json -Value '{ "cmd": "<검토기 실행 명령>" }'
-Add-Content -Path <project>/.gitignore -Value ".surface_check.json"
+Add-Content -Path <project>/.gitignore -Value ".surface_check.json", "documents/.surface_state.json"   # 설정 · 검사기가 쓰는 상태
 
 # 8) 검사 — 요약 끝의 «갖춰야 할 것이 없다» 줄(D35 · check_all.d35_gaps)까지 읽는다
 python <ai_agent_skills>/scripts/check_all.py --root <project> --quiet

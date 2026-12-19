@@ -90,6 +90,41 @@ def skill_turn(skill: str = "ai-vv-dev:doc-place") -> dict:
     ]}}
 
 
+def stop_feedback_turns(text: str) -> list[dict]:
+    """`Stop` hook 이 턴을 붙잡았을 때 남는 두 줄 — 실물 꼴(2026-12-19 실측).
+
+    `user` 줄은 `isMeta` 이고 `origin` 이 없다. `H7` 은 이 꼴로 자기 출력을 알아본다.
+    """
+    return [
+        {"type": "user", "isMeta": True,
+         "message": {"role": "user", "content": "Stop hook feedback:\n" + text}},
+        {"type": "system", "subtype": "stop_hook_summary", "hookErrors": [text]},
+    ]
+
+
+def relayed_turn(kind: str, text: str = "이어서 해 줘") -> dict:
+    """다른 세션의 메시지(`peer`) · 부모 세션의 지시(`coordinator`) — `isMeta` 지만 차례다."""
+    return {"type": "user", "isMeta": True, "origin": {"kind": kind},
+            "message": {"role": "user", "content": text}}
+
+
+def request_copy_turn(*entries: dict) -> dict:
+    """요청 사본 줄 — 앞의 줄들을 다시 담는다. `cwd` 가 없다(실물과 같다)."""
+    return {"type": "api-request-blob",
+            "message": {"content": [json.dumps(e, ensure_ascii=False) for e in entries]
+                        + [t for e in entries for t in _strings(e)]}}
+
+
+def _strings(node) -> list[str]:
+    if isinstance(node, str):
+        return [node]
+    if isinstance(node, dict):
+        return [s for v in node.values() for s in _strings(v)]
+    if isinstance(node, list):
+        return [s for v in node for s in _strings(v)]
+    return []
+
+
 def edit_turn(*paths: str, tool: str = "Edit", ids: tuple = ()) -> dict:
     """편집 도구 호출이 든 assistant 턴. `ids` 를 주면 호출마다 번호(`id`)를 붙인다."""
     return {"type": "assistant", "message": {"role": "assistant", "content": [

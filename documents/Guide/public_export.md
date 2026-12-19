@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-10
+updated: 2026-12-19
 status: draft
 tag: t172115493465
 source: [scripts/export_public.py]
@@ -25,13 +25,21 @@ source: [scripts/export_public.py]
 | 정리 규칙 | `local.config.yaml`(git 밖)의 `public_export:` — 공개용 원격 · noreply · 이름 · 실제 주소 · 치환 규칙 · 비밀값 검사기 경로 |
 | 비밀값 검사기 | gitleaks 공식 배포본 — 저장소 밖에 풀고 체크섬을 확인한다. 경로를 위 `gitleaks:` 에 적는다 |
 | 정리 도구 | `pip install git-filter-repo` |
-| 출력 자리 | 위 `public_export:` 의 `out_root` — 절대경로의 고정 폴더를 한 번 만들어 적는다. 저장소 · 작업공간 · git 작업 트리 · 운영체제 임시 폴더 밖에 둔다. 장치마다 다르다 — 다른 장치(Mac 등)는 그 장치의 설정에 적는다 |
+| 출력 자리 | 위 `public_export:` 의 `out_root` — 절대경로의 고정 폴더를 한 번 만들어 적는다. 저장소 · 작업공간 · git 작업 트리 · 운영체제 임시 폴더 밖에 둔다. «작업공간» 은 도구가 든 저장소의 부모 폴더다. 장치마다 다르다 — 다른 장치(Mac 등)는 그 장치의 설정에 적는다 |
 | 검토 규칙 | `documents/secret/level_2/public_review/rules.yaml` — 사람이 쓴다(낱말 자체가 비밀일 수 있다) |
 
 - 칸 이름의 견본은 `local.config.example.yaml` 이 갖는다.
 - `--verify` 만 하는 장치(Mac 등)의 최소는 `public_export:` 의 `noreply` 와 `out_root` 둘이다 — `noreply` 는 어느 명령이든 먼저 읽고, `out_root` 는 `--out` 을 안 줄 때 출력 자리가 된다. 값은 그 장치의 것을 적는다.
   - 그 파일의 자리는 «도구가 든 저장소의 루트» 다 — `--verify` 만 하는 장치에서는 받은 사본(`copy`)의 루트에 `local.config.yaml` 로 둔다. git 이 무시하는 파일이라 사본에 커밋으로 섞이지 않는다.
   - 다른 자리에 두려면 `--config <그 파일>` 을 준다.
+  - 받은 사본에서 «작업공간» 은 `copy` 를 담은 회차 폴더다 — `out_root` 를 그 안에 두면 도구가 멈춘다. 회차 폴더의 «형제» 자리에 둔다.
+
+    ```text
+    ~/round/                     회차 폴더 — 이 회차의 «작업공간»
+      ├─ copy/                   받은 사본 · 그 루트에 local.config.yaml
+      └─ excluded_anchors.txt
+    ~/round_out/                 out_root — 회차 폴더 밖
+    ```
 - **값은 저장소에 커밋하지 않는다** — 값 자체가 개인 정보다.
 
 ## 2. 한 번 내보내기 — 관문까지(보내지 않는다)
@@ -40,7 +48,7 @@ source: [scripts/export_public.py]
 python scripts/export_public.py   # 출력은 out_root 아래 회차 폴더 — 첫 줄에 찍힌다 · 자리는 §8
 ```
 
-- 출력 자리를 직접 주려면 `--out <저장소 · 작업공간 밖 빈 폴더>` 를 붙인다 — 그것이 이긴다.
+- 출력 자리를 직접 주려면 `--out <저장소 · 작업공간 · git 작업 트리 밖 빈 폴더>` 를 붙인다 — 그것이 이긴다.
 
 | 관문 | 실패하면 |
 |---|---|
@@ -160,12 +168,12 @@ git 이 무시하는 장치 설정(위 «준비» 절의 `local.config.yaml`)을
 | 차례 | 어디서 | 할 일 |
 |:-:|---|---|
 | 1 | 보내는 장치 | 회차의 `copy` 에서 `git bundle create <파일>.bundle --all` · 같은 회차 폴더의 `excluded_anchors.txt` 와, 같은 `copy` 의 이 안내(`documents/Guide/public_export.md`)를 함께 옮긴다 |
-| 2 | 받는 장치 | 빈 폴더를 만들고 그 안에서 `git clone <파일>.bundle copy` — clone 이 bundle 을 검증한다 |
+| 2 | 받는 장치 | 빈 폴더(회차 폴더 · 예 `~/round`)를 만들고 그 안에서 `git clone <파일>.bundle copy` — clone 이 bundle 을 검증한다. 출력 폴더(`out_root` · 예 `~/round_out`)는 그 «밖» 에 따로 만든다 |
 | 3 | 받는 장치 | `excluded_anchors.txt` 를 `copy` 의 «옆»(같은 빈 폴더)에 둔다 |
 | 4 | 받는 장치 | `python scripts/export_public.py --verify --source <그 폴더>/copy` |
 
 - `git bundle verify` 를 따로 돌리려면 git 저장소 안에서 돈다 — 밖에서는 «need a repository» 로 멈춘다. 빈 폴더에 `git init` 하고 그 안에서 부른다.
-- 받는 장치의 설정 최소는 위 «준비» 절의 `noreply` · `out_root` 둘이다 — 자리도 그 절이 갖는다(받은 `copy` 의 루트).
+- 받는 장치의 설정 최소는 위 «준비» 절의 `noreply` · `out_root` 둘이다 — 설정 파일의 자리(받은 `copy` 의 루트)와 폴더 배치 보기도 그 절이 갖는다.
 
 ## 6. 보내기
 
@@ -243,6 +251,8 @@ python scripts/export_public.py --clean <출력> [<출력> …]
 - 하나라도 멈추면 끝 코드가 0 이 아니다 — 출력마다 «지움» 이나 «멈춤» 과 그 까닭이 한 줄씩 나온다.
 
 ## 변경이력
+
+- **2026-12-19** — 1 절에 «작업공간» 의 뜻(도구가 든 저장소의 부모 폴더)과 받는 장치의 폴더 배치 보기 · 5.2 절 차례 2 에 출력 폴더를 회차 폴더 밖에 따로 만든다 · 2 절 `--out` 의 자리에 git 작업 트리 — Mac 회차(2026-12-19) 지적 F1. 경위: [계획서](../Works/mac_round_20261219_fixes/work_plan.md)<!--r684088327100--> (Claude Opus 5.5)
 
 - **2026-12-10 (2차)** — Mac 재측정(2026-12-10)의 안내 빠짐 셋을 메웠다 — 1 절에 받는 장치 설정 파일의 자리(받은 사본 루트 · `--config`) · 5.1 절 «읽기 전용» 을 «커밋하지 않는다» 로 좁힘 · 5.1 절 차례 3 · 4 에 경고 기준선 확인(없으면 지적으로 적고 세운다) · 5.2 절에 안내 파일을 함께 옮기고 그것부터 읽는다. 대기열 `Q-585` · `Q-586` · `Q-587`. 경위: [public_export_guide_q585_q587 계획서](../Works/public_export_guide_q585_q587/work_plan.md)<!--r793551600409--> (Claude Opus 5.5)
 

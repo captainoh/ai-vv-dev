@@ -1,6 +1,6 @@
 ---
 type: guide
-updated: 2026-12-01
+updated: 2026-12-19
 status: draft
 tag: t915970382932
 source:
@@ -318,7 +318,9 @@ Set-Content -Path C:\<작업공간>\<project>\.surface_check.json `
   ```json
   { "cmd": "agy --sandbox --model <모델 이름> --effort high --add-dir <project 폴더>", "log_file_arg": "--log-file" }
   ```
-- **git 에서 제외한다** — 절대경로가 들어간다([SR-10]<!--r837442057675--> 과 같은 이유). `Add-Content -Path <project>/.gitignore -Value ".surface_check.json"`
+- **git 에서 제외한다** — 절대경로가 들어간다([SR-10]<!--r837442057675--> 과 같은 이유).
+  검토가 도는 동안 검사기가 쓰는 상태 파일(`documents/.surface_state.json`)도 함께 뺀다 — 세션마다 바뀌어 작업 트리가 늘 더러워 보인다.
+  `Add-Content -Path <project>/.gitignore -Value ".surface_check.json", "documents/.surface_state.json"`
 - 없으면 표면 검토가 **안 돈다** — 그 사실은 **표면 검토 대상을 고칠 때만** 뜬다
 - **검토기가 `agy` 면 `"log_file_arg": "--log-file"` 도 둔다**(2026-09-13) — 검사기가 그 로그를 지켜보다
   몫 소진(`429`)을 **몇 초 만에** 알아채고 초기화까지 부르지 않는다. 없으면 `agy` 가 알리지 않고
@@ -427,6 +429,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-12-19** — 4-2 절의 무시 규칙에 표면 검토의 상태 파일(`documents/.surface_state.json`)을 더했다 — Mac 회차(2026-12-19) 지적 F4. 경위: [계획서](../Works/mac_round_20261219_fixes/work_plan.md)<!--r684088327100--> (Claude Opus 5.5).
 
 - **2026-12-01** — 0 절에 «(1) 의 다른 길 — Claude 만 쓰면 clone 없이 두 줄로» 단락 — 세 줄과 그 길이 놓지 않는 것 · 자리표가 깐 사본을 가리킨다(대기열 `Q-538` · [OC-0048]<!--r279413549044--> · Claude Opus 5.5).
 

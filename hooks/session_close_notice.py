@@ -398,6 +398,23 @@ def _add_placement_unit(pending: dict[str, str], unit: str, rel: str) -> None:
     pending[unit] = rel
 
 
+def _starts_turn(entry: dict) -> bool:
+    """다음 차례를 여는 줄인가 — 사용자의 말 · 다른 세션의 메시지 · 부모 세션이 하위 agent 에 보낸 지시.
+
+    🔴 `isMeta` 만으로 못 가른다 — hook 되먹임 · skill 펼침도 `isMeta` 다. 앞의 둘에는 `origin` 이 있다.
+    """
+    if entry.get("type") != "user" or not is_real_user_turn(entry):
+        return False
+    return not entry.get("isMeta") or (entry.get("origin") or {}).get("kind") in ("peer", "coordinator")
+
+
+def _is_stop_feedback(entry: dict) -> bool:
+    """`Stop` 되먹임이 남기는 두 줄의 꼴인가 — 표지를 «인용» 한 줄(도구 결과 · 첨부 · 다른 세션의 메시지)과 가른다."""
+    if entry.get("type") == "system":
+        return entry.get("subtype") == "stop_hook_summary"
+    return entry.get("type") == "user" and bool(entry.get("isMeta")) and not entry.get("origin")
+
+
 def unfollowed_placement(transcript: Path) -> list[str]:
     """H7 — 「폴더 첫 문서」 환기를 받고 `doc-place` 를 부르지 않은 문서 (SR-41 · [SDD_RM §3.8]<!--r499634772542-->).
 
@@ -410,6 +427,10 @@ def unfollowed_placement(transcript: Path) -> list[str]:
     🔴 그래서 재발화를 «스스로» 막아야 한다. stop_hook_active 는 턴 경계에서 리셋되므로
        세션 범위 판정에는 듣지 않는다(2026-08-04 에 H3 이 같은 결함을 겪었다).
        이미 말한 것은 우리 «자신의 출력» 을 기록에서 찾아 지운다.
+
+    🔴 자기 출력은 «그 앞의 호출» 도 함께 닫는다 (2026-12-19 · Mac 회차). 앞 호출과 그 말에 답한
+       첫 호출은 이미 말한 폴더의 몫이라, 셈에 남기면 뒤에 연 폴더를 조용히 상쇄한다.
+       자기 출력은 «줄의 꼴» 과 «대기가 호출보다 많은가» 를 함께 봐서 가린다 — 꼴은 인용을, 수는 되풀이된 줄을 거른다.
 
     🔴 «누가 낸 줄인가» 를 함께 본다 (2026-08-08 실전 확인). 문자열만 보면
        이 hook 의 소스 코드와 그것이 실제로 낸 출력을 구별하지 못한다.
@@ -437,20 +458,32 @@ def unfollowed_placement(transcript: Path) -> list[str]:
        **느슨해지는 만큼 오탐이 사라진다.** 오탐이 잦으면 그 줄은 통째로 무시된다([체계 §5.6.3]<!--r384691331686-->).
     """
     pending: dict[str, str] = {}                   # 환기를 받은 폴더 → 처음 알린 문서 — 순서와 무관하게 모은다
-    calls = 0                                      # 이 «세션» 의 skill 호출 «횟수»
+    noticed: dict[str, str] = {}                   # 알린 폴더 «모두» — 자기 출력을 알아볼 때만 쓴다(알린 뒤 지운 것도 든다)
+    calls = 0                                      # 자기 출력 «뒤» 의 skill 호출 «횟수»
+    answering = False                              # 다음 호출이 자기 출력에 «답한» 것인가 — 다음 차례가 오면 꺼진다
+    marks = (NEW_DIR_MARK, NEW_DIR_MARK_OLD, SKILL_MARK, H7_HEAD, H7_HEAD_OLD)
     for line in _iter_lines(transcript):
-        # 값싼 선별 — 셋 중 아무것도 없는 줄은 파싱하지 않는다
-        if not any(m in line for m in (NEW_DIR_MARK, NEW_DIR_MARK_OLD, SKILL_MARK, H7_HEAD, H7_HEAD_OLD)):
+        # 값싼 선별 — 표지가 없는 줄은 파싱하지 않는다. 차례 줄은 «답한 호출» 을 기다릴 때만 본다
+        if not (answering and '"user"' in line) and not any(m in line for m in marks):
             continue
         try:
             d = json.loads(line)
         except Exception:
             continue
         t = d.get("type")
+        if t == "api-request-blob":
+            continue                               # 요청 사본 — 앞의 환기와 자기 출력을 다시 담은 줄이다
+        if _starts_turn(d):
+            answering = False
         if _called_skill(d):
-            calls += 1                             # 🔴 «세었다» — 앞엣것을 지우지 않는다(아래)
-        elif (H7_HEAD in line or H7_HEAD_OLD in line) and t != "assistant":
-            pending.clear()                        # 이미 말했다
+            if answering:
+                answering = False                  # 이미 말한 폴더의 몫이다 — 세지 않는다
+            else:
+                calls += 1                         # 🔴 «세었다» — 앞엣것을 지우지 않는다(아래)
+        elif (H7_HEAD in line or H7_HEAD_OLD in line) and _is_stop_feedback(d) and len(noticed) > calls:
+            pending.clear()                        # 이미 말했다 — 앞 호출도 함께 닫는다
+            noticed.clear()
+            calls, answering = 0, True
         if (NEW_DIR_MARK in line or NEW_DIR_MARK_OLD in line) and t != "assistant":
             cwd = d.get("cwd")
             # 🔴 «그 문구가 줄 머리에 있는 덩어리» 안에서만 경로를 뽑는다.
@@ -460,8 +493,10 @@ def unfollowed_placement(transcript: Path) -> list[str]:
                 if not NEW_DIR_LINE.search(text):
                     continue
                 for rel in NOTICE_RE.findall(text) + NOTICE_RE_OLD.findall(text):
+                    unit = _placement_unit(rel)
+                    _add_placement_unit(noticed, unit, rel)
                     if _exists(rel, cwd):
-                        _add_placement_unit(pending, _placement_unit(rel), rel)
+                        _add_placement_unit(pending, unit, rel)
     # 🔴 «개수» 로 가른다 (2026-08-14) — 종전에는 «세션에 한 번이라도» 부르면 전부 해소했다.
     #    그 판정은 «한 세션 = 한 작업» 을 전제한다. 여섯 작업을 한 세션에 하면
     #    둘째부터 무조건 면제된다(2026-08-14 실측: 폴더 5 · 호출 1 · 발화 0).

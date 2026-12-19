@@ -1,7 +1,7 @@
 ---
 type: work_plan
 updated: 2026-12-19
-status: draft
+status: closed
 tag: t684088327100
 ---
 
@@ -11,7 +11,7 @@ tag: t684088327100
 | 항목 | 내용 |
 |------|------|
 | **목적** | 공개 전 Mac 회차에서 나온 지적 넷(F1 ~ F4)을 고친 뒤 다시 내보내 «ai-vv-dev 공개 내보내기 승인» 앞까지 간다 |
-| **이 걸음** | 계획은 승인됐다(2026-12-19 · 조정자) — 설계를 고치고 사람의 승인 앞에서 멈춘다 |
+| **이 걸음** | 닫았다(2026-12-19) — 다시 내보내기와 회차는 [공개본 갱신 진척](../public_release_v8357/work_task.md)<!--r269106927731--> 이 잇는다 |
 | **변경 대상** | 설계 — `documents/SDD/020_SDD_rule_monitoring/033_hook_code.md`(`hook H7` 의 «판정» 문단 · 고칠 안만) · `documents/SDD/020_SDD_rule_monitoring/CHANGELOG.md`.<br>코드 · 시험 — `hooks/session_close_notice.py` · `scripts/messages/ko.json` · `tests/test_hook_h7.py` · `tests/test_export_public.py` · `tests/test_surface_state_ignored.py`(새 파일).<br>skill · 안내 — `skills/doc-seed/SKILL.md` · `documents/Guide/public_export.md` · `documents/Guide/adopt_in_new_workspace.md` · `documents/Guide/system_internals.md` · `documents/Guide/system_internals/041_hook_deep_dive.md`.<br>규격버전 — `.doccheck.json` · `documents/documentation_system/Changelog/` 새 파일 하나 · `documents/documentation_system/CHANGELOG.md` · `documents/documentation_system/migration_table.md`.<br>작업 문서 — Phase 셋(5 절) · 이 폴더 · `documents/Project_Task.md` · 생성물 |
 | **사슬 층** | 설계 한 층(`hook H7`) — 그 층에서 커밋하지 않고 멈춘다. 요구 · 운용 · 시험 계획은 고치지 않는다(3 절) |
 | **판 올림 예측** | 올린다 — `v8.358` · 이행 있음(4 절) |
@@ -165,6 +165,8 @@ F2 는 1겹의 시험이 두 장치에서 잰다.
 3. 2.3 의 고칠 안(답한 첫 호출은 세지 않는다 · 인용과 요청 사본 줄은 넘긴다)으로 갈까? 권고: 그렇다 — 앞 호출만 지우면 Mac 재현이 안 고쳐진다.
 
 ## 변경이력
+
+- **2026-12-19 (닫기)** — 들이기까지로 닫았다 · 배포될 꼴의 실측은 [진척](work_task.md)<!--r522676866132--> 이 갖는다(Claude Opus 5.5).
 
 - **2026-12-19** — 2.3 을 고쳤다 — Mac 재현 차례를 넣고, 실측을 바로잡고(3 → 14), 인용 · 요청 사본 줄 · 다른 세션의 메시지 조건을 더했다(Claude Opus 5.5).
 

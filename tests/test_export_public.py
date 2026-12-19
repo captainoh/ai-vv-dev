@@ -800,6 +800,30 @@ class TestCleanAndPlacement(unittest.TestCase):
         self.assertIsNotNone(E.check_out_place(self.repo, other / "deep" / "o"), "다른 작업 트리 안")
         self.assertIsNone(E.check_out_place(self.repo, self.tmp / "elsewhere" / "o"))
 
+    def test_out_place_messages_read_as_sentences(self):
+        """거부 문장을 통째로 견준다 — 틀과 끼우는 말을 따로 보면 이은 문장이 어긋난 것을 놓친다(2026-12-19 · F2)."""
+        why = {"ko": {"export.place_repo": "작업 저장소(/p) 안", "export.place_workspace": "작업공간(/p) 안",
+                      "export.place_worktree": "git 작업 트리(/p) 안"},
+               "en": {"export.place_repo": "inside the working repository (/p)",
+                      "export.place_workspace": "inside the workspace (/p)",
+                      "export.place_worktree": "inside a git working tree (/p)"}}
+        frame = {"ko": {"export.out_inside": "[export_public] --out 이 {}이다 — 아무것도 만들지 않는다 · "
+                                             "저장소 · 작업공간 · git 작업 트리 밖의 빈 폴더를 준다"
+                                             "(기본 자리는 장치 설정 out_root)",
+                        "export.out_root_inside": "[export_public] public_export.out_root 가 {}이다 — "
+                                                  "저장소 · 작업공간 · git 작업 트리 밖으로 옮긴다"},
+                 "en": {"export.out_inside": "[export_public] --out is {} — creating nothing · give an empty folder "
+                                             "outside the repository and workspace "
+                                             "(default place: out_root in the device setting)",
+                        "export.out_root_inside": "[export_public] public_export.out_root is {} — "
+                                                  "move it outside the repository and workspace"}}
+        for lang in ("ko", "en"):
+            for name, text in frame[lang].items():
+                for place, words in why[lang].items():
+                    with self.subTest(lang=lang, name=name, place=place):
+                        got = MA.rendered(name, lang, why=MA.rendered(place, lang, path="/p"))
+                        self.assertEqual(got, text.format(words))
+
     def test_main_refuses_out_inside_the_workspace_and_makes_nothing(self):
         out = self.repo.parent / "o_bad"
         argv = ["export_public.py", "--repo", str(self.repo), "--out", str(out), "--no-self"]

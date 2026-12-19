@@ -17,7 +17,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from helpers import (REPO, marked_new_dir_notice_turn, new_dir_notice_turn, skill_turn,
-                     tool_result_turn)
+                     stop_feedback_turns)
 
 sys.path.insert(0, str(REPO / "hooks"))
 sys.path.insert(0, str(REPO / "scripts"))
@@ -85,8 +85,8 @@ class SaidBeforeByMarker(_Base):
     def test_H7_자기_출력은_언어마다_다시_울지_않게_한다(self):
         for lang in LANGS:
             with self.subTest(lang=lang):
-                own = tool_result_turn(f"{harness.MARK_H7} " + DL.message("H7.unfollowed", lang, docs=REL))
-                tp = self.transcript(marked_new_dir_notice_turn(REL, lang), own)
+                own = stop_feedback_turns(f"{harness.MARK_H7} " + DL.message("H7.unfollowed", lang, docs=REL))
+                tp = self.transcript(marked_new_dir_notice_turn(REL, lang), *own)
                 self.assertEqual(H.unfollowed_placement(tp), [])
 
     def test_H11_은_표지로_이미_냈나를_센다(self):

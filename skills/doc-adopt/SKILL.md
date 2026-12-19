@@ -79,7 +79,8 @@ Test-Path C:\<작업공간>\<저장소 폴더>\documents\documentation_system
 - 셋 다 2026-11-30 공개본 Claude Code 회차에서 실제로 막힌 자리다.
 
 **두 줄 채택 — G0 가 «그렇다» 일 때**(운용 [OC-0048]<!--r279413549044--> · 설계 [DD-SK-20]<!--r233496784526-->)
-- **가르는 법** — 작업공간에 규격 저장소가 없고, 이 skill 본문 앞의 «Base directory for this skill» 이 Claude 설정 폴더의 `plugins/` 아래를 가리킨다.
+- **가르는 법** — 작업공간에 규격 저장소가 없고, 이 skill 본문 앞의 «Base directory for this skill» 의 두 단계 위에 `scripts/check_docs.py` 가 있다.
+  그 경로가 Claude 설정 폴더의 `plugins/` 아래인지는 보지 않는다 — 폴더를 marketplace 로 더한 사본은 그 폴더를 그대로 가리킨다.
 - **규격 저장소 자리** — 그 «Base directory» 의 두 단계 위다. 아래 명령의 `<ai_agent_skills>` 를 그 경로로 바꿔 친다. G1 · G2 는 건너뛴다 — 설치기 · 링크 · clone 이 들지 않는다. 그 자리는 늘 작업 폴더 밖이다 — 세션에 더하거나(`/add-dir <그 경로>`) 읽기를 허락한다. 안 하면 첫 검사기 호출에서 막힌다.
 - **빠진 것을 사람에게 알린다** — 이 길은 작업 원칙(전역 지침의 merge-block) · 답변 형식(출력 스타일) · Claude 밖 CLI 배포를 놓지 않는다 · 검사에는 PyYAML 이 든다(`python -m pip install pyyaml`). 전부 받으려면 [doc-adopt §1]<!--r272759132355--> 설치기 길로 간다.
 - **사본은 고치지 않는다** — 원본은 공개본 저장소다. 다음 갱신(`/plugin marketplace update`)에 덮인다(overwrite).

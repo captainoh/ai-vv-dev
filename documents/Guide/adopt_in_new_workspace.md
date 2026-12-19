@@ -237,14 +237,9 @@ python ...\scripts\seed_docs.py --root <project> --type tool --project-name my_a
 
 ### 2-3. 생성물을 만든다
 
-```powershell
-python ...\scripts\gen_works_index.py   --root <project>
-python ...\scripts\gen_traceability.py  --root <project>
-python ...\scripts\check_all.py --root <project> --quiet
-```
-
-**전체 차례는 [doc-seed §5]<!--r574593728217--> 가 갖는다**(2026-09-14) — 줄끝 · Tag · 규격버전 · 표면 검토가 이 명령들 앞뒤에 끼어든다.
-여기 적은 것은 **생성물 걸음과 그 실측**뿐이다 — 이것만 따라가면 설정 넷 중 하나만 선다(2026-09-14 실측).
+**명령과 차례는 [doc-seed §5]<!--r574593728217--> 를 그대로 따른다** — 여기 되풀이하지 않는다.
+생성물마다 앞뒤가 있고 줄끝 · Tag · 규격버전 · 표면 검토가 그 사이에 끼어든다.
+일부만 옮겨 적었던 때에는 이 절만 따라 한 사람의 `check_all` 이 실패했다(2026-12-19 실측 — Tag 사전 · 완료 색인 단계).
 
 **실측(2026-08-29 · 빈 git 저장소)** — seeding 전후가 이렇게 바뀐다.
 
@@ -429,6 +424,8 @@ python ...\scripts\check_docs.py --root <project> --update-baseline
 | 검사 메시지가 한국어다 | 다른 언어를 쓰는 팀은 지적을 읽지 못한다 — 분석이 예정에 있다 |
 
 ## 변경이력
+
+- **2026-12-19 (2차)** — 2-3 절의 생성 명령을 걷고 `doc-seed` 의 차례를 따르게 했다 — 일부만 옮겨 적어 그대로 따라 하면 검사가 실패했다(Claude Opus 5.5). 경위: [계획서](../Works/release_round_20261219_fixes/work_plan.md)<!--r169682245822-->.
 
 - **2026-12-19** — 4-2 절의 무시 규칙에 표면 검토의 상태 파일(`documents/.surface_state.json`)을 더했다 — Mac 회차(2026-12-19) 지적 F4. 경위: [계획서](../Works/mac_round_20261219_fixes/work_plan.md)<!--r684088327100--> (Claude Opus 5.5).
 

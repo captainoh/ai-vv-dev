@@ -81,6 +81,7 @@ description: "Decide which folder a document belongs in by the question it answe
 | *"이렇게 하면 된다"* (절차) | `Guide/` | 갱신 |
 | *"값이 뭐지"* (구조·값 나열, 조회용) | `Reference/` | 갱신 |
 | 한 작업의 산물 (계획·진척·보고) | `Works/<issue>/` | 계획=갱신→박제 |
+| *"무엇을 끝냈나"* (완료 이력 한 항목) | `Project_Task/completed_<시작>_<끝>/` — 첫 완료 때 새로 생기는 폴더다. 꼴은 [체계 §4.13.2]<!--r263143846134--> | 누적 |
 
 > **`SDD` 과 `Implementation` 이 헷갈리면**: 전자는 **구조**(무엇으로 이루어졌나),
 > 후자는 **순서와 판단**(어떤 순서로 만드나)이다([체계 §4.4.1]<!--r750361799249-->).

@@ -189,11 +189,13 @@ python <ai_agent_skills>/scripts/gen_tags.py --root <project> --plant-anchors
 python <ai_agent_skills>/scripts/gen_works_index.py   --root <project>
 python <ai_agent_skills>/scripts/gen_traceability.py  --root <project>
 python <ai_agent_skills>/scripts/gen_completed_index.py --root <project>
+python <ai_agent_skills>/scripts/gen_undecided.py     --root <project>
 
 # 5) Tag — 남은 링크에 열쇠 · 참조 맞추기 · 사전 · 밖 이름 캐시는 git 밖 (기기마다 만든다 · 조건 없음 · 체계 v8.251)
 python <ai_agent_skills>/scripts/gen_tags.py --root <project> --convert-links
 python <ai_agent_skills>/scripts/gen_tags.py --root <project> --sync-refs
 python <ai_agent_skills>/scripts/gen_tags.py --root <project>
+python <ai_agent_skills>/scripts/gen_tags.py --root <project> --plant-anchors   # 한 번 더 — 3 뒤에 태어난 Tag.md · metrics.md 의 닻
 Add-Content -Path <project>/.gitignore -Value "Tag_external.md"
 
 # 6) 규격버전 — 값(어느 판인가)은 사람이 정한다
@@ -203,7 +205,11 @@ python <ai_agent_skills>/scripts/edition_step.py --root <project> --done <현재
 Set-Content -Path <project>/.surface_check.json -Value '{ "cmd": "<검토기 실행 명령>" }'
 Add-Content -Path <project>/.gitignore -Value ".surface_check.json", "documents/.surface_state.json"   # 설정 · 검사기가 쓰는 상태
 
-# 8) 검사 — 요약 끝의 «갖춰야 할 것이 없다» 줄(D35 · check_all.d35_gaps)까지 읽는다
+# 7-1) 루트 CLAUDE.md — 없을 때만 · 머리글 표와 문서 지도 링크로 시작한다 (칸은 §4 의 끝 · 문서 언어로 쓴다)
+#      -Encoding 을 빼지 않는다 — Windows PowerShell 5.1 이 한글을 그 장치의 옛 인코딩으로 써서 깨진다
+if (-not (Test-Path <project>/CLAUDE.md)) { Set-Content -Path <project>/CLAUDE.md -Encoding utf8 -Value '# CLAUDE.md', '', '| 항목 | 내용 |', '|---|---|', '| 문서 지도 | [documents/README.md](documents/README.md) |' }
+
+# 8) 검사 — 커밋 «전» 이면 1단계(변경 계약)의 exit 1 은 정상이다(아래) · 요약 끝의 «갖춰야 할 것이 없다» 줄(D35 · check_all.d35_gaps)까지 읽는다
 python <ai_agent_skills>/scripts/check_all.py --root <project> --quiet
 
 # 9) 경고 기준선 — 8) 의 결과를 «읽은 뒤» 굳힌다 (고칠 것이 있으면 고친 뒤 · 읽기 전에 굳히면 고칠 경고가 묻힌다)
@@ -218,6 +224,9 @@ python <ai_agent_skills>/scripts/check_docs.py --root <project> --update-baselin
 - **Tag 는 생성물 «앞» 에 닻을, «뒤» 에 참조를 맞춘다** — `Works` 색인 생성기가 목적지 닻을 읽어 열쇠를 붙이기 때문이다. 전체 차례는 [doc-work §1.7]<!--r155400701074-->
 - **`Project_Task.md` 의 «완료» 절도 생성물이다**(체계 `v8.246`) — seed 는 제목(씨앗)만 심고 본문은 4) 의 생성기가 쓴다.
   그 줄이 없어 갓 심은 저장소의 첫 `check_all` 16단계가 실패했다(2026-10-21 · `Q-311`)
+- **닻을 두 번 심는 까닭** — `Tag.md` 와 `metrics.md` 는 첫 닻 심기 «뒤» 에 태어나 자기 닻이 없다. 한 번으로 끝내면 `check_all` 10단계가 실패한다.
+  생성물을 앞으로 옮겨도 안 된다 — module형은 처음에 Tag 가 하나도 없어 사전 생성기가 지나간다(2026-12-19 실측)
+- **첫 커밋 «전» 의 1단계 exit 1 은 설계대로다** — 심은 파일이 미커밋이라 «함께 볼 곳» 을 알린다. 경보이지 차단이 아니고, 커밋하면 사라진다. **다른 단계의 exit 1 은 고칠 것이다**
 - **`Tag.md` 사람 칸은 여기서 채울 것이 없다** — seed 는 추적 ID 를 만들지 않는다. ID 를 만드는 skill(`doc-ocd`·`doc-syrs`·`doc-sdd`)이 그때 채운다
 - **규격버전은 `--done` 으로 «사람이» 적는다**(2026-09-07) — `--next` 는 **첫 값을 못 만든다.**
   열쇠가 없으면 현황만 찍고 끝난다. 안 적으면 새 project 가 태어나자마자 `검사 D35` 가 운다

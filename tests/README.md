@@ -37,6 +37,7 @@ python tests/mutate.py            # 시험이 «비어 있지 않은가»
 | `test_hook_h3.py` | `hooks/session_close_notice.py` | `SR-31` · `SR-33` |
 | `test_hook_h2_new_doc.py` | `hooks/doc_check_notice.py` — **신설 환기** | `SR-40` |
 | `test_hook_h7.py` | `hooks/session_close_notice.py` — **환기의 이행** | `SR-41` |
+| `test_doc_seed_sequence.py` | skill `doc-seed` 5 절의 명령을 글에서 뽑아 빈 저장소에 돌린다 · 파일을 쓰는 줄의 인코딩 | — |
 | `test_surface_state_ignored.py` | 장치 설정을 무시 규칙에 넣으라고 시키는 문서 — 표면 검토 상태 파일도 함께 | — |
 | `test_check_docs.py` | `scripts/check_docs.py` | `SR-32` |
 | `test_integration.py` | **이 장치의 «실제 배포 상태»** | `SR-01`·`SR-02`·`SR-09`·`SR-14` |
